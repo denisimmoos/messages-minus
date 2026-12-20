@@ -13,7 +13,19 @@ android {
         includeInBundle = false
     }
 
+    // Compressed dex roughly halves the download; installed size is
+    // about the same because the phone compiles the code anyway.
+    packaging {
+        dex.useLegacyPackaging = true
+    }
+
     defaultConfig {
+        // Only the app's own languages: libraries bring ~97, which only
+        // grow resources.arsc. Keep in step with the values-<lang> folders.
+        androidResources.localeFilters += listOf(
+            "en", "ar", "de", "es", "fa", "fr", "hi", "ja", "ko", "pl",
+            "pt-rBR", "ru", "zh-rCN", "zh-rTW"
+        )
         applicationId = "com.redpantyhose.messages_minus"
         minSdk = 29
         targetSdk = 36
