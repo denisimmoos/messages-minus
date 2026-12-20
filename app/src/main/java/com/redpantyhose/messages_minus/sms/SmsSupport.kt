@@ -700,28 +700,35 @@ object NotificationHelper {
             android.util.Log.d("OtpNotification", "sensitive=true conversation=$convoId")
         }
 
-        // The code itself as the first button: copied without opening the app.
-        // It needs the phone unlocked, like the code on the lock screen.
-        val copyCodeAction = OtpNotificationPolicy.codeOf(text)?.let { code ->
+        // OTP and Copy under the message (issues #1, #2): the code, or the
+        // whole text, copied without opening the app. Both need the phone
+        // unlocked, like the code on the lock screen.
+        fun copyAction(value: String, whole: Boolean, label: String, offset: Int): NotificationCompat.Action {
             val copyData = Intent(context, CopyCodeReceiver::class.java)
             copyData.action = CopyCodeReceiver.ACTION_COPY_CODE
             copyData.setPackage(context.packageName)
-            copyData.putExtra(CopyCodeReceiver.EXTRA_CODE, code)
+            copyData.putExtra(CopyCodeReceiver.EXTRA_CODE, value)
+            copyData.putExtra(CopyCodeReceiver.EXTRA_WHOLE_MESSAGE, whole)
             copyData.putExtra(CopyCodeReceiver.EXTRA_ADDRESS, from)
             copyData.putExtra(CopyCodeReceiver.EXTRA_NOTIF_ID, notifId)
             convoId?.let { copyData.putExtra(CopyCodeReceiver.EXTRA_CONVERSATION_ID, it) }
             val copyIntent = PendingIntent.getBroadcast(
-                context, reqCode + 3000,
+                context, reqCode + offset,
                 copyData,
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             )
-            NotificationCompat.Action.Builder(
-                0, context.getString(R.string.notif_action_copy_code, code), copyIntent
-            ).setAuthenticationRequired(true).build()
+            return NotificationCompat.Action.Builder(0, label, copyIntent)
+                .setAuthenticationRequired(true).build()
         }
+        val copyCodeAction = if (privacyMode) null else OtpNotificationPolicy.codeOf(text)?.let { code ->
+            copyAction(code, whole = false, label = context.getString(R.string.notif_action_copy_code, code), offset = 3000)
+        }
+        val copyMessageAction = if (privacyMode || body.isBlank()) null else
+            copyAction(body, whole = true, label = context.getString(R.string.notif_action_copy), offset = 4000)
 
         val actionSettings = app.repository.settings
         if (copyCodeAction != null) builder.addAction(copyCodeAction)
+        if (copyMessageAction != null) builder.addAction(copyMessageAction)
         if (actionSettings.notifActionReply && replyAction != null) builder.addAction(replyAction)
         if (actionSettings.notifActionMarkRead) builder.addAction(markReadAction)
         if (actionSettings.notifActionDelete) builder.addAction(deleteAction)

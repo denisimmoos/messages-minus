@@ -22,14 +22,34 @@ object OtpNotificationPolicy {
         body.isNotBlank() && OtpDetector.findRanges(body).isNotEmpty()
 
     /**
-     * The code a Copy button on the notification puts on the clipboard: the
-     * first one [OtpDetector] finds, without the space or dash that groups it
-     * ("482 913" copies as "482913"), or null when the text has none.
+     * The code the OTP button on the notification puts on the clipboard, or
+     * null when the text has none. [OtpDetector]'s code wins when it finds one;
+     * otherwise any 4 to 8 digit number counts (issue #2: a test text "1234
+     * and 123456" offered nothing). The space or dash that groups a code is
+     * dropped ("482 913" copies as "482913").
      */
     fun codeOf(body: String): String? {
         if (body.isBlank()) return null
-        val range = OtpDetector.findRanges(body).minByOrNull { it.first } ?: return null
-        return body.substring(range).filter { it.isLetterOrDigit() }.takeIf { it.isNotEmpty() }
+        OtpDetector.findRanges(body).minByOrNull { it.first }?.let { range ->
+            body.substring(range).filter { it.isLetterOrDigit() }.takeIf { it.isNotEmpty() }?.let { return it }
+        }
+        return LOOSE_NUMBER.findAll(body).firstOrNull { m -> isCodeLike(body, m) }
+            ?.value?.filter { it.isDigit() }
+    }
+
+    /** A standalone number of 4 to 8 digits, or 3+3 / 4+4 grouped by a space or dash. */
+    private val LOOSE_NUMBER = Regex("""(?<![\d.,+/:])(\d{3}[ -]\d{3}|\d{4}[ -]\d{4}|\d{4,8})(?![\d.,/:]\d|\d)""")
+    private val YEAR = Regex("""(19|20)\d{2}""")
+    private val CURRENCY_BEFORE = Regex("""(?i)(chf|fr\.|eur|usd|inr|rs\.?|[€$£₹])\s*$""")
+    private val CURRENCY_AFTER = Regex("""(?i)^\s*(chf|fr\.|eur|usd|[€$£₹])""")
+
+    /** Not a year, and not an amount with a currency on either side. */
+    private fun isCodeLike(body: String, m: MatchResult): Boolean {
+        val digits = m.value.filter { it.isDigit() }
+        if (digits.length == 4 && YEAR.matches(digits)) return false
+        val before = body.substring(maxOf(0, m.range.first - 5), m.range.first)
+        val after = body.substring(m.range.last + 1, minOf(body.length, m.range.last + 6))
+        return !CURRENCY_BEFORE.containsMatchIn(before) && !CURRENCY_AFTER.containsMatchIn(after)
     }
 
     /**

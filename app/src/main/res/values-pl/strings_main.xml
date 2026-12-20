@@ -100,7 +100,9 @@
     <string name="convo_deleted_count">Usunięto %1$d rozmów</string>
     <string name="convo_archived_count">Zarchiwizowano %1$d rozmów</string>
     <string name="conversations_select">Zaznacz czaty</string>
-    <string name="notif_action_copy_code">Kopiuj %1$s</string>
+    <string name="notif_action_copy_code">OTP %1$s</string>
     <string name="notif_code_copied">Kod skopiowany</string>
     <string name="notif_code_label">Kod</string>
+    <string name="notif_action_copy">Kopiuj</string>
+    <string name="notif_message_copied">Wiadomość skopiowana</string>
 </resources>

@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** Issue #1: a notification with a one-time code offers to copy it directly. */
+/** Issues #1 and #2: OTP and Copy buttons under the message in the pop-up. */
 class CopyCodeActionTest {
 
     @Test
@@ -17,6 +17,23 @@ class CopyCodeActionTest {
     @Test
     fun groupedCodeCopiesWithoutTheSpace() {
         assertEquals("482913", OtpNotificationPolicy.codeOf("Your OTP: 482 913"))
+    }
+
+    @Test
+    fun anyFourToEightDigitNumberCountsWithoutKeywords() {
+        assertEquals("1234", OtpNotificationPolicy.codeOf("1234 and 123456"))
+        assertEquals("123456", OtpNotificationPolicy.codeOf("here: 123456"))
+        assertEquals("482913", OtpNotificationPolicy.codeOf("try 482-913 please"))
+    }
+
+    @Test
+    fun yearsAmountsAndShortNumbersAreNotCodes() {
+        assertNull(OtpNotificationPolicy.codeOf("Happy 2026!"))
+        assertNull(OtpNotificationPolicy.codeOf("You paid CHF 1250 today"))
+        assertNull(OtpNotificationPolicy.codeOf("That is 1250 CHF"))
+        assertNull(OtpNotificationPolicy.codeOf("Total €3400"))
+        assertNull(OtpNotificationPolicy.codeOf("Room 123"))
+        assertNull(OtpNotificationPolicy.codeOf("Pay 12.50 or 1,250.00"))
     }
 
     @Test
@@ -34,7 +51,10 @@ class CopyCodeActionTest {
         assertTrue(src.contains("R.string.notif_action_copy_code, code"))
         assertTrue(src.contains(".setAuthenticationRequired(true)"))
         val copyAt = src.indexOf("builder.addAction(copyCodeAction)")
-        assertTrue(copyAt in 0 until src.indexOf("builder.addAction(replyAction)"))
+        val wholeAt = src.indexOf("builder.addAction(copyMessageAction)")
+        assertTrue(copyAt in 0 until wholeAt)
+        assertTrue(wholeAt < src.indexOf("builder.addAction(replyAction)"))
+        assertTrue(src.contains("copyAction(body, whole = true, label = context.getString(R.string.notif_action_copy)"))
     }
 
     @Test
@@ -42,6 +62,7 @@ class CopyCodeActionTest {
         val src = read("src/main/java/com/redpantyhose/messages_minus/sms/CopyCodeReceiver.kt")
         assertTrue(src.contains("SensitiveClipboard.copySensitive"))
         assertTrue(src.contains("R.string.notif_code_copied"))
+        assertTrue(src.contains("R.string.notif_message_copied"))
         assertTrue(src.contains("markReadSuspend"))
         val manifest = read("src/main/AndroidManifest.xml")
         val entry = manifest.substringAfter("android:name=\".sms.CopyCodeReceiver\"").substringBefore("</receiver>")

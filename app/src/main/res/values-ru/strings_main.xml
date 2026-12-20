@@ -100,7 +100,9 @@
     <string name="convo_deleted_count">%1$d переписок удалено</string>
     <string name="convo_archived_count">%1$d переписок заархивировано</string>
     <string name="conversations_select">Выбрать чаты</string>
-    <string name="notif_action_copy_code">Копировать %1$s</string>
+    <string name="notif_action_copy_code">OTP %1$s</string>
     <string name="notif_code_copied">Код скопирован</string>
     <string name="notif_code_label">Код</string>
+    <string name="notif_action_copy">Копировать</string>
+    <string name="notif_message_copied">Сообщение скопировано</string>
 </resources>

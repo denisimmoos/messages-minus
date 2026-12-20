@@ -15,9 +15,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 /**
- * The Copy button on a notification whose text holds a one-time code: puts
- * the code on the clipboard (marked sensitive, so the clipboard preview does
- * not show it), says so, marks the chat read and closes the notification.
+ * The OTP and Copy buttons on a message notification: put the code, or the
+ * whole text, on the clipboard (marked sensitive, so the clipboard preview
+ * does not show it), say so, mark the chat read and close the notification.
  */
 class CopyCodeReceiver : BroadcastReceiver() {
 
@@ -27,7 +27,13 @@ class CopyCodeReceiver : BroadcastReceiver() {
         val notifId = intent.getIntExtra(EXTRA_NOTIF_ID, address?.hashCode() ?: 0)
 
         SensitiveClipboard.copySensitive(context, context.getString(R.string.notif_code_label), code)
-        Toast.makeText(context, R.string.notif_code_copied, Toast.LENGTH_SHORT).show()
+
+        val whole = intent.getBooleanExtra(EXTRA_WHOLE_MESSAGE, false)
+        Toast.makeText(
+            context,
+            if (whole) R.string.notif_message_copied else R.string.notif_code_copied,
+            Toast.LENGTH_SHORT
+        ).show()
         NotificationManagerCompat.from(context).cancel(notifId)
 
         val pendingResult = goAsync()
@@ -49,7 +55,9 @@ class CopyCodeReceiver : BroadcastReceiver() {
 
     companion object {
         const val ACTION_COPY_CODE = "com.redpantyhose.messages_minus.COPY_CODE"
+        /** The text to copy: the code, or the whole message with [EXTRA_WHOLE_MESSAGE]. */
         const val EXTRA_CODE = "code"
+        const val EXTRA_WHOLE_MESSAGE = "whole_message"
         const val EXTRA_ADDRESS = "address"
         const val EXTRA_NOTIF_ID = "notif_id"
         const val EXTRA_CONVERSATION_ID = com.redpantyhose.messages_minus.data.NotificationActionExtras.EXTRA_CONVERSATION_ID
