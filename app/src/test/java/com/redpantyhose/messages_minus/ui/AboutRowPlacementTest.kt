@@ -93,12 +93,12 @@ class AboutRowPlacementTest {
     }
 
     @Test
-    fun sharePassesBothDownloadLinksInTemplateOrder() {
+    fun sharePassesTheReleaseLink() {
         val screen = source("ui/AboutScreen.kt")
         assertTrue(
-            "the template's %1\$s is the release and %2\$s the F-Droid listing",
+            "the template's only link is the GitHub release",
             Regex(
-                """R\.string\.about_share_text,\s*AboutLinks\.releaseUrl\(versionName\),\s*AboutLinks\.FDROID_URL"""
+                """R\.string\.about_share_text,\s*AboutLinks\.releaseUrl\(versionName\)\s*\)"""
             ).containsMatchIn(screen)
         )
     }

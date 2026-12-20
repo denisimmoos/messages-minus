@@ -12,7 +12,7 @@
     <string name="about_open_with_diagnostics">باز کردن همراه با اطلاعات عیب‌یابی</string>
     <string name="about_open_without">باز کردن بدون آن</string>
     <string name="about_share_subtitle">این برنامه را به دوستی معرفی کنید.</string>
-    <string name="about_share_text">پیام‌ها را ببینید — یک برنامه پیامک رایگان و آفلاین، بدون تبلیغ، بدون حساب کاربری و بدون ردیابی.\n\nدانلود: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_text">Messages⁻ را ببینید — یک برنامه پیامک رایگان و آفلاین، بدون تبلیغ، بدون حساب کاربری و بدون ردیابی.\n\nدانلود: %1$s</string>
     <string name="about_share_title">اشتراک‌گذاری پیام‌ها</string>
     <string name="about_star_subtitle">برنامه را دوست دارید؟ به آن ستاره بدهید؛ به دیگران کمک می‌کند آن را پیدا کنند.</string>
     <string name="about_star_title">ستاره دادن در GitHub</string>

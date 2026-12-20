@@ -67,7 +67,6 @@ internal object AboutLinks {
     const val REPO_URL = "https://github.com/denisimmoos/messages-minus"
     /** The developer chip opens this, so the credit is also a way to reach them. */
     const val PROFILE_URL = "https://github.com/denisimmoos"
-    const val FDROID_URL = "https://f-droid.org/packages/com.redpantyhose.messages_minus/"
     const val DEVELOPER = "denisimmoos"
 
     /** A version with a dash (0.9.0-beta) is a pre-release from development;
@@ -207,8 +206,7 @@ private fun openAboutUrl(context: Context, url: String) {
 private fun shareApp(context: Context, chooserTitle: String, text: String) {
     android.util.Log.d(
         "AboutAction",
-        "share len=${text.length} release=${text.contains(AboutLinks.REPO_URL)} " +
-            "fdroid=${text.contains(AboutLinks.FDROID_URL)}"
+        "share len=${text.length} release=${text.contains(AboutLinks.REPO_URL)}"
     )
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
     try {
@@ -247,8 +245,7 @@ internal fun AboutScreen(
 
     val shareIntro = stringResource(
         R.string.about_share_text,
-        AboutLinks.releaseUrl(versionName),
-        AboutLinks.FDROID_URL
+        AboutLinks.releaseUrl(versionName)
     )
     val chooserTitle = stringResource(R.string.about_share_title)
     val issueTitle = AboutLinks.issueTitle(versionName)

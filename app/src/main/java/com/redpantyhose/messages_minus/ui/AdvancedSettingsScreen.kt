@@ -79,6 +79,7 @@ onOpenAccessibility: () -> Unit = {},
     BackHandler(enabled = !searching, onBack = onBack)
 
     val context = LocalContext.current
+    val devTools = remember(context) { DevTools.shown(context) }
     val revision by vm.settings.revision.collectAsStateWithLifecycle()
     var hideLinks by remember(revision) { mutableStateOf(vm.settings.hideLinks) }
     var highlightLinks by remember(revision) { mutableStateOf(vm.settings.highlightLinks) }
@@ -106,6 +107,8 @@ onOpenAccessibility: () -> Unit = {},
                     option.route == SettingsSearch.Route.INBOX &&
                         option.rowRes == R.string.settings_delay_secs_title ->
                         vm.settings.delayedSendingEnabled
+                    option.route == SettingsSearch.Route.ADVANCED &&
+                        option.rowRes in DevTools.ROWS -> devTools
                     else -> true
                 }
                 visible && SettingsSearch.matches(
@@ -261,24 +264,26 @@ onOpenAccessibility: () -> Unit = {},
                 onClick = onOpenAutoDelete
                 )
                 SettingsRow(
-                position = RowPosition.MIDDLE,
+                position = if (devTools) RowPosition.MIDDLE else RowPosition.LAST,
                 title = stringResource(R.string.mms_check_title),
                 onClick = onOpenMmsCheck
                 )
-                SettingsRow(
-                position = RowPosition.MIDDLE,
-                title = stringResource(R.string.transfer_log_title),
-                subtitle = transferLogSubtitle(vm),
-                onClick = {
-                    vm.refreshTransferLog()
-                    onOpenTransferLog()
+                if (devTools) {
+                    SettingsRow(
+                        position = RowPosition.MIDDLE,
+                        title = stringResource(R.string.transfer_log_title),
+                        subtitle = transferLogSubtitle(vm),
+                        onClick = {
+                            vm.refreshTransferLog()
+                            onOpenTransferLog()
+                        }
+                    )
+                    SettingsRow(
+                        position = RowPosition.LAST,
+                        title = stringResource(R.string.diagnostics_title),
+                        onClick = { vm.diagnosticsReport { diagReport = it } }
+                    )
                 }
-                )
-                SettingsRow(
-                position = RowPosition.LAST,
-                title = stringResource(R.string.diagnostics_title),
-                onClick = { vm.diagnosticsReport { diagReport = it } }
-                )
             }
             Spacer(Modifier.height(SettingsLayout.GROUP_GAP))
         }

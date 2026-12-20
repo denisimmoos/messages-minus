@@ -12,7 +12,7 @@
     <string name="about_open_with_diagnostics">附診斷資訊開啟</string>
     <string name="about_open_without">不附診斷開啟</string>
     <string name="about_share_subtitle">把這個應用程式推薦給朋友。</string>
-    <string name="about_share_text">來看看 Messages⁻ —— 免費離線簡訊應用程式，無廣告、無帳號、無追蹤。\n\n下載：%1$s\nF-Droid：%2$s</string>
+    <string name="about_share_text">來看看 Messages⁻ —— 免費離線簡訊應用程式，無廣告、無帳號、無追蹤。\n\n下載：%1$s</string>
     <string name="about_share_title">分享 Messages⁻</string>
     <string name="about_star_subtitle">喜歡這個應用程式？給它一個星號，幫助其他人找到它。</string>
     <string name="about_star_title">在 GitHub 上加星號</string>

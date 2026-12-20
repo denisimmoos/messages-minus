@@ -12,7 +12,7 @@
     <string name="about_open_with_diagnostics">Open with diagnostics</string>
     <string name="about_open_without">Open without</string>
     <string name="about_share_subtitle">Tell a friend about this app.</string>
-    <string name="about_share_text">Check out Messages⁻ — a free, offline SMS app with no ads, no account and no tracking.\n\nDownload: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_text">Check out Messages⁻ — a free, offline SMS app with no ads, no account and no tracking.\n\nDownload: %1$s</string>
     <string name="about_share_title">Share Messages⁻</string>
     <string name="about_star_subtitle">Like the app? Give it a star, it helps others find it.</string>
     <string name="about_star_title">Star on GitHub</string>

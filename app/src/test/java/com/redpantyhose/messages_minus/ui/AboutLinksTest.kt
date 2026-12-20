@@ -1,6 +1,7 @@
 package com.redpantyhose.messages_minus.ui
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -168,14 +169,10 @@ class AboutLinksTest {
             "https://github.com/denisimmoos/messages-minus/releases",
             AboutLinks.releaseUrl("0.9.0-beta")
         )
-        assertEquals(
-            "https://f-droid.org/packages/com.redpantyhose.messages_minus/",
-            AboutLinks.FDROID_URL
-        )
     }
 
     @Test
-    fun theShareTemplateTakesBothDownloadLinks() {
+    fun theShareTemplateTakesOnlyTheGitHubLink() {
         val res = generateSequence(File("").absoluteFile) { it.parentFile }
             .map { File(it, "app/src/main/res/values/strings_settings.xml") }
             .first { it.isFile }
@@ -184,7 +181,7 @@ class AboutLinksTest {
             .find(res)?.groupValues?.get(1)
         require(entry != null) { "about_share_text is missing" }
         assertTrue("the release link needs a slot: $entry", entry.contains("%1\$s"))
-        assertTrue("the F-Droid link needs its own slot: $entry", entry.contains("%2\$s"))
+        assertFalse("Messages⁻ is not on F-Droid: $entry", entry.contains("F-Droid") || entry.contains("%2\$s"))
     }
 
     @Test

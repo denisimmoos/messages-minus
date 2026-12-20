@@ -12,7 +12,7 @@
     <string name="about_open_with_diagnostics">附诊断信息打开</string>
     <string name="about_open_without">不附诊断打开</string>
     <string name="about_share_subtitle">把这款应用推荐给朋友。</string>
-    <string name="about_share_text">来看看 Messages⁻ —— 免费离线短信应用，无广告、无账户、无追踪。\n\n下载：%1$s\nF-Droid：%2$s</string>
+    <string name="about_share_text">来看看 Messages⁻ —— 免费离线短信应用，无广告、无账户、无追踪。\n\n下载：%1$s</string>
     <string name="about_share_title">分享 Messages⁻</string>
     <string name="about_star_subtitle">喜欢这个应用？给它加个星标，帮助更多人找到它。</string>
     <string name="about_star_title">在 GitHub 上加星标</string>

@@ -12,7 +12,7 @@
     <string name="about_open_with_diagnostics">Abrir com diagnósticos</string>
     <string name="about_open_without">Abrir sem</string>
     <string name="about_share_subtitle">Conte para um amigo sobre este app.</string>
-    <string name="about_share_text">Conheça o Messages⁻: um app de SMS gratuito e offline, sem anúncios, sem conta e sem rastreamento.\n\nBaixar: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_text">Conheça o Messages⁻: um app de SMS gratuito e offline, sem anúncios, sem conta e sem rastreamento.\n\nBaixar: %1$s</string>
     <string name="about_share_title">Compartilhar o Messages⁻</string>
     <string name="about_star_subtitle">Gostou do app? Dê uma estrela, isso ajuda outras pessoas a encontrá-lo.</string>
     <string name="about_star_title">Dar uma estrela no GitHub</string>

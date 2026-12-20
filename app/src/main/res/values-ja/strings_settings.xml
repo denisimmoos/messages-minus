@@ -12,7 +12,7 @@
     <string name="about_open_with_diagnostics">診断情報付きで開く</string>
     <string name="about_open_without">付けずに開く</string>
     <string name="about_share_subtitle">このアプリを友だちに教える。</string>
-    <string name="about_share_text">Messages⁻ をチェック — 広告なし、アカウント不要、追跡なしの無料オフラインSMSアプリ。\n\nダウンロード: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_text">Messages⁻ をチェック — 広告なし、アカウント不要、追跡なしの無料オフラインSMSアプリ。\n\nダウンロード: %1$s</string>
     <string name="about_share_title">Messages⁻を共有</string>
     <string name="about_star_subtitle">気に入ったらスターをお願いします。他の人が見つけやすくなります。</string>
     <string name="about_star_title">GitHubでスターを付ける</string>

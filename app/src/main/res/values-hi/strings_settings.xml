@@ -12,7 +12,7 @@
     <string name="about_open_with_diagnostics">डायग्नोस्टिक्स के साथ खोलें</string>
     <string name="about_open_without">बिना खोलें</string>
     <string name="about_share_subtitle">किसी दोस्त को इस ऐप के बारे में बताएँ।</string>
-    <string name="about_share_text">Messages⁻ देखें — एक मुफ़्त ऑफ़लाइन SMS ऐप, बिना विज्ञापन, बिना खाते और बिना ट्रैकिंग के।\n\nडाउनलोड: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_text">Messages⁻ देखें — एक मुफ़्त ऑफ़लाइन SMS ऐप, बिना विज्ञापन, बिना खाते और बिना ट्रैकिंग के।\n\nडाउनलोड: %1$s</string>
     <string name="about_share_title">Messages⁻ साझा करें</string>
     <string name="about_star_subtitle">ऐप पसंद आया? इसे स्टार दें — इससे दूसरों को इसे ढूँढने में मदद मिलती है।</string>
     <string name="about_star_title">GitHub पर स्टार दें</string>

@@ -12,7 +12,7 @@
     <string name="about_open_with_diagnostics">Mit Diagnose öffnen</string>
     <string name="about_open_without">Ohne öffnen</string>
     <string name="about_share_subtitle">Erzähl einem Freund von dieser App.</string>
-    <string name="about_share_text">Schau dir Messages⁻ an — eine freie Offline-SMS-App ohne Werbung, ohne Konto und ohne Tracking.\n\nDownload: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_text">Schau dir Messages⁻ an — eine freie Offline-SMS-App ohne Werbung, ohne Konto und ohne Tracking.\n\nDownload: %1$s</string>
     <string name="about_share_title">Messages⁻ teilen</string>
     <string name="about_star_subtitle">Gefällt mir die App? Gib ihr einen Stern, es hilft anderen, sie zu finden.</string>
     <string name="about_star_title">Auf GitHub mit Stern markieren</string>
