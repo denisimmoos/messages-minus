@@ -53,8 +53,8 @@ android {
         applicationId = "com.redpantyhose.messages_minus"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1010030
-        versionName = "1.1.0-beta"
+        versionCode = 90030
+        versionName = "0.9.0-beta"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
