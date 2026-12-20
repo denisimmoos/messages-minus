@@ -45,6 +45,18 @@ object SenderCleanupPolicy {
      *  member, so only more than one member makes a group. */
     fun offeredFor(members: List<String>): Boolean = members.size <= 1
 
+    /**
+     * A chat whose rule has cleaned up everything (or whose last message the
+     * user deleted) is hidden from the list instead of going to Trash. It
+     * stays the same chat, so the sender's next message lands in it and the
+     * rule keeps working. `c` is the conversations row; an empty chat has
+     * timestamp 0 (see the snippet refresh).
+     */
+    const val HIDDEN_WHILE_EMPTY_SQL =
+        "(c.timestamp=0 AND COALESCE(c.draft,'')='' " +
+            "AND c.id IN (SELECT conversation_id FROM sender_cleanup) " +
+            "AND c.id NOT IN (SELECT conversation_id FROM scheduled_messages))"
+
     const val DEFAULT_MINUTES = 15
     const val DEFAULT_KEEP = 15
     const val MAX_DAYS = 365

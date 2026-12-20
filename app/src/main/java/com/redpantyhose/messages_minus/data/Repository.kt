@@ -197,7 +197,8 @@ class Repository(private val context: Context) {
                $MEMBERS_SQL
                FROM conversations c
                LEFT JOIN participants p ON p.normalized_destination = c.address
-               WHERE c.deleted_at=0 ORDER BY c.pinned DESC, c.timestamp DESC""",
+               WHERE c.deleted_at=0 AND NOT ${SenderCleanupPolicy.HIDDEN_WHILE_EMPTY_SQL}
+               ORDER BY c.pinned DESC, c.timestamp DESC""",
             null
         ).use { c ->
             while (c.moveToNext()) {
@@ -661,6 +662,7 @@ class Repository(private val context: Context) {
             }
             convoId = db.writableDatabase.insert("conversations", null, cv)
             upsertParticipant(db.writableDatabase, target, subId)
+            if (convoId > 0) inheritSenderCleanupRule(convoId, target)
             // Every conversation needs its own address as a recipient, or adding
             // a second person would build a group that drops the original.
             if (convoId > 0) {
@@ -1767,6 +1769,10 @@ class Repository(private val context: Context) {
                 liveness.remaining, liveness.pending, liveness.draft, liveness.recipients
             )
         ) return
+        // A chat with a cleanup rule is hidden while empty, not trashed:
+        // trashing it would start a fresh chat, without the rule, on the
+        // sender's next message.
+        if (hasSenderCleanupRuleBlocking(conversationId)) return
         db.writableDatabase.execSQL(
             "UPDATE conversations SET deleted_at=?,deleted_reason=? WHERE id=?",
             arrayOf(System.currentTimeMillis().toString(), TrashReason.MANUAL, conversationId.toString())
@@ -1884,6 +1890,28 @@ class Repository(private val context: Context) {
         hasSenderCleanupRules = null
         notifyChanged()
         applySenderCleanupBlocking()
+    }
+
+    private fun hasSenderCleanupRuleBlocking(conversationId: Long): Boolean =
+        db.readableDatabase.rawQuery(
+            "SELECT 1 FROM sender_cleanup WHERE conversation_id=?", arrayOf(conversationId.toString())
+        ).use { it.moveToFirst() }
+
+    /**
+     * A new chat with a sender whose old chat sits in Trash takes over that
+     * chat's cleanup rule, so the rule outlives a chat that was trashed
+     * (before rule chats were hidden instead, or by hand).
+     */
+    private fun inheritSenderCleanupRule(conversationId: Long, address: String) {
+        db.writableDatabase.execSQL(
+            """INSERT OR IGNORE INTO sender_cleanup(conversation_id,mode,minutes,keep_count,destination)
+               SELECT ?,s.mode,s.minutes,s.keep_count,s.destination
+               FROM sender_cleanup s JOIN conversations c ON c.id=s.conversation_id
+               WHERE c.address=? AND c.id<>?
+               ORDER BY c.deleted_at ASC, c.id DESC LIMIT 1""",
+            arrayOf<Any?>(conversationId, address, conversationId)
+        )
+        hasSenderCleanupRules = null
     }
 
     fun applySenderCleanup(now: Long = System.currentTimeMillis()) = runOnIo {
@@ -4366,7 +4394,8 @@ class Repository(private val context: Context) {
             "DELETE FROM conversations WHERE deleted_at=0 AND id NOT IN " +
                 "(SELECT DISTINCT conversation_id FROM messages) AND id NOT IN " +
                 "(SELECT conversation_id FROM conversation_recipients " +
-                " GROUP BY conversation_id HAVING count(*)>1)"
+                " GROUP BY conversation_id HAVING count(*)>1) AND id NOT IN " +
+                "(SELECT conversation_id FROM sender_cleanup)"
         )
     }
 
