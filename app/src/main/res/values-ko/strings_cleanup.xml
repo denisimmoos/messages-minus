@@ -9,7 +9,9 @@
     <string name="cleanup_days">일</string>
     <string name="cleanup_minutes">분</string>
     <string name="cleanup_max_days">최대 365일</string>
-    <string name="cleanup_keep_last">최근 메시지만 보관</string>
+    <string name="cleanup_keep_last_archive">최근 메시지만 남기고 나머지는 보관</string>
+    <string name="cleanup_keep_last_trash">최근 메시지만 남기고 나머지는 휴지통으로</string>
+    <string name="cleanup_keep_last_delete">최근 메시지만 남기고 나머지는 삭제</string>
     <string name="cleanup_messages">메시지 수</string>
     <string name="cleanup_destination">정리된 메시지 이동 위치</string>
     <string name="cleanup_dest_archive">보관함</string>
@@ -22,7 +24,9 @@
     <string name="cleanup_summary_after_archive">%1$s 후 보관</string>
     <string name="cleanup_summary_after_trash">%1$s 후 휴지통으로</string>
     <string name="cleanup_summary_after_delete">%1$s 후 삭제</string>
-    <string name="cleanup_summary_keep">최근 %1$d개 보관</string>
+    <string name="cleanup_summary_keep_archive">최근 %1$d개 보관, 나머지 보관함으로</string>
+    <string name="cleanup_summary_keep_trash">최근 %1$d개 보관, 나머지 휴지통으로</string>
+    <string name="cleanup_summary_keep_delete">최근 %1$d개 보관, 나머지 삭제</string>
     <string name="cleanup_unit_days">%1$d일</string>
     <string name="cleanup_unit_minutes">%1$d분</string>
     <string name="archive_tab_chats">채팅</string>

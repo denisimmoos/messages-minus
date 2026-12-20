@@ -9,7 +9,9 @@
     <string name="cleanup_days">天</string>
     <string name="cleanup_minutes">分钟</string>
     <string name="cleanup_max_days">最多 365 天</string>
-    <string name="cleanup_keep_last">仅保留最近的信息</string>
+    <string name="cleanup_keep_last_archive">保留最新消息，其余归档</string>
+    <string name="cleanup_keep_last_trash">保留最新消息，其余移到回收站</string>
+    <string name="cleanup_keep_last_delete">保留最新消息，其余删除</string>
     <string name="cleanup_messages">信息数</string>
     <string name="cleanup_destination">清理的消息移至</string>
     <string name="cleanup_dest_archive">归档</string>
@@ -22,7 +24,9 @@
     <string name="cleanup_summary_after_archive">%1$s后归档</string>
     <string name="cleanup_summary_after_trash">%1$s后移到回收站</string>
     <string name="cleanup_summary_after_delete">%1$s后删除</string>
-    <string name="cleanup_summary_keep">保留最近 %1$d 条</string>
+    <string name="cleanup_summary_keep_archive">保留最新 %1$d 条，其余归档</string>
+    <string name="cleanup_summary_keep_trash">保留最新 %1$d 条，其余移到回收站</string>
+    <string name="cleanup_summary_keep_delete">保留最新 %1$d 条，其余删除</string>
     <string name="cleanup_unit_days">%1$d 天</string>
     <string name="cleanup_unit_minutes">%1$d 分钟</string>
     <string name="archive_tab_chats">聊天</string>

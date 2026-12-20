@@ -9,7 +9,9 @@
     <string name="cleanup_days">दिन</string>
     <string name="cleanup_minutes">मिनट</string>
     <string name="cleanup_max_days">अधिकतम 365 दिन</string>
-    <string name="cleanup_keep_last">सिर्फ़ आख़िरी संदेश रखें</string>
+    <string name="cleanup_keep_last_archive">आख़िरी संदेश रखें, बाक़ी संग्रहित करें</string>
+    <string name="cleanup_keep_last_trash">आख़िरी संदेश रखें, बाक़ी ट्रैश में डालें</string>
+    <string name="cleanup_keep_last_delete">आख़िरी संदेश रखें, बाक़ी हटाएं</string>
     <string name="cleanup_messages">संदेश</string>
     <string name="cleanup_destination">साफ़ किए गए संदेश यहाँ जाते हैं</string>
     <string name="cleanup_dest_archive">संग्रह</string>
@@ -22,7 +24,9 @@
     <string name="cleanup_summary_after_archive">%1$s बाद संग्रहित करें</string>
     <string name="cleanup_summary_after_trash">%1$s बाद ट्रैश में ले जाएं</string>
     <string name="cleanup_summary_after_delete">%1$s बाद हटाएं</string>
-    <string name="cleanup_summary_keep">आख़िरी %1$d रखें</string>
+    <string name="cleanup_summary_keep_archive">आख़िरी %1$d रखें, बाक़ी संग्रहित</string>
+    <string name="cleanup_summary_keep_trash">आख़िरी %1$d रखें, बाक़ी ट्रैश में</string>
+    <string name="cleanup_summary_keep_delete">आख़िरी %1$d रखें, बाक़ी हटाएं</string>
     <string name="cleanup_unit_days">%1$d दिन</string>
     <string name="cleanup_unit_minutes">%1$d मिनट</string>
     <string name="archive_tab_chats">चैट</string>

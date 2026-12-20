@@ -172,4 +172,27 @@ class SenderCleanupPolicyTest {
             assertTrue(path, text.contains("SenderCleanupPolicy.offeredFor(sheetConvo.members)"))
         }
     }
+
+    @Test
+    fun keepLastHandsEveryOlderMessageToTheChosenDestination() {
+        val messages = (1L..8L).map { CleanupCandidate(it, it * 1000) }
+        for (d in CleanupDestination.entries) {
+            val rule = SenderCleanupRule(SenderCleanupMode.KEEP_LAST, keepCount = 3, destination = d)
+            assertEquals(listOf(5L, 4L, 3L, 2L, 1L), SenderCleanupPolicy.toClean(rule, messages, now = 0L))
+        }
+        val repo = File(System.getProperty("user.dir")).let { if (File(it, "src").exists()) it else File(it, "app") }
+            .resolve("src/main/java/com/redpantyhose/messages_minus/data/Repository.kt").readText()
+        assertTrue(repo.contains("CleanupDestination.ARCHIVE -> trashMessagesBlocking(doomed, now, archived = true)"))
+        assertTrue(repo.contains("CleanupDestination.TRASH -> trashMessagesBlocking(doomed, now, archived = false)"))
+        assertTrue(repo.contains("CleanupDestination.DELETE -> deleteMessagesForeverBlocking(doomed)"))
+    }
+
+    @Test
+    fun thePassCountsMembersTheWayTheSheetDoes() {
+        // The sheet offers the rule when memberList() (blank addresses dropped)
+        // has at most one entry; the pass must not skip that same chat.
+        val repo = File(System.getProperty("user.dir")).let { if (File(it, "src").exists()) it else File(it, "app") }
+            .resolve("src/main/java/com/redpantyhose/messages_minus/data/Repository.kt").readText()
+        assertTrue(repo.contains("WHERE r.conversation_id=s.conversation_id AND TRIM(r.address)<>'')<=1"))
+    }
 }

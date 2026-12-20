@@ -1827,7 +1827,7 @@ class Repository(private val context: Context) {
                FROM sender_cleanup s JOIN conversations c ON c.id=s.conversation_id
                WHERE c.deleted_at=0
                  AND (SELECT COUNT(*) FROM conversation_recipients r
-                      WHERE r.conversation_id=s.conversation_id)<=1""",
+                      WHERE r.conversation_id=s.conversation_id AND TRIM(r.address)<>'')<=1""",
             null
         ).use { c ->
             while (c.moveToNext()) {

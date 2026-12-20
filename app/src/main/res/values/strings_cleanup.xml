@@ -9,7 +9,9 @@
     <string name="cleanup_days">Days</string>
     <string name="cleanup_minutes">Minutes</string>
     <string name="cleanup_max_days">max 365 days</string>
-    <string name="cleanup_keep_last">Keep only the last messages</string>
+    <string name="cleanup_keep_last_archive">Keep the last messages, archive the rest</string>
+    <string name="cleanup_keep_last_trash">Keep the last messages, move the rest to Trash</string>
+    <string name="cleanup_keep_last_delete">Keep the last messages, delete the rest</string>
     <string name="cleanup_messages">Messages</string>
     <string name="cleanup_destination">Cleaned messages go to</string>
     <string name="cleanup_dest_archive">Archive</string>
@@ -22,7 +24,9 @@
     <string name="cleanup_summary_after_archive">Archive after %1$s</string>
     <string name="cleanup_summary_after_trash">To Trash after %1$s</string>
     <string name="cleanup_summary_after_delete">Delete after %1$s</string>
-    <string name="cleanup_summary_keep">Keep last %1$d</string>
+    <string name="cleanup_summary_keep_archive">Keep last %1$d, archive the rest</string>
+    <string name="cleanup_summary_keep_trash">Keep last %1$d, the rest to Trash</string>
+    <string name="cleanup_summary_keep_delete">Keep last %1$d, delete the rest</string>
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
     <string name="archive_tab_chats">Chats</string>

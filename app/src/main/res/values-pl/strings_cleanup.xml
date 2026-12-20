@@ -9,7 +9,9 @@
     <string name="cleanup_days">Dni</string>
     <string name="cleanup_minutes">Minuty</string>
     <string name="cleanup_max_days">maks. 365 dni</string>
-    <string name="cleanup_keep_last">Zachowaj tylko ostatnie wiadomości</string>
+    <string name="cleanup_keep_last_archive">Zachowaj ostatnie wiadomości, resztę archiwizuj</string>
+    <string name="cleanup_keep_last_trash">Zachowaj ostatnie wiadomości, resztę przenieś do kosza</string>
+    <string name="cleanup_keep_last_delete">Zachowaj ostatnie wiadomości, resztę usuń</string>
     <string name="cleanup_messages">Wiadomości</string>
     <string name="cleanup_destination">Wyczyszczone wiadomości trafiają do</string>
     <string name="cleanup_dest_archive">Archiwum</string>
@@ -22,7 +24,9 @@
     <string name="cleanup_summary_after_archive">Archiwizuj po %1$s</string>
     <string name="cleanup_summary_after_trash">Do kosza po %1$s</string>
     <string name="cleanup_summary_after_delete">Usuń po %1$s</string>
-    <string name="cleanup_summary_keep">Zachowaj ostatnie %1$d</string>
+    <string name="cleanup_summary_keep_archive">Zachowaj ostatnie %1$d, resztę archiwizuj</string>
+    <string name="cleanup_summary_keep_trash">Zachowaj ostatnie %1$d, resztę do kosza</string>
+    <string name="cleanup_summary_keep_delete">Zachowaj ostatnie %1$d, resztę usuń</string>
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
     <string name="archive_tab_chats">Czaty</string>

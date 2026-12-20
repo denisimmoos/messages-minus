@@ -9,7 +9,9 @@
     <string name="cleanup_days">روز</string>
     <string name="cleanup_minutes">دقیقه</string>
     <string name="cleanup_max_days">حداکثر ۳۶۵ روز</string>
-    <string name="cleanup_keep_last">فقط آخرین پیام‌ها نگه داشته شوند</string>
+    <string name="cleanup_keep_last_archive">نگه‌داشتن آخرین پیام‌ها، بایگانی بقیه</string>
+    <string name="cleanup_keep_last_trash">نگه‌داشتن آخرین پیام‌ها، انتقال بقیه به سطل زباله</string>
+    <string name="cleanup_keep_last_delete">نگه‌داشتن آخرین پیام‌ها، حذف بقیه</string>
     <string name="cleanup_messages">پیام‌ها</string>
     <string name="cleanup_destination">پیام‌های پاک‌شده می‌روند به</string>
     <string name="cleanup_dest_archive">بایگانی</string>
@@ -22,7 +24,9 @@
     <string name="cleanup_summary_after_archive">بایگانی پس از %1$s</string>
     <string name="cleanup_summary_after_trash">انتقال به سطل زباله پس از %1$s</string>
     <string name="cleanup_summary_after_delete">حذف پس از %1$s</string>
-    <string name="cleanup_summary_keep">نگه‌داشتن %1$d پیام آخر</string>
+    <string name="cleanup_summary_keep_archive">نگه‌داشتن %1$d آخر، بایگانی بقیه</string>
+    <string name="cleanup_summary_keep_trash">نگه‌داشتن %1$d آخر، بقیه به سطل زباله</string>
+    <string name="cleanup_summary_keep_delete">نگه‌داشتن %1$d آخر، حذف بقیه</string>
     <string name="cleanup_unit_days">%1$d روز</string>
     <string name="cleanup_unit_minutes">%1$d دقیقه</string>
     <string name="archive_tab_chats">گفتگوها</string>

@@ -9,7 +9,9 @@
     <string name="cleanup_days">الأيام</string>
     <string name="cleanup_minutes">الدقائق</string>
     <string name="cleanup_max_days">٣٦٥ يومًا كحد أقصى</string>
-    <string name="cleanup_keep_last">الاحتفاظ بآخر الرسائل فقط</string>
+    <string name="cleanup_keep_last_archive">الاحتفاظ بآخر الرسائل وأرشفة الباقي</string>
+    <string name="cleanup_keep_last_trash">الاحتفاظ بآخر الرسائل ونقل الباقي إلى المهملات</string>
+    <string name="cleanup_keep_last_delete">الاحتفاظ بآخر الرسائل وحذف الباقي</string>
     <string name="cleanup_messages">الرسائل</string>
     <string name="cleanup_destination">تذهب الرسائل المنظَّفة إلى</string>
     <string name="cleanup_dest_archive">الأرشيف</string>
@@ -22,7 +24,9 @@
     <string name="cleanup_summary_after_archive">الأرشفة بعد %1$s</string>
     <string name="cleanup_summary_after_trash">النقل إلى المهملات بعد %1$s</string>
     <string name="cleanup_summary_after_delete">الحذف بعد %1$s</string>
-    <string name="cleanup_summary_keep">الاحتفاظ بآخر %1$d</string>
+    <string name="cleanup_summary_keep_archive">الاحتفاظ بآخر %1$d وأرشفة الباقي</string>
+    <string name="cleanup_summary_keep_trash">الاحتفاظ بآخر %1$d والباقي إلى المهملات</string>
+    <string name="cleanup_summary_keep_delete">الاحتفاظ بآخر %1$d وحذف الباقي</string>
     <string name="cleanup_unit_days">%1$d يوم</string>
     <string name="cleanup_unit_minutes">%1$d دقيقة</string>
     <string name="archive_tab_chats">المحادثات</string>

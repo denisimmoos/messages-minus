@@ -9,7 +9,9 @@
     <string name="cleanup_days">Дни</string>
     <string name="cleanup_minutes">Минуты</string>
     <string name="cleanup_max_days">макс. 365 дней</string>
-    <string name="cleanup_keep_last">Хранить только последние сообщения</string>
+    <string name="cleanup_keep_last_archive">Оставлять последние сообщения, остальные архивировать</string>
+    <string name="cleanup_keep_last_trash">Оставлять последние сообщения, остальные в корзину</string>
+    <string name="cleanup_keep_last_delete">Оставлять последние сообщения, остальные удалять</string>
     <string name="cleanup_messages">Сообщения</string>
     <string name="cleanup_destination">Очищенные сообщения отправляются в</string>
     <string name="cleanup_dest_archive">Архив</string>
@@ -22,7 +24,9 @@
     <string name="cleanup_summary_after_archive">Архивировать через %1$s</string>
     <string name="cleanup_summary_after_trash">В корзину через %1$s</string>
     <string name="cleanup_summary_after_delete">Удалять через %1$s</string>
-    <string name="cleanup_summary_keep">Хранить последние %1$d</string>
+    <string name="cleanup_summary_keep_archive">Оставлять последние %1$d, остальные в архив</string>
+    <string name="cleanup_summary_keep_trash">Оставлять последние %1$d, остальные в корзину</string>
+    <string name="cleanup_summary_keep_delete">Оставлять последние %1$d, остальные удалять</string>
     <string name="cleanup_unit_days">%1$d д</string>
     <string name="cleanup_unit_minutes">%1$d мин</string>
     <string name="archive_tab_chats">Чаты</string>

@@ -43,7 +43,7 @@ import com.redpantyhose.messages_minus.data.SenderCleanupRule
 @Composable
 internal fun senderCleanupSummary(rule: SenderCleanupRule): String = when (rule.mode) {
     SenderCleanupMode.OFF -> stringResource(R.string.cleanup_off)
-    SenderCleanupMode.KEEP_LAST -> stringResource(R.string.cleanup_summary_keep, rule.keepCount)
+    SenderCleanupMode.KEEP_LAST -> stringResource(CleanupWording.summaryKeep(rule.destination), rule.keepCount)
     SenderCleanupMode.AFTER_TIME -> {
         val (days, minutes) = SenderCleanupPolicy.split(rule.minutes)
         val parts = buildList {
@@ -111,7 +111,7 @@ internal fun SenderCleanupDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 40.dp, bottom = 8.dp)
                 )
-                CleanupModeRow(stringResource(R.string.cleanup_keep_last), mode == SenderCleanupMode.KEEP_LAST) {
+                CleanupModeRow(stringResource(CleanupWording.keepLast(destination)), mode == SenderCleanupMode.KEEP_LAST) {
                     mode = SenderCleanupMode.KEEP_LAST
                 }
                 Row(Modifier.padding(start = 40.dp, bottom = 8.dp)) {
@@ -183,6 +183,21 @@ internal object CleanupWording {
         CleanupDestination.ARCHIVE -> R.string.cleanup_after_time_archive
         CleanupDestination.TRASH -> R.string.cleanup_after_time_trash
         CleanupDestination.DELETE -> R.string.cleanup_after_time_delete
+    }
+
+    /** The "keep only the last messages" option in the dialog: it says where the
+     *  older ones go, as the time option does. */
+    fun keepLast(d: CleanupDestination): Int = when (d) {
+        CleanupDestination.ARCHIVE -> R.string.cleanup_keep_last_archive
+        CleanupDestination.TRASH -> R.string.cleanup_keep_last_trash
+        CleanupDestination.DELETE -> R.string.cleanup_keep_last_delete
+    }
+
+    /** The one-line summary of a "keep last" rule. */
+    fun summaryKeep(d: CleanupDestination): Int = when (d) {
+        CleanupDestination.ARCHIVE -> R.string.cleanup_summary_keep_archive
+        CleanupDestination.TRASH -> R.string.cleanup_summary_keep_trash
+        CleanupDestination.DELETE -> R.string.cleanup_summary_keep_delete
     }
 
     /** The contact page's one-line summary of an "after a time" rule. */
