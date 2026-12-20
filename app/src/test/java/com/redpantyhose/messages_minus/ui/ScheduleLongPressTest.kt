@@ -32,7 +32,7 @@ class ScheduleLongPressTest {
     fun holdingSendOpensTheSchedulePicker() {
         assertTrue(
             "hold-Send starts the shrink, which then opens the picker",
-            chat.contains("onLongClick = if (schedulingEnabled) ({ holding = true }) else null")
+            chat.contains("onLongClick = { holding = true }")
         )
         assertTrue(
             "and the reproducibility probe is the picker being opened afterwards",
@@ -53,20 +53,12 @@ class ScheduleLongPressTest {
     }
 
     @Test
-    fun theSettingStillGatesTheGestureAndIsReachable() {
-        assertTrue(
-            "the chat passes the stored preference",
-            chat.contains("schedulingEnabled = vm.settings.scheduledMessagesEnabled")
-        )
-        assertTrue(
-            "and the new settings UI can change it",
+    fun schedulingIsAlwaysOnAndHasOneEntry() {
+        assertFalse("no switch gates the gesture any more", chat.contains("schedulingEnabled"))
+        assertFalse(
+            "Advanced no longer carries a second Scheduled messages row",
             read("src/main/java/com/redpantyhose/messages_minus/ui/AdvancedSettingsScreen.kt")
-                .contains("vm.settings.scheduledMessagesEnabled = it")
-        )
-        assertTrue(
-            "the preference defaults to on",
-            read("src/main/java/com/redpantyhose/messages_minus/data/SettingsStore.kt")
-                .contains("prefs.getBoolean(KEY_SCHEDULED_MESSAGES_ENABLED, true)")
+                .contains("R.string.settings_scheduled_title")
         )
     }
 }

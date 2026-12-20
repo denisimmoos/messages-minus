@@ -2067,7 +2067,6 @@ fun ChatScreen(
                                 }
                             }
                         },
-                        schedulingEnabled = vm.settings.scheduledMessagesEnabled,
                         onSchedule = {
                             val text = draft.trim()
                             if (text.isNotEmpty()) {
@@ -3757,7 +3756,6 @@ internal fun InputBar(
     onDraftChange: (String) -> Unit,
     onSend: () -> Unit,
     onSchedule: () -> Unit = {},
-    schedulingEnabled: Boolean = true,
     onEmojiToggle: () -> Unit,
     onAttach: () -> Unit,
     /** False when the app does not send MMS: no plus, and no tray behind it. */
@@ -4362,7 +4360,7 @@ internal fun InputBar(
                         ComposerCircle.Send -> Modifier.combinedClickable(
                             enabled = ready,
                             onClick = onSend,
-                            onLongClick = if (schedulingEnabled) ({ holding = true }) else null
+                            onLongClick = { holding = true }
                         )
                     }
                 )

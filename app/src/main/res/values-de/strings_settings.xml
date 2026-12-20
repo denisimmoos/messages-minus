@@ -72,7 +72,6 @@
     <string name="settings_drafts_title">Entwürfe</string>
     <string name="settings_drafts_subtitle">Nicht gesendete Texte automatisch als Entwürfe speichern</string>
     <string name="settings_scheduled_title">Geplante Nachrichten</string>
-    <string name="settings_scheduled_subtitle">Planen von Nachrichten aktivieren</string>
     <string name="settings_delayed_title">Verzögertes Senden</string>
     <string name="settings_delay_secs_title">Verzögerung in Sekunden</string>
     <string name="settings_inbox_title">Posteingangseinstellungen</string>

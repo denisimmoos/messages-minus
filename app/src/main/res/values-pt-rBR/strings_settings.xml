@@ -72,7 +72,6 @@
     <string name="settings_drafts_title">Rascunhos</string>
     <string name="settings_drafts_subtitle">Salvar automaticamente texto não enviado como rascunho</string>
     <string name="settings_scheduled_title">Mensagens agendadas</string>
-    <string name="settings_scheduled_subtitle">Ativar agendamento de mensagens</string>
     <string name="settings_delayed_title">Envio atrasado</string>
     <string name="settings_delay_secs_title">Segundos de atraso</string>
     <string name="settings_inbox_title">Configurações da caixa de entrada</string>

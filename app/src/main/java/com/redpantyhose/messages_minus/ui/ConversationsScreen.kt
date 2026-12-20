@@ -11,7 +11,6 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -43,6 +42,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Chat
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.Search
@@ -92,7 +93,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -117,9 +117,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -149,7 +147,6 @@ import com.redpantyhose.messages_minus.data.SwipeAction
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collect
@@ -267,28 +264,6 @@ fun ConversationsScreen(
     }
     var cleanupDialogConvo by remember { mutableStateOf<Conversation?>(null) }
     var spamDialogConvo by remember { mutableStateOf<Conversation?>(null) }
-    // The owner's own picture, behind a long press on the top bar's avatar.
-    var ownerSheetOpen by remember { mutableStateOf(false) }
-    val ownerStore = remember { com.redpantyhose.messages_minus.data.OwnerAvatarStore.forContext(context) }
-    val ownerRevision = ownerStore.revision
-    val deviceProfilePhoto by produceState<String?>(initialValue = null) {
-        value = withContext(Dispatchers.IO) { resolveOwnerPhotoUri(context) }
-    }
-    val ownerPhoto = remember(ownerRevision) { ownerStore.custom() }
-    val ownerAvatarPicker = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickVisualMedia()
-    ) { picked ->
-        if (picked != null && "content".equals(picked.scheme)) {
-            // The picker hands back a URI the user chose, and the store copies
-            // its bytes into the app's own files — so the URI must never be
-            // allowed to point at the app's private storage (#522/#523).
-            val normalized = java.io.File(picked.path ?: "").canonicalFile.toPath()
-            if (!normalized.startsWith("/data")) {
-                ownerStore.set(picked) { context.contentResolver.openInputStream(it) }
-            }
-        }
-        ownerSheetOpen = false
-    }
     // #340: long-press starts a multi-conversation selection so several threads
     // can be deleted in one go, like the message-level selection inside a chat.
     var selectedIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
@@ -592,28 +567,8 @@ fun ConversationsScreen(
                         IconButton(onClick = { searching = true }) {
                             Icon(Icons.Outlined.Search, stringResource(R.string.icon_search))
                         }
-                        val haptics = LocalHapticFeedback.current
-                        val ownerLabel = stringResource(R.string.owner_avatar_title)
-                        Box(
-                            modifier = Modifier
-                                .size(48.dp)
-                                .clip(CircleShape)
-                                .combinedClickable(
-                                    onClick = onOpenSettings,
-                                    onLongClickLabel = ownerLabel,
-                                    onLongClick = {
-                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        ownerSheetOpen = true
-                                    }
-                                )
-                                .semantics { contentDescription = ownerLabel },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            OwnerAvatar(
-                                size = 32.dp,
-                                backgroundColor = MaterialTheme.colorScheme.primary,
-                                tint = MaterialTheme.colorScheme.onPrimary
-                            )
+                        IconButton(onClick = onOpenSettings) {
+                            Icon(Icons.Outlined.Settings, stringResource(R.string.settings_title))
                         }
                     }
                 }
@@ -676,10 +631,11 @@ fun ConversationsScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    OwnerAvatar(
-                        size = 72.dp,
-                        backgroundColor = MaterialTheme.colorScheme.primaryContainer,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    Icon(
+                        Icons.AutoMirrored.Rounded.Chat,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(72.dp)
                     )
                     Spacer(Modifier.height(20.dp))
                     Text(
@@ -840,27 +796,6 @@ fun ConversationsScreen(
     ) {
         BackToTopFab(onClick = { scope.launch { listState.animateScrollToItem(0) } })
     }
-    }
-
-    if (ownerSheetOpen) {
-        OwnerProfileSheet(onDismiss = { ownerSheetOpen = false }) {
-            OwnerProfileSheetContent(
-                preview = com.redpantyhose.messages_minus.data.OwnerAvatarStore.resolve(
-                    custom = ownerPhoto,
-                    deviceProfile = deviceProfilePhoto,
-                ),
-                hasCustom = ownerPhoto != null,
-                onAdd = {
-                    ownerAvatarPicker.launch(
-                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                    )
-                },
-                onRemove = {
-                    ownerStore.clear()
-                    ownerSheetOpen = false
-                },
-            )
-        }
     }
 
     if (sheetConvo != null) {

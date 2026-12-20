@@ -72,7 +72,6 @@
     <string name="settings_drafts_title">Wersje robocze</string>
     <string name="settings_drafts_subtitle">Automatycznie zapisuj niewysłane teksty jako wersje robocze</string>
     <string name="settings_scheduled_title">Wiadomości zaplanowane</string>
-    <string name="settings_scheduled_subtitle">Włącz planowanie wiadomości</string>
     <string name="settings_delayed_title">Opóźnione wysyłanie</string>
     <string name="settings_delay_secs_title">Opóźnienie w sekundach</string>
     <string name="settings_inbox_title">Ustawienia skrzynki odbiorczej</string>

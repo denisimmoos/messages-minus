@@ -77,7 +77,7 @@ class ScheduleHoldAnimationTest {
     fun theLongPressDrivesIt() {
         assertTrue(
             "hold-Send must set the holding state rather than open the picker directly",
-            chat.contains("onLongClick = if (schedulingEnabled) ({ holding = true }) else null")
+            chat.contains("onLongClick = { holding = true }")
         )
     }
 

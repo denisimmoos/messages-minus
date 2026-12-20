@@ -1598,7 +1598,6 @@ open class MainActivity : FragmentActivity() {
         applyBackupExportProbe(intent)
         applyMmsRecheckProbe(intent)
         applyMmsDownloadProbe(intent)
-        applyOwnerAvatarProbe(intent)
         applyTransferLogProbe(intent)
         applyImeProbe(intent)
         enableEdgeToEdge()
@@ -2678,40 +2677,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
         }
     }
 
-    /** Debug builds only: `--es owner_avatar_probe <uri>` sets the profile photo
-     *  the way the sheet's picker would, and `--ez owner_avatar_clear true`
-     *  removes it. The system photo picker cannot be driven from a script, so
-     *  this is the only way to assert the avatar end to end on an emulator. */
-    private fun applyOwnerAvatarProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
-        val store = com.redpantyhose.messages_minus.data.OwnerAvatarStore.forContext(this)
-        if (intent.getBooleanExtra("owner_avatar_clear", false)) {
-            store.clear()
-            android.util.Log.d("OwnerAvatarProbe", "cleared=${store.custom() ?: "none"}")
-            return
-        }
-        val uri = android.net.Uri.parse(intent.getStringExtra("owner_avatar_probe") ?: return)
-        // A debug probe is still an untrusted URI: a content URI must not
-        // reach private storage, and a file URI may only name a file this app
-        // itself put in its own files directory (where the script stages it)
-        // (#522).
-        val normalized = java.io.File(uri.path ?: "").canonicalFile.toPath()
-        val trusted = when {
-            "content".equals(uri.scheme) -> !normalized.startsWith("/data")
-            "file".equals(uri.scheme) ->
-                normalized.startsWith(java.io.File(filesDir.absolutePath).canonicalFile.toPath())
-            else -> false
-        }
-        if (!trusted) {
-            android.util.Log.d("OwnerAvatarProbe", "saved=failed")
-            return
-        }
-        val path = store.set(uri) { contentResolver.openInputStream(it) }
-        android.util.Log.d("OwnerAvatarProbe", "saved=${path ?: "failed"}")
-    }
-
     /** Debug builds only: `--es transfer_log_probe` logs the stored runs, so a
      *  regression script can assert on a transfer that the UI drove itself. */
     private fun applyTransferLogProbe(intent: Intent) {
@@ -2830,7 +2795,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
         applyBackupExportProbe(intent)
         applyMmsRecheckProbe(intent)
         applyMmsDownloadProbe(intent)
-        applyOwnerAvatarProbe(intent)
         applyTransferLogProbe(intent)
         val vm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class.java]
         if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {

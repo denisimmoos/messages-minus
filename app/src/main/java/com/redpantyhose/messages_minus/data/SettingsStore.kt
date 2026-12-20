@@ -66,7 +66,6 @@ class SettingsStore(context: Context) {
         const val KEY_RETENTION_BLOCKED = "retention_blocked_senders"
         const val KEY_FORWARDING_ENABLED = "forwarding_enabled"
         const val KEY_UNREAD_AT_TOP_ENABLED = "unread_at_top_enabled"
-        const val KEY_SCHEDULED_MESSAGES_ENABLED = "scheduled_messages_enabled"
         const val KEY_PINCH_ZOOM = "pinch_zoom_enabled"
         const val KEY_NOTIF_CLEARED_PREFIX = "notif_cleared_"
         const val KEY_BUBBLE_OFF_PREFIX = "bubble_off_"
@@ -128,7 +127,7 @@ class SettingsStore(context: Context) {
         val RETIRED_KEYS = setOf(
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
             "retention_keyword_messages", "use_new_ui", "archiving_enabled",
-            "inbox_categories_enabled"
+            "inbox_categories_enabled", "scheduled_messages_enabled"
         )
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
@@ -379,10 +378,6 @@ class SettingsStore(context: Context) {
     var pinchZoomEnabled: Boolean
         get() = prefs.getBoolean(KEY_PINCH_ZOOM, true)
         set(v) { prefs.edit().putBoolean(KEY_PINCH_ZOOM, v).apply(); _revision.value++ }
-
-    var scheduledMessagesEnabled: Boolean
-        get() = prefs.getBoolean(KEY_SCHEDULED_MESSAGES_ENABLED, true)
-        set(v) { prefs.edit().putBoolean(KEY_SCHEDULED_MESSAGES_ENABLED, v).apply(); _revision.value++ }
 
     var delayedSendingEnabled: Boolean
         get() = prefs.getBoolean(KEY_DELAYED_SENDING_ENABLED, false)

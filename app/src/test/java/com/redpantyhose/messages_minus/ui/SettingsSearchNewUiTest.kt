@@ -36,7 +36,7 @@ class SettingsSearchNewUiTest {
     @Test
     fun aRepeatedLabelIsKeptSeparatePerScreen() {
         val copies = SettingsSearch.NEW_OPTIONS.filter {
-            it.rowRes == com.redpantyhose.messages_minus.R.string.settings_scheduled_title
+            it.rowRes == com.redpantyhose.messages_minus.R.string.settings_notif_title
         }
         assertEquals(2, copies.size)
         assertEquals(

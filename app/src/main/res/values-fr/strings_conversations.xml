@@ -25,11 +25,6 @@
     <string name="conversations_spam_blocked">Bloquées</string>
     <string name="conversations_back_to_top">Retour en haut de la page</string>
     <string name="conversations_spam_blocked_empty">Aucune conversation bloquée</string>
-    <string name="conversations_me">Moi</string>
-    <string name="owner_avatar_title">Votre photo de profil</string>
-    <string name="owner_avatar_body">Affichée sur l avatar de la barre supérieure.</string>
-    <string name="owner_avatar_add">Ajouter une photo</string>
-    <string name="owner_avatar_remove">Supprimer la photo</string>
     <string name="conversations_allow_sms_access">Autoriser l\'accès SMS</string>
     <string name="conversations_sms_permission">Messages a besoin de la permission pour lire vos SMS afin que vos conversations apparaissent ici.</string>
     <string name="spam_empty">Vider</string>

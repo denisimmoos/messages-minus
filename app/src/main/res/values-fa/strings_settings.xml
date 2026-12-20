@@ -72,7 +72,6 @@
     <string name="settings_drafts_title">پیش‌نویس‌ها</string>
     <string name="settings_drafts_subtitle">ذخیره خودکار متن ارسال‌نشده به‌عنوان پیش‌نویس</string>
     <string name="settings_scheduled_title">پیام‌های زمان‌بندی‌شده</string>
-    <string name="settings_scheduled_subtitle">فعال کردن زمان‌بندی پیام</string>
     <string name="settings_delayed_title">ارسال با تأخیر</string>
     <string name="settings_delay_secs_title">ثانیه‌های تأخیر</string>
     <string name="settings_inbox_title">تنظیمات صندوق ورودی</string>

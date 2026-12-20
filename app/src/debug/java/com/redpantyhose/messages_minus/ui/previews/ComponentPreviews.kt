@@ -43,7 +43,6 @@ import com.redpantyhose.messages_minus.ui.NewerDataDialog
 import com.redpantyhose.messages_minus.ui.InputBar
 import com.redpantyhose.messages_minus.ui.LocationDialog
 import com.redpantyhose.messages_minus.ui.MessageDetailsDialog
-import com.redpantyhose.messages_minus.ui.OwnerAvatar
 import com.redpantyhose.messages_minus.ui.ScheduleDialog
 import com.redpantyhose.messages_minus.ui.ConversationAvatar
 import com.redpantyhose.messages_minus.ui.PersonAvatar
@@ -690,14 +689,6 @@ private fun DialogTextPreview() {
             DialogText("This backup will not be encrypted.")
         }
     }
-}
-
-/** The owner's avatar: profile photo when the device has one, else the silhouette. */
-@PreviewLightDark
-@Preview(name = "Owner avatar", showBackground = true, widthDp = 120)
-@Composable
-private fun OwnerAvatarPreview() {
-    OwnerAvatar(size = 56.dp)
 }
 
 

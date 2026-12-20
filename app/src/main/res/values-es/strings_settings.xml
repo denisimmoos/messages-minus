@@ -72,7 +72,6 @@
     <string name="settings_drafts_title">Borradores</string>
     <string name="settings_drafts_subtitle">Guardar automáticamente el texto no enviado como borrador</string>
     <string name="settings_scheduled_title">Mensajes programados</string>
-    <string name="settings_scheduled_subtitle">Habilitar programación de mensajes</string>
     <string name="settings_delayed_title">Envío diferido</string>
     <string name="settings_delay_secs_title">Segundos de retraso</string>
     <string name="settings_inbox_title">Configuración de la bandeja de entrada</string>

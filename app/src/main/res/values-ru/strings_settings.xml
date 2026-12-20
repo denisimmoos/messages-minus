@@ -72,7 +72,6 @@
     <string name="settings_drafts_title">Черновики</string>
     <string name="settings_drafts_subtitle">Автосохранение неотправленного текста как черновиков</string>
     <string name="settings_scheduled_title">Запланированные сообщения</string>
-    <string name="settings_scheduled_subtitle">Включить планирование сообщений</string>
     <string name="settings_delayed_title">Отложенная отправка</string>
     <string name="settings_delay_secs_title">Задержка в секундах</string>
     <string name="settings_inbox_title">Настройки входящих</string>

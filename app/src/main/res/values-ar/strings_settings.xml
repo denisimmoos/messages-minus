@@ -72,7 +72,6 @@
     <string name="settings_drafts_title">المسودات</string>
     <string name="settings_drafts_subtitle">حفظ تلقائي للرسائل غير المرسَلة كمسودات</string>
     <string name="settings_scheduled_title">الرسائل المجدولة</string>
-    <string name="settings_scheduled_subtitle">تمكين جدولة الرسائل</string>
     <string name="settings_delayed_title">الإرسال المتأخر</string>
     <string name="settings_delay_secs_title">ثواني التأخير</string>
     <string name="settings_inbox_title">إعدادات صندوق الوارد</string>

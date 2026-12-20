@@ -72,7 +72,6 @@
     <string name="settings_drafts_title">ड्राफ्ट</string>
     <string name="settings_drafts_subtitle">अभेजे गए पाठ को ड्राफ्ट के रूप में ऑटो-सहेजें</string>
     <string name="settings_scheduled_title">शीड्यूल किए गए संदेश</string>
-    <string name="settings_scheduled_subtitle">संदेश शीड्यूल करना सक्षम करें</string>
     <string name="settings_delayed_title">विलंबित भेजना</string>
     <string name="settings_delay_secs_title">सेकंड में देरी</string>
     <string name="settings_inbox_title">इनबॉक्स सेटिंग्स</string>

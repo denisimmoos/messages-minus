@@ -82,7 +82,6 @@ object SettingsSearch {
             R.string.accessibility_options_title,
             R.string.settings_retention_title,
             R.string.mms_check_title,
-            R.string.settings_scheduled_title,
             R.string.transfer_log_title,
             R.string.diagnostics_title)
         screen(Route.NOTIFICATIONS, R.string.settings_notif_title,

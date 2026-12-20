@@ -72,7 +72,6 @@
     <string name="settings_drafts_title">草稿</string>
     <string name="settings_drafts_subtitle">自动保存未发送的文本为草稿</string>
     <string name="settings_scheduled_title">计划消息</string>
-    <string name="settings_scheduled_subtitle">允许计划消息发送时间</string>
     <string name="settings_delayed_title">延迟发送</string>
     <string name="settings_delay_secs_title">延迟秒数</string>
     <string name="settings_inbox_title">收件箱设置</string>
