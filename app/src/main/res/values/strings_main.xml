@@ -102,4 +102,7 @@
     <string name="convo_deleted_count">%1$d conversations deleted</string>
     <string name="convo_archived_count">%1$d conversations archived</string>
     <string name="conversations_select">Select chats</string>
+    <string name="notif_action_copy_code">Copy %1$s</string>
+    <string name="notif_code_copied">Code copied</string>
+    <string name="notif_code_label">Code</string>
 </resources>

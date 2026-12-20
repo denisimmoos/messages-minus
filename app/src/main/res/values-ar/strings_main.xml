@@ -100,4 +100,7 @@
     <string name="convo_deleted_count">تم حذف %1$d محادثات</string>
     <string name="convo_archived_count">تمت أرشفة %1$d محادثات</string>
     <string name="conversations_select">تحديد المحادثات</string>
+    <string name="notif_action_copy_code">نسخ %1$s</string>
+    <string name="notif_code_copied">تم نسخ الرمز</string>
+    <string name="notif_code_label">الرمز</string>
 </resources>

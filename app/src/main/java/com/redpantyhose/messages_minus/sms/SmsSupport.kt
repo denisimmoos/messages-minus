@@ -700,7 +700,28 @@ object NotificationHelper {
             android.util.Log.d("OtpNotification", "sensitive=true conversation=$convoId")
         }
 
+        // The code itself as the first button: copied without opening the app.
+        // It needs the phone unlocked, like the code on the lock screen.
+        val copyCodeAction = OtpNotificationPolicy.codeOf(text)?.let { code ->
+            val copyData = Intent(context, CopyCodeReceiver::class.java)
+            copyData.action = CopyCodeReceiver.ACTION_COPY_CODE
+            copyData.setPackage(context.packageName)
+            copyData.putExtra(CopyCodeReceiver.EXTRA_CODE, code)
+            copyData.putExtra(CopyCodeReceiver.EXTRA_ADDRESS, from)
+            copyData.putExtra(CopyCodeReceiver.EXTRA_NOTIF_ID, notifId)
+            convoId?.let { copyData.putExtra(CopyCodeReceiver.EXTRA_CONVERSATION_ID, it) }
+            val copyIntent = PendingIntent.getBroadcast(
+                context, reqCode + 3000,
+                copyData,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+            NotificationCompat.Action.Builder(
+                0, context.getString(R.string.notif_action_copy_code, code), copyIntent
+            ).setAuthenticationRequired(true).build()
+        }
+
         val actionSettings = app.repository.settings
+        if (copyCodeAction != null) builder.addAction(copyCodeAction)
         if (actionSettings.notifActionReply && replyAction != null) builder.addAction(replyAction)
         if (actionSettings.notifActionMarkRead) builder.addAction(markReadAction)
         if (actionSettings.notifActionDelete) builder.addAction(deleteAction)

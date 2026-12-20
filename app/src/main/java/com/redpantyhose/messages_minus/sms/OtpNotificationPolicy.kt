@@ -22,6 +22,17 @@ object OtpNotificationPolicy {
         body.isNotBlank() && OtpDetector.findRanges(body).isNotEmpty()
 
     /**
+     * The code a Copy button on the notification puts on the clipboard: the
+     * first one [OtpDetector] finds, without the space or dash that groups it
+     * ("482 913" copies as "482913"), or null when the text has none.
+     */
+    fun codeOf(body: String): String? {
+        if (body.isBlank()) return null
+        val range = OtpDetector.findRanges(body).minByOrNull { it.first } ?: return null
+        return body.substring(range).filter { it.isLetterOrDigit() }.takeIf { it.isNotEmpty() }
+    }
+
+    /**
      * The body with every digit replaced, for the public (lock-screen) version.
      *
      * Only the code is redacted, not the sender's wording: "Your code is 482913,

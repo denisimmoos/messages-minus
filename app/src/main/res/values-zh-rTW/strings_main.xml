@@ -96,4 +96,7 @@
     <string name="convo_deleted_count">%1$d 個對話已刪除</string>
     <string name="convo_archived_count">%1$d 個對話已封存</string>
     <string name="conversations_select">選取聊天</string>
+    <string name="notif_action_copy_code">複製 %1$s</string>
+    <string name="notif_code_copied">已複製驗證碼</string>
+    <string name="notif_code_label">驗證碼</string>
 </resources>

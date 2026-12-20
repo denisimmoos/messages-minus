@@ -100,4 +100,7 @@
     <string name="convo_deleted_count">%1$d conversas excluídas</string>
     <string name="convo_archived_count">%1$d conversas arquivadas</string>
     <string name="conversations_select">Selecionar conversas</string>
+    <string name="notif_action_copy_code">Copiar %1$s</string>
+    <string name="notif_code_copied">Código copiado</string>
+    <string name="notif_code_label">Código</string>
 </resources>

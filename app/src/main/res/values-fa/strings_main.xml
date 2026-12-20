@@ -95,4 +95,7 @@
     <string name="convo_deleted_count">%1$d گفتگو حذف شد</string>
     <string name="convo_archived_count">%1$d گفتگو بایگانی شد</string>
     <string name="conversations_select">انتخاب گفتگوها</string>
+    <string name="notif_action_copy_code">کپی %1$s</string>
+    <string name="notif_code_copied">کد کپی شد</string>
+    <string name="notif_code_label">کد</string>
 </resources>

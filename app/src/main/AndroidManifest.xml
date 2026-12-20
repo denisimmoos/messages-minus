@@ -217,6 +217,14 @@
         </receiver>
 
         <receiver
+            android:name=".sms.CopyCodeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.redpantyhose.messages_minus.COPY_CODE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".sms.MarkReadReceiver"
             android:exported="false">
             <intent-filter>

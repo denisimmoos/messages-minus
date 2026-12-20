@@ -100,4 +100,7 @@
     <string name="convo_deleted_count">%1$d संवाद हटाए गए</string>
     <string name="convo_archived_count">%1$d संवाद संग्रहीत किए गए</string>
     <string name="conversations_select">चैट चुनें</string>
+    <string name="notif_action_copy_code">%1$s कॉपी करें</string>
+    <string name="notif_code_copied">कोड कॉपी हो गया</string>
+    <string name="notif_code_label">कोड</string>
 </resources>

@@ -100,4 +100,7 @@
     <string name="convo_deleted_count">%1$d개의 대화가 삭제되었습니다</string>
     <string name="convo_archived_count">%1$d개의 대화가 보관되었습니다</string>
     <string name="conversations_select">채팅 선택</string>
+    <string name="notif_action_copy_code">%1$s 복사</string>
+    <string name="notif_code_copied">코드를 복사했습니다</string>
+    <string name="notif_code_label">코드</string>
 </resources>
