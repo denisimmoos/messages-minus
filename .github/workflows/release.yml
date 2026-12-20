@@ -125,7 +125,7 @@ jobs:
       # push tests here.
       - name: Unit tests
         if: steps.version.outputs.release == 'true' && github.event_name == 'push'
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :mms:testDebugUnitTest
+        run: ./gradlew --no-daemon --build-cache :app:testDebugUnitTest :mms:testDebugUnitTest
 
       # The keystore is written outside the checkout, so it can never be
       # committed or uploaded.
@@ -140,7 +140,7 @@ jobs:
           export KEYSTORE_PASSWORD="${SIDELOAD_PASSWORD:-sideload}"
           export KEY_PASSWORD="$KEYSTORE_PASSWORD"
           export KEY_ALIAS=sideload
-          ./gradlew --no-daemon :app:assembleRelease -PappVersion=${{ steps.version.outputs.name }}
+          ./gradlew --no-daemon --build-cache :app:assembleRelease -PappVersion=${{ steps.version.outputs.name }}
 
       - name: Remove signing key
         if: always()
@@ -150,7 +150,10 @@ jobs:
         if: steps.version.outputs.release == 'true'
         run: |
           APK=app/build/outputs/apk/release/app-release.apk
-          "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "$APK" | tee /dev/stderr | grep -q 'CN=Messages sideload'
+          # The runner has several build-tools: a bare glob passes the second
+          # apksigner to the first as a command. Use the newest one.
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$APKSIGNER" verify --print-certs "$APK" | tee /dev/stderr | grep -q 'CN=Messages sideload'
           cp "$APK" "messages-minus-${{ steps.version.outputs.tag }}.apk"
 
       - name: Create release and attach APK

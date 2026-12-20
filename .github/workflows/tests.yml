@@ -70,6 +70,27 @@ jobs:
         with:
           packages: 'platform-tools'
 
+      # Plugin and dependency downloads sometimes fail for a moment ("could
+      # not resolve plugin artifact"). Resolve them first, with retries, so
+      # a network hiccup doesn't fail the tests.
+      - name: Download plugins and dependencies
+        if: steps.tested.outputs.skip != 'true'
+        run: |
+          for i in 1 2 3; do
+            ./gradlew --no-daemon --quiet :app:dependencies --configuration debugUnitTestRuntimeClasspath > /dev/null && exit 0
+            echo "::warning::Download attempt $i failed, retrying in $((i * 20)) s"
+            sleep $((i * 20))
+          done
+          exit 1
+
       - name: Unit tests
         if: steps.tested.outputs.skip != 'true'
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :mms:testDebugUnitTest
+        run: ./gradlew --no-daemon --build-cache :app:testDebugUnitTest :mms:testDebugUnitTest
+
+      - name: Upload test report
+        if: failure() && steps.tested.outputs.skip != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-report
+          path: app/build/reports/tests/
+          retention-days: 7
