@@ -155,7 +155,7 @@ One encrypted file holds all your messages.
 <summary><code>Backup, periodic backup and import</code></summary>
 
 **Settings > Backup messages**\
-Saves everything in a file, encrypted with a PIN, in a folder of your choice. An SD card works too.
+Saves everything in a file, encrypted with a PIN of 6 to 16 digits, in a folder of your choice. An SD card works too.
 
 **Periodic backup**\
 Backs up by itself, daily or weekly.
