@@ -25,7 +25,7 @@
     <string name="settings_section_trash_spam">المهملات والرسائل المزعجة</string>
     <string name="settings_section_backup">النسخ الاحتياطي</string>
     <string name="settings_choose_theme">اختر السمة</string>
-    <string name="settings_pin_enter">رقم سري مكون من 4-16 خانة</string>
+    <string name="settings_pin_enter">رقم سري مكون من 6-16 خانة</string>
     <string name="settings_pin_repeat">أعد إدخال الرقم السري</string>
     <string name="settings_pin_delay">التأخير قبل الإرسال</string>
     <string name="settings_notif_manage_channels">الإدارة في إعدادات النظام</string>

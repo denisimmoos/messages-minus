@@ -25,7 +25,7 @@
     <string name="settings_section_trash_spam">垃圾桶和垃圾訊息</string>
     <string name="settings_section_backup">備份</string>
     <string name="settings_choose_theme">選擇主題</string>
-    <string name="settings_pin_enter">4-16 位數字密碼</string>
+    <string name="settings_pin_enter">6-16 位數字密碼</string>
     <string name="settings_pin_repeat">再次輸入密碼</string>
     <string name="settings_pin_delay">傳送前延遲</string>
     <string name="settings_notif_manage_channels">在系統設定中管理</string>

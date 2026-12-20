@@ -25,7 +25,7 @@
     <string name="settings_section_trash_spam">Корзина и спам</string>
     <string name="settings_section_backup">Резервное копирование</string>
     <string name="settings_choose_theme">Выбрать тему</string>
-    <string name="settings_pin_enter">PIN-код из 4–16 цифр</string>
+    <string name="settings_pin_enter">PIN-код из 6–16 цифр</string>
     <string name="settings_pin_repeat">Повторите PIN-код</string>
     <string name="settings_pin_delay">Задержка перед отправкой</string>
     <string name="settings_notif_manage_channels">Управление в настройках системы</string>

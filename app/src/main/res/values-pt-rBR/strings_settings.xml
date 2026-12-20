@@ -25,7 +25,7 @@
     <string name="settings_section_trash_spam">Lixeira e spam</string>
     <string name="settings_section_backup">Cópia de segurança</string>
     <string name="settings_choose_theme">Escolher tema</string>
-    <string name="settings_pin_enter">PIN de 4-16 dígitos</string>
+    <string name="settings_pin_enter">PIN de 6-16 dígitos</string>
     <string name="settings_pin_repeat">Repetir PIN</string>
     <string name="settings_pin_delay">Atraso antes de enviar</string>
     <string name="settings_notif_manage_channels">Gerenciar nas configurações do sistema</string>

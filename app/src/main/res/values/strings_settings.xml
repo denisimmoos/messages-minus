@@ -25,7 +25,7 @@
     <string name="settings_section_trash_spam">Trash and spam</string>
     <string name="settings_section_backup">Backup</string>
     <string name="settings_choose_theme">Choose theme</string>
-    <string name="settings_pin_enter">4-16 digit PIN</string>
+    <string name="settings_pin_enter">6-16 digit PIN</string>
     <string name="settings_pin_repeat">Repeat PIN</string>
     <string name="settings_pin_delay">Delay before sending</string>
     <string name="settings_notif_manage_channels">Manage in system settings</string>

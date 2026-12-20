@@ -25,7 +25,7 @@
     <string name="settings_section_trash_spam">ゴミ箱と迷惑メッセージ</string>
     <string name="settings_section_backup">バックアップ</string>
     <string name="settings_choose_theme">テーマを選択</string>
-    <string name="settings_pin_enter">4〜16桁のPIN</string>
+    <string name="settings_pin_enter">6〜16桁のPIN</string>
     <string name="settings_pin_repeat">PINを再入力</string>
     <string name="settings_pin_delay">送信前の遅延</string>
     <string name="settings_notif_manage_channels">システム設定で管理</string>

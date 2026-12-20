@@ -25,7 +25,7 @@
     <string name="settings_section_trash_spam">سطل زباله و هرزنامه</string>
     <string name="settings_section_backup">پشتیبان‌گیری</string>
     <string name="settings_choose_theme">انتخاب پوسته</string>
-    <string name="settings_pin_enter">پین 4 تا 16 رقمی</string>
+    <string name="settings_pin_enter">پین 6 تا 16 رقمی</string>
     <string name="settings_pin_repeat">تکرار پین</string>
     <string name="settings_pin_delay">تأخیر پیش از ارسال</string>
     <string name="settings_notif_manage_channels">مدیریت در تنظیمات سیستم</string>

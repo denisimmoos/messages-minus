@@ -25,7 +25,7 @@
     <string name="settings_section_trash_spam">Corbeille et spam</string>
     <string name="settings_section_backup">Sauvegarde</string>
     <string name="settings_choose_theme">Choisir le thème</string>
-    <string name="settings_pin_enter">PIN à 4-16 chiffres</string>
+    <string name="settings_pin_enter">PIN à 6-16 chiffres</string>
     <string name="settings_pin_repeat">Répéter le PIN</string>
     <string name="settings_pin_delay">Délai avant l\'envoi</string>
     <string name="settings_notif_manage_channels">Gérer dans les paramètres système</string>

@@ -25,7 +25,7 @@
     <string name="settings_section_trash_spam">Papierkorb und Spam</string>
     <string name="settings_section_backup">Sicherung</string>
     <string name="settings_choose_theme">Design wählen</string>
-    <string name="settings_pin_enter">4-16-stellige PIN</string>
+    <string name="settings_pin_enter">6-16-stellige PIN</string>
     <string name="settings_pin_repeat">PIN wiederholen</string>
     <string name="settings_pin_delay">Verzögerung vor dem Senden</string>
     <string name="settings_notif_manage_channels">In den Systemeinstellungen verwalten</string>
