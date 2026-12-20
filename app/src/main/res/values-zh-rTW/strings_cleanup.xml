@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">最多 365 天</string>
     <string name="cleanup_keep_last">僅保留最近的訊息</string>
     <string name="cleanup_messages">訊息數</string>
-    <string name="cleanup_skip_trash">略過垃圾桶</string>
-    <string name="cleanup_skip_trash_hint">永久刪除。訊息將無法復原。</string>
+    <string name="cleanup_destination">清理的訊息移至</string>
+    <string name="cleanup_dest_archive">封存</string>
+    <string name="cleanup_dest_trash">垃圾桶</string>
+    <string name="cleanup_dest_delete">刪除</string>
+    <string name="cleanup_dest_archive_hint">在聊天中隱藏並保存在封存中，可隨時還原。</string>
+    <string name="cleanup_dest_trash_hint">清空垃圾桶前可從垃圾桶還原。</string>
+    <string name="cleanup_dest_delete_hint">永久刪除，無法還原。</string>
     <string name="cleanup_save">儲存</string>
     <string name="cleanup_summary_after">%1$s後刪除</string>
     <string name="cleanup_summary_keep">保留最近 %1$d 則</string>
     <string name="cleanup_unit_days">%1$d 天</string>
     <string name="cleanup_unit_minutes">%1$d 分鐘</string>
+    <string name="archive_tab_chats">聊天</string>
+    <string name="archive_tab_cleaned">已清理的訊息</string>
+    <string name="archive_cleaned_intro">由自動清理移至此處。可將訊息還原到其聊天或刪除。</string>
+    <string name="archive_cleaned_empty">沒有已清理的訊息</string>
 </resources>

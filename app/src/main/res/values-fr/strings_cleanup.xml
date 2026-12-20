@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">max. 365 jours</string>
     <string name="cleanup_keep_last">Garder seulement les derniers messages</string>
     <string name="cleanup_messages">Messages</string>
-    <string name="cleanup_skip_trash">Ignorer la corbeille</string>
-    <string name="cleanup_skip_trash_hint">Supprimer définitivement. Les messages ne pourront pas être restaurés.</string>
+    <string name="cleanup_destination">Messages nettoyés vers</string>
+    <string name="cleanup_dest_archive">Archives</string>
+    <string name="cleanup_dest_trash">Corbeille</string>
+    <string name="cleanup_dest_delete">Supprimer</string>
+    <string name="cleanup_dest_archive_hint">Masqués dans la conversation et conservés dans les archives. Restaurables à tout moment.</string>
+    <string name="cleanup_dest_trash_hint">Restaurables depuis la corbeille jusqu\'à ce qu\'elle soit vidée.</string>
+    <string name="cleanup_dest_delete_hint">Supprimés définitivement. Impossible de les restaurer.</string>
     <string name="cleanup_save">Enregistrer</string>
     <string name="cleanup_summary_after">Supprimer après %1$s</string>
     <string name="cleanup_summary_keep">Garder les %1$d derniers</string>
     <string name="cleanup_unit_days">%1$d j</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
+    <string name="archive_tab_chats">Conversations</string>
+    <string name="archive_tab_cleaned">Messages nettoyés</string>
+    <string name="archive_cleaned_intro">Déplacés ici par le nettoyage automatique. Restaurez un message dans sa conversation ou supprimez-le.</string>
+    <string name="archive_cleaned_empty">Aucun message nettoyé</string>
 </resources>

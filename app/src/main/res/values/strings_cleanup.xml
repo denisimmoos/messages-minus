@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">max 365 days</string>
     <string name="cleanup_keep_last">Keep only the last messages</string>
     <string name="cleanup_messages">Messages</string>
-    <string name="cleanup_skip_trash">Skip Trash</string>
-    <string name="cleanup_skip_trash_hint">Delete permanently. Messages can\'t be restored.</string>
+    <string name="cleanup_destination">Cleaned messages go to</string>
+    <string name="cleanup_dest_archive">Archive</string>
+    <string name="cleanup_dest_trash">Trash</string>
+    <string name="cleanup_dest_delete">Delete</string>
+    <string name="cleanup_dest_archive_hint">Hidden from the chat and kept in Archive. Restore any time.</string>
+    <string name="cleanup_dest_trash_hint">Restorable from Trash until Trash is emptied.</string>
+    <string name="cleanup_dest_delete_hint">Deleted permanently. Messages can\'t be restored.</string>
     <string name="cleanup_save">Save</string>
     <string name="cleanup_summary_after">Delete after %1$s</string>
     <string name="cleanup_summary_keep">Keep last %1$d</string>
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
+    <string name="archive_tab_chats">Chats</string>
+    <string name="archive_tab_cleaned">Cleaned-up messages</string>
+    <string name="archive_cleaned_intro">Moved here by Auto-cleanup. Restore a message to its chat or delete it.</string>
+    <string name="archive_cleaned_empty">No cleaned-up messages</string>
 </resources>

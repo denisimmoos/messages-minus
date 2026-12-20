@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">حداکثر ۳۶۵ روز</string>
     <string name="cleanup_keep_last">فقط آخرین پیام‌ها نگه داشته شوند</string>
     <string name="cleanup_messages">پیام‌ها</string>
-    <string name="cleanup_skip_trash">بدون سطل زباله</string>
-    <string name="cleanup_skip_trash_hint">حذف دائمی. پیام‌ها قابل بازیابی نیستند.</string>
+    <string name="cleanup_destination">پیام‌های پاک‌شده می‌روند به</string>
+    <string name="cleanup_dest_archive">بایگانی</string>
+    <string name="cleanup_dest_trash">سطل زباله</string>
+    <string name="cleanup_dest_delete">حذف</string>
+    <string name="cleanup_dest_archive_hint">در گفتگو پنهان و در بایگانی نگه داشته می‌شوند. هر زمان قابل بازیابی‌اند.</string>
+    <string name="cleanup_dest_trash_hint">تا زمانی که سطل زباله خالی نشده، قابل بازیابی‌اند.</string>
+    <string name="cleanup_dest_delete_hint">برای همیشه حذف می‌شوند. قابل بازیابی نیستند.</string>
     <string name="cleanup_save">ذخیره</string>
     <string name="cleanup_summary_after">حذف پس از %1$s</string>
     <string name="cleanup_summary_keep">نگه‌داشتن %1$d پیام آخر</string>
     <string name="cleanup_unit_days">%1$d روز</string>
     <string name="cleanup_unit_minutes">%1$d دقیقه</string>
+    <string name="archive_tab_chats">گفتگوها</string>
+    <string name="archive_tab_cleaned">پیام‌های پاک‌شده</string>
+    <string name="archive_cleaned_intro">با پاک‌سازی خودکار به اینجا منتقل شده‌اند. پیام را به گفتگویش برگردانید یا حذفش کنید.</string>
+    <string name="archive_cleaned_empty">پیام پاک‌شده‌ای نیست</string>
 </resources>

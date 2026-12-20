@@ -26,7 +26,7 @@ object RetentionPolicy {
     const val TRASHED_SQL = "deleted_at>0 AND deleted_at<?"
 
     /** Single messages moved to Trash inside a chat that stays. */
-    const val TRASHED_MESSAGE_SQL = "deleted_at>0 AND blocked_reason='' AND deleted_at<?"
+    const val TRASHED_MESSAGE_SQL = "deleted_at>0 AND blocked_reason='' AND cleanup_archived=0 AND deleted_at<?"
 
     /** Blocked senders are aged from blocked_at, the moment the number was
      *  blocked, not from their last message. Ageing by activity meant a blocked

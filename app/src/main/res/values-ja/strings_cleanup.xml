@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">最大 365 日</string>
     <string name="cleanup_keep_last">最新のメッセージだけを残す</string>
     <string name="cleanup_messages">メッセージ数</string>
-    <string name="cleanup_skip_trash">ゴミ箱をスキップ</string>
-    <string name="cleanup_skip_trash_hint">完全に削除します。メッセージは復元できません。</string>
+    <string name="cleanup_destination">整理したメッセージの移動先</string>
+    <string name="cleanup_dest_archive">アーカイブ</string>
+    <string name="cleanup_dest_trash">ゴミ箱</string>
+    <string name="cleanup_dest_delete">削除</string>
+    <string name="cleanup_dest_archive_hint">チャットから非表示にしてアーカイブに保管します。いつでも復元できます。</string>
+    <string name="cleanup_dest_trash_hint">ゴミ箱を空にするまで復元できます。</string>
+    <string name="cleanup_dest_delete_hint">完全に削除されます。復元できません。</string>
     <string name="cleanup_save">保存</string>
     <string name="cleanup_summary_after">%1$s後に削除</string>
     <string name="cleanup_summary_keep">最新 %1$d 件を保持</string>
     <string name="cleanup_unit_days">%1$d日</string>
     <string name="cleanup_unit_minutes">%1$d分</string>
+    <string name="archive_tab_chats">チャット</string>
+    <string name="archive_tab_cleaned">整理済みのメッセージ</string>
+    <string name="archive_cleaned_intro">自動整理によってここに移動されました。メッセージをチャットに戻すか削除できます。</string>
+    <string name="archive_cleaned_empty">整理済みのメッセージはありません</string>
 </resources>

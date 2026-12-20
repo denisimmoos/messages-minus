@@ -206,6 +206,8 @@ fun ConversationsScreen(
     var query by remember { mutableStateOf("") }
     var searchScope by remember { mutableStateOf(SearchScope.All) }
     var showArchived by remember { mutableStateOf(false) }
+    var archiveShowCleaned by remember { mutableStateOf(false) }
+    val archivedMessages by remember(vm) { vm.archivedMessages() }.collectAsStateWithLifecycle(emptyList())
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
@@ -433,7 +435,7 @@ fun ConversationsScreen(
         showUndo(context.getString(R.string.convo_blocked)) { vm.unblockNumber(convo.address) }
     }
 
-    val showArchiving = vm.settings.archivingEnabled
+    val showArchiving = vm.settings.archivingEnabled || archivedMessages.isNotEmpty()
     val unreadAtTop = vm.settings.unreadAtTopEnabled
 
     val resolved = rememberSearchQueryFilters(query, vm.settings.calendarSystem)
@@ -703,6 +705,10 @@ fun ConversationsScreen(
                 )
             }
 
+            if (showArchived && !searching && archivedMessages.isNotEmpty()) {
+                ArchiveTabs(archivedMessages.size, archiveShowCleaned) { archiveShowCleaned = it }
+            }
+
             syncProgress?.let { progress ->
                 LinearWavyProgressIndicator(
                     progress = { progress },
@@ -717,7 +723,14 @@ fun ConversationsScreen(
             // fading it draws every row twice at partial alpha — which reads as
             // the list blinking when the skeleton is replaced or a chat is
             // closed back into it.
-            if (!loaded) {
+            if (showArchived && !searching && archiveShowCleaned && archivedMessages.isNotEmpty()) {
+                CleanedUpMessagesList(
+                    messages = archivedMessages,
+                    onRestore = { vm.restoreMessage(it) },
+                    onDeleteForever = { vm.deleteMessageForever(it) },
+                    modifier = Modifier.weight(1f)
+                )
+            } else if (!loaded) {
                 ProvideShimmer {
                     LazyColumn(modifier = Modifier.weight(1f)) {
                         items(8, key = { "skeleton_$it" }) { SkeletonConversationRow() }

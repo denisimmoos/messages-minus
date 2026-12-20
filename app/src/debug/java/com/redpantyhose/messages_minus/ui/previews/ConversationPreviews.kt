@@ -325,6 +325,24 @@ private fun SenderCleanupDialogPreview() {
 }
 
 @PreviewLightDark
+@Preview(name = "Cleanup destination picker", showBackground = true, widthDp = 380)
+@Composable
+private fun CleanupDestinationPickerPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.CleanupDestinationPicker(
+            selected = com.redpantyhose.messages_minus.data.CleanupDestination.ARCHIVE,
+            enabled = true,
+            onSelect = {}
+        )
+        com.redpantyhose.messages_minus.ui.CleanupDestinationPicker(
+            selected = com.redpantyhose.messages_minus.data.CleanupDestination.DELETE,
+            enabled = true,
+            onSelect = {}
+        )
+    }
+}
+
+@PreviewLightDark
 @Preview(name = "Sender auto-cleanup parts", showBackground = true, widthDp = 380)
 @Composable
 private fun SenderCleanupPartsPreview() {

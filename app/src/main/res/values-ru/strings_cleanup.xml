@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">макс. 365 дней</string>
     <string name="cleanup_keep_last">Хранить только последние сообщения</string>
     <string name="cleanup_messages">Сообщения</string>
-    <string name="cleanup_skip_trash">Без корзины</string>
-    <string name="cleanup_skip_trash_hint">Удалять навсегда. Сообщения нельзя будет восстановить.</string>
+    <string name="cleanup_destination">Очищенные сообщения отправляются в</string>
+    <string name="cleanup_dest_archive">Архив</string>
+    <string name="cleanup_dest_trash">Корзина</string>
+    <string name="cleanup_dest_delete">Удалить</string>
+    <string name="cleanup_dest_archive_hint">Скрыты в чате и хранятся в архиве. Их можно восстановить в любое время.</string>
+    <string name="cleanup_dest_trash_hint">Можно восстановить из корзины, пока она не очищена.</string>
+    <string name="cleanup_dest_delete_hint">Удаляются навсегда. Восстановить нельзя.</string>
     <string name="cleanup_save">Сохранить</string>
     <string name="cleanup_summary_after">Удалять через %1$s</string>
     <string name="cleanup_summary_keep">Хранить последние %1$d</string>
     <string name="cleanup_unit_days">%1$d д</string>
     <string name="cleanup_unit_minutes">%1$d мин</string>
+    <string name="archive_tab_chats">Чаты</string>
+    <string name="archive_tab_cleaned">Очищенные сообщения</string>
+    <string name="archive_cleaned_intro">Перемещены сюда автоочисткой. Верните сообщение в чат или удалите его.</string>
+    <string name="archive_cleaned_empty">Нет очищенных сообщений</string>
 </resources>

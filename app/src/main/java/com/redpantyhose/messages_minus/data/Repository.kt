@@ -64,7 +64,7 @@ private const val IMPORT_PROGRESS_EVERY = 250
 /** Tag for the MMS provider-import trace; see com.redpantyhose.messages_minus.sms.MmsTrace. */
 private const val TRACE = "MmsImport"
 
-internal const val DB_VERSION = 37
+internal const val DB_VERSION = 38
 
 class Repository(private val context: Context) {
 
@@ -1543,9 +1543,14 @@ class Repository(private val context: Context) {
     }
 
     /** Manually deleted messages kept in Trash → Messages. */
-    fun trashedMessages(): Flow<List<TrashedMessage>> = observe {
+    fun trashedMessages(): Flow<List<TrashedMessage>> = observe { folderMessages(FolderRows.TRASHED_SELECT) }
+
+    /** Messages Auto-cleanup moved to Archive → Cleaned-up messages. */
+    fun archivedMessages(): Flow<List<TrashedMessage>> = observe { folderMessages(FolderRows.ARCHIVED_SELECT) }
+
+    private fun folderMessages(sql: String): List<TrashedMessage> {
         val out = mutableListOf<TrashedMessage>()
-        db.readableDatabase.rawQuery(FolderRows.TRASHED_SELECT, null).use { c ->
+        db.readableDatabase.rawQuery(sql, null).use { c ->
             while (c.moveToNext()) {
                 out.add(
                     FolderRows.trashedMessage(
@@ -1560,7 +1565,7 @@ class Repository(private val context: Context) {
                 )
             }
         }
-        out
+        return out
     }
 
     /** Permanently removes a trashed message. */
@@ -1571,7 +1576,7 @@ class Repository(private val context: Context) {
 
     /** Permanently removes every message-level trash entry. */
     fun emptyMessageTrashSuspend() = runOnIo {
-        db.writableDatabase.execSQL("DELETE FROM messages WHERE deleted_at>0 AND blocked_reason=''")
+        db.writableDatabase.execSQL("DELETE FROM messages WHERE ${FolderRows.TRASHED_WHERE}")
         notifyChanged()
     }
 
@@ -1684,7 +1689,7 @@ class Repository(private val context: Context) {
         ).use { c -> if (c.moveToFirst()) convoId = c.getLong(0) }
         if (convoId == -1L) return
         db.writableDatabase.execSQL(
-            "UPDATE messages SET deleted_at=? WHERE id=?",
+            "UPDATE messages SET deleted_at=?,cleanup_archived=0 WHERE id=?",
             arrayOf(if (deleted) System.currentTimeMillis() else 0L, messageId)
         )
         refreshConversationSnippetFor(convoId)
@@ -1871,7 +1876,7 @@ class Repository(private val context: Context) {
 
     private fun senderCleanupRuleBlocking(conversationId: Long): SenderCleanupRule =
         db.readableDatabase.rawQuery(
-            "SELECT mode,minutes,keep_count,skip_trash FROM sender_cleanup WHERE conversation_id=?",
+            "SELECT mode,minutes,keep_count,destination FROM sender_cleanup WHERE conversation_id=?",
             arrayOf(conversationId.toString())
         ).use { c ->
             if (!c.moveToFirst()) SenderCleanupRule()
@@ -1879,7 +1884,7 @@ class Repository(private val context: Context) {
                 mode = SenderCleanupMode.fromKey(c.getString(0)),
                 minutes = c.getInt(1),
                 keepCount = c.getInt(2),
-                skipTrash = c.getInt(3) == 1
+                destination = CleanupDestination.fromKey(c.getString(3))
             )
         }
 
@@ -1889,9 +1894,9 @@ class Repository(private val context: Context) {
         val r = SenderCleanupPolicy.normalized(rule)
         if (r.active) {
             db.writableDatabase.execSQL(
-                """INSERT OR REPLACE INTO sender_cleanup(conversation_id,mode,minutes,keep_count,skip_trash)
+                """INSERT OR REPLACE INTO sender_cleanup(conversation_id,mode,minutes,keep_count,destination)
                    VALUES(?,?,?,?,?)""",
-                arrayOf<Any?>(conversationId, r.mode.key, r.minutes, r.keepCount, if (r.skipTrash) 1 else 0)
+                arrayOf<Any?>(conversationId, r.mode.key, r.minutes, r.keepCount, r.destination.key)
             )
         } else {
             db.writableDatabase.execSQL(
@@ -1916,7 +1921,7 @@ class Repository(private val context: Context) {
         data class Row(val conversationId: Long, val rule: SenderCleanupRule)
         val rows = mutableListOf<Row>()
         db.readableDatabase.rawQuery(
-            """SELECT s.conversation_id,s.mode,s.minutes,s.keep_count,s.skip_trash
+            """SELECT s.conversation_id,s.mode,s.minutes,s.keep_count,s.destination
                FROM sender_cleanup s JOIN conversations c ON c.id=s.conversation_id
                WHERE c.deleted_at=0
                  AND (SELECT COUNT(*) FROM conversation_recipients r
@@ -1927,7 +1932,8 @@ class Repository(private val context: Context) {
                 rows += Row(
                     c.getLong(0),
                     SenderCleanupRule(
-                        SenderCleanupMode.fromKey(c.getString(1)), c.getInt(2), c.getInt(3), c.getInt(4) == 1
+                        SenderCleanupMode.fromKey(c.getString(1)), c.getInt(2), c.getInt(3),
+                        CleanupDestination.fromKey(c.getString(4))
                     )
                 )
             }
@@ -1943,8 +1949,11 @@ class Repository(private val context: Context) {
             ).use { c -> while (c.moveToNext()) live += CleanupCandidate(c.getLong(0), c.getLong(1)) }
             val doomed = SenderCleanupPolicy.toClean(row.rule, live, now)
             if (doomed.isNotEmpty()) {
-                if (row.rule.skipTrash) deleteMessagesForeverBlocking(doomed)
-                else trashMessagesBlocking(doomed, now)
+                when (row.rule.destination) {
+                    CleanupDestination.ARCHIVE -> trashMessagesBlocking(doomed, now, archived = true)
+                    CleanupDestination.TRASH -> trashMessagesBlocking(doomed, now, archived = false)
+                    CleanupDestination.DELETE -> deleteMessagesForeverBlocking(doomed)
+                }
                 refreshConversationSnippetFor(row.conversationId)
                 changed = true
             }
@@ -1957,12 +1966,12 @@ class Repository(private val context: Context) {
         if (changed) notifyChanged()
     }
 
-    private fun trashMessagesBlocking(ids: List<Long>, now: Long) {
+    private fun trashMessagesBlocking(ids: List<Long>, now: Long, archived: Boolean) {
         ids.chunked(500).forEach { chunk ->
             val ph = chunk.joinToString(",") { "?" }
             db.writableDatabase.execSQL(
-                "UPDATE messages SET deleted_at=? WHERE id IN ($ph)",
-                (listOf<Any?>(now) + chunk).toTypedArray()
+                "UPDATE messages SET deleted_at=?,cleanup_archived=? WHERE id IN ($ph)",
+                (listOf<Any?>(now, if (archived) 1 else 0) + chunk).toTypedArray()
             )
         }
     }
@@ -3536,7 +3545,7 @@ class Repository(private val context: Context) {
                 db.writableDatabase.execSQL(
                     "UPDATE conversations SET deleted_at=0,archived=0 WHERE deleted_at>0"
                 )
-                db.writableDatabase.execSQL("UPDATE messages SET deleted_at=0")
+                db.writableDatabase.execSQL("UPDATE messages SET deleted_at=0,cleanup_archived=0")
                 // Mirror the restored history into the system SMS store.
                 pushLocalMessagesToProvider()
                 reMigrateParticipants()

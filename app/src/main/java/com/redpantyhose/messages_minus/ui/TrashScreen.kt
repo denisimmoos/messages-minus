@@ -366,7 +366,8 @@ internal fun TrashRow(
 internal fun TrashMessageRow(
     msg: TrashedMessage,
     onRestore: () -> Unit,
-    onDeleteForever: () -> Unit
+    onDeleteForever: () -> Unit,
+    showDeletedOn: Boolean = true
 ) {
     val sender = if (msg.name == msg.address) BidiText.ltr(formatPhoneNumber(msg.address)) else msg.name
     Row(
@@ -392,16 +393,18 @@ internal fun TrashMessageRow(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = String.format(
-                    LocalContext.current.getString(R.string.trash_deleted_on),
-                    formatTrashDate(msg.deletedAt)
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1
-            )
+            if (showDeletedOn) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = String.format(
+                        LocalContext.current.getString(R.string.trash_deleted_on),
+                        formatTrashDate(msg.deletedAt)
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
+                )
+            }
         }
         IconButton(onClick = onRestore) {
             Icon(

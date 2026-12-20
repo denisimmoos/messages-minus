@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">maks. 365 dni</string>
     <string name="cleanup_keep_last">Zachowaj tylko ostatnie wiadomości</string>
     <string name="cleanup_messages">Wiadomości</string>
-    <string name="cleanup_skip_trash">Pomiń kosz</string>
-    <string name="cleanup_skip_trash_hint">Usuń trwale. Wiadomości nie będzie można przywrócić.</string>
+    <string name="cleanup_destination">Wyczyszczone wiadomości trafiają do</string>
+    <string name="cleanup_dest_archive">Archiwum</string>
+    <string name="cleanup_dest_trash">Kosz</string>
+    <string name="cleanup_dest_delete">Usuń</string>
+    <string name="cleanup_dest_archive_hint">Ukryte w czacie i przechowywane w archiwum. Możesz je przywrócić w każdej chwili.</string>
+    <string name="cleanup_dest_trash_hint">Można je przywrócić z kosza, dopóki nie zostanie opróżniony.</string>
+    <string name="cleanup_dest_delete_hint">Usunięte na stałe. Nie można ich przywrócić.</string>
     <string name="cleanup_save">Zapisz</string>
     <string name="cleanup_summary_after">Usuń po %1$s</string>
     <string name="cleanup_summary_keep">Zachowaj ostatnie %1$d</string>
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
+    <string name="archive_tab_chats">Czaty</string>
+    <string name="archive_tab_cleaned">Wyczyszczone wiadomości</string>
+    <string name="archive_cleaned_intro">Przeniesione tutaj przez automatyczne czyszczenie. Przywróć wiadomość do czatu lub ją usuń.</string>
+    <string name="archive_cleaned_empty">Brak wyczyszczonych wiadomości</string>
 </resources>

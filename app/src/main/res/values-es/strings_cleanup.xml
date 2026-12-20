@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">máx. 365 días</string>
     <string name="cleanup_keep_last">Conservar solo los últimos mensajes</string>
     <string name="cleanup_messages">Mensajes</string>
-    <string name="cleanup_skip_trash">Omitir la papelera</string>
-    <string name="cleanup_skip_trash_hint">Eliminar definitivamente. Los mensajes no se podrán restaurar.</string>
+    <string name="cleanup_destination">Los mensajes limpiados van a</string>
+    <string name="cleanup_dest_archive">Archivo</string>
+    <string name="cleanup_dest_trash">Papelera</string>
+    <string name="cleanup_dest_delete">Eliminar</string>
+    <string name="cleanup_dest_archive_hint">Ocultos en el chat y guardados en el archivo. Puedes restaurarlos cuando quieras.</string>
+    <string name="cleanup_dest_trash_hint">Se pueden restaurar desde la papelera hasta que se vacíe.</string>
+    <string name="cleanup_dest_delete_hint">Eliminados definitivamente. No se pueden restaurar.</string>
     <string name="cleanup_save">Guardar</string>
     <string name="cleanup_summary_after">Eliminar tras %1$s</string>
     <string name="cleanup_summary_keep">Conservar los últimos %1$d</string>
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
+    <string name="archive_tab_chats">Chats</string>
+    <string name="archive_tab_cleaned">Mensajes limpiados</string>
+    <string name="archive_cleaned_intro">Movidos aquí por la limpieza automática. Restaura un mensaje en su chat o elimínalo.</string>
+    <string name="archive_cleaned_empty">No hay mensajes limpiados</string>
 </resources>

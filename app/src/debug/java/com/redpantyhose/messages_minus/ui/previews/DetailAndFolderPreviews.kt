@@ -277,6 +277,32 @@ private fun TrashRowsPreview() {
 }
 
 @PreviewLightDark
+@Preview(name = "Archive: cleaned-up messages", showBackground = true, widthDp = 380, heightDp = 420)
+@Composable
+private fun CleanedUpMessagesPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.ArchiveTabs(cleanedCount = 2, showCleaned = true, onShowCleaned = {})
+        com.redpantyhose.messages_minus.ui.CleanedUpMessagesList(
+            messages = listOf(
+                sampleTrashedMessage(1, "PostFinance", "Your code is 482913. Valid for 5 minutes."),
+                sampleTrashedMessage(2, "DHL Express", "Your parcel arrives today 10:00 to 14:00.")
+            ),
+            onRestore = {},
+            onDeleteForever = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Archive: no cleaned-up messages", showBackground = true, widthDp = 380, heightDp = 200)
+@Composable
+private fun CleanedUpMessagesEmptyPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.CleanedUpMessagesList(messages = emptyList(), onRestore = {}, onDeleteForever = {})
+    }
+}
+
+@PreviewLightDark
 @Preview(name = "Empty states", showBackground = true, widthDp = 380, heightDp = 300)
 @Composable
 private fun EmptyStatesPreview() {

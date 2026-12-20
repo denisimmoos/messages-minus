@@ -467,6 +467,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun trashedMessages(): Flow<List<TrashedMessage>> = repo.trashedMessages()
 
+    fun archivedMessages(): Flow<List<TrashedMessage>> = repo.archivedMessages()
+
     fun deleteMessageForever(messageId: Long) =
         scope.launch { repo.deleteMessageForeverSuspend(messageId) }
 

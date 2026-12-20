@@ -81,7 +81,7 @@ class SenderCleanupPolicyTest {
         assertEquals(SenderCleanupMode.OFF, r.mode)
         assertEquals(15, r.minutes)
         assertEquals(15, r.keepCount)
-        assertEquals(false, r.skipTrash)
+        assertEquals(CleanupDestination.ARCHIVE, r.destination)
     }
 
     @Test
@@ -118,8 +118,42 @@ class SenderCleanupPolicyTest {
 
     @Test
     fun trashAutoEmptyCoversSingleMessages() {
-        assertTrue(sources.contains("TRASHED_MESSAGE_SQL = \"deleted_at>0 AND blocked_reason='' AND deleted_at<?\""))
+        assertTrue(sources.contains("TRASHED_MESSAGE_SQL = \"deleted_at>0 AND blocked_reason='' AND cleanup_archived=0 AND deleted_at<?\""))
         assertTrue(sources.contains("SELECT id FROM messages WHERE \${RetentionPolicy.TRASHED_MESSAGE_SQL}"))
+    }
+
+    @Test
+    fun destinationKeysSurviveStorageAndUnknownMeansArchive() {
+        CleanupDestination.entries.forEach { assertEquals(it, CleanupDestination.fromKey(it.key)) }
+        assertEquals(CleanupDestination.ARCHIVE, CleanupDestination.fromKey(null))
+        assertEquals(CleanupDestination.ARCHIVE, CleanupDestination.fromKey("garbage"))
+    }
+
+    @Test
+    fun thePassSendsMessagesWhereTheRuleSays() {
+        val body = Regex("private fun applySenderCleanupBlocking[\\s\\S]{0,4000}?\\n    }").find(sources)!!.value
+        assertTrue(body.contains("CleanupDestination.ARCHIVE -> trashMessagesBlocking(doomed, now, archived = true)"))
+        assertTrue(body.contains("CleanupDestination.TRASH -> trashMessagesBlocking(doomed, now, archived = false)"))
+        assertTrue(body.contains("CleanupDestination.DELETE -> deleteMessagesForeverBlocking(doomed)"))
+        assertTrue(sources.contains("UPDATE messages SET deleted_at=?,cleanup_archived=? WHERE id IN"))
+    }
+
+    @Test
+    fun oldRulesKeepTheirBehaviourAfterTheMigration() {
+        assertTrue(sources.contains("if (oldVersion < 38) migrateToCleanupDestination(db)"))
+        assertTrue(sources.contains("UPDATE sender_cleanup SET destination=CASE skip_trash WHEN 1 THEN 'delete' ELSE 'trash' END"))
+        assertTrue(sources.contains("destination TEXT NOT NULL DEFAULT 'archive'"))
+        assertTrue(sources.contains("ALTER TABLE messages ADD COLUMN cleanup_archived INTEGER NOT NULL DEFAULT 0"))
+    }
+
+    @Test
+    fun archivedMessagesStayOutOfTrashAndComeBackClean() {
+        assertTrue(FolderRows.TRASHED_SELECT.contains("m.cleanup_archived=0"))
+        assertTrue(FolderRows.ARCHIVED_SELECT.contains("m.cleanup_archived=1"))
+        assertTrue(FolderRows.TRASHED_WHERE.contains("cleanup_archived=0"))
+        assertTrue(sources.contains("DELETE FROM messages WHERE \${FolderRows.TRASHED_WHERE}"))
+        assertTrue(sources.contains("UPDATE messages SET deleted_at=?,cleanup_archived=0 WHERE id=?"))
+        assertTrue(sources.contains("UPDATE messages SET deleted_at=0,cleanup_archived=0"))
     }
 
     @Test

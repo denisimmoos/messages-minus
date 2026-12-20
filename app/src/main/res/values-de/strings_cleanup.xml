@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">max. 365 Tage</string>
     <string name="cleanup_keep_last">Nur die letzten Nachrichten behalten</string>
     <string name="cleanup_messages">Nachrichten</string>
-    <string name="cleanup_skip_trash">Papierkorb überspringen</string>
-    <string name="cleanup_skip_trash_hint">Endgültig löschen. Nachrichten können nicht wiederhergestellt werden.</string>
+    <string name="cleanup_destination">Bereinigte Nachrichten</string>
+    <string name="cleanup_dest_archive">Archiv</string>
+    <string name="cleanup_dest_trash">Papierkorb</string>
+    <string name="cleanup_dest_delete">Löschen</string>
+    <string name="cleanup_dest_archive_hint">Im Chat ausgeblendet und im Archiv aufbewahrt. Jederzeit wiederherstellbar.</string>
+    <string name="cleanup_dest_trash_hint">Im Papierkorb wiederherstellbar, bis er geleert wird.</string>
+    <string name="cleanup_dest_delete_hint">Endgültig gelöscht. Nachrichten können nicht wiederhergestellt werden.</string>
     <string name="cleanup_save">Speichern</string>
     <string name="cleanup_summary_after">Löschen nach %1$s</string>
     <string name="cleanup_summary_keep">Letzte %1$d behalten</string>
     <string name="cleanup_unit_days">%1$d T</string>
     <string name="cleanup_unit_minutes">%1$d Min</string>
+    <string name="archive_tab_chats">Chats</string>
+    <string name="archive_tab_cleaned">Bereinigte Nachrichten</string>
+    <string name="archive_cleaned_intro">Von der automatischen Bereinigung hierher verschoben. Stelle eine Nachricht in ihrem Chat wieder her oder lösche sie.</string>
+    <string name="archive_cleaned_empty">Keine bereinigten Nachrichten</string>
 </resources>

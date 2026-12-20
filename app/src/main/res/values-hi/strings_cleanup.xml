@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">अधिकतम 365 दिन</string>
     <string name="cleanup_keep_last">सिर्फ़ आख़िरी संदेश रखें</string>
     <string name="cleanup_messages">संदेश</string>
-    <string name="cleanup_skip_trash">ट्रैश छोड़ें</string>
-    <string name="cleanup_skip_trash_hint">हमेशा के लिए हटाएं. संदेश वापस नहीं लाए जा सकेंगे.</string>
+    <string name="cleanup_destination">साफ़ किए गए संदेश यहाँ जाते हैं</string>
+    <string name="cleanup_dest_archive">संग्रह</string>
+    <string name="cleanup_dest_trash">ट्रैश</string>
+    <string name="cleanup_dest_delete">हटाएँ</string>
+    <string name="cleanup_dest_archive_hint">चैट से छिपे और संग्रह में रखे जाते हैं। कभी भी वापस ला सकते हैं।</string>
+    <string name="cleanup_dest_trash_hint">ट्रैश खाली होने तक ट्रैश से वापस ला सकते हैं।</string>
+    <string name="cleanup_dest_delete_hint">हमेशा के लिए हटाए जाते हैं। वापस नहीं ला सकते।</string>
     <string name="cleanup_save">सेव करें</string>
     <string name="cleanup_summary_after">%1$s बाद हटाएं</string>
     <string name="cleanup_summary_keep">आख़िरी %1$d रखें</string>
     <string name="cleanup_unit_days">%1$d दिन</string>
     <string name="cleanup_unit_minutes">%1$d मिनट</string>
+    <string name="archive_tab_chats">चैट</string>
+    <string name="archive_tab_cleaned">साफ़ किए गए संदेश</string>
+    <string name="archive_cleaned_intro">अपने-आप सफ़ाई ने इन्हें यहाँ भेजा है। किसी संदेश को उसकी चैट में वापस लाएँ या हटाएँ।</string>
+    <string name="archive_cleaned_empty">कोई साफ़ किया गया संदेश नहीं</string>
 </resources>

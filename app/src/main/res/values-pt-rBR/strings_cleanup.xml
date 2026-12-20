@@ -9,11 +9,20 @@
     <string name="cleanup_max_days">máx. 365 dias</string>
     <string name="cleanup_keep_last">Manter só as últimas mensagens</string>
     <string name="cleanup_messages">Mensagens</string>
-    <string name="cleanup_skip_trash">Pular a lixeira</string>
-    <string name="cleanup_skip_trash_hint">Excluir permanentemente. As mensagens não poderão ser restauradas.</string>
+    <string name="cleanup_destination">Mensagens limpas vão para</string>
+    <string name="cleanup_dest_archive">Arquivo</string>
+    <string name="cleanup_dest_trash">Lixeira</string>
+    <string name="cleanup_dest_delete">Excluir</string>
+    <string name="cleanup_dest_archive_hint">Ocultas na conversa e guardadas no arquivo. Restaure quando quiser.</string>
+    <string name="cleanup_dest_trash_hint">Podem ser restauradas da lixeira até ela ser esvaziada.</string>
+    <string name="cleanup_dest_delete_hint">Excluídas permanentemente. Não podem ser restauradas.</string>
     <string name="cleanup_save">Salvar</string>
     <string name="cleanup_summary_after">Excluir após %1$s</string>
     <string name="cleanup_summary_keep">Manter as últimas %1$d</string>
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
+    <string name="archive_tab_chats">Conversas</string>
+    <string name="archive_tab_cleaned">Mensagens limpas</string>
+    <string name="archive_cleaned_intro">Movidas para cá pela limpeza automática. Restaure uma mensagem na conversa ou exclua-a.</string>
+    <string name="archive_cleaned_empty">Nenhuma mensagem limpa</string>
 </resources>

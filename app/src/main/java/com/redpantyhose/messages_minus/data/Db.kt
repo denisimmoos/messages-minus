@@ -63,6 +63,7 @@ class Db(context: Context) :
                 sub_id INTEGER NOT NULL DEFAULT -1,
                 deleted_at INTEGER NOT NULL DEFAULT 0,
                 blocked_reason TEXT NOT NULL DEFAULT '',
+                cleanup_archived INTEGER NOT NULL DEFAULT 0,
                 starred INTEGER NOT NULL DEFAULT 0)"""
         )
         db.execSQL("CREATE INDEX idx_messages_conversation ON messages(conversation_id)")
@@ -140,7 +141,8 @@ class Db(context: Context) :
                 mode TEXT NOT NULL,
                 minutes INTEGER NOT NULL,
                 keep_count INTEGER NOT NULL,
-                skip_trash INTEGER NOT NULL DEFAULT 0)"""
+                skip_trash INTEGER NOT NULL DEFAULT 0,
+                destination TEXT NOT NULL DEFAULT 'archive')"""
         )
     }
 
@@ -386,6 +388,24 @@ class Db(context: Context) :
         }
         if (oldVersion < 36) createSenderCleanup(db)
         if (oldVersion < 37) migrateToMarkAsSpam(db)
+        if (oldVersion < 38) migrateToCleanupDestination(db)
+    }
+
+    /**
+     * v38: a cleanup rule picks Archive, Trash or Delete instead of the Skip
+     * Trash switch. Rules saved before keep doing what they did (skip_trash 1 →
+     * delete, else trash); new rules default to Archive. Messages a rule
+     * archives are trashed rows marked cleanup_archived, so every query that
+     * hides trashed messages hides them too.
+     */
+    private fun migrateToCleanupDestination(db: SQLiteDatabase) {
+        if (!hasColumn(db, "sender_cleanup", "destination")) {
+            db.execSQL("ALTER TABLE sender_cleanup ADD COLUMN destination TEXT NOT NULL DEFAULT 'archive'")
+            db.execSQL("UPDATE sender_cleanup SET destination=CASE skip_trash WHEN 1 THEN 'delete' ELSE 'trash' END")
+        }
+        if (!hasColumn(db, "messages", "cleanup_archived")) {
+            db.execSQL("ALTER TABLE messages ADD COLUMN cleanup_archived INTEGER NOT NULL DEFAULT 0")
+        }
     }
 
     /**

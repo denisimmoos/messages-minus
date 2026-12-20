@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -20,7 +19,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,6 +34,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.CleanupDestination
 import com.redpantyhose.messages_minus.data.SenderCleanupMode
 import com.redpantyhose.messages_minus.data.SenderCleanupPolicy
 import com.redpantyhose.messages_minus.data.SenderCleanupRule
@@ -68,14 +70,14 @@ internal fun SenderCleanupDialog(
     var days by remember { mutableStateOf(initialDays.toString()) }
     var minutes by remember { mutableStateOf(initialMinutes.toString()) }
     var count by remember { mutableStateOf(initial.keepCount.toString()) }
-    var skipTrash by remember { mutableStateOf(initial.skipTrash) }
+    var destination by remember { mutableStateOf(initial.destination) }
 
     fun current() = SenderCleanupPolicy.normalized(
         SenderCleanupRule(
             mode = mode,
             minutes = SenderCleanupPolicy.totalMinutes(days.toIntOrNull() ?: 0, minutes.toIntOrNull() ?: 0),
             keepCount = count.toIntOrNull() ?: SenderCleanupPolicy.DEFAULT_KEEP,
-            skipTrash = skipTrash
+            destination = destination
         )
     )
 
@@ -118,30 +120,11 @@ internal fun SenderCleanupDialog(
                     ) { count = it }
                 }
                 HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                val skipEnabled = mode != SenderCleanupMode.OFF
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .toggleable(
-                            value = skipTrash,
-                            enabled = skipEnabled,
-                            role = Role.Switch,
-                            onValueChange = { skipTrash = it }
-                        )
-                        .padding(vertical = 4.dp)
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.cleanup_skip_trash), style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            stringResource(R.string.cleanup_skip_trash_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    Switch(checked = skipTrash, onCheckedChange = null, enabled = skipEnabled)
-                }
+                CleanupDestinationPicker(
+                    selected = destination,
+                    enabled = mode != SenderCleanupMode.OFF,
+                    onSelect = { destination = it }
+                )
             }
         },
         confirmButton = {
@@ -179,4 +162,51 @@ internal fun CleanupNumberField(label: String, value: String, enabled: Boolean, 
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         modifier = Modifier.width(96.dp)
     )
+}
+
+private fun destinationLabel(d: CleanupDestination): Int = when (d) {
+    CleanupDestination.ARCHIVE -> R.string.cleanup_dest_archive
+    CleanupDestination.TRASH -> R.string.cleanup_dest_trash
+    CleanupDestination.DELETE -> R.string.cleanup_dest_delete
+}
+
+private fun destinationHint(d: CleanupDestination): Int = when (d) {
+    CleanupDestination.ARCHIVE -> R.string.cleanup_dest_archive_hint
+    CleanupDestination.TRASH -> R.string.cleanup_dest_trash_hint
+    CleanupDestination.DELETE -> R.string.cleanup_dest_delete_hint
+}
+
+/** Archive, Trash or Delete for the messages a rule cleans up. */
+@Composable
+internal fun CleanupDestinationPicker(
+    selected: CleanupDestination,
+    enabled: Boolean,
+    onSelect: (CleanupDestination) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.cleanup_destination), style = MaterialTheme.typography.titleSmall)
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            CleanupDestination.entries.forEachIndexed { index, d ->
+                val danger = d == CleanupDestination.DELETE
+                SegmentedButton(
+                    selected = selected == d,
+                    onClick = { onSelect(d) },
+                    enabled = enabled,
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = CleanupDestination.entries.size),
+                    colors = if (danger) SegmentedButtonDefaults.colors(
+                        activeContainerColor = MaterialTheme.colorScheme.errorContainer,
+                        activeContentColor = MaterialTheme.colorScheme.onErrorContainer
+                    ) else SegmentedButtonDefaults.colors(),
+                    icon = {}
+                ) {
+                    Text(stringResource(destinationLabel(d)), maxLines = 1)
+                }
+            }
+        }
+        Text(
+            stringResource(destinationHint(selected)),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
 }

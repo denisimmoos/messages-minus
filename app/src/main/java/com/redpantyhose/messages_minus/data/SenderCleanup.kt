@@ -11,6 +11,19 @@ enum class SenderCleanupMode(val key: String) {
     }
 }
 
+/** Where a rule puts the messages it cleans up. Archive keeps them out of the
+ *  chat but restorable for good; Trash empties itself on its own timer. */
+enum class CleanupDestination(val key: String) {
+    ARCHIVE("archive"),
+    TRASH("trash"),
+    DELETE("delete");
+
+    companion object {
+        val DEFAULT = ARCHIVE
+        fun fromKey(key: String?): CleanupDestination = entries.firstOrNull { it.key == key } ?: DEFAULT
+    }
+}
+
 /**
  * A per-conversation cleanup rule. Both numbers are kept whichever mode is
  * active, so switching modes in the dialog does not lose the other value.
@@ -19,7 +32,7 @@ data class SenderCleanupRule(
     val mode: SenderCleanupMode = SenderCleanupMode.OFF,
     val minutes: Int = SenderCleanupPolicy.DEFAULT_MINUTES,
     val keepCount: Int = SenderCleanupPolicy.DEFAULT_KEEP,
-    val skipTrash: Boolean = false
+    val destination: CleanupDestination = CleanupDestination.DEFAULT
 ) {
     val active: Boolean get() = mode != SenderCleanupMode.OFF
 }

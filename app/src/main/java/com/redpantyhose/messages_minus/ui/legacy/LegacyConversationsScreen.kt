@@ -120,6 +120,8 @@ import com.redpantyhose.messages_minus.ui.theme.motionSpring
 import com.redpantyhose.messages_minus.ui.theme.motionTween
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.ui.ArchiveTabs
+import com.redpantyhose.messages_minus.ui.CleanedUpMessagesList
 import com.redpantyhose.messages_minus.hideUrls
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.ConversationList
@@ -180,6 +182,8 @@ fun ConversationsScreen(
     var searching by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var showArchived by remember { mutableStateOf(false) }
+    var archiveShowCleaned by remember { mutableStateOf(false) }
+    val archivedMessages by remember(vm) { vm.archivedMessages() }.collectAsStateWithLifecycle(emptyList())
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -339,7 +343,7 @@ fun ConversationsScreen(
         }
     }
 
-    val showArchiving = vm.settings.archivingEnabled
+    val showArchiving = vm.settings.archivingEnabled || archivedMessages.isNotEmpty()
     val unreadAtTop = vm.settings.unreadAtTopEnabled
 
     val resolved = com.redpantyhose.messages_minus.ui.rememberSearchQueryFilters(
@@ -518,6 +522,10 @@ fun ConversationsScreen(
                 }
             }
 
+            if (showArchived && !searching && archivedMessages.isNotEmpty()) {
+                ArchiveTabs(archivedMessages.size, archiveShowCleaned) { archiveShowCleaned = it }
+            }
+
             syncProgress?.let { progress ->
                 LinearProgressIndicator(
                     progress = { progress },
@@ -528,7 +536,14 @@ fun ConversationsScreen(
                 )
             }
 
-            if (!loaded) {
+            if (showArchived && !searching && archiveShowCleaned && archivedMessages.isNotEmpty()) {
+                CleanedUpMessagesList(
+                    messages = archivedMessages,
+                    onRestore = { vm.restoreMessage(it) },
+                    onDeleteForever = { vm.deleteMessageForever(it) },
+                    modifier = Modifier.weight(1f)
+                )
+            } else if (!loaded) {
                 ProvideShimmer {
                     LazyColumn(modifier = Modifier.weight(1f)) {
                         items(8, key = { "skeleton_$it" }) { SkeletonConversationRow() }
