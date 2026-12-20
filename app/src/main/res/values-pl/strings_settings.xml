@@ -5,8 +5,8 @@
     <string name="about_diagnostics_body">W przeglądarce otworzy się formularz zgłoszenia na GitHubie z wpisanym podsumowaniem i danymi diagnostycznymi: wersja aplikacji, motyw, powiadomienia, dane SIM. Historia wiadomości, kontakty i numer telefonu nigdy nie są dołączane.</string>
     <string name="about_issue_subtitle">Dołącza dane diagnostyczne: informacje o aplikacji, ustawienia, SIM. Nigdy Twoje wiadomości.</string>
     <string name="about_issue_title">Zgłoś problem</string>
-    <string name="about_licences_intro">Messages korzysta z tych projektów open source.</string>
-    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber (Apache 2.0)</string>
+    <string name="about_licences_intro">Messages⁻ to wolne oprogramowanie na licencji GNU GPL v3, fork aplikacji Messages autorstwa an1ndra. Korzysta z tych projektów open source.</string>
+    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber · DM Sans · Figtree</string>
     <string name="about_licences_title">Licencje open source</string>
     <string name="about_open_failed">Brak przeglądarki do otwarcia tego linku.</string>
     <string name="about_open_with_diagnostics">Otwórz z danymi diagnostycznymi</string>
@@ -14,8 +14,8 @@
     <string name="about_share_subtitle">Powiedz znajomym o tej aplikacji.</string>
     <string name="about_share_text">Zobacz Messages⁻ — darmowa aplikacja SMS działająca offline, bez reklam, bez konta i bez śledzenia.\n\nPobierz: %1$s</string>
     <string name="about_share_title">Udostępnij Messages⁻</string>
-    <string name="about_star_subtitle">Podoba się aplikacja? Dodaj jej gwiazdkę — pomoże innym ją znaleźć.</string>
-    <string name="about_star_title">Dodaj gwiazdkę na GitHubie</string>
+    <string name="about_readme_subtitle">Co robi aplikacja, jak ją zainstalować i jak jej używać.</string>
+    <string name="about_readme_title">README na GitHubie</string>
     <string name="settings_about_title">O aplikacji</string>
     <string name="settings_about_version">Wersja %1$s (%2$d)</string>
     <string name="settings_title">Ustawienia</string>

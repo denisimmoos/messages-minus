@@ -112,7 +112,7 @@ object SettingsSearch {
             R.string.settings_mms_enabled)
         screen(Route.ABOUT, R.string.settings_about_title,
             R.string.about_issue_title,
-            R.string.about_star_title,
+            R.string.about_readme_title,
             R.string.about_share_title,
             R.string.about_licences_title)
     }

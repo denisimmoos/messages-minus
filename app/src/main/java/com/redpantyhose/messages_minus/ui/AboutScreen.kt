@@ -78,8 +78,10 @@ internal object AboutLinks {
     fun releaseName(versionName: String): String =
         versionName.substringBefore(" ").substringBefore("-debug-")
 
-    /** The repository at the branch this build came from. */
-    fun repoUrl(versionName: String): String = "$REPO_URL/tree/${branchFor(versionName)}"
+    /** The README of the branch this build came from: a beta reads the
+     *  development README, a stable release the one on main. */
+    fun readmeUrl(versionName: String): String =
+        "$REPO_URL/blob/${branchFor(versionName)}/README.md"
 
     /** Where the signed APKs live: the newest stable release, or the release
      *  list for a pre-release (latest skips pre-releases). */
@@ -112,6 +114,10 @@ internal object AboutLinks {
             "Coil",
             "libphonenumber",
             "Kotlin coroutines"
+        ),
+        "SIL Open Font License 1.1" to listOf(
+            "DM Sans",
+            "Figtree"
         )
     )
 
@@ -218,7 +224,7 @@ private fun shareApp(context: Context, chooserTitle: String, text: String) {
 
 /**
  * Who made the app, what it is, and the three things a reader can do about
- * it: star it, report a problem, or pass it on.
+ * it: read the README, report a problem, or pass it on.
  *
  * Takes no AppViewModel: everything shown is static except the diagnostics,
  * which arrive through [requestDiagnostics] so this screen stays previewable.
@@ -288,9 +294,9 @@ internal fun AboutScreen(
             SearchableSettingsCard(0) {
                 SettingsRow(
                     position = RowPosition.FIRST,
-                    title = stringResource(R.string.about_star_title),
-                    subtitle = stringResource(R.string.about_star_subtitle),
-                    onClick = { openAboutUrl(context, AboutLinks.repoUrl(versionName)) }
+                    title = stringResource(R.string.about_readme_title),
+                    subtitle = stringResource(R.string.about_readme_subtitle),
+                    onClick = { openAboutUrl(context, AboutLinks.readmeUrl(versionName)) }
                 )
                 SettingsRow(
                     position = RowPosition.MIDDLE,

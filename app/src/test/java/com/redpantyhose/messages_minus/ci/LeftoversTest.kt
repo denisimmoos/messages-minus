@@ -19,7 +19,8 @@ class LeftoversTest {
             "fastlane", "scripts", ".gitmodules", "crowdin.yml",
             "docs/design", "docs/Development.md", "docs/lane8-integrator-patches.md",
             "docs/get-it-on-fdroid.png", "docs/get-it-on-github.png",
-            ".github/dependabot.yml", ".github/pull_request_template.md",
+            ".github/pull_request_template.md",
+            ".github/ISSUE_TEMPLATE/bug_report.md", ".github/ISSUE_TEMPLATE/feature_request.md",
             "app/src/androidTest",
         )
         val back = gone.filter { File(root, it).exists() }

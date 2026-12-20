@@ -36,6 +36,7 @@ Even minor = stable on `main` (1.2.0, 1.2.1), no dash. Odd minor = pre-release o
    - run the **full** unit suite and build the release APK once: `CI=1 ./gradlew :app:assembleRelease` (unsigned) or with `RELEASE_KEYSTORE`, `KEYSTORE_PASSWORD`, `KEY_PASSWORD`, `KEY_ALIAS=sideload` set. R8 shrinks only the release build: a missing keep rule in `app/proguard-rules.pro` crashes it at launch while debug builds work.
 1. Raise `versionName` and `versionCode` in `app/build.gradle.kts` (literal values; F-Droid reads them).
 2. Optional release notes in `docs/release-notes/v<version>.md`; without them GitHub lists the changes.
+   Add the version on top of the `app-version` list in both `.github/ISSUE_TEMPLATE/*.yml` (IssueTemplatesTest checks it).
 3. One commit, push after the user's ok (`.agents/skills/branches`).
 4. `.github/workflows/tests.yml` runs; after it is green on `development` or `main`, `.github/workflows/release.yml` creates the tag and the release with the signed APK (`messages-minus-v<version>.apk`). A version on the wrong branch is skipped with a notice. It needs the repository secret `SIDELOAD_KEYSTORE_BASE64` (`SIDELOAD_PASSWORD` optional, default `sideload`) and checks the signer is `CN=Messages sideload` (the release key's historic name; its file is `messages-signing/sideload.keystore` in the shared files, never committed), so every release installs over the last.
 5. Never upload R8's `mapping.txt` anywhere.

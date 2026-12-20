@@ -1,0 +1,22 @@
+name: Feature request
+description: An idea for something new or a change.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What you would like
+      description: English or German.
+      placeholder: Clean up texts from one sender after a week.
+    validations:
+      required: true
+  - type: dropdown
+    id: app-version
+    attributes:
+      label: Version you are currently using
+      description: Settings > About. The newest version is on top.
+      options:
+        # Release skill: add each new release on top.
+        - 0.9.0-beta
+    validations:
+      required: true

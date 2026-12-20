@@ -30,8 +30,9 @@ class AboutLinksTest {
         assertEquals("development", AboutLinks.branchFor("0.9.0-beta"))
         assertEquals("development", AboutLinks.branchFor("1.3.0-rc1"))
         assertEquals("main", AboutLinks.branchFor("1.2.0"))
-        assertEquals("https://github.com/denisimmoos/messages-minus/tree/development", AboutLinks.repoUrl("0.9.0-beta"))
-        assertEquals("https://github.com/denisimmoos/messages-minus/tree/main", AboutLinks.repoUrl("1.2.0"))
+        assertEquals("https://github.com/denisimmoos/messages-minus/blob/development/README.md", AboutLinks.readmeUrl("0.9.0-beta"))
+        assertEquals("https://github.com/denisimmoos/messages-minus/blob/main/README.md", AboutLinks.readmeUrl("1.2.0"))
+        assertEquals("https://github.com/denisimmoos/messages-minus/blob/main/README.md", AboutLinks.readmeUrl("1.2.0-debug-32f37c8"))
         assertEquals("denisimmoos", AboutLinks.DEVELOPER)
     }
 
@@ -208,4 +209,27 @@ class AboutLinksTest {
             AboutLinks.LICENCES.keys.toList()
         )
     }
+
+    @Test
+    fun bundledFontsAreCreditedUnderTheirOwnLicence() {
+        // DM Sans and Figtree ship in res/font under the SIL OFL, whose text
+        // sits in assets/licenses; the dialog must name them, not only Apache.
+        assertEquals(listOf("DM Sans", "Figtree"), AboutLinks.LICENCES["SIL Open Font License 1.1"])
+        val assets = java.io.File(projectFile("app/src/main/assets/licenses"))
+        assertTrue(java.io.File(assets, "DMSans-OFL.txt").exists())
+        assertTrue(java.io.File(assets, "Figtree-OFL.txt").exists())
+    }
+
+    @Test
+    fun aboutNamesTheAppLicenceAndPointsToTheReadmeNotAStar() {
+        val values = java.io.File(projectFile("app/src/main/res/values/strings_settings.xml")).readText()
+        val intro = Regex("""name="about_licences_intro">([^<]*)<""").find(values)!!.groupValues[1]
+        assertTrue(intro, intro.contains("Messages⁻") && intro.contains("GPL v3") && intro.contains("an1ndra"))
+        assertTrue("the star row is gone", !values.contains("about_star_"))
+        assertTrue(java.io.File(projectFile("LICENSE")).readText().contains("GNU GENERAL PUBLIC LICENSE"))
+        assertTrue(java.io.File(projectFile("LICENSE")).readText().contains("Version 3"))
+    }
+
+    private fun projectFile(path: String): String =
+        java.io.File(com.redpantyhose.messages_minus.i18n.LocaleCatalog.repoRoot(), path).path
 }
