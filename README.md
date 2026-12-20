@@ -46,7 +46,7 @@ Built with **Kotlin + Jetpack Compose + Material 3 (M3)**. No internet permissio
 ### GitHub Releases
 <a href="https://github.com/an1ndra/Messages/releases/latest"><img src="docs/get-it-on-github.png" alt="Get it on GitHub" height="80"></a>
 
-Download the latest APK directly from [GitHub Releases](https://github.com/denisimmoos/Messages/releases) — no store account needed.
+Download the latest APK directly from [GitHub Releases](https://github.com/denisimmoos/messages-minus/releases) — no store account needed.
 
 ### F-Droid
 <a href="https://f-droid.org/en/packages/com.redpantyhose.messages_minus/"><img src="docs/get-it-on-fdroid.png" alt="Get it on F-Droid" height="80"></a>

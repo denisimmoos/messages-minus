@@ -3,7 +3,7 @@
 Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offline SMS/MMS app for Android.
 **Kotlin + Jetpack Compose + Material 3**, min SDK 29.
 
-- Repo: `denisimmoos/Messages`. Default and work branch **`development`** (pre-releases); `main` gets the stable releases; `Develop` mirrors upstream.
+- Repo: `denisimmoos/messages-minus`. Default and work branch **`development`** (pre-releases); `main` gets the stable releases; `Develop` mirrors upstream.
 - App id and code package `com.redpantyhose.messages_minus` (sources under `com/redpantyhose/messages_minus/`), label "Messages Minus", so it installs next to the original app.
 
 ## Environment
