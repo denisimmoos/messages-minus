@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.anindra.messages"
+        applicationId = "claude.redpantyhose.messages_minus"
         minSdk = 29
         targetSdk = 36
         versionCode = 41
@@ -61,6 +61,16 @@ android {
         // but signed with the debug key so it installs over a debug build.
         create("sideload") {
             initWith(getByName("debug"))
+            // A fixed key (-PsideloadKeystore=path) lets each new build update
+            // the last one; without it the machine's debug key is used.
+            (findProperty("sideloadKeystore") as String?)?.let { path ->
+                signingConfig = signingConfigs.create("sideloadKey") {
+                    storeFile = file(path)
+                    storePassword = findProperty("sideloadStorePassword") as String? ?: "sideload"
+                    keyAlias = findProperty("sideloadKeyAlias") as String? ?: "sideload"
+                    keyPassword = findProperty("sideloadKeyPassword") as String? ?: "sideload"
+                }
+            }
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true

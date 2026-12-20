@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">消息</string>
+    <string name="app_name">Messages Minus</string>
 
     <string name="lock_title">验证以访问您的消息</string>
     <string name="lock_unlock_title">解锁消息</string>

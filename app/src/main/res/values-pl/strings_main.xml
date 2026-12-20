@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wiadomości</string>
+    <string name="app_name">Messages Minus</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">Uwierzytelnij, aby uzyskać dostęp do wiadomości</string>

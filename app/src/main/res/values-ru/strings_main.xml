@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages</string>
+    <string name="app_name">Messages Minus</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">Аутентификация для доступа к сообщениям</string>
