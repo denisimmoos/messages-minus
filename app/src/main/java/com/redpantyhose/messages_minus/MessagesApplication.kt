@@ -17,6 +17,7 @@ import com.redpantyhose.messages_minus.data.RetentionPolicy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import okio.Path.Companion.toOkioPath
@@ -76,7 +77,9 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
         // repository's flows: a change has to be pushed at them.
         repository.onChanged = { com.redpantyhose.messages_minus.widget.WidgetRefresh.request(this) }
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
-            repository.settings.revision.collect {
+            // drop(1): the current value is not a change. Collecting it woke the
+            // widgets on every process start (each SMS, alarm or broadcast).
+            repository.settings.revision.drop(1).collect {
                 com.redpantyhose.messages_minus.widget.WidgetRefresh.request(this@MessagesApplication)
             }
         }
