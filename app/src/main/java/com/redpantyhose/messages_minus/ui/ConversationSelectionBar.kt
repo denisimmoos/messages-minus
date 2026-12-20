@@ -49,8 +49,12 @@ fun ConversationSelectionBar(
                 )
             }
             Text(
-                text = androidx.compose.ui.platform.LocalContext.current
-                    .resources.getQuantityString(R.plurals.contact_people_selected, selectedCount, selectedCount),
+                text = if (selectedCount == 0) {
+                    stringResource(R.string.conversations_select)
+                } else {
+                    androidx.compose.ui.platform.LocalContext.current
+                        .resources.getQuantityString(R.plurals.contact_people_selected, selectedCount, selectedCount)
+                },
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f)
             )

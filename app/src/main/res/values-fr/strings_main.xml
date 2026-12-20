@@ -95,5 +95,5 @@
     <string name="convo_moved_to_trash_count">%1$d conversations déplacées dans la corbeille</string>
     <string name="convo_deleted_count">%1$d conversations supprimées</string>
     <string name="convo_archived_count">%1$d conversations archivées</string>
-    <string name="sheet_multi_select">Sélectionner plus</string>
+    <string name="conversations_select">Sélectionner des discussions</string>
 </resources>

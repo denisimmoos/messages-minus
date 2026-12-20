@@ -52,4 +52,10 @@ class ConversationSelectionTest {
             ConversationSelection.trashTargets(setOf(5L), listOf(1L, 2L))
         )
     }
+
+    @Test
+    fun theTopBarButtonOpensSelectionWithNothingTicked() {
+        assertTrue(ConversationSelection.isActive(emptySet(), selecting = true))
+        assertFalse(ConversationSelection.isActive(emptySet(), selecting = false))
+    }
 }

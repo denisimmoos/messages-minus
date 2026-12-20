@@ -99,5 +99,5 @@
     <string name="convo_moved_to_trash_count">%1$d conversas movidas para a lixeira</string>
     <string name="convo_deleted_count">%1$d conversas excluídas</string>
     <string name="convo_archived_count">%1$d conversas arquivadas</string>
-    <string name="sheet_multi_select">Selecionar mais</string>
+    <string name="conversations_select">Selecionar conversas</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.ui
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -37,37 +38,32 @@ class ConversationListWiringTest {
     }
 
     @Test
-    fun theSheetOffersMultiSelect() {
+    fun selectionStartsFromTheTopBarNotTheSheet() {
         screens.forEach { path ->
             val src = read(path)
-            assertTrue(
-                "$path: the sheet has no Multi select row",
-                src.contains("stringResource(R.string.sheet_multi_select)")
-            )
-            assertTrue(
-                "$path: Multi select must seed the selection with that conversation",
-                src.contains("selectedIds = setOf(sheetConvo.id)")
-            )
-            assertTrue(
-                "$path: Multi select must use the dotted-square select-all icon",
-                Regex("Icons\\.Rounded\\.SelectAll,\\s*\\n\\s*stringResource\\(R\\.string\\.sheet_multi_select\\)")
-                    .containsMatchIn(src)
+            assertTrue("$path: the sheet still offers Select more", !src.contains("sheet_multi_select"))
+            assertTrue("$path: the sheet must not seed a selection", !src.contains("selectedIds = setOf(sheetConvo.id)"))
+            // One button in the inbox bar and one in the archive bar.
+            assertEquals(
+                "$path: the top bars need the select button",
+                2,
+                Regex("""IconButton\(onClick = \{ selecting = true \}\) \{\s*\n\s*Icon\(Icons\.Rounded\.SelectAll, stringResource\(R\.string\.conversations_select\)\)""")
+                    .findAll(src).count()
             )
         }
     }
 
     @Test
-    fun everyLocaleTranslatesTheMultiSelectRow() {
+    fun everyLocaleTranslatesTheSelectButton() {
         val res = File(main, "res")
         res.listFiles { f: File -> f.isDirectory && (f.name == "values" || f.name.startsWith("values-")) }
             .orEmpty()
             .forEach { dir ->
                 val file = File(dir, "strings_main.xml")
                 if (!file.isFile) return@forEach
-                val value = Regex("""<string name="sheet_multi_select">([^<]*)</string>""")
+                val value = Regex("""<string name="conversations_select">([^<]*)</string>""")
                     .find(file.readText())?.groupValues?.get(1)
-                assertTrue("${dir.name} has no sheet_multi_select", value != null)
-                assertTrue("${dir.name} ships a blank sheet_multi_select", !value.isNullOrBlank())
+                assertTrue("${dir.name} has no conversations_select", !value.isNullOrBlank())
             }
     }
 
@@ -82,7 +78,7 @@ class ConversationListWiringTest {
         )
         screens.forEach { path ->
             assertTrue(
-                "$path: the sheet's Select more row must use the SelectAll glyph",
+                "$path: the top bar's select button must use the SelectAll glyph",
                 read(path).contains("Icons.Rounded.SelectAll")
             )
         }

@@ -95,5 +95,5 @@
     <string name="convo_moved_to_trash_count">%1$d Unterhaltungen in den Papierkorb verschoben</string>
     <string name="convo_deleted_count">%1$d Unterhaltungen gelöscht</string>
     <string name="convo_archived_count">%1$d Unterhaltungen archiviert</string>
-    <string name="sheet_multi_select">Mehr auswählen</string>
+    <string name="conversations_select">Chats auswählen</string>
 </resources>

@@ -12,7 +12,10 @@ object ConversationHeader {
 
 object ConversationSelection {
 
-    fun isActive(selected: Set<Long>): Boolean = selected.isNotEmpty()
+    /** The top bar's select button turns selection on before anything is
+     *  ticked, so the bar shows while [selecting] even with nothing selected. */
+    fun isActive(selected: Set<Long>, selecting: Boolean = false): Boolean =
+        selecting || selected.isNotEmpty()
 
     fun toggle(selected: Set<Long>, id: Long): Set<Long> =
         if (id in selected) selected - id else selected + id

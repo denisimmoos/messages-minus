@@ -264,10 +264,15 @@ fun ConversationsScreen(
     }
     var cleanupDialogConvo by remember { mutableStateOf<Conversation?>(null) }
     var spamDialogConvo by remember { mutableStateOf<Conversation?>(null) }
-    // #340: long-press starts a multi-conversation selection so several threads
-    // can be deleted in one go, like the message-level selection inside a chat.
+    // #340: the select button in the top bar starts a multi-conversation
+    // selection so several threads can be archived or deleted in one go.
     var selectedIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
-    val selectionActive = ConversationSelection.isActive(selectedIds)
+    var selecting by remember { mutableStateOf(false) }
+    val selectionActive = ConversationSelection.isActive(selectedIds, selecting)
+    fun endSelection() {
+        selectedIds = emptySet()
+        selecting = false
+    }
     var permanentDeleteTarget by remember { mutableStateOf<Conversation?>(null) }
     // Recompute row-level settings whenever any setting changes (SettingsStore is a
     // singleton, so keying on the object would freeze these at first composition).
@@ -308,7 +313,7 @@ fun ConversationsScreen(
         }
     }
     BackHandler(enabled = backHandled && selectionActive) {
-        selectedIds = emptySet()
+        endSelection()
     }
     BackHandler(enabled = backHandled && !selectionActive && searching) {
         searching = false
@@ -467,7 +472,7 @@ fun ConversationsScreen(
     fun trashSelection() {
         val ids = ConversationSelection.trashTargets(selectedIds, displayed.map { it.id })
         if (ids.isEmpty()) return
-        selectedIds = emptySet()
+        endSelection()
         ids.forEach { vm.deleteConversation(it) }
         if (BulkDelete.undoable(vm.settings.permanentDeleteEnabled)) {
             showUndo(context.getString(R.string.convo_moved_to_trash_count, ids.size)) {
@@ -481,7 +486,7 @@ fun ConversationsScreen(
     fun archiveSelection() {
         val ids = ConversationSelection.trashTargets(selectedIds, displayed.map { it.id })
         if (ids.isEmpty()) return
-        selectedIds = emptySet()
+        endSelection()
         ids.forEach { vm.archiveConversation(it) }
         showUndo(context.getString(R.string.convo_archived_count, ids.size)) {
             ids.forEach { vm.unarchiveConversation(it) }
@@ -511,7 +516,7 @@ fun ConversationsScreen(
             if (selectionActive) {
                 ConversationSelectionBar(
                     selectedCount = selectedIds.size,
-                    onClear = { selectedIds = emptySet() },
+                    onClear = { endSelection() },
                     onDelete = { trashSelection() },
                     onArchive = { archiveSelection() },
                     onSelectAll = {
@@ -555,12 +560,18 @@ fun ConversationsScreen(
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.weight(1f)
                         )
+                        IconButton(onClick = { selecting = true }) {
+                            Icon(Icons.Rounded.SelectAll, stringResource(R.string.conversations_select))
+                        }
                     } else {
                         Text(
                             stringResource(R.string.app_name),
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.weight(1f)
                         )
+                        IconButton(onClick = { selecting = true }) {
+                            Icon(Icons.Rounded.SelectAll, stringResource(R.string.conversations_select))
+                        }
                         IconButton(onClick = { showArchived = true }) {
                             Icon(Icons.Rounded.Archive, stringResource(R.string.conversations_archived))
                         }
@@ -837,14 +848,6 @@ fun ConversationsScreen(
                     }
                     SheetActionRow(Icons.Rounded.Archive, stringResource(R.string.sheet_archive), MaterialTheme.colorScheme.primary) {
                         sheetConvoId = -1L; archiveWithUndo(sheetConvo)
-                    }
-                    SheetActionRow(
-                        Icons.Rounded.SelectAll,
-                        stringResource(R.string.sheet_multi_select),
-                        MaterialTheme.colorScheme.primary
-                    ) {
-                        sheetConvoId = -1L
-                        selectedIds = setOf(sheetConvo.id)
                     }
                     val cleanupRule = sheetCleanupRule
                     if (com.redpantyhose.messages_minus.data.SenderCleanupPolicy.offeredFor(sheetConvo.members) && cleanupRule != null) {
