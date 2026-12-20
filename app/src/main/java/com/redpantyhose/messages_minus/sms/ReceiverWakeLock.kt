@@ -13,7 +13,8 @@ import android.util.Log
  *
  * Returns null on failure; callers should release what they get.
  *
- * Chunk note: the hold caps at [TIMEOUT_MS], roughly the `goAsync()` window.
+ * Chunk note: the hold caps at [TIMEOUT_MS], inside the 60 s window Android
+ * gives a background broadcast's `goAsync()`.
  * Receivers stay inside it by keeping each unit of work small (one
  * conversation, one message), not by extending the hold — a receiver with
  * bulk work to do (a provider sweep, a long multipart join) should chunk
@@ -22,7 +23,9 @@ import android.util.Log
  */
 internal object ReceiverWakeLock {
     private const val TAG = "ReceiverWakeLock"
-    private const val TIMEOUT_MS = 10_000L
+    /** Long enough for storing, contact lookup, auto-cleanup and the
+     *  notification on a slow phone (#23); released as soon as they end. */
+    const val TIMEOUT_MS = 30_000L
 
     fun acquire(context: Context, tagSuffix: String = "default"): PowerManager.WakeLock? {
         return try {
