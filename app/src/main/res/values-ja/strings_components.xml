@@ -16,7 +16,6 @@
     <!-- Accessibility -->
     <string name="access_restore">復元</string>
     <string name="access_delete_forever">永久に削除</string>
-    <string name="access_delete">削除</string>
     <string name="access_archive">アーカイブ</string>
     <string name="access_pinned">ピン留め済み</string>
     <string name="access_blocked">ブロック済み</string>
@@ -72,5 +71,4 @@
     <string name="contact_group_photo">グループ写真</string>
     <string name="contact_group_name">グループ名</string>
     <string name="contact_create_group">グループを作成</string>
-    <string name="action_add">追加</string>
 </resources>

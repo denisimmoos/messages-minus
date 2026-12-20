@@ -82,7 +82,6 @@ import com.redpantyhose.messages_minus.ui.LinkSettingsScreen
 import com.redpantyhose.messages_minus.ui.InboxSettingsScreen
 import com.redpantyhose.messages_minus.ui.LocalSettingsJump
 import com.redpantyhose.messages_minus.ui.SettingsJump
-import com.redpantyhose.messages_minus.ui.InboxCategoryRulesScreen
 import com.redpantyhose.messages_minus.ui.ScheduledMessagesScreen
 import com.redpantyhose.messages_minus.ui.NewChatScreen
 import com.redpantyhose.messages_minus.ui.GroupNameScreen
@@ -271,69 +270,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     val conversations: Flow<List<Conversation>> = repo.conversations()
-
-    /**
-     * The inbox tabs are a gesture, not furniture: the chip row is hidden until
-     * the user pulls the list down, and the state lives here rather than in the
-     * settings file, so it survives moving between chats and settings and is
-     * gone after a restart.
-     */
-    var inboxCategoriesRevealed by mutableStateOf(false)
-
-    /** Which tab the inbox is showing; null is "All". Session state, like the
-     *  reveal above. */
-    var inboxCategory: com.redpantyhose.messages_minus.data.InboxCategory? by mutableStateOf(null)
-
-    /**
-     * Gives every thread without a tab one, and stores it. Called as the list
-     * arrives, so a conversation is classified once — on arrival — and a reply
-     * to it later cannot move it to a different tab.
-     */
-    fun classifyInboxCategories(list: List<Conversation>) {
-        val pending = list.filter { it.category.isBlank() && it.address.isNotBlank() }
-        if (pending.isEmpty()) return
-        scope.launch(Dispatchers.IO) {
-            val rules = repo.categoryRulesBlocking()
-            val assignments = pending.associate { convo ->
-                convo.id to com.redpantyhose.messages_minus.data.InboxCategoryRules.classify(
-                    address = convo.address,
-                    body = convo.snippet,
-                    hasOtpCode = com.redpantyhose.messages_minus.ui.OtpDetector
-                        .findRanges(convo.snippet).isNotEmpty(),
-                    // The name fallback is the address itself, so a name that
-                    // differs is a saved contact or a group title.
-                    savedContact = convo.name.isNotBlank() && convo.name != convo.address,
-                    rules = rules
-                ).key
-            }
-            repo.setConversationCategories(assignments)
-        }
-    }
-
-    /**
-     * The user's filing rules, for the settings screen.
-     *
-     * Null until the table has been read once: the page used to seed itself with
-     * an empty list, so every tab claimed "no rules yet" for as long as the
-     * query took, and a rule the user had just written looked lost. Kept eager
-     * so coming back to the page shows the last answer at once.
-     */
-    val categoryRules: StateFlow<List<com.redpantyhose.messages_minus.data.CategoryRule>?> =
-        repo.categoryRules()
-            .map<List<com.redpantyhose.messages_minus.data.CategoryRule>, List<com.redpantyhose.messages_minus.data.CategoryRule>?> { it }
-            .stateIn(scope, SharingStarted.Eagerly, null)
-
-    fun addCategoryRule(
-        kind: com.redpantyhose.messages_minus.data.RuleKind,
-        pattern: String,
-        category: com.redpantyhose.messages_minus.data.InboxCategory
-    ) {
-        scope.launch(Dispatchers.IO) { repo.addCategoryRule(kind, pattern, category) }
-    }
-
-    fun deleteCategoryRule(id: Long) {
-        scope.launch(Dispatchers.IO) { repo.deleteCategoryRule(id) }
-    }
 
     /** Emits true after the first system-SMS import of this process completes. */
     val initialSyncDone = repo.initialSyncDone
@@ -2098,7 +2034,6 @@ open class MainActivity : FragmentActivity() {
                         "transfer-log" -> navRoute = "advanced"
                         "trash" -> navRoute = "settings"
                         "inbox" -> navRoute = "settings"
-                        "inbox-rules" -> navRoute = "inbox"
                         "new-group" -> navRoute = "new"
                         "group-name" -> navRoute = "new-group"
                         "notif-settings" -> navRoute = "advanced"
@@ -2112,7 +2047,7 @@ open class MainActivity : FragmentActivity() {
                     }
                 }
 
-                val routeDepth = mapOf("list" to 0, "opening" to 0, "chat" to 1, "details" to 2, "new" to 1, "settings" to 1, "trash" to 2, "spam" to 2, "inbox" to 2, "inbox-rules" to 3,
+                val routeDepth = mapOf("list" to 0, "opening" to 0, "chat" to 1, "details" to 2, "new" to 1, "settings" to 1, "trash" to 2, "spam" to 2, "inbox" to 2,
                         "advanced" to 2, "about" to 2, "accessibility" to 3,
                         "new-group" to 2,
                         "group-name" to 2,
@@ -2273,12 +2208,7 @@ open class MainActivity : FragmentActivity() {
                                     "inbox" -> InboxSettingsScreen(
                                         vm = vm,
                                         onBack = { navRoute = "settings" },
-                                        onOpenRules = { navRoute = "inbox-rules" },
                                         scrollState = inboxScroll
-                                    )
-                                    "inbox-rules" -> InboxCategoryRulesScreen(
-                                        vm = vm,
-                                        onBack = { navRoute = "inbox" }
                                     )
                                     "advanced" -> AdvancedSettingsScreen(
                                         vm = vm,

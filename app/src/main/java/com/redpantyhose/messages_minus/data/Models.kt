@@ -25,12 +25,6 @@ data class Conversation(
      */
     val groupAvatar: String = "",
     /**
-     * Inbox tab this thread belongs to, as an [com.redpantyhose.messages_minus.data.InboxCategory]
-     * key. Blank until the inbox first classifies it; it is written once and a
-     * later message never moves it.
-     */
-    val category: String = "",
-    /**
      * A group's recipients, in the order their names build [name] — the order
      * `conversation_recipients` was written in. Empty for a 1:1: its avatar is
      * the contact's own photo, not a composite.

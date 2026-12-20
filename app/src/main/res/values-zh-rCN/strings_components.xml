@@ -16,7 +16,6 @@
     <!-- Accessibility -->
     <string name="access_restore">还原</string>
     <string name="access_delete_forever">彻底删除</string>
-    <string name="access_delete">删除</string>
     <string name="access_archive">封存</string>
     <string name="access_pinned">已置顶</string>
     <string name="access_blocked">已阻止</string>
@@ -72,5 +71,4 @@
     <string name="contact_group_photo">群组照片</string>
     <string name="contact_group_name">群组名称</string>
     <string name="contact_create_group">创建群组</string>
-    <string name="action_add">添加</string>
 </resources>

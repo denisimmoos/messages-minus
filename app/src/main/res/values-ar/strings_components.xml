@@ -16,7 +16,6 @@
     <!-- Accessibility -->
     <string name="access_restore">استعادة</string>
     <string name="access_delete_forever">حذف نهائيًا</string>
-    <string name="access_delete">حذف</string>
     <string name="access_archive">أرشفة</string>
     <string name="access_pinned">مثبّت</string>
     <string name="access_blocked">محظورة</string>
@@ -80,5 +79,4 @@
     <string name="contact_group_photo">صورة المجموعة</string>
     <string name="contact_group_name">اسم المجموعة</string>
     <string name="contact_create_group">إنشاء مجموعة</string>
-    <string name="action_add">إضافة</string>
 </resources>

@@ -24,13 +24,6 @@ import com.redpantyhose.messages_minus.ui.ExpressiveTab
 import com.redpantyhose.messages_minus.ui.ExpressiveTabs
 import com.redpantyhose.messages_minus.data.StarredMessage
 import com.redpantyhose.messages_minus.ui.SearchScope
-import com.redpantyhose.messages_minus.data.CategoryRule
-import com.redpantyhose.messages_minus.data.InboxCategory
-import com.redpantyhose.messages_minus.data.RuleKind
-import com.redpantyhose.messages_minus.ui.AddCategoryRuleForm
-import com.redpantyhose.messages_minus.ui.RuleSection
-import com.redpantyhose.messages_minus.ui.InboxCategoryChip
-import com.redpantyhose.messages_minus.ui.InboxCategoryChips
 import com.redpantyhose.messages_minus.ui.SearchScopeChips
 import com.redpantyhose.messages_minus.ui.SheetActionRow
 import com.redpantyhose.messages_minus.ui.StarredHitRow
@@ -229,44 +222,6 @@ private fun SearchFilterChipsPreview() {
     )
     Stage {
         com.redpantyhose.messages_minus.ui.SearchFilterChips(resolved, onRemove = {})
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Add category rule", showBackground = true, widthDp = 380)
-@Composable
-private fun AddCategoryRuleFormPreview() {
-    Stage {
-        AddCategoryRuleForm(onCancel = {}, onAdd = { _, _, _ -> })
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Rule sections", showBackground = true, widthDp = 380)
-@Composable
-private fun RuleSectionPreview() {
-    Stage {
-        RuleSection(
-            category = InboxCategory.TRANSACTIONS,
-            rules = listOf(
-                CategoryRule(1, RuleKind.KEYWORD, "invoice", InboxCategory.TRANSACTIONS),
-                CategoryRule(2, RuleKind.SENDER, "HDFCBK", InboxCategory.TRANSACTIONS)
-            ),
-            onDelete = {}
-        )
-        RuleSection(category = InboxCategory.OTP, rules = emptyList(), onDelete = {})
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Inbox categories", showBackground = true, widthDp = 380)
-@Composable
-private fun InboxCategoryChipsPreview() {
-    Stage {
-        InboxCategoryChips(selected = null, onSelect = {})
-        InboxCategoryChips(selected = InboxCategory.TRANSACTIONS, onSelect = {})
-        InboxCategoryChips(selected = InboxCategory.OTP, onSelect = {})
-        InboxCategoryChip(label = "Personal", selected = true, onClick = {})
     }
 }
 

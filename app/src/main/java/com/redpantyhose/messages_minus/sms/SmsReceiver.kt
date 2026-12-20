@@ -144,12 +144,6 @@ class SmsReceiver : BroadcastReceiver() {
             val threadOpen = ForegroundTracker.isConversationOpen(address)
             val counts = NotificationPolicy.countsAsUnread(inForeground, threadOpen)
             val convoId = repo.receiveMessage(address, body, sysId, subId, markUnread = counts)
-            // A code moves the thread to the OTP tab: the category was decided
-            // from the message that opened the thread, and a bank's OTPs arrive
-            // in the same thread as its debits.
-            if (OtpNotificationPolicy.carriesCode(body)) {
-                repo.promoteToOtpCategory(convoId, address, body)
-            }
             if (NotificationPolicy.skipForOpenThread(inForeground, threadOpen)) continue
             // Posted on the chat the message was just filed into, not on a fresh
             // lookup of the sender: a group started from that chat carries the

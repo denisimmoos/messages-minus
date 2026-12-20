@@ -16,7 +16,6 @@
     <!-- Accessibility -->
     <string name="access_restore">Восстановить</string>
     <string name="access_delete_forever">Удалить безвозвратно</string>
-    <string name="access_delete">Удалить</string>
     <string name="access_archive">Архив</string>
     <string name="access_pinned">Закреплено</string>
     <string name="access_blocked">Заблокировано</string>
@@ -76,5 +75,4 @@
     <string name="contact_group_photo">Фото группы</string>
     <string name="contact_group_name">Название группы</string>
     <string name="contact_create_group">Создать группу</string>
-    <string name="action_add">Добавить</string>
 </resources>

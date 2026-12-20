@@ -64,7 +64,7 @@ private const val IMPORT_PROGRESS_EVERY = 250
 /** Tag for the MMS provider-import trace; see com.redpantyhose.messages_minus.sms.MmsTrace. */
 private const val TRACE = "MmsImport"
 
-internal const val DB_VERSION = 38
+internal const val DB_VERSION = 39
 
 class Repository(private val context: Context) {
 
@@ -194,7 +194,7 @@ class Repository(private val context: Context) {
             """SELECT c.id,c.address,c.name,c.snippet,c.timestamp,c.unread_count,c.last_is_me,
                c.archived,c.blocked,c.pinned,c.draft,c.draft_date,c.deleted_at,
                COALESCE(p.display_destination, c.address), c.group_title, c.group_avatar,
-               c.category, $MEMBERS_SQL
+               $MEMBERS_SQL
                FROM conversations c
                LEFT JOIN participants p ON p.normalized_destination = c.address
                WHERE c.deleted_at=0 ORDER BY c.pinned DESC, c.timestamp DESC""",
@@ -219,8 +219,7 @@ class Repository(private val context: Context) {
                         display = c.getString(13),
                         groupTitle = c.getString(14).orEmpty(),
                         groupAvatar = c.getString(15).orEmpty(),
-                        category = c.getString(16).orEmpty(),
-                        members = memberList(c.getString(17))
+                        members = memberList(c.getString(16))
                     )
                 )
             }
@@ -1486,27 +1485,6 @@ class Repository(private val context: Context) {
     }
 
     /**
-     * Moves a thread whose newest message is a code into the OTP tab.
-     *
-     * A thread is filed once, when the list first sees it, so a bank thread that
-     * began with a debit stayed under Transactions and its OTPs were filed there
-     * too. A code moves the thread unless the user's own rule files it.
-     */
-    fun promoteToOtpCategory(conversationId: Long, address: String, body: String) {
-        if (conversationId <= 0) return
-        val current = db.readableDatabase.rawQuery(
-            "SELECT category FROM conversations WHERE id=?", arrayOf(conversationId.toString())
-        ).use { c -> if (c.moveToFirst()) c.getString(0).orEmpty() else return }
-        val ruleMatched = InboxCategoryRules.applyRules(address, body, categoryRulesBlocking()) != null
-        val next = InboxCategoryRules.afterOtp(current, ruleMatched) ?: return
-        db.writableDatabase.execSQL(
-            "UPDATE conversations SET category=? WHERE id=?",
-            arrayOf(next, conversationId)
-        )
-        notifyChanged()
-    }
-
-    /**
      * A new message brings an archived conversation back to the inbox (#468).
      *
      * Archiving is a filing decision, and Google Messages — which this app
@@ -2209,69 +2187,6 @@ class Repository(private val context: Context) {
             "UPDATE conversations SET pinned=? WHERE id=?",
             arrayOf(if (pinned) 1 else 0, id)
         )
-        notifyChanged()
-    }
-
-    /** The user's filing rules, oldest first — the order they are applied in. */
-    fun categoryRulesBlocking(): List<CategoryRule> {
-        val out = mutableListOf<CategoryRule>()
-        db.readableDatabase.rawQuery(
-            "SELECT id,kind,pattern,category FROM category_rules ORDER BY id ASC", null
-        ).use { c ->
-            while (c.moveToNext()) {
-                val kind = RuleKind.fromKey(c.getString(1)) ?: continue
-                val category = InboxCategory.fromKey(c.getString(3)) ?: continue
-                out.add(CategoryRule(c.getLong(0), kind, c.getString(2), category))
-            }
-        }
-        return out
-    }
-
-    fun categoryRules(): Flow<List<CategoryRule>> = observe { categoryRulesBlocking() }
-
-    fun addCategoryRule(kind: RuleKind, pattern: String, category: InboxCategory) {
-        val clean = pattern.trim()
-        if (clean.isEmpty()) return
-        db.writableDatabase.execSQL(
-            "INSERT INTO category_rules(kind,pattern,category) VALUES(?,?,?)",
-            arrayOf(kind.key, clean, category.key)
-        )
-        refileEveryConversation()
-    }
-
-    fun deleteCategoryRule(id: Long) {
-        db.writableDatabase.execSQL("DELETE FROM category_rules WHERE id=?", arrayOf(id))
-        refileEveryConversation()
-    }
-
-    /**
-     * Clears every stored tab so the inbox classifies the threads again with the
-     * rules as they are now. A rule the user just added would otherwise look
-     * broken on every thread they already have.
-     */
-    private fun refileEveryConversation() {
-        db.writableDatabase.execSQL("UPDATE conversations SET category=''")
-        notifyChanged()
-    }
-
-    /** Writes the inbox tab of each threaded, in one transaction and one
-     *  notification. Only rows that have no category yet are touched, so a reply
-     *  cannot move a conversation between tabs. */
-    fun setConversationCategories(assignments: Map<Long, String>) {
-        if (assignments.isEmpty()) return
-        val dbw = db.writableDatabase
-        dbw.beginTransaction()
-        try {
-            assignments.forEach { (id, category) ->
-                dbw.execSQL(
-                    "UPDATE conversations SET category=? WHERE id=? AND category=''",
-                    arrayOf(category, id)
-                )
-            }
-            dbw.setTransactionSuccessful()
-        } finally {
-            dbw.endTransaction()
-        }
         notifyChanged()
     }
 
@@ -4571,55 +4486,65 @@ class Repository(private val context: Context) {
                 } catch (_: Exception) { 0 }
                 if (initial && total > 0) _initialSyncProgress.value = 0f
 
-                val cursor = resolver.query(
+                // Read ids first and bodies only for rows not stored yet: a full
+                // read of every body ran on each process start (every incoming
+                // SMS, alarm and widget update), which on a large inbox is the
+                // most expensive thing the app did in the background.
+                val providerIds = ArrayList<Long>()
+                resolver.query(
                     android.provider.Telephony.Sms.CONTENT_URI,
-                    arrayOf(
-                        android.provider.Telephony.Sms._ID,
-                        android.provider.Telephony.Sms.ADDRESS,
-                        android.provider.Telephony.Sms.BODY,
-                        android.provider.Telephony.Sms.DATE,
-                        android.provider.Telephony.Sms.TYPE,
-                        android.provider.Telephony.Sms.SUBSCRIPTION_ID
-                    ),
-                    null, null,
-                    android.provider.Telephony.Sms.DATE + " ASC"
-                ) ?: run { android.util.Log.e("RepoSync", "Cursor is null — READ_SMS not granted?"); return@execute }
+                    arrayOf(android.provider.Telephony.Sms._ID, android.provider.Telephony.Sms.TYPE),
+                    null, null, null
+                )?.use { c ->
+                    while (c.moveToNext()) {
+                        if (SmsSyncPlan.imports(c.getInt(1))) providerIds.add(c.getLong(0))
+                    }
+                } ?: run { android.util.Log.e("RepoSync", "Cursor is null — READ_SMS not granted?"); return@execute }
+
+                // From the mapping table, not messages.sys_id: a group message
+                // owns several provider rows and only one of them is recorded in
+                // that column.
+                val existing = HashSet<Long>()
+                db.readableDatabase.rawQuery(
+                    "SELECT sys_id FROM message_provider_ids WHERE transport=?",
+                    arrayOf(MmsSupport.TRANSPORT_SMS)
+                ).use { c -> while (c.moveToNext()) existing.add(c.getLong(0)) }
 
                 data class SysSms(val sysId: Long, val body: String, val date: Long, val type: Int, val subId: Int)
-                val byAddress = LinkedHashMap<String, MutableList<SysSms>>()
+                val rows = ArrayList<Pair<String, SysSms>>()
+                val missing = SmsSyncPlan.missing(providerIds, existing)
                 var read = 0
-                cursor.use { c ->
-                    while (c.moveToNext()) {
-                        val addr = c.getString(1)?.takeIf { it.isNotBlank() } ?: continue
-                        val body = c.getString(2) ?: continue
-                        val date = c.getLong(3)
-                        val type = c.getInt(4)
-                        val subId = c.getInt(5)
-                        if (type == android.provider.Telephony.Sms.MESSAGE_TYPE_DRAFT ||
-                            type == android.provider.Telephony.Sms.MESSAGE_TYPE_OUTBOX
-                        ) continue
-                        byAddress.getOrPut(addr) { mutableListOf() }.add(
-                            SysSms(c.getLong(0), body, date, type, subId)
-                        )
-                        read++
-                        if (initial && total > 0) {
-                            _initialSyncProgress.value = SyncProgress.read(read, total)
+                for (chunk in missing.chunked(SmsSyncPlan.CHUNK)) {
+                    resolver.query(
+                        android.provider.Telephony.Sms.CONTENT_URI,
+                        arrayOf(
+                            android.provider.Telephony.Sms._ID,
+                            android.provider.Telephony.Sms.ADDRESS,
+                            android.provider.Telephony.Sms.BODY,
+                            android.provider.Telephony.Sms.DATE,
+                            android.provider.Telephony.Sms.TYPE,
+                            android.provider.Telephony.Sms.SUBSCRIPTION_ID
+                        ),
+                        "${android.provider.Telephony.Sms._ID} IN (${chunk.joinToString(",") { "?" }})",
+                        chunk.map { it.toString() }.toTypedArray(),
+                        null
+                    )?.use { c ->
+                        while (c.moveToNext()) {
+                            val addr = c.getString(1)?.takeIf { it.isNotBlank() } ?: continue
+                            val body = c.getString(2) ?: continue
+                            rows += addr to SysSms(c.getLong(0), body, c.getLong(3), c.getInt(4), c.getInt(5))
                         }
                     }
+                    read += chunk.size
+                    if (initial && total > 0) {
+                        _initialSyncProgress.value = SyncProgress.read(read, missing.size)
+                    }
                 }
-
-                val incomingSysIds = byAddress.values.flatMapTo(mutableSetOf()) { list -> list.map { it.sysId } }
-                val existing = mutableSetOf<Long>()
-                incomingSysIds.chunked(500).forEach { chunk ->
-                    val ph = chunk.joinToString(",") { "?" }
-                    // From the mapping table, not messages.sys_id: a group
-                    // message owns several provider rows and only one of them
-                    // is recorded in that column.
-                    db.readableDatabase.rawQuery(
-                        "SELECT sys_id FROM message_provider_ids WHERE transport=? AND sys_id IN ($ph)",
-                        arrayOf(MmsSupport.TRANSPORT_SMS) + chunk.map { it.toString() }
-                    ).use { c -> while (c.moveToNext()) existing.add(c.getLong(0)) }
-                }
+                // Oldest first, as the single full read used to deliver them, so
+                // conversations are created in the order their messages arrived.
+                rows.sortWith(compareBy({ it.second.date }, { it.second.sysId }))
+                val byAddress = LinkedHashMap<String, MutableList<SysSms>>()
+                for ((addr, m) in rows) byAddress.getOrPut(addr) { mutableListOf() }.add(m)
 
                 val pending = byAddress.values.sumOf { list -> list.count { it.sysId !in existing } }
                 android.util.Log.d("RepoSync", "Loaded ${byAddress.size} addresses, $pending pending messages")
@@ -4761,7 +4686,15 @@ class Repository(private val context: Context) {
                 // single sync executor (future.get()) until the O(C²) heal finishes,
                 // which on a phone with hundreds of threads delays the "Loading" UI.
                 // Queued on the same executor so it stays serialized with imports.
-                syncExecutor.execute { mergeSplitConversations() }
+                // Splits only come from newly filed rows (or an import, which
+                // clears the flag), so the O(C²) heal skips a sync that added
+                // nothing: it used to run on every process start.
+                if (changed || !settings.splitMergeDone) {
+                    syncExecutor.execute {
+                        mergeSplitConversations()
+                        settings.splitMergeDone = true
+                    }
+                }
                 settings.firstImportDone = true
             } catch (e: SecurityException) {
                 // no SMS access yet — keep firstImportDone=false so grant re-imports
@@ -5421,6 +5354,7 @@ class Repository(private val context: Context) {
      *  reduces to idempotent participant upserts. */
     fun reMigrateParticipants() {
         settings.participantsMigrated = false
+        settings.splitMergeDone = false
         migrationStarted = true
         runOnIo { runParticipantMigration() }
     }

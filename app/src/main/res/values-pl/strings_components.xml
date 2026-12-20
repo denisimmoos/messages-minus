@@ -16,7 +16,6 @@
     <!-- Accessibility -->
     <string name="access_restore">Przywróć</string>
     <string name="access_delete_forever">Usuń na zawsze</string>
-    <string name="access_delete">Usuń</string>
     <string name="access_archive">Archiwum</string>
     <string name="access_pinned">Przypięte</string>
     <string name="access_blocked">Zablokowany</string>
@@ -76,5 +75,4 @@
     <string name="contact_group_photo">Zdjęcie grupy</string>
     <string name="contact_group_name">Nazwa grupy</string>
     <string name="contact_create_group">Utwórz grupę</string>
-    <string name="action_add">Dodaj</string>
 </resources>

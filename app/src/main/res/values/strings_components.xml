@@ -19,7 +19,6 @@
     <!-- Accessibility -->
     <string name="access_restore">Restore</string>
     <string name="access_delete_forever">Delete forever</string>
-    <string name="access_delete">Delete</string>
     <string name="access_archive">Archive</string>
     <string name="access_pinned">Pinned</string>
     <string name="access_blocked">Blocked</string>
@@ -75,5 +74,4 @@
     <string name="contact_group_photo">Group photo</string>
     <string name="contact_group_name">Group name</string>
     <string name="contact_create_group">Create group</string>
-    <string name="action_add">Add</string>
 </resources>

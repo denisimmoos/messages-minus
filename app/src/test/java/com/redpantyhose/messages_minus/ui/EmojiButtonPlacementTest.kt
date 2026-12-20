@@ -41,7 +41,7 @@ class EmojiButtonPlacementTest {
     fun settingsSearchSendsEmojiResultsToTheInbox() {
         val search = source("ui/SettingsSearch.kt")
         val newInbox = search.substringAfter("screen(Route.INBOX, R.string.settings_inbox_title,")
-            .substringBefore("screen(Route.INBOX_RULES,")
+            .substringBefore("screen(Route.ADVANCED,")
         assertTrue(
             "redesigned search must place emoji on Inbox settings",
             newInbox.contains("R.string.settings_advanced_emoji_button")

@@ -20,7 +20,6 @@ object SettingsSearch {
         const val ADVANCED = "advanced"
         const val ACCESSIBILITY = "accessibility"
         const val INBOX = "inbox"
-        const val INBOX_RULES = "inbox-rules"
         const val NOTIFICATIONS = "notif-settings"
         const val AUTO_DELETE = "auto-delete"
         const val LINKS = "links"
@@ -61,7 +60,6 @@ object SettingsSearch {
             R.string.settings_import_title,
             R.string.settings_advanced_title)
         screen(Route.INBOX, R.string.settings_inbox_title,
-            R.string.settings_inbox_rules_title,
             R.string.settings_calendar_title,
             R.string.settings_pinned_title,
             R.string.swipe_left_title,
@@ -76,8 +74,6 @@ object SettingsSearch {
             R.string.settings_blocking_title,
             R.string.settings_delayed_title,
             R.string.settings_delay_secs_title)
-        screen(Route.INBOX_RULES, R.string.settings_inbox_rules_title,
-            R.string.settings_inbox_categories_title)
         screen(Route.ADVANCED, R.string.settings_advanced_title,
             R.string.settings_link_behaviour_title,
             R.string.settings_notif_title,

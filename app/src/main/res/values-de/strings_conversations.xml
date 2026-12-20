@@ -56,18 +56,4 @@
     <string name="search_filter_attachments">Mit Anhang</string>
     <string name="search_filter_before">Vor %s</string>
     <string name="search_filter_after">Nach %s</string>
-    <string name="inbox_category_all">Alle</string>
-    <string name="inbox_category_personal">Persönliches</string>
-    <string name="inbox_category_transactions">Transaktionen</string>
-    <string name="inbox_category_otp">OTP</string>
-    <string name="settings_inbox_rules_title">Kategorien &amp; Regeln</string>
-    <string name="settings_inbox_rules_subtitle">Sende ein Wort oder einen Absender an einen Tab</string>
-    <string name="settings_inbox_rules_footer">Regeln werden vor der automatischen Sortierung ausgeführt. Speichern oder Löschen einer Regel-Re-Datei werden die Chats, die sie passt, sofort angezeigt.</string>
-    <string name="inbox_rules_add">Regel hinzufügen</string>
-    <string name="inbox_rules_kind_keyword">Suchbegriff</string>
-    <string name="inbox_rules_kind_sender">Absender</string>
-    <string name="inbox_rules_empty">Noch keine Regeln</string>
-    <string name="inbox_rules_pattern_hint">Wort oder Absender</string>
-    <string name="settings_inbox_categories_title">Kategorien anzeigen</string>
-    <string name="settings_inbox_categories_subtitle">Kategorie-Tabs auf dem Hauptbildschirm</string>
 </resources>

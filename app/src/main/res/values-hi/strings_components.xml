@@ -16,7 +16,6 @@
     <!-- Accessibility -->
     <string name="access_restore">बहाल करें</string>
     <string name="access_delete_forever">स्थायी रूप से हटाएं</string>
-    <string name="access_delete">हटाएं</string>
     <string name="access_archive">संग्रहित करें</string>
     <string name="access_pinned">पिन किया गया</string>
     <string name="access_blocked">ब्लॉक किया गया</string>
@@ -72,5 +71,4 @@
     <string name="contact_group_photo">समूह फ़ोटो</string>
     <string name="contact_group_name">समूह का नाम</string>
     <string name="contact_create_group">समूह बनाएँ</string>
-    <string name="action_add">जोड़ें</string>
 </resources>

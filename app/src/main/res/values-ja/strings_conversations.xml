@@ -58,18 +58,4 @@
     <string name="search_filter_attachments">添付ファイルあり</string>
     <string name="search_filter_before">%s より前</string>
     <string name="search_filter_after">%s より後</string>
-    <string name="inbox_category_all">すべて</string>
-    <string name="inbox_category_personal">個人</string>
-    <string name="inbox_category_transactions">取引</string>
-    <string name="inbox_category_otp">OTP</string>
-    <string name="settings_inbox_rules_title">カテゴリとルール</string>
-    <string name="settings_inbox_rules_subtitle">キーワードまたは送信者をタブに振り分けます</string>
-    <string name="settings_inbox_rules_footer">ルールはアプリの自動判別より先に確認されます。ルールを保存または削除すると、一致する会話がすぐに並べ替えられます。</string>
-    <string name="inbox_rules_add">ルールを追加</string>
-    <string name="inbox_rules_kind_keyword">キーワード</string>
-    <string name="inbox_rules_kind_sender">送信者</string>
-    <string name="inbox_rules_empty">ルールはまだありません</string>
-    <string name="inbox_rules_pattern_hint">キーワードまたは送信者</string>
-    <string name="settings_inbox_categories_title">カテゴリを表示</string>
-    <string name="settings_inbox_categories_subtitle">メイン画面のカテゴリタブ</string>
 </resources>

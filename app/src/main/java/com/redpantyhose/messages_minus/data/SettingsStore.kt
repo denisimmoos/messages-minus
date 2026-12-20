@@ -66,7 +66,6 @@ class SettingsStore(context: Context) {
         const val KEY_RETENTION_BLOCKED = "retention_blocked_senders"
         const val KEY_FORWARDING_ENABLED = "forwarding_enabled"
         const val KEY_UNREAD_AT_TOP_ENABLED = "unread_at_top_enabled"
-        const val KEY_INBOX_CATEGORIES_ENABLED = "inbox_categories_enabled"
         const val KEY_SCHEDULED_MESSAGES_ENABLED = "scheduled_messages_enabled"
         const val KEY_PINCH_ZOOM = "pinch_zoom_enabled"
         const val KEY_NOTIF_CLEARED_PREFIX = "notif_cleared_"
@@ -80,6 +79,8 @@ class SettingsStore(context: Context) {
         const val KEY_FIRST_IMPORT_DONE = "first_import_done"
         const val KEY_PARTICIPANTS_MIGRATED = "participants_migrated"
         const val KEY_ALPHANUMERIC_REPAIR_DONE = "alphanumeric_repair_done"
+
+        const val KEY_SPLIT_MERGE_DONE = "split_merge_done"
         const val KEY_FABRICATED_ADDRESS_REPAIR_DONE = "fabricated_address_repair_done"
         const val KEY_GROUP_THREAD_REPAIR_DONE = "group_thread_repair_done"
         const val KEY_MOJIBAKE_REPAIR_DONE = "mojibake_repair_done"
@@ -123,10 +124,11 @@ class SettingsStore(context: Context) {
         /** Fonts no longer bundled; a stored choice of one reads as System. */
         val RETIRED_FONTS = setOf("inter", "poppins")
 
-        /** Preferences of removed features (spam scoring, keyword blocking). */
+        /** Preferences of removed features (spam scoring, keyword blocking, inbox tabs). */
         val RETIRED_KEYS = setOf(
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
-            "retention_keyword_messages", "use_new_ui", "archiving_enabled"
+            "retention_keyword_messages", "use_new_ui", "archiving_enabled",
+            "inbox_categories_enabled"
         )
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
@@ -210,6 +212,11 @@ class SettingsStore(context: Context) {
     var participantsMigrated: Boolean
         get() = prefs.getBoolean(KEY_PARTICIPANTS_MIGRATED, false)
         set(v) { prefs.edit().putBoolean(KEY_PARTICIPANTS_MIGRATED, v).apply() }
+
+    /** False until the split-thread heal ran over the current data; an import clears it. */
+    var splitMergeDone: Boolean
+        get() = prefs.getBoolean(KEY_SPLIT_MERGE_DONE, false)
+        set(v) { prefs.edit().putBoolean(KEY_SPLIT_MERGE_DONE, v).apply() }
 
     var alphanumericRepairDone: Boolean
         get() = prefs.getBoolean(KEY_ALPHANUMERIC_REPAIR_DONE, false)
@@ -338,11 +345,6 @@ class SettingsStore(context: Context) {
     var unreadAtTopEnabled: Boolean
         get() = prefs.getBoolean(KEY_UNREAD_AT_TOP_ENABLED, DEFAULTS_UNREAD_AT_TOP)
         set(v) { prefs.edit().putBoolean(KEY_UNREAD_AT_TOP_ENABLED, v).apply(); _revision.value++ }
-
-    /** Whether the main screen may offer its category tabs at all. */
-    var inboxCategoriesEnabled: Boolean
-        get() = prefs.getBoolean(KEY_INBOX_CATEGORIES_ENABLED, true)
-        set(v) { prefs.edit().putBoolean(KEY_INBOX_CATEGORIES_ENABLED, v).apply(); _revision.value++ }
 
     /**
      * Whether pinching a chat scales its text (#348). On by default, and

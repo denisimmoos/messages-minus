@@ -16,7 +16,6 @@
     <!-- Accessibility -->
     <string name="access_restore">بازیابی</string>
     <string name="access_delete_forever">حذف برای همیشه</string>
-    <string name="access_delete">حذف</string>
     <string name="access_archive">بایگانی</string>
     <string name="access_pinned">سنجاق‌شده</string>
     <string name="access_blocked">مسدود</string>
@@ -72,5 +71,4 @@
     <string name="contact_group_photo">عکس گروه</string>
     <string name="contact_group_name">نام گروه</string>
     <string name="contact_create_group">ایجاد گروه</string>
-    <string name="action_add">افزودن</string>
 </resources>

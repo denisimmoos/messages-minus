@@ -77,13 +77,6 @@ class Db(context: Context) :
         db.execSQL("CREATE INDEX idx_conversations_list ON conversations(deleted_at, pinned, timestamp)")
         db.execSQL("CREATE INDEX idx_conversations_archived ON conversations(archived) WHERE deleted_at=0")
         db.execSQL(
-            """CREATE TABLE IF NOT EXISTS category_rules(
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                kind TEXT NOT NULL,
-                pattern TEXT NOT NULL,
-                category TEXT NOT NULL)"""
-        )
-        db.execSQL(
             """CREATE TABLE blocked_numbers(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 number TEXT NOT NULL UNIQUE,
@@ -389,6 +382,17 @@ class Db(context: Context) :
         if (oldVersion < 36) createSenderCleanup(db)
         if (oldVersion < 37) migrateToMarkAsSpam(db)
         if (oldVersion < 38) migrateToCleanupDestination(db)
+        if (oldVersion < 39) dropInboxCategories(db)
+    }
+
+    /**
+     * v39: the inbox tabs (Personal, Transactions, OTP) and their filing rules
+     * were removed. The rules go; the conversations.category column stays,
+     * blank, because SQLite on Android 10 and 11 cannot drop a column.
+     */
+    private fun dropInboxCategories(db: SQLiteDatabase) {
+        db.execSQL("DROP TABLE IF EXISTS category_rules")
+        db.execSQL("UPDATE conversations SET category='' WHERE category!=''")
     }
 
     /**

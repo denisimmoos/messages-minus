@@ -16,7 +16,6 @@
     <!-- Accessibility -->
     <string name="access_restore">Restaurar</string>
     <string name="access_delete_forever">Excluir para sempre</string>
-    <string name="access_delete">Excluir</string>
     <string name="access_archive">Arquivar</string>
     <string name="access_pinned">Fixada</string>
     <string name="access_blocked">Bloqueado</string>
@@ -72,5 +71,4 @@
     <string name="contact_group_photo">Foto do grupo</string>
     <string name="contact_group_name">Nome do grupo</string>
     <string name="contact_create_group">Criar grupo</string>
-    <string name="action_add">Adicionar</string>
 </resources>

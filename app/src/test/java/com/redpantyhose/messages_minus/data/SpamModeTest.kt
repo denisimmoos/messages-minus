@@ -53,16 +53,10 @@ class SpamModeTest {
     }
 
     @Test
-    fun theAutomaticSpamTabIsGone() {
-        assertEquals(listOf("personal", "transactions", "otp"), InboxCategory.entries.map { it.key })
-        assertEquals(null, InboxCategory.fromKey("spam"))
-    }
-
-    @Test
     fun removedFeaturesLeaveNoPreferencesBehind() {
         assertEquals(
             setOf("spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders", "retention_keyword_messages",
-                "use_new_ui", "archiving_enabled"),
+                "use_new_ui", "archiving_enabled", "inbox_categories_enabled"),
             SettingsStore.RETIRED_KEYS
         )
     }

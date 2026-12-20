@@ -121,11 +121,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -147,7 +143,6 @@ import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.hideUrls
 import com.redpantyhose.messages_minus.data.Conversation
-import com.redpantyhose.messages_minus.data.InboxCategory
 import com.redpantyhose.messages_minus.data.StarredMessage
 import com.redpantyhose.messages_minus.data.ConversationList
 import com.redpantyhose.messages_minus.data.SwipeAction
@@ -443,27 +438,19 @@ fun ConversationsScreen(
         conversations, showArchived, resolved, unreadAtTop, rowSettings.hideLinks, messageMatchIds
     )
 
-    // A thread is classified once, when the list first sees it, and stored; the
-    // tab only ever filters what is already there.
-    LaunchedEffect(conversations) { vm.classifyInboxCategories(conversations) }
     // One Contacts pass for every row, so no avatar runs its own lookup while
     // composing. Keyed on the addresses: a new message must not re-scan.
     val avatarAddresses = remember(conversations) {
         conversations.flatMap { listOf(it.address) + it.members }
     }
     LaunchedEffect(avatarAddresses) { vm.refreshContactPhotos(avatarAddresses) }
-    LaunchedEffect(vm.settings.inboxCategoriesEnabled) {
-        if (!vm.settings.inboxCategoriesEnabled) vm.inboxCategory = null
-    }
-    val categorized = vm.inboxCategory?.let { tab -> displayed.filter { it.category == tab.key } }
-        ?: displayed
     // The conversation-list scopes narrow `displayed`; Starred swaps the list
     // for message rows entirely (see the list branch below). Contacts looks at
     // who the chat is with, Messages at what was said. A `from:` filter has
     // already narrowed `displayed` itself, so the scopes only add their own
     // rule on top of it.
     val scoped = when {
-        !searching -> categorized
+        !searching -> displayed
         searchScope == SearchScope.Unread -> displayed.filter { it.unreadCount > 0 }
         searchScope == SearchScope.Contacts -> displayed.filter {
             it.name.contains(resolved.text, ignoreCase = true) ||
@@ -534,36 +521,6 @@ fun ConversationsScreen(
         }
     }
 
-    val revealAtPx = with(LocalDensity.current) { 72.dp.toPx() }
-    // A downward drag the list has nothing left to consume means it is already
-    // at the top: that is the pull that reveals the tabs.
-    val pullToReveal = remember(vm, revealAtPx, vm.settings.inboxCategoriesEnabled) {
-        object : NestedScrollConnection {
-            private var pulled = 0f
-            override fun onPostScroll(
-                consumed: Offset,
-                available: Offset,
-                source: NestedScrollSource
-            ): Offset {
-                if (source != NestedScrollSource.UserInput || vm.inboxCategoriesRevealed ||
-                    !vm.settings.inboxCategoriesEnabled
-                ) {
-                    return Offset.Zero
-                }
-                if (available.y <= 0f) {
-                    pulled = 0f
-                    return Offset.Zero
-                }
-                pulled += available.y
-                if (pulled >= revealAtPx) {
-                    pulled = 0f
-                    vm.inboxCategoriesRevealed = true
-                }
-                return Offset.Zero
-            }
-        }
-    }
-
     Box(Modifier.fillMaxSize()) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -574,7 +531,7 @@ fun ConversationsScreen(
             }
         }
     ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize().nestedScroll(pullToReveal)) {
+        Column(Modifier.padding(padding).fillMaxSize()) {
 
             if (selectionActive) {
                 ConversationSelectionBar(
@@ -676,23 +633,6 @@ fun ConversationsScreen(
                 SearchFilterChips(resolved) { kind ->
                     query = resolved.parsed.without(kind)
                 }
-            }
-
-            // Hidden until the list is pulled down: the tabs are a thing you
-            // ask for, and the state lives in the view model, so it survives a
-            // trip to a chat or settings and is gone after a restart.
-            AnimatedVisibility(
-                visible = vm.settings.inboxCategoriesEnabled &&
-                    vm.inboxCategoriesRevealed && !searching && !showArchived
-            ) {
-                InboxCategoryChips(
-                    selected = vm.inboxCategory,
-                    onSelect = { vm.inboxCategory = it },
-                    onDismiss = {
-                        vm.inboxCategory = null
-                        vm.inboxCategoriesRevealed = false
-                    }
-                )
             }
 
             if (showArchived && !searching && archivedMessages.isNotEmpty()) {
@@ -1629,73 +1569,6 @@ internal enum class SearchScope(val labelRes: Int) {
     Messages(R.string.search_scope_messages),
     Unread(R.string.search_scope_unread),
     Starred(R.string.search_scope_starred)
-}
-
-/** The inbox tabs: the same Material 3 filter chips as the search scopes, one
- *  row, single select, "All" first so nothing is ever hidden by default. */
-@Composable
-internal fun InboxCategoryChips(
-    selected: InboxCategory?,
-    onSelect: (InboxCategory?) -> Unit,
-    onDismiss: () -> Unit = {}
-) {
-    val dismissAtPx = with(LocalDensity.current) { CategoryRowDismiss.THRESHOLD.toPx() }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .pointerInput(onDismiss) {
-                var dragged = 0f
-                var dismissed = false
-                detectVerticalDragGestures(
-                    onDragStart = { dragged = 0f },
-                    onDragEnd = { dragged = 0f },
-                    onDragCancel = { dragged = 0f }
-                ) { _, dragAmount ->
-                    dragged += dragAmount
-                    if (!dismissed && CategoryRowDismiss.reached(dragged, dismissAtPx)) {
-                        dismissed = true
-                        onDismiss()
-                    }
-                }
-            }
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        InboxCategoryChip(
-            label = stringResource(R.string.inbox_category_all),
-            selected = selected == null,
-            onClick = { onSelect(null) }
-        )
-        InboxCategory.entries.forEach { category ->
-            InboxCategoryChip(
-                label = stringResource(category.labelRes),
-                selected = selected == category,
-                onClick = { onSelect(category) }
-            )
-        }
-    }
-}
-
-internal val InboxCategory.labelRes: Int
-    get() = when (this) {
-        InboxCategory.PERSONAL -> R.string.inbox_category_personal
-        InboxCategory.TRANSACTIONS -> R.string.inbox_category_transactions
-        InboxCategory.OTP -> R.string.inbox_category_otp
-    }
-
-@Composable
-internal fun InboxCategoryChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        label = { Text(label) },
-        shape = RoundedCornerShape(8.dp),
-        colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-            selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer
-        )
-    )
 }
 
 /** Material 3 filter chips: one row, single select, 32dp tall. */

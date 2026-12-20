@@ -44,7 +44,7 @@ class ArchivedInboundTest {
 
     @Test
     fun aLiveTextUnarchivesTheConversation() {
-        val receive = body("fun receiveMessage(", "fun promoteToOtpCategory(")
+        val receive = body("fun receiveMessage(", "fun unarchiveForInbound(")
         assertTrue(
             "receiveMessage must unarchive before it bumps the snippet",
             receive.contains("unarchiveForInbound(convoId)")
