@@ -128,12 +128,7 @@
     <string name="settings_periodic_backup_interval_title">बैकअप आवृत्ति</string>
     <string name="settings_periodic_backup_daily">प्रतिदिन</string>
     <string name="settings_periodic_backup_weekly">साप्ताहिक</string>
-    <string name="settings_backup_unencrypted_title">PIN के बिना बैकअप करें?</string>
-    <string name="settings_backup_unencrypted_warning">यह बैकअप एन्क्रिप्ट नहीं किया जाएगा। फ़ाइल मिलने वाला कोई भी व्यक्ति आपके सभी संदेश पढ़ सकता है। यदि फ़ाइल इस डिवाइस से बाहर जा सकती है या साझा की जा सकती है तो PIN का उपयोग करें।</string>
-    <string name="settings_backup_unencrypted_confirm">फिर भी बैकअप करें</string>
     <string name="settings_pin_error_too_short_6">PIN कम से कम 6 अंकों का होना चाहिए</string>
-    <string name="settings_periodic_backup_unencrypted_warning">आवधिक बैकअप एन्क्रिप्ट नहीं होते हैं। फ़ाइल पाने वाला कोई भी व्यक्ति आपके सभी संदेश पढ़ सकता है। केवल नवीनतम प्रतियाँ रखी जाती हैं।</string>
-    <string name="settings_backup_saved_location_unencrypted">अनएन्क्रिप्टेड बैकअप %s में सहेजा गया</string>
     <string name="settings_import_title">संदेश आयात करें</string>
     <string name="settings_import_subtitle">बैकअप पुनर्स्थापित करें</string>
     <string name="settings_pinch_zoom_title">टेक्स्ट ज़ूम के लिए पिंच करें</string>
@@ -166,4 +161,5 @@
     <string name="settings_search_none">कोई सेटिंग मेल नहीं खाती</string>
     <string name="settings_theme_dynamic">डायनामिक</string>
     <string name="settings_theme_dynamic_amoled">डायनामिक AMOLED</string>
+    <string name="settings_periodic_backup_pin_note">अपने-आप बनने वाले बैकअप इस पिन से एन्क्रिप्ट होते हैं। इसे संभालकर रखें: इसके बिना उन्हें वापस नहीं लाया जा सकता।</string>
 </resources>

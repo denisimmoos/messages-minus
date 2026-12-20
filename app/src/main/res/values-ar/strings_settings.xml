@@ -144,12 +144,7 @@
     <string name="settings_periodic_backup_interval_title">تكرار النسخ الاحتياطي</string>
     <string name="settings_periodic_backup_daily">يوميًا</string>
     <string name="settings_periodic_backup_weekly">أسبوعيًا</string>
-    <string name="settings_backup_unencrypted_title">هل تريد النسخ الاحتياطي بدون رمز PIN؟</string>
-    <string name="settings_backup_unencrypted_warning">لن يتم تشفير هذا النسخ الاحتياطي. يمكن لأي شخص يحصل على الملف قراءة جميع رسائلك. استخدم رمز PIN إذا كان الملف قد يغادر هذا الجهاز أو تتم مشاركته.</string>
-    <string name="settings_backup_unencrypted_confirm">النسخ الاحتياطي على أي حال</string>
     <string name="settings_pin_error_too_short_6">يجب أن يتألف الرقم السري من 6 أرقام على الأقل</string>
-    <string name="settings_periodic_backup_unencrypted_warning">النسخ الاحتياطية الدورية غير مشفرة. يمكن لأي شخص يحصل على الملف قراءة جميع رسائلك. يتم الاحتفاظ بأحدث النسخ فقط.</string>
-    <string name="settings_backup_saved_location_unencrypted">تم حفظ نسخة احتياطية غير مشفّرة في %s</string>
     <string name="settings_import_title">استيراد الرسائل</string>
     <string name="settings_import_subtitle">استعادة نسخة احتياطية</string>
     <string name="settings_pinch_zoom_title">تكبير نص المحادثة بالقرص</string>
@@ -186,4 +181,5 @@
     <string name="settings_search_none">لا توجد إعدادات مطابقة</string>
     <string name="settings_theme_dynamic">ديناميكي</string>
     <string name="settings_theme_dynamic_amoled">AMOLED ديناميكي</string>
+    <string name="settings_periodic_backup_pin_note">تُشفَّر النسخ الاحتياطية التلقائية بهذا الرمز. احتفظ به جيدًا: بدونه لا يمكن استعادتها.</string>
 </resources>

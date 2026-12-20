@@ -128,12 +128,7 @@
     <string name="settings_periodic_backup_interval_title">Frecuencia de copia</string>
     <string name="settings_periodic_backup_daily">Diaria</string>
     <string name="settings_periodic_backup_weekly">Semanal</string>
-    <string name="settings_backup_unencrypted_title">¿Copia de seguridad sin PIN?</string>
-    <string name="settings_backup_unencrypted_warning">Esta copia no estará cifrada. Cualquiera que obtenga el archivo podrá leer todos tus mensajes. Usa un PIN si el archivo puede salir del dispositivo o compartirse.</string>
-    <string name="settings_backup_unencrypted_confirm">Hacer copia igualmente</string>
     <string name="settings_pin_error_too_short_6">El PIN debe tener al menos 6 dígitos</string>
-    <string name="settings_periodic_backup_unencrypted_warning">Las copias periódicas no están cifradas. Cualquiera que obtenga el archivo puede leer todos tus mensajes. Solo se conservan las copias más recientes.</string>
-    <string name="settings_backup_saved_location_unencrypted">Copia sin cifrar guardada en %s</string>
     <string name="settings_import_title">Importar mensajes</string>
     <string name="settings_import_subtitle">Restaurar copia de seguridad</string>
     <string name="settings_pinch_zoom_title">Pellizcar para ampliar el texto</string>
@@ -166,4 +161,5 @@
     <string name="settings_search_none">Ningún ajuste coincide</string>
     <string name="settings_theme_dynamic">Dinámico</string>
     <string name="settings_theme_dynamic_amoled">AMOLED dinámico</string>
+    <string name="settings_periodic_backup_pin_note">Las copias automáticas se cifran con este PIN. Guárdalo bien: sin él no se pueden restaurar.</string>
 </resources>

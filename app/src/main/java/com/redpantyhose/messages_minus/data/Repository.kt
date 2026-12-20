@@ -2542,24 +2542,26 @@ class Repository(private val context: Context) {
     }
 
     /**
-     * Plaintext SQLite copy, readable outside the app (issue #292). The caller
-     * must have warned the user first: this file is not encrypted.
+     * The automatic backup (#17): an ordinary PIN backup, named
+     * `messages_auto_<time>.enc` so rotation keeps only the newest
+     * [PeriodicBackupRotation.KEEP] of them and never touches manual backups.
      */
-    fun backupDatabaseUnencrypted(context: Context): ExportResult {
+    fun backupDatabaseAutomatic(context: Context, pin: String): ExportResult {
         if (!BackupPolicy.isBackupAllowed(settings.privacyModeEnabled)) {
-            return exportFailed("Backups are turned off while privacy mode is on", BackupFormat.RAW.name)
+            return exportFailed("Backups are turned off while privacy mode is on", PIN_FORMAT)
         }
-        val result = writeBackup(context, BackupFormat.RAW.name, ".db") { snapshot, out ->
-            snapshot.inputStream().use { inp -> inp.copyTo(out) }
+        if (!BackupCrypto.isValidPin(pin)) return exportFailed("PIN must be at least 6 digits", PIN_FORMAT)
+        val result = writeBackup(context, PIN_FORMAT, ".enc", PeriodicBackupRotation.PREFIX) { snapshot, out ->
+            snapshot.inputStream().use { inp -> BackupCrypto.encryptWithPin(inp, out, pin) }
         }
         if (result is ExportResult.Success) prunePeriodicBackups(context)
         return result
     }
 
     /**
-     * Best-effort rotation of plaintext periodic copies (newest
-     * [PeriodicBackupRotation.KEEP] kept). PIN-encrypted `.enc` exports are
-     * the user's archive and are never pruned. Failure to list the
+     * Best-effort rotation of automatic backups (newest
+     * [PeriodicBackupRotation.KEEP] kept). Manual exports are the user's
+     * archive and are never pruned. Failure to list the
      * destination only means the next run tries again.
      */
     private fun prunePeriodicBackups(context: Context) {
@@ -2621,6 +2623,7 @@ class Repository(private val context: Context) {
         context: Context,
         format: String,
         extension: String,
+        namePrefix: String = "messages_backup_",
         writeBody: (java.io.File, java.io.OutputStream) -> Long
     ): ExportResult {
         val dbFile = context.getDatabasePath(DB_NAME)
@@ -2631,7 +2634,7 @@ class Repository(private val context: Context) {
             if (!isValidSqliteFile(snapshot)) {
                 return exportFailed("Backup snapshot is not a valid database", format)
             }
-            val name = "messages_backup_${System.currentTimeMillis()}$extension"
+            val name = "$namePrefix${System.currentTimeMillis()}$extension"
             val target = createBackupTarget(context, name) ?: return exportFailed(
                 if (settings.backupTreeUri.isNotEmpty()) "Cannot write to the chosen backup folder"
                 else "Cannot write to Documents/Messages",

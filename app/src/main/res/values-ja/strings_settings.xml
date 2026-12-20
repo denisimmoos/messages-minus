@@ -128,12 +128,7 @@
     <string name="settings_periodic_backup_interval_title">バックアップ頻度</string>
     <string name="settings_periodic_backup_daily">毎日</string>
     <string name="settings_periodic_backup_weekly">毎週</string>
-    <string name="settings_backup_unencrypted_title">PINなしでバックアップしますか？</string>
-    <string name="settings_backup_unencrypted_warning">このバックアップは暗号化されません。ファイルを入手した人は誰でもすべてのメッセージを読めます。ファイルがこの端末外に出る可能性や共有される可能性がある場合はPINを使用してください。</string>
-    <string name="settings_backup_unencrypted_confirm">それでもバックアップ</string>
     <string name="settings_pin_error_too_short_6">PINは6桁以上である必要があります</string>
-    <string name="settings_periodic_backup_unencrypted_warning">定期バックアップは暗号化されません。ファイルを取得した人はすべてのメッセージを読むことができます。最新の数件のみ保持されます。</string>
-    <string name="settings_backup_saved_location_unencrypted">暗号化されていないバックアップを%sに保存しました</string>
     <string name="settings_import_title">メッセージをインポート</string>
     <string name="settings_import_subtitle">バックアップを復元</string>
     <string name="settings_pinch_zoom_title">ピンチで文字を拡大</string>
@@ -166,4 +161,5 @@
     <string name="settings_search_none">一致する設定がありません</string>
     <string name="settings_theme_dynamic">ダイナミック</string>
     <string name="settings_theme_dynamic_amoled">ダイナミック AMOLED</string>
+    <string name="settings_periodic_backup_pin_note">自動バックアップはこの PIN で暗号化されます。大切に保管してください。PIN がないと復元できません。</string>
 </resources>

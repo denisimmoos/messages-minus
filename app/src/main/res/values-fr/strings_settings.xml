@@ -128,12 +128,7 @@
     <string name="settings_periodic_backup_interval_title">Fréquence des sauvegardes</string>
     <string name="settings_periodic_backup_daily">Quotidiennement</string>
     <string name="settings_periodic_backup_weekly">Hebdomadairement</string>
-    <string name="settings_backup_unencrypted_title">Sauvegarder sans code PIN ?</string>
-    <string name="settings_backup_unencrypted_warning">Cette sauvegarde ne sera pas chiffrée. Toute personne qui mettra la main sur ce fichier pourra lire tous vos messages. Utilisez un code PIN si le fichier est susceptible de quitter cet appareil ou d\'être partagé.</string>
-    <string name="settings_backup_unencrypted_confirm">Sauvegarder quand même</string>
     <string name="settings_pin_error_too_short_6">Le PIN doit comporter au moins 6 chiffres</string>
-    <string name="settings_periodic_backup_unencrypted_warning">Les sauvegardes périodiques ne sont pas chiffrées. Toute personne disposant du fichier peut lire tous vos messages. Seules les copies les plus récentes sont conservées.</string>
-    <string name="settings_backup_saved_location_unencrypted">Sauvegarde non chiffrée enregistrée dans %s</string>
     <string name="settings_import_title">Importer des messages</string>
     <string name="settings_import_subtitle">Importer un fichier de base de données de sauvegarde</string>
     <string name="settings_pinch_zoom_title">Pincer pour zoomer le texte</string>
@@ -166,4 +161,5 @@
     <string name="settings_search_none">Aucun paramètre ne correspond</string>
     <string name="settings_theme_dynamic">Dynamique</string>
     <string name="settings_theme_dynamic_amoled">AMOLED dynamique</string>
+    <string name="settings_periodic_backup_pin_note">Les sauvegardes automatiques sont chiffrées avec ce code PIN. Conservez-le : sans lui, elles ne peuvent pas être restaurées.</string>
 </resources>

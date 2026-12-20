@@ -9,19 +9,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Writes an automatic plaintext snapshot (issue #290). A background worker
- * cannot prompt for a backup PIN, which is why the scheduled backup is the
- * unencrypted SQLite copy from issue #292.
- *
- * Security posture (Lane 6): device-bound encryption for this file was
- * considered and deliberately NOT adopted here — a Keystore-wrapped key that
- * no PIN can unlock would silently tie every periodic snapshot to this
- * install, and the restore path has no way to tell the user so. Instead the
- * exposure is bounded two ways the user can see: the settings warning string
- * (`settings_periodic_backup_unencrypted_warning`) beside the toggle, the
- * "(unencrypted)" marker in the recorded detail below, and rotation to the
- * newest [PeriodicBackupRotation.KEEP] plaintext copies (see that object for
- * the integrator wiring into the backup destination).
+ * Writes an automatic backup (issue #290), encrypted like every backup with
+ * the PIN entered when automatic backups were turned on (#17). A worker
+ * cannot ask for a PIN, so that PIN is kept in [BackupPinVault]; without it
+ * nothing is written and the reason is recorded for Settings.
  */
 class PeriodicBackupWorker(
     context: Context,
@@ -66,14 +57,21 @@ internal object AutomaticBackup {
         if (!BackupPolicy.isBackupAllowed(settings.privacyModeEnabled)) {
             return ListenableWorker.Result.success()
         }
+        val pin = BackupPinVault.load(appContext)
+        if (pin == null) {
+            settings.lastBackupAt = System.currentTimeMillis()
+            settings.lastBackupOk = false
+            settings.lastBackupDetail = "No PIN for automatic backups: turn them off and on again with a PIN"
+            return ListenableWorker.Result.success()
+        }
         val result = withContext(Dispatchers.IO) {
-            repository.backupDatabaseUnencrypted(appContext)
+            repository.backupDatabaseAutomatic(appContext, pin)
         }
         settings.lastBackupAt = System.currentTimeMillis()
         return when (result) {
             is Repository.ExportResult.Success -> {
                 settings.lastBackupOk = true
-                settings.lastBackupDetail = "Saved ${result.fileName} (unencrypted)"
+                settings.lastBackupDetail = "Saved ${result.fileName}"
                 ListenableWorker.Result.success()
             }
             is Repository.ExportResult.Error -> {
@@ -90,36 +88,33 @@ internal object AutomaticBackup {
 }
 
 /**
- * Keep-newest-N rotation for plaintext periodic backups.
+ * Keep-newest-N rotation for automatic backups.
  *
- * Names are `messages_backup_<epochMillis>.db` (see Repository.writeBackup),
- * so the embedded number is the age order. Only `.db` copies rotate;
- * PIN-encrypted `.enc` exports are the user's deliberate archive and are
- * never pruned by this rule.
- *
- * Integrator wiring: after a successful periodic write, list the backup
- * destination (MediaStore `Documents/Messages`, or the SAF tree when one is
- * configured), pass the display names to [filesToPrune], and delete matches.
- * The worker itself has no destination-listing API today — that lives in
- * Repository, which is outside this lane.
+ * Names are `messages_auto_<epochMillis>.enc` (see Repository.writeBackup),
+ * so the embedded number is the age order. Manual exports
+ * (`messages_backup_*`) are the user's deliberate archive and are never
+ * pruned; neither are plaintext copies older versions wrote, which the user
+ * deletes themselves.
  */
 object PeriodicBackupRotation {
 
-    /** Plaintext periodic copies kept; older ones are pruned on the next run. */
+    const val PREFIX = "messages_auto_"
+
+    /** Automatic copies kept; older ones are pruned on the next run. */
     const val KEEP = 3
 
-    fun isUnencryptedBackupName(name: String): Boolean =
-        name.startsWith("messages_backup_") && name.endsWith(".db")
+    fun isAutomaticBackupName(name: String): Boolean =
+        name.startsWith(PREFIX) && name.endsWith(".enc")
 
-    /** Names to delete so at most [keep] newest plaintext backups remain. */
+    /** Names to delete so at most [keep] newest automatic backups remain. */
     fun filesToPrune(names: Collection<String>, keep: Int = KEEP): List<String> {
-        if (keep < 0) return names.filter { isUnencryptedBackupName(it) }
-        return names.filter { isUnencryptedBackupName(it) }
+        if (keep < 0) return names.filter { isAutomaticBackupName(it) }
+        return names.filter { isAutomaticBackupName(it) }
             .sortedByDescending { embeddedMillis(it) }
             .drop(keep)
     }
 
     private fun embeddedMillis(name: String): Long =
-        name.removePrefix("messages_backup_").removeSuffix(".db").toLongOrNull()
+        name.removePrefix(PREFIX).removeSuffix(".enc").toLongOrNull()
             ?: Long.MIN_VALUE
 }

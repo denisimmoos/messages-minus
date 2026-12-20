@@ -128,12 +128,7 @@
     <string name="settings_periodic_backup_interval_title">Backup-Häufigkeit</string>
     <string name="settings_periodic_backup_daily">Täglich</string>
     <string name="settings_periodic_backup_weekly">Wöchentlich</string>
-    <string name="settings_backup_unencrypted_title">Ohne PIN sichern?</string>
-    <string name="settings_backup_unencrypted_warning">Dieses Backup wird nicht verschlüsselt. Wer die Datei erhält, kann alle deine Nachrichten lesen. Verwende einen PIN, wenn die Datei das Gerät verlassen oder geteilt werden könnte.</string>
-    <string name="settings_backup_unencrypted_confirm">Trotzdem sichern</string>
     <string name="settings_pin_error_too_short_6">Die PIN muss mindestens 6 Ziffern enthalten</string>
-    <string name="settings_periodic_backup_unencrypted_warning">Regelmäßige Sicherungen sind nicht verschlüsselt. Jeder, der die Datei erhält, kann alle Ihre Nachrichten lesen. Nur die neuesten paar Kopien werden beibehalten.</string>
-    <string name="settings_backup_saved_location_unencrypted">Unverschlüsseltes Backup gespeichert unter %s</string>
     <string name="settings_import_title">Nachrichten importieren</string>
     <string name="settings_import_subtitle">Backup wiederherstellen</string>
     <string name="settings_pinch_zoom_title">Text per Pinch zoomen</string>
@@ -166,4 +161,5 @@
     <string name="settings_search_none">Keine Einstellung passt</string>
     <string name="settings_theme_dynamic">Dynamisch</string>
     <string name="settings_theme_dynamic_amoled">Dynamisch AMOLED</string>
+    <string name="settings_periodic_backup_pin_note">Automatische Backups werden mit dieser PIN verschlüsselt. Bewahre sie gut auf: ohne sie lassen sie sich nicht wiederherstellen.</string>
 </resources>

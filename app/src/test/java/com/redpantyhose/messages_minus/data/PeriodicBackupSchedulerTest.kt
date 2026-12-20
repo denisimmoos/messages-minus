@@ -8,7 +8,7 @@ import java.io.File
 /**
  * #290: the scheduled backup maps the stored interval to a WorkManager period,
  * and — because a background worker cannot prompt for a backup PIN — it writes
- * the plaintext snapshot rather than an encrypted one.
+ * the PIN-encrypted automatic export (#17).
  */
 class PeriodicBackupSchedulerTest {
 
@@ -45,10 +45,10 @@ class PeriodicBackupSchedulerTest {
     }
 
     @Test
-    fun theWorkerWritesPlaintextAndSkipsWhenTheSettingOrPrivacyModeSaysSo() {
+    fun theWorkerWritesEncryptedAndSkipsWhenTheSettingOrPrivacyModeSaysSo() {
         assertTrue(
-            "the scheduled backup must use the unencrypted export; a Worker cannot prompt for a PIN",
-            workerSource.contains("backupDatabaseUnencrypted")
+            "the scheduled backup must be the PIN-encrypted automatic export (#17)",
+            workerSource.contains("backupDatabaseAutomatic")
         )
         assertTrue(
             "the worker must bail out when the setting is off",

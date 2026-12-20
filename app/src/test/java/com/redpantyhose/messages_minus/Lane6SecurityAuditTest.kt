@@ -1,7 +1,6 @@
 package com.redpantyhose.messages_minus
 
 import com.redpantyhose.messages_minus.data.BackupCrypto
-import com.redpantyhose.messages_minus.data.PeriodicBackupRotation
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -222,25 +221,6 @@ class Lane6SecurityAuditTest {
     }
 
     // ---- Periodic backup rotation ------------------------------------------
-
-    @Test
-    fun rotationKeepsOnlyTheNewestPlaintextCopies() {
-        val names = listOf(
-            "messages_backup_3000.db",
-            "messages_backup_1000.db",
-            "messages_backup_5000.enc",
-            "messages_backup_2000.db",
-            "messages_backup_4000.db",
-            "messages_backup_500.db",
-            "unrelated.txt",
-        )
-        assertEquals(
-            listOf("messages_backup_1000.db", "messages_backup_500.db"),
-            PeriodicBackupRotation.filesToPrune(names).sorted()
-        )
-        assertFalse(PeriodicBackupRotation.isUnencryptedBackupName("messages_backup_1.enc"))
-        assertTrue(PeriodicBackupRotation.isUnencryptedBackupName("messages_backup_1.db"))
-    }
 
     // ---- Clipboard + app-lock proof helpers (source-level) -----------------
 

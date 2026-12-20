@@ -128,12 +128,7 @@
     <string name="settings_periodic_backup_interval_title">備份頻率</string>
     <string name="settings_periodic_backup_daily">每天</string>
     <string name="settings_periodic_backup_weekly">每週</string>
-    <string name="settings_backup_unencrypted_title">不使用 PIN 備份？</string>
-    <string name="settings_backup_unencrypted_warning">此備份不會被加密。任何取得該檔案的人都能讀取你的所有訊息。如果檔案可能會離開此裝置或被分享，請使用 PIN。</string>
-    <string name="settings_backup_unencrypted_confirm">仍然備份</string>
     <string name="settings_pin_error_too_short_6">PIN 碼至少需要 6 位數</string>
-    <string name="settings_periodic_backup_unencrypted_warning">定期備份未加密。任何取得該檔案的人都可以閱讀您的所有訊息。僅保留最新的幾份副本。</string>
-    <string name="settings_backup_saved_location_unencrypted">未加密的備份已儲存至 %s</string>
     <string name="settings_import_title">匯入訊息</string>
     <string name="settings_import_subtitle">還原備份</string>
     <string name="settings_pinch_zoom_title">雙指縮放文字</string>
@@ -166,4 +161,5 @@
     <string name="settings_search_none">沒有相符的設定</string>
     <string name="settings_theme_dynamic">動態</string>
     <string name="settings_theme_dynamic_amoled">動態 AMOLED</string>
+    <string name="settings_periodic_backup_pin_note">自動備份使用此 PIN 加密。請妥善保管：沒有它將無法還原備份。</string>
 </resources>

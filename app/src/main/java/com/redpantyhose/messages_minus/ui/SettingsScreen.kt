@@ -144,7 +144,6 @@ fun SettingsScreen(
     var pinInput by remember { mutableStateOf("") }
     var pinConfirm by remember { mutableStateOf("") }
     var pinError by remember { mutableStateOf<String?>(null) }
-    var showRawBackupWarning by remember { mutableStateOf(false) }
     var periodicBackup by remember(revision) { mutableStateOf(vm.settings.periodicBackupEnabled) }
 
     LaunchedEffect(Unit) {
@@ -599,16 +598,13 @@ fun SettingsScreen(
         )
     }
 
-    fun reportExport(result: com.redpantyhose.messages_minus.data.Repository.ExportResult, encrypted: Boolean = true) {
+    fun reportExport(result: com.redpantyhose.messages_minus.data.Repository.ExportResult) {
         val location = if (BackupLocation.isCustom(backupFolder)) BackupLocation.label(backupFolder)
         else context.getString(R.string.settings_backup_location_default)
         val message = when (result) {
             is com.redpantyhose.messages_minus.data.Repository.ExportResult.Success ->
                 String.format(
-                    context.getString(
-                        if (encrypted) R.string.settings_backup_saved_location
-                        else R.string.settings_backup_saved_location_unencrypted
-                    ),
+                    context.getString(R.string.settings_backup_saved_location),
                     location
                 )
             is com.redpantyhose.messages_minus.data.Repository.ExportResult.Error ->
@@ -736,7 +732,7 @@ fun SettingsScreen(
                         }
                         if (periodicBackup) {
                             Text(
-                                stringResource(R.string.settings_periodic_backup_unencrypted_warning),
+                                stringResource(R.string.settings_periodic_backup_pin_note),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -779,10 +775,6 @@ fun SettingsScreen(
                 TextButton(onClick = {
                     val pin = pinInput.trim()
                     when {
-                        mode == PinDialogMode.SET && pin.isEmpty() -> {
-                            pinMode = null
-                            showRawBackupWarning = true
-                        }
                         // New PIN backups are v2 (600k iterations, 6+ digits);
                         // ENTER still accepts legacy 4-digit v1 PINs.
                         mode == PinDialogMode.SET && pin.length < 6 -> pinError = context.getString(R.string.settings_pin_error_too_short_6)
@@ -792,6 +784,9 @@ fun SettingsScreen(
                         else -> {
                             if (mode == PinDialogMode.SET) {
                                 pinMode = null
+                                // Automatic backups use the PIN entered here (#17).
+                                if (periodicBackup) com.redpantyhose.messages_minus.data.BackupPinVault.store(context, pin)
+                                else com.redpantyhose.messages_minus.data.BackupPinVault.clear(context)
                                 vm.backupDatabase(pin) { reportExport(it) }
                             } else {
                                 val uri = pendingImportUri
@@ -814,24 +809,6 @@ fun SettingsScreen(
         )
     }
 
-    if (showRawBackupWarning) {
-        AlertDialog(
-            onDismissRequest = { showRawBackupWarning = false },
-            title = { DialogText(stringResource(R.string.settings_backup_unencrypted_title)) },
-            text = { DialogText(stringResource(R.string.settings_backup_unencrypted_warning)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    showRawBackupWarning = false
-                    vm.backupDatabaseUnencrypted { reportExport(it, encrypted = false) }
-                }) { Text(stringResource(R.string.settings_backup_unencrypted_confirm)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showRawBackupWarning = false }) {
-                    Text(stringResource(R.string.common_cancel))
-                }
-            }
-        )
-    }
 
     val importLoading = vm.importLoading.value
     if (importLoading != null) {

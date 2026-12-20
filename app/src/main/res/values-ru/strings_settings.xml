@@ -136,12 +136,7 @@
     <string name="settings_periodic_backup_interval_title">Частота резервного копирования</string>
     <string name="settings_periodic_backup_daily">Ежедневно</string>
     <string name="settings_periodic_backup_weekly">Еженедельно</string>
-    <string name="settings_backup_unencrypted_title">Создать копию без PIN?</string>
-    <string name="settings_backup_unencrypted_warning">Эта копия не будет зашифрована. Любой, кто получит файл, сможет прочитать все ваши сообщения. Используйте PIN, если файл может покинуть это устройство или быть передан.</string>
-    <string name="settings_backup_unencrypted_confirm">Всё равно создать</string>
     <string name="settings_pin_error_too_short_6">PIN-код должен содержать не менее 6 цифр</string>
-    <string name="settings_periodic_backup_unencrypted_warning">Периодические резервные копии не шифруются. Любой, кто получит файл, сможет прочитать все ваши сообщения. Сохраняются только самые новые копии.</string>
-    <string name="settings_backup_saved_location_unencrypted">Незашифрованная копия сохранена в %s</string>
     <string name="settings_import_title">Импорт сообщений</string>
     <string name="settings_import_subtitle">Восстановить резервную копию</string>
     <string name="settings_pinch_zoom_title">Масштаб текста щипком</string>
@@ -176,4 +171,5 @@
     <string name="settings_search_none">Нет подходящих настроек</string>
     <string name="settings_theme_dynamic">Динамическая</string>
     <string name="settings_theme_dynamic_amoled">Динамический AMOLED</string>
+    <string name="settings_periodic_backup_pin_note">Автоматические копии шифруются этим PIN-кодом. Сохраните его: без него их нельзя восстановить.</string>
 </resources>

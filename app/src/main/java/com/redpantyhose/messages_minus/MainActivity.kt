@@ -863,15 +863,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun backupDatabaseUnencrypted(onResult: (com.redpantyhose.messages_minus.data.Repository.ExportResult) -> Unit) {
-        scope.launch {
-            val result = withContext(Dispatchers.IO) {
-                repo.backupDatabaseUnencrypted(getApplication())
-            }
-            refreshTransferLog()
-            onResult(result)
-        }
-    }
 
     private val _transferLog = androidx.compose.runtime.mutableStateOf(
         emptyList<com.redpantyhose.messages_minus.data.TransferEntry>()
@@ -2532,7 +2523,7 @@ onOpenAccessibility = { navRoute = "accessibility" },
     }
 
     /** Debug builds only: `--ez backup_export_probe true [--ei backup_fail_first N]`
-     *  runs an unencrypted backup so a regression script can observe the retry and
+     *  runs a PIN backup (PIN 135790) so a regression script can observe the retry and
      *  backoff path; N forces the first N destination writes to fail. */
     private fun applyBackupExportProbe(intent: Intent) {
         val debuggable =
@@ -2542,7 +2533,7 @@ onOpenAccessibility = { navRoute = "accessibility" },
         val failFirst = intent.getIntExtra("backup_fail_first", 0)
         if (failFirst > 0) com.redpantyhose.messages_minus.data.TransferRetry.injectFailures(failFirst)
         val vm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class]
-        vm.backupDatabaseUnencrypted { result ->
+        vm.backupDatabase("135790") { result ->
             val ok = result is com.redpantyhose.messages_minus.data.Repository.ExportResult.Success
             val attempts = when (result) {
                 is com.redpantyhose.messages_minus.data.Repository.ExportResult.Success -> result.attempts

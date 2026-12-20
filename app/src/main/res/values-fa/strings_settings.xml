@@ -128,12 +128,7 @@
     <string name="settings_periodic_backup_interval_title">بسامد پشتیبان‌گیری</string>
     <string name="settings_periodic_backup_daily">روزانه</string>
     <string name="settings_periodic_backup_weekly">هفتگی</string>
-    <string name="settings_backup_unencrypted_title">بدون پین پشتیبان گرفته شود؟</string>
-    <string name="settings_backup_unencrypted_warning">این پشتیبان رمزنگاری نمی‌شود. هر کس فایل را داشته باشد می‌تواند همه پیام‌های شما را بخواند. اگر ممکن است فایل از این دستگاه خارج شود یا به اشتراک گذاشته شود، از پین استفاده کنید.</string>
-    <string name="settings_backup_unencrypted_confirm">در هر حال پشتیبان بگیر</string>
     <string name="settings_pin_error_too_short_6">پین باید حداقل 6 رقم باشد</string>
-    <string name="settings_periodic_backup_unencrypted_warning">پشتیبان‌گیری‌های دوره‌ای رمزگذاری نشده‌اند. هر کسی که فایل را داشته باشد می‌تواند همه پیام‌های شما را بخواند. فقط جدیدترین نسخه‌ها نگهداری می‌شوند.</string>
-    <string name="settings_backup_saved_location_unencrypted">پشتیبان رمزنگاری‌نشده در %s ذخیره شد</string>
     <string name="settings_import_title">وارد کردن پیام‌ها</string>
     <string name="settings_import_subtitle">بازیابی یک پشتیبان</string>
     <string name="settings_pinch_zoom_title">بزرگ‌نمایی متن گفتگو با دو انگشت</string>
@@ -166,4 +161,5 @@
     <string name="settings_search_none">هیچ تنظیمی مطابقت ندارد</string>
     <string name="settings_theme_dynamic">پویا</string>
     <string name="settings_theme_dynamic_amoled">AMOLED پویا</string>
+    <string name="settings_periodic_backup_pin_note">پشتیبان‌های خودکار با این پین رمزگذاری می‌شوند. آن را نگه دارید: بدون آن قابل بازیابی نیستند.</string>
 </resources>

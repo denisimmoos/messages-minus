@@ -136,12 +136,7 @@
     <string name="settings_periodic_backup_interval_title">Częstotliwość kopii</string>
     <string name="settings_periodic_backup_daily">Codziennie</string>
     <string name="settings_periodic_backup_weekly">Co tydzień</string>
-    <string name="settings_backup_unencrypted_title">Utworzyć kopię bez kodu PIN?</string>
-    <string name="settings_backup_unencrypted_warning">Ta kopia nie będzie zaszyfrowana. Każdy, kto zdobędzie plik, może odczytać wszystkie Twoje wiadomości. Użyj kodu PIN, jeśli plik może opuścić to urządzenie lub zostać udostępniony.</string>
-    <string name="settings_backup_unencrypted_confirm">Mimo to utwórz kopię</string>
     <string name="settings_pin_error_too_short_6">PIN musi składać się z co najmniej 6 cyfr</string>
-    <string name="settings_periodic_backup_unencrypted_warning">Kopie okresowe nie są szyfrowane. Każdy, kto uzyska plik, może przeczytać wszystkie Twoje wiadomości. Zachowywane są tylko najnowsze kopie.</string>
-    <string name="settings_backup_saved_location_unencrypted">Nieszyfrowana kopia zapisana w %s</string>
     <string name="settings_import_title">Importuj wiadomości</string>
     <string name="settings_import_subtitle">Przywróć kopię zapasową</string>
     <string name="settings_pinch_zoom_title">Powiększanie tekstu szczypaniem</string>
@@ -176,4 +171,5 @@
     <string name="settings_search_none">Żadne ustawienie nie pasuje</string>
     <string name="settings_theme_dynamic">Dynamiczny</string>
     <string name="settings_theme_dynamic_amoled">Dynamiczny AMOLED</string>
+    <string name="settings_periodic_backup_pin_note">Automatyczne kopie są szyfrowane tym kodem PIN. Zachowaj go: bez niego nie da się ich przywrócić.</string>
 </resources>
