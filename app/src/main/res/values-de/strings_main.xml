@@ -101,4 +101,7 @@
     <string name="notif_code_label">Code</string>
     <string name="notif_action_copy">Kopieren</string>
     <string name="notif_message_copied">Nachricht kopiert</string>
+    <string name="notifications_off_title">Benachrichtigungen sind aus</string>
+    <string name="notifications_off_message">Neue Nachrichten kommen ohne Pop-up und ohne Ton. Schalte die Benachrichtigungen für Messages⁻ in den Android-Einstellungen ein.</string>
+    <string name="notifications_off_open">Einstellungen öffnen</string>
 </resources>

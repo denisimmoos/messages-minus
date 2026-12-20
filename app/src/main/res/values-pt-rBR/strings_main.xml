@@ -105,4 +105,7 @@
     <string name="notif_code_label">Código</string>
     <string name="notif_action_copy">Copiar</string>
     <string name="notif_message_copied">Mensagem copiada</string>
+    <string name="notifications_off_title">As notificações estão desativadas</string>
+    <string name="notifications_off_message">Mensagens novas chegam sem pop-up nem som. Ative as notificações do Messages⁻ nas configurações do Android.</string>
+    <string name="notifications_off_open">Abrir configurações</string>
 </resources>

@@ -100,4 +100,7 @@
     <string name="notif_code_label">کد</string>
     <string name="notif_action_copy">کپی</string>
     <string name="notif_message_copied">پیام کپی شد</string>
+    <string name="notifications_off_title">اعلان‌ها خاموش است</string>
+    <string name="notifications_off_message">پیام‌های تازه بدون پنجره بازشو و صدا می‌رسند. اعلان‌های Messages⁻ را در تنظیمات اندروید روشن کنید.</string>
+    <string name="notifications_off_open">باز کردن تنظیمات</string>
 </resources>

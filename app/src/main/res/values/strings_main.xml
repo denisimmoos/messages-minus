@@ -107,4 +107,7 @@
     <string name="notif_code_label">Code</string>
     <string name="notif_action_copy">Copy</string>
     <string name="notif_message_copied">Message copied</string>
+    <string name="notifications_off_title">Notifications are off</string>
+    <string name="notifications_off_message">New texts arrive without a pop-up or sound. Turn on notifications for Messages⁻ in Android settings.</string>
+    <string name="notifications_off_open">Open settings</string>
 </resources>

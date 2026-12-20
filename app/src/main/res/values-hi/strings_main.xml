@@ -105,4 +105,7 @@
     <string name="notif_code_label">कोड</string>
     <string name="notif_action_copy">कॉपी करें</string>
     <string name="notif_message_copied">संदेश कॉपी हो गया</string>
+    <string name="notifications_off_title">सूचनाएँ बंद हैं</string>
+    <string name="notifications_off_message">नए संदेश बिना पॉप-अप या आवाज़ के आते हैं। Android सेटिंग में Messages⁻ की सूचनाएँ चालू करें।</string>
+    <string name="notifications_off_open">सेटिंग खोलें</string>
 </resources>

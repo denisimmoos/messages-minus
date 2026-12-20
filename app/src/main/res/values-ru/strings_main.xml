@@ -105,4 +105,7 @@
     <string name="notif_code_label">Код</string>
     <string name="notif_action_copy">Копировать</string>
     <string name="notif_message_copied">Сообщение скопировано</string>
+    <string name="notifications_off_title">Уведомления выключены</string>
+    <string name="notifications_off_message">Новые сообщения приходят без всплывающего окна и звука. Включите уведомления Messages⁻ в настройках Android.</string>
+    <string name="notifications_off_open">Открыть настройки</string>
 </resources>

@@ -105,4 +105,7 @@
     <string name="notif_code_label">코드</string>
     <string name="notif_action_copy">복사</string>
     <string name="notif_message_copied">메시지를 복사했습니다</string>
+    <string name="notifications_off_title">알림이 꺼져 있습니다</string>
+    <string name="notifications_off_message">새 메시지가 팝업이나 소리 없이 도착합니다. Android 설정에서 Messages⁻ 알림을 켜세요.</string>
+    <string name="notifications_off_open">설정 열기</string>
 </resources>

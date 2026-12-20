@@ -105,4 +105,7 @@
     <string name="notif_code_label">コード</string>
     <string name="notif_action_copy">コピー</string>
     <string name="notif_message_copied">メッセージをコピーしました</string>
+    <string name="notifications_off_title">通知がオフです</string>
+    <string name="notifications_off_message">新しいメッセージがポップアップや音なしで届きます。Android の設定で Messages⁻ の通知をオンにしてください。</string>
+    <string name="notifications_off_open">設定を開く</string>
 </resources>

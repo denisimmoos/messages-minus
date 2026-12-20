@@ -1470,6 +1470,8 @@ open class MainActivity : FragmentActivity() {
     private var lastResumeTime = 0L
     /** The ask to become the default SMS app, raised from [onResume]. */
     private var showDefaultSmsDialog by androidx.compose.runtime.mutableStateOf(false)
+    /** The warning that notifications are off, raised from [onResume]. */
+    private var showNotificationsOffDialog by androidx.compose.runtime.mutableStateOf(false)
 
     @androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -1770,6 +1772,28 @@ open class MainActivity : FragmentActivity() {
                     pendingOpenConversationId = null
                     com.redpantyhose.messages_minus.sms.NotificationHelper
                         .retireBubbleForFullChat(this@MainActivity, id)
+                }
+
+                if (showNotificationsOffDialog) {
+                    androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { showNotificationsOffDialog = false },
+                        title = { com.redpantyhose.messages_minus.ui.DialogText(stringResource(R.string.notifications_off_title)) },
+                        text = { com.redpantyhose.messages_minus.ui.DialogText(stringResource(R.string.notifications_off_message)) },
+                        confirmButton = {
+                            androidx.compose.material3.TextButton(onClick = {
+                                showNotificationsOffDialog = false
+                                startActivity(
+                                    android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                        .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
+                                )
+                            }) { androidx.compose.material3.Text(stringResource(R.string.notifications_off_open)) }
+                        },
+                        dismissButton = {
+                            androidx.compose.material3.TextButton(onClick = { showNotificationsOffDialog = false }) {
+                                androidx.compose.material3.Text(stringResource(R.string.lock_not_now))
+                            }
+                        }
+                    )
                 }
 
                 if (showDefaultSmsDialog) {
@@ -2314,6 +2338,20 @@ onOpenAccessibility = { navRoute = "accessibility" },
             showDefaultSmsDialog = true
         } else if (smsRoleHeld()) {
             showDefaultSmsDialog = false
+            // With notifications off every text arrives silently (#10). Asked
+            // only once the role is held, so the two asks never stack.
+            val notificationsOn = androidx.core.app.NotificationManagerCompat.from(this).areNotificationsEnabled()
+            // Not in the minute after the default-SMS ask: the permission
+            // request that follows the role grant gets to run first.
+            val afterRoleAsk = defaultSmsAskedAt != 0L && now - defaultSmsAskedAt < 60_000L
+            if (!afterRoleAsk &&
+                com.redpantyhose.messages_minus.sms.DefaultSmsCheck.shouldAsk(notificationsOn, notificationsAskedAt, now)
+            ) {
+                notificationsAskedAt = now
+                showNotificationsOffDialog = true
+            } else if (notificationsOn) {
+                showNotificationsOffDialog = false
+            }
         }
         if (now - lastResumeTime > 5 * 60_000L) {
             repo.syncFromSystem()
@@ -2435,6 +2473,8 @@ onOpenAccessibility = { navRoute = "accessibility" },
         /** When the default-SMS ask last appeared; per process, so turning
          *  the phone does not ask again. */
         var defaultSmsAskedAt = 0L
+        /** When the notifications-off warning last appeared; per process. */
+        var notificationsAskedAt = 0L
     }
 
     /** Debug builds only: `--ez mms_download_probe true --ei mms_download_probe_row <pdu id>

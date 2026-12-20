@@ -105,4 +105,7 @@
     <string name="notif_code_label">الرمز</string>
     <string name="notif_action_copy">نسخ</string>
     <string name="notif_message_copied">تم نسخ الرسالة</string>
+    <string name="notifications_off_title">الإشعارات متوقفة</string>
+    <string name="notifications_off_message">تصل الرسائل الجديدة دون نافذة منبثقة أو صوت. شغّل إشعارات Messages⁻ في إعدادات Android.</string>
+    <string name="notifications_off_open">فتح الإعدادات</string>
 </resources>

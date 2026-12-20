@@ -101,4 +101,7 @@
     <string name="notif_code_label">验证码</string>
     <string name="notif_action_copy">复制</string>
     <string name="notif_message_copied">已复制消息</string>
+    <string name="notifications_off_title">通知已关闭</string>
+    <string name="notifications_off_message">新消息到达时不会弹出也不会响铃。请在 Android 设置中开启 Messages⁻ 的通知。</string>
+    <string name="notifications_off_open">打开设置</string>
 </resources>
