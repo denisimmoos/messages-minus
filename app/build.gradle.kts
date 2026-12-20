@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.anindra.messages"
+    namespace = "com.redpantyhose.messages_minus"
     compileSdk = 37
     compileSdkMinor = 2
 
@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "claude.redpantyhose.messages_minus"
+        applicationId = "com.redpantyhose.messages_minus"
         minSdk = 29
         targetSdk = 36
         versionCode = 41

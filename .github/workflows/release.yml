@@ -251,8 +251,8 @@ jobs:
             echo "::error::Set the GITLAB_TOKEN secret (GitLab PAT with write_repository scope)"
             exit 1
           fi
-          MET=metadata/com.anindra.messages.yml
-          git clone --depth 1 -b com.anindra.messages \
+          MET=metadata/com.redpantyhose.messages_minus.yml
+          git clone --depth 1 -b com.redpantyhose.messages_minus \
             "https://oauth2:${GITLAB_TOKEN}@gitlab.com/an1ndra/fdroiddata.git" fdd
           cd fdd
           sed -i "s/versionName: .*/versionName: $NAME/"          "$MET"

@@ -4,7 +4,7 @@ Our own MMS implementation, replacing the vendored `android-smsmms` module and
 its `com.google.android.mms.pdu_alt` / `com.android.mms` classes.
 
 Kotlin, in the `:mms` Gradle module, package root
-`com.anindra.messages.mms`.
+`com.redpantyhose.messages_minus.mms`.
 
 ---
 

@@ -14,7 +14,7 @@ Ask the user which one. Never release without an explicit ok.
 
 - `./gradlew assembleSideload -PsideloadKeystore=<path>` → `app/build/outputs/apk/sideload/app-sideload.apk` (about 8 MB: R8 and resource shrinking like release, not debuggable).
 - The fixed key is in the project's shared files: `messages-signing/sideload.keystore` (store and key password `sideload`, alias `sideload`). Copy it outside `/tmp` before building. Never commit it. Without the property the build falls back to the machine's debug key, and the phone then refuses to update ("App not installed").
-- The app ID is `claude.redpantyhose.messages_minus` and the name "Messages Minus", so it installs next to the original Messages app. It does not share data with it.
+- The app ID is `com.redpantyhose.messages_minus` and the name "Messages Minus", so it installs next to the original Messages app. It does not share data with it.
 - The user has no cable. Hand over the file, never a GitHub release or tag:
   - In a Claude project thread: copy it to the shared files folder (`messages-cleanup/messages-minus-sideload.apk`) and attach it, with its test plan (`.agents/skills/test-plans`).
   - Locally: give the user the path.

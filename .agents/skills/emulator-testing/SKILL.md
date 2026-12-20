@@ -22,7 +22,7 @@ Cloud containers have no KVM: skip this layer there and say so. On a desktop:
 - Images: Android 11 (API 30) and 12 (API 31) are the standing pair; add the current target (API 36) for version-dependent code. AOSP images match a FOSS app.
 - Start headless: `emulator -avd <avd> -port <even port> -no-boot-anim -no-snapshot &`, then wait for `adb -s emulator-<port> shell getprop sys.boot_completed` = 1. The serial follows the even console port; the adb endpoint is console+1.
 - Leave `-no-audio` off when testing voice messages: without audio devices `MediaRecorder` never produces a file.
-- Make the app the default SMS app: `adb shell cmd role add-role-holder android.app.role.SMS claude.redpantyhose.messages_minus`.
+- Make the app the default SMS app: `adb shell cmd role add-role-holder android.app.role.SMS com.redpantyhose.messages_minus`.
 - Inbound SMS: `adb emu sms send +15550100 "text"`. It needs a SIM: `getprop gsm.sim.state` must be `LOADED`. On hosts without a global IPv6 address the modem fails (`Unable to connect character device modem`); an `LD_PRELOAD` shim that clears `AI_ADDRCONFIG` for the emulator fixes it.
 - `content insert` into `content://sms` silently does nothing on some images: use `adb emu sms send`.
 

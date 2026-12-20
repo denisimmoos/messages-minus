@@ -1,6 +1,6 @@
 # Privacy Policy — Messages
 
-Messages (`com.anindra.messages`) is an offline SMS/MMS app for Android.
+Messages (`com.redpantyhose.messages_minus`) is an offline SMS/MMS app for Android.
 This policy describes the data the app accesses, why, and where it goes.
 It goes nowhere else.
 

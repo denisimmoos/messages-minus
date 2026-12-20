@@ -17,7 +17,7 @@ One copy per behaviour: a fix then lands once and can't be missed in a forgotten
 From the repo root:
 
 - `python3 .agents/skills/duplicate-code/scripts/dups.py`: every file pair with 10+ equal lines.
-- `python3 .agents/skills/duplicate-code/scripts/dupranges.py <a.kt> <b.kt>`: each block of one pair with its line ranges (paths relative to `app/src/main/java/com/anindra/messages/`).
+- `python3 .agents/skills/duplicate-code/scripts/dupranges.py <a.kt> <b.kt>`: each block of one pair with its line ranges (paths relative to `app/src/main/java/com/redpantyhose/messages_minus/`).
 
 ## The legacy UI
 

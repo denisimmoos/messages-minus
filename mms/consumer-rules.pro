@@ -1,4 +1,4 @@
-# Narrowed from a keep-everything rule for all of com.anindra.messages.mms.**,
+# Narrowed from a keep-everything rule for all of com.redpantyhose.messages_minus.mms.**,
 # which defeated R8 shrinking for the whole PDU/SMIL layer. Verified at
 # narrowing time: :mms declares no manifest components, has no Worker
 # subclasses, and nothing in :mms or the app loads its classes by name
@@ -12,11 +12,11 @@
 #   ACTION_SEND_SENT / transaction-id extras cross process/component borders.
 # - PlatformMmsAccess, SmsManagerMmsPlatform and PlatformMmsPendingIntents
 #   are the platform-facing transport implementations behind it.
--keep class com.anindra.messages.mms.Mms { *; }
--keep class com.anindra.messages.mms.transport.SystemMmsTransport { *; }
--keep class com.anindra.messages.mms.transport.PlatformMmsAccess { *; }
--keep class com.anindra.messages.mms.transport.SmsManagerMmsPlatform { *; }
--keep class com.anindra.messages.mms.transport.PlatformMmsPendingIntents { *; }
+-keep class com.redpantyhose.messages_minus.mms.Mms { *; }
+-keep class com.redpantyhose.messages_minus.mms.transport.SystemMmsTransport { *; }
+-keep class com.redpantyhose.messages_minus.mms.transport.PlatformMmsAccess { *; }
+-keep class com.redpantyhose.messages_minus.mms.transport.SmsManagerMmsPlatform { *; }
+-keep class com.redpantyhose.messages_minus.mms.transport.PlatformMmsPendingIntents { *; }
 
 # WorkManager instantiates workers by the class name stored in its database,
 # so any future worker added to :mms must keep its no-arg/constructor shape.

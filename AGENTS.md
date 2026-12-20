@@ -4,7 +4,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 **Kotlin + Jetpack Compose + Material 3**, min SDK 29.
 
 - Repo: `denisimmoos/Messages`, work branch **`development`** (upstream branch: `Develop`).
-- App id `claude.redpantyhose.messages_minus`, label "Messages Minus", so it installs next to the original app. The code namespace stays `com.anindra.messages`.
+- App id and code package `com.redpantyhose.messages_minus` (sources under `com/redpantyhose/messages_minus/`), label "Messages Minus", so it installs next to the original app.
 
 ## Environment
 
@@ -20,7 +20,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 
 ## Project layout
 
-- `app/src/main/java/com/anindra/messages/`
+- `app/src/main/java/com/redpantyhose/messages_minus/`
   - `data/`: the database (`Db.kt`), `Repository`, settings, import and sync, and pure decision objects.
   - `ui/`: screens and dialogs. `ui/legacy/` is the older UI and has copies of many screens (`.agents/skills/duplicate-code`).
   - `sms/`: sending, receiving and MMS. `widget/`: the Glance home screen widgets. `diagnostics/`, `crash/`, `voice/`, `share/`.

@@ -95,9 +95,9 @@ already route through the dispatcher, so behavior is unchanged.
 Used by test scripts; honored on cold start **and** warm start (`onNewIntent`):
 
 ```bash
-adb shell am start -n com.anindra.messages/.MainActivity --es set_theme dark|light|system
-adb shell am start -n com.anindra.messages/.MainActivity --ez open_settings true
-adb shell am start -n com.anindra.messages/.MainActivity --es open_conversation_address "+15551230004"
+adb shell am start -n com.redpantyhose.messages_minus/.MainActivity --es set_theme dark|light|system
+adb shell am start -n com.redpantyhose.messages_minus/.MainActivity --ez open_settings true
+adb shell am start -n com.redpantyhose.messages_minus/.MainActivity --es open_conversation_address "+15551230004"
 ```
 
 Gotchas learned the hard way:

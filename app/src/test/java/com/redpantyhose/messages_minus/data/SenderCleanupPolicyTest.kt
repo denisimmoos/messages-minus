@@ -1,0 +1,124 @@
+package com.redpantyhose.messages_minus.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+class SenderCleanupPolicyTest {
+
+    private val minute = 60_000L
+    private val now = 1_000_000_000_000L
+
+    private fun msg(id: Long, minutesAgo: Long) = CleanupCandidate(id, now - minutesAgo * minute)
+
+    @Test
+    fun offCleansNothing() {
+        val rule = SenderCleanupRule()
+        assertTrue(SenderCleanupPolicy.toClean(rule, listOf(msg(1, 10_000)), now).isEmpty())
+        assertNull(SenderCleanupPolicy.nextDueAt(rule, listOf(msg(1, 1))))
+    }
+
+    @Test
+    fun timeRuleCleansOnlyMessagesOlderThanTheSpan() {
+        val rule = SenderCleanupRule(SenderCleanupMode.AFTER_TIME, minutes = 15)
+        val messages = listOf(msg(1, 60), msg(2, 15), msg(3, 14), msg(4, 0))
+        assertEquals(listOf(1L, 2L), SenderCleanupPolicy.toClean(rule, messages, now))
+    }
+
+    @Test
+    fun timeRuleAppliesToExistingHistoryOnSave() {
+        val rule = SenderCleanupRule(SenderCleanupMode.AFTER_TIME, minutes = 2 * 24 * 60)
+        val history = (1L..10L).map { msg(it, it * 24 * 60) }
+        assertEquals((2L..10L).toList(), SenderCleanupPolicy.toClean(rule, history, now))
+    }
+
+    @Test
+    fun nextDueIsTheOldestRemainingPlusTheSpan() {
+        val rule = SenderCleanupRule(SenderCleanupMode.AFTER_TIME, minutes = 15)
+        val remaining = listOf(msg(3, 14), msg(4, 0))
+        assertEquals(now + minute, SenderCleanupPolicy.nextDueAt(rule, remaining))
+        assertNull(SenderCleanupPolicy.nextDueAt(rule, emptyList()))
+    }
+
+    @Test
+    fun aMessageIsCleanedExactlyWhenItsAlarmFires() {
+        val rule = SenderCleanupRule(SenderCleanupMode.AFTER_TIME, minutes = 15)
+        val m = msg(7, 3)
+        val due = SenderCleanupPolicy.nextDueAt(rule, listOf(m))!!
+        assertEquals(listOf(7L), SenderCleanupPolicy.toClean(rule, listOf(m), due))
+    }
+
+    @Test
+    fun keepLastKeepsTheNewestByTimeThenId() {
+        val rule = SenderCleanupRule(SenderCleanupMode.KEEP_LAST, keepCount = 2)
+        val messages = listOf(msg(1, 30), msg(2, 5), msg(3, 5), msg(4, 50))
+        assertEquals(listOf(1L, 4L), SenderCleanupPolicy.toClean(rule, messages, now).sorted())
+    }
+
+    @Test
+    fun keepLastIgnoresAgeAndNeverArmsATimer() {
+        val rule = SenderCleanupRule(SenderCleanupMode.KEEP_LAST, keepCount = 15)
+        val messages = (1L..15L).map { msg(it, 1_000_000) }
+        assertTrue(SenderCleanupPolicy.toClean(rule, messages, now).isEmpty())
+        assertNull(SenderCleanupPolicy.nextDueAt(rule, messages))
+    }
+
+    @Test
+    fun daysAndMinutesFieldsRoundTrip() {
+        assertEquals(15, SenderCleanupPolicy.totalMinutes(0, 15))
+        assertEquals(2 * 1440 + 30, SenderCleanupPolicy.totalMinutes(2, 30))
+        assertEquals(2 to 30, SenderCleanupPolicy.split(2 * 1440 + 30))
+        assertEquals(1, SenderCleanupPolicy.totalMinutes(0, 0))
+        assertEquals(SenderCleanupPolicy.MAX_MINUTES, SenderCleanupPolicy.totalMinutes(365, 999))
+        assertEquals(SenderCleanupPolicy.MAX_MINUTES, SenderCleanupPolicy.totalMinutes(9999, 0))
+    }
+
+    @Test
+    fun defaultsMatchTheApprovedDesign() {
+        val r = SenderCleanupRule()
+        assertEquals(SenderCleanupMode.OFF, r.mode)
+        assertEquals(15, r.minutes)
+        assertEquals(15, r.keepCount)
+        assertEquals(false, r.skipTrash)
+    }
+
+    @Test
+    fun modeKeysSurviveStorage() {
+        SenderCleanupMode.entries.forEach { assertEquals(it, SenderCleanupMode.fromKey(it.key)) }
+        assertEquals(SenderCleanupMode.OFF, SenderCleanupMode.fromKey("garbage"))
+    }
+
+    private val sources: String by lazy {
+        val app = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, "app") }.first { File(it, "src").isDirectory }
+        listOf("data/Repository.kt", "data/Db.kt", "data/RetentionPolicy.kt")
+            .joinToString("\n") { File(app, "src/main/java/com/redpantyhose/messages_minus/$it").readText() }
+    }
+
+    @Test
+    fun theRuleTableIsCreatedAndMigrated() {
+        assertTrue(sources.contains("CREATE TABLE IF NOT EXISTS sender_cleanup("))
+        assertTrue(Regex("if \\(oldVersion < 36\\) createSenderCleanup\\(db\\)").containsMatchIn(sources))
+        assertTrue(Regex("conversation_id INTEGER PRIMARY KEY REFERENCES conversations\\(id\\) ON DELETE CASCADE").containsMatchIn(sources))
+    }
+
+    @Test
+    fun savingARuleRunsAPassAtOnce() {
+        val body = Regex("fun setSenderCleanupRule[\\s\\S]{0,1500}?\\n    }").find(sources)!!.value
+        assertTrue(body.contains("applySenderCleanupBlocking()"))
+    }
+
+    @Test
+    fun skipTrashPurgesProviderRowsBeforeTheLocalDelete() {
+        val body = Regex("private fun deleteMessagesForeverBlocking[\\s\\S]{0,800}?\\n    }").find(sources)!!.value
+        assertTrue(body.indexOf("purgeProviderRowsForMessages") < body.indexOf("DELETE FROM messages"))
+    }
+
+    @Test
+    fun trashAutoEmptyCoversSingleMessages() {
+        assertTrue(sources.contains("TRASHED_MESSAGE_SQL = \"deleted_at>0 AND blocked_reason='' AND deleted_at<?\""))
+        assertTrue(sources.contains("SELECT id FROM messages WHERE \${RetentionPolicy.TRASHED_MESSAGE_SQL}"))
+    }
+}

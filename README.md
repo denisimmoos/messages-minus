@@ -3,7 +3,7 @@
 [![VirusTotal](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/an1ndra/Messages/Develop/.github/virustotal.json)](https://github.com/an1ndra/Messages/releases/latest)
 [![Release](https://img.shields.io/github/v/release/an1ndra/Messages?label=Release&logo=github)](https://github.com/an1ndra/Messages/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/an1ndra/Messages/total?label=Downloads&logo=github)](https://github.com/an1ndra/Messages/releases)
-[![F-Droid](https://img.shields.io/f-droid/v/com.anindra.messages?label=F-Droid&logo=fdroid)](https://f-droid.org/en/packages/com.anindra.messages/)
+[![F-Droid](https://img.shields.io/f-droid/v/com.redpantyhose.messages_minus?label=F-Droid&logo=fdroid)](https://f-droid.org/en/packages/com.redpantyhose.messages_minus/)
 [![License](https://img.shields.io/github/license/an1ndra/Messages?label=License)](LICENSE)
 
 Simple, private SMS messaging. Offline-first, no ads, no tracking.
@@ -50,7 +50,7 @@ Built with **Kotlin + Jetpack Compose + Material 3 (M3)**. No internet permissio
 Download the latest APK directly from [GitHub Releases](https://github.com/an1ndra/Messages/releases/latest) — no store account needed. Every release is scanned with VirusTotal (report posted on the release page).
 
 ### F-Droid
-<a href="https://f-droid.org/en/packages/com.anindra.messages/"><img src="docs/get-it-on-fdroid.png" alt="Get it on F-Droid" height="80"></a>
+<a href="https://f-droid.org/en/packages/com.redpantyhose.messages_minus/"><img src="docs/get-it-on-fdroid.png" alt="Get it on F-Droid" height="80"></a>
 
 F-Droid rebuilds the app from source, verifies the build reproduces the GitHub release APK, and publishes that same developer-signed APK — so F-Droid and GitHub builds share one signing key and are interchangeable.
 
@@ -64,7 +64,7 @@ F-Droid rebuilds the app from source, verifies the build reproduces the GitHub r
 
 ## Technical Details
 
-- **Package**: `com.anindra.messages`
+- **Package**: `com.redpantyhose.messages_minus`
 - **Min SDK**: 29 (Android 10)
 - **Compile / Target SDK**: 36 (Android 16)
 - **Database**: SQLite with Flow-based reactive queries

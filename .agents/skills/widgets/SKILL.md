@@ -7,7 +7,7 @@ description: >
 
 # Widgets
 
-Code: `app/src/main/java/com/anindra/messages/widget/` (Jetpack Glance: `UnreadWidget`, `MessagesListWidget`, shared `WidgetUi`, `WidgetContent`, `WidgetData`); provider info `res/xml/widget_*_info.xml`.
+Code: `app/src/main/java/com/redpantyhose/messages_minus/widget/` (Jetpack Glance: `UnreadWidget`, `MessagesListWidget`, shared `WidgetUi`, `WidgetContent`, `WidgetData`); provider info `res/xml/widget_*_info.xml`.
 
 ## Refresh
 

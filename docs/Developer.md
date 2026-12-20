@@ -237,10 +237,10 @@ chmod +x scripts/*.sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 # Launch app
-adb shell am start -n com.anindra.messages/.MainActivity
+adb shell am start -n com.redpantyhose.messages_minus/.MainActivity
 
 # Set as default SMS app (required for full functionality)
-adb shell cmd role add-role-holder android.app.role.SMS com.anindra.messages
+adb shell cmd role add-role-holder android.app.role.SMS com.redpantyhose.messages_minus
 ```
 
 ## Development Environment
@@ -326,7 +326,7 @@ If you prefer an IDE (without Android Studio):
 Messages/
 ├── app/
 │   ├── src/main/
-│   │   ├── java/com/anindra/messages/
+│   │   ├── java/com/redpantyhose/messages_minus/
 │   │   │   ├── MessagesApplication.kt     # App entry point (owns Repository singleton)
 │   │   │   ├── MainActivity.kt            # Single activity + navigation (+ AppViewModel)
 │   │   │   ├── LinkText.kt                # Linkified/OTP text rendering
@@ -527,7 +527,7 @@ adb emu kill
 emulator -avd Pixel_7_API_36
 
 # Clear app data
-adb shell pm clear com.anindra.messages
+adb shell pm clear com.redpantyhose.messages_minus
 
 # Check emulator status
 adb devices

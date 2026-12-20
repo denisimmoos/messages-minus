@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.anindra.messages.mms"
+    namespace = "com.redpantyhose.messages_minus.mms"
     compileSdk = 37
     compileSdkMinor = 2
 
