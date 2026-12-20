@@ -20,6 +20,10 @@ Ask the user which one. Never release without an explicit ok.
   - Locally: give the user the path.
 - `assembleDebug` (about 50 MB, debuggable) is only for local debugging, never for the phone.
 
+## GitHub build
+
+`.github/workflows/sideload-build.yml` builds the same signed APK on every push to `development` and replaces the `sideload-latest` pre-release with it (asset `messages-minus-sideload.apk`). It needs the repository secret `SIDELOAD_KEYSTORE_BASE64` (the keystore, base64) and fails without it rather than sign with another key. `SIDELOAD_PASSWORD` is optional; the default is `sideload`.
+
 ## Release
 
 0. Review and clean up first, every time: read the whole diff since the last release and

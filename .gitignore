@@ -21,3 +21,5 @@ demo.keystore
 
 # throwaway key for local demo/personal builds
 demo-sign.keystore
+*.keystore
+*.jks
