@@ -2,7 +2,7 @@
 name: release
 description: >
   Build an APK for the user's phone or publish a release of Messages⁻:
-  the sideload build and its fixed key, version numbers, release notes,
+  the debug build, the release key, version numbers, release notes,
   release.yml, and the known traps.
 ---
 
@@ -10,15 +10,18 @@ description: >
 
 Ask the user which one. Never release without an explicit ok.
 
-## Phone build (sideload)
+## Debug build for the phone
 
-- `./gradlew assembleSideload -PsideloadKeystore=<path>` → `app/build/outputs/apk/sideload/app-sideload.apk` (about 4.6 MB: R8, resource shrinking, `localeFilters` for the 14 locales and compressed dex; not debuggable).
-- The fixed key is in the project's shared files: `messages-signing/sideload.keystore` (store and key password `sideload`, alias `sideload`). Copy it outside `/tmp` before building. Never commit it. Without the property the build falls back to the machine's debug key, and the phone then refuses to update ("App not installed").
-- The app ID is `com.redpantyhose.messages_minus` and the name "Messages⁻", so it installs next to the original Messages app. It does not share data with it.
-- The user has no cable. A test build between releases is handed over as a file, not as a tag:
-  - In a Claude project thread: copy it to the shared files folder (`messages-cleanup/messages-minus-sideload.apk`) and attach it, with its test plan (`.agents/skills/test-plans`).
+- **After every change, ask Denis whether he wants a debug app.** Build and hand it over only when he says yes.
+- `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk` (about 20 MB: not shrunk).
+- It installs next to the real app, like mighty-calendar-alarms' debug builds: app id `com.redpantyhose.messages_minus.debug`, launcher name "Messages⁻ Debug", an orange icon, version `<name>-debug-<short commit>`. It has its own data. It receives SMS only while it is the default SMS app.
+- It is signed with the committed `app/debug.keystore` (passwords `android`, alias `androiddebugkey`, not secret), so every debug build from any machine installs over the last one.
+- Build it after committing, so the commit in its version is the one pushed.
+- The user has no cable. Hand it over as a file:
+  - In a Claude project thread: copy it to the shared files folder as `messages-cleanup/messages-minus-debug-<short commit>.apk` and attach it, with its test plan (`.agents/skills/test-plans`).
   - Locally: give the user the path.
-- `assembleDebug` (about 50 MB, debuggable) is only for local debugging, never for the phone.
+
+The real app (`com.redpantyhose.messages_minus`, "Messages⁻") comes only from releases.
 
 ## Versions
 
@@ -30,11 +33,11 @@ Even minor = stable on `main` (1.2.0, 1.2.1), no dash. Odd minor = pre-release o
    - review it for bugs and inconsistencies (14 locales, settings, backup, `.agents/skills/android-review`) and fix them;
    - remove dead code, duplicates and stale comments (`.agents/skills/duplicate-code`);
    - write tests for the changed logic (`.agents/skills/test-coverage`);
-   - run the **full** unit suite and build the sideload APK. R8 shrinks only the minified builds: a missing keep rule in `app/proguard-rules.pro` crashes them at launch while debug builds work, so test the sideload build on the phone.
+   - run the **full** unit suite and build the release APK once: `CI=1 ./gradlew :app:assembleRelease` (unsigned) or with `RELEASE_KEYSTORE`, `KEYSTORE_PASSWORD`, `KEY_PASSWORD`, `KEY_ALIAS=sideload` set. R8 shrinks only the release build: a missing keep rule in `app/proguard-rules.pro` crashes it at launch while debug builds work.
 1. Raise `versionName` and `versionCode` in `app/build.gradle.kts` (literal values; F-Droid reads them).
 2. Optional release notes in `docs/release-notes/v<version>.md`; without them GitHub lists the changes.
 3. One commit, push after the user's ok (`.agents/skills/branches`).
-4. `.github/workflows/tests.yml` runs; after it is green on `development` or `main`, `.github/workflows/release.yml` creates the tag and the release with the signed APK (`messages-minus-v<version>.apk`). A version on the wrong branch is skipped with a notice. It needs the repository secret `SIDELOAD_KEYSTORE_BASE64` (`SIDELOAD_PASSWORD` optional, default `sideload`) and checks the signer is `CN=Messages sideload`, so every release installs over the sideload builds.
+4. `.github/workflows/tests.yml` runs; after it is green on `development` or `main`, `.github/workflows/release.yml` creates the tag and the release with the signed APK (`messages-minus-v<version>.apk`). A version on the wrong branch is skipped with a notice. It needs the repository secret `SIDELOAD_KEYSTORE_BASE64` (`SIDELOAD_PASSWORD` optional, default `sideload`) and checks the signer is `CN=Messages sideload` (the release key's historic name; its file is `messages-signing/sideload.keystore` in the shared files, never committed), so every release installs over the last.
 5. Never upload R8's `mapping.txt` anywhere.
 
 ## Traps
@@ -42,6 +45,6 @@ Even minor = stable on `main` (1.2.0, 1.2.1), no dash. Odd minor = pre-release o
 - A test that passes alone can fail in the full run: source-parsing tests read `src/main` as text and break on renames (see `AGENTS.md`).
 - `lintDebug` has many old errors from upstream; CI does not run it. Don't add new ones.
 - Never reuse or move a tag. A failed release gets a new version.
-- Play Protect blocks a sideloaded SMS app on install ("harmful app blocked"). That is not a signing problem: **More details > Install anyway**. Say so in the test plan.
+- Play Protect blocks a downloaded SMS app on install ("harmful app blocked"). That is not a signing problem: **More details > Install anyway**. Say so in the test plan.
 - From a Claude cloud session the GitHub proxy can push and read Actions runs, but can't change repository settings (default branch, rename) or read or set secrets. Ask the user to do those, with the exact name (`SIDELOAD_KEYSTORE_BASE64`) and the file to paste (`messages-signing/` in the shared files).
 - The first release after adding the secret needs a manual **Run workflow** of Tests; release.yml then runs after it.

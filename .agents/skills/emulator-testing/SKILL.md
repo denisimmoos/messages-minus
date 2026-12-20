@@ -34,4 +34,4 @@ Cloud containers have no KVM: skip this layer there and say so. On a desktop:
 
 ## 3. The user's phone
 
-Real carriers, MMS, a second phone, a real night. Hand over the sideload APK with a test plan (`.agents/skills/release`, `.agents/skills/test-plans`) and say clearly what stays unverified until the user reports back.
+Real carriers, MMS, a second phone, a real night. Offer a debug app with a test plan (`.agents/skills/release`, `.agents/skills/test-plans`) and say clearly what stays unverified until the user reports back.

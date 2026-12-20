@@ -118,8 +118,6 @@ android {
                 null
             }
         }
-        // A small, shrunk APK for sideloading and testing: R8 like release,
-        // but signed with the debug key so it installs over a debug build.
         // A debug build installs next to the real app (own app id, orange
         // icon, "Messages⁻ Debug") like mighty-calendar-alarms' debug builds.
         // It is signed with the committed app/debug.keystore (standard
@@ -130,29 +128,6 @@ android {
             versionNameSuffix = "-debug-$buildCommit"
             manifestPlaceholders["appLabel"] = "@string/app_label_debug"
             signingConfig = signingConfigs.getByName("sharedDebug")
-        }
-        create("sideload") {
-            initWith(getByName("debug"))
-            applicationIdSuffix = null
-            manifestPlaceholders["appLabel"] = "@string/app_name"
-            // The commit goes into the version, like mighty-calendar-alarms'
-            // debug builds: About then shows which commit is on the phone.
-            versionNameSuffix = "-sideload-$buildCommit"
-            // A fixed key (-PsideloadKeystore=path) lets each new build update
-            // the last one; without it the machine's debug key is used.
-            (findProperty("sideloadKeystore") as String?)?.let { path ->
-                signingConfig = signingConfigs.create("sideloadKey") {
-                    storeFile = file(path)
-                    storePassword = findProperty("sideloadStorePassword") as String? ?: "sideload"
-                    keyAlias = findProperty("sideloadKeyAlias") as String? ?: "sideload"
-                    keyPassword = findProperty("sideloadKeyPassword") as String? ?: "sideload"
-                }
-            }
-            isDebuggable = false
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            matchingFallbacks += listOf("debug")
         }
     }
     compileOptions {

@@ -16,4 +16,4 @@ description: >
    - previews for every new composable (`.agents/skills/compose-previews`);
    - database steps with tests (`.agents/skills/database`);
    - the decision logic in a pure object with JUnit tests (`.agents/skills/test-coverage`).
-5. **Hand over** the sideload APK with a test plan (`.agents/skills/release`, `.agents/skills/test-plans`). Changes the user asks for during the phone test go into the same work.
+5. **Hand over**: ask whether Denis wants a debug app; if yes, the debug APK with a test plan (`.agents/skills/release`, `.agents/skills/test-plans`). Changes the user asks for during the phone test go into the same work.

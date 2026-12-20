@@ -13,11 +13,11 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 ```bash
 ./gradlew assembleDebug
 ./gradlew testDebugUnitTest            # JUnit, app/src/test/java/...
-./gradlew assembleSideload -PsideloadKeystore=<path>   # the APK Denis installs
+./gradlew assembleDebug                # "Messages⁻ Debug", installs next to the real app
 ```
 
 - The SDK path goes in `local.properties` (`sdk.dir=`). Cloud containers have no KVM, so there is no emulator there: JUnit plus Denis's phone test.
-- The sideload build must always be signed with the same fixed key, or Android refuses the update ("app cannot install"). Never commit the keystore. See `.agents/skills/release`.
+- **After every change, ask Denis whether he wants a debug app** before building one. The debug app has its own app id and the committed `app/debug.keystore`; the real app comes only from releases, signed with the release key from the secrets. Never commit the release key. See `.agents/skills/release`.
 - CI: `.github/workflows/tests.yml` tests every push; `release.yml` releases when the version is raised (even minor on `main`, odd minor with a dash on `development`; see `.agents/skills/release`).
 - `scripts/` is a submodule pointing at upstream's Messages-scripts, which this fork can't fetch. Use the regression scripts only when it is checked out.
 
@@ -54,7 +54,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 - **Every Block is Mark as spam.** The chat menu, the contact page, the swipe action and the long-press sheet all open `MarkAsSpamDialog`; there is no silent block.
 - **A removed setting's key goes into `SettingsStore.RETIRED_KEYS`**, so upgraded installs drop it (`SpamModeTest` pins the list).
 - **Auto-cleanup is for 1:1 chats only:** `SenderCleanupPolicy.offeredFor(members)` is `members.size <= 1`.
-- Play Protect flags every sideloaded SMS app ("harmful app blocked"). That is expected; **More details > Install anyway** installs it.
+- Play Protect flags every downloaded SMS app ("harmful app blocked"). That is expected; **More details > Install anyway** installs it.
 
 ## Skills
 
@@ -68,7 +68,7 @@ Read the skill before doing the work it covers. They live in `.agents/skills/<na
 | `test-coverage` | Writing or running tests. |
 | `test-plans` | Handing a build to Denis for a phone test. |
 | `emulator-testing` | Verifying a change beyond JUnit. |
-| `release` | Building the sideload APK or a release. |
+| `release` | Building a debug app for the phone, or a release. |
 | `database` | Changing a table, column, migration or the backup. |
 | `translations` | Adding, renaming or removing a string. |
 | `compose-previews` | Adding or renaming a visual composable. |

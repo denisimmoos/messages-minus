@@ -35,16 +35,14 @@ class AboutLinksTest {
     }
 
     @Test
-    fun sideloadBuildsCarryTheirCommitButLinkLikeTheirRelease() {
-        assertEquals("main", AboutLinks.branchFor("1.2.0-sideload-32f37c8"))
-        assertEquals("development", AboutLinks.branchFor("0.9.0-beta-sideload-32f37c8"))
-        assertEquals("1.2.0", AboutLinks.releaseName("1.2.0-sideload-32f37c8"))
+    fun debugBuildsCarryTheirCommitButLinkLikeTheirRelease() {
         assertEquals("main", AboutLinks.branchFor("1.2.0-debug-32f37c8"))
+        assertEquals("development", AboutLinks.branchFor("0.9.0-beta-debug-32f37c8"))
         assertEquals("0.9.0-beta", AboutLinks.releaseName("0.9.0-beta-debug-32f37c8"))
         val gradle = generateSequence(java.io.File("").absoluteFile) { it.parentFile }
             .map { java.io.File(it, "app/build.gradle.kts") }.first { it.exists() }.readText()
-        assertTrue(gradle.contains("versionNameSuffix = \"-sideload-\$buildCommit\""))
         assertTrue(gradle.contains("\"git\", \"rev-parse\", \"--short=7\", \"HEAD\""))
+        assertTrue("the sideload build type is gone", !gradle.contains("create(\"sideload\")"))
     }
 
     @Test

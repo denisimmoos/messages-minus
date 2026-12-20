@@ -75,9 +75,9 @@ internal object AboutLinks {
     fun branchFor(versionName: String): String =
         if (releaseName(versionName).contains('-')) "development" else "main"
 
-    /** The version without a test build's "-debug-<commit>" or "-sideload-<commit>" suffix. */
+    /** The version without a debug build's "-debug-<commit>" suffix. */
     fun releaseName(versionName: String): String =
-        versionName.substringBefore(" ").substringBefore("-debug-").substringBefore("-sideload-")
+        versionName.substringBefore(" ").substringBefore("-debug-")
 
     /** The repository at the branch this build came from. */
     fun repoUrl(versionName: String): String = "$REPO_URL/tree/${branchFor(versionName)}"

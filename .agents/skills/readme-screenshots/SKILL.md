@@ -21,4 +21,4 @@ The Compose previews in `app/src/debug/.../ui/previews/` already render every vi
 
 ## With an emulator
 
-`.agents/skills/emulator-testing`: install the sideload APK, seed demo conversations with `adb emu sms send`, set `wm size 720x1600`, take the screenshot with `adb exec-out screencap -p`, convert to JPEG (quality 85) into `docs/screenshots/`, and look at every image before using it.
+`.agents/skills/emulator-testing`: install the debug APK, seed demo conversations with `adb emu sms send`, set `wm size 720x1600`, take the screenshot with `adb exec-out screencap -p`, convert to JPEG (quality 85) into `docs/screenshots/`, and look at every image before using it.

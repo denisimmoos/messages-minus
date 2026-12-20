@@ -10,7 +10,7 @@ import org.junit.Test
  * Versions: even minor = stable on main, odd minor = pre-release (with a dash)
  * on development. The version code is derived from the name and must match
  * the literal in app/build.gradle.kts; release.yml skips a version on the
- * wrong branch and signs every APK with the one sideload key.
+ * wrong branch and signs every APK with the one release key.
  */
 class ReleasePipelineTest {
 
@@ -53,7 +53,7 @@ class ReleasePipelineTest {
     }
 
     @Test
-    fun releaseIsSignedWithTheSideloadKeyFromSecrets() {
+    fun releaseIsSignedWithTheReleaseKeyFromSecrets() {
         assertTrue(release.contains("Missing repository secret SIDELOAD_KEYSTORE_BASE64"))
         assertTrue(release.contains("\$RUNNER_TEMP/sideload.keystore"))
         assertTrue(release.contains("CN=Messages sideload"))
