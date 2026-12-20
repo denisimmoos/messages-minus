@@ -6,7 +6,7 @@
     <string name="about_issue_subtitle">Прикрепляет диагностику: данные приложения, настройки, SIM. Ваши сообщения — никогда.</string>
     <string name="about_issue_title">Сообщить о проблеме</string>
     <string name="about_licences_intro">Messages⁻ — свободное ПО под лицензией GNU GPL v3, форк Messages от an1ndra. Построено на этих проектах с открытым кодом.</string>
-    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber · DM Sans · Figtree</string>
+    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber</string>
     <string name="about_licences_title">Лицензии открытого кода</string>
     <string name="about_open_failed">Нет браузера, чтобы открыть эту ссылку.</string>
     <string name="about_open_with_diagnostics">Открыть с диагностикой</string>

@@ -36,12 +36,8 @@ class MmsDisabledComposerTest {
     }
 
     @Test
-    fun theComposerLosesAttachAndTheMicrophone() {
+    fun theComposerLosesAttach() {
         assertTrue(chat.contains("attachEnabled = vm.settings.mmsEnabled"))
-        assertTrue(
-            "a voice note is an MMS attachment, so the microphone goes with the tray",
-            chat.contains("voiceEnabled = hasMicrophone && vm.settings.mmsEnabled")
-        )
     }
 
     @Test

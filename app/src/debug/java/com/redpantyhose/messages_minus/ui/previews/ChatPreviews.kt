@@ -21,6 +21,7 @@ import com.redpantyhose.messages_minus.data.Message
 import com.redpantyhose.messages_minus.data.MmsSupport
 import com.redpantyhose.messages_minus.ui.AlphanumericNotice
 import com.redpantyhose.messages_minus.ui.AlbumGrid
+import com.redpantyhose.messages_minus.ui.AudioBubble
 import com.redpantyhose.messages_minus.ui.ChatSearchBar
 import com.redpantyhose.messages_minus.ui.ChatTopBar
 import com.redpantyhose.messages_minus.ui.DetailRow
@@ -215,6 +216,17 @@ private fun VideoBubblePreview() {
     // No frame is decoded in a preview, so this is the placeholder a clip the
     // device cannot decode draws: the badge on the themed block (#461).
     VideoBubble(uri = "content://mms/part/9", isMe = false, onClick = {})
+}
+
+@PreviewLightDark
+@Preview(name = "Audio bubble (received, sent, selected)", showBackground = true, widthDp = 240)
+@Composable
+private fun AudioBubblePreview() {
+    Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        AudioBubble(isMe = false, isSelected = false, onClick = {})
+        AudioBubble(isMe = true, isSelected = false, onClick = {})
+        AudioBubble(isMe = false, isSelected = true, onClick = {})
+    }
 }
 
 @PreviewLightDark

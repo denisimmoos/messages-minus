@@ -28,12 +28,10 @@ class ScheduleHoldAnimationTest {
             "the send circle must scale down while held",
             chat.contains("targetValue = if (holding) 0.8f else 1f")
         )
-        // The circle is shared by all three states, so the shrink is gated on
-        // Send: the hold-to-record disc must stay put under the finger.
         assertTrue(
             "and the scale must be applied to the Send circle",
-            chat.contains("scaleX = if (circleMode == ComposerCircle.Send) holdScale else 1f") &&
-                chat.contains("scaleY = scaleX")
+            chat.contains("scaleX = holdScale") &&
+                chat.contains("scaleY = holdScale")
         )
     }
 
@@ -69,7 +67,7 @@ class ScheduleHoldAnimationTest {
         )
         assertTrue(
             "and only then opens the picker",
-            chat.contains("android.util.Log.d(\"ScheduleHold\", \"shrunk, opening the picker\")")
+            Regex("""delay\(Motion\.DURATION_MEDIUM1\.toLong\(\) \+ 220L\)\s*onSchedule\(\)""").containsMatchIn(chat)
         )
     }
 

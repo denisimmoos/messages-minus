@@ -59,16 +59,9 @@
     <string name="chat_add_to_contacts">افزودن</string>
     <string name="chat_contact_saved">مخاطب در Downloads/Messages ذخیره شد</string>
     <string name="chat_contact_save_failed">ذخیره مخاطب ممکن نشد</string>
-    <string name="chat_mms_disabled">MMS خاموش است — عکس و پیام صوتی ارسال نمی‌شود</string>
+    <string name="chat_mms_disabled">MMS خاموش است — عکس و ویدیو ارسال نمی‌شود</string>
 
     <!-- Voice messages -->
-    <string name="chat_voice_slide_cancel">برای لغو بکشید</string>
-    <string name="chat_voice_release_cancel">برای لغو رها کنید</string>
-    <string name="chat_voice_permission_denied">برای ضبط پیام صوتی دسترسی به میکروفون لازم است</string>
-    <string name="chat_voice_start_failed">شروع ضبط ممکن نشد</string>
-    <string name="chat_voice_too_short">ضبط بسیار کوتاه بود. برای ضبط، دکمه میکروفون را نگه دارید.</string>
-    <string name="chat_voice_max_reached">پیام صوتی در محدودیت حجم MMS متوقف شد</string>
-    <string name="chat_voice_cancel_recording">لغو ضبط</string>
 
     <!-- Status messages -->
     <string name="chat_archived">گفتگو بایگانی شد</string>

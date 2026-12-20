@@ -6,7 +6,7 @@
     <string name="about_issue_subtitle">Anexa diagnósticos: informações do app, ajustes e SIM. Nunca suas mensagens.</string>
     <string name="about_issue_title">Relatar um problema</string>
     <string name="about_licences_intro">O Messages⁻ é software livre sob a GNU GPL v3, um fork do Messages de an1ndra. É construído sobre estes projetos de código aberto.</string>
-    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber · DM Sans · Figtree</string>
+    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber</string>
     <string name="about_licences_title">Licenças de código aberto</string>
     <string name="about_open_failed">Não há navegador disponível para abrir este link.</string>
     <string name="about_open_with_diagnostics">Abrir com diagnósticos</string>

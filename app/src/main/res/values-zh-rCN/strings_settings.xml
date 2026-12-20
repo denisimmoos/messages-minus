@@ -6,7 +6,7 @@
     <string name="about_issue_subtitle">附带诊断信息：应用信息、设置和 SIM。绝不包含你的消息。</string>
     <string name="about_issue_title">报告问题</string>
     <string name="about_licences_intro">Messages⁻ 是遵循 GNU GPL v3 的自由软件，是 an1ndra 的 Messages 的分支。它基于这些开源项目构建。</string>
-    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber · DM Sans · Figtree</string>
+    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber</string>
     <string name="about_licences_title">开源许可</string>
     <string name="about_open_failed">没有可打开此链接的浏览器。</string>
     <string name="about_open_with_diagnostics">附诊断信息打开</string>

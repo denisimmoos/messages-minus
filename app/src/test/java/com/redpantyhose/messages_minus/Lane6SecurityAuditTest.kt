@@ -138,7 +138,7 @@ class Lane6SecurityAuditTest {
             Regex("""<cache-path[^>]*path="\."[^>]*/>""").containsMatchIn(paths)
         )
         listOf(
-            "camera/" to "camera", "voice/" to "voice", "shared/" to "shared",
+            "camera/" to "camera", "shared/" to "shared",
             "vcard/" to "vcard", "notif/" to "notif", "mms-staging/" to "mms",
         ).forEach { (path, name) ->
             assertTrue(

@@ -114,10 +114,6 @@ internal object AboutLinks {
             "Coil",
             "libphonenumber",
             "Kotlin coroutines"
-        ),
-        "SIL Open Font License 1.1" to listOf(
-            "DM Sans",
-            "Figtree"
         )
     )
 

@@ -23,7 +23,6 @@ class ChatZoomPersistenceTest {
         val others = listOf(
             SettingsStore.KEY_THEME,
             SettingsStore.KEY_HIDE_LINKS,
-            SettingsStore.KEY_FONT_FAMILY,
             SettingsStore.KEY_PERIODIC_BACKUP
         )
         others.forEach {

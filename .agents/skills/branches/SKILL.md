@@ -31,7 +31,7 @@ This repository is a fork of `an1ndra/Messages`.
 
 1. `git fetch upstream Develop` (add the remote `https://github.com/an1ndra/Messages` once).
 2. Merge into `development` in a merge commit, never a rebase of pushed work.
-3. Conflicts in the removed features (spam scoring, keyword blocking, Inter/Poppins fonts) are resolved by keeping them removed.
+3. Conflicts in the removed features (spam scoring, keyword blocking, voice messages, the font option) are resolved by keeping them removed.
 4. Run the full unit suite before pushing.
 
 ## A release

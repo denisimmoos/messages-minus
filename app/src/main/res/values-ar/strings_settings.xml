@@ -6,7 +6,7 @@
     <string name="about_issue_subtitle">يُرفق بيانات التشخيص: معلومات التطبيق والإعدادات وSIM. لا تُرفق رسائلك أبدًا.</string>
     <string name="about_issue_title">الإبلاغ عن مشكلة</string>
     <string name="about_licences_intro">Messages⁻ برنامج حر بموجب رخصة GNU GPL v3، وهو نسخة متفرعة من Messages لـ an1ndra. ويُبنى على هذه المشاريع مفتوحة المصدر.</string>
-    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber · DM Sans · Figtree</string>
+    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber</string>
     <string name="about_licences_title">تراخيص المصادر المفتوحة</string>
     <string name="about_open_failed">لا يوجد متصفح لفتح هذا الرابط.</string>
     <string name="about_open_with_diagnostics">فتح مع بيانات التشخيص</string>

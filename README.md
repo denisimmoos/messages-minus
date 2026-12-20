@@ -29,7 +29,7 @@ Tap a feature to open it.
 | [Auto-cleanup](#auto-cleanup) | Old messages of a sender clean themselves up. |
 | [Mark as spam](#mark-as-spam) | Stop a sender for good. |
 | [Archive and Trash](#archive-and-trash) | Where chats and cleaned-up messages go. |
-| [Chats](#chats) | Pin, swipe, select, schedule, record. |
+| [Chats](#chats) | Pin, swipe, select, schedule. |
 | [Notifications](#notifications) | Reply, mark read or delete from the notification. |
 | [Privacy](#privacy) | App lock, locked messages, no screenshots. |
 | [Backup and import](#backup-and-import) | Keep your messages safe. Bring them from another app. |
@@ -95,7 +95,7 @@ Empties Trash and the messages of blocked senders after a time you choose, 30 da
 The things you do every day.
 
 <details>
-<summary><code>List, swipe, schedule and voice</code></summary>
+<summary><code>List, swipe and schedule</code></summary>
 
 **Pin**\
 Long press a chat, then **Pin**. Pinned chats stay at the top.
@@ -108,9 +108,6 @@ Long press, then **Select**. Delete or archive many chats at once.
 
 **Schedule**\
 Long press the send button. Pick a date and a time. **Settings > Scheduled messages** lists what is waiting.
-
-**Voice message**\
-With an empty message box, hold the record button. Slide away to cancel. Let go to send.
 
 **Delayed sending**\
 In **Settings > Inbox settings**. Gives you a few seconds to take a message back.
@@ -181,7 +178,6 @@ The app has no internet permission. Messages, contacts and backups never leave t
 | Notifications | New messages (Android 13+) |
 | Phone state | Choosing a SIM on dual-SIM phones |
 | Photos and media | Attachments |
-| Microphone | Voice messages |
 | Location | Sharing your location in a chat |
 </details>
 

@@ -27,8 +27,7 @@ class DiagnosticsReportTest {
         locale = "en_US",
         timeZone = "America/New_York",
         themeMode = "system",
-        notificationsEnabled = true,
-        fontFamily = "dm_sans"
+        notificationsEnabled = true
     )
     private val deviceExtra = DeviceExtra(
         release = "15",
@@ -109,7 +108,6 @@ class DiagnosticsReportTest {
         assertTrue(text.contains("Default SMS handler: true"))
         assertTrue(text.contains("Locale: en_US"))
         assertTrue(text.contains("Theme mode: system"))
-        assertTrue(text.contains("Font: dm_sans"))
         assertTrue(text.contains("SEND_SMS: granted"))
         assertTrue(text.contains("READ_PHONE_STATE: denied"))
     }

@@ -7,14 +7,9 @@
     <string name="settings_advanced_turn_off">Najpierw wyłącz „</string>
     <string name="settings_advanced_turn_off_suffix">\"</string>
     <string name="settings_advanced_permanent_delete_on">Trwałe usuwanie jest włączone. Ta rozmowa i jej wiadomości zostaną natychmiast usunięte z urządzenia — nie przeniesione do kosza — i nie mogą zostać przywrócone.</string>
-    <string name="settings_font_title">Czcionka</string>
     <string name="settings_advanced_emoji_button">Przycisk emoji</string>
     <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">Zdjęcia, wiadomości głosowe i kontakty są wysyłane przez MMS</string>
-    <string name="settings_choose_font">Wybierz czcionkę</string>
-    <string name="font_dm_sans">DM Sans</string>
-    <string name="font_figtree">Figtree</string>
-    <string name="font_system">Domyślna systemowa</string>
+    <string name="settings_mms_enabled_summary">Zdjęcia, filmy i kontakty są wysyłane przez MMS</string>
     <string name="diagnostics_title">Diagnostyka</string>
     <string name="diagnostics_copy">Kopiuj</string>
     <string name="diagnostics_close">Zamknij</string>

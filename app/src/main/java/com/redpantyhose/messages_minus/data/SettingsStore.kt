@@ -13,24 +13,9 @@ class SettingsStore(context: Context) {
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    /**
-     * True when this package has never been replaced by an update: a fresh
-     * install ships the redesigned UI and DM Sans, while an installation that
-     * has been updated keeps the defaults it started with. An update must not
-     * restyle the app under someone who never touched the setting.
-     */
-    private val firstInstall: Boolean =
-        runCatching {
-            val info = context.packageManager.getPackageInfo(context.packageName, 0)
-            info.firstInstallTime == info.lastUpdateTime
-        }.getOrDefault(false)
-
     init {
         // Written once, on a fresh install, so a later update keeps the look the
         // user first saw instead of falling back with the package's age.
-        seedFontFor(firstInstall, prefs.getString(KEY_FONT_FAMILY, null))?.let {
-            prefs.edit().putString(KEY_FONT_FAMILY, it).apply()
-        }
         val stale = RETIRED_KEYS.filter(prefs::contains)
         if (stale.isNotEmpty()) prefs.edit().apply { stale.forEach(::remove) }.apply()
     }
@@ -106,28 +91,11 @@ class SettingsStore(context: Context) {
         const val KEY_SWIPE_LEFT_ACTION = "swipe_left_action"
         const val KEY_SWIPE_RIGHT_ACTION = "swipe_right_action"
         const val KEY_LINK_WARNING = "link_open_warning_enabled"
-        const val KEY_FONT_FAMILY = "font_family"
-        const val FONT_SYSTEM = "system"
-
-        /**
-         * The font a new installation is seeded with, or null to leave whatever
-         * is stored alone. Only a fresh install with no stored choice is
-         * seeded: an update must not restyle the app under someone who never
-         * touched the setting, and an explicit choice always wins.
-         */
-        internal fun seedFontFor(freshInstall: Boolean, storedFont: String?): String? =
-            if (freshInstall && storedFont == null) FONT_DM_SANS else null
-
-        const val FONT_DM_SANS = "dm_sans"
-        const val FONT_FIGTREE = "figtree"
-        /** Fonts no longer bundled; a stored choice of one reads as System. */
-        val RETIRED_FONTS = setOf("inter", "poppins")
-
         /** Preferences of removed features (spam scoring, keyword blocking, inbox tabs). */
         val RETIRED_KEYS = setOf(
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
             "retention_keyword_messages", "use_new_ui", "archiving_enabled",
-            "inbox_categories_enabled", "scheduled_messages_enabled"
+            "inbox_categories_enabled", "scheduled_messages_enabled", "font_family"
         )
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
@@ -485,8 +453,7 @@ class SettingsStore(context: Context) {
      * Whether the app will send MMS at all.
      *
      * Turning it off leaves text messaging untouched: the composer loses its
-     * attach button, its tray and the microphone (a voice note is an MMS
-     * attachment). Turning it off turns the emoji setting on so the button
+     * attach button and its tray. Turning it off turns the emoji setting on so the button
      * fills the empty slot; the user can switch the emoji button off again and
      * the composer will keep it off. Incoming MMS is still received — a
      * picture someone sends is not something the setting should throw away.
@@ -552,11 +519,6 @@ class SettingsStore(context: Context) {
             prefs.edit().putBoolean(KEY_LINK_WARNING, enabled).apply()
             _revision.value++
         }
-
-    var fontFamily: String
-        get() = (prefs.getString(KEY_FONT_FAMILY, FONT_SYSTEM) ?: FONT_SYSTEM)
-            .takeUnless { it in RETIRED_FONTS } ?: FONT_SYSTEM
-        set(v) { prefs.edit().putString(KEY_FONT_FAMILY, v).apply(); _revision.value++ }
 
     /** Master switch for accessibility mode; when off every a11y option is ignored. */
     var a11yEnabled: Boolean

@@ -7,14 +7,9 @@
     <string name="settings_advanced_turn_off">Desative \"</string>
     <string name="settings_advanced_turn_off_suffix">\" primeiro</string>
     <string name="settings_advanced_permanent_delete_on">A exclusão permanente está ativada. Esta conversa e suas mensagens serão removidas do seu dispositivo imediatamente — não movidas para a lixeira — e não poderão ser restauradas.</string>
-    <string name="settings_font_title">Fonte</string>
     <string name="settings_advanced_emoji_button">Botão de emoji</string>
     <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">Fotos, mensagens de voz e contatos são enviados por MMS</string>
-    <string name="settings_choose_font">Escolher fonte</string>
-    <string name="font_dm_sans">DM Sans</string>
-    <string name="font_figtree">Figtree</string>
-    <string name="font_system">Padrão do sistema</string>
+    <string name="settings_mms_enabled_summary">Fotos, vídeos e contatos são enviados por MMS</string>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="diagnostics_copy">Copiar</string>
     <string name="diagnostics_close">Fechar</string>

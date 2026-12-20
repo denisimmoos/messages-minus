@@ -355,63 +355,6 @@ class Repository(private val context: Context) {
     }
 
     /**
-     * Every bookmarked message, newest first, optionally narrowed to [query].
-     *
-     * The match rule is [MessageSearch.matchesVisible], the same one the home
-     * list uses, so a locked body never surfaces and Hide links cannot be
-     * bypassed here (#394).
-     */
-    fun starredMessages(
-        query: String,
-        hideLinks: Boolean,
-        filters: MessageSearchFilters? = null
-    ): Flow<List<StarredMessage>> = observe {
-        val out = mutableListOf<StarredMessage>()
-        val like = "%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-        val clauses = mutableListOf("m.starred=1", "m.deleted_at=0", "c.deleted_at=0")
-        val args = mutableListOf<String>()
-        if (query.isNotBlank()) {
-            clauses += "m.body LIKE ? ESCAPE '\\'"
-            args += like
-        }
-        filters?.let {
-            if (it.hasAttachment) clauses += "m.media_uri != ''"
-            it.beforeEndMillis?.let { end -> clauses += "m.timestamp <= ?"; args += end.toString() }
-            it.afterStartMillis?.let { start -> clauses += "m.timestamp >= ?"; args += start.toString() }
-        }
-        db.readableDatabase.rawQuery(
-            """SELECT m.id,m.conversation_id,m.body,m.timestamp,m.is_me,
-               COALESCE(c.name,c.address),c.address,m.locked
-               FROM messages m JOIN conversations c ON c.id=m.conversation_id
-               WHERE ${clauses.joinToString(" AND ")}
-               ORDER BY m.timestamp DESC""",
-            args.toTypedArray()
-        ).use { c ->
-            while (c.moveToNext()) {
-                val locked = c.getInt(7) == 1
-                val body = c.getString(2)
-                if (query.isBlank() ||
-                    MessageSearch.matchesVisible(body, query, locked, hideLinks)
-                ) {
-                    out.add(
-                        StarredMessage(
-                            messageId = c.getLong(0),
-                            conversationId = c.getLong(1),
-                            body = body,
-                            timestamp = c.getLong(3),
-                            isMe = c.getInt(4) == 1,
-                            chatName = c.getString(5).orEmpty(),
-                            address = c.getString(6).orEmpty(),
-                            locked = locked
-                        )
-                    )
-                }
-            }
-        }
-        out
-    }
-
-    /**
      * Conversations with at least one non-deleted message whose body contains
      * [query], case-insensitively — the home list's global message search, so a
      * word buried in an old message still surfaces its thread. Returns an empty
@@ -3951,24 +3894,6 @@ class Repository(private val context: Context) {
         } catch (_: Exception) {
             false
         }
-    }
-
-    /**
-     * The newest voice note this account sent or received, for Diagnostics.
-     *
-     * A script cannot see inside a recorded file from a UI dump, so the report
-     * names the note's size instead. That is the one fact that says a real
-     * recording went through the recorder and the send path.
-     */
-    suspend fun latestVoiceNote(): Message? {
-        val id = runOnIoAsync {
-            db.readableDatabase.rawQuery(
-                "SELECT id FROM messages WHERE media_type='audio' AND deleted_at=0" +
-                    " ORDER BY timestamp DESC, id DESC LIMIT 1",
-                null
-            ).use { c -> if (c.moveToFirst()) c.getLong(0) else 0L }
-        }
-        return if (id <= 0) null else messageByIdSuspend(id)
     }
 
     /**

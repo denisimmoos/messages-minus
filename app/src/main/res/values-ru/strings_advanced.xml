@@ -7,14 +7,9 @@
     <string name="settings_advanced_turn_off">Сначала отключите «</string>
     <string name="settings_advanced_turn_off_suffix">\"»</string>
     <string name="settings_advanced_permanent_delete_on">Удаление безвозвратно включено. Эта переписка и её сообщения будут немедленно удалены с устройства — без перемещения в корзину — и не могут быть восстановлены.</string>
-    <string name="settings_font_title">Шрифт</string>
     <string name="settings_advanced_emoji_button">Кнопка эмодзи</string>
     <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">Фото, голосовые сообщения и контакты отправляются через MMS</string>
-    <string name="settings_choose_font">Выберите шрифт</string>
-    <string name="font_dm_sans">DM Sans</string>
-    <string name="font_figtree">Figtree</string>
-    <string name="font_system">Системный шрифт</string>
+    <string name="settings_mms_enabled_summary">Фото, видео и контакты отправляются через MMS</string>
     <string name="diagnostics_title">Диагностика</string>
     <string name="diagnostics_copy">Копировать</string>
     <string name="diagnostics_close">Закрыть</string>

@@ -22,11 +22,9 @@ import com.redpantyhose.messages_minus.ui.ConversationRow
 import com.redpantyhose.messages_minus.ui.ConversationSelectionBar
 import com.redpantyhose.messages_minus.ui.ExpressiveTab
 import com.redpantyhose.messages_minus.ui.ExpressiveTabs
-import com.redpantyhose.messages_minus.data.StarredMessage
 import com.redpantyhose.messages_minus.ui.SearchScope
 import com.redpantyhose.messages_minus.ui.SearchScopeChips
 import com.redpantyhose.messages_minus.ui.SheetActionRow
-import com.redpantyhose.messages_minus.ui.StarredHitRow
 import com.redpantyhose.messages_minus.ui.StartChatFab
 import com.redpantyhose.messages_minus.ui.SwipeActionDialog
 import com.redpantyhose.messages_minus.R
@@ -207,7 +205,7 @@ private fun ExpressiveTabsPreview() {
 @Composable
 private fun SearchScopeChipsPreview() {
     Stage {
-        SearchScopeChips(selected = SearchScope.Starred, onSelect = {})
+        SearchScopeChips(selected = SearchScope.Unread, onSelect = {})
         SearchScopeChips(selected = SearchScope.All, onSelect = {})
     }
 }
@@ -222,42 +220,6 @@ private fun SearchFilterChipsPreview() {
     )
     Stage {
         com.redpantyhose.messages_minus.ui.SearchFilterChips(resolved, onRemove = {})
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Starred hit (RTL + LTR)", showBackground = true, widthDp = 380)
-@Composable
-private fun StarredHitRowPreview() {
-    Stage {
-        StarredHitRow(
-            hit = StarredMessage(
-                messageId = 1,
-                conversationId = 1,
-                body = "🎁ام هر ماه، هدیه ویژه همراه اول برای 8",
-                timestamp = 1_790_000_000_000,
-                isMe = false,
-                chatName = "MCI Offers",
-                address = "+9830000",
-                locked = false
-            ),
-            now = 1_790_000_600_000,
-            onClick = {}
-        )
-        StarredHitRow(
-            hit = StarredMessage(
-                messageId = 2,
-                conversationId = 2,
-                body = "Booked the table for seven, see you there",
-                timestamp = 1_790_000_000_000,
-                isMe = true,
-                chatName = "Sara",
-                address = "+989120001111",
-                locked = false
-            ),
-            now = 1_790_000_600_000,
-            onClick = {}
-        )
     }
 }
 

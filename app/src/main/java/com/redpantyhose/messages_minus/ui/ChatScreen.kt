@@ -6,7 +6,6 @@ import android.Manifest
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.Intent
 import android.net.Uri
-import android.telephony.SubscriptionManager
 import android.widget.Toast
 import android.widget.VideoView
 import android.text.SpannableStringBuilder
@@ -18,18 +17,11 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
@@ -45,8 +37,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.scrollBy
@@ -102,9 +92,7 @@ import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.EmojiEmotions
 import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
@@ -174,7 +162,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -204,7 +191,6 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.redpantyhose.messages_minus.AppViewModel
 import kotlin.math.abs
-import kotlin.math.roundToInt
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.hideUrls
 import com.redpantyhose.messages_minus.data.Conversation
@@ -218,9 +204,6 @@ import com.redpantyhose.messages_minus.data.SimCards
 import com.redpantyhose.messages_minus.data.SimSwitcher
 import com.redpantyhose.messages_minus.data.SuggestedReplies
 import com.redpantyhose.messages_minus.sms.SmsSegments
-import com.redpantyhose.messages_minus.voice.VoiceNotePolicy
-import com.redpantyhose.messages_minus.voice.VoicePlayback
-import com.redpantyhose.messages_minus.voice.VoiceRecorder
 import com.redpantyhose.messages_minus.data.MessageLockCrypto
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -238,8 +221,6 @@ import com.redpantyhose.messages_minus.ui.theme.chatBar
 import com.redpantyhose.messages_minus.ui.theme.ChatMetaWeight
 import com.redpantyhose.messages_minus.ui.theme.incomingBubble
 import com.redpantyhose.messages_minus.ui.theme.inputPill
-import com.redpantyhose.messages_minus.ui.theme.onRecordActive
-import com.redpantyhose.messages_minus.ui.theme.recordActive
 import com.redpantyhose.messages_minus.ui.theme.onSelectedBubble
 import com.redpantyhose.messages_minus.ui.theme.outgoingBubble
 import com.redpantyhose.messages_minus.ui.theme.selectedBubble
@@ -541,13 +522,13 @@ internal fun ChatBubble(
                         onClick = { onContactTap(msg) }
                     )
                 } else if (msg.mediaType == "audio" && msg.mediaUri.isNotBlank()) {
-                    VoiceBubble(
-                        uri = msg.mediaUri,
+                    // Received audio opens in the media viewer; the app records
+                    // and plays no voice notes of its own.
+                    AudioBubble(
                         isMe = msg.isMe,
                         isSelected = isSelected,
-                        body = bodyText,
-                        bodyStyle = bodyStyle,
-                        onLongPress = { onLongPress() }
+                        onClick = { onVideoTap(msg) },
+                        onLongPress = onLongPress
                     )
                 } else {
                     Surface(
@@ -1057,63 +1038,6 @@ fun ChatScreen(
     // explained or dropped before it leaves — it is no longer sent on pick.
     val pendingMedia = remember { mutableStateListOf<Uri>() }
 
-    // A voice note is recorded while the finger holds the mic, so the recorder
-    // and the microphone grant have to outlive every recomposition of the row.
-    val recorder = remember { VoiceRecorder(context) }
-    val hasMicrophone = remember {
-        context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_MICROPHONE)
-    }
-    var recordPermission by remember {
-        mutableStateOf(
-            context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) ==
-                android.content.pm.PackageManager.PERMISSION_GRANTED
-        )
-    }
-    val recordPermissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        recordPermission = granted
-        if (!granted) {
-            Toast.makeText(
-                context, context.getString(R.string.chat_voice_permission_denied), Toast.LENGTH_SHORT
-            ).show()
-        }
-    }
-    fun startVoiceNote(): Boolean {
-        if (!recordPermission) {
-            recordPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-            return false
-        }
-        val started = recorder.start() != null
-        if (!started) {
-            Toast.makeText(
-                context, context.getString(R.string.chat_voice_start_failed), Toast.LENGTH_SHORT
-            ).show()
-        }
-        return started
-    }
-    var recordingNow by remember { mutableStateOf(false) }
-    var voiceLevel by remember { mutableStateOf(0f) }
-    LaunchedEffect(recordingNow) {
-        if (!recordingNow) {
-            voiceLevel = 0f
-            return@LaunchedEffect
-        }
-        // The disc breathes with what the microphone hears; ~12 Hz is enough for
-        // a meter and cheap enough to run while a note is being spoken.
-        while (true) {
-            voiceLevel = recorder.level()
-            delay(80)
-        }
-    }
-    DisposableEffect(Unit) {
-        onDispose {
-            // Leaving the chat must not leave a microphone open or a voice note
-            // playing behind the inbox.
-            recorder.cancel()
-            VoicePlayback.release()
-        }
-    }
 
     val selectedMessageIds = remember { mutableStateListOf<Long>() }
     var textCopyMessage by remember { mutableStateOf<Message?>(null) }
@@ -1123,9 +1047,6 @@ fun ChatScreen(
 
     var currentSimId by remember { mutableIntStateOf(vm.settings.simSubscriptionId) }
     var sims by remember { mutableStateOf(emptyList<SimCard>()) }
-    // The cap belongs to the line, not to the chat: switching SIM has to
-    // re-read the profile instead of keeping the first line's length.
-    val voiceMaxSeconds = remember(currentSimId) { vm.voiceNoteMaxSeconds() }
     val carrierCapBytes = remember(currentSimId) { vm.carrierMaxMessageSize() }
 
     var numberIsBlocked by remember { mutableStateOf(false) }
@@ -2119,8 +2040,6 @@ fun ChatScreen(
                         composerBottomInset = composerInset,
                         // With MMS off the plus has nothing to open, so the
                         // emoji button uses its slot when the setting is on.
-                        // The microphone goes with the tray because a voice
-                        // note is an MMS attachment.
                         showEmojiButton = vm.settings.emojiButtonEnabled,
                         showSmsSegmentCount = !isGroupConversation &&
                             SmsSegments.countEnabledFor(
@@ -2128,40 +2047,6 @@ fun ChatScreen(
                                 selectedSim?.countryIso
                             ),
                         attachEnabled = vm.settings.mmsEnabled,
-                        voiceEnabled = hasMicrophone && vm.settings.mmsEnabled,
-                        voiceMaxSeconds = voiceMaxSeconds,
-                        onVoiceStart = { startVoiceNote() },
-                        onVoiceFinish = {
-                            when (val finished = recorder.finish()) {
-                                is VoiceRecorder.FinishResult.Recorded -> {
-                                    val note = finished.note
-                                    vm.sendMediaMessage(conversationId, note.uri, "", "audio")
-                                    android.util.Log.d(
-                                        "VoiceNote",
-                                        "sent bytes=${note.bytes} durationMs=${note.durationMs} mime=${VoiceNotePolicy.MIME}"
-                                    )
-                                }
-                                VoiceRecorder.FinishResult.TooShort -> {
-                                    android.util.Log.d("VoiceNote", "finish tooShort")
-                                    Toast.makeText(
-                                        context,
-                                        context.getString(R.string.chat_voice_too_short),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                                VoiceRecorder.FinishResult.Failed -> {
-                                    android.util.Log.d("VoiceNote", "finish failed")
-                                    Toast.makeText(
-                                        context,
-                                        context.getString(R.string.chat_voice_start_failed),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                            }
-                        },
-                        onVoiceCancel = { recorder.cancel() },
-                        voiceLevel = voiceLevel,
-                        onRecordingChanged = { recordingNow = it },
                         // Chips only while the field is empty and the thread is
                         // waiting on us: a suggestion must never replace a
                         // draft that is already being typed.
@@ -2615,7 +2500,8 @@ fun ChatScreen(
         VideoPlayerDialog(
             uri = clip.mediaUri,
             onSave = { vm.saveMessageImage(clip.id) },
-            onDismiss = { playingVideo = null }
+            onDismiss = { playingVideo = null },
+            isAudio = clip.mediaType == "audio"
         )
     }
 
@@ -3664,7 +3550,9 @@ internal fun VideoBubble(
 internal fun VideoPlayerDialog(
     uri: String,
     onDismiss: () -> Unit,
-    onSave: () -> Unit
+    onSave: () -> Unit,
+    /** Received audio plays here too, so Save names what it saves. */
+    isAudio: Boolean = false
 ) {
     Dialog(
         onDismissRequest = onDismiss,
@@ -3697,7 +3585,9 @@ internal fun VideoPlayerDialog(
             ) {
                 PreviewControl(
                     icon = Icons.Rounded.Download,
-                    description = stringResource(R.string.chat_save_video),
+                    description = stringResource(
+                        if (isAudio) R.string.chat_save_voice else R.string.chat_save_video
+                    ),
                     onClick = onSave
                 )
                 PreviewControl(
@@ -3776,15 +3666,6 @@ internal fun InputBar(
     sims: List<SimCard> = emptyList(),
     currentSimId: Int = -1,
     onCycleSim: () -> Unit = {},
-    voiceEnabled: Boolean = false,
-    voiceMaxSeconds: Int = VoiceNotePolicy.MAX_SECONDS,
-    onVoiceStart: () -> Boolean = { false },
-    onVoiceFinish: () -> Unit = {},
-    onVoiceCancel: () -> Unit = {},
-    /** What the microphone is hearing, 0..1, for the button's live meter. */
-    voiceLevel: Float = 0f,
-    /** Told when a recording starts and stops, so the caller can poll the mic. */
-    onRecordingChanged: (Boolean) -> Unit = {},
     /** One-tap replies shown above the field; empty hides the row (#483). */
     suggestions: List<ReplySuggestion> = emptyList(),
     onSuggestion: (ReplySuggestion) -> Unit = {}
@@ -3802,63 +3683,6 @@ internal fun InputBar(
     val hasLeadingButton = attachEnabled || showEmojiButton
     val hasTrailingButton =
         SimSwitcher.shouldShowSwitch(sims.size) || (showEmojiButton && attachEnabled)
-    var recording by remember { mutableStateOf(false) }
-    var arm by remember { mutableStateOf(VoiceArm.NONE) }
-    // How far the slide has carried the bar's contents, in pixels; read only by
-    // the offset lambda so a drag costs a layout pass, not a recomposition.
-    var slideDx by remember { mutableFloatStateOf(0f) }
-    // The finger is down on the circle. The microphone only opens once that
-    // press has become a hold, so tapping the button records nothing. Named
-    // apart from the send circle's own schedule-hold, which shadows a plain
-    // `holding` further down this composable.
-    var micHeld by remember { mutableStateOf(false) }
-    var elapsedMs by remember { mutableStateOf(0L) }
-
-    // Stops once, whichever comes first: the finger leaving the screen or the
-    // carrier's size budget running out. The flag is what keeps a release after
-    // an automatic stop from sending a second note.
-    fun stopRecording(send: Boolean) {
-        if (!recording) return
-        recording = false
-        arm = VoiceArm.NONE
-        slideDx = 0f
-        if (send) onVoiceFinish() else onVoiceCancel()
-    }
-
-    LaunchedEffect(micHeld) {
-        if (!micHeld || recording) return@LaunchedEffect
-        // A tap is not a recording: the press has to last before the microphone
-        // opens. Releasing first cancels this effect, so no file is ever made.
-        delay(VoiceGesture.HOLD_DELAY_MS)
-        if (!micHeld || recording) return@LaunchedEffect
-        if (!onVoiceStart()) {
-            // No microphone, or no permission for one: end the press rather
-            // than leaving a stuck bar behind.
-            micHeld = false
-            return@LaunchedEffect
-        }
-        recording = true
-        arm = VoiceArm.NONE
-        slideDx = 0f
-    }
-
-    LaunchedEffect(recording) {
-        onRecordingChanged(recording)
-        if (!recording) return@LaunchedEffect
-        elapsedMs = 0L
-        val startedAt = android.os.SystemClock.elapsedRealtime()
-        while (recording && android.os.SystemClock.elapsedRealtime() - startedAt < voiceMaxSeconds * 1000L) {
-            elapsedMs = android.os.SystemClock.elapsedRealtime() - startedAt
-            delay(100)
-        }
-        if (recording) {
-            elapsedMs = android.os.SystemClock.elapsedRealtime() - startedAt
-            android.widget.Toast.makeText(
-                context, context.getString(R.string.chat_voice_max_reached), android.widget.Toast.LENGTH_SHORT
-            ).show()
-            stopRecording(send = true)
-        }
-    }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -4073,145 +3897,6 @@ internal fun InputBar(
                         // the pill's round edge on this side (#651).
                         Spacer(Modifier.width(if (hasTrailingButton) 8.dp else 28.dp))
                     }
-                if (recording) {
-                        // Drawn over the field rather than in place of it: taking
-                        // the text field out of the composition drops its focus,
-                        // and the IME closes under a finger that is still
-                        // recording. The overlay swallows taps so the field
-                        // underneath cannot be edited mid-recording.
-                        val barMode = VoiceBar.modeFor(arm)
-                        val slideCap = with(LocalDensity.current) { 40.dp.toPx() }
-                        val thresholdPx = with(LocalDensity.current) {
-                            VoiceGesture.THRESHOLD_DP.dp.toPx()
-                        }
-                        val armedBubble = barMode == VoiceBarMode.CANCEL
-                        // The hint is a chat bubble of its own: it pops in with
-                        // the recording, stretches while it is pulled, and turns
-                        // into the error container once the release would drop
-                        // the note. Only the arm changes the colour, so the two
-                        // animations never run at frame rate.
-                        val bubbleFill by animateColorAsState(
-                            targetValue = if (armedBubble) MaterialTheme.colorScheme.errorContainer
-                            else MaterialTheme.colorScheme.surfaceContainerLowest,
-                            animationSpec = motionTween<Color>(reduceMotion, Motion.DURATION_SHORT4),
-                            label = "voiceBubbleFill"
-                        )
-                        val bubbleInk by animateColorAsState(
-                            targetValue = if (armedBubble) MaterialTheme.colorScheme.onErrorContainer
-                            else MaterialTheme.colorScheme.onSurface,
-                            animationSpec = motionTween<Color>(reduceMotion, Motion.DURATION_SHORT4),
-                            label = "voiceBubbleInk"
-                        )
-                        val bubblePop = remember {
-                            Animatable(if (reduceMotion) 1f else VoiceBar.BUBBLE_POP_FROM)
-                        }
-                        LaunchedEffect(Unit) {
-                            bubblePop.animateTo(
-                                1f,
-                                motionSpring(
-                                    reduceMotion,
-                                    ComposerSwap.DAMPING,
-                                    ComposerSwap.STIFFNESS
-                                )
-                            )
-                        }
-                        Row(
-                            Modifier
-                                .matchParentSize()
-                                .background(MaterialTheme.colorScheme.inputPill)
-                                .pointerInput(Unit) {
-                                    awaitPointerEventScope {
-                                        while (true) {
-                                            awaitPointerEvent().changes.forEach { it.consume() }
-                                        }
-                                    }
-                                }
-                                .padding(horizontal = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            // Google Messages' bar, measured off its own composer:
-                            // a steady white dot, the counter, the discard bin, a
-                            // left chevron and "Slide to cancel", then the red
-                            // disc. The row stays at full contrast; only an armed
-                            // cancel changes its colour.
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    // Follows the finger with a layout-only read,
-                                    // so a drag does not recompose the bar.
-                                    .offset {
-                                        IntOffset(
-                                            VoiceBar.slideOffset(slideDx, slideCap).roundToInt(),
-                                            0
-                                        )
-                                    },
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                            Box(
-                                Modifier
-                                    .size(12.dp)
-                                    .background(MaterialTheme.colorScheme.onSurface, CircleShape)
-                            )
-                            Spacer(Modifier.width(10.dp))
-                            Text(
-                                VoiceNotePolicy.elapsedLabel(elapsedMs),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            val cancelLabel = stringResource(R.string.chat_voice_cancel_recording)
-                            // The bin, the arrow and the hint sit in one bubble.
-                            // While the finger holds, the bin is the target the
-                            // slide is aimed at, not a button: it is drawn but
-                            // not clickable, which is exactly how Google Messages
-                            // renders it mid-hold.
-                            Row(
-                                Modifier
-                                    .weight(1f)
-                                    // Read in the layer pass, so following the
-                                    // finger costs no recomposition.
-                                    .graphicsLayer {
-                                        val pull = VoiceBar.bubbleProgress(slideDx, thresholdPx)
-                                        scaleX = bubblePop.value * VoiceBar.bubbleScaleX(pull)
-                                        scaleY = bubblePop.value * VoiceBar.bubbleScaleY(pull)
-                                    }
-                                    .background(bubbleFill, RoundedCornerShape(14.dp))
-                                    .padding(horizontal = 10.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    Modifier
-                                        .size(24.dp)
-                                        .semantics { contentDescription = cancelLabel },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        Icons.Rounded.DeleteOutline, null,
-                                        tint = bubbleInk,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                                Icon(
-                                    Icons.Rounded.ChevronLeft, null,
-                                    tint = bubbleInk,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Spacer(Modifier.width(4.dp))
-                                Text(
-                                    stringResource(VoiceBar.hintRes(barMode)),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = bubbleInk,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    // The hint shares the row with the counter,
-                                    // so it gives way first when space runs out.
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
-                            Spacer(Modifier.width(4.dp))
-                            }
-                        }
-                }
             }
         }
         // The send circle is always there, dimmed while there is nothing to
@@ -4219,14 +3904,10 @@ internal fun InputBar(
         // an empty tap cannot fire and holding it schedules nothing. Round 2 of
         // #347 hid it instead; the row then looked unfinished on an empty chat.
         val ready = canSend(draft, hasAttachments)
-        // An empty composer has nothing to send, so the circle is the way into a
-        // voice note instead — the same swap Google Messages makes, and the only
-        // affordance this adds to the row.
-        val micMode = showsVoiceButton(voiceEnabled, draft, hasAttachments)
         val sendLabel = stringResource(R.string.icon_send)
         val sendReduceMotion = LocalReduceMotion.current
         val present by animateFloatAsState(
-            targetValue = if (ready || micMode) 1f else 0.38f,
+            targetValue = if (ready) 1f else 0.38f,
             animationSpec = motionTween(sendReduceMotion, Motion.DURATION_SHORT4),
             label = "sendPresence"
         )
@@ -4245,213 +3926,32 @@ internal fun InputBar(
             // own duration the circle was back to full size by the time the
             // dialog covered it, so the press looked like nothing happened.
             delay(Motion.DURATION_MEDIUM1.toLong() + 220L)
-            android.util.Log.d("ScheduleHold", "shrunk, opening the picker")
             onSchedule()
             holding = false
         }
         Spacer(Modifier.width(8.dp))
-        // One slot, three meanings: record, send, and send-for-a-locked-note.
-        // WhatsApp's composer keeps one accent-filled circle through all three
-        // and swaps only the glyph, so the button never blinks out of the row.
-        // The disc turns red for the length of a note and for nothing else.
-        val circleMode = ComposerButton.modeFor(micMode)
-        val glyph = ComposerButton.glyphFor(circleMode)
-        val voiceLabel = stringResource(R.string.icon_voice)
-        val accent = MaterialTheme.colorScheme.primary
-        val pillColor = MaterialTheme.colorScheme.inputPill
-        val usesAccent = ComposerButton.usesAccentFill(circleMode, recording)
-        val fillTarget = if (usesAccent) accent
-        else MaterialTheme.colorScheme.recordActive
-        val inkTarget = if (usesAccent) MaterialTheme.colorScheme.onPrimary
-        else MaterialTheme.colorScheme.onRecordActive
-        val discColor by animateColorAsState(
-            targetValue = fillTarget,
-            animationSpec = motionTween(reduceMotion, Motion.DURATION_SHORT4),
-            label = "composerDiscColor"
-        )
-        val discInk by animateColorAsState(
-            targetValue = inkTarget,
-            animationSpec = motionTween(reduceMotion, Motion.DURATION_SHORT4),
-            label = "composerDiscInk"
-        )
-        // The disc's resolved colour and glyph have no text equivalent, so they
-        // name themselves; scripts assert the WhatsApp-parity palette here.
-        LaunchedEffect(circleMode, glyph, recording, fillTarget, inkTarget) {
-            android.util.Log.d(
-                "VoiceButton",
-                "fill=#%06X ink=#%06X pill=#%06X accent=#%06X mode=%s glyph=%s recording=%b"
-                    .format(
-                        fillTarget.toArgb() and 0xFFFFFF,
-                        inkTarget.toArgb() and 0xFFFFFF,
-                        pillColor.toArgb() and 0xFFFFFF,
-                        accent.toArgb() and 0xFFFFFF,
-                        circleMode.name, glyph.name, recording
-                    )
-            )
-        }
         Box(
             Modifier
                 .size(56.dp)
                 .graphicsLayer {
                     alpha = present
-                    // Only Send shrinks under a long press; the hold-to-record
-                    // disc has its own halo and must stay put under the finger.
-                    scaleX = if (circleMode == ComposerCircle.Send) holdScale else 1f
-                    scaleY = scaleX
+                    scaleX = holdScale
+                    scaleY = holdScale
                 }
-                .background(discColor, CircleShape)
-                // Record keeps the press-and-hold gesture; an empty composer's
-                // send circle is inert until there is something to send or a
-                // long press to schedule.
-                .then(
-                    when (circleMode) {
-                        ComposerCircle.Record -> Modifier.pointerInput(voiceMaxSeconds) {
-                            awaitEachGesture {
-                                val down = awaitFirstDown(requireUnconsumed = false)
-                                down.consume()
-                                micHeld = true
-                                var dragX = 0f
-                                var peakPull = 0f
-                                val threshold = VoiceGesture.THRESHOLD_DP.dp.toPx()
-                                while (true) {
-                                    val event = awaitPointerEvent()
-                                    // Follow the finger that started the note; a
-                                    // second pointer (a palm, or a tap on the
-                                    // overlay) must not stall the drag.
-                                    val change = event.changes.firstOrNull { it.id == down.id }
-                                        ?: event.changes.first()
-                                    if (!change.pressed) {
-                                        change.consume()
-                                        break
-                                    }
-                                    dragX += change.positionChange().x
-                                    // Nothing is armed until the microphone is
-                                    // actually open; before that this is a tap.
-                                    if (recording) {
-                                        slideDx = dragX
-                                        peakPull = maxOf(
-                                            peakPull,
-                                            VoiceBar.bubbleProgress(dragX, threshold)
-                                        )
-                                        arm = VoiceGesture.armFor(dragX, threshold)
-                                    }
-                                    change.consume()
-                                }
-                                micHeld = false
-                                // A press shorter than the hold delay never
-                                // opened the microphone, so there is no note to
-                                // send and nothing to clean up.
-                                if (!recording) return@awaitEachGesture
-                                // The bubble's stretch is pixels, which a UI
-                                // dump cannot see; the pull that reached it is
-                                // what the regression script asserts instead.
-                                android.util.Log.d(
-                                    "VoiceBubble",
-                                    String.format(
-                                        java.util.Locale.ROOT,
-                                        "peak=%.2f armed=%b",
-                                        peakPull,
-                                        arm == VoiceArm.CANCEL
-                                    )
-                                )
-                                stopRecording(send = arm != VoiceArm.CANCEL)
-                            }
-                        }
-                        ComposerCircle.Send -> Modifier.combinedClickable(
-                            enabled = ready,
-                            onClick = onSend,
-                            onLongClick = { holding = true }
-                        )
-                    }
+                .background(MaterialTheme.colorScheme.primary, CircleShape)
+                .combinedClickable(
+                    enabled = ready,
+                    onClick = onSend,
+                    onLongClick = { holding = true }
                 )
-                .semantics {
-                    contentDescription =
-                        if (circleMode == ComposerCircle.Record) voiceLabel else sendLabel
-                },
+                .semantics { contentDescription = sendLabel },
             contentAlignment = Alignment.Center
         ) {
-                // The live meter: a translucent ring that grows with the voice,
-                // so a recording has motion while the finger is down.
-                if (recording) {
-                    // A quiet microphone would otherwise leave the meter frozen,
-                    // so the ring also breathes on its own; the voice rides on top
-                    // of that. Reduce motion keeps it at a still, faint ring.
-                    val breathe = if (reduceMotion) 0f else {
-                        val pulse = rememberInfiniteTransition(label = "recordHalo")
-                        pulse.animateFloat(
-                            initialValue = 0f,
-                            targetValue = 1f,
-                            animationSpec = infiniteRepeatable(
-                                animation = tween(900, easing = LinearEasing),
-                                repeatMode = RepeatMode.Reverse
-                            ),
-                            label = "recordHaloPulse"
-                        ).value
-                    }
-                    Box(
-                        Modifier
-                            .matchParentSize()
-                            .graphicsLayer {
-                                val grow = 1f + HALO_GROWTH * voiceLevel + HALO_BREATHE_GROWTH * breathe
-                                scaleX = grow
-                                scaleY = grow
-                            }
-                            .background(
-                                MaterialTheme.colorScheme.recordActive.copy(
-                                    alpha = HALO_MIN_ALPHA + HALO_ALPHA * voiceLevel +
-                                        HALO_BREATHE_ALPHA * breathe
-                                ),
-                                CircleShape
-                            )
-                    )
-                }
-            AnimatedContent(
-                targetState = glyph,
-                transitionSpec = {
-                    val spec = motionTween<Float>(reduceMotion, Motion.DURATION_SHORT4)
-                    val settle = motionSpring<Float>(
-                        reduceMotion, ComposerSwap.DAMPING, ComposerSwap.STIFFNESS
-                    )
-                    // WhatsApp pinches the old glyph out and springs the new one
-                    // in; the settle overshoots a little so the swap has weight.
-                    (fadeIn(settle) +
-                        scaleIn(initialScale = ComposerSwap.SCALE, animationSpec = settle))
-                        .togetherWith(
-                            fadeOut(spec) +
-                                scaleOut(targetScale = ComposerSwap.SCALE, animationSpec = spec)
-                        )
-                },
-                label = "composerGlyph"
-            ) { shown ->
-                // This Compose version has no rotateIn/rotateOut, so the turn
-                // comes from the content scope's own transition: the outgoing
-                // glyph spins away to one side and the incoming one unwinds from
-                // the other, reading as one circle turning over.
-                val turn by transition.animateFloat(
-                    transitionSpec = { motionTween(reduceMotion, Motion.DURATION_SHORT4) },
-                    label = "composerGlyphTurn"
-                ) { state ->
-                    if (reduceMotion) 0f else when (state) {
-                        EnterExitState.PreEnter -> -ComposerSwap.TURN_DEGREES
-                        EnterExitState.PostExit -> ComposerSwap.TURN_DEGREES
-                        else -> 0f
-                    }
-                }
-                Box(Modifier.graphicsLayer { rotationZ = turn }) {
-                    when (shown) {
-                        ComposerGlyph.Wave -> Icon(
-                            painterResource(R.drawable.ic_voice_wave), null,
-                            tint = discInk,
-                            modifier = Modifier.size(28.dp)
-                        )
-                        ComposerGlyph.Send -> Icon(
-                            Icons.AutoMirrored.Rounded.Send, null,
-                            tint = discInk,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
-            }
+            Icon(
+                Icons.AutoMirrored.Rounded.Send, null,
+                tint = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(24.dp)
+            )
         }
         }
     }
@@ -4493,13 +3993,6 @@ internal fun SuggestionChips(
         }
     }
 }
-
-/** The live meter behind the record disc: growth and opacity against the voice. */
-private const val HALO_GROWTH = 0.45f
-private const val HALO_MIN_ALPHA = 0.22f
-private const val HALO_ALPHA = 0.35f
-private const val HALO_BREATHE_GROWTH = 0.22f
-private const val HALO_BREATHE_ALPHA = 0.20f
 
 @Composable
 internal fun SimPickerDialog(

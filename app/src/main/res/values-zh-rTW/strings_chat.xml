@@ -58,15 +58,8 @@
     <string name="chat_add_to_contacts">新增</string>
     <string name="chat_contact_saved">聯絡人已儲存至 Downloads/Messages</string>
     <string name="chat_contact_save_failed">無法儲存聯絡人</string>
-    <string name="chat_mms_disabled">MMS 已關閉 — 無法傳送照片和語音訊息</string>
+    <string name="chat_mms_disabled">MMS 已關閉 — 無法傳送照片和影片</string>
 
-    <string name="chat_voice_slide_cancel">滑動以取消</string>
-    <string name="chat_voice_release_cancel">放開以取消</string>
-    <string name="chat_voice_permission_denied">錄製語音訊息需要麥克風存取權</string>
-    <string name="chat_voice_start_failed">無法開始錄音</string>
-    <string name="chat_voice_too_short">錄音太短。請按住麥克風進行錄音。</string>
-    <string name="chat_voice_max_reached">語音訊息已達 MMS 大小上限並停止</string>
-    <string name="chat_voice_cancel_recording">取消錄音</string>
 
     <string name="chat_archived">對話已封存</string>
     <string name="chat_moved_to_trash">對話已移至垃圾桶</string>

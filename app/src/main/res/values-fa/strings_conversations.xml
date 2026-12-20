@@ -42,12 +42,7 @@
     <string name="convo_unpinned">سنجاق برداشته شد</string>
     <string name="search_scope_all">همه</string>
     <string name="search_scope_unread">خوانده‌نشده</string>
-    <string name="search_scope_starred">ستاره‌دار</string>
-    <string name="starred_empty">هنوز هیچ پیام ستاره‌داری نیست</string>
-    <string name="starred_empty_hint">روی یک پیام نگه دارید و ستاره را بزنید تا اینجا بماند</string>
     <string name="search_scope_unread_empty">هیچ گفتگوی خوانده‌نشده‌ای نیست</string>
-    <string name="search_scope_contacts">مخاطبان</string>
-    <string name="search_scope_messages">پیام‌ها</string>
     <string name="search_scope_no_results">نتیجه‌ای پیدا نشد</string>
     <string name="search_filter_from">از %s</string>
     <string name="search_filter_attachments">دارای پیوست</string>

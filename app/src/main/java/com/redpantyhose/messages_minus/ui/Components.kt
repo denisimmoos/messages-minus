@@ -264,8 +264,8 @@ internal fun avatarInitialTextSize(size: Dp, density: Density): TextUnit =
     with(density) { (size.toPx() * 0.45f).toSp() }
 
 /**
- * Cap height, in em, above the baseline — about 0.71 for Roboto and the bundled
- * DM Sans/Inter/Figtree/Poppins. Used only by the probe below to turn a baseline
+ * Cap height, in em, above the baseline — about 0.71 for Roboto, the system
+ * font. Used only by the probe below to turn a baseline
  * into where the letter's ink actually sits.
  */
 private const val AVATAR_CAP_HEIGHT_EM = 0.71f

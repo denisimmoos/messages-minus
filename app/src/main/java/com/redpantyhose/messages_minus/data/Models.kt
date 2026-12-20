@@ -60,18 +60,6 @@ data class Message(
     val sysId: Long = 0
 )
 
-/** A bookmarked message, with the chat it came from (#394). */
-data class StarredMessage(
-    val messageId: Long,
-    val conversationId: Long,
-    val body: String,
-    val timestamp: Long,
-    val isMe: Boolean,
-    val chatName: String,
-    val address: String,
-    val locked: Boolean
-)
-
 /** A number the user marked as spam. [arrivals] counts the messages it has
  *  sent since, whether they were dropped or kept in the Blocked folder. */
 data class BlockedNumber(

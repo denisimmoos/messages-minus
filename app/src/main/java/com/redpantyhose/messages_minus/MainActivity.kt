@@ -3,7 +3,6 @@ package com.redpantyhose.messages_minus
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.app.Activity
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.app.Application
 import android.Manifest
 import android.content.Intent
@@ -107,9 +106,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -294,12 +290,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _themeState = androidx.compose.runtime.mutableStateOf(settings.themeMode)
 
-    var fontFamily: String
-        get() = _fontState.value
-        set(value) { settings.fontFamily = value; _fontState.value = value }
-
-    private val _fontState = androidx.compose.runtime.mutableStateOf(settings.fontFamily)
-
     // Observable accessibility-mode state; AccessibilityScreen updates it.
     val a11y: A11yOptions get() = _a11yState.value
 
@@ -421,13 +411,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Bookmarks or clears messages from the chat's selection toolbar (#394). */
     fun setStarred(messageIds: List<Long>, starred: Boolean) =
         scope.launch { repo.setStarred(messageIds, starred) }
-
-    /** The Starred scope of the home search (#394). */
-    fun starredMessages(
-        query: String,
-        hideLinks: Boolean,
-        filters: MessageSearchFilters? = null
-    ) = repo.starredMessages(query, hideLinks, filters)
 
     fun deleteMessage(messageId: Long) =
         scope.launch { repo.deleteMessageSuspend(messageId) }
@@ -838,28 +821,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun deliveryReportsEnabled() = settings.deliveryReportsEnabled
 
-    /**
-     * How long a voice note may run on the current line.
-     *
-     * Read from the same carrier profile the send path enforces, but budgeted
-     * the way the send path budgets it: the PDU header, SMIL and framing come
-     * out before the attachment can use the rest ([VoiceNotePolicy.maxSecondsForCarrier]).
-     * Using the raw carrier cap here advertised a note that the fitter then
-     * rejected as too large.
-     */
     /** The raw carrier cap for the selected line, for pre-flight probes. */
     fun carrierMaxMessageSize(): Long = runCatching {
         com.redpantyhose.messages_minus.sms.MmsFacade.profiles(getApplication())
             .of(settings.simSubscriptionId).maxMessageSize()
     }.getOrDefault(com.redpantyhose.messages_minus.data.MmsConfig.DEFAULT_MAX_MESSAGE_SIZE).toLong()
-
-    fun voiceNoteMaxSeconds(): Int {
-        val cap = runCatching {
-            com.redpantyhose.messages_minus.sms.MmsFacade.profiles(getApplication())
-                .of(settings.simSubscriptionId).maxMessageSize()
-        }.getOrDefault(com.redpantyhose.messages_minus.data.MmsConfig.DEFAULT_MAX_MESSAGE_SIZE)
-        return com.redpantyhose.messages_minus.voice.VoiceNotePolicy.maxSecondsForCarrier(cap)
-    }
 
     fun openOrCreate(address: String, name: String?, onReady: (Long) -> Unit) {
         scope.launch {
@@ -1402,35 +1368,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     settings,
                     repo.totalConversationCount(),
                     repo.totalMessageCount(),
-                    voiceNoteDiagnostics(),
                     mmsDiagnostics()
                 )
             }
             onReady(text)
         }
-    }
-
-    /** The voice-note line the Diagnostics sheet prints; see [VoiceNoteDetails]. */
-    private suspend fun voiceNoteDiagnostics(): com.redpantyhose.messages_minus.diagnostics.VoiceNoteDetails {
-        val app = getApplication<Application>()
-        val cap = runCatching {
-            com.redpantyhose.messages_minus.sms.MmsFacade.profiles(app)
-                .of(settings.simSubscriptionId).maxMessageSize()
-        }.getOrDefault(com.redpantyhose.messages_minus.data.MmsConfig.DEFAULT_MAX_MESSAGE_SIZE)
-        val last = repo.latestVoiceNote()
-        val bytes = last?.mediaUri?.takeIf { it.isNotBlank() }?.let { uri ->
-            runCatching {
-                app.contentResolver.openAssetFileDescriptor(Uri.parse(uri), "r")
-                    ?.use { it.length }
-            }.getOrNull() ?: -1L
-        } ?: -1L
-        return com.redpantyhose.messages_minus.diagnostics.VoiceNoteDetails(
-            mime = com.redpantyhose.messages_minus.voice.VoiceNotePolicy.MIME,
-            maxSeconds = com.redpantyhose.messages_minus.voice.VoiceNotePolicy.maxSeconds(cap),
-            carrierCapBytes = cap,
-            lastBytes = bytes,
-            lastUri = last?.mediaUri.orEmpty()
-        )
     }
 
     /**
@@ -1751,7 +1693,6 @@ open class MainActivity : FragmentActivity() {
                 if (lockNotAvailable) {
                     MessagesTheme(
             mode = vm.themeMode,
-            font = vm.fontFamily,
             a11y = vm.a11y,
         ) {
                         Surface(
@@ -1806,7 +1747,6 @@ open class MainActivity : FragmentActivity() {
 
             MessagesTheme(
             mode = vm.themeMode,
-            font = vm.fontFamily,
             a11y = vm.a11y,
         ) {
                 // The home-list query that opened the chat, so the chat can

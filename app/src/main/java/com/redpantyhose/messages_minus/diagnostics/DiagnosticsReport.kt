@@ -50,27 +50,6 @@ data class PermissionState(
 )
 
 /**
- * The voice-note facts a text dump can assert: what the recorder produces, how
- * long the carrier lets it run, and how large the newest note actually was.
- */
-data class VoiceNoteDetails(
-    val mime: String = "",
-    val maxSeconds: Int = 0,
-    val carrierCapBytes: Int = 0,
-    val lastBytes: Long = 0,
-    val lastUri: String = ""
-) {
-    fun summary(): String =
-        if (mime.isBlank()) "unavailable"
-        else "$mime, up to ${maxSeconds}s (carrier cap ${carrierCapBytes}B)"
-
-    fun lastLine(): String = when {
-        lastBytes > 0 -> "$lastBytes B ${lastUri.takeIf { it.isNotBlank() }?.let { "($it)" } ?: ""}".trim()
-        else -> "none"
-    }
-}
-
-/**
  * Imported versus provider MMS shape, for reports like "only one picture of
  * four showed" (#398).
  *
@@ -158,16 +137,6 @@ data class AppDetails(
     /** The edge the back-to-top shortcut animates in from, as the button declares it. */
     val backToTopEntry: String = "",
     val notificationsEnabled: Boolean,
-    /**
-     * What the voice-note recorder writes and how long it may run.
-     *
-     * Read from the same policy the recorder enforces and the same carrier cap
-     * the send path checks, so the report cannot claim a limit that is not the
-     * one in force. The size of the newest note is included because a recording
-     * has no text a UI dump could show.
-     */
-    val voiceNote: VoiceNoteDetails = VoiceNoteDetails(),
-    val fontFamily: String = "",
     val sendSound: Boolean = false,
     val receiveSound: Boolean = false,
     val privacyMode: Boolean = false,
@@ -364,7 +333,6 @@ object DiagnosticsReport {
             // every theme: it states the rule rather than reporting a per-mode
             // value that would make two identical builds look different.
             appendLine("Avatar ink: ${data.appDetails.resolvedAvatarInk} on the fixed GM palette")
-            appendLine("Font: ${data.appDetails.fontFamily}")
             appendLine("Accessibility mode: ${data.appDetails.accessibilityMode}")
             if (data.appDetails.accessibilityMode) {
                 appendLine("  Font scale: ${data.appDetails.a11yFontScale}%")
@@ -375,8 +343,6 @@ object DiagnosticsReport {
             }
             appendLine("Notifications enabled: ${data.appDetails.notificationsEnabled}")
             appendLine("Full-screen intent: ${if (data.appDetails.fullScreenIntentGranted) "granted" else "denied"}")
-            appendLine("Voice note: ${data.appDetails.voiceNote.summary()}")
-            appendLine("Last voice note: ${data.appDetails.voiceNote.lastLine()}")
             appendLine("Channel importance: ${data.appDetails.channelImportanceLabel}")
             if (data.appDetails.channels.isEmpty()) {
                 appendLine("Channels: none created yet")
@@ -560,7 +526,6 @@ object DiagnosticsReport {
         settings: SettingsStore,
         conversationCount: Int,
         messageCount: Int,
-        voiceNote: VoiceNoteDetails = VoiceNoteDetails(),
         mms: MmsDetails = MmsDetails()
     ): String {
         val phoneStateGranted = context.checkSelfPermission(Manifest.permission.READ_PHONE_STATE) ==
@@ -617,7 +582,7 @@ object DiagnosticsReport {
             DiagnosticsData(
                 device = CrashReporter.deviceInfo(),
                 app = CrashReporter.appInfo(context),
-                appDetails = appDetails(context, settings, voiceNote),
+                appDetails = appDetails(context, settings),
                 deviceExtra = DeviceExtra(
                     release = Build.VERSION.RELEASE ?: "",
                     codename = Build.VERSION.CODENAME ?: "",
@@ -713,8 +678,7 @@ object DiagnosticsReport {
 
     private fun appDetails(
         context: Context,
-        settings: SettingsStore,
-        voiceNote: VoiceNoteDetails
+        settings: SettingsStore
     ): AppDetails {
         val defaultSms = try {
             val rm = context.getSystemService(RoleManager::class.java)
@@ -790,8 +754,6 @@ object DiagnosticsReport {
             ),
             backToTopEntry = BackToTop.ENTRY_DESCRIPTION,
             notificationsEnabled = settings.notificationsEnabled,
-            voiceNote = voiceNote,
-            fontFamily = settings.fontFamily,
             sendSound = settings.sendSoundEnabled,
             receiveSound = settings.receiveSoundEnabled,
             privacyMode = settings.privacyModeEnabled,

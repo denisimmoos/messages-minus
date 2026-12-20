@@ -211,13 +211,9 @@ class AboutLinksTest {
     }
 
     @Test
-    fun bundledFontsAreCreditedUnderTheirOwnLicence() {
-        // DM Sans and Figtree ship in res/font under the SIL OFL, whose text
-        // sits in assets/licenses; the dialog must name them, not only Apache.
-        assertEquals(listOf("DM Sans", "Figtree"), AboutLinks.LICENCES["SIL Open Font License 1.1"])
-        val assets = java.io.File(projectFile("app/src/main/assets/licenses"))
-        assertTrue(java.io.File(assets, "DMSans-OFL.txt").exists())
-        assertTrue(java.io.File(assets, "Figtree-OFL.txt").exists())
+    fun onlyApacheLibrariesAreListedNowThatNoFontIsBundled() {
+        assertEquals(setOf("Apache License 2.0"), AboutLinks.LICENCES.keys)
+        assertTrue(!java.io.File(projectFile("app/src/main/assets/licenses")).exists())
     }
 
     @Test

@@ -7,14 +7,9 @@
     <string name="settings_advanced_turn_off">„</string>
     <string name="settings_advanced_turn_off_suffix">\" \"aktivieren zuerst</string>
     <string name="settings_advanced_permanent_delete_on">Endgültiges Löschen ist aktiviert. Diese Unterhaltung und ihre Nachrichten werden sofort von Ihrem Gerät entfernt — nicht in den Papierkorb verschoben — und können nicht wiederhergestellt werden.</string>
-    <string name="settings_font_title">Schriftart</string>
     <string name="settings_advanced_emoji_button">Emoji-Schaltfläche</string>
     <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">Bilder, Sprachnachrichten und Kontakte werden über MMS gesendet</string>
-    <string name="settings_choose_font">Schriftart wählen</string>
-    <string name="font_dm_sans">DM Sans</string>
-    <string name="font_figtree">Figtree</string>
-    <string name="font_system">Systemstandard</string>
+    <string name="settings_mms_enabled_summary">Bilder, Videos und Kontakte werden über MMS gesendet</string>
     <string name="diagnostics_title">Diagnose</string>
     <string name="diagnostics_copy">Kopieren</string>
     <string name="diagnostics_close">Schließen</string>

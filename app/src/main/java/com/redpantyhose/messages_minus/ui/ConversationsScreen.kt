@@ -139,9 +139,7 @@ import com.redpantyhose.messages_minus.ui.theme.startChatContainer
 import com.redpantyhose.messages_minus.ui.theme.startChatContent
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
-import com.redpantyhose.messages_minus.hideUrls
 import com.redpantyhose.messages_minus.data.Conversation
-import com.redpantyhose.messages_minus.data.StarredMessage
 import com.redpantyhose.messages_minus.data.ConversationList
 import com.redpantyhose.messages_minus.data.SwipeAction
 import kotlinx.coroutines.Job
@@ -408,10 +406,6 @@ fun ConversationsScreen(
 
     val resolved = rememberSearchQueryFilters(query, vm.settings.calendarSystem)
 
-    val starredHits by remember(resolved, rowSettings.hideLinks) {
-        vm.starredMessages(resolved.text, rowSettings.hideLinks, resolved.messageFilters)
-    }.collectAsStateWithLifecycle(emptyList())
-
     val messageMatchIds = rememberMessageMatchIds(vm, resolved)
 
     val displayed = rememberSearchResults(
@@ -424,24 +418,12 @@ fun ConversationsScreen(
         conversations.flatMap { listOf(it.address) + it.members }
     }
     LaunchedEffect(avatarAddresses) { vm.refreshContactPhotos(avatarAddresses) }
-    // The conversation-list scopes narrow `displayed`; Starred swaps the list
-    // for message rows entirely (see the list branch below). Contacts looks at
-    // who the chat is with, Messages at what was said. A `from:` filter has
-    // already narrowed `displayed` itself, so the scopes only add their own
-    // rule on top of it.
-    val scoped = when {
-        !searching -> displayed
-        searchScope == SearchScope.Unread -> displayed.filter { it.unreadCount > 0 }
-        searchScope == SearchScope.Contacts -> displayed.filter {
-            it.name.contains(resolved.text, ignoreCase = true) ||
-                it.address.contains(resolved.text, ignoreCase = true) ||
-                it.display.contains(resolved.text, ignoreCase = true)
-        }
-        searchScope == SearchScope.Messages -> displayed.filter {
-            val snippet = if (rowSettings.hideLinks) hideUrls(it.snippet) else it.snippet
-            snippet.contains(resolved.text, ignoreCase = true) || it.id in messageMatchIds
-        }
-        else -> displayed
+    // Unread narrows the results to chats with something unread; a `from:`
+    // filter has already narrowed `displayed` itself.
+    val scoped = if (searching && searchScope == SearchScope.Unread) {
+        displayed.filter { it.unreadCount > 0 }
+    } else {
+        displayed
     }
 
     // Reveal a new unread only while the user is still at the top.
@@ -682,48 +664,11 @@ fun ConversationsScreen(
                     }
                 }
             } else {
-                if (searching && searchScope == SearchScope.Starred) {
-                    if (starredHits.isEmpty()) {
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth()
-                                .padding(horizontal = 40.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(
-                                stringResource(R.string.starred_empty),
-                                style = MaterialTheme.typography.titleMedium,
-                                textAlign = TextAlign.Center
-                            )
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                stringResource(R.string.starred_empty_hint),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                textAlign = TextAlign.Center
-                            )
-                        }
-                    } else {
-                        LazyColumn(state = listState, modifier = Modifier.weight(1f)) {
-                            items(starredHits, key = { "star_${it.messageId}" }) { hit ->
-                                StarredHitRow(
-                                    hit = hit,
-                                    now = nowTick,
-                                    onClick = { openConversationFromSearch(hit.conversationId, hit.body) }
-                                )
-                            }
-                            item(key = "spacer") { Spacer(Modifier.height(96.dp)) }
-                        }
-                    }
-                } else CompositionLocalProvider(
+                CompositionLocalProvider(
                     LocalNowTick provides nowTick,
                     LocalScheduledPreview provides scheduledPreview
                 ) {
-                    if (searching && scoped.isEmpty() &&
-                        searchScope != SearchScope.Starred
-                    ) {
+                    if (searching && scoped.isEmpty()) {
                         Column(
                             modifier = Modifier
                                 .weight(1f)
@@ -1498,15 +1443,10 @@ internal fun StartChatFab(
 private class UndoEntry(val message: String, val undo: (() -> Unit)?)
 
 
-/** Home-search scopes (#394). All/Unread filter conversations; Starred lists
- *  the bookmarked messages themselves. More scopes (Links, Images) slot in
- *  here without touching the row. */
+/** Home-search scopes: every matching chat, or only the unread ones. */
 internal enum class SearchScope(val labelRes: Int) {
     All(R.string.search_scope_all),
-    Contacts(R.string.search_scope_contacts),
-    Messages(R.string.search_scope_messages),
-    Unread(R.string.search_scope_unread),
-    Starred(R.string.search_scope_starred)
+    Unread(R.string.search_scope_unread)
 }
 
 /** Material 3 filter chips: one row, single select, 32dp tall. */
@@ -1530,57 +1470,6 @@ internal fun SearchScopeChips(selected: SearchScope, onSelect: (SearchScope) -> 
                     selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             )
-        }
-    }
-}
-
-/** One bookmarked message under the Starred scope: who, what, and when. */
-@Composable
-internal fun StarredHitRow(hit: StarredMessage, now: Long, onClick: () -> Unit) {
-    val context = LocalContext.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        PersonAvatar(hit.address, size = 40.dp)
-        Spacer(Modifier.width(16.dp))
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = hit.chatName,
-                    style = MaterialTheme.typography.bodyLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false)
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = formatListTime(hit.timestamp, now, context),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Spacer(Modifier.height(2.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = if (hit.locked) "\u2022\u2022\u2022\u2022" else hit.body,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
-                )
-                Spacer(Modifier.width(6.dp))
-                Icon(
-                    Icons.Filled.Star,
-                    contentDescription = stringResource(R.string.chat_message_starred),
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(14.dp)
-                )
-            }
         }
     }
 }

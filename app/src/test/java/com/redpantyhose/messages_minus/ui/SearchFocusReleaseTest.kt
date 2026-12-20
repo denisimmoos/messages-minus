@@ -73,10 +73,6 @@ class SearchFocusReleaseTest {
                 list.contains("openConversationFromSearch("),
             )
         }
-        assertTrue(
-            "starred hits are results too",
-            newList.contains("openConversationFromSearch(hit.conversationId, hit.body)"),
-        )
     }
 
     private fun source(relative: String): String {

@@ -59,15 +59,8 @@
     <string name="chat_add_to_contacts">Adicionar</string>
     <string name="chat_contact_saved">Contato salvo em Downloads/Messages</string>
     <string name="chat_contact_save_failed">Não foi possível salvar o contato</string>
-    <string name="chat_mms_disabled">MMS está desativado — não é possível enviar fotos nem mensagens de voz</string>
+    <string name="chat_mms_disabled">MMS está desativado — não é possível enviar fotos nem vídeos</string>
 
-    <string name="chat_voice_slide_cancel">Deslize para cancelar</string>
-    <string name="chat_voice_release_cancel">Solte para cancelar</string>
-    <string name="chat_voice_permission_denied">É preciso acesso ao microfone para gravar uma mensagem de voz</string>
-    <string name="chat_voice_start_failed">Não foi possível iniciar a gravação</string>
-    <string name="chat_voice_too_short">A gravação foi muito curta. Mantenha o microfone pressionado para gravar.</string>
-    <string name="chat_voice_max_reached">Mensagem de voz interrompida no limite de tamanho do MMS</string>
-    <string name="chat_voice_cancel_recording">Cancelar gravação</string>
 
     <!-- Status messages -->
     <string name="chat_archived">Conversa arquivada</string>

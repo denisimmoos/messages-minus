@@ -59,15 +59,8 @@
     <string name="chat_add_to_contacts">إضافة</string>
     <string name="chat_contact_saved">تم حفظ جهة الاتصال في Downloads/Messages</string>
     <string name="chat_contact_save_failed">تعذّر حفظ جهة الاتصال</string>
-    <string name="chat_mms_disabled">MMS متوقف — لا يمكن إرسال الصور أو الرسائل الصوتية</string>
+    <string name="chat_mms_disabled">MMS متوقف — لا يمكن إرسال الصور أو مقاطع الفيديو</string>
 
-    <string name="chat_voice_slide_cancel">اسحب للإلغاء</string>
-    <string name="chat_voice_release_cancel">اترك للإلغاء</string>
-    <string name="chat_voice_permission_denied">يلزم الوصول إلى الميكروفون لتسجيل رسالة صوتية</string>
-    <string name="chat_voice_start_failed">تعذّر بدء التسجيل</string>
-    <string name="chat_voice_too_short">التسجيل قصير جدًا. اضغط مع الاستمرار على الميكروفون للتسجيل.</string>
-    <string name="chat_voice_max_reached">أوقفت الرسالة الصوتية عند حد حجم MMS</string>
-    <string name="chat_voice_cancel_recording">إلغاء التسجيل</string>
 
     <!-- Status messages -->
     <string name="chat_archived">تم أرشفت المحادثة</string>

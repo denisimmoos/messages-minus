@@ -7,7 +7,7 @@ import org.junit.Test
 import java.io.File
 
 /** #394: bookmarked messages. The flag is local (the provider has no column),
- *  so the wiring — selection toolbar, bubble badge, Starred search scope and the
+ *  so the wiring — selection toolbar, bubble badge and the
  *  schema migration — is asserted here, and the behaviour on a device is covered
  *  by scripts/test-starred-messages.sh. */
 class StarredMessagesTest {
@@ -55,11 +55,6 @@ class StarredMessagesTest {
             Regex("""starred INTEGER NOT NULL DEFAULT 0\)""").containsMatchIn(schema)
         )
         assertTrue(
-            "the browse query reads only starred, visible rows",
-            Regex("""starredMessages\([\s\S]*?"m\.starred=1"[\s\S]*?"m\.deleted_at=0"[\s\S]*?"c\.deleted_at=0"""")
-                .containsMatchIn(repo)
-        )
-        assertTrue(
             "toggling must write the column, not a copy",
             repo.contains("UPDATE messages SET starred=?")
         )
@@ -74,12 +69,14 @@ class StarredMessagesTest {
     }
 
     @Test
-    fun theHomeSearchHasAStarredScopeThatListsMessages() {
+    fun theHomeSearchOffersOnlyAllAndUnread() {
         val list = src("java/com/redpantyhose/messages_minus/ui/ConversationsScreen.kt")
         assertTrue("scope chips", list.contains("SearchScopeChips("))
-        assertTrue("message rows in the Starred scope", list.contains("StarredHitRow("))
-        assertTrue("the scope queries bookmarked messages", list.contains("vm.starredMessages("))
-        assertTrue("tap opens the chat that owns the message", list.contains("hit.conversationId"))
+        assertEquals(
+            listOf("All", "Unread"),
+            com.redpantyhose.messages_minus.ui.SearchScope.entries.map { it.name }
+        )
+        assertTrue("no starred browse list is left", !list.contains("StarredHitRow("))
     }
 
     @Test
@@ -91,7 +88,7 @@ class StarredMessagesTest {
             .findAll(base).map { it.groupValues[1] }.toSet()
         val convKeys = Regex("""name="(search_scope_\w+|starred_empty(_hint)?)"""")
             .findAll(baseConversations).map { it.groupValues[1] }.toSet()
-        assertEquals("expected five chat keys and nine search keys", 14, keys.size + convKeys.size)
+        assertEquals("expected five chat keys and four search keys", 9, keys.size + convKeys.size)
 
         res.listFiles().orEmpty()
             .filter { it.isDirectory && it.name.startsWith("values-") }

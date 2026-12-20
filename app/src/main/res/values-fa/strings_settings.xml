@@ -6,7 +6,7 @@
     <string name="about_issue_subtitle">اطلاعات عیب‌یابی پیوست می‌شود: اطلاعات برنامه، تنظیمات و سیم‌کارت. هرگز پیام‌های شما.</string>
     <string name="about_issue_title">گزارش یک مشکل</string>
     <string name="about_licences_intro">Messages⁻ نرم‌افزاری آزاد تحت مجوز GNU GPL v3 و انشعابی از Messages ساختهٔ an1ndra است. بر پایه این پروژه‌های متن‌باز ساخته شده است.</string>
-    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber · DM Sans · Figtree</string>
+    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber</string>
     <string name="about_licences_title">مجوزهای متن‌باز</string>
     <string name="about_open_failed">هیچ مرورگری برای باز کردن این پیوند موجود نیست.</string>
     <string name="about_open_with_diagnostics">باز کردن همراه با اطلاعات عیب‌یابی</string>

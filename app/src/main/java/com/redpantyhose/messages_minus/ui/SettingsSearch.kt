@@ -77,7 +77,6 @@ object SettingsSearch {
         screen(Route.ADVANCED, R.string.settings_advanced_title,
             R.string.settings_link_behaviour_title,
             R.string.settings_notif_title,
-            R.string.settings_font_title,
             R.string.settings_accessibility_title,
             R.string.accessibility_options_title,
             R.string.settings_retention_title,

@@ -6,7 +6,7 @@
     <string name="about_issue_subtitle">Dołącza dane diagnostyczne: informacje o aplikacji, ustawienia, SIM. Nigdy Twoje wiadomości.</string>
     <string name="about_issue_title">Zgłoś problem</string>
     <string name="about_licences_intro">Messages⁻ to wolne oprogramowanie na licencji GNU GPL v3, fork aplikacji Messages autorstwa an1ndra. Korzysta z tych projektów open source.</string>
-    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber · DM Sans · Figtree</string>
+    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber</string>
     <string name="about_licences_title">Licencje open source</string>
     <string name="about_open_failed">Brak przeglądarki do otwarcia tego linku.</string>
     <string name="about_open_with_diagnostics">Otwórz z danymi diagnostycznymi</string>

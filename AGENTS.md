@@ -26,7 +26,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 - `app/src/main/java/com/redpantyhose/messages_minus/`
   - `data/`: the database (`Db.kt`), `Repository`, settings, import and sync, and pure decision objects.
   - `ui/`: screens and dialogs. There is one UI: the old `ui/legacy/` screens and the "New UI" switch were removed in 0.9.0-beta.
-  - `sms/`: sending, receiving and MMS. `widget/`: the Glance home screen widgets. `diagnostics/`, `crash/`, `voice/`, `share/`.
+  - `sms/`: sending, receiving and MMS. `widget/`: the Glance home screen widgets. `diagnostics/`, `crash/`, `share/`.
 - `app/src/debug/.../ui/previews/`: all Compose previews.
 - `app/src/main/res/values*/strings_*.xml`: strings in 14 locales.
 - `docs/`: developer docs. `PRIVACY.md`: the privacy policy.

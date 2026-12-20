@@ -342,7 +342,7 @@ object MmsSupport {
     )
 
     /** The message `media_type` for an attachment of this type: pictures get the
-     *  album layout, a clip its own bubble, a voice note its waveform, a contact
+     *  album layout, a clip its own bubble, audio its play bubble, a contact
      *  card its card, and everything else is a plain file. */
     fun mediaKind(rawMime: String): String = when {
         isImage(rawMime) -> "image"

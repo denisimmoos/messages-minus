@@ -6,7 +6,7 @@
     <string name="about_issue_subtitle">診断情報(アプリ情報・設定・SIM)を添付します。メッセージは含まれません。</string>
     <string name="about_issue_title">問題を報告</string>
     <string name="about_licences_intro">Messages⁻ は GNU GPL v3 のフリーソフトウェアで、an1ndra による Messages のフォークです。これらのオープンソースプロジェクトで作られています。</string>
-    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber · DM Sans · Figtree</string>
+    <string name="about_licences_subtitle">AndroidX · Compose · Coil · libphonenumber</string>
     <string name="about_licences_title">オープンソースライセンス</string>
     <string name="about_open_failed">このリンクを開けるブラウザがありません。</string>
     <string name="about_open_with_diagnostics">診断情報付きで開く</string>

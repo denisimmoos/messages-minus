@@ -3,7 +3,6 @@ package com.redpantyhose.messages_minus.data
 import android.app.Activity
 import android.telephony.SmsManager
 import com.redpantyhose.messages_minus.ui.ThumbnailLruCache
-import com.redpantyhose.messages_minus.voice.VoicePlayback
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -288,22 +287,6 @@ class Lane4MmsMediaTest {
         assertEquals("A", cache.get("a"))
         assertEquals("C", cache.get("c"))
         assertEquals(2, cache.size())
-    }
-
-    // ---- Voice rate steps (L12–14 assist) ----
-
-    @Test
-    fun speedStepsCycleAndWrap() {
-        assertEquals(1.25f, VoicePlayback.nextSpeed(1f), 0.0001f)
-        assertEquals(1.5f, VoicePlayback.nextSpeed(1.25f), 0.0001f)
-        assertEquals(1f, VoicePlayback.nextSpeed(2f), 0.0001f)
-    }
-
-    @Test
-    fun speedLabelsTrimTrailingZeros() {
-        assertEquals("1×", VoicePlayback.formatSpeed(1f))
-        assertEquals("1.25×", VoicePlayback.formatSpeed(1.25f))
-        assertEquals("2×", VoicePlayback.formatSpeed(2f))
     }
 
     private companion object {

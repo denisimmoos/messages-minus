@@ -52,9 +52,7 @@ import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.RetentionPolicy
-import com.redpantyhose.messages_minus.data.SettingsStore
 import com.redpantyhose.messages_minus.diagnostics.DiagnosticsDialog
-import com.redpantyhose.messages_minus.ui.theme.AppFonts
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -93,7 +91,6 @@ onOpenAccessibility: () -> Unit = {},
     var retentionBlocked by remember(revision) { mutableStateOf(vm.settings.retentionBlockedSenders) }
     var retentionTrashDays by remember(revision) { mutableStateOf(vm.settings.retentionTrashDays) }
     var retentionSpamDays by remember(revision) { mutableStateOf(vm.settings.retentionSpamDays) }
-    var fontDialog by remember { mutableStateOf(false) }
     var diagReport by remember { mutableStateOf<String?>(null) }
 
     val searchResults = remember(query, revision, vm.a11y.enabled,
@@ -240,12 +237,6 @@ onOpenAccessibility: () -> Unit = {},
                 )
                 SettingsRow(
                 position = RowPosition.MIDDLE,
-                title = stringResource(R.string.settings_font_title),
-                subtitle = fontLabel(vm.fontFamily),
-                onClick = { fontDialog = true }
-                )
-                SettingsRow(
-                position = RowPosition.MIDDLE,
                 title = stringResource(R.string.settings_accessibility_title),
                 checked = vm.a11y.enabled,
                 onChecked = { vm.a11yEnabled = it }
@@ -347,43 +338,6 @@ onOpenAccessibility: () -> Unit = {},
         )
     }
 
-    if (fontDialog) {
-        var selectedFont by remember { mutableStateOf(vm.fontFamily) }
-        AlertDialog(
-            onDismissRequest = { fontDialog = false },
-            title = { Text(stringResource(R.string.settings_choose_font)) },
-            text = {
-                Column {
-                    AppFonts.options.forEach { key ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { selectedFont = key }
-                                .padding(vertical = 4.dp)
-                        ) {
-                            RadioButton(
-                                selected = selectedFont == key,
-                                onClick = { selectedFont = key }
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(fontLabel(key))
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    vm.fontFamily = selectedFont
-                    fontDialog = false
-                }) { Text(stringResource(R.string.common_ok)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { fontDialog = false }) { Text(stringResource(R.string.common_cancel)) }
-            }
-        )
-    }
-
     val report = diagReport
     if (report != null) {
         DiagnosticsDialog(
@@ -396,13 +350,6 @@ onOpenAccessibility: () -> Unit = {},
             onDismiss = { diagReport = null }
         )
     }
-}
-
-@Composable
-private fun fontLabel(key: String): String = when (key) {
-    SettingsStore.FONT_DM_SANS -> stringResource(R.string.font_dm_sans)
-    SettingsStore.FONT_FIGTREE -> stringResource(R.string.font_figtree)
-    else -> stringResource(R.string.font_system)
 }
 
 /** The last run's outcome, so the row says something before it is opened. */
