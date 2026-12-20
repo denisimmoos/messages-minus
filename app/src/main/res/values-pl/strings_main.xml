@@ -13,21 +13,16 @@
     <string name="lock_off">Blokada aplikacji jest wyłączona</string>
     <string name="lock_setup_needed">Najpierw skonfiguruj blokadę ekranu (odbitnik, twarz lub PIN) na swoim urządzeniu</string>
     <string name="lock_turn_on">Skonfiguruj blokadę ekranu</string>
-    <string name="lock_turn_on_hint">Skonfiguruj jedną, aby ponownie włączyć blokadę aplikacji.</string>
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Ustawić jako domyślną aplikację SMS?</string>
     <string name="default_sms_message">Aby wysyłać i odbierać wiadomości, aplikacja Wiadomości musi być Twoją domyślną aplikacją SMS.</string>
     <string name="default_sms_set">Ustaw jako domyślną</string>
-    <string name="default_sms_not_now">Nie teraz</string>
 
     <!-- Notifications -->
     <string name="notifications_disabled">Powiadomienia wyłączone — nie będziesz otrzymywać powiadomień o nowych wiadomościach</string>
 
     <string name="messages_footer">Wiadomości 1.0 — offline SMS</string>
-    <string name="settings_light_mode">Jasny</string>
-    <string name="settings_dark_mode">Ciemny</string>
-    <string name="system_default">Domyślne systemowe</string>
     <string name="settings_backup_restored">Kopia zapasowa przywrócona. Uruchom ponownie aplikację, aby zastosować zmiany.</string>
     <string name="settings_saving">Zapisywanie…</string>
     <string name="settings_backup_saving">Zapisz chroniony hasłem PIN w Dokumenty/Messages</string>

@@ -22,7 +22,6 @@
     <string name="settings_choose_theme">Elegir tema</string>
     <string name="settings_pin_enter">PIN de 4-16 dígitos</string>
     <string name="settings_pin_repeat">Repetir PIN</string>
-    <string name="settings_pin_delete_permanently">¿Eliminar permanentemente?</string>
     <string name="settings_pin_delay">Retraso antes de enviar</string>
     <string name="settings_notif_manage_channels">Gestionar en los ajustes del sistema</string>
     <string name="settings_notif_manage_channels_subtitle">Sonido, vibración y prioridad por categoría</string>
@@ -80,16 +79,13 @@
     <string name="settings_delayed_title">Envío diferido</string>
     <string name="settings_delayed_subtitle">Esperar antes de enviar un mensaje</string>
     <string name="settings_delay_secs_title">Segundos de retraso</string>
-    <string name="settings_delay_secs_subtitle"></string>
     <string name="settings_inbox_title">Configuración de la bandeja de entrada</string>
     <string name="settings_advanced_title">Configuración avanzada</string>
-    <string name="settings_backup_subtitle">Guardar una copia</string>
     <string name="settings_scheduled_none">No hay mensajes programados</string>
     <string name="settings_scheduled_search">Buscar por contacto</string>
     <string name="settings_scheduled_reschedule">Cambiar la hora de envío</string>
     <string name="settings_scheduled_edit_body">Editar el texto del mensaje</string>
     <string name="settings_scheduled_no_match">Ningún mensaje programado coincide con ese nombre</string>
-    <string name="settings_scheduled_meta">Para: %1$s · %2$s</string>
         <plurals name="settings_scheduled_count">
             <item quantity="one">%1$d programado</item>
             <item quantity="other">%1$d programados</item>
@@ -111,8 +107,6 @@
         <item quantity="one">%1$d bloqueado</item>
         <item quantity="other">%1$d bloqueados</item>
     </plurals>
-    <string name="blocked_numbers_title">Números bloqueados</string>
-    <string name="blocked_numbers_empty">No hay números bloqueados</string>
     <string name="blocked_numbers_empty_message">Los números que bloquees no pueden enviarte mensajes.</string>
     <string name="blocked_numbers_unblock">Desbloquear</string>
     <string name="settings_privacy_title">Modo privado</string>
@@ -136,7 +130,6 @@
     <string name="settings_retention_blocked">Remitentes bloqueados</string>
     <string name="settings_retention_blocked_desc">Conversaciones de números que bloqueaste</string>
     <string name="settings_retention_after">Eliminar después de</string>
-    <string name="settings_retention_turned_off">La eliminación automática está desactivada para esta carpeta</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">Eliminación automática después de %1$d día</item>
         <item quantity="other">Eliminación automática después de %1$d días</item>
@@ -198,10 +191,8 @@
     </plurals>
     <string name="settings_sim_default">Predeterminada (Sistema)</string>
     <string name="settings_sim_label_format">%s (SIM %s)</string>
-    <string name="settings_backup_failed">Error al guardar la copia de seguridad</string>
     <string name="settings_save">Guardar</string>
     <string name="settings_import">Importar</string>
-    <string name="advanced_turn_on_links">Primero activa «Resaltar enlaces»</string>
     <string name="settings_swipe_actions_change">CAMBIAR</string>
     <string name="settings_link_behaviour_footer">Elige cómo se comportan los enlaces en tus mensajes: quedar como texto sin formato, abrirse al tocarlos o pedirte confirmación antes de abrirlos.</string>
     <string name="settings_notif_footer">Elige qué conversaciones te avisan, si suenan y cuánto dura el aviso.</string>

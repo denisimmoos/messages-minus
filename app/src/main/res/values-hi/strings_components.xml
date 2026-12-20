@@ -5,7 +5,6 @@
     <string name="common_continue">जारी रखें</string>
     <string name="common_ok">ठीक है</string>
     <string name="common_delete">हटाएं</string>
-    <string name="common_open">खोलें</string>
     <string name="common_close">बंद करें</string>
     <string name="common_done">हो गया</string>
     <string name="common_next">अगला</string>
@@ -13,7 +12,6 @@
     <string name="time_now">अभी</string>
     <string name="time_today">आज</string>
     <string name="time_minutes">%s मिनट</string>
-    <string name="time_format_hour">h:mm a</string>
     <string name="time_format_date">MMM d</string>
     <string name="time_format_divider">EEE, MMM d</string>
     <!-- Contacts -->
@@ -28,7 +26,6 @@
     <string name="access_start_chat">चैट शुरू करें</string>
     <string name="access_loading_messages">संदेश लोड हो रहे हैं</string>
     <string name="access_photo">फ़ोटो</string>
-    <string name="access_voice">वॉइस संदेश</string>
     <string name="access_voice_play">वॉइस संदेश चलाएँ</string>
     <string name="access_voice_pause">वॉइस संदेश रोकें</string>
     <string name="access_video">वीडियो</string>
@@ -40,7 +37,6 @@
     <string name="icon_back">वापस</string>
     <string name="icon_cancel_selection">चयन रद्द करें</string>
     <string name="icon_copy">कॉपी</string>
-    <string name="icon_delete">हटाएं</string>
     <string name="icon_more_options">अधिक विकल्प</string>
     <string name="icon_call">कॉल</string>
     <string name="icon_attach">अटैच करें</string>
@@ -53,7 +49,6 @@
     <string name="icon_cancel">रद्द करें</string>
     <!-- Message statuses -->
     <string name="status_delivered">वितरित</string>
-    <string name="status_sending">भेजा जा रहा है...</string>
     <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">अंग्रहीत करें</string>
@@ -71,7 +66,6 @@
     <string name="access_mark_unread">अपठा चिह्नित करें</string>
     <string name="action_contact">संपर्क</string>
     <string name="action_info">जानकारी</string>
-    <string name="common_add">जोड़ें</string>
     <plurals name="contact_people_selected">
         <item quantity="one">%1$d चुना गया</item>
         <item quantity="other">%1$d चुने गए</item>
@@ -85,6 +79,5 @@
     <string name="contact_group_photo">समूह फ़ोटो</string>
     <string name="contact_group_name">समूह का नाम</string>
     <string name="contact_create_group">समूह बनाएँ</string>
-    <string name="contact_group_name_optional">वैकल्पिक - हम नाम रख देंगे</string>
     <string name="action_add">जोड़ें</string>
 </resources>

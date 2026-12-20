@@ -21,7 +21,6 @@
     <string name="contact_mobile">Мобильный %s</string>
     <string name="new_chat_to">Кому:</string>
     <string name="new_chat_hint">Введите имя или номер телефона</string>
-    <string name="new_chat_only_phone">Сообщения можно отправлять только на номера телефонов</string>
     <string name="new_chat_send_to">Отправить на номер %s</string>
     <string name="text_placeholder">Текстовое сообщение</string>
     <string name="conversations_archived">Архив</string>
@@ -41,8 +40,6 @@
     <string name="conversations_allow_sms_access">Разрешить доступ к SMS</string>
     <string name="conversations_sms_permission">Messages нужен доступ к SMS, чтобы ваши переписки отображались здесь.</string>
 
-    <string name="convo_close_search">Закрыть поиск</string>
-    <string name="convo_back_to_inbox">Вернуться в входящие</string>
     <string name="spam_empty">Очистить</string>
     <plurals name="spam_empty_confirm">
         <item quantity="one">Элемент (%1$d) на этой вкладке будет удалён. Отменить нельзя.</item>

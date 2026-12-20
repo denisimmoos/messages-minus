@@ -22,7 +22,6 @@
     <string name="settings_choose_theme">Выбрать тему</string>
     <string name="settings_pin_enter">PIN-код из 4–16 цифр</string>
     <string name="settings_pin_repeat">Повторите PIN-код</string>
-    <string name="settings_pin_delete_permanently">Удалить безвозвратно?</string>
     <string name="settings_pin_delay">Задержка перед отправкой</string>
     <string name="settings_notif_manage_channels">Управление в настройках системы</string>
     <string name="settings_notif_manage_channels_subtitle">Звук, вибрация и приоритет по категориям</string>
@@ -80,16 +79,13 @@
     <string name="settings_delayed_title">Отложенная отправка</string>
     <string name="settings_delayed_subtitle">Ожидание перед отправкой сообщения</string>
     <string name="settings_delay_secs_title">Задержка в секундах</string>
-    <string name="settings_delay_secs_subtitle"></string>
     <string name="settings_inbox_title">Настройки входящих</string>
     <string name="settings_advanced_title">Дополнительные настройки</string>
-    <string name="settings_backup_subtitle">Сохранить копию</string>
     <string name="settings_scheduled_none">Нет запланированных сообщений</string>
     <string name="settings_scheduled_search">Поиск по контакту</string>
     <string name="settings_scheduled_reschedule">Изменить время отправки</string>
     <string name="settings_scheduled_edit_body">Изменить текст сообщения</string>
     <string name="settings_scheduled_no_match">Нет запланированных сообщений с таким именем</string>
-    <string name="settings_scheduled_meta">Кому: %1$s · %2$s</string>
         <plurals name="settings_scheduled_count">
             <item quantity="one">Запланировано: %1$d</item>
             <item quantity="few">Запланировано: %1$d</item>
@@ -115,8 +111,6 @@
         <item quantity="many">%1$d заблокировано</item>
         <item quantity="other">%1$d заблокировано</item>
     </plurals>
-    <string name="blocked_numbers_title">Заблокированные номера</string>
-    <string name="blocked_numbers_empty">Нет заблокированных номеров</string>
     <string name="blocked_numbers_empty_message">Заблокированные вами номера не могут писать вам.</string>
     <string name="blocked_numbers_unblock">Разблокировать</string>
     <string name="settings_privacy_title">Режим конфиденциальности</string>
@@ -142,7 +136,6 @@
     <string name="settings_retention_blocked">Заблокированные отправители</string>
     <string name="settings_retention_blocked_desc">Переписки с номеров, которые вы заблокировали</string>
     <string name="settings_retention_after">Удалить через</string>
-    <string name="settings_retention_turned_off">Автоудаление отключено для этой папки</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">Автоудаление через %1$d день</item>
         <item quantity="few">Автоудаление через %1$d дня</item>
@@ -208,10 +201,8 @@
     </plurals>
     <string name="settings_sim_default">Основная (системная)</string>
     <string name="settings_sim_label_format">%s (SIM %s)</string>
-    <string name="settings_backup_failed">Ошибка резервного копирования</string>
     <string name="settings_save">Сохранить</string>
     <string name="settings_import">Импорт</string>
-    <string name="advanced_turn_on_links">Сначала включите «Подсвечивать ссылки»</string>
     <string name="settings_swipe_actions_change">ИЗМЕНИТЬ</string>
     <string name="settings_link_behaviour_footer">Выберите, как ведут себя ссылки в сообщениях: оставаться обычным текстом, открываться по нажатию или спрашивать перед открытием.</string>
     <string name="settings_notif_footer">Выберите, какие разговоры уведомляют вас, звучат ли они и как долго держится уведомление.</string>

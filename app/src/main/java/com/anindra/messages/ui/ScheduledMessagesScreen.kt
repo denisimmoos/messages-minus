@@ -245,21 +245,6 @@ fun ScheduledMessagesScreen(
     }
 }
 
-/**
- * Which queued rows a reboot must re-arm and which are already due. Alarms
- * do not survive a reboot, so the boot path re-arms the future rows and
- * sends the overdue ones at once instead of leaving them queued forever.
- */
-internal object ScheduledRearmPlan {
-
-    data class Plan(val rearm: List<ScheduledMessage>, val overdue: List<ScheduledMessage>)
-
-    fun plan(rows: List<ScheduledMessage>, nowMillis: Long): Plan {
-        val (overdue, rearm) = rows.partition { it.timestamp <= nowMillis }
-        return Plan(rearm = rearm, overdue = overdue)
-    }
-}
-
 @Composable
 internal fun ScheduledRow(
     address: String,

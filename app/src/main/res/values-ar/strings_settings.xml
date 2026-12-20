@@ -22,7 +22,6 @@
     <string name="settings_choose_theme">اختر السمة</string>
     <string name="settings_pin_enter">رقم سري مكون من 4-16 خانة</string>
     <string name="settings_pin_repeat">أعد إدخال الرقم السري</string>
-    <string name="settings_pin_delete_permanently">حذف نهائيًا؟</string>
     <string name="settings_pin_delay">التأخير قبل الإرسال</string>
     <string name="settings_notif_manage_channels">الإدارة في إعدادات النظام</string>
     <string name="settings_notif_manage_channels_subtitle">الصوت والاهتزاز والأولوية لكل فئة</string>
@@ -80,16 +79,13 @@
     <string name="settings_delayed_title">الإرسال المتأخر</string>
     <string name="settings_delayed_subtitle">الانتظار قبل إرسال الرسالة</string>
     <string name="settings_delay_secs_title">ثواني التأخير</string>
-    <string name="settings_delay_secs_subtitle"></string>
     <string name="settings_inbox_title">إعدادات صندوق الوارد</string>
     <string name="settings_advanced_title">إعدادات متقدمة</string>
-    <string name="settings_backup_subtitle">حفظ نسخة</string>
     <string name="settings_scheduled_none">لا توجد رسائل مجدولة</string>
     <string name="settings_scheduled_search">البحث حسب جهة الاتصال</string>
     <string name="settings_scheduled_reschedule">تغيير وقت الإرسال</string>
     <string name="settings_scheduled_edit_body">تعديل نص الرسالة</string>
     <string name="settings_scheduled_no_match">لا توجد رسالة مجدولة بهذا الاسم</string>
-    <string name="settings_scheduled_meta">إلى: %1$s · %2$s</string>
         <plurals name="settings_scheduled_count">
             <item quantity="zero">%1$d مجدولة</item>
             <item quantity="one">%1$d مجدولة</item>
@@ -119,8 +115,6 @@
         <item quantity="many">%1$d محظورة</item>
         <item quantity="other">%1$d محظورة</item>
     </plurals>
-    <string name="blocked_numbers_title">الأرقام المحظورة</string>
-    <string name="blocked_numbers_empty">لا توجد أرقام محظورة</string>
     <string name="blocked_numbers_empty_message">لا يمكن للأرقام التي تحظرها مراسلتك.</string>
     <string name="blocked_numbers_unblock">إلغاء الحظر</string>
     <string name="settings_privacy_title">وضع الخصوصية</string>
@@ -148,7 +142,6 @@
     <string name="settings_retention_blocked">المرسلون المحظورون</string>
     <string name="settings_retention_blocked_desc">المحادثات القادمة من أرقام حظرتها</string>
     <string name="settings_retention_after">الحذف بعد</string>
-    <string name="settings_retention_turned_off">الحذف التلقائي متوقف لهذا المجلد</string>
     <plurals name="settings_retention_action_active">
         <item quantity="zero">حذف تلقائي بعد %1$d يومًا</item>
         <item quantity="one">حذف تلقائي بعد %1$d يومًا</item>
@@ -218,10 +211,8 @@
     </plurals>
     <string name="settings_sim_default">الافتراضي (النظام)</string>
     <string name="settings_sim_label_format">%s (شريحة %s)</string>
-    <string name="settings_backup_failed">فشل إنشاء النسخة الاحتياطية</string>
     <string name="settings_save">حفظ</string>
     <string name="settings_import">استيراد</string>
-    <string name="advanced_turn_on_links">فعّل \"تسليط الضوء على الروابط\" أولاً</string>
     <string name="settings_swipe_actions_change">تغيير</string>
     <string name="settings_link_behaviour_footer">اختر سلوك الروابط في رسائلك: تبقى نصًا عاديًا، أو تُفتح عند الضغط عليها، أو يسألك التطبيق قبل فتحها.</string>
     <string name="settings_notif_footer">تحكم في المحادثات التي تُشعرك، وهل يصدر صوت، وكم تبقى الإشعار.</string>

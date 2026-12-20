@@ -12,19 +12,14 @@
     <string name="lock_off">應用程式鎖定已關閉</string>
     <string name="lock_setup_needed">請先在裝置上設定螢幕鎖定（指紋、人臉或密碼）</string>
     <string name="lock_turn_on">設定螢幕鎖定</string>
-    <string name="lock_turn_on_hint">設定後即可重新開啟應用程式鎖定。</string>
 
     <string name="default_sms_title">設為預設訊息應用程式？</string>
     <string name="default_sms_message">若要傳送和接收訊息，「訊息」需要設為您預設的 SMS 應用程式。</string>
     <string name="default_sms_set">設為預設</string>
-    <string name="default_sms_not_now">現在不要</string>
 
     <string name="notifications_disabled">已停用通知 — 您將不會收到新訊息通知</string>
 
     <string name="messages_footer">訊息 1.0 — 離線 SMS</string>
-    <string name="settings_light_mode">淺色</string>
-    <string name="settings_dark_mode">深色</string>
-    <string name="system_default">系統預設</string>
     <string name="settings_backup_restored">已還原備份。重新啟動應用程式以套用。</string>
     <string name="settings_saving">正在儲存…</string>
     <string name="settings_backup_saving">PIN 保護儲存至 文件/訊息</string>

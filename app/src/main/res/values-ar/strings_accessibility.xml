@@ -19,7 +19,6 @@
     <string name="accessibility_title">إمكانية الوصول</string>
     <!-- Text -->
     <string name="a11y_font_size_title">حجم الخط</string>
-    <string name="a11y_font_size_desc">تكبير النص في التطبيق إضافة إلى حجم النظام</string>
     <string name="a11y_choose_font_size">اختيار حجم الخط</string>
     <string name="a11y_font_85">صغير (85%)</string>
     <string name="a11y_font_100">افتراضي (100%)</string>

@@ -2,8 +2,6 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">Архив</string>
-    <string name="chat_block">Блок</string>
-    <string name="chat_block_report">Заблокировать и сообщить о спаме</string>
     <string name="chat_unblock">Разблокировать</string>
     <string name="chat_moved_to_spam">Перемещено в спам и заблокировано</string>
     <string name="chat_block_number">Заблокировать номер</string>
@@ -17,8 +15,6 @@
     <string name="chat_select_date">Выбрать дату</string>
     <string name="chat_select_time">Выбрать время</string>
     <string name="chat_media_location">Геопозиция</string>
-    <string name="location_use_mine">Использовать мою геопозицию</string>
-    <string name="location_hint">Вставьте ссылку или введите место</string>
     <string name="location_precision_warning">Любой получатель увидит это местоположение с показанной точностью.</string>
     <string name="location_reload">Получить новое местоположение</string>
     <string name="location_locating">Определяем местоположение…</string>
@@ -41,7 +37,6 @@
     <string name="chat_location_body">В этот чат будет отправлена ссылка Google Карт с вашим текущим местоположением.</string>
     <string name="chat_location_send">Отправить</string>
     <string name="chat_location_unavailable">Не удалось определить местоположение. Повторите попытку чуть позже.</string>
-    <string name="chat_location_permission">Чтобы поделиться местоположением, нужно разрешение на геоданные.</string>
     <string name="chat_contact_unavailable">У этого контакта нет номера для отправки.</string>
     <string name="chat_camera_unavailable">На этом устройстве нет приложения камеры, чтобы сделать фото.</string>
     <string name="db_newer_title">Эта сборка старее ваших сообщений</string>
@@ -76,9 +71,7 @@
     <string name="chat_voice_cancel_recording">Отменить запись</string>
 
     <!-- Status messages -->
-    <string name="chat_cant_send">Не удалось отправить сообщение</string>
     <string name="chat_archived">Переписка отправлена в архив</string>
-    <string name="chat_deleted">Переписка удалена</string>
     <string name="chat_moved_to_trash">Переписка перемещена в корзину</string>
     <string name="chat_forwarded">Сообщение переслано</string>
     <string name="chat_blocked_send">Этот номер заблокирован. Разблокировать для отправки?</string>
@@ -105,7 +98,6 @@
     <string name="chat_copy_link">Копировать ссылку</string>
     <string name="chat_link_caution">Осторожно: внешняя ссылка</string>
     <string name="chat_link_warning">Ссылки в сообщениях могут вести на поддельные веб-сайты, которые крадут ваши личные данные или устанавливают вредоносное ПО.</string>
-    <string name="chat_link_no_dont_show">Больше не показывать это предупреждение</string>
     <string name="chat_link_label">ссылка</string>
     <string name="chat_messages_label">сообщения</string>
 
@@ -113,7 +105,6 @@
     <string name="chat_close">Закрыть</string>
     <string name="chat_open">Открыть</string>
     <string name="chat_next">Далее</string>
-    <string name="chat_ok">ОК</string>
     <string name="chat_cancel">Отмена</string>
     <string name="chat_delete">Удалить</string>
     <string name="chat_details_title">Подробности переписки</string>
@@ -141,7 +132,6 @@
         <item quantity="many">Отправка через %1$d сек…</item>
         <item quantity="other">Отправка через %1$d сек…</item>
     </plurals>
-    <string name="chat_alphanumeric_error">Вы не можете отправлять сообщения алфавитно-цифровым отправителям, таким как %s. Поддерживаются только номера телефонов.</string>
     <string name="chat_alphanumeric_notice">%s не может получать ответы. Поддерживаются только номера телефонов.</string>
     <string name="chat_unlock_dialog">Разблокировать</string>
     <string name="chat_lock_dialog">Заблокировать</string>
@@ -153,7 +143,6 @@
         <item quantity="other">Удалено сообщений: %1$d</item>
     </plurals>
     <string name="chat_trash">Переместить в корзину</string>
-    <string name="status_not_sent">Не отправлено</string>
     <string name="chat_search_result">Результат поиска</string>
     <string name="chat_search">Поиск</string>
     <string name="chat_search_hint">Поиск в чате</string>

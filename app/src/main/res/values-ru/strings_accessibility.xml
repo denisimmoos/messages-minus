@@ -17,7 +17,6 @@
     <string name="accessibility_title">Специальные возможности</string>
     <!-- Text -->
     <string name="a11y_font_size_title">Размер шрифта</string>
-    <string name="a11y_font_size_desc">Масштабировать текст в приложении поверх системного размера</string>
     <string name="a11y_choose_font_size">Выберите размер шрифта</string>
     <string name="a11y_font_85">Мелкий (85%)</string>
     <string name="a11y_font_100">Обычный (100%)</string>

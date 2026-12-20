@@ -57,6 +57,16 @@ android {
                 null
             }
         }
+        // A small, shrunk APK for sideloading and testing: R8 like release,
+        // but signed with the debug key so it installs over a debug build.
+        create("sideload") {
+            initWith(getByName("debug"))
+            isDebuggable = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            matchingFallbacks += listOf("debug")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -92,7 +102,7 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material3.window.size)
-    implementation(libs.androidx.material.icons.extended)
+    implementation(libs.androidx.material.icons.core)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.libphone)
     implementation(libs.coil.compose)

@@ -15,7 +15,6 @@
     <string name="accessibility_title">Accessibilité</string>
     <!-- Text -->
     <string name="a11y_font_size_title">Taille de police</string>
-    <string name="a11y_font_size_desc">Agrandir le texte dans l\'application en plus de la taille système</string>
     <string name="a11y_choose_font_size">Choisir la taille de police</string>
     <string name="a11y_font_85">Petite (85 %)</string>
     <string name="a11y_font_100">Par défaut (100 %)</string>

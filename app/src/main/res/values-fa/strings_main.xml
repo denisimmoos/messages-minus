@@ -12,18 +12,13 @@
     <string name="lock_off">قفل برنامه خاموش است</string>
     <string name="lock_setup_needed">ابتدا روی دستگاه خود قفل صفحه (اثر انگشت، چهره یا پین) تنظیم کنید</string>
     <string name="lock_turn_on">تنظیم قفل صفحه</string>
-    <string name="lock_turn_on_hint">برای روشن کردن دوباره قفل برنامه، یکی تنظیم کنید.</string>
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">به‌عنوان برنامه پیش‌فرض پیامک تنظیم شود؟</string>
     <string name="default_sms_message">برای ارسال و دریافت پیام، پیام‌ها باید برنامه پیش‌فرض پیامک شما باشد.</string>
     <string name="default_sms_set">تنظیم به‌عنوان پیش‌فرض</string>
-    <string name="default_sms_not_now">الان نه</string>
     <!-- Notifications -->
     <string name="notifications_disabled">اعلان‌ها خاموش است — برای پیام‌های جدید هشدار دریافت نمی‌کنید</string>
     <string name="messages_footer">پیام‌ها 1.0 - پیامک آفلاین</string>
-    <string name="settings_light_mode">روشن</string>
-    <string name="settings_dark_mode">تیره</string>
-    <string name="system_default">پیش‌فرض سیستم</string>
     <string name="settings_backup_restored">پشتیبان بازیابی شد. برای اعمال، برنامه را دوباره اجرا کنید.</string>
     <string name="settings_saving">در حال ذخیره...</string>
     <string name="settings_backup_saving">ذخیره محافظت‌شده با پین در Documents/Messages</string>

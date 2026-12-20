@@ -13,21 +13,16 @@
     <string name="lock_off">アプリロックはオフです</string>
     <string name="lock_setup_needed">まずデバイスに画面ロック（指紋、顔、PIN）を設定してください</string>
     <string name="lock_turn_on">画面ロックを設定</string>
-    <string name="lock_turn_on_hint">アプリロックを再度オンにするには、まず設定してください。</string>
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">デフォルトのSMSアプリに設定しますか？</string>
     <string name="default_sms_message">メッセージの送受信には、メッセージをデフォルトのSMSアプリに設定する必要があります。</string>
     <string name="default_sms_set">デフォルトに設定</string>
-    <string name="default_sms_not_now">後で</string>
 
     <!-- Notifications -->
     <string name="notifications_disabled">通知が無効です - 新しいメッセージの通知を受け取れません</string>
 
     <string name="messages_footer">メッセージ 1.0 - オフラインSMS</string>
-    <string name="settings_light_mode">ライト</string>
-    <string name="settings_dark_mode">ダーク</string>
-    <string name="system_default">システム規定値</string>
     <string name="settings_backup_restored">バックアップを復元しました。適用するにはアプリを再起動してください。</string>
     <string name="settings_saving">保存中...</string>
     <string name="settings_backup_saving">PINで保護して Documents/Messages に保存</string>

@@ -20,7 +20,6 @@
     <string name="contact_mobile">手机 %s</string>
     <string name="new_chat_to">收件人:</string>
     <string name="new_chat_hint">输入姓名或电话号码</string>
-    <string name="new_chat_only_phone">只能向电话号码发送消息</string>
     <string name="new_chat_send_to">发送到 %s</string>
     <string name="text_placeholder">输入消息</string>
     <string name="conversations_archived">已归档</string>
@@ -40,8 +39,6 @@
     <string name="conversations_allow_sms_access">允许短信访问</string>
     <string name="conversations_sms_permission">消息需要权限来读取您的短信，以便在此显示您的对话。</string>
 
-    <string name="convo_close_search">关闭搜索</string>
-    <string name="convo_back_to_inbox">返回收件箱</string>
     <string name="spam_empty">清空</string>
     <plurals name="spam_empty_confirm">
         <item quantity="one">这将从此标签页中删除全部 %1$d 个项目。此操作无法撤销。</item>

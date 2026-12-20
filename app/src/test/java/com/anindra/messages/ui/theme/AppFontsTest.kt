@@ -11,9 +11,15 @@ class AppFontsTest {
     fun mapsEachKeyToItsFamily() {
         assertEquals(FontFamily.Default, AppFonts.familyFor(SettingsStore.FONT_SYSTEM))
         assertEquals(DmSansFontFamily, AppFonts.familyFor(SettingsStore.FONT_DM_SANS))
-        assertEquals(InterFontFamily, AppFonts.familyFor(SettingsStore.FONT_INTER))
         assertEquals(FigtreeFontFamily, AppFonts.familyFor(SettingsStore.FONT_FIGTREE))
-        assertEquals(PoppinsFontFamily, AppFonts.familyFor(SettingsStore.FONT_POPPINS))
+    }
+
+    @Test
+    fun retiredFontsFallBackToSystem() {
+        SettingsStore.RETIRED_FONTS.forEach {
+            assertEquals(FontFamily.Default, AppFonts.familyFor(it))
+            assertEquals(false, it in AppFonts.options)
+        }
     }
 
     @Test
@@ -24,7 +30,7 @@ class AppFontsTest {
     @Test
     fun optionsStartWithSystemAndAreDistinct() {
         assertEquals(SettingsStore.FONT_SYSTEM, AppFonts.options.first())
-        assertEquals(5, AppFonts.options.size)
+        assertEquals(3, AppFonts.options.size)
         assertEquals(AppFonts.options.size, AppFonts.options.toSet().size)
     }
 }

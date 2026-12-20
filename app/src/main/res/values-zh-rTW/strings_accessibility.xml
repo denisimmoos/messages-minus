@@ -15,7 +15,6 @@
     <string name="accessibility_title">無障礙</string>
     <!-- Text -->
     <string name="a11y_font_size_title">字型大小</string>
-    <string name="a11y_font_size_desc">在系統大小之外調整整個應用程式的文字大小</string>
     <string name="a11y_choose_font_size">選擇字型大小</string>
     <string name="a11y_font_85">小 (85%)</string>
     <string name="a11y_font_100">預設 (100%)</string>

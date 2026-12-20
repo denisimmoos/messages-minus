@@ -18,9 +18,7 @@
     <string name="settings_mms_enabled_summary">Las fotos, notas de voz y contactos se envían por MMS</string>
     <string name="settings_choose_font">Elegir fuente</string>
     <string name="font_dm_sans">DM Sans</string>
-    <string name="font_inter">Inter</string>
     <string name="font_figtree">Figtree</string>
-    <string name="font_poppins">Poppins</string>
     <string name="font_system">Predeterminada del sistema</string>
     <string name="keywords_title">Palabras clave bloqueadas</string>
     <string name="keywords_hint">Los mensajes que contengan alguna de estas palabras se mueven a la papelera: no aparecen en la bandeja de entrada ni suena la notificación.</string>
@@ -35,7 +33,6 @@
     </plurals>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="diagnostics_subtitle">Diagnóstico del dispositivo y de la app para solucionar problemas</string>
-    <string name="diagnostics_save">Guardar</string>
     <string name="diagnostics_copy">Copiar</string>
     <string name="diagnostics_close">Cerrar</string>
     <string name="diagnostics_clip_label">Diagnóstico de Messages</string>

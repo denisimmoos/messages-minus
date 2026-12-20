@@ -15,7 +15,6 @@
     <string name="accessibility_title">접근성</string>
     <!-- Text -->
     <string name="a11y_font_size_title">글꼴 크기</string>
-    <string name="a11y_font_size_desc">시스템 크기에 더해 앱 전체의 글자 크기 조절</string>
     <string name="a11y_choose_font_size">글꼴 크기 선택</string>
     <string name="a11y_font_85">작게 (85%)</string>
     <string name="a11y_font_100">기본 (100%)</string>

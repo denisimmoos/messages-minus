@@ -21,7 +21,6 @@
     <string name="contact_mobile">Móvil %s</string>
     <string name="new_chat_to">Para:</string>
     <string name="new_chat_hint">Escribe un nombre o número de teléfono</string>
-    <string name="new_chat_only_phone">Solo se puede enviar mensajes a números de teléfono</string>
     <string name="new_chat_send_to">Enviar a %s</string>
     <string name="text_placeholder">Mensaje de texto</string>
     <string name="conversations_archived">Archivadas</string>
@@ -41,8 +40,6 @@
     <string name="conversations_allow_sms_access">Permitir acceso a SMS</string>
     <string name="conversations_sms_permission">Messages necesita permiso para leer tus SMS para que tus conversaciones aparezcan aquí.</string>
 
-    <string name="convo_close_search">Cerrar búsqueda</string>
-    <string name="convo_back_to_inbox">Volver a la bandeja de entrada</string>
     <string name="spam_empty">Vaciar</string>
     <plurals name="spam_empty_confirm">
         <item quantity="one">Esto eliminará %1$d elemento de esta pestaña. No se puede deshacer.</item>

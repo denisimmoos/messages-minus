@@ -6,7 +6,6 @@ import com.anindra.messages.data.KeywordFilter
 import com.anindra.messages.data.MessageSearch
 import com.anindra.messages.data.MmsBlockRouting
 import com.anindra.messages.data.NotificationActionExtras
-import com.anindra.messages.data.MutePolicy
 import com.anindra.messages.data.ReactionFallback
 import com.anindra.messages.data.ScheduledMessage
 import com.anindra.messages.data.SearchFilters
@@ -65,15 +64,6 @@ class Lane3UxMessagingTest {
         assertNull(NotificationActionExtras.resolveConversationId(-1L, null))
         assertEquals(2, NotificationActionExtras.resolveSubId(2, 1))
         assertEquals(1, NotificationActionExtras.resolveSubId(-1, 1))
-    }
-
-    @Test
-    fun mutedChannelNeverNotifiesOrWakes() {
-        assertFalse(MutePolicy.mayNotify(channelMuted = true))
-        assertTrue(MutePolicy.mayNotify(channelMuted = false))
-        assertFalse(MutePolicy.mayWake(channelMuted = true, silentRepost = false))
-        assertFalse(MutePolicy.mayWake(channelMuted = false, silentRepost = true))
-        assertTrue(MutePolicy.mayWake(channelMuted = false, silentRepost = false))
     }
 
     @Test
@@ -197,20 +187,6 @@ class Lane3UxMessagingTest {
     }
 
     // Scheduled re-arm after reboot
-
-    @Test
-    fun rearmPlanSplitsFutureFromOverdue() {
-        val now = 10_000L
-        val rows = listOf(
-            ScheduledMessage(1, "+1", "later", now + 5_000, 1),
-            ScheduledMessage(2, "+1", "due", now, 1),
-            ScheduledMessage(3, "+1", "past", now - 1, 1)
-        )
-        val plan = ScheduledRearmPlan.plan(rows, now)
-        assertEquals(listOf(1L), plan.rearm.map { it.id })
-        assertEquals(listOf(2L, 3L), plan.overdue.map { it.id })
-        assertTrue(ScheduledRearmPlan.plan(emptyList(), now).rearm.isEmpty())
-    }
 
     @Test
     fun scheduledBodyEditIsWiredThroughTheScreenCallback() {

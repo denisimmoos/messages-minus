@@ -47,29 +47,6 @@ class Lane12EmojiRecentsTest {
     }
 
     @Test
-    fun gridCategoriesAreStableAndDistinct() {
-        val ids = EmojiGrid.categories.map { it.id }
-        assertEquals(ids.distinct(), ids)
-        assertEquals(EmojiGrid.all, EmojiGrid.all.distinct())
-        assertTrue(EmojiGrid.all.isNotEmpty())
-        EmojiGrid.categories.forEach { category ->
-            assertTrue("${category.id} is empty", category.emoji.isNotEmpty())
-            assertEquals(category.emoji.distinct(), category.emoji)
-        }
-    }
-
-    @Test
-    fun gridLookupAndRows() {
-        assertEquals("smileys", EmojiGrid.category("smileys")?.id)
-        assertEquals(null, EmojiGrid.category("nope"))
-        val emoji = (0 until 17).map { "😀$it" }
-        val rows = EmojiGrid.rows(emoji)
-        assertEquals(3, rows.size)
-        assertEquals(EmojiGrid.COLUMNS, rows.first().size)
-        assertEquals(1, rows.last().size)
-    }
-
-    @Test
     fun reactionBarMatchesTheOldBarWithoutRecents() {
         assertEquals(MessageReactions.EMOJI, MessageReactions.barEmojis())
         assertEquals(MessageReactions.BAR_SIZE, MessageReactions.barEmojis().size)

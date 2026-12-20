@@ -18,9 +18,7 @@
     <string name="settings_mms_enabled_summary">照片、语音消息和联系人通过 MMS 发送</string>
     <string name="settings_choose_font">选择字体</string>
     <string name="font_dm_sans">DM Sans</string>
-    <string name="font_inter">Inter</string>
     <string name="font_figtree">Figtree</string>
-    <string name="font_poppins">Poppins</string>
     <string name="font_system">系统默认</string>
     <string name="keywords_title">已屏蔽的关键词</string>
     <string name="keywords_hint">含有其中任一关键词的消息会移入回收站：不会显示在收件箱中，也不会发出通知提示音。</string>
@@ -35,7 +33,6 @@
     </plurals>
     <string name="diagnostics_title">诊断</string>
     <string name="diagnostics_subtitle">用于排查问题的设备和应用诊断信息</string>
-    <string name="diagnostics_save">保存</string>
     <string name="diagnostics_copy">复制</string>
     <string name="diagnostics_close">关闭</string>
     <string name="diagnostics_clip_label">Messages 诊断信息</string>

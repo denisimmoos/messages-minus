@@ -2,8 +2,6 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">보관</string>
-    <string name="chat_block">차단</string>
-    <string name="chat_block_report">차단 &amp; 스팸 신고</string>
     <string name="chat_unblock">차단 해제</string>
     <string name="chat_moved_to_spam">스팸으로 옮기고 차단함</string>
     <string name="chat_block_number">번호 차단</string>
@@ -17,8 +15,6 @@
     <string name="chat_select_date">날짜 선택</string>
     <string name="chat_select_time">시간 선택</string>
     <string name="chat_media_location">위치</string>
-    <string name="location_use_mine">내 위치 사용</string>
-    <string name="location_hint">위치 링크를 붙여넣거나 장소를 입력하세요</string>
     <string name="location_precision_warning">받는 사람은 표시된 정확도로 이 위치를 볼 수 있습니다.</string>
     <string name="location_reload">새 위치 가져오기</string>
     <string name="location_locating">위치를 가져오는 중…</string>
@@ -41,7 +37,6 @@
     <string name="chat_location_body">현재 위치의 Google 지도 링크가 이 채팅으로 전송됩니다.</string>
     <string name="chat_location_send">보내기</string>
     <string name="chat_location_unavailable">위치를 가져오지 못했습니다. 잠시 후 다시 시도하세요.</string>
-    <string name="chat_location_permission">위치를 공유하려면 위치 권한이 필요합니다.</string>
     <string name="chat_contact_unavailable">이 연락처에는 보낼 번호가 없습니다.</string>
     <string name="chat_camera_unavailable">이 기기에는 사진을 찍을 카메라 앱이 없습니다.</string>
     <string name="db_newer_title">이 빌드는 메시지보다 오래되었습니다</string>
@@ -76,9 +71,7 @@
     <string name="chat_voice_cancel_recording">녹음 취소</string>
 
     <!-- Status messages -->
-    <string name="chat_cant_send">메시지를 보낼 수 없습니다</string>
     <string name="chat_archived">대화 보관됨</string>
-    <string name="chat_deleted">대화가 삭제되었습니다</string>
     <string name="chat_moved_to_trash">대화가 휴지통으로 이동되었습니다</string>
     <string name="chat_forwarded">메시지가 전송되었습니다</string>
     <string name="chat_blocked_send">이 번호는 차단되었습니다. 보내려면 차단 해제하시겠습니까?</string>
@@ -105,7 +98,6 @@
     <string name="chat_copy_link">링크 복사</string>
     <string name="chat_link_caution">주의: 외부 링크</string>
     <string name="chat_link_warning">메시지의 링크는 개인 정보를 빼내거나 악성 소프트웨어를 설치하는 가짜 웹사이트로 연결될 수 있습니다.</string>
-    <string name="chat_link_no_dont_show">이 경고를 다시 표시하지 않음</string>
     <string name="chat_link_label">링크</string>
     <string name="chat_messages_label">메시지</string>
 
@@ -113,7 +105,6 @@
     <string name="chat_close">닫기</string>
     <string name="chat_open">열기</string>
     <string name="chat_next">다음</string>
-    <string name="chat_ok">확인</string>
     <string name="chat_cancel">취소</string>
     <string name="chat_delete">삭제</string>
     <string name="chat_details_title">대화 세부 정보</string>
@@ -139,7 +130,6 @@
         <item quantity="one">%1$d초 후에 보내는 중...</item>
         <item quantity="other">%1$d초 후에 보내는 중...</item>
     </plurals>
-    <string name="chat_alphanumeric_error">%s와 같은 영숫자 발신자에게 메시지를 보낼 수 없습니다. 전화번호만 지원됩니다.</string>
     <string name="chat_alphanumeric_notice">%s(으)로는 회신을 받을 수 없습니다. 전화번호만 지원됩니다.</string>
     <string name="chat_unlock_dialog">잠금 해제</string>
     <string name="chat_lock_dialog">잠금</string>
@@ -149,7 +139,6 @@
         <item quantity="other">%1$d개의 메시지가 삭제되었습니다</item>
     </plurals>
     <string name="chat_trash">휴지통으로 이동</string>
-    <string name="status_not_sent">전송되지 않음</string>
     <string name="chat_search_result">검색 결과</string>
     <string name="chat_search">검색</string>
     <string name="chat_search_hint">채팅에서 검색</string>

@@ -12,18 +12,13 @@
     <string name="lock_off">Le verrouillage de l\'application est désactivé</string>
     <string name="lock_setup_needed">Configurez d\'abord un verrouillage d\'écran (empreinte digitale, visage ou PIN) sur votre appareil</string>
     <string name="lock_turn_on">Configurer le verrouillage d\'écran</string>
-    <string name="lock_turn_on_hint">Configurez-en un pour réactiver le verrouillage de l\'application.</string>
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Définir comme application SMS par défaut ?</string>
     <string name="default_sms_message">Pour envoyer et recevoir des messages, Messages doit être votre application SMS par défaut.</string>
     <string name="default_sms_set">Définir par défaut</string>
-    <string name="default_sms_not_now">Pas maintenant</string>
     <!-- Notifications -->
     <string name="notifications_disabled">Notifications désactivées — vous ne serez pas alerté des nouveaux messages</string>
     <string name="messages_footer">Messages 1.0 - SMS hors ligne</string>
-    <string name="settings_light_mode">Clair</string>
-    <string name="settings_dark_mode">Sombre</string>
-    <string name="system_default">Par défaut système</string>
     <string name="settings_backup_restored">Sauvegarde restaurée. Redémarrez l\'application pour appliquer.</string>
     <string name="settings_saving">Enregistrement...</string>
     <string name="settings_backup_saving">Sauvegarde protégée par PIN dans Documents/Messages</string>

@@ -24,30 +24,19 @@ private fun variableFont(resId: Int): FontFamily = FontFamily(
  * proprietary and cannot be redistributed. All are variable fonts in res/font.
  */
 val DmSansFontFamily: FontFamily = variableFont(R.font.dm_sans)
-val InterFontFamily: FontFamily = variableFont(R.font.inter)
 val FigtreeFontFamily: FontFamily = variableFont(R.font.figtree)
-val PoppinsFontFamily: FontFamily = FontFamily(
-    Font(R.font.poppins_regular, FontWeight.Normal),
-    Font(R.font.poppins_medium, FontWeight.Medium),
-    Font(R.font.poppins_semibold, FontWeight.SemiBold),
-    Font(R.font.poppins_bold, FontWeight.Bold)
-)
 
 object AppFonts {
     /** Selectable fonts, in picker order (default first). */
     val options: List<String> = listOf(
         SettingsStore.FONT_SYSTEM,
         SettingsStore.FONT_DM_SANS,
-        SettingsStore.FONT_INTER,
-        SettingsStore.FONT_FIGTREE,
-        SettingsStore.FONT_POPPINS
+        SettingsStore.FONT_FIGTREE
     )
 
     fun familyFor(key: String): FontFamily = when (key) {
         SettingsStore.FONT_DM_SANS -> DmSansFontFamily
-        SettingsStore.FONT_INTER -> InterFontFamily
         SettingsStore.FONT_FIGTREE -> FigtreeFontFamily
-        SettingsStore.FONT_POPPINS -> PoppinsFontFamily
         else -> FontFamily.Default
     }
 }

@@ -5,7 +5,6 @@
     <string name="common_continue">Continue</string>
     <string name="common_ok">OK</string>
     <string name="common_delete">Delete</string>
-    <string name="common_open">Open</string>
     <string name="common_close">Close</string>
     <string name="common_done">Done</string>
     <string name="common_next">Next</string>
@@ -14,7 +13,6 @@
     <string name="time_now">Now</string>
     <string name="time_today">Today</string>
     <string name="time_minutes">%s min</string>
-    <string name="time_format_hour">h:mm a</string>
     <string name="time_format_date">MMM d</string>
     <string name="time_format_divider">EEE, MMM d</string>
 
@@ -31,7 +29,6 @@
     <string name="access_start_chat">Start chat</string>
     <string name="access_loading_messages">Loading messages</string>
     <string name="access_photo">Photo</string>
-    <string name="access_voice">Voice message</string>
     <string name="access_voice_play">Play voice message</string>
     <string name="access_voice_pause">Pause voice message</string>
     <string name="access_video">Video</string>
@@ -43,7 +40,6 @@
     <string name="icon_back">Back</string>
     <string name="icon_cancel_selection">Cancel selection</string>
     <string name="icon_copy">Copy</string>
-    <string name="icon_delete">Delete</string>
     <string name="icon_more_options">More options</string>
     <string name="icon_call">Call</string>
     <string name="icon_attach">Attach</string>
@@ -56,7 +52,6 @@
     <string name="icon_cancel">Cancel</string>
     <!-- Message statuses -->
     <string name="status_delivered">Delivered</string>
-    <string name="status_sending">Sending…</string>
     <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">Unarchive</string>
@@ -74,7 +69,6 @@
     <string name="access_mark_unread">Mark as unread</string>
     <string name="action_contact">Contact</string>
     <string name="action_info">Info</string>
-    <string name="common_add">Add</string>
     <plurals name="contact_people_selected">
         <item quantity="one">%1$d selected</item>
         <item quantity="other">%1$d selected</item>
@@ -88,6 +82,5 @@
     <string name="contact_group_photo">Group photo</string>
     <string name="contact_group_name">Group name</string>
     <string name="contact_create_group">Create group</string>
-    <string name="contact_group_name_optional">Optional - we\'ll name it for you</string>
     <string name="action_add">Add</string>
 </resources>

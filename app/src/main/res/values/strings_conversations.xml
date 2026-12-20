@@ -21,7 +21,6 @@
     <string name="contact_mobile">Mobile %s</string>
     <string name="new_chat_to">To:</string>
     <string name="new_chat_hint">Type name or phone number</string>
-    <string name="new_chat_only_phone">Only phone numbers can be messaged</string>
     <string name="new_chat_send_to">Send to %s</string>
     <string name="text_placeholder">Message</string>
     <string name="conversations_archived">Archived</string>
@@ -41,8 +40,6 @@
     <string name="conversations_allow_sms_access">Allow SMS access</string>
     <string name="conversations_sms_permission">Messages needs permission to read your SMS so your conversations appear here.</string>
 
-    <string name="convo_close_search">Close search</string>
-    <string name="convo_back_to_inbox">Back to inbox</string>
     <string name="spam_empty">Empty</string>
     <plurals name="spam_empty_confirm">
         <item quantity="one">This removes %1$d item from this tab. This cannot be undone.</item>

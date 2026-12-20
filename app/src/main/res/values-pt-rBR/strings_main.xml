@@ -13,21 +13,16 @@
     <string name="lock_off">Bloqueio do app está desativado</string>
     <string name="lock_setup_needed">Primeiro, configure um bloqueio de tela (impressão digital, rosto ou PIN) no seu dispositivo</string>
     <string name="lock_turn_on">Configurar bloqueio de tela</string>
-    <string name="lock_turn_on_hint">Configure um para reativar o Bloqueio do app.</string>
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Definir como app SMS padrão?</string>
     <string name="default_sms_message">Para enviar e receber mensagens, Messages precisa ser seu app SMS padrão.</string>
     <string name="default_sms_set">Definir padrão</string>
-    <string name="default_sms_not_now">Agora não</string>
 
     <!-- Notifications -->
     <string name="notifications_disabled">Notificações desativadas — você não será alertado sobre novas mensagens</string>
 
     <string name="messages_footer">Messages 1.0 - SMS offline</string>
-    <string name="settings_light_mode">Claro</string>
-    <string name="settings_dark_mode">Escuro</string>
-    <string name="system_default">Padrão do sistema</string>
     <string name="settings_backup_restored">Backup restaurado. Reinicie o app para aplicar.</string>
     <string name="settings_saving">Salvando...</string>
     <string name="settings_backup_saving">Salvamento protegido por PIN em Documentos/Messages</string>

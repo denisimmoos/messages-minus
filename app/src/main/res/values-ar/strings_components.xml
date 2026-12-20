@@ -5,7 +5,6 @@
     <string name="common_continue">متابعة</string>
     <string name="common_ok">موافق</string>
     <string name="common_delete">حذف</string>
-    <string name="common_open">فتح</string>
     <string name="common_close">إغلاق</string>
     <string name="common_done">تم</string>
     <string name="common_next">التالي</string>
@@ -13,7 +12,6 @@
     <string name="time_now">الآن</string>
     <string name="time_today">اليوم</string>
     <string name="time_minutes">%s دقيقة</string>
-    <string name="time_format_hour">h:mm a</string>
     <string name="time_format_date">MMM d</string>
     <string name="time_format_divider">EEE, MMM d</string>
     <!-- Contacts -->
@@ -28,7 +26,6 @@
     <string name="access_start_chat">بدء محادثة</string>
     <string name="access_loading_messages">جارٍ تحميل الرسائل</string>
     <string name="access_photo">صورة</string>
-    <string name="access_voice">رسالة صوتية</string>
     <string name="access_voice_play">تشغيل الرسالة الصوتية</string>
     <string name="access_voice_pause">إيقاف مؤقت للرسالة الصوتية</string>
     <string name="access_video">فيديو</string>
@@ -40,7 +37,6 @@
     <string name="icon_back">رجوع</string>
     <string name="icon_cancel_selection">إلغاء التحديد</string>
     <string name="icon_copy">نسخ</string>
-    <string name="icon_delete">حذف</string>
     <string name="icon_more_options">المزيد من الخيارات</string>
     <string name="icon_call">اتصال</string>
     <string name="icon_attach">إرفاق</string>
@@ -53,7 +49,6 @@
     <string name="icon_cancel">إلغاء</string>
     <!-- Message statuses -->
     <string name="status_delivered">تم التسليم</string>
-    <string name="status_sending">جارٍ الإرسال...</string>
     <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">إلغاء الأرشفة</string>
@@ -71,7 +66,6 @@
     <string name="access_mark_unread">تعليم كغير مقروء</string>
     <string name="action_contact">جههة الاتصال</string>
     <string name="action_info">معلومات</string>
-    <string name="common_add">إضافة</string>
     <plurals name="contact_people_selected">
         <item quantity="zero">تم تحديد %1$d</item>
         <item quantity="one">تم تحديد %1$d</item>
@@ -93,6 +87,5 @@
     <string name="contact_group_photo">صورة المجموعة</string>
     <string name="contact_group_name">اسم المجموعة</string>
     <string name="contact_create_group">إنشاء مجموعة</string>
-    <string name="contact_group_name_optional">اختياري - سنقوم بتسميته</string>
     <string name="action_add">إضافة</string>
 </resources>

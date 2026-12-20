@@ -2,8 +2,6 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">Archivar</string>
-    <string name="chat_block">Bloquear</string>
-    <string name="chat_block_report">Bloquear y reportar spam</string>
     <string name="chat_unblock">Desbloquear</string>
     <string name="chat_moved_to_spam">Movido a spam y bloqueado</string>
     <string name="chat_block_number">Bloquear número</string>
@@ -17,8 +15,6 @@
     <string name="chat_select_date">Seleccionar fecha</string>
     <string name="chat_select_time">Seleccionar hora</string>
     <string name="chat_media_location">Ubicación</string>
-    <string name="location_use_mine">Usar mi ubicación</string>
-    <string name="location_hint">Pega un enlace de ubicación o escribe un lugar</string>
     <string name="location_precision_warning">Cualquier destinatario puede ver esta ubicación con la precisión mostrada.</string>
     <string name="location_reload">Obtener una ubicación nueva</string>
     <string name="location_locating">Obteniendo ubicación…</string>
@@ -41,7 +37,6 @@
     <string name="chat_location_body">Se enviará a este chat un enlace de Google Maps con tu ubicación actual.</string>
     <string name="chat_location_send">Enviar</string>
     <string name="chat_location_unavailable">No se pudo obtener tu ubicación. Inténtalo de nuevo en un momento.</string>
-    <string name="chat_location_permission">Se necesita permiso de ubicación para compartir dónde estás.</string>
     <string name="chat_contact_unavailable">Ese contacto no tiene ningún número para enviar.</string>
     <string name="chat_camera_unavailable">No hay ninguna app de cámara en este dispositivo para hacer una foto.</string>
     <string name="db_newer_title">Esta versión es anterior a tus mensajes</string>
@@ -76,9 +71,7 @@
     <string name="chat_voice_cancel_recording">Cancelar grabación</string>
 
     <!-- Status messages -->
-    <string name="chat_cant_send">No se puede enviar el mensaje</string>
     <string name="chat_archived">Conversación archivada</string>
-    <string name="chat_deleted">Conversación eliminada</string>
     <string name="chat_moved_to_trash">Conversación movida a la papelera</string>
     <string name="chat_forwarded">Mensaje reenviado</string>
     <string name="chat_blocked_send">Este número está bloqueado. ¿Desbloquear para enviar?</string>
@@ -105,7 +98,6 @@
     <string name="chat_copy_link">Copiar enlace</string>
     <string name="chat_link_caution">Precaución: enlace externo</string>
     <string name="chat_link_warning">Los enlaces en los mensajes pueden llevar a sitios web falsos que roban tus datos personales o instalan malware.</string>
-    <string name="chat_link_no_dont_show">No mostrar este aviso nuevamente</string>
     <string name="chat_link_label">enlace</string>
     <string name="chat_messages_label">mensajes</string>
 
@@ -113,7 +105,6 @@
     <string name="chat_close">Cerrar</string>
     <string name="chat_open">Abrir</string>
     <string name="chat_next">Siguiente</string>
-    <string name="chat_ok">Aceptar</string>
     <string name="chat_cancel">Cancelar</string>
     <string name="chat_delete">Eliminar</string>
     <string name="chat_details_title">Detalles de la conversación</string>
@@ -139,7 +130,6 @@
         <item quantity="one">Enviando en %1$d segundo...</item>
         <item quantity="other">Enviando en %1$d segundos...</item>
     </plurals>
-    <string name="chat_alphanumeric_error">No puedes enviar mensajes a remitentes alfanuméricos como %s. Solo se admiten números de teléfono.</string>
     <string name="chat_alphanumeric_notice">%s no puede recibir respuestas. Solo se admiten números de teléfono.</string>
     <string name="chat_unlock_dialog">Desbloquear</string>
     <string name="chat_lock_dialog">Bloquear</string>
@@ -149,7 +139,6 @@
         <item quantity="other">%1$d mensajes eliminados</item>
     </plurals>
     <string name="chat_trash">Mover a la papelera</string>
-    <string name="status_not_sent">No enviado</string>
     <string name="chat_search_result">Resultado de búsqueda</string>
     <string name="chat_search">Buscar</string>
     <string name="chat_search_hint">Buscar en el chat</string>

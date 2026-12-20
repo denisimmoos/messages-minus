@@ -18,9 +18,7 @@
     <string name="settings_mms_enabled_summary">写真、音声メッセージ、連絡先は MMS で送信されます</string>
     <string name="settings_choose_font">フォントを選択</string>
     <string name="font_dm_sans">DM Sans</string>
-    <string name="font_inter">Inter</string>
     <string name="font_figtree">Figtree</string>
-    <string name="font_poppins">Poppins</string>
     <string name="font_system">システム標準</string>
     <string name="keywords_title">ブロックしたキーワード</string>
     <string name="keywords_hint">これらの語を含むメッセージはゴミ箱に移動されます。受信トレイに表示されず、通知音も鳴りません。</string>
@@ -35,7 +33,6 @@
     </plurals>
     <string name="diagnostics_title">診断</string>
     <string name="diagnostics_subtitle">トラブルシューティングのための端末とアプリの診断情報</string>
-    <string name="diagnostics_save">保存</string>
     <string name="diagnostics_copy">コピー</string>
     <string name="diagnostics_close">閉じる</string>
     <string name="diagnostics_clip_label">Messages の診断情報</string>

@@ -15,7 +15,6 @@
     <string name="accessibility_title">无障碍</string>
     <!-- Text -->
     <string name="a11y_font_size_title">字体大小</string>
-    <string name="a11y_font_size_desc">在系统字号的基础上缩放应用内文字</string>
     <string name="a11y_choose_font_size">选择字体大小</string>
     <string name="a11y_font_85">小 (85%)</string>
     <string name="a11y_font_100">默认 (100%)</string>

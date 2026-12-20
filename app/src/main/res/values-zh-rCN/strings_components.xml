@@ -5,7 +5,6 @@
     <string name="common_continue">继续</string>
     <string name="common_ok">确定</string>
     <string name="common_delete">删除</string>
-    <string name="common_open">打开</string>
     <string name="common_close">关闭</string>
     <string name="common_done">完成</string>
     <string name="common_next">下一步</string>
@@ -13,7 +12,6 @@
     <string name="time_now">现在</string>
     <string name="time_today">今天</string>
     <string name="time_minutes">%s 分钟</string>
-    <string name="time_format_hour">h:mm a</string>
     <string name="time_format_date">MMM d</string>
     <string name="time_format_divider">EEE, MMM d</string>
     <!-- Contacts -->
@@ -28,7 +26,6 @@
     <string name="access_start_chat">开始对话</string>
     <string name="access_loading_messages">正在加载消息</string>
     <string name="access_photo">照片</string>
-    <string name="access_voice">语音消息</string>
     <string name="access_voice_play">播放语音消息</string>
     <string name="access_voice_pause">暂停语音消息</string>
     <string name="access_video">视频</string>
@@ -40,7 +37,6 @@
     <string name="icon_back">返回</string>
     <string name="icon_cancel_selection">取消选择</string>
     <string name="icon_copy">复制</string>
-    <string name="icon_delete">删除</string>
     <string name="icon_more_options">更多选项</string>
     <string name="icon_call">拨打电话</string>
     <string name="icon_attach">附加</string>
@@ -53,7 +49,6 @@
     <string name="icon_cancel">取消</string>
     <!-- Message statuses -->
     <string name="status_delivered">已送达</string>
-    <string name="status_sending">发送中…</string>
     <string name="status_sms">短信</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">取消归档</string>
@@ -71,7 +66,6 @@
     <string name="access_mark_unread">标记为未读</string>
     <string name="action_contact">联系人</string>
     <string name="action_info">信息</string>
-    <string name="common_add">添加</string>
     <plurals name="contact_people_selected">
         <item quantity="one">已选择 %1$d 个</item>
         <item quantity="other">已选择 %1$d 个</item>
@@ -85,6 +79,5 @@
     <string name="contact_group_photo">群组照片</string>
     <string name="contact_group_name">群组名称</string>
     <string name="contact_create_group">创建群组</string>
-    <string name="contact_group_name_optional">可选 - 我们会自动命名</string>
     <string name="action_add">添加</string>
 </resources>

@@ -21,7 +21,6 @@
     <string name="contact_mobile">モバイル %s</string>
     <string name="new_chat_to">宛先:</string>
     <string name="new_chat_hint">名前または電話番号を入力</string>
-    <string name="new_chat_only_phone">メッセージを送信できるのは電話番号のみです</string>
     <string name="new_chat_send_to">%s に送信</string>
     <string name="text_placeholder">テキストメッセージ</string>
     <string name="conversations_archived">アーカイブ</string>
@@ -41,8 +40,6 @@
     <string name="conversations_allow_sms_access">SMSアクセスを許可</string>
     <string name="conversations_sms_permission">メッセージにはSMSを読み取る権限が必要です。これにより会話がここに表示されます。</string>
 
-    <string name="convo_close_search">検索を閉じる</string>
-    <string name="convo_back_to_inbox">受信トレイに戻る</string>
     <string name="spam_empty">空にする</string>
     <plurals name="spam_empty_confirm">
         <item quantity="one">このタブのすべての %1$d 項目が削除されます。元に戻せません。</item>

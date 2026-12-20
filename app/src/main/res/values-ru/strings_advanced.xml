@@ -18,9 +18,7 @@
     <string name="settings_mms_enabled_summary">Фото, голосовые сообщения и контакты отправляются через MMS</string>
     <string name="settings_choose_font">Выберите шрифт</string>
     <string name="font_dm_sans">DM Sans</string>
-    <string name="font_inter">Inter</string>
     <string name="font_figtree">Figtree</string>
-    <string name="font_poppins">Poppins</string>
     <string name="font_system">Системный шрифт</string>
     <string name="keywords_title">Заблокированные ключевые слова</string>
     <string name="keywords_hint">Сообщения, содержащие любое из этих слов, перемещаются в корзину: они не отображаются во входящих и не воспроизводят звук уведомления.</string>
@@ -37,7 +35,6 @@
     </plurals>
     <string name="diagnostics_title">Диагностика</string>
     <string name="diagnostics_subtitle">Диагностика устройства и приложения для устранения неполадок</string>
-    <string name="diagnostics_save">Сохранить</string>
     <string name="diagnostics_copy">Копировать</string>
     <string name="diagnostics_close">Закрыть</string>
     <string name="diagnostics_clip_label">Диагностика Messages</string>

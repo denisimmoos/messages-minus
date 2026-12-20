@@ -13,21 +13,16 @@
     <string name="lock_off">앱 잠금이 꺼져 있습니다</string>
     <string name="lock_setup_needed">먼저 기기에서 화면 잠금(지문, 얼굴 또는 PIN)을 설정하세요</string>
     <string name="lock_turn_on">화면 잠금 설정</string>
-    <string name="lock_turn_on_hint">앱 잠금을 다시 켜려면 하나 설정하세요.</string>
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">기본 SMS 앱으로 설정하시겠습니까?</string>
     <string name="default_sms_message">메시지를 보내고 받으려면 Messages가 기본 SMS 앱이어야 합니다.</string>
     <string name="default_sms_set">기본값 설정</string>
-    <string name="default_sms_not_now">나중에</string>
 
     <!-- Notifications -->
     <string name="notifications_disabled">알림이 비활성화되었습니다 - 새 메시지에 대해 알림이 표시되지 않습니다</string>
 
     <string name="messages_footer">Messages 1.0 - 오프라인 SMS</string>
-    <string name="settings_light_mode">밝게</string>
-    <string name="settings_dark_mode">어둡게</string>
-    <string name="system_default">시스템 기본값</string>
     <string name="settings_backup_restored">백업이 복원되었습니다. 적용하려면 앱을 다시 시작하세요.</string>
     <string name="settings_saving">저장 중...</string>
     <string name="settings_backup_saving">PIN으로 보호되어 Documents/Messages에 저장됨</string>

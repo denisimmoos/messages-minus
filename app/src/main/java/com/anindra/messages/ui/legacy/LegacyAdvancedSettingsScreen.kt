@@ -536,9 +536,7 @@ fun AdvancedSettingsScreen(
 @Composable
 private fun fontLabel(key: String): String = when (key) {
     SettingsStore.FONT_DM_SANS -> stringResource(R.string.font_dm_sans)
-    SettingsStore.FONT_INTER -> stringResource(R.string.font_inter)
     SettingsStore.FONT_FIGTREE -> stringResource(R.string.font_figtree)
-    SettingsStore.FONT_POPPINS -> stringResource(R.string.font_poppins)
     else -> stringResource(R.string.font_system)
 }
 

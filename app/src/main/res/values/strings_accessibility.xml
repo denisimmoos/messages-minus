@@ -17,7 +17,6 @@
 
     <!-- Text -->
     <string name="a11y_font_size_title">Font size</string>
-    <string name="a11y_font_size_desc">Scale text across the app on top of the system size</string>
     <string name="a11y_choose_font_size">Choose font size</string>
     <string name="a11y_font_85">Small (85%)</string>
     <string name="a11y_font_100">Default (100%)</string>

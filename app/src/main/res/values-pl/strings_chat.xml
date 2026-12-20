@@ -2,8 +2,6 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">Archiwum</string>
-    <string name="chat_block">Blokuj</string>
-    <string name="chat_block_report">Blokuj i zgłoś jako spam</string>
     <string name="chat_unblock">Odblokuj</string>
     <string name="chat_moved_to_spam">Przeniesiono do spamu i zablokowano</string>
     <string name="chat_block_number">Zablokuj numer</string>
@@ -17,8 +15,6 @@
     <string name="chat_select_date">Wybierz datę</string>
     <string name="chat_select_time">Wybierz czas</string>
     <string name="chat_media_location">Lokalizacja</string>
-    <string name="location_use_mine">Użyj mojej lokalizacji</string>
-    <string name="location_hint">Wklej link do lokalizacji lub wpisz miejsce</string>
     <string name="location_precision_warning">Każdy odbiorca zobaczy tę lokalizację z pokazaną dokładnością.</string>
     <string name="location_reload">Pobierz nową lokalizację</string>
     <string name="location_locating">Ustalanie lokalizacji…</string>
@@ -41,7 +37,6 @@
     <string name="chat_location_body">Link do Map Google z Twoją obecną lokalizacją zostanie wysłany na ten czat.</string>
     <string name="chat_location_send">Wyślij</string>
     <string name="chat_location_unavailable">Nie udało się ustalić lokalizacji. Spróbuj ponownie za chwilę.</string>
-    <string name="chat_location_permission">Aby udostępnić lokalizację, potrzebne jest pozwolenie na dostęp do niej.</string>
     <string name="chat_contact_unavailable">Ten kontakt nie ma numeru, na który można wysłać.</string>
     <string name="chat_camera_unavailable">Na tym urządzeniu nie ma aplikacji aparatu do zrobienia zdjęcia.</string>
     <string name="db_newer_title">Ta wersja jest starsza niż Twoje wiadomości</string>
@@ -76,9 +71,7 @@
     <string name="chat_voice_cancel_recording">Anuluj nagrywanie</string>
 
     <!-- Status messages -->
-    <string name="chat_cant_send">Nie można wysłać wiadomości</string>
     <string name="chat_archived">Rozmowa zarchiwizowana</string>
-    <string name="chat_deleted">Rozmowa usunięta</string>
     <string name="chat_moved_to_trash">Rozmowa przeniesiona do kosza</string>
     <string name="chat_forwarded">Wiadomość przekazana</string>
     <string name="chat_blocked_send">Ten numer jest zablokowany. Odblokować, aby wysłać?</string>
@@ -105,7 +98,6 @@
     <string name="chat_copy_link">Kopiuj link</string>
     <string name="chat_link_caution">Uwaga: link zewnętrzny</string>
     <string name="chat_link_warning">Linki w wiadomościach mogą prowadzić do fałszywych stron internetowych, które kradną Twoje dane osobowe lub instalują złośliwe oprogramowanie.</string>
-    <string name="chat_link_no_dont_show">Nie pokazuj ponownie tego ostrzeżenia</string>
     <string name="chat_link_label">link</string>
     <string name="chat_messages_label">wiadomości</string>
 
@@ -113,7 +105,6 @@
     <string name="chat_close">Zamknij</string>
     <string name="chat_open">Otwórz</string>
     <string name="chat_next">Dalej</string>
-    <string name="chat_ok">OK</string>
     <string name="chat_cancel">Anuluj</string>
     <string name="chat_delete">Usuń</string>
     <string name="chat_details_title">Szczegóły rozmowy</string>
@@ -141,7 +132,6 @@
         <item quantity="many">Wysyłanie za %1$d sekund…</item>
         <item quantity="other">Wysyłanie za %1$d sekund…</item>
     </plurals>
-    <string name="chat_alphanumeric_error">Nie można wysyłać wiadomości do nadawców alfanumerycznych, takich jak %s. Obsługiwane są tylko numery telefonów.</string>
     <string name="chat_alphanumeric_notice">%s nie może odbierać odpowiedzi. Obsługiwane są tylko numery telefonów.</string>
     <string name="chat_unlock_dialog">Odblokuj</string>
     <string name="chat_lock_dialog">Zablokuj</string>
@@ -153,7 +143,6 @@
         <item quantity="other">%1$d wiadomości usunięto</item>
     </plurals>
     <string name="chat_trash">Przenieś do kosza</string>
-    <string name="status_not_sent">Nie wysłano</string>
     <string name="chat_search_result">Wynik wyszukiwania</string>
     <string name="chat_search">Szukaj</string>
     <string name="chat_search_hint">Szukaj w czacie</string>

@@ -121,9 +121,9 @@ class SettingsStore(context: Context) {
             if (freshInstall && storedFont == null) FONT_DM_SANS else null
 
         const val FONT_DM_SANS = "dm_sans"
-        const val FONT_INTER = "inter"
         const val FONT_FIGTREE = "figtree"
-        const val FONT_POPPINS = "poppins"
+        /** Fonts no longer bundled; a stored choice of one reads as System. */
+        val RETIRED_FONTS = setOf("inter", "poppins")
         const val KEY_BLOCKED_KEYWORDS = "blocked_keywords"
         const val KEY_KEYWORD_ALLOWED_SENDERS = "keyword_allowed_senders"
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
@@ -586,7 +586,8 @@ class SettingsStore(context: Context) {
         }
 
     var fontFamily: String
-        get() = prefs.getString(KEY_FONT_FAMILY, FONT_SYSTEM) ?: FONT_SYSTEM
+        get() = (prefs.getString(KEY_FONT_FAMILY, FONT_SYSTEM) ?: FONT_SYSTEM)
+            .takeUnless { it in RETIRED_FONTS } ?: FONT_SYSTEM
         set(v) { prefs.edit().putString(KEY_FONT_FAMILY, v).apply(); _revision.value++ }
 
     var blockedKeywords: Set<String>

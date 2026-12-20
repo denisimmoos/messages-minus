@@ -5,7 +5,6 @@
     <string name="common_continue">Continuar</string>
     <string name="common_ok">OK</string>
     <string name="common_delete">Excluir</string>
-    <string name="common_open">Abrir</string>
     <string name="common_close">Fechar</string>
     <string name="common_done">Concluir</string>
     <string name="common_next">Próximo</string>
@@ -13,7 +12,6 @@
     <string name="time_now">Agora</string>
     <string name="time_today">Hoje</string>
     <string name="time_minutes">%s min</string>
-    <string name="time_format_hour">h:mm a</string>
     <string name="time_format_date">d de MMM</string>
     <string name="time_format_divider">EEE, d de MMM</string>
     <!-- Contacts -->
@@ -28,7 +26,6 @@
     <string name="access_start_chat">Iniciar conversa</string>
     <string name="access_loading_messages">Carregando mensagens</string>
     <string name="access_photo">Foto</string>
-    <string name="access_voice">Mensagem de voz</string>
     <string name="access_voice_play">Reproduzir mensagem de voz</string>
     <string name="access_voice_pause">Pausar mensagem de voz</string>
     <string name="access_video">Vídeo</string>
@@ -40,7 +37,6 @@
     <string name="icon_back">Voltar</string>
     <string name="icon_cancel_selection">Cancelar seleção</string>
     <string name="icon_copy">Copiar</string>
-    <string name="icon_delete">Excluir</string>
     <string name="icon_more_options">Mais opções</string>
     <string name="icon_call">Ligar</string>
     <string name="icon_attach">Anexar</string>
@@ -53,7 +49,6 @@
     <string name="icon_cancel">Cancelar</string>
     <!-- Message statuses -->
     <string name="status_delivered">Entregue</string>
-    <string name="status_sending">Enviando…</string>
     <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">Desarquivar</string>
@@ -71,7 +66,6 @@
     <string name="access_mark_unread">Marcar como não lido</string>
     <string name="action_contact">Contato</string>
     <string name="action_info">Informações</string>
-    <string name="common_add">Adicionar</string>
     <plurals name="contact_people_selected">
         <item quantity="one">%1$d selecionado(s)</item>
         <item quantity="other">%1$d selecionado(s)</item>
@@ -85,6 +79,5 @@
     <string name="contact_group_photo">Foto do grupo</string>
     <string name="contact_group_name">Nome do grupo</string>
     <string name="contact_create_group">Criar grupo</string>
-    <string name="contact_group_name_optional">Opcional - vamos nomeá-la</string>
     <string name="action_add">Adicionar</string>
 </resources>

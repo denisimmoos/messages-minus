@@ -12,19 +12,14 @@
     <string name="lock_off">应用锁定已关闭</string>
     <string name="lock_setup_needed">请先在设备上设置屏幕锁定（指纹、人脸或密码）</string>
     <string name="lock_turn_on">设置屏幕锁定</string>
-    <string name="lock_turn_on_hint">设置后可重新开启应用锁定。</string>
 
     <string name="default_sms_title">设为默认消息应用？</string>
     <string name="default_sms_message">要发送和接收消息，消息需要设为您的默认 SMS 应用。</string>
     <string name="default_sms_set">设为默认</string>
-    <string name="default_sms_not_now">现在不</string>
 
     <string name="notifications_disabled">已禁用通知 — 您将不会收到新消息通知</string>
 
     <string name="messages_footer">消息 1.0 — 离线 SMS</string>
-    <string name="settings_light_mode">浅色</string>
-    <string name="settings_dark_mode">深色</string>
-    <string name="system_default">系统默认</string>
     <string name="settings_backup_restored">已还原备份。重新启动应用以套用。</string>
     <string name="settings_saving">正在保存…</string>
     <string name="settings_backup_saving">PIN 保护保存至 文档/消息</string>

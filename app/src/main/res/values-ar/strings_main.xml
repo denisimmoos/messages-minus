@@ -13,21 +13,16 @@
     <string name="lock_off">قفل التطبيق غير مفعّل</string>
     <string name="lock_setup_needed">أنشئ أولاً قفل شاشة (بصمة وجه، بصمة إصبع، أو رقم سري) على جهازك</string>
     <string name="lock_turn_on">إعداد قفل الشاشة</string>
-    <string name="lock_turn_on_hint">أنشئ قفل شاشة لإعادة تفعيل قفل التطبيق.</string>
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">تعيين كتطبيق رسائل SMS الافتراضي؟</string>
     <string name="default_sms_message">لإرسال الرسائل واستلامها، يجب أن يكون الرسائل هو تطبيق SMS الافتراضي لديك.</string>
     <string name="default_sms_set">تعيين الافتراضي</string>
-    <string name="default_sms_not_now">ليس الآن</string>
 
     <!-- Notifications -->
     <string name="notifications_disabled">الإشعارات معطّلة - لن تتلقّى تنبيّهات بالرسائل الجديدة</string>
 
     <string name="messages_footer">الرسائل 1.0 - رسائل SMS بدون إنترنت</string>
-    <string name="settings_light_mode">فاتح</string>
-    <string name="settings_dark_mode">داكن</string>
-    <string name="system_default">تفضيلات النظام</string>
     <string name="settings_backup_restored">تم استعادة النسخة الاحتياطية. أعد تشغيل التطبيق للتطبيق.</string>
     <string name="settings_saving">جارٍ الحفظ...</string>
     <string name="settings_backup_saving">حماية بالحفظ فيDocuments/الرسائل</string>

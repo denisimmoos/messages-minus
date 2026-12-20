@@ -15,7 +15,6 @@
     <string name="accessibility_title">Barrierefreiheit</string>
     <!-- Text -->
     <string name="a11y_font_size_title">Schriftgröße</string>
-    <string name="a11y_font_size_desc">Text in der App zusätzlich zur Systemgröße skalieren</string>
     <string name="a11y_choose_font_size">Schriftgröße wählen</string>
     <string name="a11y_font_85">Klein (85 %)</string>
     <string name="a11y_font_100">Standard (100 %)</string>

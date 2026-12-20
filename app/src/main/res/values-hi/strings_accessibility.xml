@@ -15,7 +15,6 @@
     <string name="accessibility_title">सुगम्यता</string>
     <!-- Text -->
     <string name="a11y_font_size_title">फ़ॉन्ट आकार</string>
-    <string name="a11y_font_size_desc">सिस्टम आकार के अतिरिक्त ऐप में टेक्स्ट का आकार बदलें</string>
     <string name="a11y_choose_font_size">फ़ॉन्ट आकार चुनें</string>
     <string name="a11y_font_85">छोटा (85%)</string>
     <string name="a11y_font_100">डिफ़ॉल्ट (100%)</string>

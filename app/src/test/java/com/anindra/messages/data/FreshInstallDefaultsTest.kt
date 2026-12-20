@@ -44,9 +44,7 @@ class FreshInstallDefaultsTest {
         listOf(
             SettingsStore.FONT_SYSTEM,
             SettingsStore.FONT_DM_SANS,
-            SettingsStore.FONT_INTER,
-            SettingsStore.FONT_FIGTREE,
-            SettingsStore.FONT_POPPINS
+            SettingsStore.FONT_FIGTREE
         ).forEach { stored ->
             assertNull(
                 "an explicit '$stored' choice must survive a fresh-install seed",
@@ -81,6 +79,10 @@ class FreshInstallDefaultsTest {
             "unseeded reads must keep the old fallback; the seed is what moves a new user",
             store.contains("prefs.getString(KEY_FONT_FAMILY, FONT_SYSTEM)")
         )
+        assertTrue(
+            "a stored Inter or Poppins choice must read as System once they are no longer bundled",
+            store.contains(".takeUnless { it in RETIRED_FONTS } ?: FONT_SYSTEM")
+        )
     }
 
     @Test
@@ -88,12 +90,10 @@ class FreshInstallDefaultsTest {
         listOf(
             SettingsStore.FONT_SYSTEM,
             SettingsStore.FONT_DM_SANS,
-            SettingsStore.FONT_INTER,
-            SettingsStore.FONT_FIGTREE,
-            SettingsStore.FONT_POPPINS
+            SettingsStore.FONT_FIGTREE
         ).forEach { key ->
             assertTrue("font option '$key' must stay selectable", key.isNotEmpty())
         }
-        assertEquals(5, AppFonts.options.size)
+        assertEquals(3, AppFonts.options.size)
     }
 }

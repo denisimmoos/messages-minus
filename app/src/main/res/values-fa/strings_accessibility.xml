@@ -15,7 +15,6 @@
     <string name="accessibility_title">دسترس‌پذیری</string>
     <!-- Text -->
     <string name="a11y_font_size_title">اندازه فونت</string>
-    <string name="a11y_font_size_desc">مقیاس متن در کل برنامه، علاوه بر اندازه سیستمی</string>
     <string name="a11y_choose_font_size">انتخاب اندازه فونت</string>
     <string name="a11y_font_85">کوچک (85%)</string>
     <string name="a11y_font_100">پیش‌فرض (100%)</string>

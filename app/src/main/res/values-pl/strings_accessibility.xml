@@ -17,7 +17,6 @@
     <string name="accessibility_title">Ułatwienia dostępu</string>
     <!-- Text -->
     <string name="a11y_font_size_title">Rozmiar czcionki</string>
-    <string name="a11y_font_size_desc">Skaluj tekst w aplikacji niezależnie od rozmiaru systemowego</string>
     <string name="a11y_choose_font_size">Wybierz rozmiar czcionki</string>
     <string name="a11y_font_85">Mały (85%)</string>
     <string name="a11y_font_100">Domyślny (100%)</string>

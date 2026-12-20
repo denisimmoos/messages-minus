@@ -22,7 +22,6 @@
     <string name="settings_choose_theme">选择主题</string>
     <string name="settings_pin_enter">4-16 位数字密码</string>
     <string name="settings_pin_repeat">再次输入密码</string>
-    <string name="settings_pin_delete_permanently">永久删除？</string>
     <string name="settings_pin_delay">发送前延迟</string>
     <string name="settings_notif_manage_channels">在系统设置中管理</string>
     <string name="settings_notif_manage_channels_subtitle">每个类别的声音、振动和优先级</string>
@@ -80,16 +79,13 @@
     <string name="settings_delayed_title">延迟发送</string>
     <string name="settings_delayed_subtitle">发送消息前等待时间</string>
     <string name="settings_delay_secs_title">延迟秒数</string>
-    <string name="settings_delay_secs_subtitle"></string>
     <string name="settings_inbox_title">收件箱设置</string>
     <string name="settings_advanced_title">高级设置</string>
-    <string name="settings_backup_subtitle">保存副本</string>
     <string name="settings_scheduled_none">没有定时消息</string>
     <string name="settings_scheduled_search">按联系人搜索</string>
     <string name="settings_scheduled_reschedule">更改发送时间</string>
     <string name="settings_scheduled_edit_body">编辑消息文本</string>
     <string name="settings_scheduled_no_match">没有匹配该名称的定时消息</string>
-    <string name="settings_scheduled_meta">发送给：%1$s · %2$s</string>
         <plurals name="settings_scheduled_count">
             <item quantity="one">已定时 %1$d 条</item>
             <item quantity="other">已定时 %1$d 条</item>
@@ -111,8 +107,6 @@
         <item quantity="one">已阻止 %1$d 个</item>
         <item quantity="other">已阻止 %1$d 个</item>
     </plurals>
-    <string name="blocked_numbers_title">已阻止的号码</string>
-    <string name="blocked_numbers_empty">没有已阻止的号码</string>
     <string name="blocked_numbers_empty_message">你阻止的号码无法向你发送消息。</string>
     <string name="blocked_numbers_unblock">取消阻止</string>
     <string name="settings_privacy_title">隐私模式</string>
@@ -136,7 +130,6 @@
     <string name="settings_retention_blocked">被阻止的发送者</string>
     <string name="settings_retention_blocked_desc">来自你已阻止的号码的对话</string>
     <string name="settings_retention_after">删除时间</string>
-    <string name="settings_retention_turned_off">此文件夹已关闭自动删除</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">%1$d 天后自动删除</item>
         <item quantity="other">%1$d 天后自动删除</item>
@@ -198,10 +191,8 @@
     </plurals>
     <string name="settings_sim_default">默认（系统）</string>
     <string name="settings_sim_label_format">%s（SIM %s）</string>
-    <string name="settings_backup_failed">备份失败</string>
     <string name="settings_save">保存</string>
     <string name="settings_import">导入</string>
-    <string name="advanced_turn_on_links">先开启“隐藏消息中的链接”</string>
     <string name="settings_swipe_actions_change">更改</string>
     <string name="settings_link_behaviour_footer">选择消息中链接的行为：保持为纯文本、点击时打开，或打开前先询问你。</string>
     <string name="settings_notif_footer">控制哪些对话会通知你、是否发出声音，以及通知显示多久。</string>

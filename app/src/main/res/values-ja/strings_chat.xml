@@ -2,8 +2,6 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">アーカイブ</string>
-    <string name="chat_block">ブロック</string>
-    <string name="chat_block_report">ブロック &amp; スパムとして報告</string>
     <string name="chat_unblock">ブロック解除</string>
     <string name="chat_moved_to_spam">迷惑メールに移動してブロックしました</string>
     <string name="chat_block_number">番号をブロック</string>
@@ -17,8 +15,6 @@
     <string name="chat_select_date">日付を選択</string>
     <string name="chat_select_time">時間を選択</string>
     <string name="chat_media_location">位置情報</string>
-    <string name="location_use_mine">現在地を使う</string>
-    <string name="location_hint">位置情報のリンクを貼るか場所を入力</string>
     <string name="location_precision_warning">送信先は、表示された精度でこの位置を確認できます。</string>
     <string name="location_reload">位置を再取得</string>
     <string name="location_locating">位置を取得しています…</string>
@@ -41,7 +37,6 @@
     <string name="chat_location_body">現在地への Google マップのリンクがこのチャットに送信されます。</string>
     <string name="chat_location_send">送信</string>
     <string name="chat_location_unavailable">位置情報を取得できませんでした。しばらくしてからもう一度お試しください。</string>
-    <string name="chat_location_permission">位置情報を共有するには位置情報の許可が必要です。</string>
     <string name="chat_contact_unavailable">この連絡先には送信できる電話番号がありません。</string>
     <string name="chat_camera_unavailable">この端末には写真を撮るカメラアプリがありません。</string>
     <string name="db_newer_title">このビルドはメッセージより古いです</string>
@@ -76,9 +71,7 @@
     <string name="chat_voice_cancel_recording">録音をキャンセル</string>
 
     <!-- Status messages -->
-    <string name="chat_cant_send">メッセージを送信できません</string>
     <string name="chat_archived">会話がアーカイブされました</string>
-    <string name="chat_deleted">会話が消去されました</string>
     <string name="chat_moved_to_trash">会話がゴミ箱に移動されました</string>
     <string name="chat_forwarded">メッセージが転送されました</string>
     <string name="chat_blocked_send">この番号はブロックされています。送信するにはブロックを解除しますか？</string>
@@ -105,7 +98,6 @@
     <string name="chat_copy_link">リンクをコピー</string>
     <string name="chat_link_caution">注意: 外部リンク</string>
     <string name="chat_link_warning">メッセージ内のリンクは、個人データを窃取したりマルウェアをインストールしたりする偽のウェブサイトにつながる可能性があります。</string>
-    <string name="chat_link_no_dont_show">この警告を再度表示しない</string>
     <string name="chat_link_label">リンク</string>
     <string name="chat_messages_label">メッセージ</string>
 
@@ -113,7 +105,6 @@
     <string name="chat_close">閉じる</string>
     <string name="chat_open">開く</string>
     <string name="chat_next">次へ</string>
-    <string name="chat_ok">OK</string>
     <string name="chat_cancel">キャンセル</string>
     <string name="chat_delete">削除</string>
     <string name="chat_details_title">会話の詳細</string>
@@ -139,7 +130,6 @@
         <item quantity="one">%1$d秒後に送信...</item>
         <item quantity="other">%1$d秒後に送信...</item>
     </plurals>
-    <string name="chat_alphanumeric_error">%s のような英数字送信者にはメッセージを送信できません。電話番号のみがサポートされています。</string>
     <string name="chat_alphanumeric_notice">%s は返信を受け取れません。電話番号のみ対応しています。</string>
     <string name="chat_unlock_dialog">ロック解除</string>
     <string name="chat_lock_dialog">ロック</string>
@@ -149,7 +139,6 @@
         <item quantity="other">%1$d件のメッセージが削除されました</item>
     </plurals>
     <string name="chat_trash">ゴミ箱に移動</string>
-    <string name="status_not_sent">未送信</string>
     <string name="chat_search_result">検索結果</string>
     <string name="chat_search">検索</string>
     <string name="chat_search_hint">チャット内を検索</string>

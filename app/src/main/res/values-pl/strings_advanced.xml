@@ -18,9 +18,7 @@
     <string name="settings_mms_enabled_summary">Zdjęcia, wiadomości głosowe i kontakty są wysyłane przez MMS</string>
     <string name="settings_choose_font">Wybierz czcionkę</string>
     <string name="font_dm_sans">DM Sans</string>
-    <string name="font_inter">Inter</string>
     <string name="font_figtree">Figtree</string>
-    <string name="font_poppins">Poppins</string>
     <string name="font_system">Domyślna systemowa</string>
     <string name="keywords_title">Zablokowane słowa kluczowe</string>
     <string name="keywords_hint">Wiadomości zawierające którekolwiek z tych słów trafiają do Kosza: nie są widoczne w skrzynce odbiorczej i nie wydają dźwięku powiadomienia.</string>
@@ -37,7 +35,6 @@
     </plurals>
     <string name="diagnostics_title">Diagnostyka</string>
     <string name="diagnostics_subtitle">Diagnostyka urządzenia i aplikacji do rozwiązywania problemów</string>
-    <string name="diagnostics_save">Zapisz</string>
     <string name="diagnostics_copy">Kopiuj</string>
     <string name="diagnostics_close">Zamknij</string>
     <string name="diagnostics_clip_label">Diagnostyka Messages</string>

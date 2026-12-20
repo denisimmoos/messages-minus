@@ -18,9 +18,7 @@
     <string name="settings_mms_enabled_summary">تُرسل الصور والرسائل الصوتية وجهات الاتصال عبر MMS</string>
     <string name="settings_choose_font">اختيار الخط</string>
     <string name="font_dm_sans">DM Sans</string>
-    <string name="font_inter">Inter</string>
     <string name="font_figtree">Figtree</string>
-    <string name="font_poppins">Poppins</string>
     <string name="font_system">خط النظام الافتراضي</string>
     <string name="keywords_title">الكلمات المحظورة</string>
     <string name="keywords_hint">يتم نقل الرسائل التي تحتوي على أي من هذه الكلمات إلى سلة المحذوفات: لا تظهر في صندوق الوارد ولا يصدر صوت تنبيه.</string>
@@ -39,7 +37,6 @@
     </plurals>
     <string name="diagnostics_title">التشخيص</string>
     <string name="diagnostics_subtitle">تشخيص الجهاز والتطبيق لاستكشاف الأخطاء وإصلاحها</string>
-    <string name="diagnostics_save">حفظ</string>
     <string name="diagnostics_copy">نسخ</string>
     <string name="diagnostics_close">إغلاق</string>
     <string name="diagnostics_clip_label">تشخيص تطبيق Messages</string>

@@ -15,7 +15,6 @@
     <string name="accessibility_title">アクセシビリティ</string>
     <!-- Text -->
     <string name="a11y_font_size_title">文字サイズ</string>
-    <string name="a11y_font_size_desc">システムのサイズに加えてアプリ全体の文字を拡大縮小</string>
     <string name="a11y_choose_font_size">文字サイズを選択</string>
     <string name="a11y_font_85">小 (85%)</string>
     <string name="a11y_font_100">標準 (100%)</string>

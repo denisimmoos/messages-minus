@@ -13,21 +13,16 @@
     <string name="lock_off">El bloqueo de la app está desactivado</string>
     <string name="lock_setup_needed">Primero configura un bloqueo de pantalla (huella, rostro o PIN) en tu dispositivo</string>
     <string name="lock_turn_on">Configurar bloqueo de pantalla</string>
-    <string name="lock_turn_on_hint">Configura uno para volver a activar el bloqueo de la app.</string>
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">¿Establecer como app SMS predeterminada?</string>
     <string name="default_sms_message">Para enviar y recibir mensajes, Messages necesita ser tu app SMS predeterminada.</string>
     <string name="default_sms_set">Establecer como predeterminada</string>
-    <string name="default_sms_not_now">Ahora no</string>
 
     <!-- Notifications -->
     <string name="notifications_disabled">Notificaciones desactivadas — no recibirás alertas de nuevos mensajes</string>
 
     <string name="messages_footer">Messages 1.0 - SMS sin conexión</string>
-    <string name="settings_light_mode">Claro</string>
-    <string name="settings_dark_mode">Oscuro</string>
-    <string name="system_default">Predeterminado del sistema</string>
     <string name="settings_backup_restored">Copia de seguridad restaurada. Reinicia la app para aplicar.</string>
     <string name="settings_saving">Guardando...</string>
     <string name="settings_backup_saving">Guardado protegido con PIN en Documentos/Messages</string>

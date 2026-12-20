@@ -15,7 +15,6 @@
     <string name="accessibility_title">Acessibilidade</string>
     <!-- Text -->
     <string name="a11y_font_size_title">Tamanho da fonte</string>
-    <string name="a11y_font_size_desc">Escale o texto em todo o app além do tamanho do sistema</string>
     <string name="a11y_choose_font_size">Escolher tamanho da fonte</string>
     <string name="a11y_font_85">Pequeno (85%)</string>
     <string name="a11y_font_100">Padrão (100%)</string>

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="chat_archive">封存</string>
-    <string name="chat_block">封鎖</string>
-    <string name="chat_block_report">封鎖並檢舉垃圾訊息</string>
     <string name="chat_unblock">解除封鎖</string>
     <string name="chat_moved_to_spam">已移至垃圾郵件並封鎖</string>
     <string name="chat_block_number">封鎖號碼</string>
@@ -16,8 +14,6 @@
     <string name="chat_select_date">選擇日期</string>
     <string name="chat_select_time">選擇時間</string>
     <string name="chat_media_location">位置</string>
-    <string name="location_use_mine">使用我的位置</string>
-    <string name="location_hint">貼上位置連結或輸入地點</string>
     <string name="location_precision_warning">接收者可以看到此位置，精確度如所示。</string>
     <string name="location_reload">重新取得位置</string>
     <string name="location_locating">正在取得位置…</string>
@@ -40,7 +36,6 @@
     <string name="chat_location_body">指向你目前位置的 Google 地圖連結將傳送到這個對話。</string>
     <string name="chat_location_send">傳送</string>
     <string name="chat_location_unavailable">無法取得你的位置。請稍後再試一次。</string>
-    <string name="chat_location_permission">分享你的位置需要位置權限。</string>
     <string name="chat_contact_unavailable">該聯絡人沒有可傳送的號碼。</string>
     <string name="chat_camera_unavailable">此裝置上沒有可拍照的相機應用程式。</string>
     <string name="db_newer_title">此版本比你的訊息舊</string>
@@ -74,9 +69,7 @@
     <string name="chat_voice_max_reached">語音訊息已達 MMS 大小上限並停止</string>
     <string name="chat_voice_cancel_recording">取消錄音</string>
 
-    <string name="chat_cant_send">無法傳送訊息</string>
     <string name="chat_archived">對話已封存</string>
-    <string name="chat_deleted">對話已刪除</string>
     <string name="chat_moved_to_trash">對話已移至垃圾桶</string>
     <string name="chat_forwarded">訊息已轉寄</string>
     <string name="chat_blocked_send">此號碼已封鎖。解除封鎖即可傳送？</string>
@@ -102,14 +95,12 @@
     <string name="chat_copy_link">複製連結</string>
     <string name="chat_link_caution">警告：外部連結</string>
     <string name="chat_link_warning">訊息中的連結可能導向盜取個人資料或安裝惡意軟體的假網站。</string>
-    <string name="chat_link_no_dont_show">不再顯示此警告</string>
     <string name="chat_link_label">連結</string>
     <string name="chat_messages_label">訊息</string>
 
     <string name="chat_close">關閉</string>
     <string name="chat_open">開啟</string>
     <string name="chat_next">下一步</string>
-    <string name="chat_ok">確定</string>
     <string name="chat_cancel">取消</string>
     <string name="chat_delete">刪除</string>
     <string name="chat_details_title">對話詳情</string>
@@ -135,7 +126,6 @@
         <item quantity="one">正在傳送 %1$d 秒後…</item>
         <item quantity="other">正在傳送 %1$d 秒後…</item>
     </plurals>
-    <string name="chat_alphanumeric_error">您無法向 %s 這類字母數字寄件者傳送訊息。僅支援電話號碼。</string>
     <string name="chat_alphanumeric_notice">%s 無法接收回覆。僅支援電話號碼。</string>
     <string name="chat_unlock_dialog">解鎖</string>
     <string name="chat_lock_dialog">鎖定</string>
@@ -145,7 +135,6 @@
         <item quantity="other">%1$d 則訊息已刪除</item>
     </plurals>
     <string name="chat_trash">移到垃圾桶</string>
-    <string name="status_not_sent">未发送</string>
     <string name="chat_search_result">搜尋結果</string>
     <string name="chat_search">搜尋</string>
     <string name="chat_search_hint">在對話中搜尋</string>

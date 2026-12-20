@@ -2,8 +2,6 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">Archiver</string>
-    <string name="chat_block">Bloquer</string>
-    <string name="chat_block_report">Bloquer &amp; signaler comme spam</string>
     <string name="chat_unblock">Débloquer</string>
     <string name="chat_moved_to_spam">Déplacé vers les spams et bloqué</string>
     <string name="chat_block_number">Bloquer le numéro</string>
@@ -17,8 +15,6 @@
     <string name="chat_select_date">Sélectionner la date</string>
     <string name="chat_select_time">Sélectionner l\'heure</string>
     <string name="chat_media_location">Position</string>
-    <string name="location_use_mine">Utiliser ma position</string>
-    <string name="location_hint">Collez un lien vers un lieu ou saisissez un lieu</string>
     <string name="location_precision_warning">Toute personne destinataire peut voir cet endroit avec la précision affichée.</string>
     <string name="location_reload">Obtenir une nouvelle position</string>
     <string name="location_locating">Recherche de la position…</string>
@@ -41,7 +37,6 @@
     <string name="chat_location_body">Un lien Google Maps vers l\'endroit où vous vous trouvez actuellement sera envoyé dans cette conversation.</string>
     <string name="chat_location_send">Envoyer</string>
     <string name="chat_location_unavailable">Impossible de déterminer votre position. Veuillez réessayer dans quelques instants.</string>
-    <string name="chat_location_permission">L\'autorisation d\'accès à la localisation est nécessaire pour partager votre position.</string>
     <string name="chat_contact_unavailable">Ce contact ne dispose d\'aucun numéro à envoyer.</string>
     <string name="chat_camera_unavailable">Aucune application appareil photo n\'est installée sur cet appareil pour prendre une photo.</string>
     <string name="db_newer_title">Cette version est plus ancienne que vos messages</string>
@@ -74,9 +69,7 @@
     <string name="chat_voice_max_reached">Message vocal arrêté à la limite de taille du MMS</string>
     <string name="chat_voice_cancel_recording">Annuler l\'enregistrement</string>
     <!-- Status messages -->
-    <string name="chat_cant_send">Impossible d\'envoyer le message</string>
     <string name="chat_archived">Conversation archivée</string>
-    <string name="chat_deleted">Conversation supprimée</string>
     <string name="chat_moved_to_trash">Conversation déplacée dans la corbeille</string>
     <string name="chat_forwarded">Message transféré</string>
     <string name="chat_blocked_send">Ce numéro est bloqué. Débloquer pour envoyer ?</string>
@@ -102,14 +95,12 @@
     <string name="chat_copy_link">Copier le lien</string>
     <string name="chat_link_caution">Attention : lien externe</string>
     <string name="chat_link_warning">Les liens dans les messages peuvent mener à de faux sites web qui volent vos données personnelles ou installent des logiciels malveillants.</string>
-    <string name="chat_link_no_dont_show">Ne plus afficher cet avertissement</string>
     <string name="chat_link_label">lien</string>
     <string name="chat_messages_label">Messages</string>
     <!-- General -->
     <string name="chat_close">Fermer</string>
     <string name="chat_open">Ouvrir</string>
     <string name="chat_next">Suivant</string>
-    <string name="chat_ok">Ok</string>
     <string name="chat_cancel">Annuler</string>
     <string name="chat_delete">Supprimer</string>
     <string name="chat_details_title">Détails de la conversation</string>
@@ -134,7 +125,6 @@
         <item quantity="one">Envoi dans %1$d seconde...</item>
         <item quantity="other">Envoi dans %1$d secondes...</item>
     </plurals>
-    <string name="chat_alphanumeric_error">Vous ne pouvez pas envoyer de messages à des expéditeurs alphanumériques comme %s. Seuls les numéros de téléphone sont pris en charge.</string>
     <string name="chat_alphanumeric_notice">%s ne peut pas recevoir de réponses. Seuls les numéros de téléphone sont pris en charge.</string>
     <string name="chat_unlock_dialog">Déverrouiller</string>
     <string name="chat_lock_dialog">Verrouiller</string>
@@ -144,7 +134,6 @@
         <item quantity="other">%1$d messages supprimés</item>
     </plurals>
     <string name="chat_trash">Déplacer dans la corbeille</string>
-    <string name="status_not_sent">Non envoyé</string>
     <string name="chat_search_result">Résultats de recherche</string>
     <string name="chat_search">Rechercher</string>
     <string name="chat_search_hint">Rechercher dans la conversation</string>

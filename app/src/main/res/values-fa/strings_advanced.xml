@@ -18,9 +18,7 @@
     <string name="settings_mms_enabled_summary">عکس‌ها، پیام‌های صوتی و مخاطبین با MMS ارسال می‌شوند</string>
     <string name="settings_choose_font">انتخاب فونت</string>
     <string name="font_dm_sans">DM Sans</string>
-    <string name="font_inter">Inter</string>
     <string name="font_figtree">Figtree</string>
-    <string name="font_poppins">Poppins</string>
     <string name="font_system">پیش‌فرض سیستم</string>
     <string name="keywords_title">کلیدواژه‌های مسدود</string>
     <string name="keywords_hint">پیام‌هایی که یکی از این واژه‌ها را داشته باشند به سطل زباله منتقل می‌شوند: در صندوق ورودی نمایش داده نمی‌شوند و صدای اعلان ندارند.</string>
@@ -35,7 +33,6 @@
     </plurals>
     <string name="diagnostics_title">عیب‌یابی</string>
     <string name="diagnostics_subtitle">اطلاعات دستگاه و برنامه برای رفع اشکال</string>
-    <string name="diagnostics_save">ذخیره</string>
     <string name="diagnostics_copy">کپی</string>
     <string name="diagnostics_close">بستن</string>
     <string name="diagnostics_clip_label">اطلاعات عیب‌یابی پیام‌ها</string>

@@ -56,19 +56,6 @@ object NotificationActionExtras {
         extraId.takeIf { it >= 0 } ?: fallback
 }
 
-/**
- * A chat's mute is its Android notification channel being off — the app
- * keeps no second mute of its own. This is the posting side of that rule:
- * a muted chat is stored and counted, but never alerts, never wakes the
- * screen and is never re-posted after a reboot.
- */
-object MutePolicy {
-    fun mayNotify(channelMuted: Boolean): Boolean = !channelMuted
-
-    fun mayWake(channelMuted: Boolean, silentRepost: Boolean): Boolean =
-        !channelMuted && !silentRepost
-}
-
 /** What mark-as-unread puts back: the count the thread had, never below 1. */
 object UnreadCountRestore {
     fun restoredCount(previousCount: Int): Int = previousCount.coerceAtLeast(1)

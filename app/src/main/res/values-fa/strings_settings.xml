@@ -22,7 +22,6 @@
     <string name="settings_choose_theme">انتخاب پوسته</string>
     <string name="settings_pin_enter">پین 4 تا 16 رقمی</string>
     <string name="settings_pin_repeat">تکرار پین</string>
-    <string name="settings_pin_delete_permanently">برای همیشه حذف شود؟</string>
     <string name="settings_pin_delay">تأخیر پیش از ارسال</string>
     <string name="settings_notif_manage_channels">مدیریت در تنظیمات سیستم</string>
     <string name="settings_notif_manage_channels_subtitle">صدا، لرزش و اولویت برای هر دسته</string>
@@ -80,16 +79,13 @@
     <string name="settings_delayed_title">ارسال با تأخیر</string>
     <string name="settings_delayed_subtitle">صبر کردن پیش از ارسال پیام</string>
     <string name="settings_delay_secs_title">ثانیه‌های تأخیر</string>
-    <string name="settings_delay_secs_subtitle"></string>
     <string name="settings_inbox_title">تنظیمات صندوق ورودی</string>
     <string name="settings_advanced_title">تنظیمات پیشرفته</string>
-    <string name="settings_backup_subtitle">ذخیره یک نسخه</string>
     <string name="settings_scheduled_none">هیچ پیام زمان‌بندی‌شده‌ای نیست</string>
     <string name="settings_scheduled_search">جستجو بر اساس مخاطب</string>
     <string name="settings_scheduled_reschedule">تغییر زمان ارسال</string>
     <string name="settings_scheduled_edit_body">ویرایش متن پیام</string>
     <string name="settings_scheduled_no_match">هیچ پیام زمان‌بندی‌شده‌ای با آن نام مطابقت ندارد</string>
-    <string name="settings_scheduled_meta">به: %1$s · %2$s</string>
         <plurals name="settings_scheduled_count">
             <item quantity="one">%1$d زمان‌بندی‌شده</item>
             <item quantity="other">%1$d زمان‌بندی‌شده</item>
@@ -111,8 +107,6 @@
         <item quantity="one">%1$d مسدود</item>
         <item quantity="other">%1$d مسدود</item>
     </plurals>
-    <string name="blocked_numbers_title">شماره‌های مسدود</string>
-    <string name="blocked_numbers_empty">هیچ شماره مسدودی نیست</string>
     <string name="blocked_numbers_empty_message">شماره‌هایی که مسدود می‌کنید نمی‌توانند به شما پیام بدهند.</string>
     <string name="blocked_numbers_unblock">رفع مسدودی</string>
     <string name="settings_privacy_title">حالت حریم خصوصی</string>
@@ -136,7 +130,6 @@
     <string name="settings_retention_blocked">فرستنده‌های مسدود</string>
     <string name="settings_retention_blocked_desc">گفتگوهای شماره‌هایی که مسدود کرده‌اید</string>
     <string name="settings_retention_after">حذف پس از</string>
-    <string name="settings_retention_turned_off">حذف خودکار برای این پوشه خاموش است</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">حذف خودکار پس از %1$d روز</item>
         <item quantity="other">حذف خودکار پس از %1$d روز</item>
@@ -198,10 +191,8 @@
     </plurals>
     <string name="settings_sim_default">پیش‌فرض (سیستم)</string>
     <string name="settings_sim_label_format">%s (سیم‌کارت %s)</string>
-    <string name="settings_backup_failed">پشتیبان‌گیری ناموفق بود</string>
     <string name="settings_save">ذخیره</string>
     <string name="settings_import">وارد کردن</string>
-    <string name="advanced_turn_on_links">ابتدا «برجسته کردن پیوندها» را روشن کنید</string>
     <string name="settings_swipe_actions_change">تغییر</string>
     <string name="settings_link_behaviour_footer">انتخاب کنید پیوندهای داخل پیام‌ها چگونه رفتار کنند: متن ساده بمانند، با ضربه باز شوند، یا پیش از باز شدن بپرسند.</string>
     <string name="settings_notif_footer">کنترل کنید کدام گفتگوها به شما اعلان می‌دهند، صدا دارند یا نه، و اعلان چه مدت می‌ماند.</string>

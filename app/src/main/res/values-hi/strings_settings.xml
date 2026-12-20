@@ -22,7 +22,6 @@
     <string name="settings_choose_theme">थीम चुनें</string>
     <string name="settings_pin_enter">4-16 अंकीय PIN</string>
     <string name="settings_pin_repeat">PIN दोबारा दर्ज करें</string>
-    <string name="settings_pin_delete_permanently">स्थायी रूप से हटाएं?</string>
     <string name="settings_pin_delay">भेजने से पहले देरी</string>
     <string name="settings_notif_manage_channels">सिस्टम सेटिंग में प्रबंधित करें</string>
     <string name="settings_notif_manage_channels_subtitle">प्रति श्रेणी ध्वनि, कंपन और प्राथमिकता</string>
@@ -80,16 +79,13 @@
     <string name="settings_delayed_title">विलंबित भेजना</string>
     <string name="settings_delayed_subtitle">संदेश भेजने से पहले प्रतीक्षा करें</string>
     <string name="settings_delay_secs_title">सेकंड में देरी</string>
-    <string name="settings_delay_secs_subtitle"></string>
     <string name="settings_inbox_title">इनबॉक्स सेटिंग्स</string>
     <string name="settings_advanced_title">उन्नत सेटिंग्स</string>
-    <string name="settings_backup_subtitle">एक प्रति सहेजें</string>
     <string name="settings_scheduled_none">कोई निर्धारित संदेश नहीं</string>
     <string name="settings_scheduled_search">संपर्क से खोजें</string>
     <string name="settings_scheduled_reschedule">भेजने का समय बदलें</string>
     <string name="settings_scheduled_edit_body">संदेश टेक्स्ट संपादित करें</string>
     <string name="settings_scheduled_no_match">इस नाम से कोई निर्धारित संदेश नहीं मिला</string>
-    <string name="settings_scheduled_meta">प्राप्तकर्ता: %1$s · %2$s</string>
         <plurals name="settings_scheduled_count">
             <item quantity="one">%1$d निर्धारित</item>
             <item quantity="other">%1$d निर्धारित</item>
@@ -111,8 +107,6 @@
         <item quantity="one">%1$d ब्लॉक</item>
         <item quantity="other">%1$d ब्लॉक</item>
     </plurals>
-    <string name="blocked_numbers_title">ब्लॉक किए गए नंबर</string>
-    <string name="blocked_numbers_empty">कोई ब्लॉक किया गया नंबर नहीं</string>
     <string name="blocked_numbers_empty_message">आपके द्वारा ब्लॉक किए गए नंबर आपको संदेश नहीं भेज सकते।</string>
     <string name="blocked_numbers_unblock">अनब्लॉक करें</string>
     <string name="settings_privacy_title">गोपनीयता मोड</string>
@@ -136,7 +130,6 @@
     <string name="settings_retention_blocked">ब्लॉक किए गए प्रेषक</string>
     <string name="settings_retention_blocked_desc">आपके द्वारा ब्लॉक किए गए नंबरों से आए संवाद</string>
     <string name="settings_retention_after">कब हटाएं</string>
-    <string name="settings_retention_turned_off">इस फ़ोल्डर के लिए स्वतः हटाना बंद है</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">%1$d दिन बाद स्वतः हटाएं</item>
         <item quantity="other">%1$d दिनों बाद स्वतः हटाएं</item>
@@ -198,10 +191,8 @@
     </plurals>
     <string name="settings_sim_default">डिफ़ॉल्ट (सिस्टम)</string>
     <string name="settings_sim_label_format">%s (SIM %s)</string>
-    <string name="settings_backup_failed">बैकअप विफल</string>
     <string name="settings_save">सहेजें</string>
     <string name="settings_import">आयात करें</string>
-    <string name="advanced_turn_on_links">पहले "लिंक हाइलाइट करें" चालू करें</string>
     <string name="settings_swipe_actions_change">बदलें</string>
     <string name="settings_link_behaviour_footer">चुनें कि आपके संदेशों में लिंक कैसा व्यवहार करें: सादे टेक्स्ट के रूप में रहें, टैप करने पर खुलें, या खोलने से पहले पूछें।</string>
     <string name="settings_notif_footer">चुनें कौन-सी बातचीत आपको सूचित करे, क्या उनमें ध्वनि हो, और सूचना कितनी देर तक रहे।</string>

@@ -20,7 +20,6 @@
     <string name="contact_mobile">Mobil %s</string>
     <string name="new_chat_to">An:</string>
     <string name="new_chat_hint">Name oder Telefonnummer eingeben</string>
-    <string name="new_chat_only_phone">Es können nur Telefonnummern angerufen werden</string>
     <string name="new_chat_send_to">An „%s“ senden</string>
     <string name="text_placeholder">Textnachricht</string>
     <string name="conversations_archived">Archiviert</string>
@@ -39,8 +38,6 @@
     <string name="owner_avatar_remove">Bild entfernen</string>
     <string name="conversations_allow_sms_access">SMS-Zugang erlauben</string>
     <string name="conversations_sms_permission">Messages benötigt Berechtigung, um Ihre SMS zu lesen, damit Ihre Unterhaltungen hier erscheinen.</string>
-    <string name="convo_close_search">Suche schließen</string>
-    <string name="convo_back_to_inbox">Zurück zum Posteingang</string>
     <string name="spam_empty">Leeren</string>
     <plurals name="spam_empty_confirm">
         <item quantity="one">Dies entfernt %1$d Element aus diesem Tab. Dies kann nicht rückgängig gemacht werden.</item>

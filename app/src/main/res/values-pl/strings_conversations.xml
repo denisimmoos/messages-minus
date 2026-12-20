@@ -21,7 +21,6 @@
     <string name="contact_mobile">Komórka %s</string>
     <string name="new_chat_to">Do:</string>
     <string name="new_chat_hint">Wpisz nazwę lub numer telefonu</string>
-    <string name="new_chat_only_phone">Do numerów telefonów można wysyłać wiadomości</string>
     <string name="new_chat_send_to">Wyślij pod numer %s</string>
     <string name="text_placeholder">Wiadomość tekstowa</string>
     <string name="conversations_archived">Zarchiwizowane</string>
@@ -41,8 +40,6 @@
     <string name="conversations_allow_sms_access">Zezwól na dostęp do SMS</string>
     <string name="conversations_sms_permission">Aplikacja Wiadomości wymaga uprawnień do odczytu Twoich wiadomości SMS, aby rozmowy pojawiały się tutaj.</string>
 
-    <string name="convo_close_search">Zamknij wyszukiwanie</string>
-    <string name="convo_back_to_inbox">Wróć do skrzynki odbiorczej</string>
     <string name="spam_empty">Opróżnij</string>
     <plurals name="spam_empty_confirm">
         <item quantity="one">Spowoduje to usunięcie %1$d elementu z tej karty. Nie można tego cofnąć.</item>
