@@ -96,15 +96,19 @@ internal fun sampleScheduled(
 internal fun sampleTrashedMessage(
     id: Long,
     name: String,
-    body: String
+    body: String,
+    conversationId: Long = id,
+    isMe: Boolean = false,
+    timestamp: Long = SAMPLE_TS - id * 60_000L
 ) = TrashedMessage(
     id = id,
-    conversationId = 1L,
+    conversationId = conversationId,
     address = "+1555123000$id",
     name = name,
     body = body,
-    timestamp = SAMPLE_TS,
-    deletedAt = SAMPLE_TS
+    timestamp = timestamp,
+    deletedAt = SAMPLE_TS,
+    isMe = isMe
 )
 
 internal fun sampleSim(

@@ -267,10 +267,40 @@ private fun CleanedUpMessagesPreview() {
     Stage {
         com.redpantyhose.messages_minus.ui.ArchiveTabs(cleanedCount = 2, showCleaned = true, onShowCleaned = {})
         com.redpantyhose.messages_minus.ui.CleanedUpMessagesList(
-            messages = listOf(
-                sampleTrashedMessage(1, "PostFinance", "Your code is 482913. Valid for 5 minutes."),
-                sampleTrashedMessage(2, "DHL Express", "Your parcel arrives today 10:00 to 14:00.")
-            ),
+            messages = sampleCleanedMessages,
+            onRestore = {},
+            onDeleteForever = {}
+        )
+    }
+}
+
+private val sampleCleanedMessages = listOf(
+    sampleTrashedMessage(1, "PostFinance", "Your code is 482913. Valid for 5 minutes.", conversationId = 10),
+    sampleTrashedMessage(2, "PostFinance", "Your code is 120554. Valid for 5 minutes.", conversationId = 10),
+    sampleTrashedMessage(3, "PostFinance", "Thanks", conversationId = 10, isMe = true),
+    sampleTrashedMessage(4, "DHL Express", "Your parcel arrives today 10:00 to 14:00.", conversationId = 20)
+)
+
+@PreviewLightDark
+@Preview(name = "Archive: cleaned-up sender row", showBackground = true, widthDp = 380)
+@Composable
+private fun CleanedSenderRowPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.CleanedSenderRow(
+            thread = com.redpantyhose.messages_minus.data.CleanedThreads.group(sampleCleanedMessages).first(),
+            onClick = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Archive: one sender's cleaned-up messages", showBackground = true, widthDp = 380, heightDp = 520)
+@Composable
+private fun CleanedThreadViewPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.CleanedThreadView(
+            messages = com.redpantyhose.messages_minus.data.CleanedThreads.messagesOf(sampleCleanedMessages, 10),
+            onBack = {},
             onRestore = {},
             onDeleteForever = {}
         )

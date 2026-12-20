@@ -31,6 +31,9 @@
     <string name="cleanup_unit_minutes">%1$d 分鐘</string>
     <string name="archive_tab_chats">聊天</string>
     <string name="archive_tab_cleaned">已清理的訊息</string>
-    <string name="archive_cleaned_intro">由自動清理移至此處。可將訊息還原到其聊天或刪除。</string>
+    <string name="archive_cleaned_intro">由自動清理移至此處。開啟寄件者即可還原或刪除訊息。</string>
     <string name="archive_cleaned_empty">沒有已清理的訊息</string>
+    <string name="archive_restore_all">全部還原</string>
+    <string name="archive_delete_all">全部刪除</string>
+    <string name="archive_delete_all_confirm">永久刪除來自 %1$s 的所有已清理訊息？刪除後無法還原。</string>
 </resources>

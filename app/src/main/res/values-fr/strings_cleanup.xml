@@ -31,6 +31,9 @@
     <string name="cleanup_unit_minutes">%1$d min</string>
     <string name="archive_tab_chats">Conversations</string>
     <string name="archive_tab_cleaned">Messages nettoyés</string>
-    <string name="archive_cleaned_intro">Déplacés ici par le nettoyage automatique. Restaurez un message dans sa conversation ou supprimez-le.</string>
+    <string name="archive_cleaned_intro">Déplacés ici par le nettoyage automatique. Ouvrez un expéditeur pour restaurer ou supprimer des messages.</string>
     <string name="archive_cleaned_empty">Aucun message nettoyé</string>
+    <string name="archive_restore_all">Tout restaurer</string>
+    <string name="archive_delete_all">Tout supprimer</string>
+    <string name="archive_delete_all_confirm">Supprimer définitivement tous les messages nettoyés de %1$s ? Ils ne pourront pas être restaurés.</string>
 </resources>

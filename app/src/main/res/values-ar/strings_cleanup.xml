@@ -31,6 +31,9 @@
     <string name="cleanup_unit_minutes">%1$d دقيقة</string>
     <string name="archive_tab_chats">المحادثات</string>
     <string name="archive_tab_cleaned">الرسائل المنظَّفة</string>
-    <string name="archive_cleaned_intro">نُقلت إلى هنا بواسطة التنظيف التلقائي. استعد رسالة إلى محادثتها أو احذفها.</string>
+    <string name="archive_cleaned_intro">نقلها التنظيف التلقائي إلى هنا. افتح مرسلاً لاستعادة الرسائل أو حذفها.</string>
     <string name="archive_cleaned_empty">لا توجد رسائل منظَّفة</string>
+    <string name="archive_restore_all">استعادة الكل</string>
+    <string name="archive_delete_all">حذف الكل</string>
+    <string name="archive_delete_all_confirm">هل تريد حذف كل الرسائل المنظّفة من %1$s نهائيًا؟ لا يمكن استعادتها.</string>
 </resources>

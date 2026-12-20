@@ -31,6 +31,9 @@
     <string name="cleanup_unit_minutes">%1$d min</string>
     <string name="archive_tab_chats">Conversas</string>
     <string name="archive_tab_cleaned">Mensagens limpas</string>
-    <string name="archive_cleaned_intro">Movidas para cá pela limpeza automática. Restaure uma mensagem na conversa ou exclua-a.</string>
+    <string name="archive_cleaned_intro">Movidas para cá pela limpeza automática. Abra um remetente para restaurar ou excluir mensagens.</string>
     <string name="archive_cleaned_empty">Nenhuma mensagem limpa</string>
+    <string name="archive_restore_all">Restaurar tudo</string>
+    <string name="archive_delete_all">Excluir tudo</string>
+    <string name="archive_delete_all_confirm">Excluir para sempre todas as mensagens limpas de %1$s? Elas não poderão ser restauradas.</string>
 </resources>

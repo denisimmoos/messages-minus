@@ -76,7 +76,9 @@ data class TrashedMessage(
     val name: String,
     val body: String,
     val timestamp: Long,
-    val deletedAt: Long
+    val deletedAt: Long,
+    /** Sent by the user; the cleaned-up thread view draws it on the right. */
+    val isMe: Boolean = false
 )
 
 data class ScheduledMessage(

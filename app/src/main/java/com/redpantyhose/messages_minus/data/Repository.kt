@@ -1441,7 +1441,8 @@ class Repository(private val context: Context) {
                         name = c.getString(FolderRows.COL_NAME),
                         body = c.getString(FolderRows.COL_BODY),
                         timestamp = c.getLong(FolderRows.COL_TIMESTAMP),
-                        deletedAt = c.getLong(FolderRows.COL_DELETED_AT)
+                        deletedAt = c.getLong(FolderRows.COL_DELETED_AT),
+                        isMe = c.getInt(FolderRows.COL_IS_ME) == 1
                     )
                 )
             }

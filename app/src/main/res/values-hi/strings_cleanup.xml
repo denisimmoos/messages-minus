@@ -31,6 +31,9 @@
     <string name="cleanup_unit_minutes">%1$d मिनट</string>
     <string name="archive_tab_chats">चैट</string>
     <string name="archive_tab_cleaned">साफ़ किए गए संदेश</string>
-    <string name="archive_cleaned_intro">अपने-आप सफ़ाई ने इन्हें यहाँ भेजा है। किसी संदेश को उसकी चैट में वापस लाएँ या हटाएँ।</string>
+    <string name="archive_cleaned_intro">अपने-आप सफ़ाई ने इन्हें यहाँ भेजा है। संदेश वापस लाने या हटाने के लिए कोई भेजने वाला खोलें।</string>
     <string name="archive_cleaned_empty">कोई साफ़ किया गया संदेश नहीं</string>
+    <string name="archive_restore_all">सभी वापस लाएँ</string>
+    <string name="archive_delete_all">सभी हटाएँ</string>
+    <string name="archive_delete_all_confirm">%1$s के सभी साफ़ किए गए संदेश हमेशा के लिए हटाएँ? इन्हें वापस नहीं लाया जा सकता।</string>
 </resources>
