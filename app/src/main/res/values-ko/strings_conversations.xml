@@ -26,7 +26,6 @@
     <string name="conversations_spam_blocked">차단됨</string>
     <string name="conversations_back_to_top">맨 위로</string>
     <string name="conversations_spam_blocked_empty">차단된 대화가 없습니다</string>
-    <string name="conversations_messages">메시지</string>
     <string name="conversations_me">나</string>
     <string name="owner_avatar_title">프로필 사진</string>
     <string name="owner_avatar_body">상단 표시줄의 아바타에 표시됩니다.</string>

@@ -625,7 +625,7 @@ fun ConversationsScreen(
                         )
                     } else {
                         Text(
-                            stringResource(R.string.conversations_messages),
+                            stringResource(R.string.app_name),
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.weight(1f)
                         )

@@ -1579,8 +1579,15 @@ open class MainActivity : FragmentActivity() {
                 // not cached any more, but the successful reads before the
                 // grant still stored "no photo" for every row. Drop them so the
                 // grant is visible without a restart.
+                // The first import stored numbers as names, because it ran
+                // before the address book was readable: rewrite them now, or
+                // the list shows numbers until the next resume five minutes on.
                 (application as com.redpantyhose.messages_minus.MessagesApplication)
-                    .repository.invalidateContactNames()
+                    .repository.apply {
+                        invalidateContactNames()
+                        refreshContactNames()
+                        observeContactChanges()
+                    }
                 androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class.java].reloadContacts()
             }
             if (Build.VERSION.SDK_INT >= 33 &&

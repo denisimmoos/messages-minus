@@ -26,7 +26,6 @@
     <string name="conversations_spam_blocked">ブロック済み</string>
     <string name="conversations_back_to_top">一番上へ</string>
     <string name="conversations_spam_blocked_empty">ブロックされた会話はありません</string>
-    <string name="conversations_messages">メッセージ</string>
     <string name="conversations_me">自分</string>
     <string name="owner_avatar_title">プロフィール写真</string>
     <string name="owner_avatar_body">上部バーのアバターに表示されます。</string>

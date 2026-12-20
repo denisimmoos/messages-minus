@@ -26,7 +26,6 @@
     <string name="conversations_spam_blocked">Blocked</string>
     <string name="conversations_back_to_top">Back to top</string>
     <string name="conversations_spam_blocked_empty">No blocked conversations</string>
-    <string name="conversations_messages">Messages</string>
     <string name="conversations_me">Me</string>
     <string name="owner_avatar_title">Your profile photo</string>
     <string name="owner_avatar_body">Shown on the avatar in the top bar.</string>

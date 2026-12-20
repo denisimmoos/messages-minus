@@ -25,7 +25,6 @@
     <string name="conversations_spam_blocked">已阻止</string>
     <string name="conversations_back_to_top">回到顶部</string>
     <string name="conversations_spam_blocked_empty">没有已阻止的对话</string>
-    <string name="conversations_messages">消息</string>
     <string name="conversations_me">我</string>
     <string name="owner_avatar_title">你的个人资料照片</string>
     <string name="owner_avatar_body">显示在顶部栏的头像上。</string>
