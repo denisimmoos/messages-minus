@@ -1,13 +1,11 @@
 package com.anindra.messages.ui
 
-import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.with
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
@@ -18,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
@@ -37,10 +34,6 @@ import com.anindra.messages.ui.theme.Motion
  * without rendering anything.
  */
 internal object ContainerTransform {
-
-    /** Fraction of the push the fade takes. The remainder is the rows
-     *  finishing their travel over a screen that is already solid. */
-    const val FADE_SHARE = 0.7f
 
     /** Where the first row starts moving, as a fraction of the push. */
     const val ROWS_START = 0.35f

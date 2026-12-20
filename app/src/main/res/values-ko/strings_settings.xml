@@ -107,8 +107,6 @@
         <item quantity="one">%1$d개 차단됨</item>
         <item quantity="other">%1$d개 차단됨</item>
     </plurals>
-    <string name="blocked_numbers_empty_message">차단한 번호는 메시지를 보낼 수 없습니다.</string>
-    <string name="blocked_numbers_unblock">차단 해제</string>
     <string name="settings_privacy_title">비밀 모드</string>
     <string name="settings_privacy_subtitle">스크린샷 및 화면 녹화에서 내용 숨기기</string>
     <string name="settings_applock_title">앱 잠금</string>
@@ -160,7 +158,6 @@
     <string name="settings_import_source_sms_ie_title">SMS 가져오기/내보내기 (.zip, .json)</string>
     <string name="settings_import_quik_title">QUIK(QKSMS) 백업</string>
     <string name="settings_pinch_zoom_title">핀치로 텍스트 확대</string>
-    <string name="settings_import_sms_ie_failed">해당 백업 파일을 읽을 수 없습니다</string>
     <string name="settings_import_failed">가져오기 실패: %s</string>
     <string name="settings_merge_title">기존 메시지와 병합</string>
     <string name="settings_merge_subtitle">현재 메시지를 유지하고 백업 데이터 추가</string>

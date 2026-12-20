@@ -2,7 +2,6 @@ package com.anindra.messages.ui
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -48,15 +47,5 @@ class LocationFixStateTest {
     fun coordinatesKeepSixDecimalsWhateverTheLocale() {
         assertEquals("12.971600", LocationFixRules.formatCoordinate(12.9716))
         assertEquals("-0.000000", LocationFixRules.formatCoordinate(-0.0000001))
-    }
-
-    @Test
-    fun areloadKeepsTheFixOnScreen() {
-        val previous = fix(12f)
-        assertEquals(previous, LocationFixRules.fixOf(LocationFixState.Locating(previous)))
-        assertEquals(previous, LocationFixRules.fixOf(LocationFixState.Ready(previous)))
-        assertNull(LocationFixRules.fixOf(LocationFixState.Locating(null)))
-        assertNull(LocationFixRules.fixOf(LocationFixState.Failed))
-        assertNull(LocationFixRules.fixOf(LocationFixState.Idle))
     }
 }

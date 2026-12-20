@@ -31,6 +31,8 @@ class SettingsStore(context: Context) {
         seedFontFor(firstInstall, prefs.getString(KEY_FONT_FAMILY, null))?.let {
             prefs.edit().putString(KEY_FONT_FAMILY, it).apply()
         }
+        val stale = RETIRED_KEYS.filter(prefs::contains)
+        if (stale.isNotEmpty()) prefs.edit().apply { stale.forEach(::remove) }.apply()
     }
 
     private val _revision = MutableStateFlow(0)
@@ -122,6 +124,12 @@ class SettingsStore(context: Context) {
         const val FONT_FIGTREE = "figtree"
         /** Fonts no longer bundled; a stored choice of one reads as System. */
         val RETIRED_FONTS = setOf("inter", "poppins")
+
+        /** Preferences of removed features (spam scoring, keyword blocking). */
+        val RETIRED_KEYS = setOf(
+            "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
+            "retention_keyword_messages"
+        )
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
         const val KEY_PERIODIC_BACKUP = "periodic_backup_enabled"
@@ -282,7 +290,7 @@ class SettingsStore(context: Context) {
             _revision.value++
         }
 
-    /** Covers both Spam & Blocked buckets, which are one folder. */
+    /** How long the Blocked folder keeps conversations. */
     var retentionSpamDays: Int
         get() = RetentionPolicy.normalizedDays(
             prefs.getInt(KEY_RETENTION_SPAM_DAYS, RetentionPolicy.DEFAULT_DAYS)
@@ -491,10 +499,6 @@ class SettingsStore(context: Context) {
             prefs.edit().putString(KEY_EMOJI_RECENTS, EmojiRecents.encode(v)).apply()
             _revision.value++
         }
-
-    fun recordEmojiRecent(emoji: String) {
-        emojiRecents = EmojiRecents.record(emojiRecents, emoji)
-    }
 
     /**
      * Whether the app will send MMS at all.

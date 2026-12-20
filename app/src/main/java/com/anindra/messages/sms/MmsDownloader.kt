@@ -18,7 +18,6 @@ import com.anindra.messages.mms.pdu.HeaderField
 import com.anindra.messages.mms.pdu.MessageType
 import com.anindra.messages.mms.pdu.PduParser
 import com.anindra.messages.mms.store.MmsBox
-import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
 /**

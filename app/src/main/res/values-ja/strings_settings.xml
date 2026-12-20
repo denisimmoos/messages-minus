@@ -107,8 +107,6 @@
         <item quantity="one">%1$d 件ブロック</item>
         <item quantity="other">%1$d 件ブロック</item>
     </plurals>
-    <string name="blocked_numbers_empty_message">ブロックした番号からメッセージを受信することはできません。</string>
-    <string name="blocked_numbers_unblock">ブロック解除</string>
     <string name="settings_privacy_title">プライバシーモード</string>
     <string name="settings_privacy_subtitle">スクリーンショットや画面録画から内容を非表示</string>
     <string name="settings_applock_title">アプリロック</string>
@@ -160,7 +158,6 @@
     <string name="settings_import_source_sms_ie_title">SMS のインポート/エクスポート (.zip, .json)</string>
     <string name="settings_import_quik_title">QUIK（QKSMS）バックアップ</string>
     <string name="settings_pinch_zoom_title">ピンチで文字を拡大</string>
-    <string name="settings_import_sms_ie_failed">そのバックアップファイルを読み込めませんでした</string>
     <string name="settings_import_failed">インポートに失敗しました: %s</string>
     <string name="settings_merge_title">既存のメッセージとマージ</string>
     <string name="settings_merge_subtitle">現在のメッセージを保持し、バックアップデータを追加</string>

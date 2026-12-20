@@ -1,5 +1,7 @@
 package com.anindra.messages.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -7,10 +9,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.anindra.messages.data.Conversation
@@ -52,10 +52,6 @@ object DraftAutosave {
         debounceMs: Long = DEBOUNCE_MS
     ): Boolean = loaded && current != lastSaved &&
         nowMillis - lastSaveMillis >= debounceMs
-
-    /** Leaving the chat flushes at once, debounce or not. */
-    fun shouldSaveOnLeave(loaded: Boolean, current: String, lastSaved: String): Boolean =
-        loaded && current != lastSaved
 }
 
 /**
@@ -64,10 +60,6 @@ object DraftAutosave {
  * any) a tap offset lands in, and the text that goes to the clipboard.
  */
 object OtpTapCopy {
-    fun codeAt(body: String, offset: Int): String? =
-        OtpDetector.findRanges(body)
-            .firstOrNull { offset in it }
-            ?.let { body.substring(it) }
 
     fun clipboardText(code: String): String = code.trim()
 }
@@ -225,9 +217,6 @@ class HeldMessageMatches {
 
     /** Ids to filter with right now, including while a new query is in flight. */
     fun current(): Set<Long> = settled
-
-    /** True once [current] is known to belong to [query]. */
-    fun isSettledFor(query: String): Boolean = settledQuery == query
 }
 
 /**

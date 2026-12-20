@@ -8,7 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Bundle
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -910,7 +909,7 @@ object NotificationHelper {
         nm.cancel("failed", ids.second)
     }
 
-    /** A sender moving to Spam & blocked must drop out of the launcher badge:
+    /** A sender moving to Blocked must drop out of the launcher badge:
      *  the badge sums the numbers of the app's live notifications, and this
      *  sender's notification keeps its unread number until it is cancelled —
      *  the messages it covered stay unread in the blocked folder, and the

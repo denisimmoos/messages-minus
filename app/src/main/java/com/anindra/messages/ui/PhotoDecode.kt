@@ -27,13 +27,6 @@ object PhotoDecode {
             (height * scale).toInt().coerceAtLeast(1)
     }
 
-    /** Pixel stride that shrinks a [width]x[height] image to about [targetMaxPx]. */
-    fun fingerprintStride(width: Int, height: Int, targetMaxPx: Int = 32): Int {
-        if (width <= 0 || height <= 0 || targetMaxPx <= 0) return 1
-        val longest = maxOf(width, height)
-        return ((longest + targetMaxPx - 1) / targetMaxPx).coerceAtLeast(1)
-    }
-
     /**
      * Deterministic hash over every [stride]-th pixel of a row-major ARGB
      * buffer. Fingerprinting a downscaled frame (or a strided view of one)

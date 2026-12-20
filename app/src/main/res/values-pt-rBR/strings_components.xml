@@ -12,8 +12,6 @@
     <string name="time_now">Agora</string>
     <string name="time_today">Hoje</string>
     <string name="time_minutes">%s min</string>
-    <string name="time_format_date">d de MMM</string>
-    <string name="time_format_divider">EEE, d de MMM</string>
     <!-- Contacts -->
     <string name="contact_work_profile">Contato do perfil profissional</string>
     <!-- Accessibility -->
@@ -49,7 +47,6 @@
     <string name="icon_cancel">Cancelar</string>
     <!-- Message statuses -->
     <string name="status_delivered">Entregue</string>
-    <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">Desarquivar</string>
     <string name="sheet_unpin">Desafixar</string>

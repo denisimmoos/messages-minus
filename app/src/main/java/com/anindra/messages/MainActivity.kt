@@ -1,5 +1,7 @@
 package com.anindra.messages
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.app.Activity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.app.Application
@@ -14,12 +16,9 @@ import android.provider.Settings
 import android.provider.Telephony
 import android.app.role.RoleManager
 import kotlinx.coroutines.withContext
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.core.app.NotificationManagerCompat
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.fragment.app.FragmentActivity
 import androidx.compose.foundation.background
@@ -45,30 +44,22 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.anindra.messages.data.AddressIdentity
 import com.anindra.messages.data.Conversation
 import com.anindra.messages.ui.theme.Motion
-import com.anindra.messages.ui.theme.motionTween
 import com.anindra.messages.R
 import androidx.compose.ui.res.stringResource
 import com.anindra.messages.data.DownloadsStore
@@ -449,13 +440,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Restores a read state exactly, which is what an undo needs. */
     fun setRead(id: Long, read: Boolean) = scope.launch { repo.setReadSuspend(id, read) }
 
-    /** Clears unread state, returning how many messages were unread. */
-    suspend fun consumeUnread(id: Long): Int = withContext(Dispatchers.IO) {
-        val n = repo.conversationByIdSuspend(id)?.unreadCount ?: 0
-        if (n > 0) repo.markReadSuspend(id)
-        n
-    }
-
     fun deleteConversation(id: Long) = scope.launch {
         if (settings.permanentDeleteEnabled) {
             repo.deleteConversationSuspend(id)
@@ -492,9 +476,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         scope.launch(Dispatchers.IO) { repo.deleteBlockedConversation(conversationId, address) }
 
     fun unblockAllNumbers() = scope.launch(Dispatchers.IO) { repo.unblockAllNumbers() }
-
-    fun setArchived(id: Long, archived: Boolean) =
-        scope.launch { repo.setArchivedSuspend(id, archived) }
 
     fun setLocked(messageId: Long, locked: Boolean) =
         scope.launch { repo.setLockedSuspend(messageId, locked) }
@@ -1288,12 +1269,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun conversationIdForAddress(address: String): Long? = repo.conversationIdForAddress(address)
-
-    /** Stores the forwarded row in the target conversation *and* hands it to
-     *  the framework, so SmsStatusReceiver can flip it to sent/failed. Storing
-     *  alone would leave it on "Sending…" forever. */
-    fun forwardMessage(messageId: Long, targetConversationId: Long) =
-        forwardMessages(listOf(messageId), targetConversationId)
 
     /**
      * Forwards every selected row, one message each.
@@ -2142,8 +2117,6 @@ open class MainActivity : FragmentActivity() {
                         "transfer-log" to 3,
                         "add-people" to 3, "mms-check" to 3, "scheduled" to 2)
                 val reduceMotion = vm.a11y.reduceMotionEnabled
-                val navSlide = motionTween<IntOffset>(reduceMotion, Motion.DURATION_MEDIUM2)
-                val navFade = motionTween<Float>(reduceMotion, Motion.DURATION_SHORT4)
 
                 // #478: a phone keeps the list behind and the route stack over
                 // it, the way it always has. At an expanded width the two become

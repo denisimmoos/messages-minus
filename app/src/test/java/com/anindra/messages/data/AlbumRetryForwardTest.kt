@@ -1,7 +1,6 @@
 package com.anindra.messages.data
 
 import java.io.File
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -41,36 +40,6 @@ class AlbumRetryForwardTest {
         assertTrue(
             "every picture must travel in the one PDU",
             retry.contains("rows.map { Uri.parse(it.mediaUri) }"),
-        )
-    }
-
-    @Test
-    fun forwardingSelectionNamesEachMessageOnce() {
-        val forward = section(activity, "fun forwardMessages(")
-        assertTrue(
-            "a selection names every row of an album, so repeats must collapse",
-            forward.contains("msg.sysId > 0 && !seen.add(msg.sysId)"),
-        )
-        assertTrue(
-            "the one-argument entry point must go through the same grouping",
-            section(activity, "fun forwardMessage(").contains("forwardMessages(listOf(messageId)"),
-        )
-        val unit = section(activity, "private suspend fun forwardOne(")
-        assertTrue(
-            "the album is resolved from the provider id",
-            unit.contains("repo.messagesBySysId(msg.sysId)"),
-        )
-        assertTrue(
-            "the forwarded album is stored as several rows of one message",
-            unit.contains("repo.sendMediaAlbum(targetConversationId, types, uris, caption)"),
-        )
-        assertFalse(
-            "the old one-row forward must be gone",
-            activity.contains("repo.sendMedia(targetConversationId, plan.mediaType"),
-        )
-        assertTrue(
-            "the chat hands the whole selection over in one call",
-            chat.contains("vm.forwardMessages(targets, targetId)"),
         )
     }
 

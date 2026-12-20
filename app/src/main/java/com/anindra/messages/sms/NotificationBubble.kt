@@ -8,7 +8,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.Person
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
-import androidx.core.graphics.drawable.IconCompat
 
 /**
  * Turns a conversation's notification into a conversation bubble (#354).

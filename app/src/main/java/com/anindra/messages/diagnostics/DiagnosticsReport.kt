@@ -22,7 +22,6 @@ import com.anindra.messages.crash.CrashReporter
 import com.anindra.messages.sms.NotificationHelper
 import com.anindra.messages.data.BackupHealth
 import com.anindra.messages.data.CalendarSystem
-import com.anindra.messages.data.DownloadsStore
 import com.anindra.messages.data.SettingsStore
 import com.anindra.messages.data.SimCard
 import com.anindra.messages.data.SimCards

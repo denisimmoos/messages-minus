@@ -58,37 +58,4 @@ class MmsConfigTest {
         assertEquals("enableMMSDeliveryReports", MmsConfig.KEY_DELIVERY_REPORT)
         assertEquals("enableMMSReadReports", MmsConfig.KEY_READ_REPORT)
     }
-
-    @Test
-    fun clampsNegativeMessageSizeInsteadOfAcceptingIt() {
-        // A carrier that reports -1 must not make every payload "fit".
-        val config = MmsConfig.from(
-            FakeCarrierValues(mapOf(MmsConfig.KEY_MAX_MESSAGE_SIZE to -1))
-        )
-        assertEquals(0, config.maxMessageSize)
-        assertFalse(config.acceptsPayload(1))
-    }
-
-    @Test
-    fun enforcesPayloadCap() {
-        val config = MmsConfig(maxMessageSize = 1_000)
-        assertTrue(config.acceptsPayload(0))
-        assertTrue(config.acceptsPayload(1_000))
-        assertFalse(config.acceptsPayload(1_001))
-        assertFalse(config.acceptsPayload(5_000_000))
-    }
-
-    @Test
-    fun reportHeadersDefaultToNo() {
-        val config = MmsConfig()
-        assertEquals(MmsConfig.NO, config.deliveryReportHeader())
-        assertEquals(MmsConfig.NO, config.readReportHeader())
-    }
-
-    @Test
-    fun reportHeadersFollowTheCarrier() {
-        val config = MmsConfig(deliveryReport = true, readReport = true)
-        assertEquals(MmsConfig.YES, config.deliveryReportHeader())
-        assertEquals(MmsConfig.YES, config.readReportHeader())
-    }
 }

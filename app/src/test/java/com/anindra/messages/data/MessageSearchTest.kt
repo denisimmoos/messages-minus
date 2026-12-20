@@ -2,7 +2,6 @@ package com.anindra.messages.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -79,23 +78,6 @@ class MessageSearchTest {
                 body, "please", locked = true, hideLinks = false, redactor = redactor
             )
         )
-    }
-
-    @Test
-    fun focusedIdIsTheNewestMatch() {
-        val messages = listOf(
-            msg(1, "no hit here"),
-            msg(2, "an abc early"),
-            msg(3, "nothing"),
-            msg(4, "the abc late")
-        )
-        assertEquals(4L, MessageSearch.focusedId(messages, "abc"))
-    }
-
-    @Test
-    fun focusedIdIsNullWhenNothingMatches() {
-        val messages = listOf(msg(1, "no hit"), msg(2, "still none"))
-        assertNull(MessageSearch.focusedId(messages, "abc"))
     }
 
     @Test

@@ -19,10 +19,6 @@ object ScheduledTime {
     fun selectedDate(selectedDateMillis: Long): LocalDate =
         Instant.ofEpochMilli(selectedDateMillis).atZone(ZoneOffset.UTC).toLocalDate()
 
-    /** Local midnight of the day [selectedDateMillis] represents. */
-    fun localStartOfDay(selectedDateMillis: Long, zone: ZoneId = ZoneId.systemDefault()): Long =
-        selectedDate(selectedDateMillis).atStartOfDay(zone).toInstant().toEpochMilli()
-
     /** The instant at [hour]:[minute] on the day [selectedDateMillis] represents. */
     fun atTime(
         selectedDateMillis: Long,

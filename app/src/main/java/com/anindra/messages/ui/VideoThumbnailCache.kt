@@ -31,10 +31,6 @@ internal class ThumbnailLruCache<V>(private val maxEntries: Int) {
 
     @Synchronized
     fun size(): Int = entries.size
-
-    /** Keys oldest-first; diagnostics and tests only. */
-    @Synchronized
-    fun keysOldestFirst(): List<String> = entries.keys.toList()
 }
 
 /**
@@ -57,9 +53,4 @@ internal object VideoThumbnailCache {
     fun frame(context: Context, uri: String): ImageBitmap? = synchronized(frames) {
         frames.get(uri) ?: VideoThumbnail.decode(context, uri)?.also { frames.put(uri, it) }
     }
-
-    /** Drops every cached frame; a part deleted outside the app must not linger. */
-    fun invalidateAll() = frames.clear()
-
-    fun cachedCount(): Int = frames.size()
 }

@@ -175,20 +175,6 @@ class Lane4MmsMediaTest {
     }
 
     @Test
-    fun goneAndLineDisabledSendsAreTerminal() {
-        assertEquals(
-            MmsRetry.SendDisposition.FAIL_FINAL,
-            MmsRetry.sendDisposition(SmsManager.MMS_ERROR_HTTP_FAILURE, 404),
-        )
-        assertEquals(
-            MmsRetry.SendDisposition.FAIL_FINAL,
-            MmsRetry.sendDisposition(SmsManager.MMS_ERROR_MMS_DISABLED_BY_CARRIER),
-        )
-        assertTrue(MmsRetry.isTerminalSend(MmsRetry.SendDisposition.FAIL_FINAL))
-        assertFalse(MmsRetry.isTerminalSend(MmsRetry.SendDisposition.RETRY_WAIT_FOR_DATA))
-    }
-
-    @Test
     fun transientAndUnknownSendsAreRetryableNotTerminal() {
         assertEquals(
             MmsRetry.SendDisposition.RETRY_AUTO,

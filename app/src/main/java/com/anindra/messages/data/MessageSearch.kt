@@ -29,15 +29,6 @@ object MessageSearch {
     ): Boolean = !locked && matches(if (hideLinks) redactor(body) else body, query)
 
     /**
-     * The newest message in [messages] whose body matches [query], or null.
-     * The list is oldest-first, so the newest hit is the last one — that is the
-     * message a snippet match is most likely to be.
-     */
-    fun focusedId(messages: List<Message>, query: String): Long? =
-        if (query.isBlank()) null
-        else messages.lastOrNull { matches(it.body, query) }?.id
-
-    /**
      * Every occurrence of [query] in [body], case-insensitively, as inclusive
      * ranges the bubble can style. Matching without folding the string keeps
      * the offsets valid for characters whose lowercase form changes length.
@@ -79,25 +70,7 @@ object MessageSearch {
     fun likeEscape(query: String): String =
         query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
-    /** A contains-pattern for [query] under the [likeEscape] rule. */
-    fun likePattern(query: String): String = "%${likeEscape(query)}%"
-
     /** Whitespace-separated terms of [query], for tokenised matching. */
     fun searchTokens(query: String): List<String> =
         query.split(Regex("\\s+")).filter { it.isNotBlank() }
-
-    /**
-     * An FTS5 `MATCH` expression for [query]: every token quoted and
-     * prefix-matched, joined with `AND`. Null for a blank query. This is
-     * groundwork only — the repository still answers with LIKE, because a
-     * trigram/token index changes substring semantics, so switching needs
-     * its own migration and verification rather than a query swap.
-     */
-    fun ftsMatch(query: String): String? {
-        val tokens = searchTokens(query)
-        if (tokens.isEmpty()) return null
-        return tokens.joinToString(" AND ") { token ->
-            "\"" + token.replace("\"", "\"\"") + "\"*"
-        }
-    }
 }

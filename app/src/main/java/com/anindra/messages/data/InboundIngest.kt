@@ -24,8 +24,6 @@ object InboundIngest {
         addressBlocked -> InboundKind.BLOCKED_NUMBER
         else -> InboundKind.NORMAL
     }
-
-    fun isBlocked(kind: InboundKind): Boolean = kind != InboundKind.NORMAL
 }
 
 /**

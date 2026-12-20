@@ -57,4 +57,12 @@ class SpamModeTest {
         assertEquals(listOf("personal", "transactions", "otp"), InboxCategory.entries.map { it.key })
         assertEquals(null, InboxCategory.fromKey("spam"))
     }
+
+    @Test
+    fun removedFeaturesLeaveNoPreferencesBehind() {
+        assertEquals(
+            setOf("spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders", "retention_keyword_messages"),
+            SettingsStore.RETIRED_KEYS
+        )
+    }
 }

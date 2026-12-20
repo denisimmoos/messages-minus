@@ -95,16 +95,4 @@ class ContainerTransformTest {
         assertEquals(0, ContainerTransform.durationMs(true))
         assertEquals(Motion.DURATION_MEDIUM2, ContainerTransform.durationMs(false))
     }
-
-    @Test
-    fun theFadeEndsBeforeThePushDoes() {
-        assertTrue(
-            "the fade has to finish while the rows are still settling",
-            ContainerTransform.FADE_SHARE < 1f
-        )
-        assertTrue(
-            "the rows start after the screen has begun to appear",
-            ContainerTransform.ROWS_START < ContainerTransform.FADE_SHARE
-        )
-    }
 }

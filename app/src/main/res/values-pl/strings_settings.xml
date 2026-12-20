@@ -111,8 +111,6 @@
         <item quantity="many">%1$d zablokowanych</item>
         <item quantity="other">%1$d zablokowanych</item>
     </plurals>
-    <string name="blocked_numbers_empty_message">Zablokowane numery nie mogą do Ciebie pisać.</string>
-    <string name="blocked_numbers_unblock">Odblokuj</string>
     <string name="settings_privacy_title">Tryb prywatności</string>
     <string name="settings_privacy_subtitle">Ukrywaj zawartość przed zrzutami ekranu i nagrywaniem ekranu</string>
     <string name="settings_applock_title">Blokada aplikacji</string>
@@ -168,7 +166,6 @@
     <string name="settings_import_source_sms_ie_title">Import/eksport SMS (.zip, .json)</string>
     <string name="settings_import_quik_title">Kopia QUIK (QKSMS)</string>
     <string name="settings_pinch_zoom_title">Powiększanie tekstu szczypaniem</string>
-    <string name="settings_import_sms_ie_failed">Nie można odczytać tego pliku kopii zapasowej</string>
     <string name="settings_import_failed">Import nie powiódł się: %s</string>
     <string name="settings_merge_title">Scal z istniejącymi wiadomościami</string>
     <string name="settings_merge_subtitle">Zachowaj bieżące wiadomości i dodaj dane z kopii zapasowej</string>

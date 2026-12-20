@@ -34,21 +34,6 @@ fun SearchableSettingsCard(card: Int, content: @Composable () -> Unit) {
 }
 
 @Composable
-fun SearchableGroupedRowList(
-    card: Int,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit
-) {
-    val offsets = LocalSearchCardOffsets.current
-    GroupedRowList(
-        modifier.onGloballyPositioned {
-            offsets[card] = it.positionInParent().y.toInt()
-        },
-        content = content
-    )
-}
-
-@Composable
 private fun SettingsSearchJumpEffect(
     scrollState: ScrollState,
     cardOffsets: MutableMap<Int, Int>,

@@ -105,13 +105,6 @@ object CrashReportStore {
     const val REPORT_FILE = "messages-crash-report.txt"
     const val ZIP_FILE = "messages-crash-report.zip"
 
-    /** Publishes a report to Downloads/Messages. Only called from the crash
-     *  dialog's explicit export/copy actions, never automatically on crash:
-     *  a crash report stays in the app-private [DIR_NAME] until the user
-     *  chooses to send it somewhere. Best-effort. */
-    fun saveToDownloads(context: Context, text: String): Boolean =
-        DownloadsStore.write(context, REPORT_FILE, "text/plain", text.toByteArray())
-
     /** Bundles every stored report into a zip in Downloads/Messages (no share
      *  chooser: on many devices application/zip has no useful share target). */
     fun exportZipToDownloads(context: Context): Boolean = try {

@@ -7,42 +7,22 @@ import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Chat
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Drafts
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Forward
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.MarkChatRead
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.SelectAll
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.anindra.messages.ui.ChatSchedulePicker
-import com.anindra.messages.ui.ConversationRow
-import com.anindra.messages.ui.ImportRadioGroup
 import com.anindra.messages.ui.ScheduledRow
-import com.anindra.messages.ui.SheetActionRow
-import com.anindra.messages.ui.StartChatFab
-import com.anindra.messages.ui.SwipeConversationItem
 import com.anindra.messages.ui.legacy.ConversationRow as LegacyConversationRow
 import com.anindra.messages.ui.legacy.LegacySettingsScaffold
 import com.anindra.messages.ui.legacy.ImportRadioGroup as LegacyImportRadioGroup
 import com.anindra.messages.ui.legacy.SheetActionRow as LegacySheetActionRow
 import com.anindra.messages.ui.legacy.StartChatFab as LegacyStartChatFab
-import com.anindra.messages.ui.legacy.SwipeConversationItem as LegacySwipeConversationItem
 
 /**
  * The legacy list, which is the default UI, previewed alongside the redesigned

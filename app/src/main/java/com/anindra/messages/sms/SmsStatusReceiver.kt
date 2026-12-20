@@ -1,6 +1,5 @@
 package com.anindra.messages.sms
 
-import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.ContentValues
 import android.content.Context

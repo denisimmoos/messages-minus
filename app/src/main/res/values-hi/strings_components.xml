@@ -12,8 +12,6 @@
     <string name="time_now">अभी</string>
     <string name="time_today">आज</string>
     <string name="time_minutes">%s मिनट</string>
-    <string name="time_format_date">MMM d</string>
-    <string name="time_format_divider">EEE, MMM d</string>
     <!-- Contacts -->
     <string name="contact_work_profile">कार्य प्रोफ़ाइल संपर्क</string>
     <!-- Accessibility -->
@@ -49,7 +47,6 @@
     <string name="icon_cancel">रद्द करें</string>
     <!-- Message statuses -->
     <string name="status_delivered">वितरित</string>
-    <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">अंग्रहीत करें</string>
     <string name="sheet_unpin">अनपिन</string>

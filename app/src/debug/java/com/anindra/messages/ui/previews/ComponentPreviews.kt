@@ -2,7 +2,6 @@ package com.anindra.messages.ui.previews
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -856,5 +855,14 @@ private fun ScheduleDialogPreview() {
 private fun LocationDialogPreview() {
     MessagesTheme(mode = "system") {
         LocationDialog(onDismiss = {}, onSend = {})
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Attach tile", showBackground = true, widthDp = 160)
+@Composable
+private fun AttachTilePreview() {
+    Stage {
+        AttachTile(label = "Gallery", icon = Icons.Rounded.Image, width = 104.dp, height = 96.dp, onClick = {})
     }
 }

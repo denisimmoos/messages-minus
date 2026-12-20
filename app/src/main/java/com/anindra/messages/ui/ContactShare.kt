@@ -5,7 +5,6 @@ import android.net.Uri
 import android.provider.ContactsContract
 import androidx.core.content.FileProvider
 import java.io.File
-import java.util.Locale
 
 /**
  * A contact sent as a vCard.
@@ -118,8 +117,4 @@ object ContactShare {
     /** Whether a number looks like something a vCard can carry. */
     fun isSendable(number: String): Boolean =
         number.count { it.isDigit() } >= MIN_DIGITS && number.none { it.isISOControl() }
-
-    @Suppress("unused")
-    private fun Locale.isRightToLeft(): Boolean =
-        java.text.DecimalFormatSymbols.getInstance(this).zeroDigit != '0'
 }

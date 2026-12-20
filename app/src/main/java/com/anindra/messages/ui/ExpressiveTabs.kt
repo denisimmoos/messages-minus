@@ -1,5 +1,6 @@
 package com.anindra.messages.ui
 
+import androidx.compose.runtime.getValue
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -25,7 +26,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.ripple
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,7 +44,7 @@ import com.anindra.messages.ui.theme.motionTween
 data class ExpressiveTab(val labelRes: Int, val icon: ImageVector? = null)
 
 /**
- * Connected single-select tab row shared by Spam & blocked and Trash: equal-width
+ * Connected single-select tab row used by Trash: equal-width
  * buttons with a small gap, the active pill fully rounded on its outer edge while
  * the inactive inner edge stays less rounded — the GM-style M3 switcher.
  */

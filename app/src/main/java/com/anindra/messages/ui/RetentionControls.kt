@@ -1,5 +1,7 @@
 package com.anindra.messages.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
@@ -17,10 +19,8 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -30,7 +30,7 @@ import com.anindra.messages.R
 import com.anindra.messages.data.RetentionPolicy
 
 /**
- * The "how long do you keep things" control for Trash and Spam & Blocked, as an
+ * The "how long do you keep things" control for Trash and Blocked, as an
  * app-bar action so it does not push the folder list down. Whether auto-delete
  * runs at all, and which buckets it covers, lives in Advanced; this is only the
  * span, so the answer sits with the folder it applies to.

@@ -39,36 +39,9 @@ class SelectionToolbarTest {
     }
 
     @Test
-    fun deleteIsAlwaysAvailableWhenSomethingIsSelected() {
-        assertFalse(SelectionToolbar.showDelete(0))
-        assertTrue(SelectionToolbar.showDelete(1))
-        assertTrue(SelectionToolbar.showDelete(3))
-    }
-
-    @Test
-    fun selectionIsActiveOnlyWithASelection() {
-        assertFalse(SelectionToolbar.isSelectionActive(0))
-        assertTrue(SelectionToolbar.isSelectionActive(1))
-        assertTrue(SelectionToolbar.isSelectionActive(4))
-    }
-
-    @Test
     fun lockLabelTogglesOnAllLocked() {
         assertEquals(R.string.chat_lock_dialog, SelectionToolbar.lockLabelRes(allLocked = false))
         assertEquals(R.string.chat_unlock_dialog, SelectionToolbar.lockLabelRes(allLocked = true))
-    }
-
-    @Test
-    fun nonDestructiveActionsKeepTheSelection() {
-        assertFalse(SelectionToolbar.clearsSelection(SelectionToolbar.Action.COPY))
-        assertFalse(SelectionToolbar.clearsSelection(SelectionToolbar.Action.SHARE))
-        assertFalse(SelectionToolbar.clearsSelection(SelectionToolbar.Action.FORWARD))
-    }
-
-    @Test
-    fun destructiveActionsClearTheSelection() {
-        assertTrue(SelectionToolbar.clearsSelection(SelectionToolbar.Action.TRASH))
-        assertTrue(SelectionToolbar.clearsSelection(SelectionToolbar.Action.LOCK))
     }
 
     @Test

@@ -107,8 +107,6 @@
         <item quantity="one">已封鎖 %1$d 個</item>
         <item quantity="other">已封鎖 %1$d 個</item>
     </plurals>
-    <string name="blocked_numbers_empty_message">你封鎖的號碼無法傳送訊息給你。</string>
-    <string name="blocked_numbers_unblock">解除封鎖</string>
     <string name="settings_privacy_title">隱私模式</string>
     <string name="settings_privacy_subtitle">從螢幕截圖和錄製中隱藏內容</string>
     <string name="settings_applock_title">應用程式鎖定</string>
@@ -160,7 +158,6 @@
     <string name="settings_import_source_sms_ie_title">簡訊匯入/匯出 (.zip, .json)</string>
     <string name="settings_import_quik_title">QUIK（QKSMS）備份</string>
     <string name="settings_pinch_zoom_title">雙指縮放文字</string>
-    <string name="settings_import_sms_ie_failed">無法讀取該備份檔案</string>
     <string name="settings_import_failed">匯入失敗：%s</string>
     <string name="settings_merge_title">與現有訊息合併</string>
     <string name="settings_merge_subtitle">保留目前的訊息並加入備份中的訊息</string>

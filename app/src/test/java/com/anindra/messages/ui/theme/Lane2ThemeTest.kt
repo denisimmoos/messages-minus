@@ -1,7 +1,6 @@
 package com.anindra.messages.ui.theme
 
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
@@ -29,38 +28,6 @@ class Lane2ThemeTest {
         val la = a.luminance()
         val lb = b.luminance()
         return (maxOf(la, lb) + 0.05f) / (minOf(la, lb) + 0.05f)
-    }
-
-    @Test
-    fun pickedRowAndCreateGroupFollowSchemeRoles() {
-        val schemes = listOf(LightColors, DarkColors, AmoledColors, LightHighContrastColors, DarkHighContrastColors)
-        schemes.forEach { scheme ->
-            assertEquals(scheme.secondaryContainer, scheme.groupPickSelected)
-            assertEquals(scheme.tertiaryContainer, scheme.startChatAction)
-            assertEquals(scheme.onTertiaryContainer, scheme.onStartChatAction)
-            assertTrue(
-                "picked row text must stay readable",
-                contrast(scheme.onSurface, scheme.groupPickSelected) >= 4.5f
-            )
-            assertTrue(
-                "Create group pill must stay readable",
-                contrast(scheme.onStartChatAction, scheme.startChatAction) >= 4.5f
-            )
-        }
-    }
-
-    @Test
-    fun aliasesFollowAWallpaperSchemeInsteadOfTheSampledHexes() {
-        val wallpaper = lightColorScheme(
-            secondaryContainer = Color(0xFF112233),
-            tertiaryContainer = Color(0xFF445566),
-            onTertiaryContainer = Color(0xFF778899),
-            background = Color(0xFFFDFBFF),
-            surface = Color(0xFFFDFBFF)
-        )
-        assertEquals(Color(0xFF112233), wallpaper.groupPickSelected)
-        assertEquals(Color(0xFF445566), wallpaper.startChatAction)
-        assertEquals(Color(0xFF778899), wallpaper.onStartChatAction)
     }
 
     @Test

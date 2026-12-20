@@ -1,18 +1,8 @@
 package com.anindra.messages.ui.previews
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
 import com.anindra.messages.data.SwipeAction
 import com.anindra.messages.ui.ChatMessageList
 import com.anindra.messages.ui.ConversationsTab
@@ -20,16 +10,10 @@ import com.anindra.messages.ui.EmptyTrash
 import com.anindra.messages.ui.GroupedRowList
 import com.anindra.messages.ui.ImageBubble
 import com.anindra.messages.ui.MmsSupportScreen
-import com.anindra.messages.ui.ProvideShimmer
 import com.anindra.messages.ui.RowPosition
-import com.anindra.messages.ui.SettingsFooter
 import com.anindra.messages.ui.SettingsGroup
 import com.anindra.messages.ui.SettingsRow
-import com.anindra.messages.ui.SkeletonMessageRow
-import com.anindra.messages.ui.SwipeActionPreview
 import com.anindra.messages.ui.SwipeActionsScreen
-import com.anindra.messages.ui.SwipeConversationItem
-import com.anindra.messages.ui.SwipeDirection
 import com.anindra.messages.ui.legacy.SettingsCard
 import com.anindra.messages.ui.legacy.SettingsGroup as LegacySettingsGroup
 

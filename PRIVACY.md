@@ -23,7 +23,7 @@ It goes nowhere else.
 | Data | Why | Where it stays |
 |---|---|---|
 | SMS/MMS content (senders, recipients, bodies, attachments, timestamps, delivery state) | To provide the messaging service: list, read, send, and receive messages | On-device database / system SMS provider. Sent to the recipient only via your carrier when you send |
-| Contacts (display name and phone number) | To label conversations, offer pickers, and address new messages | Read live from the Android contacts provider; not copied into a developer service. A default-off opt-in for work-profile (enterprise) contacts is specified in `audit-fixes/lane-7-integrator.md` (L7-08, awaiting maintainer confirm) |
+| Contacts (display name and phone number) | To label conversations, offer pickers, and address new messages | Read live from the Android contacts provider; not copied into a developer service. |
 | SIM / subscription info (slot, carrier/display name) | To let you choose and label the SIM a message is sent from | On-device; read only when you open a SIM picker or label a send |
 | Coarse location (last known fix) | Only when you tap "Use my location" in the location-share dialog | Put into an editable `geo:` link in the dialog; sent only if you press Send, as message text. Coordinates are rounded to 5 decimal places (~1.1 m) and the dialog warns that the recipient can see it — edit the field first if you want only a rough area |
 | Microphone audio | Only while you hold the mic button to record a voice note | Recorded to a local file and sent as an MMS attachment; saved copies go to the folder you choose |
@@ -71,12 +71,14 @@ simply shows nothing / stays empty instead of crashing or nagging.
 
 ## Retention and deletion
 
-- Trash and Spam & blocked items are auto-purged after a retention period
+- Trash and Blocked items are auto-purged after a retention period
   (default 30 days, configurable in Settings, or retention can be turned
-  off entirely). Keyword-blocked messages land in Spam & blocked, not
-  Trash, and age out under the spam retention.
+  off entirely).
+- Messages from a number marked as spam with "Delete as they arrive" are
+  never stored. The Spammers list keeps only the number, the date it was
+  marked and a count of messages since.
 - You can permanently delete individual messages/conversations, empty
-  Trash or Spam & blocked, and delete the whole message store from the
+  Trash or Blocked, and delete the whole message store from the
   app at any time.
 - Drafts are held per conversation until you send or clear them.
 - Uninstalling the app removes its private storage (database, settings,

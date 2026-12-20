@@ -56,19 +56,4 @@ class SwipeDirectionMappingTest {
             swipeActionFor(travelsRight = false, left, SwipeAction.OFF)
         )
     }
-
-    @Test
-    fun theSettingsLabelResolvesToTheSameActionTheGestureRuns() {
-        // SwipeDirection.LEFT is what the "Swipe left" row edits, and its preview
-        // draws the block on the right-hand edge, i.e. a leftward swipe. The
-        // gesture has to agree with both.
-        assertEquals(
-            SwipeDirection.LEFT.resolveAction(left, right),
-            swipeActionFor(travelsRight = false, left, right)
-        )
-        assertEquals(
-            SwipeDirection.RIGHT.resolveAction(left, right),
-            swipeActionFor(travelsRight = true, left, right)
-        )
-    }
 }

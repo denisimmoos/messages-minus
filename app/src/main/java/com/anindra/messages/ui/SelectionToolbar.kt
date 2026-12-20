@@ -24,16 +24,12 @@ object SelectionToolbar {
     /** Trash is offered for every selection and moves those messages to Trash. */
     fun showTrash(count: Int): Boolean = count >= 1
 
-    fun showDelete(count: Int): Boolean = count >= 1
-
     /** Star is offered for every selection; several messages toggle together. */
     fun showStar(count: Int): Boolean = count >= 1
 
     /** Lock/Unlock toggles to "Unlock" only when every selected message is locked. */
     fun lockLabelRes(allLocked: Boolean): Int =
         if (allLocked) R.string.chat_unlock_dialog else R.string.chat_lock_dialog
-
-    fun isSelectionActive(count: Int): Boolean = count > 0
 
     /** Every selected row that carries a file. A multi-picture album is several
      *  rows sharing one bubble, so Save has to cover all of them; taking the
@@ -84,8 +80,4 @@ object SelectionToolbar {
      *  actions (copy, share, forward) leave the selection in place so the user
      *  can chain actions; destructive/state-changing ones (trash, lock) clear it. */
     enum class Action { COPY, SHARE, FORWARD, TRASH, LOCK }
-    fun clearsSelection(action: Action): Boolean = when (action) {
-        Action.COPY, Action.SHARE, Action.FORWARD -> false
-        Action.TRASH, Action.LOCK -> true
-    }
 }

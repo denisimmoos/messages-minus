@@ -17,35 +17,12 @@ class MmsSupportTest {
     }
 
     @Test
-    fun detectsAnnouncedButUndownloadedInboxMms() {
-        assertTrue(MmsSupport.isPendingDownload(1, MmsSupport.PDU_NOTIFICATION_IND))
-        assertFalse(MmsSupport.isPendingDownload(1, MmsSupport.PDU_RETRIEVE_CONF))
-        assertFalse(MmsSupport.isPendingDownload(1, MmsSupport.PDU_SEND_REQ))
-        assertFalse(MmsSupport.isPendingDownload(2, MmsSupport.PDU_NOTIFICATION_IND))
-        assertFalse(MmsSupport.isPendingDownload(3, MmsSupport.PDU_NOTIFICATION_IND))
-        assertEquals("msg_box=1 AND m_type=130", MmsSupport.PENDING_DOWNLOAD_SELECTION)
-        assertEquals("content://mms/42", MmsSupport.messageContentUri(42))
-    }
-
-    @Test
     fun resolvesAttachmentMimeWhenTheProviderIsSilent() {
         assertEquals("image/png", MmsSupport.defaultAttachmentMime("image/png", "content://x/a"))
         assertEquals("image/jpeg", MmsSupport.defaultAttachmentMime("image/jpeg; charset=binary", "content://x/a"))
         assertEquals("video/mp4", MmsSupport.defaultAttachmentMime(null, "content://x/clip.MP4"))
         assertEquals("audio/mp4", MmsSupport.defaultAttachmentMime("  ", "content://x/clip.m4a"))
         assertEquals("image/jpeg", MmsSupport.defaultAttachmentMime(null, "content://x/photo"))
-    }
-
-    @Test
-    fun buildsAttachmentPlusOptionalTextPart() {
-        val withCaption = MmsSupport.outgoingParts("image/png", "hello")
-        assertEquals(2, withCaption.size)
-        assertEquals("image", withCaption[0].name)
-        assertEquals("image/png", withCaption[0].mimeType)
-        assertFalse(withCaption[0].isText)
-        assertEquals("text/plain", withCaption[1].mimeType)
-        assertTrue(withCaption[1].isText)
-        assertEquals(1, MmsSupport.outgoingParts("image/png", "  ").size)
     }
 
     @Test
@@ -368,14 +345,6 @@ class MmsSupportTest {
             "audio/mp4",
             MmsSupport.defaultAttachmentMime("audio/mp4a-latm", "content://voice/1.m4a")
         )
-    }
-
-    @Test
-    fun aVoiceAttachmentIsNamedAsAudioInTheSmilLayout() {
-        val parts = MmsSupport.outgoingParts("audio/mp4", "")
-        assertEquals("audio", parts[0].name)
-        assertEquals("audio/mp4", parts[0].mimeType)
-        assertEquals("image", MmsSupport.outgoingParts("image/png", "")[0].name)
     }
 
     @Test

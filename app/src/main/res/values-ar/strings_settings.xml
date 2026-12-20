@@ -115,8 +115,6 @@
         <item quantity="many">%1$d محظورة</item>
         <item quantity="other">%1$d محظورة</item>
     </plurals>
-    <string name="blocked_numbers_empty_message">لا يمكن للأرقام التي تحظرها مراسلتك.</string>
-    <string name="blocked_numbers_unblock">إلغاء الحظر</string>
     <string name="settings_privacy_title">وضع الخصوصية</string>
     <string name="settings_privacy_subtitle">إخفاء المحتوى من لقطات الشاشة وتسجيل الشاشة</string>
     <string name="settings_applock_title">قفل التطبيق</string>
@@ -176,7 +174,6 @@
     <string name="settings_import_source_sms_ie_title">استيراد/تصدير SMS (.zip, .json)</string>
     <string name="settings_import_quik_title">نسخة QUIK (QKSMS) الاحتياطية</string>
     <string name="settings_pinch_zoom_title">تكبير نص المحادثة بالقرص</string>
-    <string name="settings_import_sms_ie_failed">تعذر قراءة ملف النسخة الاحتياطية</string>
     <string name="settings_import_failed">فشل الاستيراد: %s</string>
     <string name="settings_merge_title">الدمج مع الرسائل الحالية</string>
     <string name="settings_merge_subtitle">إبقاء الرسائل الحالية وإضافة بيانات النسخة الاحتياطية</string>

@@ -12,8 +12,6 @@
     <string name="time_now">現在</string>
     <string name="time_today">今天</string>
     <string name="time_minutes">%s 分鐘</string>
-    <string name="time_format_date">MM 月 d 日</string>
-    <string name="time_format_divider">EEE, MMM d</string>
     <!-- Contacts -->
     <string name="contact_work_profile">工作檔案聯絡人</string>
     <!-- Accessibility -->
@@ -49,7 +47,6 @@
     <string name="icon_cancel">取消</string>
     <!-- Message statuses -->
     <string name="status_delivered">已送達</string>
-    <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">取消封存</string>
     <string name="sheet_unpin">取消置頂</string>

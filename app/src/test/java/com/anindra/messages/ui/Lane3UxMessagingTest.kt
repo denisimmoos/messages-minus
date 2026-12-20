@@ -2,11 +2,9 @@ package com.anindra.messages.ui
 
 import com.anindra.messages.data.InboundIngest
 import com.anindra.messages.data.InboundKind
-import com.anindra.messages.data.MessageSearch
 import com.anindra.messages.data.MmsBlockRouting
 import com.anindra.messages.data.NotificationActionExtras
 import com.anindra.messages.data.ReactionFallback
-import com.anindra.messages.data.ScheduledMessage
 import com.anindra.messages.data.SearchFilters
 import com.anindra.messages.data.UnreadCountRestore
 import org.junit.Assert.assertEquals
@@ -19,30 +17,7 @@ class Lane3UxMessagingTest {
 
     // Draft autosave
 
-    @Test
-    fun draftWaitsForLoadAndDebounce() {
-        assertFalse(DraftAutosave.shouldSave(false, "hi", "", 10_000, 0))
-        assertFalse(DraftAutosave.shouldSave(true, "hi", "hi", 10_000, 0))
-        assertFalse(DraftAutosave.shouldSave(true, "hi", "", 399, 0))
-        assertTrue(DraftAutosave.shouldSave(true, "hi", "", 400, 0))
-        assertTrue(DraftAutosave.shouldSaveOnLeave(true, "hi", ""))
-        assertFalse(DraftAutosave.shouldSaveOnLeave(true, "hi", "hi"))
-    }
-
     // Search groundwork
-
-    @Test
-    fun likeEscapeKeepsWildcardsLiteral() {
-        assertEquals("%100\\%\\_\\\\%", MessageSearch.likePattern("100%_\\"))
-        assertEquals(listOf("cat", "dog"), MessageSearch.searchTokens(" cat  dog "))
-    }
-
-    @Test
-    fun ftsMatchQuotesAndPrefixesEveryToken() {
-        assertEquals("\"cat\"* AND \"do\"\"g\"*", MessageSearch.ftsMatch("cat do\"g"))
-        assertNull(MessageSearch.ftsMatch("  "))
-        assertNull(MessageSearch.ftsMatch(""))
-    }
 
     @Test
     fun anyFilterCoversFromAndMessageFilters() {
@@ -147,15 +122,6 @@ class Lane3UxMessagingTest {
     }
 
     // OTP tap-copy
-
-    @Test
-    fun otpTapCopyFindsTheCodeAtTheTapOffset() {
-        val body = "Your OTP is 482913 ok"
-        assertEquals("482913", OtpTapCopy.codeAt(body, body.indexOf("482913") + 2))
-        assertNull(OtpTapCopy.codeAt(body, 0))
-        assertNull(OtpTapCopy.codeAt(body, body.length - 1))
-        assertEquals("482 913", OtpTapCopy.clipboardText(" 482 913 "))
-    }
 
     // Scheduled re-arm after reboot
 

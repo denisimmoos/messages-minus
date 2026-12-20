@@ -32,12 +32,6 @@ data class MmsConfig(
      */
     val imageLimitsReported: Boolean = false
 ) {
-    /** A carrier cap must be enforced before the PDU reaches the radio, not after. */
-    fun acceptsPayload(bytes: Long): Boolean = bytes in 0..maxMessageSize.toLong()
-
-    fun deliveryReportHeader(): Int = if (deliveryReport) YES else NO
-
-    fun readReportHeader(): Int = if (readReport) YES else NO
 
     companion object {
         /** `PduHeaders.VALUE_YES` / `VALUE_NO`, repeated to keep this file android-free. */

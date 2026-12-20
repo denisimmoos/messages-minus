@@ -55,11 +55,4 @@ object LocationFixRules {
     /** Six decimals is about 10 cm, which is finer than any phone's fix. */
     fun formatCoordinate(value: Double): String =
         String.format(Locale.ROOT, "%.6f", value)
-
-    /** The fix carried by a state, if any, so a reload can keep it on screen. */
-    fun fixOf(state: LocationFixState): LocationFix? = when (state) {
-        is LocationFixState.Ready -> state.fix
-        is LocationFixState.Locating -> state.previous
-        else -> null
-    }
 }

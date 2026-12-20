@@ -1,7 +1,5 @@
 package com.anindra.messages.voice
 
-import com.anindra.messages.mms.SendReqBuilder
-import com.anindra.messages.mms.spi.BudgetPolicy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -20,18 +18,6 @@ class VoiceNotePolicyTest {
         // and two 512 B part allowances before the attachment gets anything.
         // The old raw-cap arithmetic advertised 61 s, which the fitter rejected.
         assertEquals(58, VoiceNotePolicy.maxSecondsForCarrier(307_200))
-    }
-
-    @Test
-    fun theAdvertisedLengthAlwaysFitsTheAttachmentBudget() {
-        val cap = 307_200
-        val budget = BudgetPolicy.attachmentBudget(
-            carrierMaxMessageSize = cap,
-            captionBytes = 0,
-            partCount = SendReqBuilder.partCount(""),
-        )
-        val seconds = VoiceNotePolicy.maxSecondsForCarrier(cap)
-        assertTrue(VoiceNotePolicy.estimatedBytes(seconds) <= budget)
     }
 
     @Test
@@ -57,14 +43,6 @@ class VoiceNotePolicyTest {
     fun theCapNeverExceedsTheHardLimit() {
         assertEquals(VoiceNotePolicy.MAX_SECONDS, VoiceNotePolicy.maxSeconds(10_000_000))
         assertEquals(VoiceNotePolicy.MAX_SECONDS, VoiceNotePolicy.maxSecondsForCarrier(10_000_000))
-    }
-
-    @Test
-    fun theEstimateIsTheSameArithmeticTheCapUses() {
-        val seconds = VoiceNotePolicy.maxSecondsForCarrier(307_200)
-        assertTrue(VoiceNotePolicy.estimatedBytes(seconds) <= 307_200)
-        assertEquals(VoiceNotePolicy.bytesPerSecond(), VoiceNotePolicy.estimatedBytes(1))
-        assertEquals(0, VoiceNotePolicy.estimatedBytes(-5))
     }
 
     @Test

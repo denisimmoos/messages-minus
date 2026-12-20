@@ -219,23 +219,6 @@ enum class RevealSide { LEFT, RIGHT }
 fun SwipeDirection.revealedSide(): RevealSide =
     if (this == SwipeDirection.LEFT) RevealSide.RIGHT else RevealSide.LEFT
 
-/**
- * The action a swipe in this direction performs. A direction set to
- * [SwipeAction.OFF] resolves to OFF, which is what makes it unswipeable.
- */
-fun SwipeDirection.resolveAction(left: SwipeAction, right: SwipeAction): SwipeAction = when (this) {
-    SwipeDirection.LEFT -> left
-    SwipeDirection.RIGHT -> right
-}
-
-/**
- * True when the revealed colour block sits at the *end* of the row. Swiping left
- * slides the row away to the left, uncovering its right-hand edge, and vice
- * versa -- so the block always appears on the side the row travels towards.
- */
-val SwipeDirection.revealsTrailingEdge: Boolean
-    get() = this == SwipeDirection.LEFT
-
 /** Where a row sits in its group, which decides which of its corners soften. */
 enum class RowPosition { FIRST, MIDDLE, LAST, SINGLE }
 

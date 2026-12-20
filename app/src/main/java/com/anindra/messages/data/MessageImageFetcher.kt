@@ -1,6 +1,5 @@
 package com.anindra.messages.data
 
-import android.content.Context
 import android.net.Uri
 import android.provider.ContactsContract
 import coil3.ImageLoader

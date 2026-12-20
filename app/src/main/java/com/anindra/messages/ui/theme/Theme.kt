@@ -332,16 +332,6 @@ val ColorScheme.startChatChip: Color
 val ColorScheme.startChatFieldBorder: Color?
     get() = if (surface.luminance() > 0.5f) null else outlineVariant
 
-/**
- * Google Messages' "Create group" pill: pale cyan in light, deep blue in
- * dark. That is the tertiary container pair in this palette (light
- * #D2E4FF/#001C38, dark #1D4975/#D2E4FF), so the pill follows the scheme —
- * including a wallpaper tertiary — instead of freezing the sampled cyan.
- */
-val ColorScheme.startChatAction: Color get() = tertiaryContainer
-
-val ColorScheme.onStartChatAction: Color get() = onTertiaryContainer
-
 // Chat date separators and message times use the platform default typeface
 // at a slightly lighter weight than surrounding text.
 val ChatMetaWeight: FontWeight = FontWeight.Medium

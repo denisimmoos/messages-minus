@@ -31,12 +31,6 @@ object QuikBackup {
     /** Format tag recorded in the transfer log. */
     const val FORMAT = "quik"
 
-    /** Cheap shape test: a `messages` array plus the counter QUIK always writes. */
-    fun looksLikeQuik(text: String): Boolean {
-        val head = text.take(4096)
-        return head.contains("\"messages\"") && head.contains("\"messageCount\"")
-    }
-
     /**
      * Converts a QUIK backup into sms-ie v2 records, one JSON object per line.
      *

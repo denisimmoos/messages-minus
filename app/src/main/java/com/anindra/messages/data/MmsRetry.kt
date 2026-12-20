@@ -80,10 +80,6 @@ object MmsRetry {
             else -> SendDisposition.RETRY_MANUAL
         }
 
-    /** True when no machinery should ever try this send again on its own. */
-    fun isTerminalSend(disposition: SendDisposition): Boolean =
-        disposition == SendDisposition.FAIL_FINAL
-
     /**
      * What went wrong, in words a user reading their own report can follow.
      *

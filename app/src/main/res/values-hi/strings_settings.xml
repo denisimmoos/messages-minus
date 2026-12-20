@@ -107,8 +107,6 @@
         <item quantity="one">%1$d ब्लॉक</item>
         <item quantity="other">%1$d ब्लॉक</item>
     </plurals>
-    <string name="blocked_numbers_empty_message">आपके द्वारा ब्लॉक किए गए नंबर आपको संदेश नहीं भेज सकते।</string>
-    <string name="blocked_numbers_unblock">अनब्लॉक करें</string>
     <string name="settings_privacy_title">गोपनीयता मोड</string>
     <string name="settings_privacy_subtitle">स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग से सामग्री छुपाएं</string>
     <string name="settings_applock_title">एप लॉक</string>
@@ -160,7 +158,6 @@
     <string name="settings_import_source_sms_ie_title">SMS आयात/निर्यात (.zip, .json)</string>
     <string name="settings_import_quik_title">QUIK (QKSMS) बैकअप</string>
     <string name="settings_pinch_zoom_title">टेक्स्ट ज़ूम के लिए पिंच करें</string>
-    <string name="settings_import_sms_ie_failed">वह बैकअप फ़ाइल नहीं पढ़ी जा सकी</string>
     <string name="settings_import_failed">आयात विफल: %s</string>
     <string name="settings_merge_title">मौजूदा संदेशों के साथ मर्ज करें</string>
     <string name="settings_merge_subtitle">मौजूदा संदेश रखें और बैकअप डेटा जोड़ें</string>

@@ -27,28 +27,6 @@ class ScheduledTimeTest {
         )
     }
 
-    @Test
-    fun localStartOfDayStaysOnTheTappedDayWestOfUtc() {
-        val start = ScheduledTime.localStartOfDay(pickerValue(LocalDate.of(2026, 9, 28)), chicago)
-        val asLocal = java.time.Instant.ofEpochMilli(start).atZone(chicago).toLocalDate()
-        assertEquals(LocalDate.of(2026, 9, 28), asLocal)
-    }
-
-    @Test
-    fun localStartOfDayStaysOnTheTappedDayEastOfUtc() {
-        val start = ScheduledTime.localStartOfDay(pickerValue(LocalDate.of(2026, 9, 28)), kolkata)
-        val asLocal = java.time.Instant.ofEpochMilli(start).atZone(kolkata).toLocalDate()
-        assertEquals(LocalDate.of(2026, 9, 28), asLocal)
-    }
-
-    @Test
-    fun startOfDayIsMidnightInTheGivenZone() {
-        val start = ScheduledTime.localStartOfDay(pickerValue(LocalDate.of(2026, 9, 28)), chicago)
-        val local = java.time.Instant.ofEpochMilli(start).atZone(chicago)
-        assertEquals(0, local.hour)
-        assertEquals(0, local.minute)
-    }
-
     // --- time-of-day -----------------------------------------------------
 
     @Test

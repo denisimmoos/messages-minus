@@ -107,8 +107,6 @@
         <item quantity="one">%1$d bloqueados</item>
         <item quantity="other">%1$d bloqueados</item>
     </plurals>
-    <string name="blocked_numbers_empty_message">Números que você bloqueia não podem enviar mensagens para você.</string>
-    <string name="blocked_numbers_unblock">Desbloquear</string>
     <string name="settings_privacy_title">Modo privativo</string>
     <string name="settings_privacy_subtitle">Ocultar conteúdo em captures de tela e gravações de tela</string>
     <string name="settings_applock_title">Bloqueio do app</string>
@@ -160,7 +158,6 @@
     <string name="settings_import_source_sms_ie_title">Importar/exportar SMS (.zip, .json)</string>
     <string name="settings_import_quik_title">Backup do QUIK (QKSMS)</string>
     <string name="settings_pinch_zoom_title">Pinçar para ampliar o texto</string>
-    <string name="settings_import_sms_ie_failed">Não foi possível ler esse arquivo de backup</string>
     <string name="settings_import_failed">Falha na importação: %s</string>
     <string name="settings_merge_title">Mesclar com mensagens existentes</string>
     <string name="settings_merge_subtitle">Manter mensagens atuais e adicionar os dados do backup</string>

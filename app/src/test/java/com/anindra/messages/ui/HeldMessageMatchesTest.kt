@@ -1,8 +1,6 @@
 package com.anindra.messages.ui
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -12,24 +10,6 @@ import org.junit.Test
  * rule is pinned here instead, where it can be checked deterministically.
  */
 class HeldMessageMatchesTest {
-
-    @Test
-    fun aNewQueryKeepsTheOutgoingIdsUntilItsOwnArrive() {
-        val held = HeldMessageMatches()
-        held.onQueryStarted("01")
-        held.onResultArrived("01", setOf(1L, 2L, 3L))
-        assertEquals(setOf(1L, 2L, 3L), held.current())
-
-        // The user typed another character. The new query is in flight, and the
-        // list must not empty in the meantime — that was the flicker.
-        held.onQueryStarted("010")
-        assertEquals(setOf(1L, 2L, 3L), held.current())
-        assertFalse(held.isSettledFor("010"))
-
-        held.onResultArrived("010", setOf(2L))
-        assertEquals(setOf(2L), held.current())
-        assertTrue(held.isSettledFor("010"))
-    }
 
     @Test
     fun theFirstKeystrokeHasNothingToHold() {

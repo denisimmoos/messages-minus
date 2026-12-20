@@ -1,7 +1,6 @@
 package com.anindra.messages.ui
 
 import java.io.File
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 

@@ -12,8 +12,6 @@
     <string name="time_now">지금</string>
     <string name="time_today">오늘</string>
     <string name="time_minutes">%s분</string>
-    <string name="time_format_date">MMM d</string>
-    <string name="time_format_divider">EEE, MMM d</string>
     <!-- Contacts -->
     <string name="contact_work_profile">업무 프로필 연락처</string>
     <!-- Accessibility -->
@@ -49,7 +47,6 @@
     <string name="icon_cancel">취소</string>
     <!-- Message statuses -->
     <string name="status_delivered">전달됨</string>
-    <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">보관 해제</string>
     <string name="sheet_unpin">고정 해제</string>

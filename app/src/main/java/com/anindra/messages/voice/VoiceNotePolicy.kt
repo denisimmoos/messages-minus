@@ -61,8 +61,6 @@ object VoiceNotePolicy {
         return maxSeconds(budget.toInt())
     }
 
-    fun estimatedBytes(seconds: Int): Int = seconds.coerceAtLeast(0) * bytesPerSecond()
-
     /** `m:ss`, the way a player labels a short clip. */
     fun label(millis: Long): String {
         val seconds = (millis / 1000).coerceAtLeast(0)

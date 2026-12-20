@@ -1,6 +1,5 @@
 package com.anindra.messages.ui.legacy
 
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect

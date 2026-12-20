@@ -36,12 +36,6 @@ class QuikBackupTest {
     """.trimIndent()
 
     @Test
-    fun theWrapperShapeIsRecognised() {
-        assertTrue(QuikBackup.looksLikeQuik(sample))
-        assertFalse(QuikBackup.looksLikeQuik("""[{"address":"+1555","body":"sms-ie"}]"""))
-    }
-
-    @Test
     fun everyMessageTheFileHoldsBecomesARecord() {
         val written = mutableListOf<String>()
         val count = QuikBackup.toRecords(JSONObject(sample)) { written.add(it) }

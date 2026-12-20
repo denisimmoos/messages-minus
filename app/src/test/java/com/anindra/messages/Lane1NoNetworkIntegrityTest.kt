@@ -52,22 +52,6 @@ class Lane1NoNetworkIntegrityTest {
     }
 
     @Test
-    fun aCrashDoesNotAutoExportToDownloads() {
-        val text = source("app/src/main/java/com/anindra/messages/crash/CrashReporter.kt")
-        val installBody = text.substringAfter("fun install(context: Context)")
-            .substringBefore("fun deviceInfo()")
-        assertFalse(
-            "CrashReporter.install must keep the report in filesDir; Downloads " +
-                "export is only from the crash dialog",
-            installBody.contains("saveToDownloads"),
-        )
-        assertTrue(
-            "the explicit dialog export path must remain",
-            text.contains("fun exportZipToDownloads"),
-        )
-    }
-
-    @Test
     fun theDiagnosticsIssueBodyIsScrubbed() {
         val text = source("app/src/main/java/com/anindra/messages/ui/AboutScreen.kt")
         val body = text.substringAfter("internal fun diagnosticsForIssue(")

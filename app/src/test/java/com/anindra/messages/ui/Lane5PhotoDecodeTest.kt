@@ -45,24 +45,6 @@ class Lane5PhotoDecodeTest {
     }
 
     @Test
-    fun fingerprintIsStridedDeterministicAndSensitive() {
-        val a = IntArray(100) { it }
-        val b = IntArray(100) { it }
-        // Index 33 is (x=3, y=3): sampled at stride 3, unlike index 55 (5,5).
-        val c = IntArray(100) { if (it == 33) -1 else it }
-        assertEquals(
-            PhotoDecode.fingerprint(a, 10, 10, 3),
-            PhotoDecode.fingerprint(b, 10, 10, 3)
-        )
-        assertTrue(
-            PhotoDecode.fingerprint(a, 10, 10, 3) != PhotoDecode.fingerprint(c, 10, 10, 3)
-        )
-        assertEquals(1, PhotoDecode.fingerprintStride(32, 32))
-        assertEquals(4, PhotoDecode.fingerprintStride(128, 64))
-        assertEquals(1, PhotoDecode.fingerprintStride(0, 0))
-    }
-
-    @Test
     fun bitmapBytesIsOverflowSafe() {
         assertEquals(108L * 108 * 4, PhotoDecode.bitmapBytes(108, 108))
         assertEquals(

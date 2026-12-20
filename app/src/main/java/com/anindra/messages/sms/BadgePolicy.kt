@@ -44,7 +44,7 @@ object BadgePolicy {
         return id to id
     }
 
-    /** Notification ids to cancel when a sender moves to Spam & blocked. The
+    /** Notification ids to cancel when a sender moves to Blocked. The
      *  launcher badge sums the numbers of live notifications, and cancelling
      *  is the only way a blocked sender's count can drop: the messages that
      *  raised it stay unread in the blocked folder, and the messages that

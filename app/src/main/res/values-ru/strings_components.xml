@@ -12,8 +12,6 @@
     <string name="time_now">Сейчас</string>
     <string name="time_today">Сегодня</string>
     <string name="time_minutes">%s мин</string>
-    <string name="time_format_date">d MMM</string>
-    <string name="time_format_divider">EEE, d MMM</string>
     <!-- Contacts -->
     <string name="contact_work_profile">Рабочий контакт</string>
     <!-- Accessibility -->
@@ -49,7 +47,6 @@
     <string name="icon_cancel">Отмена</string>
     <!-- Message statuses -->
     <string name="status_delivered">Доставлено</string>
-    <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">Восстановить из архива</string>
     <string name="sheet_unpin">Открепить</string>

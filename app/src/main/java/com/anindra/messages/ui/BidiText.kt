@@ -220,9 +220,6 @@ object BidiText {
          *  counterpart in [text], absorbing any isolates inserted at its edges. */
         fun remap(range: IntRange): IntRange =
             offsetMap[range.first]..(offsetMap[range.last + 1] - 1)
-
-        /** How many lines are painted right-to-left. */
-        val rtlLines: Int get() = lines.count { it == Direction.RTL }
     }
 
     /** Isolates every number-like run on a line that is laid out RTL, so

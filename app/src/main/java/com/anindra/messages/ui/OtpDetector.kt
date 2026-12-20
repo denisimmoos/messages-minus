@@ -21,7 +21,6 @@ object OtpDetector {
     private val GROUPED_6 = Regex("""(?<![\d-])(\d{3})[ -](\d{3})(?![\d-])""")
     private val GROUPED_8 = Regex("""(?<![\d-])(\d{4})[ -](\d{4})(?![\d-])""")
     private val BARE_6 = Regex("""(?<!\d)(\d{6})(?!\d)""")
-    private val BARE_4_8 = Regex("""(?<!\d)(\d{4,8})(?!\d)""")
     private val YEAR = Regex("""(19|20)\d{2}""")
 
     // ── Filter: exclude money prefixes ──

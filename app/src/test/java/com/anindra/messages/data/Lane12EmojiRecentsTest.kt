@@ -1,8 +1,6 @@
 package com.anindra.messages.data
 
-import com.anindra.messages.ui.MessageReactions
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -44,25 +42,5 @@ class Lane12EmojiRecentsTest {
     fun decodeToleratesMissingStorage() {
         assertEquals(emptyList<String>(), EmojiRecents.decode(null))
         assertEquals(emptyList<String>(), EmojiRecents.decode(""))
-    }
-
-    @Test
-    fun reactionBarMatchesTheOldBarWithoutRecents() {
-        assertEquals(MessageReactions.EMOJI, MessageReactions.barEmojis())
-        assertEquals(MessageReactions.BAR_SIZE, MessageReactions.barEmojis().size)
-    }
-
-    @Test
-    fun reactionBarLeadsWithRecents() {
-        val bar = MessageReactions.barEmojis(listOf("🚀", "😀"))
-        assertEquals("🚀", bar[0])
-        assertEquals("😀", bar[1])
-        assertEquals(MessageReactions.BAR_SIZE, bar.size)
-        assertEquals(bar.distinct(), bar)
-    }
-
-    @Test
-    fun recordRecentDelegatesToRecents() {
-        assertEquals(listOf("🔥", "😀"), MessageReactions.recordRecent(listOf("😀"), "🔥"))
     }
 }

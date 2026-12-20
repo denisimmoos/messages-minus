@@ -107,8 +107,6 @@
         <item quantity="one">已阻止 %1$d 个</item>
         <item quantity="other">已阻止 %1$d 个</item>
     </plurals>
-    <string name="blocked_numbers_empty_message">你阻止的号码无法向你发送消息。</string>
-    <string name="blocked_numbers_unblock">取消阻止</string>
     <string name="settings_privacy_title">隐私模式</string>
     <string name="settings_privacy_subtitle">从屏幕截图和录制中隐藏内容</string>
     <string name="settings_applock_title">应用锁定</string>
@@ -160,7 +158,6 @@
     <string name="settings_import_source_sms_ie_title">短信导入/导出 (.zip, .json)</string>
     <string name="settings_import_quik_title">QUIK（QKSMS）备份</string>
     <string name="settings_pinch_zoom_title">双指缩放文字</string>
-    <string name="settings_import_sms_ie_failed">无法读取该备份文件</string>
     <string name="settings_import_failed">导入失败：%s</string>
     <string name="settings_merge_title">与现有消息合并</string>
     <string name="settings_merge_subtitle">保留当前消息并加入备份中的消息</string>

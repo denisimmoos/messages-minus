@@ -37,8 +37,6 @@ class VoiceRecorder(private val context: Context) {
     private var file: File? = null
     private var startedAt = 0L
 
-    val isRecording: Boolean get() = recorder != null
-
     /**
      * The loudest sample since the last read, 0..1.
      *

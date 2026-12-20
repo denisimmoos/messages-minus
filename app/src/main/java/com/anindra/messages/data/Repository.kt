@@ -1575,7 +1575,7 @@ class Repository(private val context: Context) {
         notifyChanged()
     }
 
-    /** Stores an SMS from a blocked number in the "Spam & blocked" folder:
+    /** Stores an SMS from a blocked number in the Blocked folder:
      *  the conversation is flagged blocked, unread stays 0 and no notification
      *  is posted. Unblocking returns the conversation to the inbox. A trashed
      *  conversation stays trashed. */
@@ -2195,39 +2195,6 @@ class Repository(private val context: Context) {
         notifyChanged()
     }
 
-    fun pinnedConversations(): Flow<List<Conversation>> = observe {
-        val out = mutableListOf<Conversation>()
-        db.readableDatabase.rawQuery(
-            """SELECT c.id,c.address,c.name,c.snippet,c.timestamp,c.unread_count,c.last_is_me,
-               c.archived,c.pinned,c.draft,c.draft_date,
-               COALESCE(p.display_destination, c.address)
-               FROM conversations c
-               LEFT JOIN participants p ON p.normalized_destination = c.address
-               WHERE c.pinned=1 ORDER BY c.timestamp DESC""",
-            null
-        ).use { c ->
-            while (c.moveToNext()) {
-                out.add(
-                    Conversation(
-                        id = c.getLong(0),
-                        address = c.getString(1),
-                        name = c.getString(2),
-                        snippet = c.getString(3),
-                        timestamp = c.getLong(4),
-                        unreadCount = c.getInt(5),
-                        isMe = c.getInt(6) == 1,
-                        archived = c.getInt(7) == 1,
-                        pinned = c.getInt(8) == 1,
-                        draft = c.getString(9),
-                        draftDate = c.getLong(10),
-                        display = c.getString(11)
-                    )
-                )
-            }
-        }
-        out
-    }
-
     fun setPinnedSuspend(id: Long, pinned: Boolean) {
         db.writableDatabase.execSQL(
             "UPDATE conversations SET pinned=? WHERE id=?",
@@ -2549,7 +2516,7 @@ class Repository(private val context: Context) {
         setConversationBlockedForAddress(number, blocked = true)
         notifyChanged()
         // The launcher badge sums the numbers of the app's live notifications,
-        // and a thread that moves to Spam & blocked keeps its unread number
+        // and a thread that moves to Blocked keeps its unread number
         // forever otherwise: the messages it counted stay unread there, and
         // the ones that follow are never posted. Cancelling at block time is
         // the only place the count can drop (#345).
@@ -3816,7 +3783,7 @@ class Repository(private val context: Context) {
                                             // 0: lift conversations trashed in the backup
                                             put("deleted_at", 0)
                                             // Same: a restored blocked sender belongs
-                                            // under Spam & blocked, not in the inbox.
+                                            // under Blocked, not in the inbox.
                                             put("blocked", if (blocked) 1 else 0)
                                             put("blocked_at", if (blocked) blockedAt else 0L)
                                         }
@@ -4521,13 +4488,6 @@ class Repository(private val context: Context) {
         val handler = providerHandler ?: return
         handler.removeCallbacks(resyncRunnable)
         handler.postDelayed(resyncRunnable, PROVIDER_RESYNC_DEBOUNCE_MS)
-    }
-
-    private fun releaseProviderObserver() {
-        providerObserver?.let {
-            runCatching { context.contentResolver.unregisterContentObserver(it) }
-        }
-        providerObserver = null
     }
 
     private var contactsObserver: android.database.ContentObserver? = null

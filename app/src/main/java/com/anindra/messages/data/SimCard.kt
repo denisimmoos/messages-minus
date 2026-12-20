@@ -33,8 +33,6 @@ object SimCards {
         debugOverride = if (enabled && debuggable) debugFake() else null
     }
 
-    fun isOverridden(): Boolean = debugOverride != null
-
     /** Active subscriptions, or the debug fake when enabled. Never throws. */
     fun load(context: Context): List<SimCard> {
         debugOverride?.let { return it }

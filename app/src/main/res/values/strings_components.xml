@@ -13,8 +13,6 @@
     <string name="time_now">Now</string>
     <string name="time_today">Today</string>
     <string name="time_minutes">%s min</string>
-    <string name="time_format_date">MMM d</string>
-    <string name="time_format_divider">EEE, MMM d</string>
 
     <!-- Contacts -->
     <string name="contact_work_profile">Work profile contact</string>
@@ -52,7 +50,6 @@
     <string name="icon_cancel">Cancel</string>
     <!-- Message statuses -->
     <string name="status_delivered">Delivered</string>
-    <string name="status_sms">SMS</string>
     <!-- Sheet actions -->
     <string name="sheet_unarchive">Unarchive</string>
     <string name="sheet_unpin">Unpin</string>

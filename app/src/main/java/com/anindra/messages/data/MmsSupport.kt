@@ -181,11 +181,6 @@ object MmsSupport {
     fun isImportable(box: Int, pduType: Int): Boolean =
         (box == 1 && pduType == PDU_RETRIEVE_CONF) || (box == 2 && pduType == PDU_SEND_REQ)
 
-    /** An announced-but-undownloaded incoming MMS: the platform hands the row
-     *  to the default SMS app, which must download it before it can be read. */
-    fun isPendingDownload(box: Int, pduType: Int): Boolean =
-        box == 1 && pduType == PDU_NOTIFICATION_IND
-
     fun messageContentUri(id: Long): String = "content://mms/$id"
 
     /**
@@ -251,19 +246,6 @@ object MmsSupport {
     private val AUDIO_EXTENSIONS = listOf(".m4a", ".mp3", ".amr", ".ogg", ".aac")
 
     data class OutgoingPart(val name: String, val mimeType: String, val isText: Boolean)
-    /** Attachment first, then an optional text part. A SMIL part is prepended
-     *  separately because several carriers reject an MMS without one. The
-     *  attachment's name is what the SMIL `src` points at, so it follows the
-     *  kind of media rather than always reading "image". */
-    fun outgoingParts(attachmentMime: String, caption: String): List<OutgoingPart> = buildList {
-        val partName = when {
-            isAudio(attachmentMime) -> "audio"
-            isVideo(attachmentMime) -> "video"
-            else -> "image"
-        }
-        add(OutgoingPart(partName, attachmentMime, false))
-        if (caption.isNotBlank()) add(OutgoingPart("text", "text/plain", true))
-    }
 
     /**
      * Normalises an MMS provider `date` to milliseconds.
