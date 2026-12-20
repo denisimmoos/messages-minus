@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleanup_title">پاک‌سازی خودکار</string>
+    <string name="cleanup_off">خاموش</string>
+    <string name="cleanup_intro">پیام‌های %1$s، ارسالی و دریافتی، به‌طور خودکار پاک می‌شوند.</string>
+    <string name="cleanup_after_time">حذف پس از مدتی</string>
+    <string name="cleanup_days">روز</string>
+    <string name="cleanup_minutes">دقیقه</string>
+    <string name="cleanup_max_days">حداکثر ۳۶۵ روز</string>
+    <string name="cleanup_keep_last">فقط آخرین پیام‌ها نگه داشته شوند</string>
+    <string name="cleanup_messages">پیام‌ها</string>
+    <string name="cleanup_skip_trash">بدون سطل زباله</string>
+    <string name="cleanup_skip_trash_hint">حذف دائمی. پیام‌ها قابل بازیابی نیستند.</string>
+    <string name="cleanup_save">ذخیره</string>
+    <string name="cleanup_summary_after">حذف پس از %1$s</string>
+    <string name="cleanup_summary_keep">نگه‌داشتن %1$d پیام آخر</string>
+    <string name="cleanup_unit_days">%1$d روز</string>
+    <string name="cleanup_unit_minutes">%1$d دقیقه</string>
+</resources>

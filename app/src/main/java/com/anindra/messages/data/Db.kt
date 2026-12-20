@@ -127,6 +127,19 @@ class Db(context: Context) :
         // every fresh install crash with "duplicate column name: starred".
         createConversationRecipients(db)
         createMessageProviderIds(db)
+        createSenderCleanup(db)
+    }
+
+    /** One cleanup rule per conversation; no row means the rule is off. */
+    private fun createSenderCleanup(db: SQLiteDatabase) {
+        db.execSQL(
+            """CREATE TABLE IF NOT EXISTS sender_cleanup(
+                conversation_id INTEGER PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,
+                mode TEXT NOT NULL,
+                minutes INTEGER NOT NULL,
+                keep_count INTEGER NOT NULL,
+                skip_trash INTEGER NOT NULL DEFAULT 0)"""
+        )
     }
 
     /**
@@ -369,6 +382,7 @@ class Db(context: Context) :
             // lands in a tab instead of falling out of all of them.
             db.execSQL("ALTER TABLE conversations ADD COLUMN category TEXT NOT NULL DEFAULT ''")
         }
+        if (oldVersion < 36) createSenderCleanup(db)
     }
 
     /**

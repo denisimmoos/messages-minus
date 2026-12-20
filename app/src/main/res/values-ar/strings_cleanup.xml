@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleanup_title">التنظيف التلقائي</string>
+    <string name="cleanup_off">إيقاف</string>
+    <string name="cleanup_intro">تُنظَّف الرسائل مع %1$s، المرسلة والمستلمة، تلقائيًا.</string>
+    <string name="cleanup_after_time">الحذف بعد مدة</string>
+    <string name="cleanup_days">الأيام</string>
+    <string name="cleanup_minutes">الدقائق</string>
+    <string name="cleanup_max_days">٣٦٥ يومًا كحد أقصى</string>
+    <string name="cleanup_keep_last">الاحتفاظ بآخر الرسائل فقط</string>
+    <string name="cleanup_messages">الرسائل</string>
+    <string name="cleanup_skip_trash">تخطي المهملات</string>
+    <string name="cleanup_skip_trash_hint">حذف نهائي. لا يمكن استعادة الرسائل.</string>
+    <string name="cleanup_save">حفظ</string>
+    <string name="cleanup_summary_after">الحذف بعد %1$s</string>
+    <string name="cleanup_summary_keep">الاحتفاظ بآخر %1$d</string>
+    <string name="cleanup_unit_days">%1$d يوم</string>
+    <string name="cleanup_unit_minutes">%1$d دقيقة</string>
+</resources>

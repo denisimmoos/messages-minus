@@ -64,7 +64,7 @@ private const val IMPORT_PROGRESS_EVERY = 250
 /** Tag for the MMS provider-import trace; see com.anindra.messages.sms.MmsTrace. */
 private const val TRACE = "MmsImport"
 
-internal const val DB_VERSION = 35
+internal const val DB_VERSION = 36
 
 class Repository(private val context: Context) {
 
@@ -131,6 +131,14 @@ class Repository(private val context: Context) {
     private val notifyRunnable = Runnable {
         listeners.forEach { it() }
         onChanged?.invoke()
+        // A new message, sent or received, may push a sender past its rule.
+        // A pass that changes nothing does not notify, so this cannot loop.
+        if (hasSenderCleanupRules != false) {
+            dbExecutor.execute {
+                runCatching { applySenderCleanupBlocking() }
+                    .onFailure { android.util.Log.w("SenderCleanup", "pass failed", it) }
+            }
+        }
     }
 
     /**
@@ -1940,6 +1948,153 @@ class Repository(private val context: Context) {
             android.util.Log.w("RepoSync", "Provider purge skipped: ${e.message}")
         }
     }
+    /** Null until the first cleanup pass has looked; false skips the pass
+     *  that follows every change, so users with no rules pay nothing. */
+    @Volatile private var hasSenderCleanupRules: Boolean? = null
+
+    fun senderCleanupRule(conversationId: Long): SenderCleanupRule = runOnIo {
+        senderCleanupRuleBlocking(conversationId)
+    }
+
+    private fun senderCleanupRuleBlocking(conversationId: Long): SenderCleanupRule =
+        db.readableDatabase.rawQuery(
+            "SELECT mode,minutes,keep_count,skip_trash FROM sender_cleanup WHERE conversation_id=?",
+            arrayOf(conversationId.toString())
+        ).use { c ->
+            if (!c.moveToFirst()) SenderCleanupRule()
+            else SenderCleanupRule(
+                mode = SenderCleanupMode.fromKey(c.getString(0)),
+                minutes = c.getInt(1),
+                keepCount = c.getInt(2),
+                skipTrash = c.getInt(3) == 1
+            )
+        }
+
+    /** Off removes the row. Saving runs a pass at once, so messages that are
+     *  already past the new rule are cleaned straight away. */
+    fun setSenderCleanupRule(conversationId: Long, rule: SenderCleanupRule) = runOnIo {
+        val r = SenderCleanupPolicy.normalized(rule)
+        if (r.active) {
+            db.writableDatabase.execSQL(
+                """INSERT OR REPLACE INTO sender_cleanup(conversation_id,mode,minutes,keep_count,skip_trash)
+                   VALUES(?,?,?,?,?)""",
+                arrayOf<Any?>(conversationId, r.mode.key, r.minutes, r.keepCount, if (r.skipTrash) 1 else 0)
+            )
+        } else {
+            db.writableDatabase.execSQL(
+                "DELETE FROM sender_cleanup WHERE conversation_id=?", arrayOf(conversationId)
+            )
+        }
+        hasSenderCleanupRules = null
+        notifyChanged()
+        applySenderCleanupBlocking()
+    }
+
+    fun applySenderCleanup(now: Long = System.currentTimeMillis()) = runOnIo {
+        applySenderCleanupBlocking(now)
+    }
+
+    /**
+     * One pass over every rule. Trashed and group conversations are skipped:
+     * the rule is for a 1:1 sender, and a thread in Trash is already on its
+     * way out. Re-arms the timer for the next time rule that comes due.
+     */
+    private fun applySenderCleanupBlocking(now: Long = System.currentTimeMillis()) {
+        data class Row(val conversationId: Long, val rule: SenderCleanupRule)
+        val rows = mutableListOf<Row>()
+        db.readableDatabase.rawQuery(
+            """SELECT s.conversation_id,s.mode,s.minutes,s.keep_count,s.skip_trash
+               FROM sender_cleanup s JOIN conversations c ON c.id=s.conversation_id
+               WHERE c.deleted_at=0
+                 AND (SELECT COUNT(*) FROM conversation_recipients r
+                      WHERE r.conversation_id=s.conversation_id)<=1""",
+            null
+        ).use { c ->
+            while (c.moveToNext()) {
+                rows += Row(
+                    c.getLong(0),
+                    SenderCleanupRule(
+                        SenderCleanupMode.fromKey(c.getString(1)), c.getInt(2), c.getInt(3), c.getInt(4) == 1
+                    )
+                )
+            }
+        }
+        hasSenderCleanupRules = rows.isNotEmpty()
+        var nextDue: Long? = null
+        var changed = false
+        for (row in rows) {
+            val live = mutableListOf<CleanupCandidate>()
+            db.readableDatabase.rawQuery(
+                "SELECT id,timestamp FROM messages WHERE conversation_id=? AND deleted_at=0",
+                arrayOf(row.conversationId.toString())
+            ).use { c -> while (c.moveToNext()) live += CleanupCandidate(c.getLong(0), c.getLong(1)) }
+            val doomed = SenderCleanupPolicy.toClean(row.rule, live, now)
+            if (doomed.isNotEmpty()) {
+                if (row.rule.skipTrash) deleteMessagesForeverBlocking(doomed)
+                else trashMessagesBlocking(doomed, now)
+                refreshConversationSnippetFor(row.conversationId)
+                changed = true
+            }
+            val doomedSet = doomed.toHashSet()
+            SenderCleanupPolicy.nextDueAt(row.rule, live.filter { it.id !in doomedSet })?.let { due ->
+                nextDue = nextDue?.let { minOf(it, due) } ?: due
+            }
+        }
+        com.anindra.messages.sms.SenderCleanupAlarm.arm(context, nextDue)
+        if (changed) notifyChanged()
+    }
+
+    private fun trashMessagesBlocking(ids: List<Long>, now: Long) {
+        ids.chunked(500).forEach { chunk ->
+            val ph = chunk.joinToString(",") { "?" }
+            db.writableDatabase.execSQL(
+                "UPDATE messages SET deleted_at=? WHERE id IN ($ph)",
+                (listOf<Any?>(now) + chunk).toTypedArray()
+            )
+        }
+    }
+
+    /** Removes messages for good, the system provider's copies first: purging
+     *  afterwards finds no rows to join and the next sync re-imports them. */
+    private fun deleteMessagesForeverBlocking(ids: List<Long>) {
+        purgeProviderRowsForMessages(ids)
+        ids.chunked(500).forEach { chunk ->
+            val ph = chunk.joinToString(",") { "?" }
+            db.writableDatabase.execSQL(
+                "DELETE FROM messages WHERE id IN ($ph)", arrayOf<Any?>(*chunk.toTypedArray())
+            )
+        }
+    }
+
+    private fun purgeProviderRowsForMessages(messageIds: List<Long>) {
+        if (messageIds.isEmpty()) return
+        try {
+            val ids = mutableSetOf<Pair<String, Long>>()
+            messageIds.chunked(500).forEach { chunk ->
+                val ph = chunk.joinToString(",") { "?" }
+                val args = chunk.map { it.toString() }.toTypedArray()
+                db.readableDatabase.rawQuery(
+                    "SELECT transport, sys_id FROM message_provider_ids WHERE message_id IN ($ph)", args
+                ).use { c -> while (c.moveToNext()) ids += c.getString(0) to c.getLong(1) }
+                db.readableDatabase.rawQuery(
+                    "SELECT transport, sys_id FROM messages WHERE id IN ($ph) AND sys_id>0", args
+                ).use { c -> while (c.moveToNext()) ids += c.getString(0) to c.getLong(1) }
+            }
+            ids.groupBy { it.first }.forEach { (transport, pairs) ->
+                val uri = MmsSupport.providerUri(transport)?.let(android.net.Uri::parse) ?: return@forEach
+                pairs.map { it.second }.chunked(200).forEach { chunk ->
+                    context.contentResolver.delete(
+                        uri,
+                        "_id IN (${chunk.joinToString(",") { "?" }})",
+                        chunk.map { it.toString() }.toTypedArray()
+                    )
+                }
+            }
+        } catch (e: Exception) {
+            android.util.Log.w("SenderCleanup", "Provider purge skipped: ${e.message}")
+        }
+    }
+
     /** Hard-deletes the selected [buckets] once they are older than their own
      *  window. Blocked senders and deleted chats are the only buckets that
      *  remove a conversation row; a keyword-blocked message is removed on its
@@ -2005,6 +2160,12 @@ class Repository(private val context: Context) {
         if (RetentionBucket.TRASH in buckets) {
             val arg = argFor(RetentionBucket.TRASH, now, trashDays, spamDays)
             val sql = RetentionPolicy.sql(RetentionBucket.TRASH)
+            // Single messages in Trash age on the same clock as whole chats.
+            val trashedMessages = mutableListOf<Long>()
+            db.readableDatabase.rawQuery(
+                "SELECT id FROM messages WHERE ${RetentionPolicy.TRASHED_MESSAGE_SQL}", arg
+            ).use { c -> while (c.moveToNext()) trashedMessages += c.getLong(0) }
+            deleteMessagesForeverBlocking(trashedMessages)
             db.writableDatabase.execSQL(
                 "DELETE FROM messages WHERE conversation_id IN " +
                     "(SELECT id FROM conversations WHERE $sql)",

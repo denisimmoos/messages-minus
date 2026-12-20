@@ -41,6 +41,7 @@ import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.rounded.Archive
+import androidx.compose.material.icons.rounded.AutoDelete
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Block
@@ -247,6 +248,11 @@ fun ConversationsScreen(
     val selectionActive = com.anindra.messages.ui.ConversationSelection.isActive(selectedIds)
     val sheetConvo = conversations.find { it.id == sheetConvoId }
     var permanentDeleteTarget by remember { mutableStateOf<Conversation?>(null) }
+    var sheetCleanupRule by remember { mutableStateOf<com.anindra.messages.data.SenderCleanupRule?>(null) }
+    LaunchedEffect(sheetConvoId) {
+        sheetCleanupRule = if (sheetConvoId > 0) vm.senderCleanupRule(sheetConvoId) else null
+    }
+    var cleanupDialogConvo by remember { mutableStateOf<Conversation?>(null) }
     // Recompute row-level settings whenever any setting changes (SettingsStore is a
     // singleton, so keying on the object would freeze these at first composition).
     val settingsRevision by vm.settings.revision.collectAsStateWithLifecycle()
@@ -678,6 +684,19 @@ fun ConversationsScreen(
                         sheetConvoId = -1L
                         selectedIds = setOf(sheetConvo.id)
                     }
+                    val cleanupRule = sheetCleanupRule
+                    if (sheetConvo.members.isEmpty() && cleanupRule != null) {
+                        com.anindra.messages.ui.SheetActionRow(
+                            Icons.Rounded.AutoDelete,
+                            stringResource(R.string.cleanup_title),
+                            MaterialTheme.colorScheme.primary,
+                            onClick = {
+                                cleanupDialogConvo = sheetConvo
+                                sheetConvoId = -1L
+                            },
+                            subtitle = com.anindra.messages.ui.senderCleanupSummary(cleanupRule)
+                        )
+                    }
                     SheetActionRow(Icons.Rounded.Delete, stringResource(R.string.sheet_delete), MaterialTheme.colorScheme.error) {
                         sheetConvoId = -1L; moveToTrash(sheetConvo)
                     }
@@ -688,6 +707,19 @@ fun ConversationsScreen(
                     }
                 }
             }
+        }
+    }
+
+    cleanupDialogConvo?.let { convo ->
+        var initial by remember(convo.id) { mutableStateOf<com.anindra.messages.data.SenderCleanupRule?>(null) }
+        LaunchedEffect(convo.id) { initial = vm.senderCleanupRule(convo.id) }
+        initial?.let { rule ->
+            com.anindra.messages.ui.SenderCleanupDialog(
+                senderName = if (convo.name == convo.address) BidiText.ltr(convo.display) else convo.name,
+                initial = rule,
+                onSave = { vm.setSenderCleanupRule(convo.id, it); cleanupDialogConvo = null },
+                onDismiss = { cleanupDialogConvo = null }
+            )
         }
     }
 

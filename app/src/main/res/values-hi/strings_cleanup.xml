@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleanup_title">अपने-आप सफ़ाई</string>
+    <string name="cleanup_off">बंद</string>
+    <string name="cleanup_intro">%1$s के साथ भेजे और पाए गए संदेश अपने-आप साफ़ हो जाते हैं।</string>
+    <string name="cleanup_after_time">कुछ समय बाद हटाएं</string>
+    <string name="cleanup_days">दिन</string>
+    <string name="cleanup_minutes">मिनट</string>
+    <string name="cleanup_max_days">अधिकतम 365 दिन</string>
+    <string name="cleanup_keep_last">सिर्फ़ आख़िरी संदेश रखें</string>
+    <string name="cleanup_messages">संदेश</string>
+    <string name="cleanup_skip_trash">ट्रैश छोड़ें</string>
+    <string name="cleanup_skip_trash_hint">हमेशा के लिए हटाएं. संदेश वापस नहीं लाए जा सकेंगे.</string>
+    <string name="cleanup_save">सेव करें</string>
+    <string name="cleanup_summary_after">%1$s बाद हटाएं</string>
+    <string name="cleanup_summary_keep">आख़िरी %1$d रखें</string>
+    <string name="cleanup_unit_days">%1$d दिन</string>
+    <string name="cleanup_unit_minutes">%1$d मिनट</string>
+</resources>

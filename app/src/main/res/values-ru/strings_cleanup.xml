@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleanup_title">Автоочистка</string>
+    <string name="cleanup_off">Выкл.</string>
+    <string name="cleanup_intro">Сообщения с %1$s, отправленные и полученные, очищаются автоматически.</string>
+    <string name="cleanup_after_time">Удалять через время</string>
+    <string name="cleanup_days">Дни</string>
+    <string name="cleanup_minutes">Минуты</string>
+    <string name="cleanup_max_days">макс. 365 дней</string>
+    <string name="cleanup_keep_last">Хранить только последние сообщения</string>
+    <string name="cleanup_messages">Сообщения</string>
+    <string name="cleanup_skip_trash">Без корзины</string>
+    <string name="cleanup_skip_trash_hint">Удалять навсегда. Сообщения нельзя будет восстановить.</string>
+    <string name="cleanup_save">Сохранить</string>
+    <string name="cleanup_summary_after">Удалять через %1$s</string>
+    <string name="cleanup_summary_keep">Хранить последние %1$d</string>
+    <string name="cleanup_unit_days">%1$d д</string>
+    <string name="cleanup_unit_minutes">%1$d мин</string>
+</resources>

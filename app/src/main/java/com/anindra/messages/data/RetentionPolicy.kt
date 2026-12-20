@@ -27,6 +27,9 @@ object RetentionPolicy {
     /** Trashed threads: aged by when they were trashed. */
     const val TRASHED_SQL = "deleted_at>0 AND deleted_at<?"
 
+    /** Single messages moved to Trash inside a chat that stays. */
+    const val TRASHED_MESSAGE_SQL = "deleted_at>0 AND blocked_reason='' AND deleted_at<?"
+
     /** Keyword-blocked messages, which never touch their conversation. */
     const val KEYWORD_BLOCKED_SQL = "deleted_at>0 AND blocked_reason!='' AND deleted_at<?"
 

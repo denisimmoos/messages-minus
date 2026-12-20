@@ -47,6 +47,7 @@ import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.rounded.Archive
+import androidx.compose.material.icons.rounded.AutoDelete
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
@@ -271,6 +272,11 @@ fun ConversationsScreen(
         (conversations.isNotEmpty() || !readSmsAllowed || (syncDone && syncProgress == null))
     var sheetConvoId by remember { mutableLongStateOf(-1L) }
     val sheetConvo = conversations.find { it.id == sheetConvoId }
+    var sheetCleanupRule by remember { mutableStateOf<com.anindra.messages.data.SenderCleanupRule?>(null) }
+    LaunchedEffect(sheetConvoId) {
+        sheetCleanupRule = if (sheetConvoId > 0) vm.senderCleanupRule(sheetConvoId) else null
+    }
+    var cleanupDialogConvo by remember { mutableStateOf<Conversation?>(null) }
     // The owner's own picture, behind a long press on the top bar's avatar.
     var ownerSheetOpen by remember { mutableStateOf(false) }
     val ownerStore = remember { com.anindra.messages.data.OwnerAvatarStore.forContext(context) }
@@ -971,6 +977,19 @@ fun ConversationsScreen(
                         sheetConvoId = -1L
                         selectedIds = setOf(sheetConvo.id)
                     }
+                    val cleanupRule = sheetCleanupRule
+                    if (sheetConvo.members.isEmpty() && cleanupRule != null) {
+                        SheetActionRow(
+                            Icons.Rounded.AutoDelete,
+                            stringResource(R.string.cleanup_title),
+                            MaterialTheme.colorScheme.primary,
+                            onClick = {
+                                cleanupDialogConvo = sheetConvo
+                                sheetConvoId = -1L
+                            },
+                            subtitle = senderCleanupSummary(cleanupRule)
+                        )
+                    }
                     SheetActionRow(Icons.Rounded.Delete, stringResource(R.string.sheet_delete), MaterialTheme.colorScheme.error) {
                         sheetConvoId = -1L; moveToTrash(sheetConvo)
                     }
@@ -981,6 +1000,19 @@ fun ConversationsScreen(
                     }
                 }
             }
+        }
+    }
+
+    cleanupDialogConvo?.let { convo ->
+        var initial by remember(convo.id) { mutableStateOf<com.anindra.messages.data.SenderCleanupRule?>(null) }
+        LaunchedEffect(convo.id) { initial = vm.senderCleanupRule(convo.id) }
+        initial?.let { rule ->
+            SenderCleanupDialog(
+                senderName = if (convo.name == convo.address) BidiText.ltr(convo.display) else convo.name,
+                initial = rule,
+                onSave = { vm.setSenderCleanupRule(convo.id, it); cleanupDialogConvo = null },
+                onDismiss = { cleanupDialogConvo = null }
+            )
         }
     }
 
@@ -1486,6 +1518,7 @@ internal fun SheetActionRow(
     icon: ImageVector,
     label: String,
     tint: Color,
+    subtitle: String? = null,
     onClick: () -> Unit
 ) {
     Row(
@@ -1497,7 +1530,18 @@ internal fun SheetActionRow(
     ) {
         Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(20.dp))
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = tint)
+        if (subtitle == null) {
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = tint)
+        } else {
+            Column {
+                Text(label, style = MaterialTheme.typography.bodyLarge, color = tint)
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
 }
 

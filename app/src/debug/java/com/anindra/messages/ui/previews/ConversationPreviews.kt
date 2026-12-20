@@ -54,12 +54,12 @@ import com.anindra.messages.R
 @Composable
 private fun SheetActionRowsPreview() {
     Stage {
-        SheetActionRow(Icons.Rounded.PushPin, "Pin", MaterialTheme.colorScheme.onSurface, {})
-        SheetActionRow(Icons.Rounded.MarkChatRead, "Mark as read", MaterialTheme.colorScheme.onSurface, {})
-        SheetActionRow(Icons.Rounded.Drafts, "Mark as unread", MaterialTheme.colorScheme.onSurface, {})
-        SheetActionRow(Icons.Rounded.Archive, "Archive", MaterialTheme.colorScheme.onSurface, {})
-        SheetActionRow(Icons.Rounded.Block, "Block", MaterialTheme.colorScheme.error, {})
-        SheetActionRow(Icons.Rounded.Delete, "Delete", MaterialTheme.colorScheme.error, {})
+        SheetActionRow(Icons.Rounded.PushPin, "Pin", MaterialTheme.colorScheme.onSurface) {}
+        SheetActionRow(Icons.Rounded.MarkChatRead, "Mark as read", MaterialTheme.colorScheme.onSurface) {}
+        SheetActionRow(Icons.Rounded.Drafts, "Mark as unread", MaterialTheme.colorScheme.onSurface) {}
+        SheetActionRow(Icons.Rounded.Archive, "Archive", MaterialTheme.colorScheme.onSurface) {}
+        SheetActionRow(Icons.Rounded.Block, "Block", MaterialTheme.colorScheme.error) {}
+        SheetActionRow(Icons.Rounded.Delete, "Delete", MaterialTheme.colorScheme.error) {}
     }
 }
 
@@ -322,5 +322,44 @@ private fun StarredHitRowPreview() {
             now = 1_790_000_600_000,
             onClick = {}
         )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Sender auto-cleanup dialog", showBackground = true, widthDp = 380, heightDp = 720)
+@Composable
+private fun SenderCleanupDialogPreview() {
+    Stage {
+        com.anindra.messages.ui.SenderCleanupDialog(
+            senderName = "PostFinance",
+            initial = com.anindra.messages.data.SenderCleanupRule(
+                mode = com.anindra.messages.data.SenderCleanupMode.AFTER_TIME,
+                minutes = 15
+            ),
+            onSave = {},
+            onDismiss = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Sender auto-cleanup parts", showBackground = true, widthDp = 380)
+@Composable
+private fun SenderCleanupPartsPreview() {
+    Stage {
+        val rule = com.anindra.messages.data.SenderCleanupRule(
+            mode = com.anindra.messages.data.SenderCleanupMode.KEEP_LAST,
+            keepCount = 15
+        )
+        SheetActionRow(
+            androidx.compose.material.icons.Icons.Rounded.Delete,
+            "Auto-cleanup",
+            MaterialTheme.colorScheme.primary,
+            onClick = {},
+            subtitle = com.anindra.messages.ui.senderCleanupSummary(rule)
+        )
+        com.anindra.messages.ui.CleanupModeRow("Keep only the last messages", selected = true) {}
+        com.anindra.messages.ui.CleanupNumberField("Messages", "15", enabled = true) {}
+        com.anindra.messages.ui.CleanupNumberField("Days", "0", enabled = false) {}
     }
 }

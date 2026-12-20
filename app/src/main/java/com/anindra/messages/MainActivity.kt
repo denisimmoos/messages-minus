@@ -1265,6 +1265,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         scope.launch(Dispatchers.IO) { repo.blockNumber(number) }
     }
 
+    suspend fun senderCleanupRule(conversationId: Long): com.anindra.messages.data.SenderCleanupRule =
+        kotlinx.coroutines.withContext(Dispatchers.IO) { repo.senderCleanupRule(conversationId) }
+
+    fun setSenderCleanupRule(conversationId: Long, rule: com.anindra.messages.data.SenderCleanupRule) {
+        scope.launch(Dispatchers.IO) { repo.setSenderCleanupRule(conversationId, rule) }
+    }
+
     fun unblockNumber(number: String) {
         scope.launch(Dispatchers.IO) { repo.unblockNumber(number) }
     }

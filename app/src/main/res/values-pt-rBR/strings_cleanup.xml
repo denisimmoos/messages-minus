@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleanup_title">Limpeza automática</string>
+    <string name="cleanup_off">Desativada</string>
+    <string name="cleanup_intro">As mensagens com %1$s, enviadas e recebidas, são limpas automaticamente.</string>
+    <string name="cleanup_after_time">Excluir após um tempo</string>
+    <string name="cleanup_days">Dias</string>
+    <string name="cleanup_minutes">Minutos</string>
+    <string name="cleanup_max_days">máx. 365 dias</string>
+    <string name="cleanup_keep_last">Manter só as últimas mensagens</string>
+    <string name="cleanup_messages">Mensagens</string>
+    <string name="cleanup_skip_trash">Pular a lixeira</string>
+    <string name="cleanup_skip_trash_hint">Excluir permanentemente. As mensagens não poderão ser restauradas.</string>
+    <string name="cleanup_save">Salvar</string>
+    <string name="cleanup_summary_after">Excluir após %1$s</string>
+    <string name="cleanup_summary_keep">Manter as últimas %1$d</string>
+    <string name="cleanup_unit_days">%1$d d</string>
+    <string name="cleanup_unit_minutes">%1$d min</string>
+</resources>

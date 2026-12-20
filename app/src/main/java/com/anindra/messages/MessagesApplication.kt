@@ -120,6 +120,9 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
                 trashDays = s.retentionTrashDays,
                 spamDays = s.retentionSpamDays
             )
+            // Catches up on time rules that came due while the app was not
+            // running, and arms the alarm for the next one.
+            repository.applySenderCleanup()
             // skip until SMS access is granted; MainActivity re-imports then
             val syncing =
                 checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED

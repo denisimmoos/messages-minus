@@ -218,6 +218,14 @@
         </receiver>
 
         <receiver
+            android:name=".sms.SenderCleanupAlarm"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.anindra.messages.SENDER_CLEANUP" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".sms.MarkReadReceiver"
             android:exported="false">
             <intent-filter>
