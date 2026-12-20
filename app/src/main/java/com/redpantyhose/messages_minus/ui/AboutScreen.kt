@@ -73,7 +73,11 @@ internal object AboutLinks {
     /** A version with a dash (0.9.0-beta) is a pre-release from development;
      *  a plain one (1.0.0) is a stable release from main. */
     fun branchFor(versionName: String): String =
-        if (versionName.substringBefore(" ").contains('-')) "development" else "main"
+        if (releaseName(versionName).contains('-')) "development" else "main"
+
+    /** The version without the sideload build's "-sideload-<commit>" suffix. */
+    fun releaseName(versionName: String): String =
+        versionName.substringBefore(" ").substringBefore("-sideload-")
 
     /** The repository at the branch this build came from. */
     fun repoUrl(versionName: String): String = "$REPO_URL/tree/${branchFor(versionName)}"

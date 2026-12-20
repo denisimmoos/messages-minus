@@ -35,6 +35,17 @@ class AboutLinksTest {
     }
 
     @Test
+    fun sideloadBuildsCarryTheirCommitButLinkLikeTheirRelease() {
+        assertEquals("main", AboutLinks.branchFor("1.2.0-sideload-32f37c8"))
+        assertEquals("development", AboutLinks.branchFor("0.9.0-beta-sideload-32f37c8"))
+        assertEquals("1.2.0", AboutLinks.releaseName("1.2.0-sideload-32f37c8"))
+        val gradle = generateSequence(java.io.File("").absoluteFile) { it.parentFile }
+            .map { java.io.File(it, "app/build.gradle.kts") }.first { it.exists() }.readText()
+        assertTrue(gradle.contains("versionNameSuffix = \"-sideload-\$buildCommit\""))
+        assertTrue(gradle.contains("\"git\", \"rev-parse\", \"--short=7\", \"HEAD\""))
+    }
+
+    @Test
     fun theDeveloperChipPointsAtTheProfile() {
         assertEquals("https://github.com/denisimmoos", AboutLinks.PROFILE_URL)
     }

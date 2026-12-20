@@ -27,6 +27,14 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Short hash of the commit a build comes from; "nogit" outside a checkout.
+val buildCommit: String = runCatching {
+    providers.exec {
+        commandLine("git", "rev-parse", "--short=7", "HEAD")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim()
+}.getOrDefault("").ifEmpty { "nogit" }
+
 android {
     namespace = "com.redpantyhose.messages_minus"
     compileSdk = 37
@@ -106,6 +114,9 @@ android {
         // but signed with the debug key so it installs over a debug build.
         create("sideload") {
             initWith(getByName("debug"))
+            // The commit goes into the version, like mighty-calendar-alarms'
+            // debug builds: About then shows which commit is on the phone.
+            versionNameSuffix = "-sideload-$buildCommit"
             // A fixed key (-PsideloadKeystore=path) lets each new build update
             // the last one; without it the machine's debug key is used.
             (findProperty("sideloadKeystore") as String?)?.let { path ->
