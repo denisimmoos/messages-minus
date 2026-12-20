@@ -3,7 +3,9 @@
     <string name="cleanup_title">자동 정리</string>
     <string name="cleanup_off">사용 안함</string>
     <string name="cleanup_intro">%1$s님과 주고받은 메시지가 자동으로 정리됩니다.</string>
-    <string name="cleanup_after_time">일정 시간 후 삭제</string>
+    <string name="cleanup_after_time_archive">일정 시간 후 보관</string>
+    <string name="cleanup_after_time_trash">일정 시간 후 휴지통으로 이동</string>
+    <string name="cleanup_after_time_delete">일정 시간 후 삭제</string>
     <string name="cleanup_days">일</string>
     <string name="cleanup_minutes">분</string>
     <string name="cleanup_max_days">최대 365일</string>
@@ -17,7 +19,9 @@
     <string name="cleanup_dest_trash_hint">휴지통을 비우기 전까지 복원할 수 있습니다.</string>
     <string name="cleanup_dest_delete_hint">영구적으로 삭제됩니다. 복원할 수 없습니다.</string>
     <string name="cleanup_save">저장</string>
-    <string name="cleanup_summary_after">%1$s 후 삭제</string>
+    <string name="cleanup_summary_after_archive">%1$s 후 보관</string>
+    <string name="cleanup_summary_after_trash">%1$s 후 휴지통으로</string>
+    <string name="cleanup_summary_after_delete">%1$s 후 삭제</string>
     <string name="cleanup_summary_keep">최근 %1$d개 보관</string>
     <string name="cleanup_unit_days">%1$d일</string>
     <string name="cleanup_unit_minutes">%1$d분</string>

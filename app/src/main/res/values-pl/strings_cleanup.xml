@@ -3,7 +3,9 @@
     <string name="cleanup_title">Automatyczne czyszczenie</string>
     <string name="cleanup_off">Wył.</string>
     <string name="cleanup_intro">Wiadomości z %1$s, wysłane i odebrane, są czyszczone automatycznie.</string>
-    <string name="cleanup_after_time">Usuń po czasie</string>
+    <string name="cleanup_after_time_archive">Archiwizuj po czasie</string>
+    <string name="cleanup_after_time_trash">Przenieś do kosza po czasie</string>
+    <string name="cleanup_after_time_delete">Usuń po czasie</string>
     <string name="cleanup_days">Dni</string>
     <string name="cleanup_minutes">Minuty</string>
     <string name="cleanup_max_days">maks. 365 dni</string>
@@ -17,7 +19,9 @@
     <string name="cleanup_dest_trash_hint">Można je przywrócić z kosza, dopóki nie zostanie opróżniony.</string>
     <string name="cleanup_dest_delete_hint">Usunięte na stałe. Nie można ich przywrócić.</string>
     <string name="cleanup_save">Zapisz</string>
-    <string name="cleanup_summary_after">Usuń po %1$s</string>
+    <string name="cleanup_summary_after_archive">Archiwizuj po %1$s</string>
+    <string name="cleanup_summary_after_trash">Do kosza po %1$s</string>
+    <string name="cleanup_summary_after_delete">Usuń po %1$s</string>
     <string name="cleanup_summary_keep">Zachowaj ostatnie %1$d</string>
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>

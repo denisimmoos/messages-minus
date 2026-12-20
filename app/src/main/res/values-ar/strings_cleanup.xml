@@ -3,7 +3,9 @@
     <string name="cleanup_title">التنظيف التلقائي</string>
     <string name="cleanup_off">إيقاف</string>
     <string name="cleanup_intro">تُنظَّف الرسائل مع %1$s، المرسلة والمستلمة، تلقائيًا.</string>
-    <string name="cleanup_after_time">الحذف بعد مدة</string>
+    <string name="cleanup_after_time_archive">الأرشفة بعد مدة</string>
+    <string name="cleanup_after_time_trash">النقل إلى المهملات بعد مدة</string>
+    <string name="cleanup_after_time_delete">الحذف بعد مدة</string>
     <string name="cleanup_days">الأيام</string>
     <string name="cleanup_minutes">الدقائق</string>
     <string name="cleanup_max_days">٣٦٥ يومًا كحد أقصى</string>
@@ -17,7 +19,9 @@
     <string name="cleanup_dest_trash_hint">يمكن استعادتها من المهملات حتى يتم إفراغها.</string>
     <string name="cleanup_dest_delete_hint">تُحذف نهائيًا. لا يمكن استعادة الرسائل.</string>
     <string name="cleanup_save">حفظ</string>
-    <string name="cleanup_summary_after">الحذف بعد %1$s</string>
+    <string name="cleanup_summary_after_archive">الأرشفة بعد %1$s</string>
+    <string name="cleanup_summary_after_trash">النقل إلى المهملات بعد %1$s</string>
+    <string name="cleanup_summary_after_delete">الحذف بعد %1$s</string>
     <string name="cleanup_summary_keep">الاحتفاظ بآخر %1$d</string>
     <string name="cleanup_unit_days">%1$d يوم</string>
     <string name="cleanup_unit_minutes">%1$d دقيقة</string>

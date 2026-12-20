@@ -3,7 +3,9 @@
     <string name="cleanup_title">Автоочистка</string>
     <string name="cleanup_off">Выкл.</string>
     <string name="cleanup_intro">Сообщения с %1$s, отправленные и полученные, очищаются автоматически.</string>
-    <string name="cleanup_after_time">Удалять через время</string>
+    <string name="cleanup_after_time_archive">Архивировать через время</string>
+    <string name="cleanup_after_time_trash">Перемещать в корзину через время</string>
+    <string name="cleanup_after_time_delete">Удалять через время</string>
     <string name="cleanup_days">Дни</string>
     <string name="cleanup_minutes">Минуты</string>
     <string name="cleanup_max_days">макс. 365 дней</string>
@@ -17,7 +19,9 @@
     <string name="cleanup_dest_trash_hint">Можно восстановить из корзины, пока она не очищена.</string>
     <string name="cleanup_dest_delete_hint">Удаляются навсегда. Восстановить нельзя.</string>
     <string name="cleanup_save">Сохранить</string>
-    <string name="cleanup_summary_after">Удалять через %1$s</string>
+    <string name="cleanup_summary_after_archive">Архивировать через %1$s</string>
+    <string name="cleanup_summary_after_trash">В корзину через %1$s</string>
+    <string name="cleanup_summary_after_delete">Удалять через %1$s</string>
     <string name="cleanup_summary_keep">Хранить последние %1$d</string>
     <string name="cleanup_unit_days">%1$d д</string>
     <string name="cleanup_unit_minutes">%1$d мин</string>

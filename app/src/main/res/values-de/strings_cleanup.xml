@@ -3,7 +3,9 @@
     <string name="cleanup_title">Automatisch aufräumen</string>
     <string name="cleanup_off">Aus</string>
     <string name="cleanup_intro">Nachrichten mit %1$s, gesendete und empfangene, werden automatisch aufgeräumt.</string>
-    <string name="cleanup_after_time">Nach einer Zeit löschen</string>
+    <string name="cleanup_after_time_archive">Nach einer Zeit archivieren</string>
+    <string name="cleanup_after_time_trash">Nach einer Zeit in den Papierkorb</string>
+    <string name="cleanup_after_time_delete">Nach einer Zeit löschen</string>
     <string name="cleanup_days">Tage</string>
     <string name="cleanup_minutes">Minuten</string>
     <string name="cleanup_max_days">max. 365 Tage</string>
@@ -17,7 +19,9 @@
     <string name="cleanup_dest_trash_hint">Im Papierkorb wiederherstellbar, bis er geleert wird.</string>
     <string name="cleanup_dest_delete_hint">Endgültig gelöscht. Nachrichten können nicht wiederhergestellt werden.</string>
     <string name="cleanup_save">Speichern</string>
-    <string name="cleanup_summary_after">Löschen nach %1$s</string>
+    <string name="cleanup_summary_after_archive">Archivieren nach %1$s</string>
+    <string name="cleanup_summary_after_trash">In den Papierkorb nach %1$s</string>
+    <string name="cleanup_summary_after_delete">Löschen nach %1$s</string>
     <string name="cleanup_summary_keep">Letzte %1$d behalten</string>
     <string name="cleanup_unit_days">%1$d T</string>
     <string name="cleanup_unit_minutes">%1$d Min</string>

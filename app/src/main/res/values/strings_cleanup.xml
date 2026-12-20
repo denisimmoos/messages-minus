@@ -3,7 +3,9 @@
     <string name="cleanup_title">Auto-cleanup</string>
     <string name="cleanup_off">Off</string>
     <string name="cleanup_intro">Messages with %1$s, sent and received, are cleaned up automatically.</string>
-    <string name="cleanup_after_time">Delete after a time</string>
+    <string name="cleanup_after_time_archive">Archive after a time</string>
+    <string name="cleanup_after_time_trash">Move to Trash after a time</string>
+    <string name="cleanup_after_time_delete">Delete after a time</string>
     <string name="cleanup_days">Days</string>
     <string name="cleanup_minutes">Minutes</string>
     <string name="cleanup_max_days">max 365 days</string>
@@ -17,7 +19,9 @@
     <string name="cleanup_dest_trash_hint">Restorable from Trash until Trash is emptied.</string>
     <string name="cleanup_dest_delete_hint">Deleted permanently. Messages can\'t be restored.</string>
     <string name="cleanup_save">Save</string>
-    <string name="cleanup_summary_after">Delete after %1$s</string>
+    <string name="cleanup_summary_after_archive">Archive after %1$s</string>
+    <string name="cleanup_summary_after_trash">To Trash after %1$s</string>
+    <string name="cleanup_summary_after_delete">Delete after %1$s</string>
     <string name="cleanup_summary_keep">Keep last %1$d</string>
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>

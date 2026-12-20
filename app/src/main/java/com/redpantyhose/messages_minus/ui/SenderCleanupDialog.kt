@@ -50,12 +50,12 @@ internal fun senderCleanupSummary(rule: SenderCleanupRule): String = when (rule.
             if (days > 0) add(stringResource(R.string.cleanup_unit_days, days))
             if (minutes > 0 || days == 0) add(stringResource(R.string.cleanup_unit_minutes, minutes))
         }
-        stringResource(R.string.cleanup_summary_after, parts.joinToString(" "))
+        stringResource(CleanupWording.summaryAfter(rule.destination), parts.joinToString(" "))
     }
 }
 
 /**
- * Per-sender cleanup: off, delete after a time, or keep the newest N. Only
+ * Per-sender cleanup: off, clean up after a time, or keep the newest N. Only
  * the chosen mode's fields can be edited; the other's stay visible, greyed.
  */
 @Composable
@@ -93,7 +93,7 @@ internal fun SenderCleanupDialog(
                 CleanupModeRow(stringResource(R.string.cleanup_off), mode == SenderCleanupMode.OFF) {
                     mode = SenderCleanupMode.OFF
                 }
-                CleanupModeRow(stringResource(R.string.cleanup_after_time), mode == SenderCleanupMode.AFTER_TIME) {
+                CleanupModeRow(stringResource(CleanupWording.afterTime(destination)), mode == SenderCleanupMode.AFTER_TIME) {
                     mode = SenderCleanupMode.AFTER_TIME
                 }
                 val timeOn = mode == SenderCleanupMode.AFTER_TIME
@@ -164,16 +164,33 @@ internal fun CleanupNumberField(label: String, value: String, enabled: Boolean, 
     )
 }
 
-private fun destinationLabel(d: CleanupDestination): Int = when (d) {
-    CleanupDestination.ARCHIVE -> R.string.cleanup_dest_archive
-    CleanupDestination.TRASH -> R.string.cleanup_dest_trash
-    CleanupDestination.DELETE -> R.string.cleanup_dest_delete
-}
+/** Every text that names what happens to cleaned messages follows the chosen destination. */
+internal object CleanupWording {
+    fun label(d: CleanupDestination): Int = when (d) {
+        CleanupDestination.ARCHIVE -> R.string.cleanup_dest_archive
+        CleanupDestination.TRASH -> R.string.cleanup_dest_trash
+        CleanupDestination.DELETE -> R.string.cleanup_dest_delete
+    }
 
-private fun destinationHint(d: CleanupDestination): Int = when (d) {
-    CleanupDestination.ARCHIVE -> R.string.cleanup_dest_archive_hint
-    CleanupDestination.TRASH -> R.string.cleanup_dest_trash_hint
-    CleanupDestination.DELETE -> R.string.cleanup_dest_delete_hint
+    fun hint(d: CleanupDestination): Int = when (d) {
+        CleanupDestination.ARCHIVE -> R.string.cleanup_dest_archive_hint
+        CleanupDestination.TRASH -> R.string.cleanup_dest_trash_hint
+        CleanupDestination.DELETE -> R.string.cleanup_dest_delete_hint
+    }
+
+    /** The "after a time" option in the dialog. */
+    fun afterTime(d: CleanupDestination): Int = when (d) {
+        CleanupDestination.ARCHIVE -> R.string.cleanup_after_time_archive
+        CleanupDestination.TRASH -> R.string.cleanup_after_time_trash
+        CleanupDestination.DELETE -> R.string.cleanup_after_time_delete
+    }
+
+    /** The contact page's one-line summary of an "after a time" rule. */
+    fun summaryAfter(d: CleanupDestination): Int = when (d) {
+        CleanupDestination.ARCHIVE -> R.string.cleanup_summary_after_archive
+        CleanupDestination.TRASH -> R.string.cleanup_summary_after_trash
+        CleanupDestination.DELETE -> R.string.cleanup_summary_after_delete
+    }
 }
 
 /** Archive, Trash or Delete for the messages a rule cleans up. */
@@ -199,12 +216,12 @@ internal fun CleanupDestinationPicker(
                     ) else SegmentedButtonDefaults.colors(),
                     icon = {}
                 ) {
-                    Text(stringResource(destinationLabel(d)), maxLines = 1)
+                    Text(stringResource(CleanupWording.label(d)), maxLines = 1)
                 }
             }
         }
         Text(
-            stringResource(destinationHint(selected)),
+            stringResource(CleanupWording.hint(selected)),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

@@ -3,7 +3,9 @@
     <string name="cleanup_title">Limpieza automática</string>
     <string name="cleanup_off">Desactivada</string>
     <string name="cleanup_intro">Los mensajes con %1$s, enviados y recibidos, se limpian automáticamente.</string>
-    <string name="cleanup_after_time">Eliminar después de un tiempo</string>
+    <string name="cleanup_after_time_archive">Archivar después de un tiempo</string>
+    <string name="cleanup_after_time_trash">Mover a la papelera después de un tiempo</string>
+    <string name="cleanup_after_time_delete">Eliminar después de un tiempo</string>
     <string name="cleanup_days">Días</string>
     <string name="cleanup_minutes">Minutos</string>
     <string name="cleanup_max_days">máx. 365 días</string>
@@ -17,7 +19,9 @@
     <string name="cleanup_dest_trash_hint">Se pueden restaurar desde la papelera hasta que se vacíe.</string>
     <string name="cleanup_dest_delete_hint">Eliminados definitivamente. No se pueden restaurar.</string>
     <string name="cleanup_save">Guardar</string>
-    <string name="cleanup_summary_after">Eliminar tras %1$s</string>
+    <string name="cleanup_summary_after_archive">Archivar tras %1$s</string>
+    <string name="cleanup_summary_after_trash">A la papelera tras %1$s</string>
+    <string name="cleanup_summary_after_delete">Eliminar tras %1$s</string>
     <string name="cleanup_summary_keep">Conservar los últimos %1$d</string>
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>

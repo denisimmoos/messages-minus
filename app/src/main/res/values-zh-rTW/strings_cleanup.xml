@@ -3,7 +3,9 @@
     <string name="cleanup_title">自動清理</string>
     <string name="cleanup_off">關閉</string>
     <string name="cleanup_intro">與 %1$s 收發的訊息將自動清理。</string>
-    <string name="cleanup_after_time">一段時間後刪除</string>
+    <string name="cleanup_after_time_archive">一段時間後封存</string>
+    <string name="cleanup_after_time_trash">一段時間後移到垃圾桶</string>
+    <string name="cleanup_after_time_delete">一段時間後刪除</string>
     <string name="cleanup_days">天</string>
     <string name="cleanup_minutes">分鐘</string>
     <string name="cleanup_max_days">最多 365 天</string>
@@ -17,7 +19,9 @@
     <string name="cleanup_dest_trash_hint">清空垃圾桶前可從垃圾桶還原。</string>
     <string name="cleanup_dest_delete_hint">永久刪除，無法還原。</string>
     <string name="cleanup_save">儲存</string>
-    <string name="cleanup_summary_after">%1$s後刪除</string>
+    <string name="cleanup_summary_after_archive">%1$s後封存</string>
+    <string name="cleanup_summary_after_trash">%1$s後移到垃圾桶</string>
+    <string name="cleanup_summary_after_delete">%1$s後刪除</string>
     <string name="cleanup_summary_keep">保留最近 %1$d 則</string>
     <string name="cleanup_unit_days">%1$d 天</string>
     <string name="cleanup_unit_minutes">%1$d 分鐘</string>

@@ -3,7 +3,9 @@
     <string name="cleanup_title">Nettoyage auto</string>
     <string name="cleanup_off">Désactivé</string>
     <string name="cleanup_intro">Les messages avec %1$s, envoyés et reçus, sont nettoyés automatiquement.</string>
-    <string name="cleanup_after_time">Supprimer après un délai</string>
+    <string name="cleanup_after_time_archive">Archiver après un délai</string>
+    <string name="cleanup_after_time_trash">Mettre à la corbeille après un délai</string>
+    <string name="cleanup_after_time_delete">Supprimer après un délai</string>
     <string name="cleanup_days">Jours</string>
     <string name="cleanup_minutes">Minutes</string>
     <string name="cleanup_max_days">max. 365 jours</string>
@@ -17,7 +19,9 @@
     <string name="cleanup_dest_trash_hint">Restaurables depuis la corbeille jusqu\'à ce qu\'elle soit vidée.</string>
     <string name="cleanup_dest_delete_hint">Supprimés définitivement. Impossible de les restaurer.</string>
     <string name="cleanup_save">Enregistrer</string>
-    <string name="cleanup_summary_after">Supprimer après %1$s</string>
+    <string name="cleanup_summary_after_archive">Archiver après %1$s</string>
+    <string name="cleanup_summary_after_trash">À la corbeille après %1$s</string>
+    <string name="cleanup_summary_after_delete">Supprimer après %1$s</string>
     <string name="cleanup_summary_keep">Garder les %1$d derniers</string>
     <string name="cleanup_unit_days">%1$d j</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
