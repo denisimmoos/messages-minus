@@ -102,14 +102,31 @@ class SmsReceiver : BroadcastReceiver() {
         for ((_, group) in msgs.groupBy { IncomingGrouping.key(it.first, it.third) }) {
             val address = group.first().first
             val body = MessageBody.inbound(group.joinToString("") { it.second })
-
-            // A sender marked as spam: either dropped outright, or kept in the
-            // Blocked folder with no notification and no sound.
-            when (SpamArrival.route(isMe = false, mode = repo.spamModeFor(address))) {
-                SpamArrival.Route.DROP -> { repo.dropSpamArrival(address); continue }
-                SpamArrival.Route.KEEP_BLOCKED -> { repo.receiveSpamMessage(address, body, subId = subId); continue }
-                SpamArrival.Route.DELIVER -> Unit
+            val sentAt = group.first().third
+            // One text failing must not cost it its notification (#21): the
+            // user is told about it even when storing or filing it broke.
+            try {
+                deliverOne(context, repo, isDefaultHandler, address, body, sentAt, subId)
+            } catch (t: Throwable) {
+                Log.e("SmsReceiver", "incoming SMS could not be filed; notifying anyway", t)
+                runCatching { NotificationHelper.show(context, address, body, subId = subId) }
+                    .onFailure { Log.e("SmsReceiver", "fallback notification failed", it) }
             }
+        }
+    }
+
+    private suspend fun deliverOne(
+        context: Context,
+        repo: com.redpantyhose.messages_minus.data.Repository,
+        isDefaultHandler: Boolean,
+        address: String,
+        body: String,
+        sentAt: Long,
+        subId: Int
+    ) {
+            // A sender marked as spam with "drop": never stored anywhere.
+            val route = SpamArrival.route(isMe = false, mode = repo.spamModeFor(address))
+            if (route == SpamArrival.Route.DROP) { repo.dropSpamArrival(address); return }
 
             // A reaction sent by another of our devices arrives as text (#188):
             // apply it to the referenced message instead of storing a bubble.
@@ -117,39 +134,39 @@ class SmsReceiver : BroadcastReceiver() {
                 val applied = repo.applyIncomingReaction(
                     address, reaction.emoji, reaction.snippet, reaction.added
                 )
-                if (applied) continue
+                if (applied) return
             }
 
-            var sysId = 0L
-            if (isDefaultHandler) {
-                try {
-                    val values = android.content.ContentValues().apply {
-                        put(Telephony.Sms.ADDRESS, address)
-                        put(Telephony.Sms.BODY, body)
-                        put(Telephony.Sms.DATE, group.first().third)
-                        put(Telephony.Sms.READ, 0)
-                        put(Telephony.Sms.TYPE, Telephony.Sms.MESSAGE_TYPE_INBOX)
-                        put(Telephony.Sms.SUBSCRIPTION_ID, subId)
-                    }
-                    sysId = context.contentResolver.insert(Telephony.Sms.Inbox.CONTENT_URI, values)
-                        ?.lastPathSegment?.toLongOrNull() ?: 0L
-                } catch (_: Exception) {
+            // As default handler every kept text goes into Android's SMS store
+            // first, spam included (#19), so another app, a reinstall or a
+            // restore still finds it.
+            val inForeground = ForegroundTracker.isAppInForeground
+            val threadOpen = ForegroundTracker.isConversationOpen(address)
+            val sysId = if (isDefaultHandler) {
+                ProviderInsert.insertWithRetry {
+                    context.contentResolver.insert(
+                        Telephony.Sms.Inbox.CONTENT_URI,
+                        ProviderInsert.inboxValues(address, body, sentAt, subId, seen = threadOpen)
+                    )?.lastPathSegment?.toLongOrNull()
                 }
+            } else 0L
+
+            // Kept in the Spam folder, with no notification and no sound.
+            if (route == SpamArrival.Route.KEEP_BLOCKED) {
+                repo.receiveSpamMessage(address, body, sysId = sysId, subId = subId)
+                return
             }
 
             // A thread the user is already looking at is read on arrival: the
             // badge must not climb for a message that is visible on screen, and
             // the notification is redundant with the open chat.
-            val inForeground = ForegroundTracker.isAppInForeground
-            val threadOpen = ForegroundTracker.isConversationOpen(address)
             val counts = NotificationPolicy.countsAsUnread(inForeground, threadOpen)
             val convoId = repo.receiveMessage(address, body, sysId, subId, markUnread = counts)
-            if (NotificationPolicy.skipForOpenThread(inForeground, threadOpen)) continue
+            if (NotificationPolicy.skipForOpenThread(inForeground, threadOpen)) return
             // Posted on the chat the message was just filed into, not on a fresh
             // lookup of the sender: a group started from that chat carries the
             // same number, and resolving it again posted the group's record for
             // a private text (#524).
             NotificationHelper.show(context, address, body, conversationId = convoId, subId = subId)
-        }
     }
 }
