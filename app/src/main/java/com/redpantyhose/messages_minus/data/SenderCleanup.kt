@@ -28,6 +28,10 @@ data class SenderCleanupRule(
 data class CleanupCandidate(val id: Long, val timestamp: Long)
 
 object SenderCleanupPolicy {
+    /** One-to-one chats only. A 1:1 chat may list its single recipient as a
+     *  member, so only more than one member makes a group. */
+    fun offeredFor(members: List<String>): Boolean = members.size <= 1
+
     const val DEFAULT_MINUTES = 15
     const val DEFAULT_KEEP = 15
     const val MAX_DAYS = 365

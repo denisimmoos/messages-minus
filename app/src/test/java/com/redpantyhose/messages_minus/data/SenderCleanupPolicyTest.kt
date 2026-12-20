@@ -121,4 +121,21 @@ class SenderCleanupPolicyTest {
         assertTrue(sources.contains("TRASHED_MESSAGE_SQL = \"deleted_at>0 AND blocked_reason='' AND deleted_at<?\""))
         assertTrue(sources.contains("SELECT id FROM messages WHERE \${RetentionPolicy.TRASHED_MESSAGE_SQL}"))
     }
+
+    @Test
+    fun cleanupIsOfferedForOneToOneChatsEvenWhenTheRecipientIsListed() {
+        assertTrue(SenderCleanupPolicy.offeredFor(emptyList()))
+        assertTrue(SenderCleanupPolicy.offeredFor(listOf("AUTHMSG")))
+        assertTrue(SenderCleanupPolicy.offeredFor(listOf("+41791234567")))
+        assertEquals(false, SenderCleanupPolicy.offeredFor(listOf("+41791234567", "+41797654321")))
+    }
+
+    @Test
+    fun bothConversationListsUseTheSameCheck() {
+        val root = File(System.getProperty("user.dir")).let { if (File(it, "src").exists()) it else File(it, "app") }
+        for (path in listOf("ConversationsScreen.kt", "legacy/LegacyConversationsScreen.kt")) {
+            val text = File(root, "src/main/java/com/redpantyhose/messages_minus/ui/$path").readText()
+            assertTrue(path, text.contains("SenderCleanupPolicy.offeredFor(sheetConvo.members)"))
+        }
+    }
 }

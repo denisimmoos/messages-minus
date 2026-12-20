@@ -683,7 +683,7 @@ fun ConversationsScreen(
                         selectedIds = setOf(sheetConvo.id)
                     }
                     val cleanupRule = sheetCleanupRule
-                    if (sheetConvo.members.isEmpty() && cleanupRule != null) {
+                    if (com.redpantyhose.messages_minus.data.SenderCleanupPolicy.offeredFor(sheetConvo.members) && cleanupRule != null) {
                         com.redpantyhose.messages_minus.ui.SheetActionRow(
                             Icons.Rounded.AutoDelete,
                             stringResource(R.string.cleanup_title),
