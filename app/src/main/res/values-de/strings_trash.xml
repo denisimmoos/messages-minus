@@ -18,5 +18,4 @@
     </plurals>
     <string name="trash_delete_forever_confirm">%s endgültig löschen? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="trash_deleted_on">Gelöscht %s</string>
-    <string name="trash_reason_blocked">Stichwort</string>
 </resources>

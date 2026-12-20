@@ -56,7 +56,6 @@
     <string name="sheet_pin">Przypnij</string>
     <string name="sheet_archive">Archiwizuj</string>
     <string name="sheet_delete">Usuń</string>
-    <string name="sheet_block">Blokuj</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">Numer telefonu</string>
     <string name="detail_messages">Wiadomości</string>

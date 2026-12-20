@@ -27,10 +27,6 @@
     <string name="conversations_spam_blocked">Blocked</string>
     <string name="conversations_back_to_top">Back to top</string>
     <string name="conversations_spam_blocked_empty">No blocked conversations</string>
-    <string name="spam_tab_conversations">Conversations</string>
-    <string name="spam_tab_messages">Messages</string>
-    <string name="spam_blocked_messages_empty">No blocked messages</string>
-    <string name="spam_message_deleted">Message deleted</string>
     <string name="conversations_messages">Messages</string>
     <string name="conversations_me">Me</string>
     <string name="owner_avatar_title">Your profile photo</string>
@@ -47,7 +43,6 @@
     </plurals>
     <string name="spam_conversation_deleted">Blocked conversation deleted</string>
     <string name="spam_conversations_cleared">Blocked conversations cleared</string>
-    <string name="spam_messages_cleared">Blocked messages cleared</string>
     <string name="convo_marked_read">Marked as read</string>
     <string name="convo_marked_unread">Marked as unread</string>
     <string name="convo_pinned">Pinned</string>
@@ -70,7 +65,6 @@
     <string name="inbox_category_personal">Personal</string>
     <string name="inbox_category_transactions">Transactions</string>
     <string name="inbox_category_otp">OTP</string>
-    <string name="inbox_category_spam">Spam</string>
     <string name="settings_inbox_rules_title">Categories &amp; rules</string>
     <string name="settings_inbox_rules_subtitle">Send a word or a sender to a tab</string>
     <string name="settings_inbox_rules_footer">Rules run before automatic sorting. Saving or deleting a rule re-files the chats it matches right away.</string>
@@ -81,7 +75,4 @@
     <string name="inbox_rules_pattern_hint">Word or sender</string>
     <string name="settings_inbox_categories_title">Show categories</string>
     <string name="settings_inbox_categories_subtitle">Category tabs on the main screen</string>
-    <string name="spam_allow_sender">Allow sender</string>
-    <string name="keywords_allowed_title">Allowed senders</string>
-    <string name="access_open_message">Open message</string>
 </resources>

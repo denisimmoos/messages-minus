@@ -114,7 +114,6 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
                 buckets = RetentionPolicy.activeBuckets(
                     enabled = s.retentionEnabled,
                     trash = s.retentionTrash,
-                    keywordMessages = s.retentionKeywordMessages,
                     blockedSenders = s.retentionBlockedSenders
                 ),
                 trashDays = s.retentionTrashDays,

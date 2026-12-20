@@ -152,7 +152,6 @@ fun AutoDeleteSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
 
     var retentionOn by remember(revision) { mutableStateOf(vm.settings.retentionEnabled) }
     var retentionTrash by remember(revision) { mutableStateOf(vm.settings.retentionTrash) }
-    var retentionKeyword by remember(revision) { mutableStateOf(vm.settings.retentionKeywordMessages) }
     var retentionBlocked by remember(revision) { mutableStateOf(vm.settings.retentionBlockedSenders) }
     var trashDays by remember(revision) { mutableIntStateOf(vm.settings.retentionTrashDays) }
     var spamDays by remember(revision) { mutableIntStateOf(vm.settings.retentionSpamDays) }
@@ -202,12 +201,6 @@ fun AutoDeleteSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                         onClick = { daysDialog = true; daysTarget = DAYS_TRASH }
                     )
                 }
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_retention_keyword),
-                    checked = retentionKeyword,
-                    onChecked = { retentionKeyword = it; vm.settings.retentionKeywordMessages = it }
-                )
                 SettingsRow(
                     position = if (retentionBlocked) RowPosition.MIDDLE else RowPosition.LAST,
                     title = stringResource(R.string.settings_retention_blocked),

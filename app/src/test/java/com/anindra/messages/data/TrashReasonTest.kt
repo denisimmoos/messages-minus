@@ -1,8 +1,6 @@
 package com.anindra.messages.data
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TrashReasonTest {
@@ -10,14 +8,6 @@ class TrashReasonTest {
     @Test
     fun keysAreStable() {
         assertEquals("manual", TrashReason.MANUAL)
-        assertEquals("blocked_keyword", TrashReason.BLOCKED_KEYWORD)
-    }
-
-    @Test
-    fun onlyTheBlockedReasonIsFlagged() {
-        assertTrue(TrashReason.isBlockedKeyword(TrashReason.BLOCKED_KEYWORD))
-        assertFalse(TrashReason.isBlockedKeyword(TrashReason.MANUAL))
-        assertFalse(TrashReason.isBlockedKeyword(""))
     }
 
     @Test

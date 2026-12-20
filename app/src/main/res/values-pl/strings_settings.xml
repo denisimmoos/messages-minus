@@ -101,10 +101,10 @@
     <string name="swipe_left_title">Przesuń w lewo</string>
     <string name="swipe_right_title">Przesuń w prawo</string>
     <string name="settings_advanced_subtitle">Więcej opcji</string>
-    <string name="settings_blocking_title">Blokowanie numerów</string>
+    <string name="settings_blocking_title">Spamerzy</string>
     <string name="settings_blocking_subtitle">Blokuj numery, które wysyłają Ci wiadomości</string>
-    <string name="settings_blocked_numbers_title">Zablokowane numery</string>
-    <string name="settings_blocked_numbers_none">Brak</string>
+    <string name="settings_blocked_numbers_title">Spamerzy</string>
+    <string name="settings_blocked_numbers_none">Brak numerów oznaczonych jako spam</string>
     <plurals name="settings_blocked_numbers_count">
         <item quantity="one">%1$d zablokowany</item>
         <item quantity="few">%1$d zablokowane</item>
@@ -131,8 +131,6 @@
     </plurals>
     <string name="settings_retention_trash">Usunięte rozmowy</string>
     <string name="settings_retention_trash_desc">Rozmowy przeniesione przez Ciebie do Kosza</string>
-    <string name="settings_retention_keyword">Zablokowane wiadomości</string>
-    <string name="settings_retention_keyword_desc">Wiadomości odłożone przez zablokowane słowo kluczowe</string>
     <string name="settings_retention_blocked">Zablokowani nadawcy</string>
     <string name="settings_retention_blocked_desc">Rozmowy od numerów, które zablokowałeś</string>
     <string name="settings_retention_after">Usuń po</string>

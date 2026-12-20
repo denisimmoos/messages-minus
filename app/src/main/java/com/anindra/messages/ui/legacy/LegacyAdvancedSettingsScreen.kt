@@ -54,7 +54,6 @@ import com.anindra.messages.data.SettingsStore
 import com.anindra.messages.diagnostics.DiagnosticsDialog
 import com.anindra.messages.sms.NotificationHelper
 import com.anindra.messages.ui.theme.AppFonts
-import com.anindra.messages.ui.BlockedKeywordsDialog
 import com.anindra.messages.ui.DialogText
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -93,12 +92,10 @@ fun AdvancedSettingsScreen(
     var daysTarget by remember { mutableStateOf("") }
     var retentionOn by remember(revision) { mutableStateOf(vm.settings.retentionEnabled) }
     var retentionTrash by remember(revision) { mutableStateOf(vm.settings.retentionTrash) }
-    var retentionKeyword by remember(revision) { mutableStateOf(vm.settings.retentionKeywordMessages) }
     var retentionBlocked by remember(revision) { mutableStateOf(vm.settings.retentionBlockedSenders) }
     var retentionTrashDays by remember(revision) { mutableStateOf(vm.settings.retentionTrashDays) }
     var retentionSpamDays by remember(revision) { mutableStateOf(vm.settings.retentionSpamDays) }
     var fontDialog by remember { mutableStateOf(false) }
-    var keywordsDialog by remember { mutableStateOf(false) }
     var diagReport by remember { mutableStateOf<String?>(null) }
 
     // The page colour is painted by the shared legacy sheet, which also
@@ -235,11 +232,6 @@ fun AdvancedSettingsScreen(
                         }
                     }
                 )
-                SettingsRow(
-                    title = stringResource(R.string.keywords_title),
-                    subtitle = blockedKeywordsSubtitle(vm.settings.blockedKeywords),
-                    onClick = { keywordsDialog = true }
-                )
             }
 
             Spacer(Modifier.height(8.dp))
@@ -348,18 +340,12 @@ fun AdvancedSettingsScreen(
                         )
                     }
                     SettingsRow(
-                        title = stringResource(R.string.settings_retention_keyword),
-                        subtitle = stringResource(R.string.settings_retention_keyword_desc),
-                        checked = retentionKeyword,
-                        onChecked = { retentionKeyword = it; vm.settings.retentionKeywordMessages = it }
-                    )
-                    SettingsRow(
                         title = stringResource(R.string.settings_retention_blocked),
                         subtitle = stringResource(R.string.settings_retention_blocked_desc),
                         checked = retentionBlocked,
                         onChecked = { retentionBlocked = it; vm.settings.retentionBlockedSenders = it }
                     )
-                    if (retentionKeyword || retentionBlocked) {
+                    if (retentionBlocked) {
                         SettingsRow(
                             title = stringResource(R.string.settings_retention_keep_spam),
                             subtitle = context.resources.getQuantityString(
@@ -508,17 +494,6 @@ fun AdvancedSettingsScreen(
         )
     }
 
-    if (keywordsDialog) {
-        BlockedKeywordsDialog(
-            keywords = vm.settings.blockedKeywords.sorted(),
-            onAdd = { vm.addBlockedKeyword(it) },
-            onRemove = { vm.removeBlockedKeyword(it) },
-            allowedSenders = vm.settings.keywordAllowedSenders.sorted(),
-            onRemoveAllowedSender = { vm.removeKeywordSender(it) },
-            onDismiss = { keywordsDialog = false }
-        )
-    }
-
     val report = diagReport
     if (report != null) {
         DiagnosticsDialog(
@@ -539,11 +514,6 @@ private fun fontLabel(key: String): String = when (key) {
     SettingsStore.FONT_FIGTREE -> stringResource(R.string.font_figtree)
     else -> stringResource(R.string.font_system)
 }
-
-@Composable
-private fun blockedKeywordsSubtitle(keywords: Set<String>): String =
-    if (keywords.isEmpty()) stringResource(R.string.keywords_subtitle_none)
-    else pluralStringResource(R.plurals.keywords_subtitle_count, keywords.size, keywords.size)
 
 @Composable
 fun PermanentDeleteConfirmDialog(

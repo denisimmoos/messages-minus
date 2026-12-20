@@ -99,10 +99,10 @@
     <string name="swipe_left_title">کشیدن به چپ</string>
     <string name="swipe_right_title">کشیدن به راست</string>
     <string name="settings_advanced_subtitle">گزینه‌های بیشتر</string>
-    <string name="settings_blocking_title">مسدود کردن شماره</string>
+    <string name="settings_blocking_title">هرزنامه‌فرستان</string>
     <string name="settings_blocking_subtitle">مسدود کردن شماره‌هایی که به شما پیام می‌دهند</string>
-    <string name="settings_blocked_numbers_title">شماره‌های مسدود</string>
-    <string name="settings_blocked_numbers_none">هیچ</string>
+    <string name="settings_blocked_numbers_title">هرزنامه‌فرستان</string>
+    <string name="settings_blocked_numbers_none">هیچ شماره‌ای به‌عنوان هرزنامه علامت‌گذاری نشده</string>
     <plurals name="settings_blocked_numbers_count">
         <item quantity="one">%1$d مسدود</item>
         <item quantity="other">%1$d مسدود</item>
@@ -125,8 +125,6 @@
     </plurals>
     <string name="settings_retention_trash">گفتگوهای حذف‌شده</string>
     <string name="settings_retention_trash_desc">گفتگوهایی که به سطل زباله منتقل کرده‌اید</string>
-    <string name="settings_retention_keyword">پیام‌های مسدود</string>
-    <string name="settings_retention_keyword_desc">پیام‌هایی که یک واژه مسدود کنار گذاشته است</string>
     <string name="settings_retention_blocked">فرستنده‌های مسدود</string>
     <string name="settings_retention_blocked_desc">گفتگوهای شماره‌هایی که مسدود کرده‌اید</string>
     <string name="settings_retention_after">حذف پس از</string>

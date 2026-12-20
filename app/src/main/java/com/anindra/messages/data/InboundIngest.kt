@@ -1,35 +1,27 @@
 package com.anindra.messages.data
 
 /** How an inbound SMS is classified before it is stored. */
-enum class InboundKind { NORMAL, BLOCKED_KEYWORD, BLOCKED_NUMBER }
+enum class InboundKind { NORMAL, BLOCKED_NUMBER }
 
 /**
  * A normal message from a sender whose thread is in Trash starts a new thread.
  * The user deleted that history, so the next message must not revive it.
  *
- * Blocked traffic is the exception: its message is already soft-deleted, so it
- * belongs in the existing trash row rather than creating an active conversation
- * with a blank snippet.
+ * Blocked traffic is the exception: it belongs in the existing trash row
+ * rather than creating an active conversation the user never asked for.
  */
 object InboundIngest {
     fun mayReuseTrashedConversation(kind: InboundKind): Boolean =
-        kind == InboundKind.BLOCKED_KEYWORD || kind == InboundKind.BLOCKED_NUMBER
+        kind == InboundKind.BLOCKED_NUMBER
 
     /**
      * The one classification every inbound transport (SMS, downloaded MMS)
-     * applies, in the SMS receiver's order: a blocked number wins over a
-     * blocked keyword, and our own messages are never filtered.
+     * applies: a number marked as spam is blocked, and our own messages are
+     * never filtered.
      */
-    fun classify(
-        addressBlocked: Boolean,
-        body: String,
-        keywords: Set<String>,
-        isMe: Boolean = false,
-        keywordSenderAllowed: Boolean = false
-    ): InboundKind = when {
+    fun classify(addressBlocked: Boolean, isMe: Boolean = false): InboundKind = when {
         isMe -> InboundKind.NORMAL
         addressBlocked -> InboundKind.BLOCKED_NUMBER
-        KeywordFilter.isBlocked(body, keywords, keywordSenderAllowed) -> InboundKind.BLOCKED_KEYWORD
         else -> InboundKind.NORMAL
     }
 

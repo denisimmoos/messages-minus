@@ -27,10 +27,6 @@
     <string name="conversations_spam_blocked">Bloqueadas</string>
     <string name="conversations_back_to_top">Volver arriba</string>
     <string name="conversations_spam_blocked_empty">No hay conversaciones bloqueadas</string>
-    <string name="spam_tab_conversations">Conversaciones</string>
-    <string name="spam_tab_messages">Mensajes</string>
-    <string name="spam_blocked_messages_empty">No hay mensajes bloqueados</string>
-    <string name="spam_message_deleted">Mensaje eliminado</string>
     <string name="conversations_messages">Mensajes</string>
     <string name="conversations_me">Yo</string>
     <string name="owner_avatar_title">Tu foto de perfil</string>
@@ -47,7 +43,6 @@
     </plurals>
     <string name="spam_conversation_deleted">Conversación bloqueada eliminada</string>
     <string name="spam_conversations_cleared">Conversaciones bloqueadas vaciadas</string>
-    <string name="spam_messages_cleared">Mensajes bloqueados vaciados</string>
     <string name="convo_marked_read">Marcado como leído</string>
     <string name="convo_marked_unread">Marcado como no leído</string>
     <string name="convo_pinned">Fijado</string>
@@ -70,7 +65,6 @@
     <string name="inbox_category_personal">Personal</string>
     <string name="inbox_category_transactions">Transacciones</string>
     <string name="inbox_category_otp">OTP</string>
-    <string name="inbox_category_spam">Spam</string>
     <string name="settings_inbox_rules_title">Categorías y reglas</string>
     <string name="settings_inbox_rules_subtitle">Envía una palabra o un remitente a una pestaña</string>
     <string name="settings_inbox_rules_footer">Las reglas se comprueban antes de los pronósticos de la app. Guardar o borrar una regla reclasifica al instante los chats coincidentes.</string>
@@ -81,7 +75,4 @@
     <string name="inbox_rules_pattern_hint">Palabra o remitente</string>
     <string name="settings_inbox_categories_title">Mostrar categorías</string>
     <string name="settings_inbox_categories_subtitle">Pestañas de categorías en la pantalla principal</string>
-    <string name="spam_allow_sender">Permitir remitente</string>
-    <string name="keywords_allowed_title">Remitentes permitidos</string>
-    <string name="access_open_message">Abrir mensaje</string>
 </resources>

@@ -102,8 +102,7 @@ object SettingsSearch {
             R.string.settings_advanced_link_warning)
         card(Route.ADVANCED, 9,
             R.string.settings_privacy_title,
-            R.string.settings_applock_title,
-            R.string.keywords_title)
+            R.string.settings_applock_title)
         card(Route.ADVANCED, 10,
             R.string.settings_send_sound_title,
             R.string.settings_receive_sound_title,
@@ -120,7 +119,6 @@ object SettingsSearch {
             R.string.settings_retention_title,
             R.string.settings_retention_trash,
             R.string.settings_retention_keep_trash,
-            R.string.settings_retention_keyword,
             R.string.settings_retention_blocked,
             R.string.settings_retention_keep_spam)
         card(Route.ADVANCED, 14,
@@ -196,7 +194,6 @@ object SettingsSearch {
             R.string.settings_inbox_categories_title)
         screen(Route.ADVANCED, R.string.settings_advanced_title,
             R.string.settings_link_behaviour_title,
-            R.string.keywords_title,
             R.string.settings_notif_title,
             R.string.settings_font_title,
             R.string.settings_accessibility_title,
@@ -219,7 +216,6 @@ object SettingsSearch {
         screen(Route.AUTO_DELETE, R.string.settings_retention_title,
             R.string.settings_retention_trash,
             R.string.settings_retention_keep_trash,
-            R.string.settings_retention_keyword,
             R.string.settings_retention_keep_spam,
             R.string.settings_retention_blocked)
         screen(Route.LINKS, R.string.settings_link_behaviour_title,

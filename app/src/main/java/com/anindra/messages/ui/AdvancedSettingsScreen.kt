@@ -93,12 +93,10 @@ onOpenAccessibility: () -> Unit = {},
     var daysTarget by remember { mutableStateOf("") }
     var retentionOn by remember(revision) { mutableStateOf(vm.settings.retentionEnabled) }
     var retentionTrash by remember(revision) { mutableStateOf(vm.settings.retentionTrash) }
-    var retentionKeyword by remember(revision) { mutableStateOf(vm.settings.retentionKeywordMessages) }
     var retentionBlocked by remember(revision) { mutableStateOf(vm.settings.retentionBlockedSenders) }
     var retentionTrashDays by remember(revision) { mutableStateOf(vm.settings.retentionTrashDays) }
     var retentionSpamDays by remember(revision) { mutableStateOf(vm.settings.retentionSpamDays) }
     var fontDialog by remember { mutableStateOf(false) }
-    var keywordsDialog by remember { mutableStateOf(false) }
     var diagReport by remember { mutableStateOf<String?>(null) }
     val scheduledForSearch by vm.scheduledMessages().collectAsStateWithLifecycle(emptyList())
 
@@ -238,12 +236,6 @@ onOpenAccessibility: () -> Unit = {},
                 title = stringResource(R.string.settings_link_behaviour_title),
                 subtitle = stringResource(R.string.settings_link_behaviour_subtitle),
                 onClick = onOpenLinks
-                )
-                SettingsRow(
-                position = RowPosition.MIDDLE,
-                title = stringResource(R.string.keywords_title),
-                subtitle = blockedKeywordsSubtitle(vm.settings.blockedKeywords),
-                onClick = { keywordsDialog = true }
                 )
                 SettingsRow(
                 position = RowPosition.MIDDLE,
@@ -409,17 +401,6 @@ onOpenAccessibility: () -> Unit = {},
         )
     }
 
-    if (keywordsDialog) {
-        BlockedKeywordsDialog(
-            keywords = vm.settings.blockedKeywords.sorted(),
-            onAdd = { vm.addBlockedKeyword(it) },
-            onRemove = { vm.removeBlockedKeyword(it) },
-            allowedSenders = vm.settings.keywordAllowedSenders.sorted(),
-            onRemoveAllowedSender = { vm.removeKeywordSender(it) },
-            onDismiss = { keywordsDialog = false }
-        )
-    }
-
     val report = diagReport
     if (report != null) {
         DiagnosticsDialog(
@@ -448,11 +429,6 @@ fun transferLogSubtitle(vm: AppViewModel): String {
         ?: return stringResource(R.string.transfer_log_subtitle)
     return last.detail
 }
-
-@Composable
-private fun blockedKeywordsSubtitle(keywords: Set<String>): String =
-    if (keywords.isEmpty()) stringResource(R.string.keywords_subtitle_none)
-    else pluralStringResource(R.plurals.keywords_subtitle_count, keywords.size, keywords.size)
 
 @Composable
 fun PermanentDeleteConfirmDialog(

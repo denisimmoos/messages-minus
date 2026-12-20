@@ -30,21 +30,20 @@ class RuleGroupingTest {
 
     @Test
     fun eachRuleLandsUnderTheTabItFilesInto() {
-        val spam = rule(1, "gift card", InboxCategory.SPAM)
+        val spam = rule(1, "your code", InboxCategory.OTP)
         val bills = rule(2, "HDFCBK", InboxCategory.TRANSACTIONS)
         val grouped = InboxCategoryRules.group(listOf(spam, bills))
 
-        assertEquals(listOf(spam), grouped[InboxCategory.SPAM])
+        assertEquals(listOf(spam), grouped[InboxCategory.OTP])
         assertEquals(listOf(bills), grouped[InboxCategory.TRANSACTIONS])
-        assertTrue(grouped[InboxCategory.OTP]!!.isEmpty())
         assertTrue(grouped[InboxCategory.PERSONAL]!!.isEmpty())
     }
 
     @Test
     fun theUsersOwnOrderIsKept() {
-        val first = rule(1, "urgent offer", InboxCategory.SPAM)
-        val second = rule(2, "free entry", InboxCategory.SPAM)
+        val first = rule(1, "urgent offer", InboxCategory.OTP)
+        val second = rule(2, "free entry", InboxCategory.OTP)
         val grouped = InboxCategoryRules.group(listOf(first, second))
-        assertEquals(listOf(first, second), grouped[InboxCategory.SPAM])
+        assertEquals(listOf(first, second), grouped[InboxCategory.OTP])
     }
 }

@@ -20,17 +20,6 @@
     <string name="font_dm_sans">DM Sans</string>
     <string name="font_figtree">Figtree</string>
     <string name="font_system">پیش‌فرض سیستم</string>
-    <string name="keywords_title">کلیدواژه‌های مسدود</string>
-    <string name="keywords_hint">پیام‌هایی که یکی از این واژه‌ها را داشته باشند به سطل زباله منتقل می‌شوند: در صندوق ورودی نمایش داده نمی‌شوند و صدای اعلان ندارند.</string>
-    <string name="keywords_add_hint">افزودن کلیدواژه</string>
-    <string name="keywords_add">افزودن</string>
-    <string name="keywords_empty">هنوز کلیدواژه‌ای مسدود نشده است.</string>
-    <string name="keywords_remove">حذف کلیدواژه</string>
-    <string name="keywords_subtitle_none">هیچ</string>
-    <plurals name="keywords_subtitle_count">
-        <item quantity="one">%1$d مسدود</item>
-        <item quantity="other">%1$d مسدود</item>
-    </plurals>
     <string name="diagnostics_title">عیب‌یابی</string>
     <string name="diagnostics_subtitle">اطلاعات دستگاه و برنامه برای رفع اشکال</string>
     <string name="diagnostics_copy">کپی</string>

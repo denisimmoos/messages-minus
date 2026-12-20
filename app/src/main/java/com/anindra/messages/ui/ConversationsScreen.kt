@@ -277,6 +277,7 @@ fun ConversationsScreen(
         sheetCleanupRule = if (sheetConvoId > 0) vm.senderCleanupRule(sheetConvoId) else null
     }
     var cleanupDialogConvo by remember { mutableStateOf<Conversation?>(null) }
+    var spamDialogConvo by remember { mutableStateOf<Conversation?>(null) }
     // The owner's own picture, behind a long press on the top bar's avatar.
     var ownerSheetOpen by remember { mutableStateOf(false) }
     val ownerStore = remember { com.anindra.messages.data.OwnerAvatarStore.forContext(context) }
@@ -994,13 +995,24 @@ fun ConversationsScreen(
                         sheetConvoId = -1L; moveToTrash(sheetConvo)
                     }
                     if (rowSettings.blockingEnabled) {
-                        SheetActionRow(Icons.Rounded.Block, stringResource(R.string.sheet_block), MaterialTheme.colorScheme.error) {
-                            sheetConvoId = -1L; vm.blockNumber(sheetConvo.address)
+                        SheetActionRow(Icons.Rounded.Block, stringResource(R.string.spam_mark), MaterialTheme.colorScheme.error) {
+                            spamDialogConvo = sheetConvo; sheetConvoId = -1L
                         }
                     }
                 }
             }
         }
+    }
+
+    spamDialogConvo?.let { convo ->
+        MarkAsSpamDialog(
+            senderName = if (convo.name == convo.address) BidiText.ltr(convo.display) else convo.name,
+            onConfirm = { mode, trashChat ->
+                vm.markAsSpam(convo.address, mode, trashChat)
+                spamDialogConvo = null
+            },
+            onDismiss = { spamDialogConvo = null }
+        )
     }
 
     cleanupDialogConvo?.let { convo ->
@@ -1679,7 +1691,6 @@ internal val InboxCategory.labelRes: Int
         InboxCategory.PERSONAL -> R.string.inbox_category_personal
         InboxCategory.TRANSACTIONS -> R.string.inbox_category_transactions
         InboxCategory.OTP -> R.string.inbox_category_otp
-        InboxCategory.SPAM -> R.string.inbox_category_spam
     }
 
 @Composable

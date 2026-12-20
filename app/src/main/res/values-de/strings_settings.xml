@@ -99,10 +99,10 @@
     <string name="swipe_left_title">Nach links wischen</string>
     <string name="swipe_right_title">Nach rechts wischen</string>
     <string name="settings_advanced_subtitle">Weitere Optionen</string>
-    <string name="settings_blocking_title">Nummern blockieren</string>
+    <string name="settings_blocking_title">Spammer</string>
     <string name="settings_blocking_subtitle">Nummern blockieren, die Sie anschreiben möchten</string>
-    <string name="settings_blocked_numbers_title">Blockierte Nummern</string>
-    <string name="settings_blocked_numbers_none">Keine</string>
+    <string name="settings_blocked_numbers_title">Spammer</string>
+    <string name="settings_blocked_numbers_none">Keine Nummern als Spam markiert</string>
     <plurals name="settings_blocked_numbers_count">
         <item quantity="one">%1$d blockiert</item>
         <item quantity="other">%1$d blockiert</item>
@@ -125,8 +125,6 @@
     </plurals>
     <string name="settings_retention_trash">Gelöschte Unterhaltungen</string>
     <string name="settings_retention_trash_desc">Unterhaltungen, die Sie in den Papierkorb verschoben haben</string>
-    <string name="settings_retention_keyword">Blockierte Nachrichten</string>
-    <string name="settings_retention_keyword_desc">Nachrichten, die wegen eines blockierten Stichworts beiseitegelegt wurden</string>
     <string name="settings_retention_blocked">Blockierte Absender</string>
     <string name="settings_retention_blocked_desc">Unterhaltungen von Nummern, die Sie blockiert haben</string>
     <string name="settings_retention_after">Löschen nach</string>

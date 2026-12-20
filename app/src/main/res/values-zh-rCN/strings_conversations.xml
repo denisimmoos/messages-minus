@@ -26,10 +26,6 @@
     <string name="conversations_spam_blocked">已阻止</string>
     <string name="conversations_back_to_top">回到顶部</string>
     <string name="conversations_spam_blocked_empty">没有已阻止的对话</string>
-    <string name="spam_tab_conversations">对话</string>
-    <string name="spam_tab_messages">消息</string>
-    <string name="spam_blocked_messages_empty">没有已阻止的消息</string>
-    <string name="spam_message_deleted">消息已删除</string>
     <string name="conversations_messages">消息</string>
     <string name="conversations_me">我</string>
     <string name="owner_avatar_title">你的个人资料照片</string>
@@ -46,7 +42,6 @@
     </plurals>
     <string name="spam_conversation_deleted">已删除已屏蔽的对话</string>
     <string name="spam_conversations_cleared">已清空已屏蔽的对话</string>
-    <string name="spam_messages_cleared">已清空已屏蔽的消息</string>
     <string name="convo_marked_read">已标记为已读</string>
     <string name="convo_marked_unread">已标记为未读</string>
     <string name="convo_pinned">已置顶</string>
@@ -69,7 +64,6 @@
     <string name="inbox_category_personal">个人</string>
     <string name="inbox_category_transactions">交易</string>
     <string name="inbox_category_otp">验证码</string>
-    <string name="inbox_category_spam">垃圾信息</string>
     <string name="settings_inbox_rules_title">分类与规则</string>
     <string name="settings_inbox_rules_subtitle">将关键词或发件人归入标签页</string>
     <string name="settings_inbox_rules_footer">规则先于应用自身的判断生效。保存或删除规则会立即重新归类符合条件的对话。</string>
@@ -80,7 +74,4 @@
     <string name="inbox_rules_pattern_hint">关键词或发件人</string>
     <string name="settings_inbox_categories_title">显示分类</string>
     <string name="settings_inbox_categories_subtitle">主屏幕上的分类标签</string>
-    <string name="spam_allow_sender">允许发件人</string>
-    <string name="keywords_allowed_title">已允许的发件人</string>
-    <string name="access_open_message">打开消息</string>
 </resources>

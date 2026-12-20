@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_mark">标记为垃圾信息</string>
+    <string name="spam_mark_title">要将 %1$s 标记为垃圾信息吗？</string>
+    <string name="spam_mark_intro">来自此号码的新消息：</string>
+    <string name="spam_mode_delete">到达时删除</string>
+    <string name="spam_mode_delete_hint">从不保存，不通知</string>
+    <string name="spam_mode_keep">保留在“已屏蔽”文件夹中</string>
+    <string name="spam_mode_keep_hint">静默，自动清空</string>
+    <string name="spam_trash_chat">将此对话移至回收站</string>
+    <string name="spammers_marked">标记于 %1$s</string>
+    <string name="spammers_mode_delete">到达时删除</string>
+    <string name="spammers_mode_keep">保留在“已屏蔽”中</string>
+    <plurals name="spammers_since">
+        <item quantity="one">此后 %1$d 条</item>
+        <item quantity="other">此后 %1$d 条</item>
+    </plurals>
+    <string name="spammers_unblocked">已取消屏蔽</string>
+</resources>

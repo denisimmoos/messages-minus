@@ -56,7 +56,6 @@
     <string name="sheet_pin">고정</string>
     <string name="sheet_archive">보관</string>
     <string name="sheet_delete">삭제</string>
-    <string name="sheet_block">차단</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">전화번호</string>
     <string name="detail_messages">메시지</string>

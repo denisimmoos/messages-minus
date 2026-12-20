@@ -124,6 +124,7 @@ fun InboxSettingsScreen(
     var calendarDialog by remember { mutableStateOf(false) }
     var showBlocked by remember { mutableStateOf(false) }
     val blockedNumbers by vm.blockedNumbers().collectAsStateWithLifecycle(emptyList())
+    val conversations by vm.conversations.collectAsStateWithLifecycle(emptyList())
 
     if (showSwipeActions) {
         SwipeActionsScreen(
@@ -288,9 +289,16 @@ fun InboxSettingsScreen(
     }
 
     if (showBlocked) {
-        BlockedNumbersDialog(
-            blockedNumbers = blockedNumbers,
-            onUnblock = vm::unblockNumber,
+        SpammersDialog(
+            spammers = blockedNumbers,
+            nameFor = { number ->
+                conversations.firstOrNull {
+                    it.members.isEmpty() && it.name != it.address &&
+                        com.anindra.messages.data.AddressIdentity.samePerson(it.address, number)
+                }?.name
+            },
+            onUnblock = { vm.unblockNumber(it.number) },
+            onUndo = vm::restoreSpamMarker,
             onDismiss = { showBlocked = false }
         )
     }
@@ -508,7 +516,7 @@ internal fun AddCategoryRuleForm(
 ) {
     var pattern by remember { mutableStateOf("") }
     var kind by remember { mutableStateOf(RuleKind.KEYWORD) }
-    var category by remember { mutableStateOf(InboxCategory.SPAM) }
+    var category by remember { mutableStateOf(InboxCategory.TRANSACTIONS) }
     val formScroll = rememberScrollState()
 
     Column(

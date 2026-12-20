@@ -32,7 +32,7 @@ class PersianLocaleTest {
      *  the renderer resolves their field order from CLDR), and the licence
      *  list of project names. */
     private val latinByDesign = setOf(
-        "font_dm_sans", "font_figtree",
+        "app_name", "font_dm_sans", "font_figtree",
         "time_format_date", "time_format_divider",
         "status_sms", "settings_mms_enabled", "settings_theme_amoled", "settings_sound_dragon",
         "about_licences_subtitle", "settings_import_source_sms_ie_title",

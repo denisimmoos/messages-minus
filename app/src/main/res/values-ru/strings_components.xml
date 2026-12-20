@@ -56,7 +56,6 @@
     <string name="sheet_pin">Закрепить</string>
     <string name="sheet_archive">В архив</string>
     <string name="sheet_delete">Удалить</string>
-    <string name="sheet_block">Блок</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">Номер телефона</string>
     <string name="detail_messages">Сообщения</string>

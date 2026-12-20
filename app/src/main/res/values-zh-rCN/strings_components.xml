@@ -56,7 +56,6 @@
     <string name="sheet_pin">置顶</string>
     <string name="sheet_archive">归档</string>
     <string name="sheet_delete">删除</string>
-    <string name="sheet_block">阻止</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">电话号码</string>
     <string name="detail_messages">消息</string>

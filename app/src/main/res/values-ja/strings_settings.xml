@@ -99,10 +99,10 @@
     <string name="swipe_left_title">左にスワイプ</string>
     <string name="swipe_right_title">右にスワイプ</string>
     <string name="settings_advanced_subtitle">その他のオプション</string>
-    <string name="settings_blocking_title">番号ブロック</string>
+    <string name="settings_blocking_title">迷惑送信者</string>
     <string name="settings_blocking_subtitle">メッセージ送信をブロックした番号をブロック</string>
-    <string name="settings_blocked_numbers_title">ブロックした番号</string>
-    <string name="settings_blocked_numbers_none">なし</string>
+    <string name="settings_blocked_numbers_title">迷惑送信者</string>
+    <string name="settings_blocked_numbers_none">迷惑メッセージとして報告した番号はありません</string>
     <plurals name="settings_blocked_numbers_count">
         <item quantity="one">%1$d 件ブロック</item>
         <item quantity="other">%1$d 件ブロック</item>
@@ -125,8 +125,6 @@
     </plurals>
     <string name="settings_retention_trash">削除した会話</string>
     <string name="settings_retention_trash_desc">ゴミ箱に移動した会話</string>
-    <string name="settings_retention_keyword">ブロックしたメッセージ</string>
-    <string name="settings_retention_keyword_desc">ブロックしたキーワードによって取り分けられたメッセージ</string>
     <string name="settings_retention_blocked">ブロックした送信者</string>
     <string name="settings_retention_blocked_desc">ブロックした番号からの会話</string>
     <string name="settings_retention_after">削除までの期間</string>

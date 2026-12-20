@@ -20,5 +20,4 @@
     </plurals>
     <string name="trash_delete_forever_confirm">Удалить %s безвозвратно? Это нельзя отменить.</string>
     <string name="trash_deleted_on">Удалено %s</string>
-    <string name="trash_reason_blocked">Ключевое слово</string>
 </resources>

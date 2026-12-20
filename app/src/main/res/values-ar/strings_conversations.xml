@@ -27,10 +27,6 @@
     <string name="conversations_spam_blocked">المحظورة</string>
     <string name="conversations_back_to_top">العودة إلى الأعلى</string>
     <string name="conversations_spam_blocked_empty">لا توجد محادثات محظورة</string>
-    <string name="spam_tab_conversations">المحادثات</string>
-    <string name="spam_tab_messages">الرسائل</string>
-    <string name="spam_blocked_messages_empty">لا توجد رسائل محظورة</string>
-    <string name="spam_message_deleted">تم حذف الرسالة</string>
     <string name="conversations_messages">الرسائل</string>
     <string name="conversations_me">أنا</string>
     <string name="owner_avatar_title">صورة ملفك الشخصي</string>
@@ -51,7 +47,6 @@
     </plurals>
     <string name="spam_conversation_deleted">تم حذف المحادثة المحظورة</string>
     <string name="spam_conversations_cleared">تم مسح المحادثات المحظورة</string>
-    <string name="spam_messages_cleared">تم مسح الرسائل المحظورة</string>
     <string name="convo_marked_read">تم التعليم كمقروء</string>
     <string name="convo_marked_unread">تم التعليم كغير مقروء</string>
     <string name="convo_pinned">تم التثبيت</string>
@@ -74,7 +69,6 @@
     <string name="inbox_category_personal">شخصي</string>
     <string name="inbox_category_transactions">المعاملات</string>
     <string name="inbox_category_otp">OTP</string>
-    <string name="inbox_category_spam">مزعج</string>
     <string name="settings_inbox_rules_title">الفئات والقواعد</string>
     <string name="settings_inbox_rules_subtitle">أرسل كلمة أو مُرسِلًا إلى تبويب</string>
     <string name="settings_inbox_rules_footer">تُفحص القواعد قبل تخمينات التطبيق. إضافة قاعدة أو حذفها يُعيد تصنيف المحادثات المطابقة فورًا.</string>
@@ -85,7 +79,4 @@
     <string name="inbox_rules_pattern_hint">كلمة أو المُرسِل</string>
     <string name="settings_inbox_categories_title">إظهار الفئات</string>
     <string name="settings_inbox_categories_subtitle">علامات الفئات على الشاشة الرئيسية</string>
-    <string name="spam_allow_sender">السماح للمرسل</string>
-    <string name="keywords_allowed_title">المرسلون المسموح بهم</string>
-    <string name="access_open_message">فتح الرسالة</string>
 </resources>

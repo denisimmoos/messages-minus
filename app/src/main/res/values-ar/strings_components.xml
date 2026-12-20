@@ -56,7 +56,6 @@
     <string name="sheet_pin">تثبيت</string>
     <string name="sheet_archive">أرشفة</string>
     <string name="sheet_delete">حذف</string>
-    <string name="sheet_block">حظر</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">رقم الهاتف</string>
     <string name="detail_messages">الرسائل</string>

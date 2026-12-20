@@ -44,7 +44,7 @@ class ArchivedInboundTest {
 
     @Test
     fun aLiveTextUnarchivesTheConversation() {
-        val receive = body("fun receiveMessage(", "fun receiveBlockedMessage(")
+        val receive = body("fun receiveMessage(", "fun promoteToOtpCategory(")
         assertTrue(
             "receiveMessage must unarchive before it bumps the snippet",
             receive.contains("unarchiveForInbound(convoId)")
@@ -77,8 +77,8 @@ class ArchivedInboundTest {
     @Test
     fun filteredSendersCannotUnarchiveAnything() {
         listOf(
-            "fun receiveBlockedMessage(" to "fun receiveSpamMessage(",
-            "fun receiveSpamMessage(" to "fun setConversationBlocked"
+            "fun receiveSpamMessage(" to "fun markReadSuspend(",
+            "fun dropSpamArrival(" to "private fun deleteProviderRows("
         ).forEach { (start, end) ->
             val section = body(start, end)
             assertFalse(

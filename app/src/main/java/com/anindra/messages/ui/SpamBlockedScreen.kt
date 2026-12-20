@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
@@ -69,41 +68,32 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.anindra.messages.AppViewModel
 import com.anindra.messages.R
-import com.anindra.messages.data.BlockedMessage
 import com.anindra.messages.data.Conversation
-import kotlinx.coroutines.launch
 
-/** Google-Messages-style "Spam & blocked" folder. Two tabs: blocked
- *  conversations (blocked numbers) and blocked messages (keyword blocks). */
+/** The Blocked folder: conversations from numbers marked as spam with
+ *  "Keep in the Blocked folder". Numbers marked "Delete as they arrive"
+ *  never store anything, so they never show up here. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SpamBlockedScreen(
     vm: AppViewModel,
     onBack: () -> Unit,
     onOpenConversation: (Long) -> Unit = {},
-    conversationListState: LazyListState = rememberLazyListState(),
-    messageListState: LazyListState = rememberLazyListState()
+    conversationListState: LazyListState = rememberLazyListState()
 ) {
     BackHandler(onBack = onBack)
     val conversations by vm.conversations.collectAsStateWithLifecycle(emptyList())
     val blockedConversations = remember(conversations) { conversations.filter { it.blocked } }
-    val blockedMessages by vm.blockedMessages().collectAsStateWithLifecycle(emptyList())
-    var tab by rememberSaveable { mutableIntStateOf(0) }
     val context = LocalContext.current
-    val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
     var showEmptyDialog by remember { mutableStateOf(false) }
-    var previewMessage by remember { mutableStateOf<BlockedMessage?>(null) }
     var spamDays by remember(vm.settings.revision) { mutableStateOf(vm.settings.retentionSpamDays) }
 
     // Same stale-anchor hazard as Trash: emptying a folder must not leave the
     // hoisted state pointing past the end, or a later row is off screen.
-    ClampToItemCount(conversationListState, tab == 0, blockedConversations.size)
-    ClampToItemCount(messageListState, tab == 1, blockedMessages.size)
+    ClampToItemCount(conversationListState, true, blockedConversations.size)
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.conversations_spam_blocked)) },
@@ -115,19 +105,12 @@ fun SpamBlockedScreen(
                 actions = {
                     AutoDeleteDurationAction(
                         days = spamDays,
-                        active = vm.settings.retentionEnabled &&
-                            (vm.settings.retentionKeywordMessages || vm.settings.retentionBlockedSenders),
+                        active = vm.settings.retentionEnabled && vm.settings.retentionBlockedSenders,
                         onPick = { vm.settings.retentionSpamDays = it; spamDays = it }
                     )
-                    val canEmpty = if (tab == 0) {
-                        blockedConversations.isNotEmpty()
-                    } else {
-                        blockedMessages.isNotEmpty()
-                    }
-                    if (canEmpty) {
+                    if (blockedConversations.isNotEmpty()) {
                         // Icon only, so the label has to live on the icon itself or
-                        // TalkBack has nothing to announce. Left at its natural size to
-                        // match the auto-delete clock beside it.
+                        // TalkBack has nothing to announce.
                         IconButton(onClick = { showEmptyDialog = true }) {
                             Icon(
                                 Icons.Rounded.Delete,
@@ -140,117 +123,33 @@ fun SpamBlockedScreen(
             )
         }
     ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize()) {
-            ExpressiveTabs(
-                tabs = listOf(
-                    ExpressiveTab(R.string.spam_tab_conversations),
-                    ExpressiveTab(R.string.spam_tab_messages)
-                ),
-                selected = tab,
-                onSelect = { tab = it }
-            )
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                if (tab == 0) {
-                    ConversationsTab(
-                        blocked = blockedConversations,
-                        listState = conversationListState,
-                        onOpenConversation = onOpenConversation,
-                        onUnblock = { convo ->
-                            vm.unblockNumber(convo.address)
-                            Toast.makeText(context, context.getString(R.string.chat_number_unblocked), Toast.LENGTH_SHORT).show()
-                        },
-                        onDelete = { convo ->
-                            vm.deleteBlockedConversation(convo.id, convo.address)
-                            Toast.makeText(context, context.getString(R.string.spam_conversation_deleted), Toast.LENGTH_SHORT).show()
-                        }
-                    )
-                } else {
-                    MessagesTab(
-                        messages = blockedMessages,
-                        listState = messageListState,
-                        onOpenMessage = { previewMessage = it },
-                        onDelete = { msg ->
-                            vm.deleteBlockedMessage(msg.id)
-                            scope.launch {
-                                val result = snackbarHostState.showSnackbar(
-                                    message = context.getString(R.string.spam_message_deleted),
-                                    actionLabel = context.getString(R.string.action_undo),
-                                    duration = SnackbarDuration.Long
-                                )
-                                if (result == SnackbarResult.ActionPerformed) {
-                                    vm.restoreBlockedMessage(
-                                        msg.conversationId, msg.body, msg.timestamp, msg.blockedReason
-                                    )
-                                }
-                            }
-                        },
-                        onRestore = { msg -> vm.returnBlockedMessageToChat(msg.id) }
-                    )
+        Box(Modifier.padding(padding).fillMaxSize()) {
+            ConversationsTab(
+                blocked = blockedConversations,
+                listState = conversationListState,
+                onOpenConversation = onOpenConversation,
+                onUnblock = { convo ->
+                    vm.unblockNumber(convo.address)
+                    Toast.makeText(context, context.getString(R.string.chat_number_unblocked), Toast.LENGTH_SHORT).show()
+                },
+                onDelete = { convo ->
+                    vm.deleteBlockedConversation(convo.id, convo.address)
+                    Toast.makeText(context, context.getString(R.string.spam_conversation_deleted), Toast.LENGTH_SHORT).show()
                 }
-            }
+            )
         }
     }
 
-    previewMessage?.let { msg ->
-        val sender = if (msg.name == msg.address) BidiText.ltr(formatPhoneNumber(msg.address)) else msg.name
-        AlertDialog(
-            onDismissRequest = { previewMessage = null },
-            title = { Text(sender) },
-            text = {
-                LazyColumn(Modifier.heightIn(max = 360.dp)) {
-                    item {
-                        Column {
-                            Text(
-                                text = formatListTime(msg.timestamp, LocalNowTick.current, context),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Spacer(Modifier.height(8.dp))
-                            SelectionContainer {
-                                Text(text = msg.body, style = MaterialTheme.typography.bodyLarge)
-                            }
-                            Spacer(Modifier.height(8.dp))
-                            TextButton(onClick = {
-                                vm.restoreBlockedMessageAndAllowSender(msg.id, msg.address)
-                                previewMessage = null
-                            }) {
-                                Text(stringResource(R.string.spam_allow_sender))
-                            }
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    vm.returnBlockedMessageToChat(msg.id)
-                    previewMessage = null
-                }) {
-                    Text(stringResource(R.string.access_restore))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { previewMessage = null }) {
-                    Text(stringResource(R.string.common_close))
-                }
-            }
-        )
-    }
-
     if (showEmptyDialog) {
-        val count = if (tab == 0) blockedConversations.size else blockedMessages.size
+        val count = blockedConversations.size
         AlertDialog(
             onDismissRequest = { showEmptyDialog = false },
             title = { Text(stringResource(R.string.spam_empty)) },
             text = { DialogText(context.resources.getQuantityString(R.plurals.spam_empty_confirm, count, count)) },
             confirmButton = {
                 TextButton(onClick = {
-                    if (tab == 0) {
-                        vm.unblockAllNumbers()
-                        Toast.makeText(context, context.getString(R.string.spam_conversations_cleared), Toast.LENGTH_SHORT).show()
-                    } else {
-                        vm.deleteAllBlockedMessages()
-                        Toast.makeText(context, context.getString(R.string.spam_messages_cleared), Toast.LENGTH_SHORT).show()
-                    }
+                    vm.unblockAllNumbers()
+                    Toast.makeText(context, context.getString(R.string.spam_conversations_cleared), Toast.LENGTH_SHORT).show()
                     showEmptyDialog = false
                 }) {
                     Text(stringResource(R.string.spam_empty), color = MaterialTheme.colorScheme.error)
@@ -329,89 +228,6 @@ internal fun ConversationsTab(
                     )
                 }
                 IconButton(onClick = { onDelete(convo) }) {
-                    Icon(
-                        Icons.Rounded.Close,
-                        contentDescription = stringResource(R.string.common_delete),
-                        modifier = Modifier.size(22.dp),
-                        tint = MaterialTheme.colorScheme.error
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-internal fun MessagesTab(
-    messages: List<BlockedMessage>,
-    listState: LazyListState,
-    onOpenMessage: (BlockedMessage) -> Unit,
-    onDelete: (BlockedMessage) -> Unit,
-    onRestore: (BlockedMessage) -> Unit
-) {
-    if (messages.isEmpty()) {
-        EmptyFolder(Icons.Outlined.DeleteOutline, stringResource(R.string.spam_blocked_messages_empty))
-        return
-    }
-    val context = LocalContext.current
-    val now = LocalNowTick.current
-    LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-        items(messages, key = { it.id }) { msg ->
-            val sender = if (msg.name == msg.address) BidiText.ltr(formatPhoneNumber(msg.address)) else msg.name
-            val time = formatListTime(msg.timestamp, now, context)
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .animateItem()
-                    .semantics(mergeDescendants = true) {
-                        contentDescription = A11y.describe(sender, msg.body, time)
-                        role = Role.Button
-                        onClick(label = context.getString(R.string.access_open_message)) {
-                            onOpenMessage(msg)
-                            true
-                        }
-                    }
-                    .clickable { onOpenMessage(msg) }
-                    .padding(start = 16.dp, end = 4.dp, top = 12.dp, bottom = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                PersonAvatar(msg.address)
-                Spacer(Modifier.width(16.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = sender,
-                        style = MaterialTheme.typography.bodyLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = msg.body,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = time,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1
-                    )
-                }
-                // X removes the message for good. The undo arrow puts it back in its
-                // conversation even if a keyword still matches; "Allow sender" in the
-                // preview also adds that sender to the keyword allowlist.
-                IconButton(onClick = { onRestore(msg) }) {
-                    Icon(
-                        Icons.AutoMirrored.Rounded.Undo,
-                        contentDescription = stringResource(R.string.action_undo),
-                        modifier = Modifier.size(22.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                }
-                IconButton(onClick = { onDelete(msg) }) {
                     Icon(
                         Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.common_delete),

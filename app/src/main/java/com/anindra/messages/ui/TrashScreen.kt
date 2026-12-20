@@ -56,7 +56,6 @@ import androidx.compose.ui.unit.dp
 import com.anindra.messages.AppViewModel
 import com.anindra.messages.R
 import com.anindra.messages.data.Conversation
-import com.anindra.messages.data.TrashReason
 import com.anindra.messages.data.TrashedMessage
 import java.text.DateFormat
 import java.util.Date
@@ -335,10 +334,6 @@ internal fun TrashRow(
             )
             Spacer(Modifier.height(2.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (TrashReason.isBlockedKeyword(convo.deletedReason)) {
-                    TrashReasonTag()
-                    Spacer(Modifier.width(8.dp))
-                }
                 Text(
                     text = String.format(
                         LocalContext.current.getString(R.string.trash_deleted_on),
@@ -432,18 +427,3 @@ internal fun TrashMessageRow(
 
 private fun formatTrashDate(ts: Long): String =
     if (ts <= 0) "" else DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(ts))
-
-@Composable
-internal fun TrashReasonTag() {
-    Surface(
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        shape = RoundedCornerShape(6.dp)
-    ) {
-        Text(
-            text = stringResource(R.string.trash_reason_blocked),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-        )
-    }
-}

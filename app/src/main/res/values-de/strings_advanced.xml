@@ -20,17 +20,6 @@
     <string name="font_dm_sans">DM Sans</string>
     <string name="font_figtree">Figtree</string>
     <string name="font_system">Systemstandard</string>
-    <string name="keywords_title">Blockierte Stichwörter</string>
-    <string name="keywords_hint">Nachrichten, die eines dieser Wörter enthalten, werden in den Papierkorb verschoben: Sie erscheinen nicht im Posteingang und es ertönt kein Benachrichtigungston.</string>
-    <string name="keywords_add_hint">Stichwort hinzufügen</string>
-    <string name="keywords_add">Hinzufügen</string>
-    <string name="keywords_empty">Noch keine blockierten Stichwörter.</string>
-    <string name="keywords_remove">Stichwort entfernen</string>
-    <string name="keywords_subtitle_none">Keine</string>
-    <plurals name="keywords_subtitle_count">
-        <item quantity="one">%1$d blockiert</item>
-        <item quantity="other">%1$d blockiert</item>
-    </plurals>
     <string name="diagnostics_title">Diagnose</string>
     <string name="diagnostics_subtitle">Geräte- und App-Diagnose zur Fehlersuche</string>
     <string name="diagnostics_copy">Kopieren</string>

@@ -21,8 +21,11 @@ import com.anindra.messages.diagnostics.DiagnosticsDialog
 import com.anindra.messages.ui.ArchiveInboundChoiceDialog
 import com.anindra.messages.ui.AutoDeleteDurationAction
 import com.anindra.messages.data.BlockedNumber
-import com.anindra.messages.ui.BlockedKeywordsDialog
-import com.anindra.messages.ui.BlockedNumbersDialog
+import com.anindra.messages.ui.SpammersDialog
+import com.anindra.messages.ui.MarkAsSpamDialog
+import com.anindra.messages.ui.SpamModeRow
+import com.anindra.messages.ui.SpammerRow
+import com.anindra.messages.data.SpamMode
 import com.anindra.messages.ui.CalendarPickerDialog
 import com.anindra.messages.ui.DetailActionButton
 import com.anindra.messages.ui.DetailCardRow
@@ -38,7 +41,6 @@ import com.anindra.messages.ui.SettingsFooter
 import com.anindra.messages.ui.SettingsScaffold
 import com.anindra.messages.ui.legacy.SettingsSearchResults
 import com.anindra.messages.ui.TrashMessageRow
-import com.anindra.messages.ui.TrashReasonTag
 import com.anindra.messages.ui.TrashRow
 
 @PreviewLightDark
@@ -143,31 +145,43 @@ private fun ImportRadioGroupPreview() {
 }
 
 @PreviewLightDark
-@Preview(name = "Blocked keywords dialog", showBackground = true, widthDp = 380)
+@Preview(name = "Spammers dialog", showBackground = true, widthDp = 380)
 @Composable
-private fun BlockedKeywordsDialogPreview() {
+private fun SpammersDialogPreview() {
     Stage {
-        BlockedKeywordsDialog(
-            keywords = listOf("WIN", "prize", "claim now"),
-            onAdd = {},
-            onRemove = {},
+        SpammersDialog(
+            spammers = (1..12).map { i ->
+                BlockedNumber(
+                    id = i.toLong(),
+                    number = "+1555123%04d".format(i),
+                    mode = if (i % 3 == 0) SpamMode.KEEP else SpamMode.DELETE,
+                    arrivals = i
+                )
+            },
+            nameFor = { if (it.endsWith("1")) "Promo Deals" else null },
+            onUnblock = {},
+            onUndo = {},
             onDismiss = {}
         )
     }
 }
 
 @PreviewLightDark
-@Preview(name = "Blocked numbers dialog", showBackground = true, widthDp = 380)
+@Preview(name = "Mark as spam dialog", showBackground = true, widthDp = 380)
 @Composable
-private fun BlockedNumbersDialogPreview() {
+private fun MarkAsSpamDialogPreview() {
     Stage {
-        BlockedNumbersDialog(
-            blockedNumbers = (1..12).map { i ->
-                BlockedNumber(id = i.toLong(), number = "+1555123%04d".format(i))
-            },
-            onUnblock = {},
-            onDismiss = {}
-        )
+        MarkAsSpamDialog(senderName = "+1 555-123-0001", onConfirm = { _, _ -> }, onDismiss = {})
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Spam rows", showBackground = true, widthDp = 380)
+@Composable
+private fun SpamRowsPreview() {
+    Stage {
+        SpamModeRow("Delete as they arrive", "Never stored, no notification", selected = true, onSelect = {})
+        SpammerRow("Promo Deals", "Marked 20 Dec 2026 · deleted on arrival · 3 since", "Unblock", onAction = {})
     }
 }
 
@@ -260,9 +274,6 @@ private fun TrashRowsPreview() {
             onRestore = {},
             onDeleteForever = {}
         )
-        Row {
-            TrashReasonTag()
-        }
     }
 }
 

@@ -24,8 +24,7 @@ class ChatZoomPersistenceTest {
             SettingsStore.KEY_THEME,
             SettingsStore.KEY_HIDE_LINKS,
             SettingsStore.KEY_FONT_FAMILY,
-            SettingsStore.KEY_PERIODIC_BACKUP,
-            SettingsStore.KEY_BLOCKED_KEYWORDS
+            SettingsStore.KEY_PERIODIC_BACKUP
         )
         others.forEach {
             assertNotEquals(it, SettingsStore.chatZoomKey(1))

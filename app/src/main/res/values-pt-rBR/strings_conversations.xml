@@ -27,10 +27,6 @@
     <string name="conversations_spam_blocked">Bloqueadas</string>
     <string name="conversations_back_to_top">Voltar ao topo</string>
     <string name="conversations_spam_blocked_empty">Nenhuma conversa bloqueada</string>
-    <string name="spam_tab_conversations">Conversas</string>
-    <string name="spam_tab_messages">Mensagens</string>
-    <string name="spam_blocked_messages_empty">Nenhuma mensagem bloqueada</string>
-    <string name="spam_message_deleted">Mensagem excluída</string>
     <string name="conversations_messages">Mensagens</string>
     <string name="conversations_me">Eu</string>
     <string name="owner_avatar_title">Sua foto de perfil</string>
@@ -47,7 +43,6 @@
     </plurals>
     <string name="spam_conversation_deleted">Conversa bloqueada excluída</string>
     <string name="spam_conversations_cleared">Conversas bloqueadas limpas</string>
-    <string name="spam_messages_cleared">Mensagens bloqueadas limpas</string>
     <string name="convo_marked_read">Marcado como lido</string>
     <string name="convo_marked_unread">Marcado como não lido</string>
     <string name="convo_pinned">Fixado</string>
@@ -70,7 +65,6 @@
     <string name="inbox_category_personal">Pessoal</string>
     <string name="inbox_category_transactions">Transações</string>
     <string name="inbox_category_otp">OTP</string>
-    <string name="inbox_category_spam">Spam</string>
     <string name="settings_inbox_rules_title">Categorias e regras</string>
     <string name="settings_inbox_rules_subtitle">Envie uma palavra ou um remetente para uma aba</string>
     <string name="settings_inbox_rules_footer">As regras são verificadas antes dos palpites do app. Salvar ou excluir uma regra reclassifica na hora as conversas correspondentes.</string>
@@ -81,7 +75,4 @@
     <string name="inbox_rules_pattern_hint">Palavra ou remetente</string>
     <string name="settings_inbox_categories_title">Mostrar categorias</string>
     <string name="settings_inbox_categories_subtitle">Abas de categorias na tela principal</string>
-    <string name="spam_allow_sender">Permitir remetente</string>
-    <string name="keywords_allowed_title">Remetentes permitidos</string>
-    <string name="access_open_message">Abrir mensagem</string>
 </resources>

@@ -78,21 +78,14 @@ data class StarredMessage(
     val locked: Boolean
 )
 
+/** A number the user marked as spam. [arrivals] counts the messages it has
+ *  sent since, whether they were dropped or kept in the Blocked folder. */
 data class BlockedNumber(
     val id: Long = 0,
     val number: String,
-    val timestamp: Long = System.currentTimeMillis()
-)
-
-/** A keyword-blocked SMS parked in the "Spam & blocked" folder. */
-data class BlockedMessage(
-    val id: Long,
-    val conversationId: Long,
-    val address: String,
-    val name: String,
-    val body: String,
-    val timestamp: Long,
-    val blockedReason: String
+    val timestamp: Long = System.currentTimeMillis(),
+    val mode: SpamMode = SpamMode.KEEP,
+    val arrivals: Int = 0
 )
 
 /** A manually deleted message kept in Trash (message-level soft delete). */

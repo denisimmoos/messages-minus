@@ -99,10 +99,10 @@
     <string name="swipe_left_title">Swipe left</string>
     <string name="swipe_right_title">Swipe right</string>
     <string name="settings_advanced_subtitle">More options</string>
-    <string name="settings_blocking_title">Number blocking</string>
+    <string name="settings_blocking_title">Spammers</string>
     <string name="settings_blocking_subtitle">Block numbers from messaging you</string>
-    <string name="settings_blocked_numbers_title">Blocked numbers</string>
-    <string name="settings_blocked_numbers_none">None</string>
+    <string name="settings_blocked_numbers_title">Spammers</string>
+    <string name="settings_blocked_numbers_none">No numbers marked as spam</string>
     <plurals name="settings_blocked_numbers_count">
         <item quantity="one">%1$d blocked</item>
         <item quantity="other">%1$d blocked</item>
@@ -126,8 +126,6 @@
     </plurals>
     <string name="settings_retention_trash">Deleted chats</string>
     <string name="settings_retention_trash_desc">Chats you moved to Trash</string>
-    <string name="settings_retention_keyword">Blocked messages</string>
-    <string name="settings_retention_keyword_desc">Messages set aside by a blocked word</string>
     <string name="settings_retention_blocked">Blocked senders</string>
     <string name="settings_retention_blocked_desc">Chats from numbers you blocked</string>
     <string name="settings_retention_after">Delete after</string>

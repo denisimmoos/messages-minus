@@ -50,7 +50,6 @@ class AutoDeleteChildRowsTest {
     private val childRows = listOf(
         "settings_retention_trash",
         "settings_retention_keep_trash",
-        "settings_retention_keyword",
         "settings_retention_blocked",
         "settings_retention_keep_spam"
     )
@@ -138,8 +137,8 @@ class AutoDeleteChildRowsTest {
             legacyScreen.contains("if (retentionTrash) {")
         )
         assertTrue(
-            "legacy UI: keep_spam should require a keyword or blocked-sender bucket as well",
-            legacyScreen.contains("if (retentionKeyword || retentionBlocked) {")
+            "legacy UI: keep_spam should require the blocked-sender bucket as well",
+            legacyScreen.contains("if (retentionBlocked) {")
         )
     }
 }

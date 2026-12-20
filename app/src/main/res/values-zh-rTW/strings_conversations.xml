@@ -26,10 +26,6 @@
     <string name="conversations_spam_blocked">已封鎖</string>
     <string name="conversations_back_to_top">回到頂端</string>
     <string name="conversations_spam_blocked_empty">沒有已封鎖的對話</string>
-    <string name="spam_tab_conversations">對話</string>
-    <string name="spam_tab_messages">訊息</string>
-    <string name="spam_blocked_messages_empty">沒有已封鎖的訊息</string>
-    <string name="spam_message_deleted">訊息已刪除</string>
     <string name="conversations_messages">訊息</string>
     <string name="conversations_me">我</string>
     <string name="owner_avatar_title">你的個人資料相片</string>
@@ -46,7 +42,6 @@
     </plurals>
     <string name="spam_conversation_deleted">已刪除已封鎖的對話</string>
     <string name="spam_conversations_cleared">已清空已封鎖的對話</string>
-    <string name="spam_messages_cleared">已清空已封鎖的訊息</string>
     <string name="convo_marked_read">已標記為已讀</string>
     <string name="convo_marked_unread">已標記為未讀</string>
     <string name="convo_pinned">已置頂</string>
@@ -69,7 +64,6 @@
     <string name="inbox_category_personal">個人</string>
     <string name="inbox_category_transactions">交易</string>
     <string name="inbox_category_otp">驗證碼</string>
-    <string name="inbox_category_spam">垃圾訊息</string>
     <string name="settings_inbox_rules_title">分類與規則</string>
     <string name="settings_inbox_rules_subtitle">將關鍵字或寄件者歸入分頁</string>
     <string name="settings_inbox_rules_footer">規則先於應用程式本身的判斷生效。儲存或刪除規則會立即重新歸類符合條件的對話。</string>
@@ -80,7 +74,4 @@
     <string name="inbox_rules_pattern_hint">關鍵字或寄件者</string>
     <string name="settings_inbox_categories_title">顯示分類</string>
     <string name="settings_inbox_categories_subtitle">主畫面上的分類標籤</string>
-    <string name="spam_allow_sender">允許寄件者</string>
-    <string name="keywords_allowed_title">已允許的寄件者</string>
-    <string name="access_open_message">開啟訊息</string>
 </resources>

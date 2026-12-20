@@ -18,5 +18,4 @@
     </plurals>
     <string name="trash_delete_forever_confirm">Supprimer définitivement %s ? Cela ne peut pas être annulé.</string>
     <string name="trash_deleted_on">Supprimé le %s</string>
-    <string name="trash_reason_blocked">Mot-clé</string>
 </resources>

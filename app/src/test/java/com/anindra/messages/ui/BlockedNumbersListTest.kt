@@ -6,17 +6,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The blocked-numbers dialog must reach every number it counts (#405 follow-up).
+ * The Spammers dialog must reach every number it counts (#405 follow-up).
  *
- * The reporter had 164 blocked senders: Inbox settings said "164 blocked", but
- * the dialog showed 14 and offered no next page. Both numbers come from the
- * same list — the subtitle uses `blockedNumbers.size` and the dialog iterates
- * `blockedNumbers` — so 164 was the truth and the other 150 rows were laid out
- * below the dialog's finite height with no way to scroll to them.
- *
- * A plain `Column` in a dialog is not scrollable. The list needs a scroll
- * container with a finite ceiling, or the rows past the first screenful exist
- * only to be clipped.
+ * A reporter had 164 blocked senders: Inbox settings said "164 blocked", but
+ * the dialog showed 14 and offered no next page. The rows past the dialog's
+ * finite height were clipped, because a plain `Column` in a dialog does not
+ * scroll.
  */
 class BlockedNumbersListTest {
     private fun locate(path: String): String {
@@ -34,7 +29,8 @@ class BlockedNumbersListTest {
     }
 
     private val dialog: String by lazy {
-        locate("app/src/main/java/com/anindra/messages/ui/BlockedNumbersDialog.kt")
+        locate("app/src/main/java/com/anindra/messages/ui/SpamDialogs.kt")
+            .substringAfter("internal fun SpammersDialog(")
     }
 
     @Test
@@ -47,25 +43,22 @@ class BlockedNumbersListTest {
         )
         assertTrue(
             "the screen must hand the dialog the same list it counted",
-            Regex("""BlockedNumbersDialog\(\s*blockedNumbers = blockedNumbers""")
-                .containsMatchIn(settingsScreen),
+            Regex("""SpammersDialog\(\s*spammers = blockedNumbers""").containsMatchIn(settingsScreen),
         )
-        assertTrue(
-            "the dialog must iterate that same list",
-            dialog.contains("blockedNumbers.forEach"),
-        )
+        assertTrue("the dialog must list every spammer", dialog.contains("(spammers + "))
+        assertTrue("the dialog must iterate its rows", dialog.contains("rows.forEach"))
         assertEquals(
             "no slice or page size may hide entries the count includes",
             0,
-            Regex("""blockedNumbers\.(take|drop|subList)\(""").findAll(dialog).count(),
+            Regex("""(spammers|rows)\.(take|drop|subList)\(""").findAll(dialog).count(),
         )
     }
 
     @Test
     fun theRowsLiveInABoundedScrollContainer() {
-        val container = dialog.substringBefore("blockedNumbers.forEach")
+        val container = dialog.substringBefore("rows.forEach")
         assertTrue(
-            "the blocked-number rows must scroll, or rows past the first screenful are unreachable",
+            "the rows must scroll, or rows past the first screenful are unreachable",
             container.contains("verticalScroll("),
         )
         assertTrue(

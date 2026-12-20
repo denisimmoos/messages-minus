@@ -99,10 +99,10 @@
     <string name="swipe_left_title">왼쪽으로 스위프</string>
     <string name="swipe_right_title">오른쪽으로 스위프</string>
     <string name="settings_advanced_subtitle">기타 옵션</string>
-    <string name="settings_blocking_title">번호 차단</string>
+    <string name="settings_blocking_title">스패머</string>
     <string name="settings_blocking_subtitle">메시지를 보내는 번호 차단</string>
-    <string name="settings_blocked_numbers_title">차단된 번호</string>
-    <string name="settings_blocked_numbers_none">없음</string>
+    <string name="settings_blocked_numbers_title">스패머</string>
+    <string name="settings_blocked_numbers_none">스팸으로 표시된 번호가 없습니다</string>
     <plurals name="settings_blocked_numbers_count">
         <item quantity="one">%1$d개 차단됨</item>
         <item quantity="other">%1$d개 차단됨</item>
@@ -125,8 +125,6 @@
     </plurals>
     <string name="settings_retention_trash">삭제된 대화</string>
     <string name="settings_retention_trash_desc">휴지통으로 옮긴 대화</string>
-    <string name="settings_retention_keyword">차단된 메시지</string>
-    <string name="settings_retention_keyword_desc">차단된 키워드로 따로 보관된 메시지</string>
     <string name="settings_retention_blocked">차단된 발신자</string>
     <string name="settings_retention_blocked_desc">차단한 번호와의 대화</string>
     <string name="settings_retention_after">삭제 시점</string>

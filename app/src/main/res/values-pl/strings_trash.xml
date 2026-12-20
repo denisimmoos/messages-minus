@@ -20,5 +20,4 @@
     </plurals>
     <string name="trash_delete_forever_confirm">Trwale usunąć %s? Tej operacji nie można cofnąć.</string>
     <string name="trash_deleted_on">Usunięto %s</string>
-    <string name="trash_reason_blocked">Słowo kluczowe</string>
 </resources>

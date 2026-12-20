@@ -101,10 +101,10 @@
     <string name="swipe_left_title">Свайп влево</string>
     <string name="swipe_right_title">Свайп вправо</string>
     <string name="settings_advanced_subtitle">Другие настройки</string>
-    <string name="settings_blocking_title">Блокировка номеров</string>
+    <string name="settings_blocking_title">Спамеры</string>
     <string name="settings_blocking_subtitle">Заблокировать номера, чтобы они не могли отправлять сообщения</string>
-    <string name="settings_blocked_numbers_title">Заблокированные номера</string>
-    <string name="settings_blocked_numbers_none">Нет</string>
+    <string name="settings_blocked_numbers_title">Спамеры</string>
+    <string name="settings_blocked_numbers_none">Нет номеров, помеченных как спам</string>
     <plurals name="settings_blocked_numbers_count">
         <item quantity="one">%1$d заблокировано</item>
         <item quantity="few">%1$d заблокировано</item>
@@ -131,8 +131,6 @@
     </plurals>
     <string name="settings_retention_trash">Удалённые переписки</string>
     <string name="settings_retention_trash_desc">Переписки, которые вы переместили в корзину</string>
-    <string name="settings_retention_keyword">Заблокированные сообщения</string>
-    <string name="settings_retention_keyword_desc">Сообщения, отложенные из-за заблокированного слова</string>
     <string name="settings_retention_blocked">Заблокированные отправители</string>
     <string name="settings_retention_blocked_desc">Переписки с номеров, которые вы заблокировали</string>
     <string name="settings_retention_after">Удалить через</string>

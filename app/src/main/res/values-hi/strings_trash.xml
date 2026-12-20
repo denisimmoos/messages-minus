@@ -18,5 +18,4 @@
     </plurals>
     <string name="trash_delete_forever_confirm">%s को स्थायी रूप से हटाएं? यह पूर्ववत नहीं किया जा सकता।</string>
     <string name="trash_deleted_on">हटाया गया %s</string>
-    <string name="trash_reason_blocked">शब्द</string>
 </resources>

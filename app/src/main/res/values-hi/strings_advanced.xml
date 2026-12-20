@@ -20,17 +20,6 @@
     <string name="font_dm_sans">DM Sans</string>
     <string name="font_figtree">Figtree</string>
     <string name="font_system">सिस्टम डिफ़ॉल्ट</string>
-    <string name="keywords_title">ब्लॉक किए गए शब्द</string>
-    <string name="keywords_hint">इनमें से किसी भी शब्द वाले संदेश कूड़े में भेज दिए जाते हैं: वे इनबॉक्स में नहीं दिखते और सूचना की आवाज़ नहीं बजती।</string>
-    <string name="keywords_add_hint">शब्द जोड़ें</string>
-    <string name="keywords_add">जोड़ें</string>
-    <string name="keywords_empty">अभी कोई ब्लॉक किया गया शब्द नहीं है।</string>
-    <string name="keywords_remove">शब्द हटाएं</string>
-    <string name="keywords_subtitle_none">कोई नहीं</string>
-    <plurals name="keywords_subtitle_count">
-        <item quantity="one">%1$d ब्लॉक</item>
-        <item quantity="other">%1$d ब्लॉक</item>
-    </plurals>
     <string name="diagnostics_title">डायग्नोस्टिक्स</string>
     <string name="diagnostics_subtitle">समस्या ठीक करने के लिए डिवाइस और ऐप डायग्नोस्टिक्स</string>
     <string name="diagnostics_copy">कॉपी करें</string>

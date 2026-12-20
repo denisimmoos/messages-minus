@@ -18,5 +18,4 @@
     </plurals>
     <string name="trash_delete_forever_confirm">¿Eliminar %s permanentemente? Esta acción no se puede deshacer.</string>
     <string name="trash_deleted_on">Eliminado el %s</string>
-    <string name="trash_reason_blocked">Palabra clave</string>
 </resources>

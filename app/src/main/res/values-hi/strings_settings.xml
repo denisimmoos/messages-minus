@@ -99,10 +99,10 @@
     <string name="swipe_left_title">बाएँ स्वाइप करें</string>
     <string name="swipe_right_title">दाएँ स्वाइप करें</string>
     <string name="settings_advanced_subtitle">और विकल्प</string>
-    <string name="settings_blocking_title">नंबर ब्लॉकिंग</string>
+    <string name="settings_blocking_title">स्पैमर</string>
     <string name="settings_blocking_subtitle">संदेश भेजने से संख्याओं को ब्लॉक करें</string>
-    <string name="settings_blocked_numbers_title">ब्लॉक किए गए नंबर</string>
-    <string name="settings_blocked_numbers_none">कोई नहीं</string>
+    <string name="settings_blocked_numbers_title">स्पैमर</string>
+    <string name="settings_blocked_numbers_none">कोई नंबर स्पैम के रूप में चिह्नित नहीं है</string>
     <plurals name="settings_blocked_numbers_count">
         <item quantity="one">%1$d ब्लॉक</item>
         <item quantity="other">%1$d ब्लॉक</item>
@@ -125,8 +125,6 @@
     </plurals>
     <string name="settings_retention_trash">हटाए गए संवाद</string>
     <string name="settings_retention_trash_desc">आपके द्वारा कूड़े में भेजे गए संवाद</string>
-    <string name="settings_retention_keyword">ब्लॉक किए गए संदेश</string>
-    <string name="settings_retention_keyword_desc">ब्लॉक किए गए शब्द के कारण अलग रखे गए संदेश</string>
     <string name="settings_retention_blocked">ब्लॉक किए गए प्रेषक</string>
     <string name="settings_retention_blocked_desc">आपके द्वारा ब्लॉक किए गए नंबरों से आए संवाद</string>
     <string name="settings_retention_after">कब हटाएं</string>

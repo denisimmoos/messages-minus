@@ -27,10 +27,6 @@
     <string name="conversations_spam_blocked">ブロック済み</string>
     <string name="conversations_back_to_top">一番上へ</string>
     <string name="conversations_spam_blocked_empty">ブロックされた会話はありません</string>
-    <string name="spam_tab_conversations">会話</string>
-    <string name="spam_tab_messages">メッセージ</string>
-    <string name="spam_blocked_messages_empty">ブロックされたメッセージはありません</string>
-    <string name="spam_message_deleted">メッセージを削除しました</string>
     <string name="conversations_messages">メッセージ</string>
     <string name="conversations_me">自分</string>
     <string name="owner_avatar_title">プロフィール写真</string>
@@ -47,7 +43,6 @@
     </plurals>
     <string name="spam_conversation_deleted">ブロックした会話を削除しました</string>
     <string name="spam_conversations_cleared">ブロックした会話を空にしました</string>
-    <string name="spam_messages_cleared">ブロックしたメッセージを空にしました</string>
     <string name="convo_marked_read">既読にしました</string>
     <string name="convo_marked_unread">未読にしました</string>
     <string name="convo_pinned">ピン留めしました</string>
@@ -70,7 +65,6 @@
     <string name="inbox_category_personal">個人</string>
     <string name="inbox_category_transactions">取引</string>
     <string name="inbox_category_otp">OTP</string>
-    <string name="inbox_category_spam">迷惑メッセージ</string>
     <string name="settings_inbox_rules_title">カテゴリとルール</string>
     <string name="settings_inbox_rules_subtitle">キーワードまたは送信者をタブに振り分けます</string>
     <string name="settings_inbox_rules_footer">ルールはアプリの自動判別より先に確認されます。ルールを保存または削除すると、一致する会話がすぐに並べ替えられます。</string>
@@ -81,7 +75,4 @@
     <string name="inbox_rules_pattern_hint">キーワードまたは送信者</string>
     <string name="settings_inbox_categories_title">カテゴリを表示</string>
     <string name="settings_inbox_categories_subtitle">メイン画面のカテゴリタブ</string>
-    <string name="spam_allow_sender">送信者を許可</string>
-    <string name="keywords_allowed_title">許可された送信者</string>
-    <string name="access_open_message">メッセージを開く</string>
 </resources>

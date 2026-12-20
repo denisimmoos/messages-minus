@@ -56,7 +56,6 @@
     <string name="sheet_pin">पिन</string>
     <string name="sheet_archive">संग्रहित करें</string>
     <string name="sheet_delete">हटाएं</string>
-    <string name="sheet_block">ब्लॉक करें</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">फ़ोन नंबर</string>
     <string name="detail_messages">संदेश</string>

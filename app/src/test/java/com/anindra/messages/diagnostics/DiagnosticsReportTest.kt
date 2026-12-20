@@ -28,8 +28,7 @@ class DiagnosticsReportTest {
         timeZone = "America/New_York",
         themeMode = "system",
         notificationsEnabled = true,
-        fontFamily = "dm_sans",
-        blockedKeywords = 2
+        fontFamily = "dm_sans"
     )
     private val deviceExtra = DeviceExtra(
         release = "15",
@@ -111,7 +110,6 @@ class DiagnosticsReportTest {
         assertTrue(text.contains("Locale: en_US"))
         assertTrue(text.contains("Theme mode: system"))
         assertTrue(text.contains("Font: dm_sans"))
-        assertTrue(text.contains("Blocked keywords: 2"))
         assertTrue(text.contains("SEND_SMS: granted"))
         assertTrue(text.contains("READ_PHONE_STATE: denied"))
     }

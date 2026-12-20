@@ -34,11 +34,6 @@ class InboxCategoryOtpTest {
     }
 
     @Test
-    fun spamNeverMoves() {
-        assertNull(InboxCategoryRules.afterOtp("spam", ruleMatched = false))
-    }
-
-    @Test
     fun aThreadAlreadyInOtpIsLeftAlone() {
         assertNull(InboxCategoryRules.afterOtp("otp", ruleMatched = false))
     }

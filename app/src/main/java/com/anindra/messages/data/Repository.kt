@@ -64,7 +64,7 @@ private const val IMPORT_PROGRESS_EVERY = 250
 /** Tag for the MMS provider-import trace; see com.anindra.messages.sms.MmsTrace. */
 private const val TRACE = "MmsImport"
 
-internal const val DB_VERSION = 36
+internal const val DB_VERSION = 37
 
 class Repository(private val context: Context) {
 
@@ -1522,93 +1522,14 @@ class Repository(private val context: Context) {
         )
     }
 
-    /** Stores a keyword-blocked message soft-deleted, so it is listed under
-     *  Spam & blocked → Messages rather than the conversation. No notification
-     *  and no unread badge, and a trashed conversation stays trashed. */
-    fun receiveBlockedMessage(address: String, body: String, sysId: Long = 0L, subId: Int = -1): Long {
-        val now = System.currentTimeMillis()
-        val clean = MessageBody.inbound(body)
-        val convoId =
-            getOrCreateConversationBlocking(address, null, subId, InboundKind.BLOCKED_KEYWORD)
-        db.writableDatabase.execSQL(
-            """INSERT INTO messages(conversation_id,body,timestamp,is_me,status,sys_id,transport,sub_id,
-               deleted_at,blocked_reason) VALUES(?,?,?,?,?,?,?,?,?,?)""",
-            arrayOf<Any?>(
-                convoId, clean, now, 0, "received", sysId, MmsSupport.TRANSPORT_SMS, subId,
-                now, TrashReason.BLOCKED_KEYWORD
-            )
-        )
-        refreshConversationSnippetFor(convoId)
-        notifyChanged()
-        return convoId
-    }
-
-    /** Keyword-blocked messages shown under Spam & blocked → Messages. */
-    fun blockedMessages(): Flow<List<BlockedMessage>> = observe {
-        val out = mutableListOf<BlockedMessage>()
-        db.readableDatabase.rawQuery(FolderRows.BLOCKED_SELECT, null).use { c ->
-            while (c.moveToNext()) {
-                out.add(
-                    FolderRows.blockedMessage(
-                        id = c.getLong(FolderRows.COL_ID),
-                        conversationId = c.getLong(FolderRows.COL_CONVERSATION_ID),
-                        address = c.getString(FolderRows.COL_ADDRESS),
-                        name = c.getString(FolderRows.COL_NAME),
-                        body = c.getString(FolderRows.COL_BODY),
-                        timestamp = c.getLong(FolderRows.COL_TIMESTAMP),
-                        blockedReason = c.getString(FolderRows.COL_BLOCKED_REASON)
-                    )
-                )
-            }
-        }
-        out
-    }
-
-    /** Re-insert a blocked message the user undid a delete on. The row has to come
-     *  back soft-deleted with its original reason, or it would surface in the
-     *  normal conversation instead of the blocked folder. */
-    fun restoreBlockedMessage(
-        conversationId: Long,
-        body: String,
-        timestamp: Long,
-        blockedReason: String
-    ) {
-        db.writableDatabase.execSQL(
-            """INSERT INTO messages(conversation_id,body,timestamp,is_me,status,deleted_at,blocked_reason)
-               VALUES(?,?,?,0,'received',?,?)""",
-            arrayOf(conversationId, body, timestamp, System.currentTimeMillis(), blockedReason)
-        )
-        notifyChanged()
-    }
-
-    /** Delete a blocked conversation and the blocked messages in it, and drop the
-     *  block so later mail from that sender is no longer diverted. */
+    /** Take a conversation out of the Blocked folder and drop the block, so
+     *  later mail from that sender is no longer diverted. */
     fun deleteBlockedConversation(conversationId: Long, address: String) {
-        db.writableDatabase.execSQL(
-            "DELETE FROM messages WHERE conversation_id=? AND blocked_reason!=''",
-            arrayOf(conversationId)
-        )
         db.writableDatabase.execSQL(
             "UPDATE conversations SET blocked=0,blocked_at=0,unread_count=0 WHERE id=?",
             arrayOf(conversationId)
         )
         if (isNumberBlocked(address)) unblockNumber(address)
-        notifyChanged()
-    }
-
-    /** Put a caught message back into its conversation. Clearing blocked_reason is
-     *  what makes it visible again, since the folder lists only rows that still
-     *  carry one. */
-    fun returnBlockedMessageToChat(messageId: Long) {
-        db.writableDatabase.execSQL(
-            "UPDATE messages SET deleted_at=0,blocked_reason='' WHERE id=? AND blocked_reason!=''",
-            arrayOf(messageId)
-        )
-        notifyChanged()
-    }
-
-    fun deleteAllBlockedMessages() {
-        db.writableDatabase.execSQL("DELETE FROM messages WHERE blocked_reason!=''")
         notifyChanged()
     }
 
@@ -1621,16 +1542,7 @@ class Repository(private val context: Context) {
         notifyChanged()
     }
 
-    fun deleteBlockedMessage(messageId: Long) {
-        db.writableDatabase.execSQL(
-            "DELETE FROM messages WHERE id=? AND blocked_reason!=''",
-            arrayOf(messageId)
-        )
-        notifyChanged()
-    }
-
-    /** Manually deleted messages kept in Trash → Messages. Keyword-blocked rows
-     *  are excluded: they live in Spam & blocked → Messages instead. */
+    /** Manually deleted messages kept in Trash → Messages. */
     fun trashedMessages(): Flow<List<TrashedMessage>> = observe {
         val out = mutableListOf<TrashedMessage>()
         db.readableDatabase.rawQuery(FolderRows.TRASHED_SELECT, null).use { c ->
@@ -1666,11 +1578,12 @@ class Repository(private val context: Context) {
     /** Stores an SMS from a blocked number in the "Spam & blocked" folder:
      *  the conversation is flagged blocked, unread stays 0 and no notification
      *  is posted. Unblocking returns the conversation to the inbox. A trashed
-     *  conversation stays trashed, as for a blocked keyword. */
+     *  conversation stays trashed. */
     fun receiveSpamMessage(address: String, body: String, sysId: Long = 0L, subId: Int = -1): Long {
         val now = System.currentTimeMillis()
         val clean = MessageBody.inbound(body)
         val convoId = getOrCreateConversationBlocking(address, null, subId, InboundKind.BLOCKED_NUMBER)
+        countSpamArrival(address)
         db.writableDatabase.execSQL(
             """INSERT INTO messages(conversation_id,body,timestamp,is_me,status,sys_id,transport,sub_id)
                VALUES(?,?,?,?,?,?,?,?)""",
@@ -2096,10 +2009,7 @@ class Repository(private val context: Context) {
     }
 
     /** Hard-deletes the selected [buckets] once they are older than their own
-     *  window. Blocked senders and deleted chats are the only buckets that
-     *  remove a conversation row; a keyword-blocked message is removed on its
-     *  own, so a chat the user is not looking at is never taken away by the
-     *  cleanup. */
+     *  window. Both buckets remove whole conversation rows. */
     fun purgeRetainedSuspend(
         buckets: Set<RetentionBucket>,
         trashDays: Int,
@@ -2123,40 +2033,7 @@ class Repository(private val context: Context) {
         if (RetentionBucket.TRASH in buckets) collectStale(RetentionBucket.TRASH)
         if (RetentionBucket.BLOCKED_SENDERS in buckets) collectStale(RetentionBucket.BLOCKED_SENDERS)
 
-        // Keyword-bucket messages live in conversations that survive, so
-        // their provider ids are collected directly before the delete.
-        val keywordProviderIds = mutableListOf<Pair<String, Long>>()
-        if (RetentionBucket.KEYWORD_MESSAGES in buckets) {
-            runCatching {
-                db.readableDatabase.rawQuery(
-                    "SELECT transport, sys_id FROM messages WHERE ${RetentionPolicy.KEYWORD_BLOCKED_SQL}",
-                    argFor(RetentionBucket.KEYWORD_MESSAGES, now, trashDays, spamDays)
-                ).use { c ->
-                    while (c.moveToNext()) {
-                        val sysId = c.getLong(1)
-                        if (sysId > 0) keywordProviderIds.add(c.getString(0) to sysId)
-                    }
-                }
-            }
-        }
-
         purgeProviderMessages(stale)
-        if (keywordProviderIds.isNotEmpty()) {
-            runCatching {
-                keywordProviderIds.groupBy { it.first }.forEach { (transport, pairs) ->
-                    val uri = MmsSupport.providerUri(transport)?.let(android.net.Uri::parse)
-                        ?: return@forEach
-                    pairs.map { it.second }.chunked(200).forEach { chunk ->
-                        val placeholders = chunk.joinToString(",") { "?" }
-                        context.contentResolver.delete(
-                            uri, "_id IN ($placeholders)",
-                            chunk.map { it.toString() }.toTypedArray()
-                        )
-                    }
-                }
-            }
-        }
-
         if (RetentionBucket.TRASH in buckets) {
             val arg = argFor(RetentionBucket.TRASH, now, trashDays, spamDays)
             val sql = RetentionPolicy.sql(RetentionBucket.TRASH)
@@ -2182,12 +2059,6 @@ class Repository(private val context: Context) {
                 arg
             )
             db.writableDatabase.execSQL("DELETE FROM conversations WHERE $sql", arg)
-        }
-        if (RetentionBucket.KEYWORD_MESSAGES in buckets) {
-            db.writableDatabase.execSQL(
-                "DELETE FROM messages WHERE ${RetentionPolicy.KEYWORD_BLOCKED_SQL}",
-                argFor(RetentionBucket.KEYWORD_MESSAGES, now, trashDays, spamDays)
-            )
         }
     }
 
@@ -2442,32 +2313,70 @@ class Repository(private val context: Context) {
         notifyChanged()
     }
 
-    private val blockedCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+    /** number -> stored mode key, or "" for a number that is not marked. */
+    private val blockedCache = java.util.concurrent.ConcurrentHashMap<String, String>()
 
-    fun isNumberBlocked(number: String): Boolean {
-        blockedCache[number]?.let { return it }
-        val blocked = runOnIo {
-            var b = false
+    /** The spam mode stored for exactly [number], or null when it is not marked. */
+    private fun spamModeForNumber(number: String): SpamMode? {
+        val key = blockedCache[number] ?: runOnIo {
             db.readableDatabase.rawQuery(
-                "SELECT COUNT(*) FROM blocked_numbers WHERE number=?",
+                "SELECT mode FROM blocked_numbers WHERE number=?",
                 arrayOf(number)
-            ).use { c ->
-                if (c.moveToFirst()) b = c.getInt(0) > 0
-            }
-            b
-        }
-        blockedCache[number] = blocked
-        return blocked
+            ).use { c -> if (c.moveToFirst()) c.getString(0).orEmpty().ifEmpty { SpamMode.KEEP.key } else "" }
+        }.also { blockedCache[number] = it }
+        return if (key.isEmpty()) null else SpamMode.fromKey(key)
     }
 
+    fun isNumberBlocked(number: String): Boolean = spamModeForNumber(number) != null
+
     /** Invalidates the in-process block cache; call after [blockNumber]/[unblockNumber]. */
-    private fun invalidateBlockCache(number: String) { blockedCache.remove(number) }
+    private fun invalidateBlockCache(number: String) {
+        blockedCache.remove(number)
+        blockedCache.remove(canonical(number).ifEmpty { number })
+    }
+
+    /** What happens to a message from [address], matching canonical spellings;
+     *  null when the sender is not marked as spam. */
+    fun spamModeFor(address: String): SpamMode? {
+        spamModeForNumber(address)?.let { return it }
+        val canon = canonical(address).ifEmpty { address }
+        return if (canon != address) spamModeForNumber(canon) else null
+    }
 
     /** True when [address] is on the blocklist, matching canonical spellings. */
-    fun isAddressBlocked(address: String): Boolean {
-        if (isNumberBlocked(address)) return true
+    fun isAddressBlocked(address: String): Boolean = spamModeFor(address) != null
+
+    /** Counts one message from a marked sender, for the Spammers list. */
+    fun countSpamArrival(address: String) {
         val canon = canonical(address).ifEmpty { address }
-        return canon != address && isNumberBlocked(canon)
+        runOnIo {
+            db.writableDatabase.execSQL(
+                "UPDATE blocked_numbers SET arrivals=arrivals+1 WHERE number IN (?,?)",
+                arrayOf(address, canon)
+            )
+        }
+    }
+
+    /** Drops an SMS from a sender marked "delete on arrival": nothing is
+     *  stored, the provider copy (if the system wrote one) is removed, and the
+     *  Spammers list counts it. */
+    fun dropSpamArrival(address: String, sysId: Long = 0L) {
+        countSpamArrival(address)
+        if (sysId > 0) deleteProviderRows(MmsSupport.TRANSPORT_SMS, listOf(sysId))
+        notifyChanged()
+    }
+
+    /** Removes rows from the system provider; failures are left for later. */
+    private fun deleteProviderRows(transport: String, ids: List<Long>) {
+        runCatching {
+            val uri = MmsSupport.providerUri(transport)?.let(android.net.Uri::parse) ?: return
+            ids.chunked(200).forEach { chunk ->
+                context.contentResolver.delete(
+                    uri, "_id IN (${chunk.joinToString(",") { "?" }})",
+                    chunk.map { it.toString() }.toTypedArray()
+                )
+            }
+        }
     }
 
     /**
@@ -2578,7 +2487,7 @@ class Repository(private val context: Context) {
     fun blockedNumbers(): Flow<List<BlockedNumber>> = observe {
         val out = mutableListOf<BlockedNumber>()
         db.readableDatabase.rawQuery(
-            "SELECT id,number,timestamp FROM blocked_numbers ORDER BY timestamp DESC",
+            "SELECT id,number,timestamp,mode,arrivals FROM blocked_numbers ORDER BY timestamp DESC",
             null
         ).use { c ->
             while (c.moveToNext()) {
@@ -2586,7 +2495,9 @@ class Repository(private val context: Context) {
                     BlockedNumber(
                         id = c.getLong(0),
                         number = c.getString(1),
-                        timestamp = c.getLong(2)
+                        timestamp = c.getLong(2),
+                        mode = SpamMode.fromKey(c.getString(3)),
+                        arrivals = c.getInt(4)
                     )
                 )
             }
@@ -2594,12 +2505,46 @@ class Repository(private val context: Context) {
         out
     }
 
-    fun blockNumber(number: String) {
+    /** A plain block, as the chat menu and swipe action make it: new
+     *  messages are kept in the Blocked folder. */
+    fun blockNumber(number: String) = markAsSpam(number, SpamMode.KEEP)
+
+    /**
+     * Marks [number] as spam. [mode] decides what happens to its next
+     * messages; [trashChat] also moves its existing conversations to Trash.
+     * Marking an already marked number again only changes its mode.
+     */
+    fun markAsSpam(number: String, mode: SpamMode, trashChat: Boolean = false) {
+        restoreSpamMarker(BlockedNumber(number = number, mode = mode))
+        if (trashChat) {
+            for (id in blockedConversationIds(number)) {
+                db.writableDatabase.execSQL(
+                    "UPDATE conversations SET deleted_at=?,deleted_reason=? WHERE id=? AND deleted_at=0",
+                    arrayOf<Any?>(System.currentTimeMillis(), TrashReason.MANUAL, id)
+                )
+            }
+            notifyChanged()
+        }
+    }
+
+    /** Writes [entry] back as it was, for Undo after an unblock: same date,
+     *  same mode, same count. */
+    fun restoreSpamMarker(entry: BlockedNumber) {
+        val number = entry.number
         val cv = ContentValues().apply {
             put("number", number)
-            put("timestamp", System.currentTimeMillis())
+            put("timestamp", entry.timestamp)
+            put("mode", entry.mode.key)
+            put("arrivals", entry.arrivals)
         }
-        db.writableDatabase.insertWithOnConflict("blocked_numbers", null, cv, SQLiteDatabase.CONFLICT_IGNORE)
+        val inserted = db.writableDatabase.insertWithOnConflict(
+            "blocked_numbers", null, cv, SQLiteDatabase.CONFLICT_IGNORE
+        )
+        if (inserted == -1L) {
+            db.writableDatabase.execSQL(
+                "UPDATE blocked_numbers SET mode=? WHERE number=?", arrayOf(entry.mode.key, number)
+            )
+        }
         invalidateBlockCache(number)
         setConversationBlockedForAddress(number, blocked = true)
         notifyChanged()
@@ -3995,11 +3940,14 @@ class Repository(private val context: Context) {
                 }
 
                 if (backupHasTable(backup, "blocked_numbers")) {
-                    backup.rawQuery("SELECT number,timestamp FROM blocked_numbers", null).use { c ->
+                    // A backup from before Mark as spam has no mode: those
+                    // were plain blocks, which kept their messages.
+                    val modeCol = if (backupHasColumn(backup, "blocked_numbers", "mode")) "mode" else "'keep'"
+                    backup.rawQuery("SELECT number,timestamp,$modeCol FROM blocked_numbers", null).use { c ->
                         while (c.moveToNext()) {
                             target.execSQL(
-                                "INSERT OR IGNORE INTO blocked_numbers(number,timestamp) VALUES(?,?)",
-                                arrayOf(c.getString(0), c.getLong(1))
+                                "INSERT OR IGNORE INTO blocked_numbers(number,timestamp,mode) VALUES(?,?,?)",
+                                arrayOf(c.getString(0), c.getLong(1), SpamMode.fromKey(c.getString(2)).key)
                             )
                         }
                     }
@@ -5171,6 +5119,7 @@ class Repository(private val context: Context) {
         var offered = 0
         var linked = 0
         val refreshed = mutableSetOf<Long>()
+        val droppedMms = mutableListOf<Long>()
         val reader = MmsProviderReader(context.contentResolver)
         // A provider MMS whose parts are all stored is skipped without reading
         // its addresses or opening a transaction. One part is enough to tell,
@@ -5216,23 +5165,37 @@ class Repository(private val context: Context) {
                             while (cursor.moveToNext()) present.add(cursor.getString(0).orEmpty())
                         }
                         val missing = mediaRows.filter { partUri(it.second) !in present }
-                        if (missing.isNotEmpty()) {
-                            val address = canonical(message.address).ifEmpty { message.address }
+                        // A sender marked "delete on arrival" never gets a row:
+                        // the provider copy is removed after this pass so the
+                        // next sync does not offer it again.
+                        val senderAddress = canonical(message.address).ifEmpty { message.address }
+                        val drop = missing.isNotEmpty() && SpamArrival.shouldDrop(
+                            message.isMe,
+                            if (message.isMe) null else spamModeFor(senderAddress),
+                            alreadyStored = present.isNotEmpty()
+                        )
+                        if (drop) {
+                            droppedMms += message.id
+                            countSpamArrival(senderAddress)
+                            MmsTrace.i(TRACE, "dropped provider MMS row=${message.id} from a spam sender")
+                        }
+                        if (missing.isNotEmpty() && !drop) {
+                            val address = senderAddress
                             // The provider's own thread decides where a group MMS
                             // belongs, not its sender (#448). A 1:1 keeps the
                             // existing rules, including the trash restore.
                             val cid = conversationForProviderThreadBlocking(
                                 message.threadId, message.participants, address, message.subId
                             )
-                            // Same sender/keyword routing as SMS: blocked MMS
-                            // lands in Spam & blocked and never notifies.
+                            // Same routing as SMS: a kept spam MMS lands in the
+                            // Blocked folder and never notifies.
                             val decision = MmsBlockRouting.decide(
                                 isMe = message.isMe,
-                                addressBlocked = !message.isMe && isAddressBlocked(address),
-                                body = message.content.body,
-                                keywords = settings.blockedKeywords,
-                                keywordSenderAllowed = settings.isKeywordSenderAllowed(address)
+                                addressBlocked = !message.isMe && isAddressBlocked(address)
                             )
+                            if (decision == MmsBlockRouting.Decision.BLOCKED_NUMBER && present.isEmpty()) {
+                                countSpamArrival(address)
+                            }
                             mediaRows.forEachIndexed { index, (mediaType, partId) ->
                                 val uri = partUri(partId)
                                 if (uri in present) return@forEachIndexed
@@ -5250,10 +5213,6 @@ class Repository(private val context: Context) {
                                     put("media_type", mediaType)
                                     put("media_uri", uri)
                                     put("address", if (message.isMe) "" else address)
-                                    if (decision == MmsBlockRouting.Decision.BLOCKED_KEYWORD) {
-                                        put("deleted_at", message.timestamp)
-                                        put("blocked_reason", TrashReason.BLOCKED_KEYWORD)
-                                    }
                                 })
                             }
                             // A backfilled picture must not resurrect an old
@@ -5311,7 +5270,7 @@ class Repository(private val context: Context) {
                                     "mine=${message.isMe} media=${message.content.mediaType} " +
                                     "parts=${mediaRows.size} sub=${message.subId} read=${message.read}"
                             )
-                        } else {
+                        } else if (!drop) {
                             linked++
                             MmsTrace.i(TRACE, "provider MMS row=${message.id} already present, skipped")
                         }
@@ -5360,6 +5319,7 @@ class Repository(private val context: Context) {
         } catch (e: Exception) {
             MmsTrace.w(TRACE, "MMS import stopped after $offered row(s); retry on next sync", e)
         }
+        if (droppedMms.isNotEmpty()) deleteProviderRows(MmsSupport.TRANSPORT_MMS, droppedMms)
         refreshed.forEach { refreshConversationSnippetFor(it) }
         MmsTrace.i(TRACE, MmsSupport.importSummary(offered, imported.size, linked))
         return imported

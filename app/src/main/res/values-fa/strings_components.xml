@@ -56,7 +56,6 @@
     <string name="sheet_pin">سنجاق کردن</string>
     <string name="sheet_archive">بایگانی</string>
     <string name="sheet_delete">حذف</string>
-    <string name="sheet_block">مسدود کردن</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">شماره تلفن</string>
     <string name="detail_messages">پیام‌ها</string>

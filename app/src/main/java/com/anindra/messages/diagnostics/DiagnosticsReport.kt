@@ -174,7 +174,6 @@ data class AppDetails(
     val privacyMode: Boolean = false,
     val appLock: Boolean = false,
     val drafts: Boolean = false,
-    val blockedKeywords: Int = 0,
     val accessibilityMode: Boolean = false,
     val a11yFontScale: Int = 100,
     val a11yBold: Boolean = false,
@@ -411,7 +410,6 @@ object DiagnosticsReport {
             appendLine("Privacy mode: ${data.appDetails.privacyMode}")
             appendLine("App lock: ${data.appDetails.appLock}")
             appendLine("Drafts: ${data.appDetails.drafts}")
-            appendLine("Blocked keywords: ${data.appDetails.blockedKeywords}")
             appendLine("Permissions:")
             data.appDetails.permissions.forEach { p ->
                 appendLine("  ${p.name}: ${if (p.granted) "granted" else "denied"}")
@@ -800,7 +798,6 @@ object DiagnosticsReport {
             privacyMode = settings.privacyModeEnabled,
             appLock = settings.appLockEnabled,
             drafts = true,
-            blockedKeywords = settings.blockedKeywords.size,
             accessibilityMode = settings.a11yEnabled,
             a11yFontScale = settings.a11yFontScalePercent,
             a11yBold = settings.a11yBold,

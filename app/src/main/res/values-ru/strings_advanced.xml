@@ -20,19 +20,6 @@
     <string name="font_dm_sans">DM Sans</string>
     <string name="font_figtree">Figtree</string>
     <string name="font_system">Системный шрифт</string>
-    <string name="keywords_title">Заблокированные ключевые слова</string>
-    <string name="keywords_hint">Сообщения, содержащие любое из этих слов, перемещаются в корзину: они не отображаются во входящих и не воспроизводят звук уведомления.</string>
-    <string name="keywords_add_hint">Добавить ключевое слово</string>
-    <string name="keywords_add">Добавить</string>
-    <string name="keywords_empty">Заблокированных ключевых слов пока нет.</string>
-    <string name="keywords_remove">Удалить ключевое слово</string>
-    <string name="keywords_subtitle_none">Нет</string>
-    <plurals name="keywords_subtitle_count">
-        <item quantity="one">%1$d заблокировано</item>
-        <item quantity="few">%1$d заблокировано</item>
-        <item quantity="many">%1$d заблокировано</item>
-        <item quantity="other">%1$d заблокировано</item>
-    </plurals>
     <string name="diagnostics_title">Диагностика</string>
     <string name="diagnostics_subtitle">Диагностика устройства и приложения для устранения неполадок</string>
     <string name="diagnostics_copy">Копировать</string>

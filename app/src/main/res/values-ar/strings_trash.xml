@@ -22,5 +22,4 @@
     </plurals>
     <string name="trash_delete_forever_confirm">حذف %s نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="trash_deleted_on">تم الحذف %s</string>
-    <string name="trash_reason_blocked">كلمة</string>
 </resources>

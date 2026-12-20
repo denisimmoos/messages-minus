@@ -69,11 +69,11 @@ class InboxCategoryTest {
 
     @Test
     fun theUsersOwnRuleBeatsTheAppsGuess() {
-        // "anything with gift card is Spam" has to mean it, even though the
-        // sender is a saved contact the heuristics would call Personal.
-        val spam = CategoryRule(1, RuleKind.KEYWORD, "gift card", InboxCategory.SPAM)
+        // "anything with gift card is Transactions" has to mean it, even though
+        // the sender is a saved contact the heuristics would call Personal.
+        val spam = CategoryRule(1, RuleKind.KEYWORD, "gift card", InboxCategory.TRANSACTIONS)
         assertEquals(
-            InboxCategory.SPAM,
+            InboxCategory.TRANSACTIONS,
             InboxCategoryRules.classify(
                 "+1555771050",
                 "You won a gift card, claim it",
@@ -86,11 +86,11 @@ class InboxCategoryTest {
 
     @Test
     fun aSenderRuleMatchesAnySpellingOfTheNumber() {
-        val rule = CategoryRule(1, RuleKind.SENDER, "+1555771010", InboxCategory.SPAM)
+        val rule = CategoryRule(1, RuleKind.SENDER, "+1555771010", InboxCategory.TRANSACTIONS)
         listOf("+1555771010", "1555771010", "+1 555 771 010").forEach { spelling ->
             assertEquals(
                 "rule did not match $spelling",
-                InboxCategory.SPAM,
+                InboxCategory.TRANSACTIONS,
                 InboxCategoryRules.classify(spelling, "hi", false, true, listOf(rule))
             )
         }
@@ -109,7 +109,7 @@ class InboxCategoryTest {
     fun theFirstMatchingRuleWins() {
         val rules = listOf(
             CategoryRule(1, RuleKind.KEYWORD, "invoice", InboxCategory.TRANSACTIONS),
-            CategoryRule(2, RuleKind.KEYWORD, "invoice", InboxCategory.SPAM)
+            CategoryRule(2, RuleKind.KEYWORD, "invoice", InboxCategory.OTP)
         )
         assertEquals(
             InboxCategory.TRANSACTIONS,
@@ -119,7 +119,7 @@ class InboxCategoryTest {
 
     @Test
     fun noMatchingRuleLeavesTheHeuristicsAlone() {
-        val rule = CategoryRule(1, RuleKind.KEYWORD, "unrelated", InboxCategory.SPAM)
+        val rule = CategoryRule(1, RuleKind.KEYWORD, "unrelated", InboxCategory.TRANSACTIONS)
         assertEquals(
             InboxCategory.PERSONAL,
             InboxCategoryRules.classify("+1555771010", "see you at 8", false, true, listOf(rule))

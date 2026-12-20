@@ -43,10 +43,10 @@ class SettingsScrollStateTest {
     }
 
     @Test
-    fun spamBlockedTakesAListStateForEachTab() {
+    fun theBlockedFolderTakesItsOneListState() {
         val src = source("SpamBlockedScreen")
-        assertEquals(2, Regex("ListState: LazyListState").findAll(src).count())
-        assertEquals(2, Regex("state = listState").findAll(src).count())
+        assertEquals(1, Regex("ListState: LazyListState").findAll(src).count())
+        assertEquals(1, Regex("state = listState").findAll(src).count())
     }
 
     @Test
@@ -54,7 +54,7 @@ class SettingsScrollStateTest {
         val hoisted = listOf(
             "settingsScroll", "advancedScroll", "accessibilityScroll", "aboutScroll",
             "contactDetailsScroll", "trashConversationList",
-            "trashMessageList", "spamConversationList", "spamMessageList"
+            "trashMessageList", "spamConversationList"
         )
         for (name in hoisted) {
             val declared = Regex("(val|var) $name = remember(ScrollState|LazyListState)\\(")
@@ -70,8 +70,7 @@ class SettingsScrollStateTest {
             "scrollState = contactDetailsScroll",
             "conversationListState = trashConversationList",
             "messageListState = trashMessageList",
-            "conversationListState = spamConversationList",
-            "messageListState = spamMessageList"
+            "conversationListState = spamConversationList"
         )
         for (call in wired) {
             assertTrue("$call is missing", call in mainActivity)
@@ -138,9 +137,9 @@ class SettingsScrollStateTest {
 
     @Test
     fun hoistedStatesAreDeclaredBeforeTheAnimatedContentThatSwapsScreens() {
-        val lastDecl = mainActivity.lastIndexOf("val spamMessageList = rememberLazyListState()")
+        val lastDecl = mainActivity.lastIndexOf("val spamConversationList = rememberLazyListState()")
         val animatedContent = mainActivity.indexOf("AnimatedContent(")
-        assertTrue("no hoisted spamMessageList found", lastDecl > 0)
+        assertTrue("no hoisted spamConversationList found", lastDecl > 0)
         assertTrue("hoisted after AnimatedContent", animatedContent > lastDecl)
     }
 }

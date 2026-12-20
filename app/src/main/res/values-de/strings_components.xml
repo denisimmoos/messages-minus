@@ -56,7 +56,6 @@
     <string name="sheet_pin">Anheften</string>
     <string name="sheet_archive">Archivieren</string>
     <string name="sheet_delete">Löschen</string>
-    <string name="sheet_block">Blockieren</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">Telefonnummer</string>
     <string name="detail_messages">Nachrichten</string>

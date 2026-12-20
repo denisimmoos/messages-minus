@@ -216,14 +216,6 @@ private fun ExpressiveTabsPreview() {
             selected = 0,
             onSelect = {}
         )
-        ExpressiveTabs(
-            tabs = listOf(
-                ExpressiveTab(R.string.spam_tab_conversations, Icons.Rounded.ChatBubble),
-                ExpressiveTab(R.string.spam_tab_messages, Icons.AutoMirrored.Rounded.Chat)
-            ),
-            selected = 1,
-            onSelect = {}
-        )
     }
 }
 
@@ -266,10 +258,10 @@ private fun AddCategoryRuleFormPreview() {
 private fun RuleSectionPreview() {
     Stage {
         RuleSection(
-            category = InboxCategory.SPAM,
+            category = InboxCategory.TRANSACTIONS,
             rules = listOf(
-                CategoryRule(1, RuleKind.KEYWORD, "gift card", InboxCategory.SPAM),
-                CategoryRule(2, RuleKind.SENDER, "HDFCBK", InboxCategory.SPAM)
+                CategoryRule(1, RuleKind.KEYWORD, "invoice", InboxCategory.TRANSACTIONS),
+                CategoryRule(2, RuleKind.SENDER, "HDFCBK", InboxCategory.TRANSACTIONS)
             ),
             onDelete = {}
         )

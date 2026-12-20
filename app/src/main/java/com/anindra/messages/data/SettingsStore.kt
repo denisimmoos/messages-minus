@@ -62,7 +62,6 @@ class SettingsStore(context: Context) {
         const val KEY_RETENTION_SPAM_DAYS = "retention_spam_days"
         const val KEY_RETENTION_ENABLED = "retention_enabled"
         const val KEY_RETENTION_TRASH = "retention_trash"
-        const val KEY_RETENTION_KEYWORD = "retention_keyword_messages"
         const val KEY_RETENTION_BLOCKED = "retention_blocked_senders"
         const val KEY_FORWARDING_ENABLED = "forwarding_enabled"
         const val KEY_UNREAD_AT_TOP_ENABLED = "unread_at_top_enabled"
@@ -97,7 +96,6 @@ class SettingsStore(context: Context) {
         const val KEY_SHOW_SIM_INDICATOR = "show_sim_indicator"
         const val KEY_EMOJI_BUTTON = "emoji_button_enabled"
         const val KEY_DEFAULT_SMS_PROMPT_SEEN = "default_sms_prompt_seen"
-        const val KEY_SPAM_SCORING_ENABLED = "spam_scoring_enabled"
         const val KEY_EMOJI_RECENTS = "emoji_recents"
         const val KEY_MMS_ENABLED = "mms_enabled"
         const val KEY_PERMANENT_DELETE = "permanent_delete_enabled"
@@ -124,8 +122,6 @@ class SettingsStore(context: Context) {
         const val FONT_FIGTREE = "figtree"
         /** Fonts no longer bundled; a stored choice of one reads as System. */
         val RETIRED_FONTS = setOf("inter", "poppins")
-        const val KEY_BLOCKED_KEYWORDS = "blocked_keywords"
-        const val KEY_KEYWORD_ALLOWED_SENDERS = "keyword_allowed_senders"
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
         const val KEY_PERIODIC_BACKUP = "periodic_backup_enabled"
@@ -303,10 +299,6 @@ class SettingsStore(context: Context) {
     var retentionTrash: Boolean
         get() = prefs.getBoolean(KEY_RETENTION_TRASH, true)
         set(v) { prefs.edit().putBoolean(KEY_RETENTION_TRASH, v).apply(); _revision.value++ }
-
-    var retentionKeywordMessages: Boolean
-        get() = prefs.getBoolean(KEY_RETENTION_KEYWORD, true)
-        set(v) { prefs.edit().putBoolean(KEY_RETENTION_KEYWORD, v).apply(); _revision.value++ }
 
     var retentionBlockedSenders: Boolean
         get() = prefs.getBoolean(KEY_RETENTION_BLOCKED, true)
@@ -492,15 +484,6 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_DEFAULT_SMS_PROMPT_SEEN, false)
         set(v) { prefs.edit().putBoolean(KEY_DEFAULT_SMS_PROMPT_SEEN, v).apply() }
 
-    /**
-     * Whether first-time promo senders are filed in the Spam tab by the
-     * heuristic scorer. On by default; off restores filing every business
-     * sender under Transactions. Filing is a tab, never a block.
-     */
-    var spamScoringEnabled: Boolean
-        get() = prefs.getBoolean(KEY_SPAM_SCORING_ENABLED, true)
-        set(v) { prefs.edit().putBoolean(KEY_SPAM_SCORING_ENABLED, v).apply(); _revision.value++ }
-
     /** Recently used emoji, most recent first; encoded by [EmojiRecents]. */
     var emojiRecents: List<String>
         get() = EmojiRecents.decode(prefs.getString(KEY_EMOJI_RECENTS, null))
@@ -590,31 +573,6 @@ class SettingsStore(context: Context) {
             .takeUnless { it in RETIRED_FONTS } ?: FONT_SYSTEM
         set(v) { prefs.edit().putString(KEY_FONT_FAMILY, v).apply(); _revision.value++ }
 
-    var blockedKeywords: Set<String>
-        get() = prefs.getStringSet(KEY_BLOCKED_KEYWORDS, emptySet()) ?: emptySet()
-        set(v) { prefs.edit().putStringSet(KEY_BLOCKED_KEYWORDS, v).apply(); _revision.value++ }
-
-    /** Senders exempt from keyword blocking (Spam & blocked → Allow sender). */
-    var keywordAllowedSenders: Set<String>
-        get() = prefs.getStringSet(KEY_KEYWORD_ALLOWED_SENDERS, emptySet()) ?: emptySet()
-        set(v) { prefs.edit().putStringSet(KEY_KEYWORD_ALLOWED_SENDERS, v).apply(); _revision.value++ }
-
-    fun isKeywordSenderAllowed(address: String): Boolean =
-        KeywordFilter.isSenderAllowed(keywordAllowedSenders, address)
-
-    fun allowKeywordSender(address: String) {
-        if (address.isBlank()) return
-        val canonical = AddressIdentity.canonical(address, PhoneNumberUtils.region())
-        if (isKeywordSenderAllowed(canonical)) return
-        keywordAllowedSenders = keywordAllowedSenders + canonical
-    }
-
-    fun removeKeywordSender(address: String) {
-        keywordAllowedSenders = keywordAllowedSenders.filterNot {
-            AddressIdentity.samePerson(it, address)
-        }.toSet()
-    }
-
     /** Master switch for accessibility mode; when off every a11y option is ignored. */
     var a11yEnabled: Boolean
         get() = prefs.getBoolean(KEY_A11Y_ENABLED, false)
@@ -683,7 +641,4 @@ class SettingsStore(context: Context) {
     fun setChatZoomFor(conversationId: Long, zoom: Float) {
         prefs.edit().putFloat(chatZoomKey(conversationId), zoom).apply()
     }
-
-    /** True when [body] contains any blocked keyword (case-insensitive). */
-    fun isKeywordBlocked(body: String): Boolean = KeywordFilter.isBlocked(body, blockedKeywords)
 }

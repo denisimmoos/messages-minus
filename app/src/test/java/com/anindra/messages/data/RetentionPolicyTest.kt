@@ -26,17 +26,7 @@ class RetentionPolicyTest {
     @Test
     fun eachFolderKeepsItsOwnWindow() {
         assertEquals(7, RetentionPolicy.daysFor(RetentionBucket.TRASH, 7, 90))
-        assertEquals(90, RetentionPolicy.daysFor(RetentionBucket.KEYWORD_MESSAGES, 7, 90))
         assertEquals(90, RetentionPolicy.daysFor(RetentionBucket.BLOCKED_SENDERS, 7, 90))
-    }
-
-    @Test
-    fun bothSpamBucketsShareTheSpamWindow() {
-        // They are one folder, so one number has to describe it.
-        assertEquals(
-            RetentionPolicy.daysFor(RetentionBucket.KEYWORD_MESSAGES, 7, 90),
-            RetentionPolicy.daysFor(RetentionBucket.BLOCKED_SENDERS, 7, 90)
-        )
     }
 
     @Test
@@ -59,14 +49,6 @@ class RetentionPolicyTest {
             RetentionPolicy.cutoffFor(RetentionBucket.TRASH, now, 999, 30),
             RetentionPolicy.cutoffFor(RetentionBucket.TRASH, now, 30, 30)
         )
-    }
-
-    @Test
-    fun keywordBlockedMessagesAreAgedByTheirOwnDeletedAt() {
-        val sql = RetentionPolicy.KEYWORD_BLOCKED_SQL
-        assertTrue(sql.contains("deleted_at>0"))
-        assertTrue(sql.contains("blocked_reason!=''"))
-        assertTrue(sql.contains("deleted_at<?"))
     }
 
     @Test
@@ -95,10 +77,14 @@ class RetentionPolicyTest {
     }
 
     @Test
+    fun keywordBlockingIsGoneFromRetention() {
+        assertEquals(listOf("TRASH", "BLOCKED_SENDERS"), RetentionBucket.entries.map { it.name })
+    }
+
+    @Test
     fun noPredicateUsesATableAlias() {
         listOf(
             RetentionPolicy.TRASHED_SQL,
-            RetentionPolicy.KEYWORD_BLOCKED_SQL,
             RetentionPolicy.BLOCKED_CONVERSATION_SQL
         ).forEach { sql ->
             assertTrue("\"$sql\" must not qualify columns: Android's SQLite rejects " +
@@ -110,7 +96,7 @@ class RetentionPolicyTest {
     fun masterSwitchOffPurgesNothing() {
         assertTrue(
             RetentionPolicy.activeBuckets(
-                enabled = false, trash = true, keywordMessages = true, blockedSenders = true
+                enabled = false, trash = true, blockedSenders = true
             ).isEmpty()
         )
     }
@@ -119,24 +105,19 @@ class RetentionPolicyTest {
     fun everyBucketCanBeSelectedOnItsOwn() {
         val all = setOf(
             RetentionBucket.TRASH,
-            RetentionBucket.KEYWORD_MESSAGES,
             RetentionBucket.BLOCKED_SENDERS
         )
         assertEquals(
             setOf(RetentionBucket.TRASH),
-            RetentionPolicy.activeBuckets(true, trash = true, keywordMessages = false, blockedSenders = false)
-        )
-        assertEquals(
-            setOf(RetentionBucket.KEYWORD_MESSAGES),
-            RetentionPolicy.activeBuckets(true, trash = false, keywordMessages = true, blockedSenders = false)
+            RetentionPolicy.activeBuckets(true, trash = true, blockedSenders = false)
         )
         assertEquals(
             setOf(RetentionBucket.BLOCKED_SENDERS),
-            RetentionPolicy.activeBuckets(true, trash = false, keywordMessages = false, blockedSenders = true)
+            RetentionPolicy.activeBuckets(true, trash = false, blockedSenders = true)
         )
         assertEquals(
             all,
-            RetentionPolicy.activeBuckets(true, trash = true, keywordMessages = true, blockedSenders = true)
+            RetentionPolicy.activeBuckets(true, trash = true, blockedSenders = true)
         )
     }
 
@@ -144,7 +125,7 @@ class RetentionPolicyTest {
     fun nothingSelectedPurgesNothing() {
         assertTrue(
             RetentionPolicy.activeBuckets(
-                enabled = true, trash = false, keywordMessages = false, blockedSenders = false
+                enabled = true, trash = false, blockedSenders = false
             ).isEmpty()
         )
     }
@@ -152,10 +133,6 @@ class RetentionPolicyTest {
     @Test
     fun eachBucketMapsToItsOwnPredicate() {
         assertEquals(RetentionPolicy.TRASHED_SQL, RetentionPolicy.sql(RetentionBucket.TRASH))
-        assertEquals(
-            RetentionPolicy.KEYWORD_BLOCKED_SQL,
-            RetentionPolicy.sql(RetentionBucket.KEYWORD_MESSAGES)
-        )
         assertEquals(
             RetentionPolicy.BLOCKED_CONVERSATION_SQL,
             RetentionPolicy.sql(RetentionBucket.BLOCKED_SENDERS)

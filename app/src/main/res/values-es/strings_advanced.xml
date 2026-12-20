@@ -20,17 +20,6 @@
     <string name="font_dm_sans">DM Sans</string>
     <string name="font_figtree">Figtree</string>
     <string name="font_system">Predeterminada del sistema</string>
-    <string name="keywords_title">Palabras clave bloqueadas</string>
-    <string name="keywords_hint">Los mensajes que contengan alguna de estas palabras se mueven a la papelera: no aparecen en la bandeja de entrada ni suena la notificación.</string>
-    <string name="keywords_add_hint">Añadir palabra clave</string>
-    <string name="keywords_add">Añadir</string>
-    <string name="keywords_empty">Aún no hay palabras clave bloqueadas.</string>
-    <string name="keywords_remove">Quitar palabra clave</string>
-    <string name="keywords_subtitle_none">Ninguna</string>
-    <plurals name="keywords_subtitle_count">
-        <item quantity="one">%1$d bloqueada</item>
-        <item quantity="other">%1$d bloqueadas</item>
-    </plurals>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="diagnostics_subtitle">Diagnóstico del dispositivo y de la app para solucionar problemas</string>
     <string name="diagnostics_copy">Copiar</string>

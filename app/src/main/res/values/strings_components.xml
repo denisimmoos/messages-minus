@@ -59,7 +59,6 @@
     <string name="sheet_pin">Pin</string>
     <string name="sheet_archive">Archive</string>
     <string name="sheet_delete">Delete</string>
-    <string name="sheet_block">Block</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">Phone number</string>
     <string name="detail_messages">Messages</string>

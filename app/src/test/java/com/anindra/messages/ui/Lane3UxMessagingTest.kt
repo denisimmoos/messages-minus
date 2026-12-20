@@ -2,7 +2,6 @@ package com.anindra.messages.ui
 
 import com.anindra.messages.data.InboundIngest
 import com.anindra.messages.data.InboundKind
-import com.anindra.messages.data.KeywordFilter
 import com.anindra.messages.data.MessageSearch
 import com.anindra.messages.data.MmsBlockRouting
 import com.anindra.messages.data.NotificationActionExtras
@@ -131,48 +130,20 @@ class Lane3UxMessagingTest {
     // MMS and general ingest classification
 
     @Test
-    fun classifyBlocksNumberBeforeKeywordAndNeverOwn() {
-        assertEquals(
-            InboundKind.BLOCKED_NUMBER,
-            InboundIngest.classify(true, "winner prize", setOf("winner"))
-        )
-        assertEquals(
-            InboundKind.BLOCKED_KEYWORD,
-            InboundIngest.classify(false, "You are a WINNER", setOf("winner"))
-        )
-        assertEquals(
-            InboundKind.NORMAL,
-            InboundIngest.classify(true, "winner", setOf("winner"), isMe = true)
-        )
-        assertEquals("winner", KeywordFilter.matchedKeyword("a WINNER here", setOf("winner", "prize")))
+    fun classifyBlocksAMarkedNumberAndNeverOwn() {
+        assertEquals(InboundKind.BLOCKED_NUMBER, InboundIngest.classify(true))
+        assertEquals(InboundKind.NORMAL, InboundIngest.classify(false))
+        assertEquals(InboundKind.NORMAL, InboundIngest.classify(true, isMe = true))
     }
 
     @Test
     fun mmsRoutingMirrorsSmsAndOnlyDeliveredNotifies() {
-        assertEquals(
-            MmsBlockRouting.Decision.BLOCKED_NUMBER,
-            MmsBlockRouting.decide(false, true, "photo", emptySet())
-        )
-        assertEquals(
-            MmsBlockRouting.Decision.BLOCKED_KEYWORD,
-            MmsBlockRouting.decide(false, false, "WIN a prize", setOf("win"))
-        )
-        assertEquals(
-            MmsBlockRouting.Decision.DELIVER,
-            MmsBlockRouting.decide(true, true, "WIN", setOf("win"))
-        )
-        assertEquals(
-            MmsBlockRouting.Decision.DELIVER,
-            MmsBlockRouting.decide(false, false, "", setOf("win"))
-        )
+        assertEquals(MmsBlockRouting.Decision.BLOCKED_NUMBER, MmsBlockRouting.decide(false, true))
+        assertEquals(MmsBlockRouting.Decision.DELIVER, MmsBlockRouting.decide(true, true))
+        assertEquals(MmsBlockRouting.Decision.DELIVER, MmsBlockRouting.decide(false, false))
         assertFalse(MmsBlockRouting.shouldNotify(MmsBlockRouting.Decision.BLOCKED_NUMBER))
-        assertFalse(MmsBlockRouting.shouldCountUnread(MmsBlockRouting.Decision.BLOCKED_KEYWORD))
+        assertFalse(MmsBlockRouting.shouldCountUnread(MmsBlockRouting.Decision.BLOCKED_NUMBER))
         assertTrue(MmsBlockRouting.shouldNotify(MmsBlockRouting.Decision.DELIVER))
-        assertEquals(
-            "blocked_keyword",
-            MmsBlockRouting.blockedReason(MmsBlockRouting.Decision.BLOCKED_KEYWORD)
-        )
-        assertNull(MmsBlockRouting.blockedReason(MmsBlockRouting.Decision.BLOCKED_NUMBER))
     }
 
     // OTP tap-copy

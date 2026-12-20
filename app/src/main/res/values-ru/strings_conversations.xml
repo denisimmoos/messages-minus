@@ -27,10 +27,6 @@
     <string name="conversations_spam_blocked">Заблокировано</string>
     <string name="conversations_back_to_top">Наверх</string>
     <string name="conversations_spam_blocked_empty">Нет заблокированных переписок</string>
-    <string name="spam_tab_conversations">Переписки</string>
-    <string name="spam_tab_messages">Сообщения</string>
-    <string name="spam_blocked_messages_empty">Нет заблокированных сообщений</string>
-    <string name="spam_message_deleted">Сообщение удалено</string>
     <string name="conversations_messages">Сообщения</string>
     <string name="conversations_me">Я</string>
     <string name="owner_avatar_title">Ваше фото профиля</string>
@@ -49,7 +45,6 @@
     </plurals>
     <string name="spam_conversation_deleted">Заблокированный чат удалён</string>
     <string name="spam_conversations_cleared">Заблокированные чаты очищены</string>
-    <string name="spam_messages_cleared">Заблокированные сообщения очищены</string>
     <string name="convo_marked_read">Отмечено прочитанным</string>
     <string name="convo_marked_unread">Отмечено непрочитанным</string>
     <string name="convo_pinned">Закреплено</string>
@@ -72,7 +67,6 @@
     <string name="inbox_category_personal">Личные</string>
     <string name="inbox_category_transactions">Транзакции</string>
     <string name="inbox_category_otp">OTP</string>
-    <string name="inbox_category_spam">Спам</string>
     <string name="settings_inbox_rules_title">Категории и правила</string>
     <string name="settings_inbox_rules_subtitle">Отправляйте слово или отправителя на вкладку</string>
     <string name="settings_inbox_rules_footer">Правила проверяются раньше догадок приложения. Сохранение или удаление правила сразу же перераспределяет подходящие беседы.</string>
@@ -83,7 +77,4 @@
     <string name="inbox_rules_pattern_hint">Слово или отправитель</string>
     <string name="settings_inbox_categories_title">Показывать категории</string>
     <string name="settings_inbox_categories_subtitle">Вкладки категорий на главном экране</string>
-    <string name="spam_allow_sender">Разрешить отправителя</string>
-    <string name="keywords_allowed_title">Разрешённые отправители</string>
-    <string name="access_open_message">Открыть сообщение</string>
 </resources>

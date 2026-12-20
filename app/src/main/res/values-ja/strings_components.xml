@@ -56,7 +56,6 @@
     <string name="sheet_pin">ピン留め</string>
     <string name="sheet_archive">アーカイブ</string>
     <string name="sheet_delete">削除</string>
-    <string name="sheet_block">ブロック</string>
     <!-- Detail row labels -->
     <string name="detail_phone_number">電話番号</string>
     <string name="detail_messages">メッセージ</string>

@@ -18,5 +18,4 @@
     </plurals>
     <string name="trash_delete_forever_confirm">%s를 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</string>
     <string name="trash_deleted_on">%s에 삭제됨</string>
-    <string name="trash_reason_blocked">키워드</string>
 </resources>

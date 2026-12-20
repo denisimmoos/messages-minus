@@ -18,5 +18,4 @@
     </plurals>
     <string name="trash_delete_forever_confirm">%s を完全に削除しますか？この操作は元に戻せません。</string>
     <string name="trash_deleted_on">%s に削除</string>
-    <string name="trash_reason_blocked">キーワード</string>
 </resources>

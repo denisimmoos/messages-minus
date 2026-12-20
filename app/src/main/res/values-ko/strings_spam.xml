@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_mark">스팸으로 표시</string>
+    <string name="spam_mark_title">%1$s을(를) 스팸으로 표시할까요?</string>
+    <string name="spam_mark_intro">이 번호에서 오는 새 메시지:</string>
+    <string name="spam_mode_delete">도착 시 삭제</string>
+    <string name="spam_mode_delete_hint">저장되지 않으며 알림 없음</string>
+    <string name="spam_mode_keep">차단됨 폴더에 보관</string>
+    <string name="spam_mode_keep_hint">알림 없이 자동으로 비워짐</string>
+    <string name="spam_trash_chat">이 채팅을 휴지통으로 이동</string>
+    <string name="spammers_marked">%1$s에 표시함</string>
+    <string name="spammers_mode_delete">도착 시 삭제</string>
+    <string name="spammers_mode_keep">차단됨에 보관</string>
+    <plurals name="spammers_since">
+        <item quantity="one">이후 %1$d개</item>
+        <item quantity="other">이후 %1$d개</item>
+    </plurals>
+    <string name="spammers_unblocked">차단 해제됨</string>
+</resources>

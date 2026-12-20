@@ -71,7 +71,6 @@ import com.anindra.messages.ui.theme.Motion
 import com.anindra.messages.ui.theme.motionTween
 import com.anindra.messages.R
 import androidx.compose.ui.res.stringResource
-import com.anindra.messages.data.BlockedMessage
 import com.anindra.messages.data.DownloadsStore
 import com.anindra.messages.data.MmsSupport
 import com.anindra.messages.data.TrashedMessage
@@ -304,10 +303,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (pending.isEmpty()) return
         scope.launch(Dispatchers.IO) {
             val rules = repo.categoryRulesBlocking()
-            // A sender with an already-categorised thread is not first-time;
-            // a brand-new sender's first thread is scored for spam filing.
-            val categorisedAddresses = list.filter { it.category.isNotBlank() }
-                .map { it.address }.toSet()
             val assignments = pending.associate { convo ->
                 convo.id to com.anindra.messages.data.InboxCategoryRules.classify(
                     address = convo.address,
@@ -317,9 +312,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     // The name fallback is the address itself, so a name that
                     // differs is a saved contact or a group title.
                     savedContact = convo.name.isNotBlank() && convo.name != convo.address,
-                    rules = rules,
-                    firstTimeSender = convo.address !in categorisedAddresses,
-                    spamScoringEnabled = settings.spamScoringEnabled
+                    rules = rules
                 ).key
             }
             repo.setConversationCategories(assignments)
@@ -413,23 +406,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         get() = _a11yState.value.largeTouchTargets
         set(value) { settings.a11yLargeTouch = value; refreshA11y() }
 
-    fun addBlockedKeyword(keyword: String) {
-        val kw = keyword.trim()
-        if (kw.isEmpty()) return
-        settings.blockedKeywords = settings.blockedKeywords + kw
-    }
-
-    fun removeBlockedKeyword(keyword: String) {
-        settings.blockedKeywords = settings.blockedKeywords - keyword
-    }
-
-    fun allowKeywordSender(address: String) {
-        settings.allowKeywordSender(address)
-    }
-
-    fun removeKeywordSender(address: String) {
-        settings.removeKeywordSender(address)
-    }
 
     fun messages(conversationId: Long, limit: Int = Int.MAX_VALUE, offset: Int = 0): Flow<List<Message>> =
         repo.messages(conversationId, limit, offset)
@@ -512,34 +488,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun emptyMessageTrash() = scope.launch { repo.emptyMessageTrashSuspend() }
 
-    fun blockedMessages(): Flow<List<BlockedMessage>> = repo.blockedMessages()
-
-    fun deleteBlockedMessage(messageId: Long) {
-        scope.launch(Dispatchers.IO) { repo.deleteBlockedMessage(messageId) }
-    }
-
-    fun restoreBlockedMessage(
-        conversationId: Long,
-        body: String,
-        timestamp: Long,
-        blockedReason: String
-    ) = scope.launch(Dispatchers.IO) {
-        repo.restoreBlockedMessage(conversationId, body, timestamp, blockedReason)
-    }
-
     fun deleteBlockedConversation(conversationId: Long, address: String) =
         scope.launch(Dispatchers.IO) { repo.deleteBlockedConversation(conversationId, address) }
-
-    fun deleteAllBlockedMessages() = scope.launch(Dispatchers.IO) { repo.deleteAllBlockedMessages() }
-
-    fun returnBlockedMessageToChat(messageId: Long) =
-        scope.launch(Dispatchers.IO) { repo.returnBlockedMessageToChat(messageId) }
-
-    fun restoreBlockedMessageAndAllowSender(messageId: Long, address: String) =
-        scope.launch(Dispatchers.IO) {
-            settings.allowKeywordSender(address)
-            repo.returnBlockedMessageToChat(messageId)
-        }
 
     fun unblockAllNumbers() = scope.launch(Dispatchers.IO) { repo.unblockAllNumbers() }
 
@@ -1265,6 +1215,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         scope.launch(Dispatchers.IO) { repo.blockNumber(number) }
     }
 
+    /** Mark as spam from the long-press sheet; see [com.anindra.messages.data.SpamMode]. */
+    fun markAsSpam(number: String, mode: com.anindra.messages.data.SpamMode, trashChat: Boolean) {
+        scope.launch(Dispatchers.IO) { repo.markAsSpam(number, mode, trashChat) }
+    }
+
+    /** Undo for an unblock in Settings › Spammers: puts the entry back as it was. */
+    fun restoreSpamMarker(entry: com.anindra.messages.data.BlockedNumber) {
+        scope.launch(Dispatchers.IO) { repo.restoreSpamMarker(entry) }
+    }
+
     suspend fun senderCleanupRule(conversationId: Long): com.anindra.messages.data.SenderCleanupRule =
         kotlinx.coroutines.withContext(Dispatchers.IO) { repo.senderCleanupRule(conversationId) }
 
@@ -1960,7 +1920,6 @@ open class MainActivity : FragmentActivity() {
                 val trashConversationList = rememberLazyListState()
                 val trashMessageList = rememberLazyListState()
                 val spamConversationList = rememberLazyListState()
-                val spamMessageList = rememberLazyListState()
 
                 // Entering Settings from the list starts at the top; returning from
                 // a sub-screen keeps the position, so #265 stays fixed.
@@ -2449,8 +2408,7 @@ onOpenAccessibility = { navRoute = "accessibility" },
                                         vm = vm,
                                         onBack = { navRoute = "settings" },
                                         onOpenConversation = { navRoute = "chat"; chatId = it; chatSearchQuery = null },
-                                        conversationListState = spamConversationList,
-                                        messageListState = spamMessageList
+                                        conversationListState = spamConversationList
                                     )
                                     "details" -> ContactDetailsScreen(
                                         vm = vm,

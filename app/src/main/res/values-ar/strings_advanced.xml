@@ -20,21 +20,6 @@
     <string name="font_dm_sans">DM Sans</string>
     <string name="font_figtree">Figtree</string>
     <string name="font_system">خط النظام الافتراضي</string>
-    <string name="keywords_title">الكلمات المحظورة</string>
-    <string name="keywords_hint">يتم نقل الرسائل التي تحتوي على أي من هذه الكلمات إلى سلة المحذوفات: لا تظهر في صندوق الوارد ولا يصدر صوت تنبيه.</string>
-    <string name="keywords_add_hint">إضافة كلمة</string>
-    <string name="keywords_add">إضافة</string>
-    <string name="keywords_empty">لا توجد كلمات محظورة بعد.</string>
-    <string name="keywords_remove">إزالة الكلمة</string>
-    <string name="keywords_subtitle_none">لا شيء</string>
-    <plurals name="keywords_subtitle_count">
-        <item quantity="zero">%1$d محظورة</item>
-        <item quantity="one">%1$d محظورة</item>
-        <item quantity="two">%1$d محظورتان</item>
-        <item quantity="few">%1$d محظورة</item>
-        <item quantity="many">%1$d محظورة</item>
-        <item quantity="other">%1$d محظورة</item>
-    </plurals>
     <string name="diagnostics_title">التشخيص</string>
     <string name="diagnostics_subtitle">تشخيص الجهاز والتطبيق لاستكشاف الأخطاء وإصلاحها</string>
     <string name="diagnostics_copy">نسخ</string>

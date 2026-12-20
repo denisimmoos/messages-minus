@@ -26,10 +26,6 @@
     <string name="conversations_spam_blocked">Bloquées</string>
     <string name="conversations_back_to_top">Retour en haut de la page</string>
     <string name="conversations_spam_blocked_empty">Aucune conversation bloquée</string>
-    <string name="spam_tab_conversations">Conversations</string>
-    <string name="spam_tab_messages">Messages</string>
-    <string name="spam_blocked_messages_empty">Aucun message bloqué</string>
-    <string name="spam_message_deleted">Message supprimé</string>
     <string name="conversations_messages">Messages</string>
     <string name="conversations_me">Moi</string>
     <string name="owner_avatar_title">Votre photo de profil</string>
@@ -45,7 +41,6 @@
     </plurals>
     <string name="spam_conversation_deleted">Conversation bloquée supprimée</string>
     <string name="spam_conversations_cleared">Conversations bloquées vidées</string>
-    <string name="spam_messages_cleared">Messages bloqués vidés</string>
     <string name="convo_marked_read">Marqué comme lu</string>
     <string name="convo_marked_unread">Marqué comme non lu</string>
     <string name="convo_pinned">Épinglé</string>
@@ -68,7 +63,6 @@
     <string name="inbox_category_personal">Personnel</string>
     <string name="inbox_category_transactions">Transactions</string>
     <string name="inbox_category_otp">OTP</string>
-    <string name="inbox_category_spam">Spam</string>
     <string name="settings_inbox_rules_title">Catégories et règles</string>
     <string name="settings_inbox_rules_subtitle">Envoyer un mot ou un expéditeur vers un onglet</string>
     <string name="settings_inbox_rules_footer">Les règles s\'exécutent avant le tri automatique. L\'enregistrement ou la suppression d\'une règle refile les chats qu\'elle correspond immédiatement.</string>
@@ -79,7 +73,4 @@
     <string name="inbox_rules_pattern_hint">Mot ou expéditeur</string>
     <string name="settings_inbox_categories_title">Afficher les catégories</string>
     <string name="settings_inbox_categories_subtitle">Onglets des catégories sur l\'écran principal</string>
-    <string name="spam_allow_sender">Autoriser l\'expéditeur</string>
-    <string name="keywords_allowed_title">Expéditeurs autorisés</string>
-    <string name="access_open_message">Ouvrir le message</string>
 </resources>

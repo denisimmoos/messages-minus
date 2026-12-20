@@ -103,10 +103,10 @@
     <string name="swipe_left_title">اسحب لليسار</string>
     <string name="swipe_right_title">اسحب لليمين</string>
     <string name="settings_advanced_subtitle">خيارات أخرى</string>
-    <string name="settings_blocking_title">حظر الأرقام</string>
+    <string name="settings_blocking_title">المرسلون المزعجون</string>
     <string name="settings_blocking_subtitle">حظر الأرقام من مراسلتك</string>
-    <string name="settings_blocked_numbers_title">الأرقام المحظورة</string>
-    <string name="settings_blocked_numbers_none">لا شيء</string>
+    <string name="settings_blocked_numbers_title">المرسلون المزعجون</string>
+    <string name="settings_blocked_numbers_none">لا توجد أرقام عليها علامة مزعج</string>
     <plurals name="settings_blocked_numbers_count">
         <item quantity="zero">%1$d محظورة</item>
         <item quantity="one">%1$d محظورة</item>
@@ -137,8 +137,6 @@
     </plurals>
     <string name="settings_retention_trash">المحادثات المحذوفة</string>
     <string name="settings_retention_trash_desc">المحادثات التي نقلتها إلى سلة المحذوفات</string>
-    <string name="settings_retention_keyword">الرسائل المحظورة</string>
-    <string name="settings_retention_keyword_desc">الرسائل التي استُبعدت بسبب كلمة محظورة</string>
     <string name="settings_retention_blocked">المرسلون المحظورون</string>
     <string name="settings_retention_blocked_desc">المحادثات القادمة من أرقام حظرتها</string>
     <string name="settings_retention_after">الحذف بعد</string>

@@ -20,17 +20,6 @@
     <string name="font_dm_sans">DM Sans</string>
     <string name="font_figtree">Figtree</string>
     <string name="font_system">시스템 기본값</string>
-    <string name="keywords_title">차단된 키워드</string>
-    <string name="keywords_hint">다음 단어 중 하나가 포함된 메시지는 휴지통으로 이동합니다. 받은편지함에 표시되지 않고 알림 소리도 나지 않습니다.</string>
-    <string name="keywords_add_hint">키워드 추가</string>
-    <string name="keywords_add">추가</string>
-    <string name="keywords_empty">차단된 키워드가 아직 없습니다.</string>
-    <string name="keywords_remove">키워드 제거</string>
-    <string name="keywords_subtitle_none">없음</string>
-    <plurals name="keywords_subtitle_count">
-        <item quantity="one">%1$d개 차단됨</item>
-        <item quantity="other">%1$d개 차단됨</item>
-    </plurals>
     <string name="diagnostics_title">진단</string>
     <string name="diagnostics_subtitle">문제 해결을 위한 기기 및 앱 진단</string>
     <string name="diagnostics_copy">복사</string>

@@ -27,10 +27,6 @@
     <string name="conversations_spam_blocked">مسدود</string>
     <string name="conversations_back_to_top">بازگشت به بالا</string>
     <string name="conversations_spam_blocked_empty">هیچ گفتگوی مسدودی نیست</string>
-    <string name="spam_tab_conversations">گفتگوها</string>
-    <string name="spam_tab_messages">پیام‌ها</string>
-    <string name="spam_blocked_messages_empty">هیچ پیام مسدودی نیست</string>
-    <string name="spam_message_deleted">پیام حذف شد</string>
     <string name="conversations_messages">پیام‌ها</string>
     <string name="conversations_me">من</string>
     <string name="owner_avatar_title">عکس نمایه شما</string>
@@ -47,7 +43,6 @@
     </plurals>
     <string name="spam_conversation_deleted">گفتگوی مسدود حذف شد</string>
     <string name="spam_conversations_cleared">گفتگوهای مسدود پاک شدند</string>
-    <string name="spam_messages_cleared">پیام‌های مسدود پاک شدند</string>
     <string name="convo_marked_read">به‌عنوان خوانده‌شده علامت خورد</string>
     <string name="convo_marked_unread">به‌عنوان خوانده‌نشده علامت خورد</string>
     <string name="convo_pinned">سنجاق شد</string>
@@ -70,7 +65,6 @@
     <string name="inbox_category_personal">شخصی</string>
     <string name="inbox_category_transactions">تراکنش‌ها</string>
     <string name="inbox_category_otp">کد ورود</string>
-    <string name="inbox_category_spam">هرزنامه</string>
     <string name="settings_inbox_rules_title">دسته‌بندی‌ها و قواعد</string>
     <string name="settings_inbox_rules_subtitle">یک واژه یا فرستنده را به یک تب بفرست</string>
     <string name="settings_inbox_rules_footer">قواعد پیش از حدس‌های برنامه بررسی می‌شوند. ذخیره یا حذف یک قاعده، گفتگوهای مطابق را فوراً دوباره دسته میکند.</string>
@@ -81,7 +75,4 @@
     <string name="inbox_rules_pattern_hint">واژه یا فرستنده</string>
     <string name="settings_inbox_categories_title">نمایش دسته‌ها</string>
     <string name="settings_inbox_categories_subtitle">زبانه‌های دسته در صفحه اصلی</string>
-    <string name="spam_allow_sender">اجازه دادن به فرستنده</string>
-    <string name="keywords_allowed_title">فرستنده‌های مجاز</string>
-    <string name="access_open_message">باز کردن پیام</string>
 </resources>

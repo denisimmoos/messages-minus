@@ -1,6 +1,5 @@
 package com.anindra.messages.ui.previews
 
-import com.anindra.messages.data.BlockedMessage
 import com.anindra.messages.data.Conversation
 import com.anindra.messages.data.Message
 import com.anindra.messages.data.ScheduledMessage
@@ -93,20 +92,6 @@ internal fun sampleScheduled(
     subId = subId
 )
 
-internal fun sampleBlockedMessage(
-    id: Long,
-    name: String,
-    body: String,
-    reason: String = "Blocked keyword"
-) = BlockedMessage(
-    id = id,
-    conversationId = 1L,
-    address = "+1555123000$id",
-    name = name,
-    body = body,
-    timestamp = SAMPLE_TS,
-    blockedReason = reason
-)
 
 internal fun sampleTrashedMessage(
     id: Long,

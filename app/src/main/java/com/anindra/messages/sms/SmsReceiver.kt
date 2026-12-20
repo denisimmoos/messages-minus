@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
 import android.util.Log
-import com.anindra.messages.data.KeywordFilter
+import com.anindra.messages.data.SpamArrival
 import com.anindra.messages.data.MessageBody
 import com.anindra.messages.data.ReactionFallback
 import com.anindra.messages.data.Repository
@@ -104,21 +104,12 @@ class SmsReceiver : BroadcastReceiver() {
             val address = group.first().first
             val body = MessageBody.inbound(group.joinToString("") { it.second })
 
-            // Blocked sender: keep the message in the "Spam & blocked" folder
-            // (no notification, no sound) instead of dropping it.
-            if (repo.isAddressBlocked(address)) {
-                repo.receiveSpamMessage(address, body, subId = subId)
-                continue
-            }
-
-            // Blocked keyword: store it soft-deleted for Spam & blocked and skip
-            // the notification/sound. It does not go to Trash.
-            if (KeywordFilter.route(
-                    body, repo.settings.blockedKeywords, repo.settings.isKeywordSenderAllowed(address)
-                ) == KeywordFilter.Route.TRASH
-            ) {
-                repo.receiveBlockedMessage(address, body, subId = subId)
-                continue
+            // A sender marked as spam: either dropped outright, or kept in the
+            // Blocked folder with no notification and no sound.
+            when (SpamArrival.route(isMe = false, mode = repo.spamModeFor(address))) {
+                SpamArrival.Route.DROP -> { repo.dropSpamArrival(address); continue }
+                SpamArrival.Route.KEEP_BLOCKED -> { repo.receiveSpamMessage(address, body, subId = subId); continue }
+                SpamArrival.Route.DELIVER -> Unit
             }
 
             // A reaction sent by another of our devices arrives as text (#188):

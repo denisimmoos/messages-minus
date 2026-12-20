@@ -20,17 +20,6 @@
     <string name="font_dm_sans">DM Sans</string>
     <string name="font_figtree">Figtree</string>
     <string name="font_system">系統預設</string>
-    <string name="keywords_title">已封鎖的關鍵字</string>
-    <string name="keywords_hint">包含其中任一關鍵字的訊息會移到垃圾桶：不會顯示在收件匣中，也不會播放通知音效。</string>
-    <string name="keywords_add_hint">新增關鍵字</string>
-    <string name="keywords_add">新增</string>
-    <string name="keywords_empty">尚未封鎖任何關鍵字。</string>
-    <string name="keywords_remove">移除關鍵字</string>
-    <string name="keywords_subtitle_none">無</string>
-    <plurals name="keywords_subtitle_count">
-        <item quantity="one">已封鎖 %1$d 個</item>
-        <item quantity="other">已封鎖 %1$d 個</item>
-    </plurals>
     <string name="diagnostics_title">診斷</string>
     <string name="diagnostics_subtitle">用於疑難排解的裝置與應用程式診斷資訊</string>
     <string name="diagnostics_copy">複製</string>

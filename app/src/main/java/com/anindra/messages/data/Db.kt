@@ -86,7 +86,9 @@ class Db(context: Context) :
             """CREATE TABLE blocked_numbers(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 number TEXT NOT NULL UNIQUE,
-                timestamp INTEGER NOT NULL)"""
+                timestamp INTEGER NOT NULL,
+                mode TEXT NOT NULL DEFAULT 'keep',
+                arrivals INTEGER NOT NULL DEFAULT 0)"""
         )
         db.execSQL(
             """CREATE TABLE scheduled_messages(
@@ -383,6 +385,26 @@ class Db(context: Context) :
             db.execSQL("ALTER TABLE conversations ADD COLUMN category TEXT NOT NULL DEFAULT ''")
         }
         if (oldVersion < 36) createSenderCleanup(db)
+        if (oldVersion < 37) migrateToMarkAsSpam(db)
+    }
+
+    /**
+     * v37: the automatic Spam tab and keyword blocking are gone, replaced by
+     * Mark as spam. Numbers blocked before keep their messages ("keep"), the
+     * Spam tab's filing is cleared so those threads are classified again, and
+     * messages a keyword caught are deleted along with the feature.
+     */
+    private fun migrateToMarkAsSpam(db: SQLiteDatabase) {
+        if (!hasColumn(db, "blocked_numbers", "mode")) {
+            db.execSQL("ALTER TABLE blocked_numbers ADD COLUMN mode TEXT NOT NULL DEFAULT 'keep'")
+        }
+        if (!hasColumn(db, "blocked_numbers", "arrivals")) {
+            db.execSQL("ALTER TABLE blocked_numbers ADD COLUMN arrivals INTEGER NOT NULL DEFAULT 0")
+        }
+        db.execSQL("UPDATE conversations SET category='' WHERE category='spam'")
+        db.execSQL("DELETE FROM category_rules WHERE category='spam'")
+        db.execSQL("DELETE FROM messages WHERE blocked_reason!=''")
+        db.execSQL("UPDATE conversations SET deleted_reason='manual' WHERE deleted_reason='blocked_keyword'")
     }
 
     /**

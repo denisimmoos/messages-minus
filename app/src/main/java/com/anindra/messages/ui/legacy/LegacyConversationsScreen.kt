@@ -253,6 +253,7 @@ fun ConversationsScreen(
         sheetCleanupRule = if (sheetConvoId > 0) vm.senderCleanupRule(sheetConvoId) else null
     }
     var cleanupDialogConvo by remember { mutableStateOf<Conversation?>(null) }
+    var spamDialogConvo by remember { mutableStateOf<Conversation?>(null) }
     // Recompute row-level settings whenever any setting changes (SettingsStore is a
     // singleton, so keying on the object would freeze these at first composition).
     val settingsRevision by vm.settings.revision.collectAsStateWithLifecycle()
@@ -701,13 +702,24 @@ fun ConversationsScreen(
                         sheetConvoId = -1L; moveToTrash(sheetConvo)
                     }
                     if (rowSettings.blockingEnabled) {
-                        SheetActionRow(Icons.Rounded.Block, stringResource(R.string.sheet_block), MaterialTheme.colorScheme.error) {
-                            sheetConvoId = -1L; vm.blockNumber(sheetConvo.address)
+                        SheetActionRow(Icons.Rounded.Block, stringResource(R.string.spam_mark), MaterialTheme.colorScheme.error) {
+                            spamDialogConvo = sheetConvo; sheetConvoId = -1L
                         }
                     }
                 }
             }
         }
+    }
+
+    spamDialogConvo?.let { convo ->
+        com.anindra.messages.ui.MarkAsSpamDialog(
+            senderName = if (convo.name == convo.address) BidiText.ltr(convo.display) else convo.name,
+            onConfirm = { mode, trashChat ->
+                vm.markAsSpam(convo.address, mode, trashChat)
+                spamDialogConvo = null
+            },
+            onDismiss = { spamDialogConvo = null }
+        )
     }
 
     cleanupDialogConvo?.let { convo ->

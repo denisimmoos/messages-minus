@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_mark">Als Spam markieren</string>
+    <string name="spam_mark_title">%1$s als Spam markieren?</string>
+    <string name="spam_mark_intro">Neue Nachrichten von dieser Nummer:</string>
+    <string name="spam_mode_delete">Beim Eintreffen löschen</string>
+    <string name="spam_mode_delete_hint">Nie gespeichert, keine Benachrichtigung</string>
+    <string name="spam_mode_keep">Im Ordner „Blockiert“ behalten</string>
+    <string name="spam_mode_keep_hint">Lautlos, wird automatisch geleert</string>
+    <string name="spam_trash_chat">Diesen Chat in den Papierkorb verschieben</string>
+    <string name="spammers_marked">Markiert am %1$s</string>
+    <string name="spammers_mode_delete">beim Eintreffen gelöscht</string>
+    <string name="spammers_mode_keep">in „Blockiert“ behalten</string>
+    <plurals name="spammers_since">
+        <item quantity="one">%1$d seitdem</item>
+        <item quantity="other">%1$d seitdem</item>
+    </plurals>
+    <string name="spammers_unblocked">Blockierung aufgehoben</string>
+</resources>

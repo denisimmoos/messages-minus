@@ -20,7 +20,6 @@ import com.anindra.messages.ui.EmptyTrash
 import com.anindra.messages.ui.GroupedRowList
 import com.anindra.messages.ui.ImageBubble
 import com.anindra.messages.ui.MmsSupportScreen
-import com.anindra.messages.ui.MessagesTab
 import com.anindra.messages.ui.ProvideShimmer
 import com.anindra.messages.ui.RowPosition
 import com.anindra.messages.ui.SettingsFooter
@@ -180,24 +179,6 @@ private fun SpamConversationsTabPreview() {
             onOpenConversation = {},
             onUnblock = {},
             onDelete = {}
-        )
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Spam: messages tab", showBackground = true, widthDp = 380, heightDp = 560)
-@Composable
-private fun SpamMessagesTabPreview() {
-    Stage {
-        MessagesTab(
-            messages = listOf(
-                sampleBlockedMessage(1, "WINNER", "Claim your prize now"),
-                sampleBlockedMessage(2, "Offers", "Today only", reason = "Blocked number")
-            ),
-            listState = androidx.compose.foundation.lazy.rememberLazyListState(),
-            onOpenMessage = {},
-            onDelete = {},
-            onRestore = {}
         )
     }
 }

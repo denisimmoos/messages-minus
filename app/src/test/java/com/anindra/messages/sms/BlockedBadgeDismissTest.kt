@@ -25,8 +25,11 @@ class BlockedBadgeDismissTest {
 
     @Test
     fun blockNumberCancelsTheSendersNotifications() {
-        val body = Regex("""fun blockNumber\(number: String\) \{[\s\S]*?\n    \}""")
-            .find(repository)?.value ?: error("blockNumber not found")
+        // Block and Mark as spam both write the marker through restoreSpamMarker.
+        assertTrue(repository.contains("fun blockNumber(number: String) = markAsSpam(number, SpamMode.KEEP)"))
+        assertTrue(Regex("""fun markAsSpam\([\s\S]*?restoreSpamMarker\(""").containsMatchIn(repository))
+        val body = Regex("""fun restoreSpamMarker\(entry: BlockedNumber\) \{[\s\S]*?\n    \}""")
+            .find(repository)?.value ?: error("restoreSpamMarker not found")
         assertTrue(
             "blockNumber must cancel the sender's live notifications - the badge " +
                 "sums them and a blocked thread never posts a replacement",

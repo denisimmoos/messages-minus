@@ -27,10 +27,6 @@
     <string name="conversations_spam_blocked">ब्लॉक किया गया</string>
     <string name="conversations_back_to_top">ऊपर जाएँ</string>
     <string name="conversations_spam_blocked_empty">कोई ब्लॉक किया गया संवाद नहीं</string>
-    <string name="spam_tab_conversations">संवाद</string>
-    <string name="spam_tab_messages">संदेश</string>
-    <string name="spam_blocked_messages_empty">कोई ब्लॉक किया गया संदेश नहीं</string>
-    <string name="spam_message_deleted">संदेश हटाया गया</string>
     <string name="conversations_messages">संदेश</string>
     <string name="conversations_me">मैं</string>
     <string name="owner_avatar_title">आपकी प्रोफ़ाइल फ़ोटो</string>
@@ -47,7 +43,6 @@
     </plurals>
     <string name="spam_conversation_deleted">अवरुद्ध बातचीत हटाई गई</string>
     <string name="spam_conversations_cleared">अवरुद्ध बातचीतें खाली की गईं</string>
-    <string name="spam_messages_cleared">अवरुद्ध संदेश खाली किए गए</string>
     <string name="convo_marked_read">पढ़ा चिह्नित किया</string>
     <string name="convo_marked_unread">अपठा चिह्नित किया</string>
     <string name="convo_pinned">पिन किया गया</string>
@@ -70,7 +65,6 @@
     <string name="inbox_category_personal">व्यक्तिगत</string>
     <string name="inbox_category_transactions">लेन-देन</string>
     <string name="inbox_category_otp">OTP</string>
-    <string name="inbox_category_spam">स्पैम</string>
     <string name="settings_inbox_rules_title">श्रेणियाँ और नियम</string>
     <string name="settings_inbox_rules_subtitle">किसी शब्द या प्रेषक को टैब में भेजें</string>
     <string name="settings_inbox_rules_footer">नियम ऐप के अपने अनुमानों से पहले जाँचे जाते हैं। नियम सहेजने या हटाने से मेल खाने वाली बातचीत तुरंत दुबारा व्यवस्थित हो जाती है।</string>
@@ -81,7 +75,4 @@
     <string name="inbox_rules_pattern_hint">शब्द या प्रेषक</string>
     <string name="settings_inbox_categories_title">श्रेणियाँ दिखाएँ</string>
     <string name="settings_inbox_categories_subtitle">मुख्य स्क्रीन पर श्रेणी टैब</string>
-    <string name="spam_allow_sender">प्रेषक को अनुमति दें</string>
-    <string name="keywords_allowed_title">अनुमत प्रेषक</string>
-    <string name="access_open_message">संदेश खोलें</string>
 </resources>

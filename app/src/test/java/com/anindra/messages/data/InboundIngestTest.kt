@@ -1,5 +1,6 @@
 package com.anindra.messages.data
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -12,12 +13,14 @@ class InboundIngestTest {
     }
 
     @Test
-    fun aKeywordBlockedMessageMayUseTheTrashedThread() {
-        assertTrue(InboundIngest.mayReuseTrashedConversation(InboundKind.BLOCKED_KEYWORD))
+    fun aBlockedNumberMayUseTheTrashedThread() {
+        assertTrue(InboundIngest.mayReuseTrashedConversation(InboundKind.BLOCKED_NUMBER))
     }
 
     @Test
-    fun aBlockedNumberMayUseTheTrashedThread() {
-        assertTrue(InboundIngest.mayReuseTrashedConversation(InboundKind.BLOCKED_NUMBER))
+    fun aMarkedSenderIsBlockedAndOurOwnMessagesNeverAre() {
+        assertEquals(InboundKind.BLOCKED_NUMBER, InboundIngest.classify(addressBlocked = true))
+        assertEquals(InboundKind.NORMAL, InboundIngest.classify(addressBlocked = true, isMe = true))
+        assertEquals(InboundKind.NORMAL, InboundIngest.classify(addressBlocked = false))
     }
 }
