@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">डिफ़ॉल्ट SMS एप के रूप में सेट करें?</string>
-    <string name="default_sms_message">संदेश भेजने और प्राप्त करने के लिए, Messages को आपके डिफ़ॉल्ट SMS एप होने की आवश्यकता है।</string>
+    <string name="default_sms_message">Messages⁻ आपका डिफ़ॉल्ट SMS एप नहीं है, इसलिए नए संदेश किसी दूसरे एप में जाते हैं। यहाँ संदेश भेजने और पाने के लिए इसे डिफ़ॉल्ट बनाएँ।</string>
     <string name="default_sms_set">डिफ़ॉल्ट सेट करें</string>
 
     <!-- Notifications -->

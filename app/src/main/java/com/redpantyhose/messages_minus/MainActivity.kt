@@ -1468,6 +1468,8 @@ open class MainActivity : FragmentActivity() {
         ) == true
 
     private var lastResumeTime = 0L
+    /** The ask to become the default SMS app, raised from [onResume]. */
+    private var showDefaultSmsDialog by androidx.compose.runtime.mutableStateOf(false)
 
     @androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -1694,8 +1696,6 @@ open class MainActivity : FragmentActivity() {
                 // Where the add-people picker returns to. Opened from a chat it
                 // goes back to the chat; from contact details, to the details.
                 var addPeopleReturn by remember { mutableStateOf("details") }
-                var showDefaultSmsDialog by remember { mutableStateOf(false) }
-                var defaultSmsChecked by remember { mutableStateOf(false) }
                 // Hoisted above the AnimatedContent so every settings screen keeps
                 // its scroll position when navigating into a nested screen and
                 // back; inline remember* state would be rebuilt at 0 on re-entry.
@@ -1736,21 +1736,6 @@ open class MainActivity : FragmentActivity() {
                     }
                 }
 
-                androidx.compose.runtime.LaunchedEffect(Unit) {
-                    if (navRoute != "settings") {
-                        kotlinx.coroutines.delay(1500)
-                        val roleManager = getSystemService(RoleManager::class.java)
-                        val isDefaultSms = roleManager.isRoleHeld(RoleManager.ROLE_SMS) ||
-                            Telephony.Sms.getDefaultSmsPackage(this@MainActivity) == packageName
-                        // Once per install: re-prompting on every cold launch
-                        // trains users to dismiss the role request outright.
-                        if (!isDefaultSms && !vm.settings.defaultSmsPromptSeen) {
-                            vm.settings.defaultSmsPromptSeen = true
-                            showDefaultSmsDialog = true
-                        }
-                    }
-                    defaultSmsChecked = true
-                }
 
                 androidx.compose.runtime.LaunchedEffect(pendingOpenAddress) {
                     val addr = pendingOpenAddress ?: return@LaunchedEffect
@@ -2322,6 +2307,14 @@ onOpenAccessibility = { navRoute = "accessibility" },
             com.redpantyhose.messages_minus.sms.NotificationHelper.reconcileAsync(this)
         }
         val now = System.currentTimeMillis()
+        // Checked on every return to the app: once another app holds the SMS
+        // role, incoming messages stop arriving here while sending still works.
+        if (com.redpantyhose.messages_minus.sms.DefaultSmsCheck.shouldAsk(smsRoleHeld(), defaultSmsAskedAt, now)) {
+            defaultSmsAskedAt = now
+            showDefaultSmsDialog = true
+        } else if (smsRoleHeld()) {
+            showDefaultSmsDialog = false
+        }
         if (now - lastResumeTime > 5 * 60_000L) {
             repo.syncFromSystem()
             repo.refreshContactNames()
@@ -2439,6 +2432,9 @@ onOpenAccessibility = { navRoute = "accessibility" },
     private companion object {
         /** A row id no real message uses, so the probe never touches one. */
         const val MMS_RECHECK_PROBE_ROW = 2_147_483_000L
+        /** When the default-SMS ask last appeared; per process, so turning
+         *  the phone does not ask again. */
+        var defaultSmsAskedAt = 0L
     }
 
     /** Debug builds only: `--ez mms_download_probe true --ei mms_download_probe_row <pdu id>

@@ -80,7 +80,6 @@ class SettingsStore(context: Context) {
         const val KEY_SUGGESTED_REPLIES = "suggested_replies_enabled"
         const val KEY_SHOW_SIM_INDICATOR = "show_sim_indicator"
         const val KEY_EMOJI_BUTTON = "emoji_button_enabled"
-        const val KEY_DEFAULT_SMS_PROMPT_SEEN = "default_sms_prompt_seen"
         const val KEY_EMOJI_RECENTS = "emoji_recents"
         const val KEY_MMS_ENABLED = "mms_enabled"
         const val KEY_PERMANENT_DELETE = "permanent_delete_enabled"
@@ -94,7 +93,8 @@ class SettingsStore(context: Context) {
         val RETIRED_KEYS = setOf(
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
             "retention_keyword_messages", "use_new_ui", "archiving_enabled",
-            "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system"
+            "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system",
+            "default_sms_prompt_seen"
         )
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
@@ -416,14 +416,6 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_EMOJI_BUTTON, DEFAULTS_EMOJI_BUTTON)
         set(v) { prefs.edit().putBoolean(KEY_EMOJI_BUTTON, v).apply(); _revision.value++ }
 
-    /**
-     * Whether the "make this the default SMS app" prompt has been shown.
-     * One-shot like the other seen-flags: the prompt still appears until the
-     * app holds the role, but only once, instead of on every launch.
-     */
-    var defaultSmsPromptSeen: Boolean
-        get() = prefs.getBoolean(KEY_DEFAULT_SMS_PROMPT_SEEN, false)
-        set(v) { prefs.edit().putBoolean(KEY_DEFAULT_SMS_PROMPT_SEEN, v).apply() }
 
     /** Recently used emoji, most recent first; encoded by [EmojiRecents]. */
     var emojiRecents: List<String>

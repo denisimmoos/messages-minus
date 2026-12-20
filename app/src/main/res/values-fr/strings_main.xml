@@ -14,7 +14,7 @@
     <string name="lock_turn_on">Configurer le verrouillage d\'écran</string>
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Définir comme application SMS par défaut ?</string>
-    <string name="default_sms_message">Pour envoyer et recevoir des messages, Messages doit être votre application SMS par défaut.</string>
+    <string name="default_sms_message">Messages⁻ n\'est pas votre application SMS par défaut : les nouveaux messages arrivent dans une autre application. Définissez-la par défaut pour envoyer et recevoir vos messages ici.</string>
     <string name="default_sms_set">Définir par défaut</string>
     <!-- Notifications -->
     <string name="notifications_disabled">Notifications désactivées — vous ne serez pas alerté des nouveaux messages</string>

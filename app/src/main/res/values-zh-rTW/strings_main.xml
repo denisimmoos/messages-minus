@@ -14,7 +14,7 @@
     <string name="lock_turn_on">設定螢幕鎖定</string>
 
     <string name="default_sms_title">設為預設訊息應用程式？</string>
-    <string name="default_sms_message">若要傳送和接收訊息，「訊息」需要設為您預設的 SMS 應用程式。</string>
+    <string name="default_sms_message">Messages⁻ 不是您的預設簡訊應用程式，新訊息會進入其他應用程式。將其設為預設即可在這裡收發訊息。</string>
     <string name="default_sms_set">設為預設</string>
 
     <string name="notifications_disabled">已停用通知 — 您將不會收到新訊息通知</string>

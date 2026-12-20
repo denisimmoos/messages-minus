@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Ustawić jako domyślną aplikację SMS?</string>
-    <string name="default_sms_message">Aby wysyłać i odbierać wiadomości, aplikacja Wiadomości musi być Twoją domyślną aplikacją SMS.</string>
+    <string name="default_sms_message">Messages⁻ nie jest Twoją domyślną aplikacją SMS, więc nowe wiadomości trafiają do innej aplikacji. Ustaw ją jako domyślną, aby wysyłać i odbierać wiadomości tutaj.</string>
     <string name="default_sms_set">Ustaw jako domyślną</string>
 
     <!-- Notifications -->

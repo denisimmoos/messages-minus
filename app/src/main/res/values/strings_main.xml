@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Set as default SMS app?</string>
-    <string name="default_sms_message">To send and receive messages, Messages needs to be your default SMS app.</string>
+    <string name="default_sms_message">Messages⁻ isn\'t your default SMS app, so new messages go to another app. Make it the default to send and receive messages here.</string>
     <string name="default_sms_set">Set default</string>
 
     <!-- Notifications -->

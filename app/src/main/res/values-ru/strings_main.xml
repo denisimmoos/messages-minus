@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Сделать приложением SMS по умолчанию?</string>
-    <string name="default_sms_message">Для отправки и получения сообщений Messages должен быть вашим основным приложением для SMS.</string>
+    <string name="default_sms_message">Messages⁻ не является приложением для SMS по умолчанию, поэтому новые сообщения попадают в другое приложение. Сделайте его основным, чтобы отправлять и получать сообщения здесь.</string>
     <string name="default_sms_set">Сделать основным</string>
 
     <!-- Notifications -->

@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">تعيين كتطبيق رسائل SMS الافتراضي؟</string>
-    <string name="default_sms_message">لإرسال الرسائل واستلامها، يجب أن يكون الرسائل هو تطبيق SMS الافتراضي لديك.</string>
+    <string name="default_sms_message">Messages⁻ ليس تطبيق الرسائل الافتراضي، لذا تصل الرسائل الجديدة إلى تطبيق آخر. اجعله الافتراضي لإرسال الرسائل واستلامها هنا.</string>
     <string name="default_sms_set">تعيين الافتراضي</string>
 
     <!-- Notifications -->

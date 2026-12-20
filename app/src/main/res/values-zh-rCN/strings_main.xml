@@ -14,7 +14,7 @@
     <string name="lock_turn_on">设置屏幕锁定</string>
 
     <string name="default_sms_title">设为默认消息应用？</string>
-    <string name="default_sms_message">要发送和接收消息，消息需要设为您的默认 SMS 应用。</string>
+    <string name="default_sms_message">Messages⁻ 不是您的默认短信应用，新消息会进入其他应用。将其设为默认即可在这里收发消息。</string>
     <string name="default_sms_set">设为默认</string>
 
     <string name="notifications_disabled">已禁用通知 — 您将不会收到新消息通知</string>

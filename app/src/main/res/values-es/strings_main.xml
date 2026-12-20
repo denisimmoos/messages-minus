@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">¿Establecer como app SMS predeterminada?</string>
-    <string name="default_sms_message">Para enviar y recibir mensajes, Messages necesita ser tu app SMS predeterminada.</string>
+    <string name="default_sms_message">Messages⁻ no es tu app SMS predeterminada, así que los mensajes nuevos llegan a otra app. Hazla predeterminada para enviar y recibir mensajes aquí.</string>
     <string name="default_sms_set">Establecer como predeterminada</string>
 
     <!-- Notifications -->

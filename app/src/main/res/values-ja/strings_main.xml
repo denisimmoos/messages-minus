@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">デフォルトのSMSアプリに設定しますか？</string>
-    <string name="default_sms_message">メッセージの送受信には、メッセージをデフォルトのSMSアプリに設定する必要があります。</string>
+    <string name="default_sms_message">Messages⁻ はデフォルトの SMS アプリではないため、新しいメッセージは別のアプリに届きます。ここでメッセージを送受信するにはデフォルトに設定してください。</string>
     <string name="default_sms_set">デフォルトに設定</string>
 
     <!-- Notifications -->

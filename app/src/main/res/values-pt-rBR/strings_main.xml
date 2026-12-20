@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Definir como app SMS padrão?</string>
-    <string name="default_sms_message">Para enviar e receber mensagens, Messages precisa ser seu app SMS padrão.</string>
+    <string name="default_sms_message">O Messages⁻ não é seu app SMS padrão, então as mensagens novas vão para outro app. Defina-o como padrão para enviar e receber mensagens aqui.</string>
     <string name="default_sms_set">Definir padrão</string>
 
     <!-- Notifications -->

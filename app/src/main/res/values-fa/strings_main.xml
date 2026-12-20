@@ -14,7 +14,7 @@
     <string name="lock_turn_on">تنظیم قفل صفحه</string>
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">به‌عنوان برنامه پیش‌فرض پیامک تنظیم شود؟</string>
-    <string name="default_sms_message">برای ارسال و دریافت پیام، پیام‌ها باید برنامه پیش‌فرض پیامک شما باشد.</string>
+    <string name="default_sms_message">Messages⁻ برنامه پیش‌فرض پیامک شما نیست، پس پیام‌های تازه به برنامه دیگری می‌روند. آن را پیش‌فرض کنید تا پیام‌ها را اینجا بفرستید و دریافت کنید.</string>
     <string name="default_sms_set">تنظیم به‌عنوان پیش‌فرض</string>
     <!-- Notifications -->
     <string name="notifications_disabled">اعلان‌ها خاموش است — برای پیام‌های جدید هشدار دریافت نمی‌کنید</string>

@@ -56,7 +56,7 @@ class SpamModeTest {
     fun removedFeaturesLeaveNoPreferencesBehind() {
         assertEquals(
             setOf("spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders", "retention_keyword_messages",
-                "use_new_ui", "archiving_enabled", "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system"),
+                "use_new_ui", "archiving_enabled", "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system", "default_sms_prompt_seen"),
             SettingsStore.RETIRED_KEYS
         )
     }
