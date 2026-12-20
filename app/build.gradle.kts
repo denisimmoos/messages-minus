@@ -52,6 +52,8 @@ android {
     }
 
     defaultConfig {
+        // The launcher name; the debug build swaps it for "Messages⁻ Debug".
+        manifestPlaceholders["appLabel"] = "@string/app_name"
         // Only the app's own languages: libraries bring ~97, which only
         // grow resources.arsc. Keep in step with the values-<lang> folders.
         androidResources.localeFilters += listOf(
@@ -80,6 +82,12 @@ android {
     val releaseKeystore = file(System.getenv("RELEASE_KEYSTORE") ?: "${rootProject.projectDir}/release.keystore")
 
     signingConfigs {
+        create("sharedDebug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             val ksFile = releaseKeystore
             if (ksFile.exists()) {
@@ -112,8 +120,21 @@ android {
         }
         // A small, shrunk APK for sideloading and testing: R8 like release,
         // but signed with the debug key so it installs over a debug build.
+        // A debug build installs next to the real app (own app id, orange
+        // icon, "Messages⁻ Debug") like mighty-calendar-alarms' debug builds.
+        // It is signed with the committed app/debug.keystore (standard
+        // android/androiddebugkey passwords, not secret), so every debug
+        // build from any machine installs over the last one.
+        getByName("debug") {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug-$buildCommit"
+            manifestPlaceholders["appLabel"] = "@string/app_label_debug"
+            signingConfig = signingConfigs.getByName("sharedDebug")
+        }
         create("sideload") {
             initWith(getByName("debug"))
+            applicationIdSuffix = null
+            manifestPlaceholders["appLabel"] = "@string/app_name"
             // The commit goes into the version, like mighty-calendar-alarms'
             // debug builds: About then shows which commit is on the phone.
             versionNameSuffix = "-sideload-$buildCommit"

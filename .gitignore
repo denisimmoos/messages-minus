@@ -23,3 +23,6 @@ demo.keystore
 demo-sign.keystore
 *.keystore
 *.jks
+
+# The shared debug key is public on purpose (android/androiddebugkey), like mighty-calendar-alarms.
+!app/debug.keystore
