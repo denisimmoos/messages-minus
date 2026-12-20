@@ -44,22 +44,22 @@ object SettingsSearch {
         fun screen(route: String, label: Int, vararg rows: Int) =
             rows.forEach { add(NewSettingsOption(it, route, label)) }
 
-        screen(Route.SETTINGS, R.string.settings_general_title,
-            R.string.settings_notif_title,
-            R.string.settings_mark_read_title,
-            R.string.settings_bubbles_title,
-            R.string.settings_theme_title,
-            R.string.settings_pin_sim_card,
+        screen(Route.SETTINGS, R.string.settings_title,
+            R.string.settings_about_title,
             R.string.settings_inbox_title,
             R.string.settings_scheduled_title,
-            R.string.settings_privacy_title,
+            R.string.settings_pin_sim_card,
+            R.string.settings_mark_read_title,
+            R.string.settings_notif_title,
+            R.string.settings_bubbles_title,
+            R.string.settings_theme_title,
             R.string.settings_applock_title,
+            R.string.settings_privacy_title,
             R.string.settings_trash_title,
             R.string.conversations_spam_blocked,
             R.string.settings_backup_title,
             R.string.settings_import_title,
-            R.string.settings_advanced_title,
-            R.string.settings_about_title)
+            R.string.settings_advanced_title)
         screen(Route.INBOX, R.string.settings_inbox_title,
             R.string.settings_inbox_rules_title,
             R.string.settings_calendar_title,

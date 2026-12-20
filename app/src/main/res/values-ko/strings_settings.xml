@@ -18,7 +18,12 @@
     <string name="about_star_title">GitHub에서 별표 주기</string>
     <string name="settings_about_title">앱 정보</string>
     <string name="settings_about_version">버전 %1$s (%2$d)</string>
-    <string name="settings_general">일반 설정</string>
+    <string name="settings_title">설정</string>
+    <string name="settings_section_chats">채팅</string>
+    <string name="settings_section_look">모양</string>
+    <string name="settings_section_privacy">개인정보 보호</string>
+    <string name="settings_section_trash_spam">휴지통 및 스팸</string>
+    <string name="settings_section_backup">백업</string>
     <string name="settings_choose_theme">테마 선택</string>
     <string name="settings_pin_enter">4-16자리 PIN</string>
     <string name="settings_pin_repeat">PIN 다시 입력</string>
@@ -181,5 +186,4 @@
     <string name="settings_search_none">일치하는 설정 없음</string>
     <string name="settings_theme_dynamic">다이내믹</string>
     <string name="settings_theme_dynamic_amoled">다이나믹 AMOLED</string>
-    <string name="settings_general_title">일반 설정</string>
 </resources>

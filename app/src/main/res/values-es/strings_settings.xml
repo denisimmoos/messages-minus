@@ -18,7 +18,12 @@
     <string name="about_star_title">Dar una estrella en GitHub</string>
     <string name="settings_about_title">Acerca de</string>
     <string name="settings_about_version">Versión %1$s (%2$d)</string>
-    <string name="settings_general">Configuración general</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_section_chats">Conversaciones</string>
+    <string name="settings_section_look">Apariencia</string>
+    <string name="settings_section_privacy">Privacidad</string>
+    <string name="settings_section_trash_spam">Papelera y spam</string>
+    <string name="settings_section_backup">Copia de seguridad</string>
     <string name="settings_choose_theme">Elegir tema</string>
     <string name="settings_pin_enter">PIN de 4-16 dígitos</string>
     <string name="settings_pin_repeat">Repetir PIN</string>
@@ -181,5 +186,4 @@
     <string name="settings_search_none">Ningún ajuste coincide</string>
     <string name="settings_theme_dynamic">Dinámico</string>
     <string name="settings_theme_dynamic_amoled">AMOLED dinámico</string>
-    <string name="settings_general_title">Ajustes generales</string>
 </resources>

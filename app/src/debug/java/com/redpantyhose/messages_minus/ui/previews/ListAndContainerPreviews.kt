@@ -12,6 +12,7 @@ import com.redpantyhose.messages_minus.ui.MmsSupportScreen
 import com.redpantyhose.messages_minus.ui.RowPosition
 import com.redpantyhose.messages_minus.ui.SettingsGroup
 import com.redpantyhose.messages_minus.ui.SettingsRow
+import com.redpantyhose.messages_minus.ui.SettingsSectionHeader
 import com.redpantyhose.messages_minus.ui.SwipeActionsScreen
 
 @PreviewLightDark
@@ -29,6 +30,34 @@ private fun SettingsGroupPreview() {
             SettingsRow(title = "Linked devices", position = RowPosition.FIRST, onClick = {})
             SettingsRow(title = "Storage", position = RowPosition.MIDDLE, onClick = {})
             SettingsRow(title = "Help", position = RowPosition.LAST, onClick = {})
+        }
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Settings: About card and headed groups", showBackground = true, widthDp = 380)
+@Composable
+private fun SettingsSectionsPreview() {
+    Stage {
+        SettingsGroup {
+            SettingsRow(
+                title = "About",
+                subtitle = "Version 0.9.0-beta (90)",
+                position = RowPosition.SINGLE,
+                emphasized = true,
+                onClick = {}
+            )
+            SettingsSectionHeader("Chats")
+            SettingsRow(title = "Inbox settings", position = RowPosition.FIRST, onClick = {})
+            SettingsRow(
+                title = "Scheduled messages",
+                subtitle = "No scheduled messages",
+                position = RowPosition.LAST,
+                onClick = {}
+            )
+            SettingsSectionHeader("Privacy")
+            SettingsRow(title = "App lock", position = RowPosition.FIRST, checked = true, onChecked = {})
+            SettingsRow(title = "Privacy mode", position = RowPosition.LAST, checked = false, onChecked = {})
         }
     }
 }

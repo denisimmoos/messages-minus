@@ -28,36 +28,29 @@ class AboutRowPlacementTest {
     private val search = source("ui/SettingsSearch.kt")
 
     @Test
-    fun aboutIsTheLastRowAndAdvancedIsNot() {
+    fun aboutIsTheFirstRowOnItsOwnCard() {
         val about = Regex(
             """SettingsRow\(\s*position = RowPosition\.(\w+),\s*title = stringResource\(R\.string\.settings_about_title\)"""
         ).find(settings)
         assertTrue("the About row is missing from Settings", about != null)
-        assertTrue(
-            "About must carry the rounded bottom edge",
-            about!!.groupValues[1] == "LAST"
-        )
+        assertTrue("About stands alone", about!!.groupValues[1] == "SINGLE")
+        val first = Regex("""(?<![a-z])title = stringResource\(R\.string\.(\w+)\)""").find(settings)
+        assertTrue("About must be the first row: ${first?.groupValues}", first?.groupValues?.get(1) == "settings_about_title")
+        val block = settings.substring(about.range.first, settings.indexOf("onClick = onOpenAbout"))
+        assertTrue("the About card is emphasized", block.contains("emphasized = true"))
+    }
 
+    @Test
+    fun advancedIsTheLastRowOnItsOwnCard() {
         val advanced = Regex(
             """SettingsRow\(\s*position = RowPosition\.(\w+),\s*title = stringResource\(R\.string\.settings_advanced_title\)"""
         ).find(settings)
         assertTrue("the Advanced row is missing from Settings", advanced != null)
-        assertTrue(
-            "Advanced sits above About now, so it must not keep the LAST corners",
-            advanced!!.groupValues[1] == "MIDDLE"
-        )
-    }
-
-    @Test
-    fun aboutFollowsAdvancedInTheList() {
-        val order = Regex("""R\.string\.settings_(advanced_title|about_title)""")
-            .findAll(settings)
-            .map { it.groupValues[1] }
-            .toList()
-        assertTrue(
-            "About comes after Advanced in the rendered order: $order",
-            order.indexOf("about_title") > order.indexOf("advanced_title")
-        )
+        assertTrue("Advanced stands alone", advanced!!.groupValues[1] == "SINGLE")
+        val titles = Regex("""(?<![a-z])title = stringResource\(R\.string\.(\w+)\)""").findAll(
+            settings.substringBefore("if (themeDialog)")
+        ).map { it.groupValues[1] }.toList()
+        assertTrue("Advanced must be the last row: $titles", titles.last() == "settings_advanced_title")
     }
 
     @Test
@@ -112,7 +105,7 @@ class AboutRowPlacementTest {
 
     @Test
     fun theScrollRestoreNeverFightsTheReader() {
-        // Reported: opening General settings and scrolling down to About
+        // Reported: opening Settings and scrolling down to About
         // snapped back to Notifications. The restore effect was re-applying a
         // remembered offset of 0 while the list settled. Two guards keep it from
         // ever overruling the reader, and both are timing-dependent enough that

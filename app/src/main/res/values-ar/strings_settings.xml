@@ -18,7 +18,12 @@
     <string name="about_star_title">أضف نجمة على GitHub</string>
     <string name="settings_about_title">حول</string>
     <string name="settings_about_version">الإصدار %1$s (%2$d)</string>
-    <string name="settings_general">الإعدادات العامة</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_chats">المحادثات</string>
+    <string name="settings_section_look">المظهر</string>
+    <string name="settings_section_privacy">الخصوصية</string>
+    <string name="settings_section_trash_spam">المهملات والرسائل المزعجة</string>
+    <string name="settings_section_backup">النسخ الاحتياطي</string>
     <string name="settings_choose_theme">اختر السمة</string>
     <string name="settings_pin_enter">رقم سري مكون من 4-16 خانة</string>
     <string name="settings_pin_repeat">أعد إدخال الرقم السري</string>
@@ -201,5 +206,4 @@
     <string name="settings_search_none">لا توجد إعدادات مطابقة</string>
     <string name="settings_theme_dynamic">ديناميكي</string>
     <string name="settings_theme_dynamic_amoled">AMOLED ديناميكي</string>
-    <string name="settings_general_title">الإعدادات العامة</string>
 </resources>

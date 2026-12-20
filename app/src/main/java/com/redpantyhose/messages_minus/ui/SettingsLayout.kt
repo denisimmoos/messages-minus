@@ -29,6 +29,12 @@ object SettingsLayout {
     /** Gap between groups, which reads as a section break. */
     val GROUP_GAP: Dp = 14.dp
 
+    /** Space above a section heading, which also separates it from the group before. */
+    val SECTION_TOP_GAP: Dp = 20.dp
+
+    /** Space between a section heading and its first row. */
+    val SECTION_BOTTOM_GAP: Dp = 8.dp
+
     /**
      * Gap below the app bar, before the first group. Tighter than [GROUP_GAP]:
      * this one is "below the title", not "between sections", and at group size

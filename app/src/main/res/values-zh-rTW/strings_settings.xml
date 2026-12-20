@@ -18,7 +18,12 @@
     <string name="about_star_title">在 GitHub 上加星號</string>
     <string name="settings_about_title">關於</string>
     <string name="settings_about_version">版本 %1$s (%2$d)</string>
-    <string name="settings_general">一般設定</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_section_chats">聊天</string>
+    <string name="settings_section_look">外觀</string>
+    <string name="settings_section_privacy">隱私</string>
+    <string name="settings_section_trash_spam">垃圾桶和垃圾訊息</string>
+    <string name="settings_section_backup">備份</string>
     <string name="settings_choose_theme">選擇主題</string>
     <string name="settings_pin_enter">4-16 位數字密碼</string>
     <string name="settings_pin_repeat">再次輸入密碼</string>
@@ -181,5 +186,4 @@
     <string name="settings_search_none">沒有相符的設定</string>
     <string name="settings_theme_dynamic">動態</string>
     <string name="settings_theme_dynamic_amoled">動態 AMOLED</string>
-    <string name="settings_general_title">一般設定</string>
 </resources>

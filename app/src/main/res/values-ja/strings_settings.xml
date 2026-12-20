@@ -18,7 +18,12 @@
     <string name="about_star_title">GitHubでスターを付ける</string>
     <string name="settings_about_title">アプリについて</string>
     <string name="settings_about_version">バージョン %1$s (%2$d)</string>
-    <string name="settings_general">一般設定</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_section_chats">チャット</string>
+    <string name="settings_section_look">外観</string>
+    <string name="settings_section_privacy">プライバシー</string>
+    <string name="settings_section_trash_spam">ゴミ箱と迷惑メッセージ</string>
+    <string name="settings_section_backup">バックアップ</string>
     <string name="settings_choose_theme">テーマを選択</string>
     <string name="settings_pin_enter">4〜16桁のPIN</string>
     <string name="settings_pin_repeat">PINを再入力</string>
@@ -181,5 +186,4 @@
     <string name="settings_search_none">一致する設定がありません</string>
     <string name="settings_theme_dynamic">ダイナミック</string>
     <string name="settings_theme_dynamic_amoled">ダイナミック AMOLED</string>
-    <string name="settings_general_title">一般設定</string>
 </resources>

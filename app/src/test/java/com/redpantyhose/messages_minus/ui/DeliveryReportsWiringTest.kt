@@ -60,7 +60,7 @@ class DeliveryReportsWiringTest {
     @Test
     fun generalSettingsNoLongerOwnsTheSwitch() {
         assertFalse(
-            "Delivery reports is still on General settings",
+            "Delivery reports is still on Settings",
             settingsScreen.contains("settings_delivery_reports_title")
         )
     }

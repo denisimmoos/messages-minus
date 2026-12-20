@@ -5,7 +5,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * QUIK import is its own entry in General settings, with its own picker, rather
+ * QUIK import is its own entry in Settings, with its own picker, rather
  * than a third choice inside the "Import messages" dialog: the file is plain
  * JSON and none of the sms-ie flow (encryption, parts, format sniffing) applies
  * to it.

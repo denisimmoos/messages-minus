@@ -18,7 +18,12 @@
     <string name="about_star_title">GitHub पर स्टार दें</string>
     <string name="settings_about_title">ऐप के बारे में</string>
     <string name="settings_about_version">संस्करण %1$s (%2$d)</string>
-    <string name="settings_general">सामान्य सेटिंग्स</string>
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_section_chats">चैट</string>
+    <string name="settings_section_look">रूप</string>
+    <string name="settings_section_privacy">गोपनीयता</string>
+    <string name="settings_section_trash_spam">ट्रैश और स्पैम</string>
+    <string name="settings_section_backup">बैकअप</string>
     <string name="settings_choose_theme">थीम चुनें</string>
     <string name="settings_pin_enter">4-16 अंकीय PIN</string>
     <string name="settings_pin_repeat">PIN दोबारा दर्ज करें</string>
@@ -181,5 +186,4 @@
     <string name="settings_search_none">कोई सेटिंग मेल नहीं खाती</string>
     <string name="settings_theme_dynamic">डायनामिक</string>
     <string name="settings_theme_dynamic_amoled">डायनामिक AMOLED</string>
-    <string name="settings_general_title">सामान्य सेटिंग्स</string>
 </resources>

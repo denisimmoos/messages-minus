@@ -13,6 +13,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,6 +75,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -81,6 +85,7 @@ import com.redpantyhose.messages_minus.data.SettingsStore
 import com.redpantyhose.messages_minus.data.PeriodicBackupScheduler
 import com.redpantyhose.messages_minus.data.SimCards
 import com.redpantyhose.messages_minus.data.SimSelection
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.ui.theme.LocalLargeTouchTargets
@@ -112,8 +117,8 @@ fun SettingsScreen(
 
     val revision by vm.settings.revision.collectAsStateWithLifecycle()
     val scheduledAll by vm.scheduledMessages().collectAsStateWithLifecycle(emptyList())
-    val scheduledCount = if (scheduledAll.isEmpty()) null
-    else context.resources.getQuantityString(R.plurals.settings_scheduled_count, scheduledAll.size, scheduledAll.size)
+    val scheduledSubtitle = if (scheduledAll.isEmpty()) stringResource(R.string.settings_scheduled_none)
+    else pluralStringResource(R.plurals.settings_scheduled_count, scheduledAll.size, scheduledAll.size)
 
     var themeDialog by remember { mutableStateOf(false) }
     var markReadDialog by remember { mutableStateOf(false) }
@@ -244,7 +249,7 @@ fun SettingsScreen(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainer
                 ),
-                title = { Text(stringResource(R.string.settings_general)) },
+                title = { Text(stringResource(R.string.settings_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
@@ -323,39 +328,35 @@ fun SettingsScreen(
 
             SearchableSettingsCard(0) {
                 SettingsRow(
+                    position = RowPosition.SINGLE,
+                    title = stringResource(R.string.settings_about_title),
+                    subtitle = stringResource(
+                        R.string.settings_about_version,
+                        appInfo.versionName,
+                        appInfo.versionCode
+                    ),
+                    emphasized = true,
+                    onClick = onOpenAbout
+                )
+
+                SettingsSectionHeader(stringResource(R.string.settings_section_chats))
+                SettingsRow(
                     position = RowPosition.FIRST,
-                    title = stringResource(R.string.settings_notif_title),
-                    onClick = { openSystemNotificationSettings(context) }
+                    title = stringResource(R.string.settings_inbox_title),
+                    onClick = onOpenInbox
                 )
                 SettingsRow(
                     position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_mark_read_title),
-                    onClick = { markReadDialog = true }
-                )
-                // Android owns this one: its per-app Bubbles page already carries
-                // the same All / Selected / Nothing choice, and mirroring it here
-                // meant two places deciding the same thing.
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_bubbles_title),
-                    onClick = { openSystemBubbleSettings(context) }
-                )
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_theme_title),
-                    subtitle = themeLabel(themeMode, context),
-                    onClick = { themeDialog = true }
+                    title = stringResource(R.string.settings_scheduled_title),
+                    subtitle = scheduledSubtitle,
+                    onClick = onOpenScheduled
                 )
                 val selectedSub = sims.firstOrNull { it.subscriptionId == vm.settings.simSubscriptionId }
-                val currentSimLabel = if (selectedSub == null) {
-                    context.getString(R.string.sim_default)
-                } else {
-                    simSettingsLabel(context, selectedSub)
-                }
                 SettingsRow(
                     position = RowPosition.MIDDLE,
                     title = stringResource(R.string.settings_pin_sim_card),
-                    subtitle = currentSimLabel,
+                    subtitle = if (selectedSub == null) stringResource(R.string.sim_default)
+                    else simSettingsLabel(context, selectedSub),
                     onClick = {
                         val hasPerm = context.checkSelfPermission(Manifest.permission.READ_PHONE_STATE) ==
                             PackageManager.PERMISSION_GRANTED
@@ -368,29 +369,36 @@ fun SettingsScreen(
                     }
                 )
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_inbox_title),
-                    onClick = onOpenInbox
+                    position = RowPosition.LAST,
+                    title = stringResource(R.string.settings_mark_read_title),
+                    onClick = { markReadDialog = true }
                 )
-                if (scheduledAll.isNotEmpty()) {
-                    SettingsRow(
-                        position = RowPosition.MIDDLE,
-                        title = stringResource(R.string.settings_scheduled_title),
-                        subtitle = scheduledCount,
-                        onClick = onOpenScheduled
-                    )
-                }
+
+                SettingsSectionHeader(stringResource(R.string.settings_notif_title))
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_privacy_title),
-                    checked = privacyMode,
-                    onChecked = {
-                        privacyMode = it
-                        (context as? Activity)?.let { act -> vm.setPrivacyMode(act, it) }
-                    }
+                    position = RowPosition.FIRST,
+                    title = stringResource(R.string.settings_notif_title),
+                    onClick = { openSystemNotificationSettings(context) }
                 )
+                // Android owns this one: its per-app Bubbles page already carries
+                // the same All / Selected / Nothing choice.
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
+                    position = RowPosition.LAST,
+                    title = stringResource(R.string.settings_bubbles_title),
+                    onClick = { openSystemBubbleSettings(context) }
+                )
+
+                SettingsSectionHeader(stringResource(R.string.settings_section_look))
+                SettingsRow(
+                    position = RowPosition.SINGLE,
+                    title = stringResource(R.string.settings_theme_title),
+                    subtitle = themeLabel(themeMode, context),
+                    onClick = { themeDialog = true }
+                )
+
+                SettingsSectionHeader(stringResource(R.string.settings_section_privacy))
+                SettingsRow(
+                    position = RowPosition.FIRST,
                     title = stringResource(R.string.settings_applock_title),
                     subtitle = stringResource(R.string.settings_applock_subtitle),
                     checked = appLock,
@@ -412,17 +420,30 @@ fun SettingsScreen(
                     }
                 )
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
+                    position = RowPosition.LAST,
+                    title = stringResource(R.string.settings_privacy_title),
+                    checked = privacyMode,
+                    onChecked = {
+                        privacyMode = it
+                        (context as? Activity)?.let { act -> vm.setPrivacyMode(act, it) }
+                    }
+                )
+
+                SettingsSectionHeader(stringResource(R.string.settings_section_trash_spam))
+                SettingsRow(
+                    position = RowPosition.FIRST,
                     title = stringResource(R.string.settings_trash_title),
                     onClick = onOpenTrash
                 )
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
+                    position = RowPosition.LAST,
                     title = stringResource(R.string.conversations_spam_blocked),
                     onClick = onOpenSpamBlocked
                 )
+
+                SettingsSectionHeader(stringResource(R.string.settings_section_backup))
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
+                    position = RowPosition.FIRST,
                     title = stringResource(R.string.settings_backup_title),
                     enabled = !privacyMode,
                     onClick = {
@@ -433,28 +454,18 @@ fun SettingsScreen(
                     }
                 )
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
+                    position = RowPosition.LAST,
                     title = stringResource(R.string.settings_import_title),
                     subtitle = stringResource(R.string.settings_import_subtitle),
                     onClick = { importSourceDialog = true }
                 )
+
+                Spacer(Modifier.height(SettingsLayout.GROUP_GAP))
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
+                    position = RowPosition.SINGLE,
                     title = stringResource(R.string.settings_advanced_title),
                     subtitle = stringResource(R.string.settings_advanced_subtitle),
                     onClick = onOpenAdvanced
-                )
-                // The version lives on the About screen now; this row replaced
-                // the footer that used to spell it out here.
-                SettingsRow(
-                    position = RowPosition.LAST,
-                    title = stringResource(R.string.settings_about_title),
-                    subtitle = stringResource(
-                        R.string.settings_about_version,
-                        appInfo.versionName,
-                        appInfo.versionCode
-                    ),
-                    onClick = onOpenAbout
                 )
             }
 
@@ -1131,14 +1142,21 @@ fun SettingsRow(
     enabled: Boolean = true,
     position: RowPosition = RowPosition.SINGLE,
     trailing: (@Composable () -> Unit)? = null,
-    preview: (@Composable () -> Unit)? = null
+    preview: (@Composable () -> Unit)? = null,
+    emphasized: Boolean = false
 ) {
     val contentAlpha = if (enabled) 1f else 0.38f
     val corners = rowCorners(position)
     val flashed = LocalSearchedSetting.current == title
+    // A search result can sit below the fold: bring the flashed row on screen.
+    val bringIntoView = remember { BringIntoViewRequester() }
+    LaunchedEffect(flashed) { if (flashed) bringIntoView.bringIntoView() }
     val containerColor by animateColorAsState(
-        if (flashed) MaterialTheme.colorScheme.secondaryContainer
-        else MaterialTheme.colorScheme.background,
+        when {
+            flashed -> MaterialTheme.colorScheme.secondaryContainer
+            emphasized -> MaterialTheme.colorScheme.primaryContainer
+            else -> MaterialTheme.colorScheme.background
+        },
         animationSpec = motionTween<Color>(LocalReduceMotion.current, Motion.DURATION_SHORT4),
         label = "settings-row-highlight"
     )
@@ -1160,8 +1178,12 @@ fun SettingsRow(
             bottomEnd = corners.bottomEnd,
             bottomStart = corners.bottomStart
         ),
-        colors = CardDefaults.cardColors(containerColor = containerColor),
-        modifier = Modifier.fillMaxWidth()
+        colors = CardDefaults.cardColors(
+            containerColor = containerColor,
+            contentColor = if (emphasized) MaterialTheme.colorScheme.onPrimaryContainer
+            else MaterialTheme.colorScheme.onSurface
+        ),
+        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(bringIntoView)
     ) {
         Column(
             modifier = Modifier
@@ -1199,7 +1221,8 @@ fun SettingsRow(
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (emphasized) MaterialTheme.colorScheme.onPrimaryContainer
+                            else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -1230,6 +1253,25 @@ fun SettingsRow(
             }
         }
     }
+}
+
+/** The heading above a group of rows: names what the group is about. */
+@Composable
+fun SettingsSectionHeader(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { heading() }
+            .padding(
+                start = SettingsLayout.ROW_CONTENT_PADDING,
+                end = SettingsLayout.ROW_CONTENT_PADDING,
+                top = SettingsLayout.SECTION_TOP_GAP,
+                bottom = SettingsLayout.SECTION_BOTTOM_GAP
+            )
+    )
 }
 
 /**

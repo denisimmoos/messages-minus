@@ -94,16 +94,12 @@ onOpenAccessibility: () -> Unit = {},
     var retentionSpamDays by remember(revision) { mutableStateOf(vm.settings.retentionSpamDays) }
     var fontDialog by remember { mutableStateOf(false) }
     var diagReport by remember { mutableStateOf<String?>(null) }
-    val scheduledForSearch by vm.scheduledMessages().collectAsStateWithLifecycle(emptyList())
 
-    val searchResults = remember(query, revision, scheduledForSearch.size, vm.a11y.enabled,
+    val searchResults = remember(query, revision, vm.a11y.enabled,
         vm.settings.delayedSendingEnabled) {
         if (query.isBlank()) emptyList() else {
             SettingsSearch.NEW_OPTIONS.filter { option ->
                 val visible = when {
-                    option.route == SettingsSearch.Route.SETTINGS &&
-                        option.rowRes == R.string.settings_scheduled_title ->
-                        scheduledForSearch.isNotEmpty()
                     option.route == SettingsSearch.Route.ADVANCED &&
                         option.rowRes == R.string.accessibility_options_title ->
                         vm.a11y.enabled

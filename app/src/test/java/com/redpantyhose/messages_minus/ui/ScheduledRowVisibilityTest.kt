@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.ui
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -13,21 +14,25 @@ class ScheduledRowVisibilityTest {
         ?: error("SettingsScreen.kt not found")
 
     @Test
-    fun theGeneralSettingsRowOnlyExistsWhenThereIsSomethingToManage() {
+    fun theScheduledRowIsAlwaysShown() {
         val row = settings.indexOf("title = stringResource(R.string.settings_scheduled_title)")
-        assertTrue("General settings has no scheduled row", row >= 0)
+        assertTrue("Settings has no scheduled row", row >= 0)
         val before = settings.substring(maxOf(0, row - 300), row)
-        assertTrue(
-            "the scheduled row must be inside an isNotEmpty guard",
-            before.contains("if (scheduledAll.isNotEmpty())")
-        )
+        assertFalse("the scheduled row must not hide when nothing is scheduled", before.contains("isNotEmpty()"))
     }
 
     @Test
-    fun theVisibilityComesFromTheLiveScheduledMessagesFlow() {
+    fun anEmptyListSaysSoInTheSubtitle() {
         assertTrue(
-            "visibility is not read from the scheduled messages flow",
-            settings.contains("vm.scheduledMessages().collectAsState") // initial-value form is an implementation detail
+            "the subtitle must say there is nothing scheduled",
+            Regex("""scheduledAll\.isEmpty\(\)\) stringResource\(R\.string\.settings_scheduled_none\)""")
+                .containsMatchIn(settings)
         )
+        assertTrue(settings.contains("subtitle = scheduledSubtitle"))
+    }
+
+    @Test
+    fun theCountComesFromTheLiveScheduledMessagesFlow() {
+        assertTrue(settings.contains("vm.scheduledMessages().collectAsState"))
     }
 }
