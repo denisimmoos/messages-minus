@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">گفتگو با گفتگوی موجود مطابقت داده شد</string>
     <string name="transfer_conflict_conversation_unresolved">گفتگو قابل مطابقت نبود</string>
     <string name="transfer_conflict_record_unreadable">رکورد قابل خواندن نبود</string>
-    <string name="transfer_conflict_part_too_large">پیوست بیش از حد بزرگ</string>
 </resources>

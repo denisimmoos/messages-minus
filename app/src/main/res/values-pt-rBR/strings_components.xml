@@ -2,7 +2,6 @@
 <resources>
     <!-- Shared action labels -->
     <string name="common_cancel">Cancelar</string>
-    <string name="common_continue">Continuar</string>
     <string name="common_ok">OK</string>
     <string name="common_delete">Excluir</string>
     <string name="common_close">Fechar</string>
@@ -18,7 +17,7 @@
     <string name="access_delete_forever">Excluir para sempre</string>
     <string name="access_archive">Arquivar</string>
     <string name="access_pinned">Fixada</string>
-    <string name="access_blocked">Bloqueado</string>
+    <string name="access_blocked">Spam</string>
     <string name="access_start_chat">Iniciar conversa</string>
     <string name="access_loading_messages">Carregando mensagens</string>
     <string name="access_photo">Foto</string>
@@ -49,7 +48,7 @@
     <string name="sheet_archive">Arquivar</string>
     <string name="sheet_delete">Excluir</string>
     <!-- Detail row labels -->
-    <string name="common_unblock">Desbloquear</string>
+    <string name="common_unblock">Não é spam</string>
     <string name="swipe_action_pin">Fixar</string>
     <string name="access_mark_read">Marcar como lido</string>
     <string name="access_mark_unread">Marcar como não lido</string>

@@ -63,7 +63,7 @@ class TransferLogTest {
                 skipped = 2,
                 conflicts = mapOf(
                     Repository.Conflict.ALREADY_PRESENT to 2,
-                    Repository.Conflict.PART_TOO_LARGE to 1
+                    Repository.Conflict.RECORD_UNREADABLE to 1
                 )
             )
         )

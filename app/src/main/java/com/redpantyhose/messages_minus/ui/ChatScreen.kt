@@ -552,14 +552,6 @@ internal fun ChatBubble(
                         )
                     }
                 }
-                if (msg.starred) {
-                    StarBadge(
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .offset(x = 2.dp, y = 2.dp)
-                    )
-                }
-
             }
 
                     AnimatedVisibility(
@@ -752,38 +744,6 @@ internal fun ReactionChips(
                     color = cs.onSurfaceVariant
                 )
             }
-        }
-    }
-}
-
-/**
- * #394: the marker on a starred bubble. A framed circle rather than a bare
- * glyph, so it reads as a badge pinned to the bubble's corner instead of
- * another word in the message. The description is on this node, not on the
- * icon inside it, so the badge reports its own size to accessibility.
- */
-@Composable
-internal fun StarBadge(
-    modifier: Modifier = Modifier
-) {
-    val cs = MaterialTheme.colorScheme
-    val desc = stringResource(R.string.chat_message_starred)
-    Surface(
-        shape = CircleShape,
-        color = cs.surface,
-        border = BorderStroke(1.dp, cs.outlineVariant),
-        shadowElevation = 2.dp,
-        modifier = modifier
-            .size(20.dp)
-            .semantics { contentDescription = desc }
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(
-                Icons.Filled.Star,
-                contentDescription = null,
-                tint = cs.primary,
-                modifier = Modifier.size(12.dp)
-            )
         }
     }
 }
@@ -1372,19 +1332,6 @@ fun ChatScreen(
         }
     }
 
-    fun starSelection() {
-        val targets = messages.filter { it.id in selectedMessageIds }
-        if (targets.isEmpty()) return
-        val star = targets.any { !it.starred }
-        vm.setStarred(targets.map { it.id }, star)
-        clearSelection()
-        Toast.makeText(
-            context,
-            context.getString(if (star) R.string.chat_starred else R.string.chat_unstarred),
-            Toast.LENGTH_SHORT
-        ).show()
-    }
-
     fun forwardSelection() {
         val ids = messages.filter { it.id in selectedMessageIds }.map { it.id }
         if (ids.isEmpty()) return
@@ -1757,8 +1704,6 @@ fun ChatScreen(
                 MessageSelectionToolbar(
                     count = selectedMessageIds.size,
                     allLocked = messages.filter { it.id in selectedMessageIds }.all { it.locked },
-                    allStarred = messages.filter { it.id in selectedMessageIds }
-                        .let { sel -> sel.isNotEmpty() && sel.all { it.starred } },
                     onSelectAll = { selectAllMessages() },
                     onSelectText = messages.firstOrNull { it.id in selectedMessageIds }
                         ?.takeIf { it.body.isNotBlank() }
@@ -1769,7 +1714,6 @@ fun ChatScreen(
                     onClose = { clearSelection() },
                     onCopy = { copySelection() },
                     onForward = { forwardSelection() },
-                    onToggleStar = { starSelection() },
                     onShare = { shareSelection() },
                     onViewDetails = {
                         detailsMessage = messages.firstOrNull { it.id in selectedMessageIds }
@@ -2584,7 +2528,6 @@ fun ChatScreen(
 internal fun MessageSelectionToolbar(
     count: Int,
     allLocked: Boolean,
-    allStarred: Boolean,
     onSelectAll: () -> Unit,
     onSelectText: (() -> Unit)?,
     onSaveMedia: () -> Unit,
@@ -2594,7 +2537,6 @@ internal fun MessageSelectionToolbar(
     onClose: () -> Unit,
     onCopy: () -> Unit,
     onForward: () -> Unit,
-    onToggleStar: () -> Unit,
     onShare: () -> Unit,
     onViewDetails: () -> Unit,
     onDelete: () -> Unit,
@@ -2627,15 +2569,6 @@ internal fun MessageSelectionToolbar(
                     Icon(
                         painterResource(R.drawable.ic_forward),
                         stringResource(R.string.chat_forward),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                }
-            }
-            if (SelectionToolbar.showStar(count)) {
-                IconButton(onClick = onToggleStar) {
-                    Icon(
-                        if (allStarred) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                        stringResource(if (allStarred) R.string.chat_unstar else R.string.chat_star),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }

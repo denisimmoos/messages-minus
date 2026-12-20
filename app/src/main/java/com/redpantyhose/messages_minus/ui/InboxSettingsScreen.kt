@@ -104,7 +104,6 @@ fun InboxSettingsScreen(
     var delayed by remember(revision) { mutableStateOf(vm.settings.delayedSendingEnabled) }
     var delaySeconds by remember(revision) { mutableIntStateOf(vm.settings.delaySeconds) }
     var delayDialog by remember { mutableStateOf(false) }
-    var calendarDialog by remember { mutableStateOf(false) }
     var showBlocked by remember { mutableStateOf(false) }
     val blockedNumbers by vm.blockedNumbers().collectAsStateWithLifecycle(emptyList())
     val conversations by vm.conversations.collectAsStateWithLifecycle(emptyList())
@@ -157,16 +156,6 @@ fun InboxSettingsScreen(
             SearchableSettingsCard(0) {
                 SettingsRow(
                     position = RowPosition.FIRST,
-                    title = stringResource(R.string.settings_calendar_title),
-                    subtitle = calendarLabel(
-                        vm.settings.calendarChoice,
-                        vm.settings.calendarSystem,
-                        context
-                    ),
-                    onClick = { calendarDialog = true }
-                )
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
                     title = stringResource(R.string.settings_pinned_title),
                     checked = pinned,
                     onChecked = { pinned = it; vm.settings.pinnedEnabled = it; if (!it) vm.unpinAll() }
@@ -271,14 +260,6 @@ fun InboxSettingsScreen(
             onUnblock = { vm.unblockNumber(it.number) },
             onUndo = vm::restoreSpamMarker,
             onDismiss = { showBlocked = false }
-        )
-    }
-
-    if (calendarDialog) {
-        CalendarPickerDialog(
-            choice = vm.settings.calendarChoice,
-            onChoose = { vm.settings.calendarChoice = it },
-            onDismiss = { calendarDialog = false }
         )
     }
 

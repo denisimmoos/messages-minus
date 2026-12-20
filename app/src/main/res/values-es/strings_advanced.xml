@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">conversación coincidente con otra existente</string>
     <string name="transfer_conflict_conversation_unresolved">no se pudo relacionar la conversación</string>
     <string name="transfer_conflict_record_unreadable">no se pudo leer el registro</string>
-    <string name="transfer_conflict_part_too_large">adjunto demasiado grande</string>
 </resources>

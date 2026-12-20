@@ -34,7 +34,6 @@
     <string name="settings_import_backup">Importar backup</string>
     <string name="settings_loading">Carregando mensagens</string>
     <string name="settings_loading_progress">Mensagens carregadas %s</string>
-    <string name="settings_mark_read">Todas as conversas marcadas como lidas</string>
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Excluir permanentemente?</string>
     <string name="settings_advanced_warning">Não mostrar este aviso novamente</string>
@@ -58,11 +57,8 @@
     <string name="settings_bubble_back_closes_subtitle">Desativado: Voltar mantém a bolha aberta</string>
     <string name="settings_delivery_reports_title">Relatórios de entrega</string>
     <string name="settings_delivery_reports_subtitle">Saiba quando uma mensagem SMS é entregue</string>
-    <string name="settings_mark_read_title">Marcar todas como lidas</string>
     <string name="settings_bubbles_title">Balões</string>
     <string name="contact_bubble_conversation">Mostrar em um balão</string>
-    <string name="settings_mark_read_confirm_title">Marcar todas como lidas?</string>
-    <string name="settings_mark_read_confirm_message">Os badges de não lidas serão limpos em todas as conversas. Não é possível desfazer.</string>
     <string name="settings_theme_title">Escolher tema</string>
     <string name="settings_pinned_title">Conversas fixadas</string>
     <string name="settings_swipe_actions_title">Ações ao deslizar</string>
@@ -97,22 +93,22 @@
     <string name="settings_blocked_numbers_title">Remetentes de spam</string>
     <string name="settings_blocked_numbers_none">Nenhum número marcado como spam</string>
     <plurals name="settings_blocked_numbers_count">
-        <item quantity="one">%1$d bloqueados</item>
-        <item quantity="other">%1$d bloqueados</item>
+        <item quantity="one">Marcados como spam: %1$d</item>
+        <item quantity="other">Marcados como spam: %1$d</item>
     </plurals>
     <string name="settings_privacy_title">Modo privativo</string>
     <string name="settings_applock_title">Bloqueio do app</string>
     <string name="settings_applock_subtitle">Exigir impressão digital ou PIN para abrir o app</string>
     <string name="settings_trash_title">Lixeira</string>
     <string name="settings_retention_title">Exclusão automática</string>
-    <string name="settings_choose_retention">Aplica-se à lixeira, às mensagens bloqueadas e aos remetentes bloqueados:</string>
-    <string name="settings_retention_subtitle">A lixeira e as mensagens de remetentes bloqueados são removidas automaticamente</string>
+    <string name="settings_choose_retention">Aplica-se à lixeira e ao spam:</string>
+    <string name="settings_retention_subtitle">A lixeira e o spam são excluídos automaticamente</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d dias</item>
         <item quantity="other">%1$d dias</item>
     </plurals>
     <string name="settings_retention_trash">Conversas excluídas</string>
-    <string name="settings_retention_blocked">Remetentes bloqueados</string>
+    <string name="settings_retention_blocked">Spam</string>
     <string name="settings_retention_after">Excluir após</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">Exclusão automática após %1$d dias</item>
@@ -120,7 +116,7 @@
     </plurals>
     <string name="settings_retention_action_off">A exclusão automática está desativada para esta pasta</string>
     <string name="settings_retention_keep_trash">Manter conversas excluídas por</string>
-    <string name="settings_retention_keep_spam">Manter mensagens e remetentes bloqueados por</string>
+    <string name="settings_retention_keep_spam">Manter spam por</string>
     <string name="settings_backup_title">Backup de mensagens</string>
     <string name="settings_backup_location_default">a pasta padrão</string>
     <string name="settings_backup_location_failed">Esta pasta não pode ser usada para backups</string>
@@ -140,10 +136,6 @@
     <string name="settings_backup_saved_location_unencrypted">Backup não criptografado salvo em %s</string>
     <string name="settings_import_title">Importar mensagens</string>
     <string name="settings_import_subtitle">Restaurar backup</string>
-    <string name="settings_import_source_title">Escolha o backup a importar</string>
-    <string name="settings_import_source_own_title">Messages (.enc)</string>
-    <string name="settings_import_source_sms_ie_title">Importar/exportar SMS (.zip, .json)</string>
-    <string name="settings_import_quik_title">Backup do QUIK (QKSMS)</string>
     <string name="settings_pinch_zoom_title">Pinçar para ampliar o texto</string>
     <string name="settings_import_failed">Falha na importação: %s</string>
     <string name="settings_merge_title">Mesclar com mensagens existentes</string>
@@ -155,17 +147,6 @@
     <string name="settings_theme_dark">Escuro</string>
     <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">Padrão do sistema</string>
-    <string name="settings_calendar_title">Calendário</string>
-    <string name="settings_choose_calendar">Escolher calendário</string>
-    <string name="calendar_auto">Automático (pelo idioma)</string>
-    <string name="calendar_gregorian">Gregoriano</string>
-    <string name="calendar_persian">Persa (Jalali)</string>
-    <string name="calendar_hijri">Islâmico (Umm al-Qura)</string>
-    <string name="calendar_hebrew">Hebraico</string>
-    <string name="calendar_buddhist">Budista</string>
-    <string name="calendar_japanese">Japonês</string>
-    <string name="calendar_indian">Indiano (Saka)</string>
-    <string name="calendar_coptic">Copta</string>
     <string name="convo_your_prefix">"Você: "</string>
     <plurals name="settings_restored_msg">
         <item quantity="one">%1$d mensagens restauradas. Conversas existentes mantidas.</item>
@@ -178,9 +159,9 @@
     <string name="settings_swipe_actions_change">ALTERAR</string>
     <string name="settings_link_behaviour_footer">Escolha como os links nas suas mensagens se comportam: permanecer como texto simples, abrir ao toque ou perguntar antes de abrir.</string>
     <string name="settings_notif_footer">Escolha quais conversas avisam, se tocam som e por quanto tempo o aviso fica.</string>
-    <string name="settings_auto_delete_footer">Conversas excluídas, mensagens e remetentes bloqueados vão primeiro para Spam e bloqueados antes de serem apagados. Nada é apagado enquanto a exclusão automática estiver desligada.</string>
+    <string name="settings_auto_delete_footer">Conversas excluídas e spam são apagados após o tempo que você escolher. Nada é apagado enquanto a exclusão automática estiver desativada.</string>
     <string name="settings_accessibility_footer">O modo de acessibilidade aumenta o texto, as áreas de toque e o contraste. As mudanças valem para todo o app.</string>
-    <string name="settings_inbox_footer">Arquivar, gestos de deslizar, bloqueio e envio atrasado valem para as conversas na lista de mensagens.</string>
+    <string name="settings_inbox_footer">Ações de deslizar, spam e envio atrasado se aplicam às conversas da sua caixa de entrada.</string>
     <string name="settings_search_hint">Buscar nas configurações</string>
     <string name="settings_search_none">Nenhuma configuração corresponde</string>
     <string name="settings_theme_dynamic">Dinâmico</string>

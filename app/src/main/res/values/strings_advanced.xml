@@ -47,5 +47,4 @@
     <string name="transfer_conflict_conversation_merged">conversation matched an existing one</string>
     <string name="transfer_conflict_conversation_unresolved">conversation could not be matched</string>
     <string name="transfer_conflict_record_unreadable">record could not be read</string>
-    <string name="transfer_conflict_part_too_large">attachment too large</string>
 </resources>

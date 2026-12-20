@@ -5,15 +5,15 @@
     <string name="spam_mark_intro">この番号からの新しいメッセージ:</string>
     <string name="spam_mode_delete">受信時に削除</string>
     <string name="spam_mode_delete_hint">保存されず、通知もされません</string>
-    <string name="spam_mode_keep">ブロック済みフォルダに保存</string>
+    <string name="spam_mode_keep">迷惑メッセージフォルダに保存</string>
     <string name="spam_mode_keep_hint">通知なし、自動的に空になります</string>
     <string name="spam_trash_chat">このチャットをゴミ箱に移動</string>
     <string name="spammers_marked">%1$s に報告</string>
     <string name="spammers_mode_delete">受信時に削除</string>
-    <string name="spammers_mode_keep">ブロック済みに保存</string>
+    <string name="spammers_mode_keep">迷惑メッセージに保存</string>
     <plurals name="spammers_since">
         <item quantity="one">以降 %1$d 件</item>
         <item quantity="other">以降 %1$d 件</item>
     </plurals>
-    <string name="spammers_unblocked">ブロックを解除しました</string>
+    <string name="spammers_unblocked">迷惑メッセージではないとしてマークしました</string>
 </resources>

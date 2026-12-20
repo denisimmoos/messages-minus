@@ -2,9 +2,9 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">Archivieren</string>
-    <string name="chat_unblock">Entsperren</string>
-    <string name="chat_moved_to_spam">In Spam verschoben und blockiert</string>
-    <string name="chat_unblock_number">Nummer entsperren</string>
+    <string name="chat_unblock">Kein Spam</string>
+    <string name="chat_moved_to_spam">Als Spam markiert</string>
+    <string name="chat_unblock_number">Kein Spam</string>
     <string name="chat_forward">Weiterleiten</string>
     <string name="chat_forward_to">Weiterleiten an</string>
     <string name="chat_share">Teilen</string>
@@ -64,9 +64,9 @@
     <string name="chat_archived">Unterhaltung archiviert</string>
     <string name="chat_moved_to_trash">Unterhaltung in Papierkorb verschoben</string>
     <string name="chat_forwarded">Nachricht weitergeleitet</string>
-    <string name="chat_blocked_send">Diese Nummer ist blockiert. Entsperren zum Senden?</string>
-    <string name="chat_number_blocked">Nummer blockiert</string>
-    <string name="chat_number_unblocked">Nummer entsperrt</string>
+    <string name="chat_blocked_send">Diese Nummer ist als Spam markiert. Als kein Spam markieren, um zu senden?</string>
+    <string name="chat_number_blocked">Als Spam markiert</string>
+    <string name="chat_number_unblocked">Als kein Spam markiert</string>
     <string name="chat_retry">Erneut versuchen</string>
     <string name="chat_retry_sim">Erneut versuchen mit SIM</string>
     <string name="chat_sending_via">Senden über %s</string>
@@ -133,11 +133,6 @@
     <string name="chat_search_counter">%1$d von %2$d</string>
     <string name="chat_scroll_to_latest">Zur neuesten Nachricht</string>
     <string name="access_zoom_reset">Zoom %1$d%%, zum Zurücksetzen tippen</string>
-    <string name="chat_star">Markieren</string>
-    <string name="chat_unstar">Markierung entfernen</string>
-    <string name="chat_starred">Nachricht markiert</string>
-    <string name="chat_unstarred">Markierung entfernt</string>
-    <string name="chat_message_starred">Markierte Nachricht</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d Bild</item>
         <item quantity="other">%1$d Bilder</item>

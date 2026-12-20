@@ -5,15 +5,15 @@
     <string name="spam_mark_intro">پیام‌های جدید از این شماره:</string>
     <string name="spam_mode_delete">حذف هنگام رسیدن</string>
     <string name="spam_mode_delete_hint">هرگز ذخیره نمی‌شود، بدون اعلان</string>
-    <string name="spam_mode_keep">نگه‌داشتن در پوشه مسدودشده</string>
+    <string name="spam_mode_keep">نگه‌داشتن در پوشه هرزنامه</string>
     <string name="spam_mode_keep_hint">بی‌صدا، به‌طور خودکار خالی می‌شود</string>
     <string name="spam_trash_chat">انتقال این گفتگو به سطل زباله</string>
     <string name="spammers_marked">علامت‌گذاری در %1$s</string>
     <string name="spammers_mode_delete">حذف هنگام رسیدن</string>
-    <string name="spammers_mode_keep">نگه‌داری در مسدودشده</string>
+    <string name="spammers_mode_keep">در هرزنامه نگه داشته می‌شود</string>
     <plurals name="spammers_since">
         <item quantity="one">%1$d از آن زمان</item>
         <item quantity="other">%1$d از آن زمان</item>
     </plurals>
-    <string name="spammers_unblocked">رفع مسدودی شد</string>
+    <string name="spammers_unblocked">به‌عنوان غیرهرزنامه علامت خورد</string>
 </resources>

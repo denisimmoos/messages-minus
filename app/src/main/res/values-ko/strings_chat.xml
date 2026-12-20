@@ -2,9 +2,9 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">보관</string>
-    <string name="chat_unblock">차단 해제</string>
-    <string name="chat_moved_to_spam">스팸으로 옮기고 차단함</string>
-    <string name="chat_unblock_number">번호 차단 해제</string>
+    <string name="chat_unblock">스팸 아님</string>
+    <string name="chat_moved_to_spam">스팸으로 표시됨</string>
+    <string name="chat_unblock_number">스팸 아님</string>
     <string name="chat_forward">전송</string>
     <string name="chat_forward_to">전송先</string>
     <string name="chat_share">공유</string>
@@ -66,9 +66,9 @@
     <string name="chat_archived">대화 보관됨</string>
     <string name="chat_moved_to_trash">대화가 휴지통으로 이동되었습니다</string>
     <string name="chat_forwarded">메시지가 전송되었습니다</string>
-    <string name="chat_blocked_send">이 번호는 차단되었습니다. 보내려면 차단 해제하시겠습니까?</string>
-    <string name="chat_number_blocked">번호가 차단되었습니다</string>
-    <string name="chat_number_unblocked">번호 차단이 해제되었습니다</string>
+    <string name="chat_blocked_send">이 번호는 스팸으로 표시되어 있습니다. 보내려면 스팸 아님으로 표시할까요?</string>
+    <string name="chat_number_blocked">스팸으로 표시됨</string>
+    <string name="chat_number_unblocked">스팸 아님으로 표시됨</string>
     <string name="chat_retry">다시 시도</string>
     <string name="chat_retry_sim">SIM으로 다시 시도</string>
     <string name="chat_sending_via">%s(으)로 보내는 중</string>
@@ -138,11 +138,6 @@
     <string name="chat_search_counter">%1$d/%2$d</string>
     <string name="chat_scroll_to_latest">최신 메시지로 이동</string>
     <string name="access_zoom_reset">확대 %1$d%%, 탭하여 초기화</string>
-    <string name="chat_star">별표 추가</string>
-    <string name="chat_unstar">별표 제거</string>
-    <string name="chat_starred">메시지에 별표를 추가했습니다</string>
-    <string name="chat_unstarred">별표를 제거했습니다</string>
-    <string name="chat_message_starred">별표 표시된 메시지</string>
     <plurals name="chat_album_photos">
         <item quantity="one">사진 %1$d장</item>
         <item quantity="other">사진 %1$d장</item>

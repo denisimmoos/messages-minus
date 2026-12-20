@@ -48,7 +48,6 @@ object SettingsSearch {
             R.string.settings_inbox_title,
             R.string.settings_scheduled_title,
             R.string.settings_pin_sim_card,
-            R.string.settings_mark_read_title,
             R.string.settings_notif_title,
             R.string.settings_bubbles_title,
             R.string.settings_theme_title,
@@ -60,7 +59,6 @@ object SettingsSearch {
             R.string.settings_import_title,
             R.string.settings_advanced_title)
         screen(Route.INBOX, R.string.settings_inbox_title,
-            R.string.settings_calendar_title,
             R.string.settings_pinned_title,
             R.string.swipe_left_title,
             R.string.swipe_right_title,
@@ -76,7 +74,6 @@ object SettingsSearch {
             R.string.settings_delay_secs_title)
         screen(Route.ADVANCED, R.string.settings_advanced_title,
             R.string.settings_link_behaviour_title,
-            R.string.settings_notif_title,
             R.string.settings_accessibility_title,
             R.string.accessibility_options_title,
             R.string.settings_retention_title,

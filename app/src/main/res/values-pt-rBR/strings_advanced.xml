@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">conversa associada a uma existente</string>
     <string name="transfer_conflict_conversation_unresolved">não foi possível associar a conversa</string>
     <string name="transfer_conflict_record_unreadable">não foi possível ler o registro</string>
-    <string name="transfer_conflict_part_too_large">anexo grande demais</string>
 </resources>

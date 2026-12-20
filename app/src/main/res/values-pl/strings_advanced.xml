@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">rozpoznano istniejącą rozmowę</string>
     <string name="transfer_conflict_conversation_unresolved">nie udało się dopasować rozmowy</string>
     <string name="transfer_conflict_record_unreadable">nie można odczytać wpisu</string>
-    <string name="transfer_conflict_part_too_large">za duży załącznik</string>
 </resources>

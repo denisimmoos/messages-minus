@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">تم مطابقة المحادثة مع محادثة موجودة</string>
     <string name="transfer_conflict_conversation_unresolved">تعذّرت مطابقة المحادثة</string>
     <string name="transfer_conflict_record_unreadable">تعذّرت قراءة السجل</string>
-    <string name="transfer_conflict_part_too_large">المرفق كبير جدًا</string>
 </resources>

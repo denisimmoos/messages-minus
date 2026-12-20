@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">Unterhaltung mit einer vorhandenen abgeglichen</string>
     <string name="transfer_conflict_conversation_unresolved">Unterhaltung konnte nicht abgeglichen werden</string>
     <string name="transfer_conflict_record_unreadable">Datensatz nicht lesbar</string>
-    <string name="transfer_conflict_part_too_large">Anhang zu groß</string>
 </resources>

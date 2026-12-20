@@ -65,7 +65,6 @@ import com.redpantyhose.messages_minus.data.DownloadsStore
 import com.redpantyhose.messages_minus.data.MmsSupport
 import com.redpantyhose.messages_minus.data.TrashedMessage
 import com.redpantyhose.messages_minus.data.Message
-import com.redpantyhose.messages_minus.data.MessageSearchFilters
 import com.redpantyhose.messages_minus.data.Repository
 import com.redpantyhose.messages_minus.sms.NotificationHelper
 import com.redpantyhose.messages_minus.data.ForwardPlan
@@ -336,12 +335,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun messageCountFlow(conversationId: Long): Flow<Int> = repo.messageCountFlow(conversationId)
 
     /** Conversations with a hit anywhere in their history, for the home search. */
-    fun conversationIdsMatchingMessage(
-        query: String,
-        hideLinks: Boolean,
-        filters: MessageSearchFilters? = null
-    ): Flow<Set<Long>> =
-        repo.conversationIdsMatchingMessage(query, hideLinks, filters)
+    fun conversationIdsMatchingMessage(query: String, hideLinks: Boolean): Flow<Set<Long>> =
+        repo.conversationIdsMatchingMessage(query, hideLinks)
 
     /** Ids of this conversation's messages a chat search can reach, oldest first. */
     fun messageIdsMatching(conversationId: Long, query: String, hideLinks: Boolean): Flow<List<Long>> =
@@ -408,23 +403,21 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setLocked(messageId: Long, locked: Boolean) =
         scope.launch { repo.setLockedSuspend(messageId, locked) }
 
-    /** Bookmarks or clears messages from the chat's selection toolbar (#394). */
-    fun setStarred(messageIds: List<Long>, starred: Boolean) =
-        scope.launch { repo.setStarred(messageIds, starred) }
-
     fun deleteMessage(messageId: Long) =
         scope.launch { repo.deleteMessageSuspend(messageId) }
 
     fun restoreMessage(messageId: Long) =
         scope.launch { repo.restoreMessageSuspend(messageId) }
 
-    fun markAllRead() {
+    /** Marks the chats read and takes their notifications out of the shade,
+     *  which otherwise stayed up for messages already read (#345 follow-up). */
+    fun markReadMany(ids: Collection<Long>) {
         val ctx = getApplication<android.app.Application>()
         scope.launch {
-            repo.markAllReadSuspend()
-            // Marking read used to leave the shade untouched, so the
-            // notifications for those very messages stayed up (#345 follow-up).
-            com.redpantyhose.messages_minus.sms.NotificationHelper.cancelAll(ctx)
+            ids.forEach { id ->
+                repo.markReadSuspend(id)
+                com.redpantyhose.messages_minus.sms.NotificationHelper.clearConversationNotification(ctx, id)
+            }
         }
     }
 
@@ -994,61 +987,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Imports an SMS Import / Export (sms-ie) backup file. [mode] REPLACE wipes
-     *  the current history first, matching the Restore option.
-     *
-     *  The full [Repository.ImportResult] is passed through rather than a
-     *  count: collapsing it to an Int is what made "wrong PIN" and "unreadable
-     *  file" both surface as one generic toast. */
-    fun importQuik(
-        uri: Uri,
-        mode: com.redpantyhose.messages_minus.data.ImportMode = com.redpantyhose.messages_minus.data.ImportMode.MERGE,
-        onResult: (com.redpantyhose.messages_minus.data.Repository.ImportResult) -> Unit
-    ) {
-        importLoading.value = 0
-        scope.launch {
-            val result = withContext(Dispatchers.IO) {
-                runCatching {
-                    repo.importQuikFrom(getApplication(), uri, mode)
-                }.getOrElse { e ->
-                    com.redpantyhose.messages_minus.data.Repository.ImportResult.Error(
-                        "Import error: ${e.message ?: e.javaClass.simpleName}"
-                    )
-                }
-            }
-            if (result is com.redpantyhose.messages_minus.data.Repository.ImportResult.Success) {
-                syncBadgeAfterImport(mode == com.redpantyhose.messages_minus.data.ImportMode.REPLACE)
-            }
-            onResult(result)
-        }
-    }
-
-    fun importSmsIe(
-        uri: Uri,
-        mode: com.redpantyhose.messages_minus.data.ImportMode = com.redpantyhose.messages_minus.data.ImportMode.MERGE,
-        onResult: (com.redpantyhose.messages_minus.data.Repository.ImportResult) -> Unit
-    ) {
-        importLoading.value = 0
-        scope.launch {
-            val result = withContext(Dispatchers.IO) {
-                runCatching {
-                    repo.importSmsIeFrom(getApplication(), uri, mode)
-                }.getOrElse { e ->
-                    com.redpantyhose.messages_minus.data.Repository.ImportResult.Error(
-                        "Import error: ${e.message ?: e.javaClass.simpleName}"
-                    )
-                }
-            }
-            if (result is com.redpantyhose.messages_minus.data.Repository.ImportResult.Success) {
-                syncChannelsAfterBulkImport()
-                syncBadgeAfterImport(mode == com.redpantyhose.messages_minus.data.ImportMode.REPLACE)
-            }
-            importLoading.value = null
-            refreshTransferLog()
-            onResult(result)
-        }
-    }
-
     fun peekBackupFormat(uri: Uri, onResult: (com.redpantyhose.messages_minus.data.BackupFormat) -> Unit) {        scope.launch {
             val format = withContext(Dispatchers.IO) {
                 repo.peekBackupFormat(getApplication(), uri)
@@ -1535,7 +1473,6 @@ open class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         applyFakeDualSim(intent)
-        applySmsIeProbe(intent)
         applyBackupProbe(intent)
         applyBackupExportProbe(intent)
         applyMmsRecheckProbe(intent)
@@ -1975,7 +1912,7 @@ open class MainActivity : FragmentActivity() {
                         "inbox" -> navRoute = "settings"
                         "new-group" -> navRoute = "new"
                         "group-name" -> navRoute = "new-group"
-                        "notif-settings" -> navRoute = "advanced"
+                        "notif-settings" -> navRoute = "settings"
                         "auto-delete" -> navRoute = "advanced"
                         "links" -> navRoute = "advanced"
                         "advanced" -> navRoute = "settings"
@@ -1990,7 +1927,7 @@ open class MainActivity : FragmentActivity() {
                         "advanced" to 2, "about" to 2, "accessibility" to 3,
                         "new-group" to 2,
                         "group-name" to 2,
-                        "notif-settings" to 3, "auto-delete" to 3, "links" to 3,
+                        "notif-settings" to 2, "auto-delete" to 3, "links" to 3,
                         "transfer-log" to 3,
                         "add-people" to 3, "mms-check" to 3, "scheduled" to 2)
                 val reduceMotion = vm.a11y.reduceMotionEnabled
@@ -2142,6 +2079,7 @@ open class MainActivity : FragmentActivity() {
                                         onOpenInbox = { navRoute = "inbox" },
                                         onOpenScheduled = { navRoute = "scheduled" },
                                         onOpenAbout = { navRoute = "about" },
+                                        onOpenNotifications = { navRoute = "notif-settings" },
                                         scrollState = settingsScroll
                                     )
                                     "inbox" -> InboxSettingsScreen(
@@ -2153,7 +2091,6 @@ open class MainActivity : FragmentActivity() {
                                         vm = vm,
                                         onBack = { navRoute = "settings" },
 onOpenAccessibility = { navRoute = "accessibility" },
-                                        onOpenNotifications = { navRoute = "notif-settings" },
                                         onOpenAutoDelete = { navRoute = "auto-delete" },
                                         onOpenLinks = { navRoute = "links" },
                                         onOpenMmsCheck = { navRoute = "mms-check" },
@@ -2191,7 +2128,7 @@ onOpenAccessibility = { navRoute = "accessibility" },
                                     )
                                     "notif-settings" -> NotificationSettingsScreen(
                                         vm = vm,
-                                        onBack = { navRoute = "advanced" }
+                                        onBack = { navRoute = "settings" }
                                     )
                                     "auto-delete" -> AutoDeleteSettingsScreen(
                                         vm = vm,
@@ -2533,9 +2470,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
         )
     }
 
-    /** Debug builds only: `--es sms_ie_probe <uri>` runs the sms-ie import so
-     *  the end-to-end path can be asserted on an emulator (the SAF picker is
-     *  not scriptable). */
     /** Debug builds only: `--es backup_probe <uri> [--es backup_probe_pin <pin>]`
      *  runs the backup restore so the end-to-end path can be asserted on an
      *  emulator, where the SAF picker is not scriptable. */
@@ -2579,27 +2513,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
                 is com.redpantyhose.messages_minus.data.Repository.ExportResult.Error -> result.attempts
             }
             android.util.Log.i("BackupProbe", "export ok=$ok attempts=$attempts")
-        }
-    }
-
-    private fun applySmsIeProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
-        val uri = intent.getStringExtra("sms_ie_probe") ?: return
-        val mode = if (intent.getStringExtra("sms_ie_probe_mode") == "replace") {
-            com.redpantyhose.messages_minus.data.ImportMode.REPLACE
-        } else {
-            com.redpantyhose.messages_minus.data.ImportMode.MERGE
-        }
-        val vm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class]
-        vm.importSmsIe(Uri.parse(uri), mode) { result ->
-            when (result) {
-                is com.redpantyhose.messages_minus.data.Repository.ImportResult.Success ->
-                    android.util.Log.i("SmsIeImport", "probe imported count=${result.merged}")
-                is com.redpantyhose.messages_minus.data.Repository.ImportResult.Error ->
-                    android.util.Log.e("SmsIeImport", "probe failed: ${result.message}")
-            }
         }
     }
 
@@ -2730,7 +2643,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
         applyFakeDualSim(intent)
         applyMmsProbe(intent)
         applyMmsStageProbe(intent)
-        applySmsIeProbe(intent)
         applyBackupProbe(intent)
         applyBackupExportProbe(intent)
         applyMmsRecheckProbe(intent)

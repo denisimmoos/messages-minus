@@ -23,9 +23,9 @@
     <string name="new_chat_send_to">ارسال به %s</string>
     <string name="text_placeholder">پیام</string>
     <string name="conversations_archived">بایگانی‌شده</string>
-    <string name="conversations_spam_blocked">مسدود</string>
+    <string name="conversations_spam_blocked">هرزنامه</string>
     <string name="conversations_back_to_top">بازگشت به بالا</string>
-    <string name="conversations_spam_blocked_empty">هیچ گفتگوی مسدودی نیست</string>
+    <string name="conversations_spam_blocked_empty">هرزنامه‌ای نیست</string>
     <string name="conversations_allow_sms_access">اجازه دسترسی به SMS</string>
     <string name="conversations_sms_permission">پیام‌ها برای نمایش گفتگوها در اینجا به اجازه خواندن پیامک‌های شما نیاز دارد.</string>
 
@@ -34,8 +34,8 @@
         <item quantity="one">این کار همه %1$d مورد را از این زبانه حذف می‌کند. قابل بازگشت نیست.</item>
         <item quantity="other">این کار همه %1$d مورد را از این زبانه حذف می‌کند. قابل بازگشت نیست.</item>
     </plurals>
-    <string name="spam_conversation_deleted">گفتگوی مسدود حذف شد</string>
-    <string name="spam_conversations_cleared">گفتگوهای مسدود پاک شدند</string>
+    <string name="spam_conversation_deleted">گفتگوی هرزنامه حذف شد</string>
+    <string name="spam_conversations_cleared">هرزنامه‌ها پاک شد</string>
     <string name="convo_marked_read">به‌عنوان خوانده‌شده علامت خورد</string>
     <string name="convo_marked_unread">به‌عنوان خوانده‌نشده علامت خورد</string>
     <string name="convo_pinned">سنجاق شد</string>
@@ -44,8 +44,4 @@
     <string name="search_scope_unread">خوانده‌نشده</string>
     <string name="search_scope_unread_empty">هیچ گفتگوی خوانده‌نشده‌ای نیست</string>
     <string name="search_scope_no_results">نتیجه‌ای پیدا نشد</string>
-    <string name="search_filter_from">از %s</string>
-    <string name="search_filter_attachments">دارای پیوست</string>
-    <string name="search_filter_before">قبل از %s</string>
-    <string name="search_filter_after">بعد از %s</string>
 </resources>

@@ -34,7 +34,6 @@
     <string name="settings_import_backup">导入备份</string>
     <string name="settings_loading">正在加载消息</string>
     <string name="settings_loading_progress">已加载 %s 条消息</string>
-    <string name="settings_mark_read">所有对话已标记为已读</string>
     <string name="settings_countdown_placeholder">%s 秒</string>
     <string name="settings_advanced_delete_permanently">永久删除？</string>
     <string name="settings_advanced_warning">不再显示此警告</string>
@@ -58,11 +57,8 @@
     <string name="settings_bubble_back_closes_subtitle">关闭：返回键保持气泡打开</string>
     <string name="settings_delivery_reports_title">送达报告</string>
     <string name="settings_delivery_reports_subtitle">追踪 SMS 消息是否已成功送达</string>
-    <string name="settings_mark_read_title">全部标记为已读</string>
     <string name="settings_bubbles_title">气泡</string>
     <string name="contact_bubble_conversation">以气泡形式显示</string>
-    <string name="settings_mark_read_confirm_title">全部标记为已读？</string>
-    <string name="settings_mark_read_confirm_message">所有对话的未读徽章都将被清除。此操作无法撤销。</string>
     <string name="settings_theme_title">选择主题</string>
     <string name="settings_pinned_title">置顶对话</string>
     <string name="settings_swipe_actions_title">滑动操作</string>
@@ -97,22 +93,22 @@
     <string name="settings_blocked_numbers_title">垃圾信息发送者</string>
     <string name="settings_blocked_numbers_none">没有标记为垃圾信息的号码</string>
     <plurals name="settings_blocked_numbers_count">
-        <item quantity="one">已阻止 %1$d 个</item>
-        <item quantity="other">已阻止 %1$d 个</item>
+        <item quantity="one">已标记为垃圾信息：%1$d</item>
+        <item quantity="other">已标记为垃圾信息：%1$d</item>
     </plurals>
     <string name="settings_privacy_title">隐私模式</string>
     <string name="settings_applock_title">应用锁定</string>
     <string name="settings_applock_subtitle">开启应用时需要指纹或密码验证</string>
     <string name="settings_trash_title">回收站</string>
     <string name="settings_retention_title">自动删除</string>
-    <string name="settings_choose_retention">适用于回收站、被阻止的消息和被阻止的发送者：</string>
-    <string name="settings_retention_subtitle">回收站和被阻止发送者的消息会自动清除</string>
+    <string name="settings_choose_retention">适用于回收站和垃圾信息：</string>
+    <string name="settings_retention_subtitle">回收站和垃圾信息会自动删除</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d 天</item>
         <item quantity="other">%1$d 天</item>
     </plurals>
     <string name="settings_retention_trash">已删除的对话</string>
-    <string name="settings_retention_blocked">被阻止的发送者</string>
+    <string name="settings_retention_blocked">垃圾信息</string>
     <string name="settings_retention_after">删除时间</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">%1$d 天后自动删除</item>
@@ -120,7 +116,7 @@
     </plurals>
     <string name="settings_retention_action_off">此文件夹已关闭自动删除</string>
     <string name="settings_retention_keep_trash">保留已删除的对话</string>
-    <string name="settings_retention_keep_spam">保留被阻止的消息和发送者</string>
+    <string name="settings_retention_keep_spam">垃圾信息保留时长</string>
     <string name="settings_backup_title">备份消息</string>
     <string name="settings_backup_location_default">默认文件夹</string>
     <string name="settings_backup_location_failed">此文件夹无法用于备份</string>
@@ -140,10 +136,6 @@
     <string name="settings_backup_saved_location_unencrypted">未加密的备份已保存到 %s</string>
     <string name="settings_import_title">导入消息</string>
     <string name="settings_import_subtitle">恢复备份</string>
-    <string name="settings_import_source_title">选择要导入的备份</string>
-    <string name="settings_import_source_own_title">Messages (.enc)</string>
-    <string name="settings_import_source_sms_ie_title">短信导入/导出 (.zip, .json)</string>
-    <string name="settings_import_quik_title">QUIK（QKSMS）备份</string>
     <string name="settings_pinch_zoom_title">双指缩放文字</string>
     <string name="settings_import_failed">导入失败：%s</string>
     <string name="settings_merge_title">与现有消息合并</string>
@@ -155,17 +147,6 @@
     <string name="settings_theme_dark">深色</string>
     <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">系统默认</string>
-    <string name="settings_calendar_title">日历</string>
-    <string name="settings_choose_calendar">选择日历</string>
-    <string name="calendar_auto">自动（按语言）</string>
-    <string name="calendar_gregorian">公历</string>
-    <string name="calendar_persian">波斯历（贾拉利）</string>
-    <string name="calendar_hijri">伊斯兰历（乌姆库拉）</string>
-    <string name="calendar_hebrew">希伯来历</string>
-    <string name="calendar_buddhist">佛历</string>
-    <string name="calendar_japanese">和历</string>
-    <string name="calendar_indian">印度历（塞迦）</string>
-    <string name="calendar_coptic">科普特历</string>
     <string name="convo_your_prefix">"我："</string>
     <plurals name="settings_restored_msg">
         <item quantity="one">已还原 %1$d 条消息。现有对话已保留。</item>
@@ -178,9 +159,9 @@
     <string name="settings_swipe_actions_change">更改</string>
     <string name="settings_link_behaviour_footer">选择消息中链接的行为：保持为纯文本、点击时打开，或打开前先询问你。</string>
     <string name="settings_notif_footer">控制哪些对话会通知你、是否发出声音，以及通知显示多久。</string>
-    <string name="settings_auto_delete_footer">已删除的对话、被屏蔽的消息和被屏蔽的发送者会先移至“垃圾邮件和已屏蔽”，然后才彻底清除。关闭自动删除时不会清除任何内容。</string>
+    <string name="settings_auto_delete_footer">已删除的对话和垃圾信息会在你选择的时间后清除。自动删除关闭时不会清除任何内容。</string>
     <string name="settings_accessibility_footer">无障碍模式会放大文字、点按区域和对比度。更改会应用到整个应用。</string>
-    <string name="settings_inbox_footer">归档、滑动操作、屏蔽和延迟发送适用于信息列表中的对话。</string>
+    <string name="settings_inbox_footer">滑动操作、垃圾信息和延迟发送适用于收件箱中的对话。</string>
     <string name="settings_search_hint">搜索设置</string>
     <string name="settings_search_none">没有匹配��设置</string>
     <string name="settings_theme_dynamic">动态</string>

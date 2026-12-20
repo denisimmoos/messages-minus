@@ -2,9 +2,9 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">Archivar</string>
-    <string name="chat_unblock">Desbloquear</string>
-    <string name="chat_moved_to_spam">Movido a spam y bloqueado</string>
-    <string name="chat_unblock_number">Desbloquear número</string>
+    <string name="chat_unblock">No es spam</string>
+    <string name="chat_moved_to_spam">Marcado como spam</string>
+    <string name="chat_unblock_number">No es spam</string>
     <string name="chat_forward">Reenviar</string>
     <string name="chat_forward_to">Reenviar a</string>
     <string name="chat_share">Compartir</string>
@@ -66,9 +66,9 @@
     <string name="chat_archived">Conversación archivada</string>
     <string name="chat_moved_to_trash">Conversación movida a la papelera</string>
     <string name="chat_forwarded">Mensaje reenviado</string>
-    <string name="chat_blocked_send">Este número está bloqueado. ¿Desbloquear para enviar?</string>
-    <string name="chat_number_blocked">Número bloqueado</string>
-    <string name="chat_number_unblocked">Número desbloqueado</string>
+    <string name="chat_blocked_send">Este número está marcado como spam. ¿Marcarlo como no spam para enviar?</string>
+    <string name="chat_number_blocked">Marcado como spam</string>
+    <string name="chat_number_unblocked">Marcado como no spam</string>
     <string name="chat_retry">Reintentar</string>
     <string name="chat_retry_sim">Reintentar con SIM</string>
     <string name="chat_sending_via">Enviando a través de %s</string>
@@ -138,11 +138,6 @@
     <string name="chat_search_counter">%1$d de %2$d</string>
     <string name="chat_scroll_to_latest">Ir al mensaje más reciente</string>
     <string name="access_zoom_reset">Zoom %1$d%%, toca para restablecer</string>
-    <string name="chat_star">Destacar</string>
-    <string name="chat_unstar">Quitar destacado</string>
-    <string name="chat_starred">Mensaje destacado</string>
-    <string name="chat_unstarred">Destacado quitado</string>
-    <string name="chat_message_starred">Mensaje destacado</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d foto</item>
         <item quantity="other">%1$d fotos</item>

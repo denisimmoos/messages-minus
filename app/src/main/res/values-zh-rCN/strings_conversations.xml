@@ -22,9 +22,9 @@
     <string name="new_chat_send_to">发送到 %s</string>
     <string name="text_placeholder">输入消息</string>
     <string name="conversations_archived">已归档</string>
-    <string name="conversations_spam_blocked">已阻止</string>
+    <string name="conversations_spam_blocked">垃圾信息</string>
     <string name="conversations_back_to_top">回到顶部</string>
-    <string name="conversations_spam_blocked_empty">没有已阻止的对话</string>
+    <string name="conversations_spam_blocked_empty">没有垃圾信息</string>
     <string name="conversations_allow_sms_access">允许短信访问</string>
     <string name="conversations_sms_permission">消息需要权限来读取您的短信，以便在此显示您的对话。</string>
 
@@ -33,8 +33,8 @@
         <item quantity="one">这将从此标签页中删除全部 %1$d 个项目。此操作无法撤销。</item>
         <item quantity="other">这将从此标签页中删除全部 %1$d 个项目。此操作无法撤销。</item>
     </plurals>
-    <string name="spam_conversation_deleted">已删除已屏蔽的对话</string>
-    <string name="spam_conversations_cleared">已清空已屏蔽的对话</string>
+    <string name="spam_conversation_deleted">已删除垃圾信息对话</string>
+    <string name="spam_conversations_cleared">已清空垃圾信息</string>
     <string name="convo_marked_read">已标记为已读</string>
     <string name="convo_marked_unread">已标记为未读</string>
     <string name="convo_pinned">已置顶</string>
@@ -43,8 +43,4 @@
     <string name="search_scope_unread">未读</string>
     <string name="search_scope_unread_empty">没有未读对话</string>
     <string name="search_scope_no_results">没有匹配项</string>
-    <string name="search_filter_from">来自 %s</string>
-    <string name="search_filter_attachments">含附件</string>
-    <string name="search_filter_before">%s 之前</string>
-    <string name="search_filter_after">%s 之后</string>
 </resources>

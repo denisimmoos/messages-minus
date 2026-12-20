@@ -22,9 +22,9 @@
     <string name="new_chat_send_to">An „%s“ senden</string>
     <string name="text_placeholder">Textnachricht</string>
     <string name="conversations_archived">Archiviert</string>
-    <string name="conversations_spam_blocked">Blockiert</string>
+    <string name="conversations_spam_blocked">Spam</string>
     <string name="conversations_back_to_top">Zum Seitenanfang</string>
-    <string name="conversations_spam_blocked_empty">Keine Spam- oder blockierten Unterhaltungen</string>
+    <string name="conversations_spam_blocked_empty">Kein Spam</string>
     <string name="conversations_allow_sms_access">SMS-Zugang erlauben</string>
     <string name="conversations_sms_permission">Messages benötigt Berechtigung, um Ihre SMS zu lesen, damit Ihre Unterhaltungen hier erscheinen.</string>
     <string name="spam_empty">Leeren</string>
@@ -32,8 +32,8 @@
         <item quantity="one">Dies entfernt %1$d Element aus diesem Tab. Dies kann nicht rückgängig gemacht werden.</item>
         <item quantity="other">Dies entfernt %1$d Elemente aus diesem Tab. Dies kann nicht rückgängig gemacht werden.</item>
     </plurals>
-    <string name="spam_conversation_deleted">Blockierte Unterhaltung gelöscht</string>
-    <string name="spam_conversations_cleared">Blockierte Unterhaltungen geleert</string>
+    <string name="spam_conversation_deleted">Spam-Chat gelöscht</string>
+    <string name="spam_conversations_cleared">Spam geleert</string>
     <string name="convo_marked_read">Als gelesen markiert</string>
     <string name="convo_marked_unread">Als ungelesen markiert</string>
     <string name="convo_pinned">Angeheftet</string>
@@ -42,8 +42,4 @@
     <string name="search_scope_unread">Ungelesen</string>
     <string name="search_scope_unread_empty">Keine ungelesenen Unterhaltungen</string>
     <string name="search_scope_no_results">Keine Treffer</string>
-    <string name="search_filter_from">Ab %s</string>
-    <string name="search_filter_attachments">Mit Anhang</string>
-    <string name="search_filter_before">Vor %s</string>
-    <string name="search_filter_after">Nach %s</string>
 </resources>

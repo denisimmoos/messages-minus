@@ -26,18 +26,6 @@ class ProviderMirrorWiringTest {
     }
 
     @Test
-    fun theSmsIeImportMirrorsIntoTheSystemProvider() {
-        val start = repo.indexOf("fun importSmsIeFrom(")
-        assertTrue("importSmsIeFrom not found", start > 0)
-        val body = repo.substring(start, repo.indexOf("\n    fun ", start + 1))
-        assertTrue(
-            "an sms-ie import must mirror into the system SMS store, or the phone's " +
-                "own messaging app never shows the imported history",
-            body.contains("pushLocalMessagesToProvider()")
-        )
-    }
-
-    @Test
     fun theMirrorSkipsMessagesThatAreAlreadyThere() {
         // One existence query per row is a binder round trip each, which dominates
         // a 50k import, so the live ids are read once.

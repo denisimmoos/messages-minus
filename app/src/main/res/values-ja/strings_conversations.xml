@@ -23,9 +23,9 @@
     <string name="new_chat_send_to">%s に送信</string>
     <string name="text_placeholder">テキストメッセージ</string>
     <string name="conversations_archived">アーカイブ</string>
-    <string name="conversations_spam_blocked">ブロック済み</string>
+    <string name="conversations_spam_blocked">迷惑メッセージ</string>
     <string name="conversations_back_to_top">一番上へ</string>
-    <string name="conversations_spam_blocked_empty">ブロックされた会話はありません</string>
+    <string name="conversations_spam_blocked_empty">迷惑メッセージはありません</string>
     <string name="conversations_allow_sms_access">SMSアクセスを許可</string>
     <string name="conversations_sms_permission">メッセージにはSMSを読み取る権限が必要です。これにより会話がここに表示されます。</string>
 
@@ -34,8 +34,8 @@
         <item quantity="one">このタブのすべての %1$d 項目が削除されます。元に戻せません。</item>
         <item quantity="other">このタブのすべての %1$d 項目が削除されます。元に戻せません。</item>
     </plurals>
-    <string name="spam_conversation_deleted">ブロックした会話を削除しました</string>
-    <string name="spam_conversations_cleared">ブロックした会話を空にしました</string>
+    <string name="spam_conversation_deleted">迷惑メッセージのチャットを削除しました</string>
+    <string name="spam_conversations_cleared">迷惑メッセージを消去しました</string>
     <string name="convo_marked_read">既読にしました</string>
     <string name="convo_marked_unread">未読にしました</string>
     <string name="convo_pinned">ピン留めしました</string>
@@ -44,8 +44,4 @@
     <string name="search_scope_unread">未読</string>
     <string name="search_scope_unread_empty">未読の会話はありません</string>
     <string name="search_scope_no_results">一致する項目はありません</string>
-    <string name="search_filter_from">差出人: %s</string>
-    <string name="search_filter_attachments">添付ファイルあり</string>
-    <string name="search_filter_before">%s より前</string>
-    <string name="search_filter_after">%s より後</string>
 </resources>

@@ -47,22 +47,6 @@ class DialogDirectionTest {
         )
     }
 
-    @Test
-    fun bothMarkAllReadDialogsPaintTheirCopyDirectionally() {
-        screens.forEach { (label, file) ->
-            val src = file.readText()
-            val at = src.indexOf("settings_mark_read_confirm_title")
-            assertTrue("$label: no mark-read dialog", at > 0)
-            val start = src.lastIndexOf("if (markReadDialog)", at)
-            val dialog = balancedBlock(src, src.indexOf('{', start))
-            assertEquals(
-                "$label: both the title and the body must paint in their own direction",
-                2,
-                Regex("""directionalStyle\(LocalTextStyle\.current, """).findAll(dialog).count()
-            )
-        }
-    }
-
     /** The default-SMS prompt is the screen a new Persian-locale user meets
      *  first, and it is the one that parked "?" in front of "app" (#362
      *  follow-up, seen in the field). It lives in MainActivity, not in a

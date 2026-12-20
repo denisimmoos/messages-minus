@@ -82,8 +82,8 @@ class BadgeAndBackupWiringTest {
     @Test
     fun everyImportRebuildsTheBadge() {
         val calls = Regex("syncBadgeAfterImport\\(").findAll(activity).count()
-        // One definition plus the three import paths (backup, QUIK, sms-ie).
-        assertEquals("all three importers must rebuild the badge", 4, calls)
+        // One definition plus the one import path (the app's own backup).
+        assertEquals("the backup import must rebuild the badge", 2, calls)
         assertTrue(
             "a replace swaps the database, so the shade still holds the old ids",
             "NotificationHelper.cancelAll(app)" in activity

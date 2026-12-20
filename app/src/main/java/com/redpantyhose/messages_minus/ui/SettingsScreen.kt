@@ -92,9 +92,6 @@ import com.redpantyhose.messages_minus.ui.theme.LocalLargeTouchTargets
 
 private enum class PinDialogMode { SET, ENTER }
 
-/** Which backup format the picked file belongs to. */
-private enum class ImportSource { OWN_BACKUP, SMS_IE, QUIK }
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
@@ -106,6 +103,7 @@ fun SettingsScreen(
     onOpenInbox: () -> Unit = {},
     onOpenScheduled: () -> Unit = {},
     onOpenAbout: () -> Unit = {},
+    onOpenNotifications: () -> Unit = {},
     scrollState: ScrollState = rememberScrollState()
 ) {
     BackHandler(onBack = onBack)
@@ -121,7 +119,6 @@ fun SettingsScreen(
     else pluralStringResource(R.plurals.settings_scheduled_count, scheduledAll.size, scheduledAll.size)
 
     var themeDialog by remember { mutableStateOf(false) }
-    var markReadDialog by remember { mutableStateOf(false) }
     val themeMode = vm.themeMode
 
     var privacyMode by remember(revision) { mutableStateOf(vm.settings.privacyModeEnabled) }
@@ -144,8 +141,6 @@ fun SettingsScreen(
         mutableStateOf(com.redpantyhose.messages_minus.data.BackupFormat.LEGACY)
     }
     var importModeDialog by remember { mutableStateOf(false) }
-    var importSourceDialog by remember { mutableStateOf(false) }
-    var pendingImportSource by remember { mutableStateOf(ImportSource.OWN_BACKUP) }
     var pinInput by remember { mutableStateOf("") }
     var pinConfirm by remember { mutableStateOf("") }
     var pinError by remember { mutableStateOf<String?>(null) }
@@ -187,31 +182,8 @@ fun SettingsScreen(
             vm.peekBackupFormat(it) { format ->
                 pendingImportUri = it
                 pendingImportFormat = format
-                pendingImportSource = ImportSource.OWN_BACKUP
                 importModeDialog = true
             }
-        }
-    }
-
-    val smsIeLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        uri?.let {
-            pendingImportUri = it
-            pendingImportSource = ImportSource.SMS_IE
-            importModeDialog = true
-        }
-    }
-
-    // QUIK's backup is its own entry and its own picker: the file is plain JSON
-    // and nothing about the sms-ie flow applies to it.
-    val quikLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        uri?.let {
-            pendingImportUri = it
-            pendingImportSource = ImportSource.QUIK
-            importModeDialog = true
         }
     }
 
@@ -353,7 +325,7 @@ fun SettingsScreen(
                 )
                 val selectedSub = sims.firstOrNull { it.subscriptionId == vm.settings.simSubscriptionId }
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
+                    position = RowPosition.LAST,
                     title = stringResource(R.string.settings_pin_sim_card),
                     subtitle = if (selectedSub == null) stringResource(R.string.sim_default)
                     else simSettingsLabel(context, selectedSub),
@@ -368,17 +340,13 @@ fun SettingsScreen(
                         }
                     }
                 )
-                SettingsRow(
-                    position = RowPosition.LAST,
-                    title = stringResource(R.string.settings_mark_read_title),
-                    onClick = { markReadDialog = true }
-                )
 
                 SettingsSectionHeader(stringResource(R.string.settings_notif_title))
                 SettingsRow(
                     position = RowPosition.FIRST,
                     title = stringResource(R.string.settings_notif_title),
-                    onClick = { openSystemNotificationSettings(context) }
+                    subtitle = stringResource(R.string.settings_notif_subtitle),
+                    onClick = onOpenNotifications
                 )
                 // Android owns this one: its per-app Bubbles page already carries
                 // the same All / Selected / Nothing choice.
@@ -457,7 +425,9 @@ fun SettingsScreen(
                     position = RowPosition.LAST,
                     title = stringResource(R.string.settings_import_title),
                     subtitle = stringResource(R.string.settings_import_subtitle),
-                    onClick = { importSourceDialog = true }
+                    onClick = {
+                        importLauncher.launch(arrayOf("application/octet-stream", "application/x-sqlite3"))
+                    }
                 )
 
                 Spacer(Modifier.height(SettingsLayout.GROUP_GAP))
@@ -524,36 +494,6 @@ fun SettingsScreen(
 
 
 
-    if (markReadDialog) {
-        AlertDialog(
-            onDismissRequest = { markReadDialog = false },
-            title = {
-                val title = stringResource(R.string.settings_mark_read_confirm_title)
-                Text(title, style = directionalStyle(LocalTextStyle.current, title))
-            },
-            text = {
-                val message = stringResource(R.string.settings_mark_read_confirm_message)
-                Text(message, style = directionalStyle(LocalTextStyle.current, message))
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    markReadDialog = false
-                    vm.markAllRead()
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.settings_mark_read),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }) { Text(stringResource(R.string.settings_mark_read_title)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { markReadDialog = false }) {
-                    Text(stringResource(R.string.common_cancel))
-                }
-            }
-        )
-    }
-
     if (simDialog) {
         var selected by remember { mutableIntStateOf(vm.settings.simSubscriptionId) }
         val options = mutableListOf(-1 to context.getString(R.string.settings_sim_default))
@@ -595,64 +535,6 @@ fun SettingsScreen(
         )
     }
 
-    if (importSourceDialog) {
-        var source by remember { mutableStateOf(ImportSource.OWN_BACKUP) }
-        fun launchPicker() {
-            importSourceDialog = false
-            if (source == ImportSource.OWN_BACKUP) {
-                importLauncher.launch(
-                    arrayOf("application/octet-stream", "application/x-sqlite3")
-                )
-            } else if (source == ImportSource.QUIK) {
-                quikLauncher.launch(arrayOf("application/json", "*/*"))
-            } else {
-                smsIeLauncher.launch(
-                    arrayOf(
-                        "application/zip",
-                        "application/json",
-                        "application/octet-stream",
-                        "*/*"
-                    )
-                )
-            }
-        }
-        AlertDialog(
-            onDismissRequest = { importSourceDialog = false },
-            title = { Text(stringResource(R.string.settings_import_source_title)) },
-            text = {
-                ImportRadioGroup(
-                    options = listOf(
-                        stringResource(R.string.settings_import_source_own_title) to "",
-                        stringResource(R.string.settings_import_source_sms_ie_title) to "",
-                        stringResource(R.string.settings_import_quik_title) to ""
-                    ),
-                    selectedIndex = when (source) {
-                        ImportSource.OWN_BACKUP -> 0
-                        ImportSource.SMS_IE -> 1
-                        ImportSource.QUIK -> 2
-                    },
-                    onSelect = {
-                        source = when (it) {
-                            0 -> ImportSource.OWN_BACKUP
-                            1 -> ImportSource.SMS_IE
-                            else -> ImportSource.QUIK
-                        }
-                    }
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { launchPicker() }) {
-                    Text(stringResource(R.string.common_continue))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { importSourceDialog = false }) {
-                    Text(stringResource(R.string.common_cancel))
-                }
-            }
-        )
-    }
-
     if (importModeDialog) {
         val uri = pendingImportUri
         var mode by remember {
@@ -660,16 +542,6 @@ fun SettingsScreen(
         }
         fun applyImport() {
             val target = uri ?: return
-            if (pendingImportSource == ImportSource.QUIK) {
-                vm.importQuik(target, mode, showImportResult)
-                return
-            }
-            if (pendingImportSource == ImportSource.SMS_IE) {
-                // The real ImportResult carries the reason; the old Int callback
-                // discarded it and showed one generic failure for every cause.
-                vm.importSmsIe(target, mode, showImportResult)
-                return
-            }
             when {
                 pendingImportFormat == com.redpantyhose.messages_minus.data.BackupFormat.PIN -> {
                     pinInput = ""
@@ -1064,16 +936,6 @@ private fun openSystemBubbleSettings(context: android.content.Context) {
     runCatching {
         context.startActivity(
             android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_BUBBLE_SETTINGS)
-                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
-                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
-    }
-}
-
-private fun openSystemNotificationSettings(context: android.content.Context) {
-    runCatching {
-        context.startActivity(
-            android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
         )

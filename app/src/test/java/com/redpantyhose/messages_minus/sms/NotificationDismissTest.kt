@@ -68,10 +68,10 @@ class NotificationDismissTest {
     }
 
     @Test
-    fun markingEverythingReadClearsTheShade() {
+    fun markingSelectedChatsReadClearsTheirNotifications() {
         assertTrue(
-            "mark-all-read must cancel the notifications it just read",
-            activity.contains("NotificationHelper.cancelAll(ctx)")
+            "mark-as-read must cancel the notifications it just read",
+            activity.contains("NotificationHelper.clearConversationNotification(ctx, id)")
         )
         assertTrue(
             "and the helper must exist",

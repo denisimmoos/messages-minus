@@ -23,9 +23,9 @@
     <string name="new_chat_send_to">Wyślij pod numer %s</string>
     <string name="text_placeholder">Wiadomość tekstowa</string>
     <string name="conversations_archived">Zarchiwizowane</string>
-    <string name="conversations_spam_blocked">Zablokowane</string>
+    <string name="conversations_spam_blocked">Spam</string>
     <string name="conversations_back_to_top">Wróć na górę</string>
-    <string name="conversations_spam_blocked_empty">Brak zablokowanych rozmów</string>
+    <string name="conversations_spam_blocked_empty">Brak spamu</string>
     <string name="conversations_allow_sms_access">Zezwól na dostęp do SMS</string>
     <string name="conversations_sms_permission">Aplikacja Wiadomości wymaga uprawnień do odczytu Twoich wiadomości SMS, aby rozmowy pojawiały się tutaj.</string>
 
@@ -36,8 +36,8 @@
         <item quantity="many">Spowoduje to usunięcie wszystkich %1$d elementów z tej karty. Nie można tego cofnąć.</item>
         <item quantity="other">Spowoduje to usunięcie wszystkich %1$d elementów z tej karty. Nie można tego cofnąć.</item>
     </plurals>
-    <string name="spam_conversation_deleted">Usunięto zablokowaną rozmowę</string>
-    <string name="spam_conversations_cleared">Usunięto zablokowane rozmowy</string>
+    <string name="spam_conversation_deleted">Usunięto czat ze spamem</string>
+    <string name="spam_conversations_cleared">Wyczyszczono spam</string>
     <string name="convo_marked_read">Oznaczono jako przeczytane</string>
     <string name="convo_marked_unread">Oznaczono jako nieprzeczytane</string>
     <string name="convo_pinned">Przypięto</string>
@@ -46,8 +46,4 @@
     <string name="search_scope_unread">Nieprzeczytane</string>
     <string name="search_scope_unread_empty">Brak nieprzeczytanych rozmów</string>
     <string name="search_scope_no_results">Brak wyników</string>
-    <string name="search_filter_from">Od %s</string>
-    <string name="search_filter_attachments">Z załącznikiem</string>
-    <string name="search_filter_before">Przed %s</string>
-    <string name="search_filter_after">Po %s</string>
 </resources>

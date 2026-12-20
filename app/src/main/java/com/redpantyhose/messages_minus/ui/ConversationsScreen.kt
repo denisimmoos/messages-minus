@@ -404,12 +404,12 @@ fun ConversationsScreen(
 
     val unreadAtTop = vm.settings.unreadAtTopEnabled
 
-    val resolved = rememberSearchQueryFilters(query, vm.settings.calendarSystem)
+    val searchText = query.trim()
 
-    val messageMatchIds = rememberMessageMatchIds(vm, resolved)
+    val messageMatchIds = rememberMessageMatchIds(vm, searchText)
 
     val displayed = rememberSearchResults(
-        conversations, showArchived, resolved, unreadAtTop, rowSettings.hideLinks, messageMatchIds
+        conversations, showArchived, searchText, unreadAtTop, rowSettings.hideLinks, messageMatchIds
     )
 
     // One Contacts pass for every row, so no avatar runs its own lookup while
@@ -465,6 +465,19 @@ fun ConversationsScreen(
         }
     }
 
+    // Marks the selected chats read, which with Select all is "mark everything
+    // as read"; undo restores exactly the ones that were unread.
+    fun markReadSelection() {
+        val ids = ConversationSelection.trashTargets(selectedIds, displayed.map { it.id })
+        if (ids.isEmpty()) return
+        val wereUnread = displayed.filter { it.id in ids && it.unreadCount > 0 }.map { it.id }
+        endSelection()
+        vm.markReadMany(ids)
+        showUndo(context.getString(R.string.convo_marked_read)) {
+            wereUnread.forEach { vm.setRead(it, false) }
+        }
+    }
+
     fun archiveSelection() {
         val ids = ConversationSelection.trashTargets(selectedIds, displayed.map { it.id })
         if (ids.isEmpty()) return
@@ -501,6 +514,7 @@ fun ConversationsScreen(
                     onClear = { endSelection() },
                     onDelete = { trashSelection() },
                     onArchive = { archiveSelection() },
+                    onMarkRead = { markReadSelection() },
                     onSelectAll = {
                         selectedIds = ConversationSelection.selectAll(displayed.map { it.id })
                     }
@@ -576,11 +590,6 @@ fun ConversationsScreen(
                     selected = searchScope,
                     onSelect = { searchScope = it }
                 )
-                // What the query was understood to filter by, removable with a
-                // tap; a plain query draws nothing here.
-                SearchFilterChips(resolved) { kind ->
-                    query = resolved.parsed.without(kind)
-                }
             }
 
             if (showArchived && !searching && archivedMessages.isNotEmpty()) {

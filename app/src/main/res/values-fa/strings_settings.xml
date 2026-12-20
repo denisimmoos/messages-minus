@@ -34,7 +34,6 @@
     <string name="settings_import_backup">وارد کردن پشتیبان</string>
     <string name="settings_loading">در حال بارگذاری پیام‌ها</string>
     <string name="settings_loading_progress">پیام‌های بارگذاری‌شده: %s</string>
-    <string name="settings_mark_read">همه گفتگوها خوانده‌شده علامت خوردند</string>
     <string name="settings_countdown_placeholder">%s ثانیه</string>
     <string name="settings_advanced_delete_permanently">برای همیشه حذف شود؟</string>
     <string name="settings_advanced_warning">دیگر این هشدار را نشان نده</string>
@@ -58,11 +57,8 @@
     <string name="settings_bubble_back_closes_subtitle">خاموش: دکمه بازگشت حباب را باز نگه می‌دارد</string>
     <string name="settings_delivery_reports_title">گزارش‌های تحویل</string>
     <string name="settings_delivery_reports_subtitle">بفهمید پیامک چه زمانی تحویل داده می‌شود</string>
-    <string name="settings_mark_read_title">علامت‌گذاری همه به‌عنوان خوانده‌شده</string>
     <string name="settings_bubbles_title">حباب‌ها</string>
     <string name="contact_bubble_conversation">نمایش در حباب</string>
-    <string name="settings_mark_read_confirm_title">همه به‌عنوان خوانده‌شده علامت بخورند؟</string>
-    <string name="settings_mark_read_confirm_message">نشان خوانده‌نشده روی همه گفتگوها پاک می‌شود. قابل بازگشت نیست.</string>
     <string name="settings_theme_title">انتخاب پوسته</string>
     <string name="settings_pinned_title">گفتگوهای سنجاق‌شده</string>
     <string name="settings_swipe_actions_title">کنش‌های کشیدن</string>
@@ -97,22 +93,22 @@
     <string name="settings_blocked_numbers_title">هرزنامه‌فرستان</string>
     <string name="settings_blocked_numbers_none">هیچ شماره‌ای به‌عنوان هرزنامه علامت‌گذاری نشده</string>
     <plurals name="settings_blocked_numbers_count">
-        <item quantity="one">%1$d مسدود</item>
-        <item quantity="other">%1$d مسدود</item>
+        <item quantity="one">علامت‌خورده به‌عنوان هرزنامه: %1$d</item>
+        <item quantity="other">علامت‌خورده به‌عنوان هرزنامه: %1$d</item>
     </plurals>
     <string name="settings_privacy_title">حالت حریم خصوصی</string>
     <string name="settings_applock_title">قفل برنامه</string>
     <string name="settings_applock_subtitle">نیاز به اثر انگشت یا پین برای باز کردن برنامه</string>
     <string name="settings_trash_title">سطل زباله</string>
     <string name="settings_retention_title">حذف خودکار</string>
-    <string name="settings_choose_retention">روی سطل زباله، پیام‌های مسدود و فرستنده‌های مسدود اعمال می‌شود:</string>
-    <string name="settings_retention_subtitle">سطل زباله و پیام‌های فرستنده‌های مسدود خودکار حذف می‌شوند</string>
+    <string name="settings_choose_retention">برای سطل زباله و هرزنامه اعمال می‌شود:</string>
+    <string name="settings_retention_subtitle">سطل زباله و هرزنامه به‌طور خودکار حذف می‌شوند</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d روز</item>
         <item quantity="other">%1$d روز</item>
     </plurals>
     <string name="settings_retention_trash">گفتگوهای حذف‌شده</string>
-    <string name="settings_retention_blocked">فرستنده‌های مسدود</string>
+    <string name="settings_retention_blocked">هرزنامه</string>
     <string name="settings_retention_after">حذف پس از</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">حذف خودکار پس از %1$d روز</item>
@@ -120,7 +116,7 @@
     </plurals>
     <string name="settings_retention_action_off">حذف خودکار برای این پوشه خاموش است</string>
     <string name="settings_retention_keep_trash">نگه داشتن گفتگوهای حذف‌شده برای</string>
-    <string name="settings_retention_keep_spam">نگه داشتن پیام‌ها و فرستنده‌های مسدود برای</string>
+    <string name="settings_retention_keep_spam">نگه‌داشتن هرزنامه به مدت</string>
     <string name="settings_backup_title">پشتیبان‌گیری از پیام‌ها</string>
     <string name="settings_backup_location_default">پوشه پیش‌فرض</string>
     <string name="settings_backup_location_failed">این پوشه برای پشتیبان‌گیری قابل استفاده نیست</string>
@@ -140,10 +136,6 @@
     <string name="settings_backup_saved_location_unencrypted">پشتیبان رمزنگاری‌نشده در %s ذخیره شد</string>
     <string name="settings_import_title">وارد کردن پیام‌ها</string>
     <string name="settings_import_subtitle">بازیابی یک پشتیبان</string>
-    <string name="settings_import_source_title">انتخاب پشتیبان برای وارد کردن</string>
-    <string name="settings_import_source_own_title">پیام‌ها (.enc)</string>
-    <string name="settings_import_source_sms_ie_title">SMS Import / Export (.zip, .json)</string>
-    <string name="settings_import_quik_title">پشتیبان QUIK (QKSMS)</string>
     <string name="settings_pinch_zoom_title">بزرگ‌نمایی متن گفتگو با دو انگشت</string>
     <string name="settings_import_failed">وارد کردن ناموفق بود: %s</string>
     <string name="settings_merge_title">ادغام با پیام‌های موجود</string>
@@ -155,17 +147,6 @@
     <string name="settings_theme_dark">تیره</string>
     <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">پیش‌فرض سیستم</string>
-    <string name="settings_calendar_title">تقویم</string>
-    <string name="settings_choose_calendar">انتخاب تقویم</string>
-    <string name="calendar_auto">خودکار (بر اساس زبان)</string>
-    <string name="calendar_gregorian">میلادی</string>
-    <string name="calendar_persian">فارسی (جلالی)</string>
-    <string name="calendar_hijri">اسلامی (ام‌القری)</string>
-    <string name="calendar_hebrew">عبری</string>
-    <string name="calendar_buddhist">بودایی</string>
-    <string name="calendar_japanese">ژاپنی</string>
-    <string name="calendar_indian">هندی (ساکا)</string>
-    <string name="calendar_coptic">قبطی</string>
     <string name="convo_your_prefix">"شما: "</string>
     <plurals name="settings_restored_msg">
         <item quantity="one">%1$d پیام بازیابی شد. گفتگوهای موجود حفظ شدند.</item>
@@ -178,9 +159,9 @@
     <string name="settings_swipe_actions_change">تغییر</string>
     <string name="settings_link_behaviour_footer">انتخاب کنید پیوندهای داخل پیام‌ها چگونه رفتار کنند: متن ساده بمانند، با ضربه باز شوند، یا پیش از باز شدن بپرسند.</string>
     <string name="settings_notif_footer">کنترل کنید کدام گفتگوها به شما اعلان می‌دهند، صدا دارند یا نه، و اعلان چه مدت می‌ماند.</string>
-    <string name="settings_auto_delete_footer">گفتگوهای حذف‌شده، پیام‌های مسدود و فرستنده‌های مسدود پیش از پاک شدن به هرزنامه و مسدود منتقل می‌شوند. تا وقتی حذف خودکار خاموش است چیزی پاک نمی‌شود.</string>
+    <string name="settings_auto_delete_footer">گفتگوهای حذف‌شده و هرزنامه پس از مدتی که انتخاب می‌کنید پاک می‌شوند. تا وقتی حذف خودکار خاموش است چیزی پاک نمی‌شود.</string>
     <string name="settings_accessibility_footer">حالت دسترس‌پذیری متن، ناحیه‌های لمس و کنتراست را بزرگ‌تر می‌کند. تغییرها در کل برنامه اعمال می‌شوند.</string>
-    <string name="settings_inbox_footer">بایگانی، کنش‌های کشیدن، مسدود کردن و ارسال با تأخیر روی گفتگوهای فهرست پیام‌ها اعمال می‌شوند.</string>
+    <string name="settings_inbox_footer">کارهای کشیدن، هرزنامه و ارسال با تأخیر برای گفتگوهای صندوق ورودی اعمال می‌شوند.</string>
     <string name="settings_search_hint">جستجوی تنظیمات</string>
     <string name="settings_search_none">هیچ تنظیمی مطابقت ندارد</string>
     <string name="settings_theme_dynamic">پویا</string>

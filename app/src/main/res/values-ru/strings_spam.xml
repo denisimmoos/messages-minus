@@ -5,17 +5,17 @@
     <string name="spam_mark_intro">Новые сообщения с этого номера:</string>
     <string name="spam_mode_delete">Удалять при получении</string>
     <string name="spam_mode_delete_hint">Не сохраняются, без уведомлений</string>
-    <string name="spam_mode_keep">Хранить в папке «Заблокированные»</string>
+    <string name="spam_mode_keep">Хранить в папке «Спам»</string>
     <string name="spam_mode_keep_hint">Без звука, очищается автоматически</string>
     <string name="spam_trash_chat">Переместить этот чат в корзину</string>
     <string name="spammers_marked">Помечен %1$s</string>
     <string name="spammers_mode_delete">удаляются при получении</string>
-    <string name="spammers_mode_keep">хранятся в «Заблокированных»</string>
+    <string name="spammers_mode_keep">хранятся в спаме</string>
     <plurals name="spammers_since">
         <item quantity="one">с тех пор: %1$d</item>
         <item quantity="few">с тех пор: %1$d</item>
         <item quantity="many">с тех пор: %1$d</item>
         <item quantity="other">с тех пор: %1$d</item>
     </plurals>
-    <string name="spammers_unblocked">Разблокирован</string>
+    <string name="spammers_unblocked">Помечено как не спам</string>
 </resources>

@@ -36,11 +36,6 @@ private const val SNAPSHOT_TTL_MS = 60L * 60L * 1000L
 private const val PIN_FORMAT = "PIN"
 private const val EXPORT_MODE = "none"
 
-/** Format label for an SMS Import / Export archive, which has no BackupFormat. */
-private const val SMS_IE_FORMAT = "sms-ie"
-
-/** Cap on a QUIK backup read into memory; its files are plain message JSON. */
-private const val MAX_QUIK_BYTES = 64 * 1024 * 1024
 /**
  * How a backup file is encoded.
  *
@@ -52,11 +47,8 @@ private const val MAX_QUIK_BYTES = 64 * 1024 * 1024
 enum class BackupFormat { PIN, LEGACY, RAW }
 enum class ImportMode { REPLACE, MERGE }
 
-/** Rows written per transaction while streaming a large backup. */
+/** Log tag for backup imports. */
 private const val TAG_IMPORT = "BackupImport"
-
-/** Rows written per transaction while streaming a large backup. */
-private const val IMPORT_BATCH = 500
 
 /** How often the importer reports progress, in records. */
 private const val IMPORT_PROGRESS_EVERY = 250
@@ -306,7 +298,7 @@ class Repository(private val context: Context) {
         val out = mutableListOf<Message>()
         db.readableDatabase.rawQuery(
             """SELECT id,body,timestamp,is_me,status,media_type,media_uri,reactions,locked,sub_id,
-               transport,delivered_at,address,starred,sys_id FROM messages
+               transport,delivered_at,address,sys_id FROM messages
                WHERE conversation_id=? AND deleted_at=0 ORDER BY timestamp DESC, id DESC LIMIT ? OFFSET ?""",
             arrayOf(conversationId.toString(), limit.toString(), offset.toString())
         ).use { c ->
@@ -327,8 +319,7 @@ class Repository(private val context: Context) {
                         transport = c.getString(10),
                         deliveredAt = c.getLong(11),
                         address = c.getString(12).orEmpty(),
-                        starred = c.getInt(13) == 1,
-                        sysId = c.getLong(14)
+                        sysId = c.getLong(13)
                     )
                 )
             }
@@ -340,59 +331,26 @@ class Repository(private val context: Context) {
         out.reversed()
     }
 
-    /** Bookmarks or clears [ids] (#394). Returns the number of rows changed. */
-    fun setStarred(ids: Collection<Long>, starred: Boolean): Int {
-        if (ids.isEmpty()) return 0
-        val list = ids.joinToString(",") { it.toString() }
-        val changed = db.writableDatabase.compileStatement(
-            "UPDATE messages SET starred=? WHERE id IN ($list) AND deleted_at=0"
-        ).use { st ->
-            st.bindLong(1, if (starred) 1 else 0)
-            st.executeUpdateDelete()
-        }
-        if (changed > 0) notifyChanged()
-        return changed
-    }
-
     /**
      * Conversations with at least one non-deleted message whose body contains
      * [query], case-insensitively — the home list's global message search, so a
      * word buried in an old message still surfaces its thread. Returns an empty
-     * set for a blank query with no message filters.
+     * set for a blank query.
      */
-    fun conversationIdsMatchingMessage(
-        query: String,
-        hideLinks: Boolean,
-        filters: MessageSearchFilters? = null
-    ): Flow<Set<Long>> = observe {
+    fun conversationIdsMatchingMessage(query: String, hideLinks: Boolean): Flow<Set<Long>> = observe {
         val out = mutableSetOf<Long>()
-        val filtersPresent = filters?.isPresent == true
-        if (query.isNotBlank() || filtersPresent) {
-            val clauses = mutableListOf("deleted_at=0")
-            val args = mutableListOf<String>()
-            if (query.isNotBlank()) {
-                // The LIKE is only a cheap prefilter: the visibility rule (a
-                // locked body never surfaces, hidden links match only
-                // redacted text) lives in MessageSearch, so SQL cannot
-                // quietly disagree with it.
-                clauses += "body LIKE ? ESCAPE '\\'"
-                args += "%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-            }
-            filters?.let {
-                if (it.hasAttachment) clauses += "media_uri != ''"
-                it.beforeEndMillis?.let { end -> clauses += "timestamp <= ?"; args += end.toString() }
-                it.afterStartMillis?.let { start -> clauses += "timestamp >= ?"; args += start.toString() }
-            }
+        if (query.isNotBlank()) {
+            // The LIKE is only a cheap prefilter: the visibility rule (a locked
+            // body never surfaces, hidden links match only redacted text) lives
+            // in MessageSearch, so SQL cannot quietly disagree with it.
+            val like = "%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
             db.readableDatabase.rawQuery(
-                "SELECT DISTINCT conversation_id, body, locked FROM messages WHERE " +
-                    clauses.joinToString(" AND "),
-                args.toTypedArray()
+                "SELECT DISTINCT conversation_id, body, locked FROM messages " +
+                    "WHERE deleted_at=0 AND body LIKE ? ESCAPE '\\'",
+                arrayOf(like)
             ).use { c ->
                 while (c.moveToNext()) {
-                    // With no text to match the row stands as SQL narrowed it;
-                    // a locked body only matters when the text is what matched.
-                    if (query.isBlank() ||
-                        MessageSearch.matchesVisible(
+                    if (MessageSearch.matchesVisible(
                             c.getString(1).orEmpty(), query, c.getInt(2) == 1, hideLinks
                         )
                     ) out += c.getLong(0)
@@ -1650,11 +1608,6 @@ class Repository(private val context: Context) {
         notifyChanged()
     }
 
-    fun markAllReadSuspend() {
-        db.writableDatabase.execSQL("UPDATE conversations SET unread_count=0")
-        notifyChanged()
-    }
-
     /** Moves a conversation to trash (soft delete); messages are kept for restore. */
     fun trashConversationSuspend(conversationId: Long) {
         db.writableDatabase.execSQL(
@@ -2815,24 +2768,7 @@ class Repository(private val context: Context) {
         const val CONVERSATION_MERGED = "conversation matched an existing one"
         const val CONVERSATION_UNRESOLVED = "conversation could not be matched"
         const val RECORD_UNREADABLE = "record could not be read"
-        const val PART_TOO_LARGE = "attachment too large"
     }
-
-    /**
-     * How a streaming import went.
-     *
-     * [skipped] and [truncated] are reported rather than swallowed: a 50k backup
-     * that silently loses records to a damaged line or an oversized photo is
-     * worse than one that says so.
-     */
-    data class ImportReport(
-        val added: Int,
-        val seen: Int,
-        val skipped: Int,
-        val truncated: Boolean = false,
-        /** Reason -> count; see [Conflict]. Empty for a run with nothing lost. */
-        val conflicts: Map<String, Int> = emptyMap()
-    )
 
     /** Bumps [reason] in a running tally, so each site reports its own loss. */
     private fun MutableMap<String, Int>.count(reason: String, by: Int = 1) {
@@ -2878,381 +2814,6 @@ class Repository(private val context: Context) {
                 conflicts = conflicts.filterValues { it > 0 }
             )
         )
-    }
-
-    /** Copies an imported MMS attachment into app storage and returns its URI. */
-    private fun storeImportedImage(bytes: ByteArray, msg: SmsIeBackup.Message): String {
-        return try {
-            val dir = File(context.filesDir, "mms-import").apply { mkdirs() }
-            val safeName = msg.imageName.ifBlank { "image.${SmsIeBackup.extensionFor(msg.imageMime)}" }
-                .replace(Regex("[^A-Za-z0-9._-]"), "_")
-            val file = File(dir, "${msg.timestamp}_$safeName")
-            file.writeBytes(bytes)
-            "content://${context.packageName}.fileprovider/mms/${file.name}"
-        } catch (_: Exception) {
-            ""
-        }
-    }
-
-    fun importSmsIeFrom(
-        context: Context,
-        uri: android.net.Uri,
-        mode: ImportMode = ImportMode.MERGE,
-        onProgress: ((done: Int, total: Int) -> Unit)? = null
-    ): ImportResult {
-        val staged = SmsIeReader.stage(context, uri, context.cacheDir)
-            ?: run {
-                recordTransfer(
-                    TransferOperation.IMPORT, SMS_IE_FORMAT, mode.name, false,
-                    "Cannot read that backup file"
-                )
-                return ImportResult.Error("Cannot read that backup file")
-            }
-        return staged.use {
-            val report = importStaged(staged, mode, onProgress)
-            when {
-                report.seen == 0 -> {
-                    recordTransfer(
-                        TransferOperation.IMPORT, SMS_IE_FORMAT, mode.name, false,
-                        "No messages found in that backup"
-                    )
-                    ImportResult.Error("No messages found in that backup")
-                }
-                // Partial success is still success: a backup with one unreadable
-                // record should not read as a total failure to the user.
-                else -> {
-                    // Mirror into the system SMS store, so the phone's own
-                    // messaging app shows the imported history too. Without this
-                    // an sms-ie import lives only here, and the user finds their
-                    // backup missing from the app they actually use day to day.
-                    pushLocalMessagesToProvider()
-                    recordTransfer(
-                        TransferOperation.IMPORT, SMS_IE_FORMAT, mode.name, true,
-                        "Imported ${report.added} of ${report.seen} message(s)",
-                        added = report.added,
-                        seen = report.seen,
-                        skipped = report.skipped,
-                        conflicts = report.conflicts
-                    )
-                    ImportResult.Success(report.added)
-                }
-            }
-        }
-    }
-
-    /**
-     * Imports a QUIK (QKSMS) backup.
-     *
-     * The file is converted to the sms-ie record shape and then handed to
-     * [importStaged], so dedupe, merge/replace, the provider mirror and the
-     * transfer log all behave exactly as they do for an sms-ie import. QUIK's
-     * format carries nothing else — its own screen says only SMS is supported —
-     * so "everything" here means every field it does write, including read
-     * state and the sent timestamp.
-     */
-    fun importQuikFrom(
-        context: Context,
-        uri: android.net.Uri,
-        mode: ImportMode = ImportMode.MERGE,
-        onProgress: ((done: Int, total: Int) -> Unit)? = null
-    ): ImportResult {
-        val objectJson = runCatching {
-            context.contentResolver.openInputStream(uri)?.use { stream ->
-                val text = stream.bufferedReader().readText()
-                if (text.length > MAX_QUIK_BYTES) null else org.json.JSONObject(text)
-            }
-        }.getOrNull()
-        if (objectJson == null) {
-            recordTransfer(
-                TransferOperation.IMPORT, QuikBackup.FORMAT, mode.name, false,
-                "Cannot read that QUIK backup"
-            )
-            return ImportResult.Error("Cannot read that QUIK backup")
-        }
-        val records = ArrayList<String>()
-        QuikBackup.toRecords(objectJson) { records.add(it) }
-        if (records.isEmpty()) {
-            recordTransfer(
-                TransferOperation.IMPORT, QuikBackup.FORMAT, mode.name, false,
-                "No messages found in that backup"
-            )
-            return ImportResult.Error("No messages found in that backup")
-        }
-        val staged = SmsIeReader.stageRecords(records, context.cacheDir)
-        return staged.use {
-            val report = importStaged(staged, mode, onProgress)
-            pushLocalMessagesToProvider()
-            recordTransfer(
-                TransferOperation.IMPORT, QuikBackup.FORMAT, mode.name, true,
-                "Imported ${report.added} of ${report.seen} message(s)",
-                added = report.added,
-                seen = report.seen,
-                skipped = report.skipped,
-                conflicts = report.conflicts
-            )
-            ImportResult.Success(report.added)
-        }
-    }
-
-    /**
-     * Streams a staged backup into the database.
-     *
-     * Three things make this survive a 50k-message backup with images:
-     *
-     *  - records are read and written one at a time, in batches, so neither the
-     *    message list nor the MMS payload is ever fully resident;
-     *  - conversations are looked up through a map built once, instead of
-     *    re-scanning the whole table per message, which was quadratic;
-     *  - a record that fails to insert costs that record, not the batch and not
-     *    the import. One bad row used to discard everything with it.
-     */
-    fun importStaged(
-        staged: SmsIeReader.Staged,
-        mode: ImportMode = ImportMode.MERGE,
-        onProgress: ((done: Int, total: Int) -> Unit)? = null
-    ): ImportReport {
-        if (SmsIeBackupPolicy.clearsExisting(mode)) clearAllMessages()
-
-        val database = db.writableDatabase
-        val byAddress = HashMap<String, Long>()
-        database.rawQuery("SELECT id, address FROM conversations", null).use { c ->
-            while (c.moveToNext()) {
-                val id = c.getLong(0)
-                val address = c.getString(1) ?: continue
-                byAddress[address] = id
-                // Also key the canonical spelling, so a backup written with a
-                // different national/E.164 formatting still finds the thread.
-                val canon = canonical(address)
-                if (canon != address) byAddress.putIfAbsent(canon, id)
-            }
-        }
-
-        // Existing groups, keyed by their participant set, so a merge import
-        // files straight back into the thread the user already has.
-        val groupIds = HashMap<String, Long>()
-        run {
-            val byConversation = HashMap<Long, MutableList<String>>()
-            database.rawQuery(
-                "SELECT conversation_id, address FROM conversation_recipients", null
-            ).use { c ->
-                while (c.moveToNext()) {
-                    byConversation.getOrPut(c.getLong(0)) { mutableListOf() } += c.getString(1)
-                }
-            }
-            byConversation.forEach { (id, people) ->
-                if (people.size > 1) groupIds.putIfAbsent(ImportGroups.key(people), id)
-            }
-        }
-        val ownNumbers = ownNumbersBlocking()
-
-        val batch = ArrayList<SmsIeBackup.Message>(IMPORT_BATCH)
-        var added = 0
-        var seen = 0
-        var skipped = 0
-        var truncated = staged.skippedParts.isNotEmpty()
-        val conflicts = LinkedHashMap<String, Int>()
-        conflicts.count(Conflict.PART_TOO_LARGE, staged.skippedParts.size)
-        // Only meaningful when merging. After a Replace the table is empty, so
-        // seeding from it would cost a full scan to find nothing.
-        val known = if (SmsIeBackupPolicy.clearsExisting(mode)) HashSet()
-        else existingMessageKeys()
-
-        fun flush() {
-            if (batch.isEmpty()) return
-            val rows = batch.sortedBy { it.timestamp }
-            batch.clear()
-            // Snapshot the shared tally so a retried batch starts from the state
-            // before its rolled-back attempt rather than double-counting it.
-            val baseAdded = added
-            val baseSkipped = skipped
-            val baseConflicts = LinkedHashMap(conflicts)
-            val baseKnown = HashSet(known)
-            val baseByAddress = HashMap(byAddress)
-            val baseGroupIds = HashMap(groupIds)
-            val outcome = TransferRetry.run {
-                added = baseAdded
-                skipped = baseSkipped
-                conflicts.clear()
-                conflicts.putAll(baseConflicts)
-                known.clear()
-                known.addAll(baseKnown)
-                byAddress.clear()
-                byAddress.putAll(baseByAddress)
-                groupIds.clear()
-                groupIds.putAll(baseGroupIds)
-                database.beginTransaction()
-                try {
-                    for (msg in rows) {
-                        val address = canonical(msg.address).ifEmpty { msg.address }
-                        val group = if (msg.isMms) {
-                            ImportGroups.members(msg.address, msg.recipients, ownNumbers)
-                        } else {
-                            emptyList()
-                        }
-                        val groupKey = if (group.size > 1) ImportGroups.key(group) else null
-                        val threadKey = if (groupKey != null && msg.threadId > 0) {
-                            "thread:${msg.threadId}"
-                        } else {
-                            null
-                        }
-                        var cid: Long? = if (groupKey != null) {
-                            groupIds[groupKey] ?: threadKey?.let { groupIds[it] }
-                        } else {
-                            byAddress[address] ?: byAddress[msg.address]
-                        }
-                        if (cid == null && groupKey != null) {
-                            // A thread from another phone has no usable address,
-                            // so the first member stands in for it; the group's
-                            // identity is the participant set.
-                            cid = database.insert("conversations", null, ContentValues().apply {
-                                put("address", group.first())
-                                put("name", "")
-                            })
-                            if (cid <= 0) {
-                                skipped++
-                                conflicts.count(Conflict.CONVERSATION_UNRESOLVED)
-                                continue
-                            }
-                            for (person in group) {
-                                database.execSQL(
-                                    "INSERT OR IGNORE INTO conversation_recipients(conversation_id, address) VALUES(?,?)",
-                                    arrayOf(cid, person)
-                                )
-                                upsertParticipant(database, person)
-                            }
-                            ensureGroupTitle(cid)
-                        } else if (cid == null) {
-                            cid = database.insert("conversations", null, ContentValues().apply {
-                                put("address", address)
-                                put("name", contactNameFor(address) ?: address)
-                            })
-                            if (cid <= 0) {
-                                skipped++
-                                conflicts.count(Conflict.CONVERSATION_UNRESOLVED)
-                                continue
-                            }
-                            byAddress[address] = cid
-                        } else if (groupKey != null) {
-                            // The thread may have gained a member since its first
-                            // message; keep the roster complete.
-                            for (person in group) {
-                                database.execSQL(
-                                    "INSERT OR IGNORE INTO conversation_recipients(conversation_id, address) VALUES(?,?)",
-                                    arrayOf(cid, person)
-                                )
-                            }
-                        }
-                        if (groupKey != null) {
-                            groupIds[groupKey] = cid
-                            threadKey?.let { groupIds[it] = cid }
-                        }
-                        val transport = if (msg.isMms) MmsSupport.TRANSPORT_MMS else MmsSupport.TRANSPORT_SMS
-                        val key = messageKey(address, msg.timestamp, msg.isMe, msg.body, transport)
-                        if (!known.add(key)) {
-                            skipped++
-                            conflicts.count(Conflict.ALREADY_PRESENT)
-                            continue
-                        }
-                        val image = msg.imageBytes
-                        val row = database.insert("messages", null, ContentValues().apply {
-                            put("conversation_id", cid)
-                            put("body", msg.body)
-                            put("timestamp", msg.timestamp)
-                            put("is_me", if (msg.isMe) 1 else 0)
-                            put("status", msg.status)
-                            put("transport", transport)
-                            put("media_type", if (image != null) "image" else "text")
-                            put("media_uri", if (image != null) storeImportedImage(image, msg) else "")
-                            // In a group bubble the sender is what labels it.
-                            if (groupKey != null && !msg.isMe) put("address", msg.address)
-                        })
-                        if (row <= 0) {
-                            skipped++
-                            conflicts.count(Conflict.RECORD_UNREADABLE)
-                            continue
-                        }
-                        if (!msg.isMe && !msg.read) {
-                            database.execSQL(
-                                "UPDATE conversations SET unread_count=unread_count+1 WHERE id=?",
-                                arrayOf(cid)
-                            )
-                        }
-                        upsertParticipant(database, address)
-                        added++
-                    }
-                    database.setTransactionSuccessful()
-                } finally {
-                    database.endTransaction()
-                }
-            }
-            if (outcome is TransferRetry.Result.Failure) {
-                // A batch that keeps failing must not take the rest of the
-                // import with it; the rows already written in it are lost, and
-                // that is reported rather than hidden.
-                added = baseAdded
-                skipped = baseSkipped + rows.size
-                conflicts.clear()
-                conflicts.putAll(baseConflicts)
-                conflicts.count(Conflict.RECORD_UNREADABLE, rows.size)
-                Log.w(
-                    "SmsIeImport",
-                    "batch failed after ${outcome.attempts} attempt(s): ${outcome.error.message}"
-                )
-            }
-        }
-
-        SmsIeReader.forEachRecord(staged) { json ->
-            val msg = SmsIeBackup.record(json) { name ->
-                if (staged.wasSkipped(name)) null else staged.partBytes(name)
-            }
-            seen++
-            if (msg == null) {
-                skipped++
-                conflicts.count(Conflict.RECORD_UNREADABLE)
-            } else {
-                batch.add(msg)
-                if (batch.size >= IMPORT_BATCH) flush()
-            }
-            if (seen % IMPORT_PROGRESS_EVERY == 0) onProgress?.invoke(seen, 0)
-        }
-        flush()
-
-        refreshConversationSnippets()
-        reMigrateParticipants()
-        notifyChanged()
-        onProgress?.invoke(seen, seen)
-        return ImportReport(added, seen, skipped, truncated, conflicts)
-    }
-
-    /**
-     * Identity of a message for duplicate detection: the same conversation, the
-     * same instant, the same direction, transport and text. Deliberately not the
-     * provider id — that belongs to whichever device issued it.
-     */
-    private fun messageKey(
-        address: String,
-        timestamp: Long,
-        isMe: Boolean,
-        body: String,
-        transport: String
-    ): String = "$address|$timestamp|${if (isMe) 1 else 0}|$transport|$body"
-
-    /** Keys for every message already stored, so a merge can skip repeats. */
-    private fun existingMessageKeys(): HashSet<String> {
-        val keys = HashSet<String>()
-        val addressByConvo = HashMap<Long, String>()
-        db.readableDatabase.rawQuery("SELECT id, address FROM conversations", null).use { c ->
-            while (c.moveToNext()) addressByConvo[c.getLong(0)] = c.getString(1) ?: ""
-        }
-        db.readableDatabase.rawQuery(
-            "SELECT conversation_id, timestamp, is_me, body, transport FROM messages", null
-        ).use { c ->
-            while (c.moveToNext()) {
-                val address = addressByConvo[c.getLong(0)] ?: continue
-                keys += messageKey(address, c.getLong(1), c.getInt(2) == 1, c.getString(3) ?: "", c.getString(4) ?: "")
-            }
-        }
-        return keys
     }
 
     /** Drops every stored message and conversation, leaving settings intact. */
@@ -3364,7 +2925,7 @@ class Repository(private val context: Context) {
             )
 
             if (mode == ImportMode.MERGE || !BackupSchema.importsDirectly(relation)) {
-                val clearFirst = SmsIeBackupPolicy.clearsExisting(mode)
+                val clearFirst = mode == ImportMode.REPLACE
                 when (val merge = TransferRetry.run {
                     mergeDatabase(tempFile, onProgress, clearFirst)
                 }) {

@@ -23,9 +23,9 @@
     <string name="new_chat_send_to">Отправить на номер %s</string>
     <string name="text_placeholder">Текстовое сообщение</string>
     <string name="conversations_archived">Архив</string>
-    <string name="conversations_spam_blocked">Заблокировано</string>
+    <string name="conversations_spam_blocked">Спам</string>
     <string name="conversations_back_to_top">Наверх</string>
-    <string name="conversations_spam_blocked_empty">Нет заблокированных переписок</string>
+    <string name="conversations_spam_blocked_empty">Спама нет</string>
     <string name="conversations_allow_sms_access">Разрешить доступ к SMS</string>
     <string name="conversations_sms_permission">Messages нужен доступ к SMS, чтобы ваши переписки отображались здесь.</string>
 
@@ -36,8 +36,8 @@
         <item quantity="many">Все элементы (%1$d) на этой вкладке будут удалены. Отменить нельзя.</item>
         <item quantity="other">Все элементы (%1$d) на этой вкладке будут удалены. Отменить нельзя.</item>
     </plurals>
-    <string name="spam_conversation_deleted">Заблокированный чат удалён</string>
-    <string name="spam_conversations_cleared">Заблокированные чаты очищены</string>
+    <string name="spam_conversation_deleted">Спам-чат удалён</string>
+    <string name="spam_conversations_cleared">Спам очищен</string>
     <string name="convo_marked_read">Отмечено прочитанным</string>
     <string name="convo_marked_unread">Отмечено непрочитанным</string>
     <string name="convo_pinned">Закреплено</string>
@@ -46,8 +46,4 @@
     <string name="search_scope_unread">Непрочитанные</string>
     <string name="search_scope_unread_empty">Нет непрочитанных бесед</string>
     <string name="search_scope_no_results">Совпадений нет</string>
-    <string name="search_filter_from">От %s</string>
-    <string name="search_filter_attachments">С вложением</string>
-    <string name="search_filter_before">До %s</string>
-    <string name="search_filter_after">После %s</string>
 </resources>

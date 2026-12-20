@@ -34,15 +34,11 @@ class SettingsSearchNewUiTest {
     }
 
     @Test
-    fun aRepeatedLabelIsKeptSeparatePerScreen() {
+    fun notificationsIsListedOnlyOnTheMainSettingsScreen() {
         val copies = SettingsSearch.NEW_OPTIONS.filter {
             it.rowRes == com.redpantyhose.messages_minus.R.string.settings_notif_title
         }
-        assertEquals(2, copies.size)
-        assertEquals(
-            setOf(SettingsSearch.Route.SETTINGS, SettingsSearch.Route.ADVANCED),
-            copies.map { it.route }.toSet()
-        )
+        assertEquals(listOf(SettingsSearch.Route.SETTINGS), copies.map { it.route })
     }
 
     @Test

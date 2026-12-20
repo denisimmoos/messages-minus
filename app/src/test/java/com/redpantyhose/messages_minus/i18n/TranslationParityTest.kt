@@ -93,18 +93,13 @@ class TranslationParityTest {
             "settings_advanced_emoji_button",
             "diagnostics_clip_label", "settings_sim_unknown", "chat_moved_to_spam",
             "chat_select_all", "chat_trash", "message_details_title", "message_status_failed",
-            "chat_alphanumeric_notice", "common_continue", "access_blocked",
-            "conversations_spam_blocked",
-            "notif_you", "crash_report_title", "crash_report_message", "crash_report_clip_label",
+            "chat_alphanumeric_notice", "notif_you", "crash_report_title", "crash_report_message", "crash_report_clip_label",
             "settings_blocked_numbers_title",
             "settings_retention_title", "settings_retention_action_active", "settings_retention_keep_spam",
             "settings_backup_save_to",
-            "settings_backup_saved_location", "settings_import_source_title",
+            "settings_backup_saved_location",
             "spam_empty", "spam_empty_confirm", "spam_conversation_deleted",
             "spam_conversations_cleared",
-            "settings_calendar_title", "settings_choose_calendar", "calendar_auto",
-            "calendar_gregorian", "calendar_persian", "calendar_hijri", "calendar_hebrew",
-            "calendar_buddhist", "calendar_japanese", "calendar_indian", "calendar_coptic",
         )
         assertTrue("base must define the tracked keys", baseStrings.keys.containsAll(mustBeLocalized))
         val problems = mutableListOf<String>()

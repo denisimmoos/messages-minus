@@ -23,7 +23,7 @@ class SettingsStructureTest {
         "row:settings_about_title",
         "header:settings_section_chats",
         "row:settings_inbox_title", "row:settings_scheduled_title",
-        "row:settings_pin_sim_card", "row:settings_mark_read_title",
+        "row:settings_pin_sim_card",
         "header:settings_notif_title",
         "row:settings_notif_title", "row:settings_bubbles_title",
         "header:settings_section_look",
@@ -53,7 +53,7 @@ class SettingsStructureTest {
             """SettingsSectionHeader\(|position = RowPosition\.(\w+)"""
         ).findAll(screen).map { it.groupValues[1].ifEmpty { "|" } }.joinToString(" ")
         assertEquals(
-            "SINGLE | FIRST MIDDLE MIDDLE LAST | FIRST LAST | SINGLE | FIRST LAST | FIRST LAST | FIRST LAST SINGLE",
+            "SINGLE | FIRST MIDDLE LAST | FIRST LAST | SINGLE | FIRST LAST | FIRST LAST | FIRST LAST SINGLE",
             positions
         )
     }

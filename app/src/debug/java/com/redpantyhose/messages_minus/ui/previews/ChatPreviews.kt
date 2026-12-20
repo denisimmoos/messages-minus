@@ -32,7 +32,6 @@ import com.redpantyhose.messages_minus.ui.VideoBubble
 import com.redpantyhose.messages_minus.ui.VideoPlayerDialog
 import com.redpantyhose.messages_minus.ui.ScheduledBubble
 import com.redpantyhose.messages_minus.ui.SimPickerDialog
-import com.redpantyhose.messages_minus.ui.StarBadge
 import com.redpantyhose.messages_minus.ui.TextCopyDialog
 import com.redpantyhose.messages_minus.ui.ForwardPicker
 import com.redpantyhose.messages_minus.ui.ImagePreview
@@ -110,7 +109,6 @@ private fun MessageSelectionToolbarPreview() {
         MessageSelectionToolbar(
             count = 3,
             allLocked = false,
-            allStarred = false,
             onSelectAll = {},
             onSelectText = {},
             saveTarget = MmsSupport.SaveTarget.AUDIO,
@@ -118,7 +116,6 @@ private fun MessageSelectionToolbarPreview() {
             onClose = {},
             onCopy = {},
             onForward = {},
-            onToggleStar = {},
             onShare = {},
             onViewDetails = {},
             onDelete = {},
@@ -129,7 +126,6 @@ private fun MessageSelectionToolbarPreview() {
         MessageSelectionToolbar(
             count = 2,
             allLocked = true,
-            allStarred = true,
             onSelectAll = {},
             onSelectText = null,
             saveTarget = null,
@@ -137,7 +133,6 @@ private fun MessageSelectionToolbarPreview() {
             onClose = {},
             onCopy = {},
             onForward = {},
-            onToggleStar = {},
             onShare = {},
             onViewDetails = {},
             onDelete = {},
@@ -162,13 +157,6 @@ private fun ScheduledBubblePreview() {
             onCancel = {}
         )
     }
-}
-
-@PreviewLightDark
-@Preview(name = "Starred badge", showBackground = true, widthDp = 120)
-@Composable
-private fun StarBadgePreview() {
-    Stage { StarBadge() }
 }
 
 @PreviewLightDark

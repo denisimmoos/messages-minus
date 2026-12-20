@@ -5,7 +5,6 @@ import com.redpantyhose.messages_minus.data.InboundKind
 import com.redpantyhose.messages_minus.data.MmsBlockRouting
 import com.redpantyhose.messages_minus.data.NotificationActionExtras
 import com.redpantyhose.messages_minus.data.ReactionFallback
-import com.redpantyhose.messages_minus.data.SearchFilters
 import com.redpantyhose.messages_minus.data.UnreadCountRestore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -16,16 +15,6 @@ import org.junit.Test
 class Lane3UxMessagingTest {
 
     // Draft autosave
-
-    // Search groundwork
-
-    @Test
-    fun anyFilterCoversFromAndMessageFilters() {
-        assertFalse(SearchFilters.parse("plain text").filters.hasAnyFilter)
-        assertTrue(SearchFilters.parse("from:Campus cat").filters.hasAnyFilter)
-        assertTrue(SearchFilters.parse("has:attachment cat").filters.hasAnyFilter)
-        assertTrue(SearchFilters.parse("cat").filters.plainText == "cat")
-    }
 
     // Notification extras, mute, unread restore
 

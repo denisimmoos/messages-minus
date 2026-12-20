@@ -5,15 +5,15 @@
     <string name="spam_mark_intro">Novas mensagens deste número:</string>
     <string name="spam_mode_delete">Excluir ao chegar</string>
     <string name="spam_mode_delete_hint">Nunca são salvas, sem notificação</string>
-    <string name="spam_mode_keep">Manter na pasta Bloqueados</string>
+    <string name="spam_mode_keep">Manter na pasta Spam</string>
     <string name="spam_mode_keep_hint">Em silêncio, esvaziada automaticamente</string>
     <string name="spam_trash_chat">Mover esta conversa para a lixeira</string>
     <string name="spammers_marked">Marcado em %1$s</string>
     <string name="spammers_mode_delete">excluídas ao chegar</string>
-    <string name="spammers_mode_keep">mantidas em Bloqueados</string>
+    <string name="spammers_mode_keep">mantidas em Spam</string>
     <plurals name="spammers_since">
         <item quantity="one">%1$d desde então</item>
         <item quantity="other">%1$d desde então</item>
     </plurals>
-    <string name="spammers_unblocked">Desbloqueado</string>
+    <string name="spammers_unblocked">Marcado como não spam</string>
 </resources>

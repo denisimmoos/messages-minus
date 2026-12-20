@@ -23,9 +23,9 @@
     <string name="new_chat_send_to">받는사람: %s</string>
     <string name="text_placeholder">문자 메시지</string>
     <string name="conversations_archived">보관됨</string>
-    <string name="conversations_spam_blocked">차단됨</string>
+    <string name="conversations_spam_blocked">스팸</string>
     <string name="conversations_back_to_top">맨 위로</string>
-    <string name="conversations_spam_blocked_empty">차단된 대화가 없습니다</string>
+    <string name="conversations_spam_blocked_empty">스팸 없음</string>
     <string name="conversations_allow_sms_access">SMS 접근 허용</string>
     <string name="conversations_sms_permission">대화가 여기에 표시되도록 Messages에 SMS 읽기 권한이 필요합니다.</string>
 
@@ -34,8 +34,8 @@
         <item quantity="one">이 탭의 모든 %1$d개 항목이 삭제되며, 이 작업은 취소할 수 없습니다.</item>
         <item quantity="other">이 탭의 모든 %1$d개 항목이 삭제되며, 이 작업은 취소할 수 없습니다.</item>
     </plurals>
-    <string name="spam_conversation_deleted">차단된 대화 삭제됨</string>
-    <string name="spam_conversations_cleared">차단된 대화가 모두 삭제됨</string>
+    <string name="spam_conversation_deleted">스팸 대화 삭제됨</string>
+    <string name="spam_conversations_cleared">스팸을 비웠습니다</string>
     <string name="convo_marked_read">읽음으로 표시했습니다</string>
     <string name="convo_marked_unread">안 읽음으로 표시했습니다</string>
     <string name="convo_pinned">고정했습니다</string>
@@ -44,8 +44,4 @@
     <string name="search_scope_unread">읽지 않음</string>
     <string name="search_scope_unread_empty">읽지 않은 대화가 없습니다</string>
     <string name="search_scope_no_results">일치하는 항목이 없습니다</string>
-    <string name="search_filter_from">발신인: %s</string>
-    <string name="search_filter_attachments">첨부파일 있음</string>
-    <string name="search_filter_before">%s 이전</string>
-    <string name="search_filter_after">%s 이후</string>
 </resources>

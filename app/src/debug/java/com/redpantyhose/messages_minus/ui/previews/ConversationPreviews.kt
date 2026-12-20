@@ -107,6 +107,7 @@ private fun ConversationSelectionPreview() {
             onClear = {},
             onDelete = {},
             onArchive = {},
+            onMarkRead = {},
             onSelectAll = {}
         )
         ConversationRow(
@@ -207,19 +208,6 @@ private fun SearchScopeChipsPreview() {
     Stage {
         SearchScopeChips(selected = SearchScope.Unread, onSelect = {})
         SearchScopeChips(selected = SearchScope.All, onSelect = {})
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Search filter chips", showBackground = true, widthDp = 380)
-@Composable
-private fun SearchFilterChipsPreview() {
-    val resolved = com.redpantyhose.messages_minus.ui.rememberSearchQueryFilters(
-        "from:\"Kami 0910\" has:attachment before:2026/11/1 invoices",
-        com.redpantyhose.messages_minus.data.CalendarSystem.GREGORIAN
-    )
-    Stage {
-        com.redpantyhose.messages_minus.ui.SearchFilterChips(resolved, onRemove = {})
     }
 }
 

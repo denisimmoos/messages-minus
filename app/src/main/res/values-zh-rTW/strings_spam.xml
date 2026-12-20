@@ -5,15 +5,15 @@
     <string name="spam_mark_intro">來自此號碼的新訊息：</string>
     <string name="spam_mode_delete">送達時刪除</string>
     <string name="spam_mode_delete_hint">永不儲存，不通知</string>
-    <string name="spam_mode_keep">保留在「已封鎖」資料夾中</string>
+    <string name="spam_mode_keep">保留在垃圾訊息資料夾中</string>
     <string name="spam_mode_keep_hint">靜音，自動清空</string>
     <string name="spam_trash_chat">將此對話移至垃圾桶</string>
     <string name="spammers_marked">標示於 %1$s</string>
     <string name="spammers_mode_delete">送達時刪除</string>
-    <string name="spammers_mode_keep">保留在「已封鎖」中</string>
+    <string name="spammers_mode_keep">保留在垃圾訊息中</string>
     <plurals name="spammers_since">
         <item quantity="one">此後 %1$d 則</item>
         <item quantity="other">此後 %1$d 則</item>
     </plurals>
-    <string name="spammers_unblocked">已解除封鎖</string>
+    <string name="spammers_unblocked">已標示為非垃圾訊息</string>
 </resources>

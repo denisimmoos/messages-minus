@@ -2,9 +2,9 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">بایگانی</string>
-    <string name="chat_unblock">رفع مسدودی</string>
-    <string name="chat_moved_to_spam">به هرزنامه و مسدود منتقل شد</string>
-    <string name="chat_unblock_number">رفع مسدودی شماره</string>
+    <string name="chat_unblock">هرزنامه نیست</string>
+    <string name="chat_moved_to_spam">به‌عنوان هرزنامه علامت خورد</string>
+    <string name="chat_unblock_number">هرزنامه نیست</string>
     <string name="chat_forward">بازفرست</string>
     <string name="chat_forward_to">بازفرست به</string>
     <string name="chat_share">اشتراک‌گذاری</string>
@@ -67,9 +67,9 @@
     <string name="chat_archived">گفتگو بایگانی شد</string>
     <string name="chat_moved_to_trash">گفتگو به سطل زباله منتقل شد</string>
     <string name="chat_forwarded">پیام بازفرست شد</string>
-    <string name="chat_blocked_send">این شماره مسدود است. برای ارسال، مسدودی برداشته شود؟</string>
-    <string name="chat_number_blocked">شماره مسدود شد</string>
-    <string name="chat_number_unblocked">مسدودی شماره برداشته شد</string>
+    <string name="chat_blocked_send">این شماره به‌عنوان هرزنامه علامت خورده است. برای ارسال، علامت را بردارید؟</string>
+    <string name="chat_number_blocked">به‌عنوان هرزنامه علامت خورد</string>
+    <string name="chat_number_unblocked">به‌عنوان غیرهرزنامه علامت خورد</string>
     <string name="chat_retry">تلاش مجدد</string>
     <string name="chat_retry_sim">تلاش مجدد با سیم‌کارت</string>
     <string name="chat_sending_via">ارسال از طریق %s</string>
@@ -139,11 +139,6 @@
     <string name="chat_search_counter">%1$d از %2$d</string>
     <string name="chat_scroll_to_latest">پیمایش به آخرین پیام</string>
     <string name="access_zoom_reset">بزرگ‌نمایی %1$d%%، برای بازنشانی ضربه بزنید</string>
-    <string name="chat_star">ستاره‌دار کردن</string>
-    <string name="chat_unstar">حذف ستاره</string>
-    <string name="chat_starred">پیام ستاره‌دار شد</string>
-    <string name="chat_unstarred">ستاره حذف شد</string>
-    <string name="chat_message_starred">پیام ستاره‌دار</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d عکس</item>
         <item quantity="other">%1$d عکس</item>

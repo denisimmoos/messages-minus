@@ -60,7 +60,6 @@ fun AdvancedSettingsScreen(
     vm: AppViewModel,
     onBack: () -> Unit,
 onOpenAccessibility: () -> Unit = {},
-    onOpenNotifications: () -> Unit = {},
     onOpenAutoDelete: () -> Unit = {},
     onOpenLinks: () -> Unit = {},
     onOpenMmsCheck: () -> Unit = {},
@@ -228,12 +227,6 @@ onOpenAccessibility: () -> Unit = {},
                 title = stringResource(R.string.settings_link_behaviour_title),
                 subtitle = stringResource(R.string.settings_link_behaviour_subtitle),
                 onClick = onOpenLinks
-                )
-                SettingsRow(
-                position = RowPosition.MIDDLE,
-                title = stringResource(R.string.settings_notif_title),
-                subtitle = stringResource(R.string.settings_notif_subtitle),
-                onClick = onOpenNotifications
                 )
                 SettingsRow(
                 position = RowPosition.MIDDLE,

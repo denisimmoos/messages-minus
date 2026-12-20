@@ -34,7 +34,7 @@ class PersianLocaleTest {
     private val latinByDesign = setOf(
         "app_name", "font_dm_sans", "font_figtree",
         "settings_mms_enabled", "settings_theme_amoled", "settings_sound_dragon",
-        "about_licences_subtitle", "settings_import_source_sms_ie_title",
+        "about_licences_subtitle",
     )
 
     @Test

@@ -62,24 +62,7 @@ class TransferConflictCountingTest {
     }
 
     @Test
-    fun streamingImportCountsEverySkip(): Unit = assertSkipsSayWhy("importStaged")
-
-    @Test
     fun ownBackupMergeCountsEverySkip(): Unit = assertSkipsSayWhy("mergeDatabase")
-
-    @Test
-    fun theDuplicateCheckIsWhatFillsTheAlreadyPresentBucket() {
-        val body = bodyOf("importStaged")
-        assertTrue(
-            "the streaming import has no duplicate check, so a repeated merge " +
-                "cannot report 'already present'",
-            body.contains("Conflict.ALREADY_PRESENT")
-        )
-        assertTrue(
-            "duplicates must be recorded against the address-keyed identity",
-            body.contains("messageKey(")
-        )
-    }
 
     @Test
     fun everyConflictReasonIsReportedBySomePath() {
@@ -89,8 +72,7 @@ class TransferConflictCountingTest {
             "PROVIDER_ID_DROPPED",
             "CONVERSATION_MERGED",
             "CONVERSATION_UNRESOLVED",
-            "RECORD_UNREADABLE",
-            "PART_TOO_LARGE"
+            "RECORD_UNREADABLE"
         )
         val unreported = names.filterNot { repo.contains("Conflict.$it") }
         assertEquals(

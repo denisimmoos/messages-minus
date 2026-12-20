@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="chat_archive">归档</string>
-    <string name="chat_unblock">取消阻止</string>
-    <string name="chat_moved_to_spam">已移至垃圾邮件并屏蔽</string>
-    <string name="chat_unblock_number">取消阻止号码</string>
+    <string name="chat_unblock">不是垃圾信息</string>
+    <string name="chat_moved_to_spam">已标记为垃圾信息</string>
+    <string name="chat_unblock_number">不是垃圾信息</string>
     <string name="chat_forward">转发</string>
     <string name="chat_forward_to">转发给</string>
     <string name="chat_share">分享</string>
@@ -64,9 +64,9 @@
     <string name="chat_archived">对话已归档</string>
     <string name="chat_moved_to_trash">对话已移至回收站</string>
     <string name="chat_forwarded">消息已转发</string>
-    <string name="chat_blocked_send">此号码已阻止。取消阻止即可发送？</string>
-    <string name="chat_number_blocked">号码已阻止</string>
-    <string name="chat_number_unblocked">号码已取消阻止</string>
+    <string name="chat_blocked_send">此号码已标记为垃圾信息。要标记为非垃圾信息后发送吗？</string>
+    <string name="chat_number_blocked">已标记为垃圾信息</string>
+    <string name="chat_number_unblocked">已标记为非垃圾信息</string>
     <string name="chat_retry">重试</string>
     <string name="chat_retry_sim">重试使用 SIM 卡</string>
     <string name="chat_sending_via">通过 %s 发送</string>
@@ -134,11 +134,6 @@
     <string name="chat_search_counter">%1$d/%2$d</string>
     <string name="chat_scroll_to_latest">跳到最新消息</string>
     <string name="access_zoom_reset">缩放 %1$d%%，点按重置</string>
-    <string name="chat_star">加星标</string>
-    <string name="chat_unstar">取消星标</string>
-    <string name="chat_starred">已加星标</string>
-    <string name="chat_unstarred">已取消星标</string>
-    <string name="chat_message_starred">已加星标的消息</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d 张照片</item>
         <item quantity="other">%1$d 张照片</item>

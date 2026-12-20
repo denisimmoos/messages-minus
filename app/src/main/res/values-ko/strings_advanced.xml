@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">기존 대화와 통합됨</string>
     <string name="transfer_conflict_conversation_unresolved">대화를 찾을 수 없음</string>
     <string name="transfer_conflict_record_unreadable">레코드를 읽을 수 없음</string>
-    <string name="transfer_conflict_part_too_large">첨부 파일이 너무 큼</string>
 </resources>

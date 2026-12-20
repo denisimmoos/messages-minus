@@ -2,9 +2,9 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">Archiver</string>
-    <string name="chat_unblock">Débloquer</string>
-    <string name="chat_moved_to_spam">Déplacé vers les spams et bloqué</string>
-    <string name="chat_unblock_number">Débloquer le numéro</string>
+    <string name="chat_unblock">Pas du spam</string>
+    <string name="chat_moved_to_spam">Signalé comme spam</string>
+    <string name="chat_unblock_number">Pas du spam</string>
     <string name="chat_forward">Transférer</string>
     <string name="chat_forward_to">Transférer à</string>
     <string name="chat_share">Partager</string>
@@ -64,9 +64,9 @@
     <string name="chat_archived">Conversation archivée</string>
     <string name="chat_moved_to_trash">Conversation déplacée dans la corbeille</string>
     <string name="chat_forwarded">Message transféré</string>
-    <string name="chat_blocked_send">Ce numéro est bloqué. Débloquer pour envoyer ?</string>
-    <string name="chat_number_blocked">Numéro bloqué</string>
-    <string name="chat_number_unblocked">Numéro débloqué</string>
+    <string name="chat_blocked_send">Ce numéro est signalé comme spam. Le marquer comme non spam pour envoyer ?</string>
+    <string name="chat_number_blocked">Signalé comme spam</string>
+    <string name="chat_number_unblocked">Signalé comme non spam</string>
     <string name="chat_retry">Réessayer</string>
     <string name="chat_retry_sim">Réessayer avec SIM</string>
     <string name="chat_sending_via">Envoi via %s</string>
@@ -133,11 +133,6 @@
     <string name="chat_search_counter">%1$d sur %2$d</string>
     <string name="chat_scroll_to_latest">Défiler jusqu\'au dernier message</string>
     <string name="access_zoom_reset">Zoom %1$d%%, appuyez pour réinitialiser</string>
-    <string name="chat_star">Ajouter aux favoris</string>
-    <string name="chat_unstar">Retirer des favoris</string>
-    <string name="chat_starred">Message ajouté aux favoris</string>
-    <string name="chat_unstarred">Supprimé des favoris</string>
-    <string name="chat_message_starred">Message ajouté aux favoris</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d photo</item>
         <item quantity="other">%1$d photos</item>

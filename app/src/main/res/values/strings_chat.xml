@@ -2,9 +2,9 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">Archive</string>
-    <string name="chat_unblock">Unblock</string>
-    <string name="chat_moved_to_spam">Moved to Spam &amp; blocked</string>
-    <string name="chat_unblock_number">Unblock number</string>
+    <string name="chat_unblock">Not spam</string>
+    <string name="chat_moved_to_spam">Marked as spam</string>
+    <string name="chat_unblock_number">Not spam</string>
     <string name="chat_forward">Forward</string>
     <string name="chat_forward_to">Forward to</string>
     <string name="chat_share">Share</string>
@@ -66,9 +66,9 @@
     <string name="chat_archived">Conversation archived</string>
     <string name="chat_moved_to_trash">Conversation moved to trash</string>
     <string name="chat_forwarded">Message forwarded</string>
-    <string name="chat_blocked_send">This number is blocked. Unblock to send?</string>
-    <string name="chat_number_blocked">Number blocked</string>
-    <string name="chat_number_unblocked">Number unblocked</string>
+    <string name="chat_blocked_send">This number is marked as spam. Mark it as not spam to send?</string>
+    <string name="chat_number_blocked">Marked as spam</string>
+    <string name="chat_number_unblocked">Marked as not spam</string>
     <string name="chat_retry">Retry</string>
     <string name="chat_retry_sim">Retry with SIM</string>
     <string name="chat_sending_via">Sending via %s</string>
@@ -138,11 +138,6 @@
     <string name="chat_search_counter">%1$d of %2$d</string>
     <string name="chat_scroll_to_latest">Scroll to latest message</string>
     <string name="access_zoom_reset">Zoom %1$d%%, tap to reset</string>
-    <string name="chat_star">Star</string>
-    <string name="chat_unstar">Remove star</string>
-    <string name="chat_starred">Message starred</string>
-    <string name="chat_unstarred">Star removed</string>
-    <string name="chat_message_starred">Starred message</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d photo</item>
         <item quantity="other">%1$d photos</item>

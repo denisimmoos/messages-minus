@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">對話已與現有對話合併</string>
     <string name="transfer_conflict_conversation_unresolved">無法匹配對話</string>
     <string name="transfer_conflict_record_unreadable">無法讀取記錄</string>
-    <string name="transfer_conflict_part_too_large">附件過大</string>
 </resources>

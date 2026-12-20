@@ -5,12 +5,12 @@
     <string name="spam_mark_intro">الرسائل الجديدة من هذا الرقم:</string>
     <string name="spam_mode_delete">حذفها عند وصولها</string>
     <string name="spam_mode_delete_hint">لا تُحفظ أبدًا، بلا إشعار</string>
-    <string name="spam_mode_keep">الاحتفاظ بها في مجلد المحظورة</string>
+    <string name="spam_mode_keep">الاحتفاظ بها في مجلد الرسائل المزعجة</string>
     <string name="spam_mode_keep_hint">بصمت، ويُفرَّغ تلقائيًا</string>
     <string name="spam_trash_chat">نقل هذه المحادثة إلى المهملات</string>
     <string name="spammers_marked">وُضعت العلامة في %1$s</string>
     <string name="spammers_mode_delete">تُحذف عند الوصول</string>
-    <string name="spammers_mode_keep">محفوظة في المحظورة</string>
+    <string name="spammers_mode_keep">محفوظة في الرسائل المزعجة</string>
     <plurals name="spammers_since">
         <item quantity="zero">%1$d منذ ذلك الحين</item>
         <item quantity="one">%1$d منذ ذلك الحين</item>
@@ -19,5 +19,5 @@
         <item quantity="many">%1$d منذ ذلك الحين</item>
         <item quantity="other">%1$d منذ ذلك الحين</item>
     </plurals>
-    <string name="spammers_unblocked">أُلغي الحظر</string>
+    <string name="spammers_unblocked">تم وضع علامة ليست مزعجة</string>
 </resources>

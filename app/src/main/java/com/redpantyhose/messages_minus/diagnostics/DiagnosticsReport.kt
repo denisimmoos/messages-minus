@@ -103,10 +103,9 @@ data class AppDetails(
     val timeZone: String,
     val themeMode: String,
     /**
-     * The calendar dates render in (#363), as "persian (automatic)" or
-     * "gregorian (chosen explicitly)". Reading the same [CalendarSystem.resolve]
-     * the screens render through is what stops this line from claiming a
-     * calendar the app is not drawing.
+     * The calendar dates render in (#363), as "persian (from the phone's
+     * language)". It reads the same [CalendarSystem.forLanguage] the screens
+     * render through, so this line cannot claim a calendar the app is not drawing.
      */
     val calendar: String = "",
     /**
@@ -707,11 +706,7 @@ object DiagnosticsReport {
             locale = Locale.getDefault().toString(),
             timeZone = TimeZone.getDefault().id,
             themeMode = settings.themeMode,
-            calendar = if (settings.calendarChoice == CalendarSystem.AUTO) {
-                "${settings.calendarSystem.storageValue} (automatic)"
-            } else {
-                "${settings.calendarSystem.storageValue} (chosen explicitly)"
-            },
+            calendar = "${settings.calendarSystem.storageValue} (from the phone's language)",
             calendarSample = formatDate(
                 CALENDAR_SAMPLE_MILLIS,
                 DateStyle.DayWithYear,

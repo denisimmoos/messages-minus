@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">переписка объединена с существующей</string>
     <string name="transfer_conflict_conversation_unresolved">не удалось сопоставить переписку</string>
     <string name="transfer_conflict_record_unreadable">не удалось прочитать запись</string>
-    <string name="transfer_conflict_part_too_large">вложение слишком большое</string>
 </resources>

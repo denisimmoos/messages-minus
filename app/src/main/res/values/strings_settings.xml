@@ -34,7 +34,6 @@
     <string name="settings_import_backup">Import backup</string>
     <string name="settings_loading">Loading messages</string>
     <string name="settings_loading_progress">Loading messages loaded %s</string>
-    <string name="settings_mark_read">All conversations marked as read</string>
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Delete permanently?</string>
     <string name="settings_advanced_warning">Do not show this warning again</string>
@@ -58,11 +57,8 @@
     <string name="settings_bubble_back_closes_subtitle">Off: Back leaves the bubble open</string>
     <string name="settings_delivery_reports_title">Delivery reports</string>
     <string name="settings_delivery_reports_subtitle">Find out when an SMS message is delivered</string>
-    <string name="settings_mark_read_title">Mark all as read</string>
     <string name="settings_bubbles_title">Bubbles</string>
     <string name="contact_bubble_conversation">Show in a bubble</string>
-    <string name="settings_mark_read_confirm_title">Mark all as read?</string>
-    <string name="settings_mark_read_confirm_message">Unread badges will be cleared on every conversation. This can’t be undone.</string>
     <string name="settings_theme_title">Choose theme</string>
     <string name="settings_pinned_title">Pinned conversations</string>
     <string name="settings_swipe_actions_title">Swipe actions</string>
@@ -97,8 +93,8 @@
     <string name="settings_blocked_numbers_title">Spammers</string>
     <string name="settings_blocked_numbers_none">No numbers marked as spam</string>
     <plurals name="settings_blocked_numbers_count">
-        <item quantity="one">%1$d blocked</item>
-        <item quantity="other">%1$d blocked</item>
+        <item quantity="one">Marked as spam: %1$d</item>
+        <item quantity="other">Marked as spam: %1$d</item>
     </plurals>
     <string name="settings_privacy_title">Privacy mode</string>
     <string name="settings_applock_title">App lock</string>
@@ -106,14 +102,14 @@
     <string name="settings_trash_title">Trash</string>
     <string name="settings_retention_title">Auto-delete</string>
 
-    <string name="settings_choose_retention">Applies to Trash, blocked messages and blocked senders:</string>
-    <string name="settings_retention_subtitle">Trash and messages from blocked senders are deleted automatically</string>
+    <string name="settings_choose_retention">Applies to Trash and spam:</string>
+    <string name="settings_retention_subtitle">Trash and spam are deleted automatically</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
     </plurals>
     <string name="settings_retention_trash">Deleted chats</string>
-    <string name="settings_retention_blocked">Blocked senders</string>
+    <string name="settings_retention_blocked">Spam</string>
     <string name="settings_retention_after">Delete after</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">Auto-delete after %1$d day</item>
@@ -121,7 +117,7 @@
     </plurals>
     <string name="settings_retention_action_off">Auto-delete is off for this folder</string>
     <string name="settings_retention_keep_trash">Keep deleted chats for</string>
-    <string name="settings_retention_keep_spam">Keep blocked messages &amp; senders for</string>
+    <string name="settings_retention_keep_spam">Keep spam for</string>
     <string name="settings_backup_title">Backup messages</string>
     <string name="settings_backup_location_default">the default folder</string>
     <string name="settings_backup_location_failed">This folder can\'t be used for backups</string>
@@ -141,10 +137,6 @@
     <string name="settings_backup_saved_location_unencrypted">Unencrypted backup saved to %s</string>
     <string name="settings_import_title">Import messages</string>
     <string name="settings_import_subtitle">Restore a backup</string>
-    <string name="settings_import_source_title">Choose backup to import</string>
-    <string name="settings_import_source_own_title">Messages (.enc)</string>
-    <string name="settings_import_source_sms_ie_title">SMS Import / Export (.zip, .json)</string>
-    <string name="settings_import_quik_title">QUIK (QKSMS) backup</string>
     <string name="settings_pinch_zoom_title">Pinch to zoom conversation text</string>
     <string name="settings_import_failed">Import failed: %s</string>
     <string name="settings_merge_title">Merge with existing messages</string>
@@ -156,17 +148,6 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">System default</string>
-    <string name="settings_calendar_title">Calendar</string>
-    <string name="settings_choose_calendar">Choose calendar</string>
-    <string name="calendar_auto">Automatic (by language)</string>
-    <string name="calendar_gregorian">Gregorian</string>
-    <string name="calendar_persian">Persian (Jalali)</string>
-    <string name="calendar_hijri">Islamic (Umm al-Qura)</string>
-    <string name="calendar_hebrew">Hebrew</string>
-    <string name="calendar_buddhist">Buddhist</string>
-    <string name="calendar_japanese">Japanese</string>
-    <string name="calendar_indian">Indian (Saka)</string>
-    <string name="calendar_coptic">Coptic</string>
     <string name="convo_your_prefix">"You: "</string>
     <plurals name="settings_restored_msg">
         <item quantity="one">Restored %1$d message. Existing conversations kept.</item>
@@ -179,9 +160,9 @@
     <string name="settings_swipe_actions_change">CHANGE</string>
     <string name="settings_link_behaviour_footer">Choose how links in your messages behave: stay as plain text, open when you tap them, or ask before opening.</string>
     <string name="settings_notif_footer">Control which conversations notify you, whether they make a sound, and how long the notification stays.</string>
-    <string name="settings_auto_delete_footer">Deleted conversations, blocked messages and blocked senders are moved to Spam &amp; blocked before they are erased. Nothing is erased while Auto-delete is off.</string>
+    <string name="settings_auto_delete_footer">Deleted chats and spam are erased after the time you choose. Nothing is erased while Auto-delete is off.</string>
     <string name="settings_accessibility_footer">Accessibility mode enlarges text, tap targets and contrast. Changes apply across the whole app.</string>
-    <string name="settings_inbox_footer">Archiving, swipe actions, blocking and delayed sending apply to conversations in the Messages list.</string>
+    <string name="settings_inbox_footer">Swipe actions, spam and delayed sending apply to the chats in your inbox.</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_none">No settings match</string>
     <string name="settings_theme_dynamic">Dynamic</string>

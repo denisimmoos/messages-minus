@@ -2,9 +2,9 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">أرشفة</string>
-    <string name="chat_unblock">إلغاء الحظر</string>
-    <string name="chat_moved_to_spam">تم النقل إلى الرسائل غير المرغوبة وحظر المحادثة</string>
-    <string name="chat_unblock_number">إلغاء حظر الرقم</string>
+    <string name="chat_unblock">ليست مزعجة</string>
+    <string name="chat_moved_to_spam">تم وضع علامة رسالة مزعجة</string>
+    <string name="chat_unblock_number">ليست مزعجة</string>
     <string name="chat_forward">إعادة توجيه</string>
     <string name="chat_forward_to">إعادة توجيه إلى</string>
     <string name="chat_share">مشاركة</string>
@@ -66,9 +66,9 @@
     <string name="chat_archived">تم أرشفت المحادثة</string>
     <string name="chat_moved_to_trash">تم نقل المحادثة إلى سلة المحذوفات</string>
     <string name="chat_forwarded">تمت إعادة توجيه الرسالة</string>
-    <string name="chat_blocked_send">هذا الرقم محظور. هل تريد إلغاء الحظر للإرسال؟</string>
-    <string name="chat_number_blocked">تم حظر الرقم</string>
-    <string name="chat_number_unblocked">تم إلغاء حظر الرقم</string>
+    <string name="chat_blocked_send">هذا الرقم عليه علامة رسالة مزعجة. هل تريد إزالة العلامة للإرسال؟</string>
+    <string name="chat_number_blocked">تم وضع علامة رسالة مزعجة</string>
+    <string name="chat_number_unblocked">تم وضع علامة ليست مزعجة</string>
     <string name="chat_retry">إعادة المحاولة</string>
     <string name="chat_retry_sim">إعادة المحاولة باستخدام شريحة SIM</string>
     <string name="chat_sending_via">جارٍ الإرسال عبر %s</string>
@@ -146,11 +146,6 @@
     <string name="chat_search_counter">%1$d من %2$d</string>
     <string name="chat_scroll_to_latest">الانتقال إلى أحدث رسالة</string>
     <string name="access_zoom_reset">تكبير %1$d%%، اضغط لإعادة الضبط</string>
-    <string name="chat_star">تمييز</string>
-    <string name="chat_unstar">إزالة التمييز</string>
-    <string name="chat_starred">تم تمييز الرسالة</string>
-    <string name="chat_unstarred">أُزيل التمييز</string>
-    <string name="chat_message_starred">رسالة مميزة</string>
     <plurals name="chat_album_photos">
         <item quantity="zero">%1$d صورة</item>
         <item quantity="one">%1$d صورة</item>

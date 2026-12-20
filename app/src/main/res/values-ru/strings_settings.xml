@@ -34,7 +34,6 @@
     <string name="settings_import_backup">Импорт резервной копии</string>
     <string name="settings_loading">Загрузка сообщений</string>
     <string name="settings_loading_progress">Загружено сообщений: %s</string>
-    <string name="settings_mark_read">Все переписки отмечены как прочитанные</string>
     <string name="settings_countdown_placeholder">%s сек</string>
     <string name="settings_advanced_delete_permanently">Удалить безвозвратно?</string>
     <string name="settings_advanced_warning">Больше не показывать это предупреждение</string>
@@ -58,11 +57,8 @@
     <string name="settings_bubble_back_closes_subtitle">Выкл.: «Назад» оставляет пузырь открытым</string>
     <string name="settings_delivery_reports_title">Отчёты о доставке</string>
     <string name="settings_delivery_reports_subtitle">Узнавать, когда SMS-сообщение доставлено</string>
-    <string name="settings_mark_read_title">Отметить все как прочитанные</string>
     <string name="settings_bubbles_title">Пузыри</string>
     <string name="contact_bubble_conversation">Показывать в пузыре</string>
-    <string name="settings_mark_read_confirm_title">Отметить все как прочитанные?</string>
-    <string name="settings_mark_read_confirm_message">Значки непрочитанных будут убраны во всех переписках. Это действие нельзя отменить.</string>
     <string name="settings_theme_title">Выбрать тему</string>
     <string name="settings_pinned_title">Закреплённые переписки</string>
     <string name="settings_swipe_actions_title">Жесты свайпа</string>
@@ -99,18 +95,18 @@
     <string name="settings_blocked_numbers_title">Спамеры</string>
     <string name="settings_blocked_numbers_none">Нет номеров, помеченных как спам</string>
     <plurals name="settings_blocked_numbers_count">
-        <item quantity="one">%1$d заблокировано</item>
-        <item quantity="few">%1$d заблокировано</item>
-        <item quantity="many">%1$d заблокировано</item>
-        <item quantity="other">%1$d заблокировано</item>
+        <item quantity="one">Помечено как спам: %1$d</item>
+        <item quantity="few">Помечено как спам: %1$d</item>
+        <item quantity="many">Помечено как спам: %1$d</item>
+        <item quantity="other">Помечено как спам: %1$d</item>
     </plurals>
     <string name="settings_privacy_title">Режим конфиденциальности</string>
     <string name="settings_applock_title">Блокировка приложения</string>
     <string name="settings_applock_subtitle">Требовать отпечаток или PIN для открытия приложения</string>
     <string name="settings_trash_title">Корзина</string>
     <string name="settings_retention_title">Автоудаление</string>
-    <string name="settings_choose_retention">Применяется к корзине, заблокированным сообщениям и заблокированным отправителям:</string>
-    <string name="settings_retention_subtitle">Корзина и сообщения от заблокированных отправителей удаляются автоматически</string>
+    <string name="settings_choose_retention">Применяется к корзине и спаму:</string>
+    <string name="settings_retention_subtitle">Корзина и спам удаляются автоматически</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d день</item>
         <item quantity="few">%1$d дня</item>
@@ -118,7 +114,7 @@
         <item quantity="other">%1$d дней</item>
     </plurals>
     <string name="settings_retention_trash">Удалённые переписки</string>
-    <string name="settings_retention_blocked">Заблокированные отправители</string>
+    <string name="settings_retention_blocked">Спам</string>
     <string name="settings_retention_after">Удалить через</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">Автоудаление через %1$d день</item>
@@ -128,7 +124,7 @@
     </plurals>
     <string name="settings_retention_action_off">Автоудаление отключено для этой папки</string>
     <string name="settings_retention_keep_trash">Хранить удалённые переписки</string>
-    <string name="settings_retention_keep_spam">Хранить заблокированные сообщения и отправителей</string>
+    <string name="settings_retention_keep_spam">Хранить спам</string>
     <string name="settings_backup_title">Резервное копирование сообщений</string>
     <string name="settings_backup_location_default">папку по умолчанию</string>
     <string name="settings_backup_location_failed">Эту папку нельзя использовать для резервных копий</string>
@@ -148,10 +144,6 @@
     <string name="settings_backup_saved_location_unencrypted">Незашифрованная копия сохранена в %s</string>
     <string name="settings_import_title">Импорт сообщений</string>
     <string name="settings_import_subtitle">Восстановить резервную копию</string>
-    <string name="settings_import_source_title">Выберите резервную копию для импорта</string>
-    <string name="settings_import_source_own_title">Messages (.enc)</string>
-    <string name="settings_import_source_sms_ie_title">Импорт/экспорт SMS (.zip, .json)</string>
-    <string name="settings_import_quik_title">Резервная копия QUIK (QKSMS)</string>
     <string name="settings_pinch_zoom_title">Масштаб текста щипком</string>
     <string name="settings_import_failed">Ошибка импорта: %s</string>
     <string name="settings_merge_title">Объединить с существующими сообщениями</string>
@@ -163,17 +155,6 @@
     <string name="settings_theme_dark">Тёмная</string>
     <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">Системные</string>
-    <string name="settings_calendar_title">Календарь</string>
-    <string name="settings_choose_calendar">Выберите календарь</string>
-    <string name="calendar_auto">Автоматически (по языку)</string>
-    <string name="calendar_gregorian">Григорианский</string>
-    <string name="calendar_persian">Персидский (джалали)</string>
-    <string name="calendar_hijri">Исламский (Умм аль-Кура)</string>
-    <string name="calendar_hebrew">Еврейский</string>
-    <string name="calendar_buddhist">Буддийский</string>
-    <string name="calendar_japanese">Японский</string>
-    <string name="calendar_indian">Индийский (сака)</string>
-    <string name="calendar_coptic">Коптский</string>
     <string name="convo_your_prefix">"Вы: "</string>
     <plurals name="settings_restored_msg">
         <item quantity="one">Восстановлено %1$d сообщение. Существующие переписки сохранены.</item>
@@ -188,9 +169,9 @@
     <string name="settings_swipe_actions_change">ИЗМЕНИТЬ</string>
     <string name="settings_link_behaviour_footer">Выберите, как ведут себя ссылки в сообщениях: оставаться обычным текстом, открываться по нажатию или спрашивать перед открытием.</string>
     <string name="settings_notif_footer">Выберите, какие разговоры уведомляют вас, звучат ли они и как долго держится уведомление.</string>
-    <string name="settings_auto_delete_footer">Удалённые разговоры, заблокированные сообщения и отправители сначала перемещаются в «Спам и заблокированные», а затем стираются. Пока автоудаление выключено, ничего не стирается.</string>
+    <string name="settings_auto_delete_footer">Удалённые чаты и спам стираются через выбранное время. Пока автоудаление выключено, ничего не стирается.</string>
     <string name="settings_accessibility_footer">Режим специальных возможностей увеличивает текст, области касания и контраст. Изменения действуют во всём приложении.</string>
-    <string name="settings_inbox_footer">Архивирование, свайп-действия, блокировка и отложенная отправка применяются к разговорам в списке сообщений.</string>
+    <string name="settings_inbox_footer">Действия смахивания, спам и отложенная отправка применяются к чатам во входящих.</string>
     <string name="settings_search_hint">Поиск по настройкам</string>
     <string name="settings_search_none">Нет подходящих настроек</string>
     <string name="settings_theme_dynamic">Динамическая</string>

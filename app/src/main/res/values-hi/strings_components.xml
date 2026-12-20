@@ -2,7 +2,6 @@
 <resources>
     <!-- Shared action labels -->
     <string name="common_cancel">रद्द करें</string>
-    <string name="common_continue">जारी रखें</string>
     <string name="common_ok">ठीक है</string>
     <string name="common_delete">हटाएं</string>
     <string name="common_close">बंद करें</string>
@@ -18,7 +17,7 @@
     <string name="access_delete_forever">स्थायी रूप से हटाएं</string>
     <string name="access_archive">संग्रहित करें</string>
     <string name="access_pinned">पिन किया गया</string>
-    <string name="access_blocked">ब्लॉक किया गया</string>
+    <string name="access_blocked">स्पैम</string>
     <string name="access_start_chat">चैट शुरू करें</string>
     <string name="access_loading_messages">संदेश लोड हो रहे हैं</string>
     <string name="access_photo">फ़ोटो</string>
@@ -49,7 +48,7 @@
     <string name="sheet_archive">संग्रहित करें</string>
     <string name="sheet_delete">हटाएं</string>
     <!-- Detail row labels -->
-    <string name="common_unblock">अवरुद्ध हटाएँ</string>
+    <string name="common_unblock">स्पैम नहीं</string>
     <string name="swipe_action_pin">पिन करें</string>
     <string name="access_mark_read">पढ़ा चिह्नित करें</string>
     <string name="access_mark_unread">अपठा चिह्नित करें</string>

@@ -23,9 +23,9 @@
     <string name="new_chat_send_to">إرسال إلى %s</string>
     <string name="text_placeholder">رسالة نصية</string>
     <string name="conversations_archived">المؤرشفة</string>
-    <string name="conversations_spam_blocked">المحظورة</string>
+    <string name="conversations_spam_blocked">الرسائل المزعجة</string>
     <string name="conversations_back_to_top">العودة إلى الأعلى</string>
-    <string name="conversations_spam_blocked_empty">لا توجد محادثات محظورة</string>
+    <string name="conversations_spam_blocked_empty">لا توجد رسائل مزعجة</string>
     <string name="conversations_allow_sms_access">السماح بالوصول إلى الرسائل القصيرة</string>
     <string name="conversations_sms_permission">يحتاج التطبيق إلى إذن لقراءة رسائل SMS القصيرة حتى تظهر محادثاتك هنا.</string>
 
@@ -38,8 +38,8 @@
         <item quantity="many">سيؤدي هذا إلى إزالة كل العناصر (%1$d) من علامة التبويب هذه. لا يمكن التراجع عن ذلك.</item>
         <item quantity="other">سيؤدي هذا إلى إزالة كل العناصر (%1$d) من علامة التبويب هذه. لا يمكن التراجع عن ذلك.</item>
     </plurals>
-    <string name="spam_conversation_deleted">تم حذف المحادثة المحظورة</string>
-    <string name="spam_conversations_cleared">تم مسح المحادثات المحظورة</string>
+    <string name="spam_conversation_deleted">تم حذف المحادثة المزعجة</string>
+    <string name="spam_conversations_cleared">تم مسح الرسائل المزعجة</string>
     <string name="convo_marked_read">تم التعليم كمقروء</string>
     <string name="convo_marked_unread">تم التعليم كغير مقروء</string>
     <string name="convo_pinned">تم التثبيت</string>
@@ -48,8 +48,4 @@
     <string name="search_scope_unread">غير المقروءة</string>
     <string name="search_scope_unread_empty">لا توجد محادثات غير مقروءة</string>
     <string name="search_scope_no_results">لا توجد نتائج</string>
-    <string name="search_filter_from">من %s</string>
-    <string name="search_filter_attachments">يحتوي على مرفق</string>
-    <string name="search_filter_before">قبل %s</string>
-    <string name="search_filter_after">بعد %s</string>
 </resources>

@@ -53,11 +53,11 @@ Keeps only the newest messages, for example the last 15.
 **Archive** (default) keeps cleaned-up messages under **Archive > Cleaned up**. **Trash** moves them to Trash. **Delete** removes them at once, with no way back.
 
 **Which chats**\
-Only chats with one sender. Groups have no Auto-cleanup. Sent and received messages, starred and locked ones are cleaned up alike.
+Only chats with one sender. Groups have no Auto-cleanup. Sent, received and locked messages are cleaned up alike.
 </details>
 
 ### Mark as spam
-One step blocks a sender and deals with what they already sent.
+One step stops a sender and deals with what they already sent.
 
 <details>
 <summary><code>The dialog and the Spammers list</code></summary>
@@ -66,7 +66,7 @@ One step blocks a sender and deals with what they already sent.
 In the long press menu of a chat, in the chat menu, on the contact page and as a swipe action. All of them open the same dialog.
 
 **Delete as they arrive** (default)\
-New messages from the sender are dropped. **Keep in the Blocked folder** keeps them there instead, silently. Auto-delete empties that folder.
+New messages from the sender are dropped. **Keep in the Spam folder** keeps them there instead, silently. Auto-delete empties that folder.
 
 **Move this chat to Trash**\
 Also moves what the sender already sent to Trash.
@@ -88,7 +88,7 @@ The box icon at the top of the list. **Chats** holds the chats you archived. **C
 In **Settings > Trash**. Holds chats and messages you deleted. Tapping one restores it.
 
 **Settings > Advanced settings > Auto-delete**\
-Empties Trash and the messages of blocked senders after a time you choose, 30 days by default. It never touches the Archive.
+Empties Trash and Spam after a time you choose, 30 days by default. It never touches the Archive.
 </details>
 
 ### Chats
@@ -104,7 +104,7 @@ Long press a chat, then **Pin**. Pinned chats stay at the top.
 Swipe a chat left or right to archive, delete, mark read or mark as spam. Choose the actions in **Settings > Inbox settings**.
 
 **Select**\
-Long press, then **Select**. Delete or archive many chats at once.
+Tap the select button at the top. Delete, archive or mark as read many chats at once. **Select all** and **Mark as read** marks everything read.
 
 **Schedule**\
 Long press the send button. Pick a date and a time. **Settings > Scheduled messages** lists what is waiting.
@@ -161,7 +161,7 @@ Saves everything in a file, encrypted with a PIN, in a folder of your choice. An
 Backs up by itself, daily or weekly.
 
 **Settings > Import messages**\
-Restores a Messages backup. It also reads backups of SMS Import / Export and QUIK (QKSMS). Merge keeps your current messages; Restore replaces them.
+Restores a Messages⁻ backup. Merge keeps your current messages; Restore replaces them.
 </details>
 
 ## 🔒 Privacy and permissions

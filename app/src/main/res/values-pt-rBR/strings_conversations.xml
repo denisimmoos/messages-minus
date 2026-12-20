@@ -23,9 +23,9 @@
     <string name="new_chat_send_to">Enviar para %s</string>
     <string name="text_placeholder">Mensagem de texto</string>
     <string name="conversations_archived">Arquivadas</string>
-    <string name="conversations_spam_blocked">Bloqueadas</string>
+    <string name="conversations_spam_blocked">Spam</string>
     <string name="conversations_back_to_top">Voltar ao topo</string>
-    <string name="conversations_spam_blocked_empty">Nenhuma conversa bloqueada</string>
+    <string name="conversations_spam_blocked_empty">Nenhum spam</string>
     <string name="conversations_allow_sms_access">Permitir acesso SMS</string>
     <string name="conversations_sms_permission">Messages precisa de permissão para ler seus SMS para que suas conversas apareçam aqui.</string>
 
@@ -34,8 +34,8 @@
         <item quantity="one">Isso removerá todos os %1$d itens desta guia. Não pode ser desfeito.</item>
         <item quantity="other">Isso removerá todos os %1$d itens desta guia. Não pode ser desfeito.</item>
     </plurals>
-    <string name="spam_conversation_deleted">Conversa bloqueada excluída</string>
-    <string name="spam_conversations_cleared">Conversas bloqueadas limpas</string>
+    <string name="spam_conversation_deleted">Conversa de spam excluída</string>
+    <string name="spam_conversations_cleared">Spam limpo</string>
     <string name="convo_marked_read">Marcado como lido</string>
     <string name="convo_marked_unread">Marcado como não lido</string>
     <string name="convo_pinned">Fixado</string>
@@ -44,8 +44,4 @@
     <string name="search_scope_unread">Não lidas</string>
     <string name="search_scope_unread_empty">Nenhuma conversa não lida</string>
     <string name="search_scope_no_results">Nenhum resultado</string>
-    <string name="search_filter_from">De %s</string>
-    <string name="search_filter_attachments">Com anexo</string>
-    <string name="search_filter_before">Antes de %s</string>
-    <string name="search_filter_after">Depois de %s</string>
 </resources>

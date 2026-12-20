@@ -24,9 +24,6 @@ object SelectionToolbar {
     /** Trash is offered for every selection and moves those messages to Trash. */
     fun showTrash(count: Int): Boolean = count >= 1
 
-    /** Star is offered for every selection; several messages toggle together. */
-    fun showStar(count: Int): Boolean = count >= 1
-
     /** Lock/Unlock toggles to "Unlock" only when every selected message is locked. */
     fun lockLabelRes(allLocked: Boolean): Int =
         if (allLocked) R.string.chat_unlock_dialog else R.string.chat_lock_dialog

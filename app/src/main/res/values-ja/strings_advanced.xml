@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">既存の会話に統合されました</string>
     <string name="transfer_conflict_conversation_unresolved">会話を特定できませんでした</string>
     <string name="transfer_conflict_record_unreadable">レコードを読み取れませんでした</string>
-    <string name="transfer_conflict_part_too_large">添付ファイルが大きすぎます</string>
 </resources>

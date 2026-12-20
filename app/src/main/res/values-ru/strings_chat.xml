@@ -2,9 +2,9 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">Архив</string>
-    <string name="chat_unblock">Разблокировать</string>
-    <string name="chat_moved_to_spam">Перемещено в спам и заблокировано</string>
-    <string name="chat_unblock_number">Разблокировать номер</string>
+    <string name="chat_unblock">Не спам</string>
+    <string name="chat_moved_to_spam">Помечено как спам</string>
+    <string name="chat_unblock_number">Не спам</string>
     <string name="chat_forward">Переслать</string>
     <string name="chat_forward_to">Переслать</string>
     <string name="chat_share">Поделиться</string>
@@ -66,9 +66,9 @@
     <string name="chat_archived">Переписка отправлена в архив</string>
     <string name="chat_moved_to_trash">Переписка перемещена в корзину</string>
     <string name="chat_forwarded">Сообщение переслано</string>
-    <string name="chat_blocked_send">Этот номер заблокирован. Разблокировать для отправки?</string>
-    <string name="chat_number_blocked">Номер заблокирован</string>
-    <string name="chat_number_unblocked">Номер разблокирован</string>
+    <string name="chat_blocked_send">Этот номер помечен как спам. Пометить как не спам, чтобы отправить?</string>
+    <string name="chat_number_blocked">Помечено как спам</string>
+    <string name="chat_number_unblocked">Помечено как не спам</string>
     <string name="chat_retry">Повторить</string>
     <string name="chat_retry_sim">Повторить через SIM</string>
     <string name="chat_sending_via">Отправка через %s</string>
@@ -142,11 +142,6 @@
     <string name="chat_search_counter">%1$d из %2$d</string>
     <string name="chat_scroll_to_latest">К последнему сообщению</string>
     <string name="access_zoom_reset">Масштаб %1$d%%, нажмите для сброса</string>
-    <string name="chat_star">Добавить звезду</string>
-    <string name="chat_unstar">Убрать звезду</string>
-    <string name="chat_starred">Сообщение отмечено</string>
-    <string name="chat_unstarred">Звезда убрана</string>
-    <string name="chat_message_starred">Помеченное сообщение</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d фото</item>
         <item quantity="few">%1$d фото</item>

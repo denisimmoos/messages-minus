@@ -34,7 +34,6 @@ class SettingsStore(context: Context) {
         const val THEME_DYNAMIC_AMOLED = "dynamic_amoled"
 
         const val KEY_THEME = "theme_mode"
-        const val KEY_CALENDAR = "calendar_system"
         const val KEY_NOTIFICATIONS = "notifications_enabled"
         const val KEY_SOUNDS = "message_sounds_enabled"
         const val KEY_DELIVERY_REPORTS = "delivery_reports_enabled"
@@ -95,7 +94,7 @@ class SettingsStore(context: Context) {
         val RETIRED_KEYS = setOf(
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
             "retention_keyword_messages", "use_new_ui", "archiving_enabled",
-            "inbox_categories_enabled", "scheduled_messages_enabled", "font_family"
+            "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system"
         )
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
@@ -124,37 +123,22 @@ class SettingsStore(context: Context) {
         fun chatZoomKey(conversationId: Long): String = "$KEY_CHAT_ZOOM_PREFIX$conversationId"
 
         /**
-         * The calendar dates render in. Read straight from preferences rather
-         * than through a store, because every timestamp on every screen asks
-         * for it and a store re-reads the package manager on construction.
-         * [CalendarSystem.resolve] makes the choice, so the setting, the
-         * subtitle and Diagnostics cannot drift apart.
+         * The calendar dates render in. There is no setting: it follows the
+         * phone's language, so Persian reads Jalali dates, Arabic Umm al-Qura
+         * and everyone else Gregorian.
          */
+        @Suppress("UNUSED_PARAMETER")
         fun calendarSystemOf(context: Context, locale: Locale = Locale.getDefault()): CalendarSystem =
-            CalendarSystem.resolve(storedCalendarOf(sharedPrefs(context)), locale)
-
-        private fun sharedPrefs(context: Context): SharedPreferences =
-            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-        private fun storedCalendarOf(prefs: SharedPreferences): String? =
-            prefs.getString(KEY_CALENDAR, CalendarSystem.AUTO.storageValue)
+            CalendarSystem.forLanguage(locale)
     }
 
     var themeMode: String
         get() = prefs.getString(KEY_THEME, THEME_SYSTEM) ?: THEME_SYSTEM
         set(v) { prefs.edit().putString(KEY_THEME, v).apply(); _revision.value++ }
 
-    /**
-     * The calendar the user picked (#363), which may be [CalendarSystem.AUTO].
-     * [calendarSystem] is what that choice actually renders as.
-     */
-    var calendarChoice: CalendarSystem
-        get() = CalendarSystem.fromStorage(storedCalendarOf(prefs))
-        set(v) { prefs.edit().putString(KEY_CALENDAR, v.storageValue).apply(); _revision.value++ }
-
-    /** The calendar dates render in; never [CalendarSystem.AUTO]. */
+    /** The calendar dates render in, from the phone's language; never [CalendarSystem.AUTO]. */
     val calendarSystem: CalendarSystem
-        get() = CalendarSystem.resolve(storedCalendarOf(prefs), Locale.getDefault())
+        get() = CalendarSystem.forLanguage(Locale.getDefault())
 
     var notificationsEnabled: Boolean
         get() = prefs.getBoolean(KEY_NOTIFICATIONS, DEFAULTS_NOTIFICATIONS)

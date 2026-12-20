@@ -69,14 +69,14 @@ simply shows nothing / stays empty instead of crashing or nagging.
 
 ## Retention and deletion
 
-- Trash and Blocked items are auto-purged after a retention period
+- Trash and Spam items are auto-purged after a retention period
   (default 30 days, configurable in Settings, or retention can be turned
   off entirely).
 - Messages from a number marked as spam with "Delete as they arrive" are
   never stored. The Spammers list keeps only the number, the date it was
   marked and a count of messages since.
 - You can permanently delete individual messages/conversations, empty
-  Trash or Blocked, and delete the whole message store from the
+  Trash or Spam, and delete the whole message store from the
   app at any time.
 - Drafts are held per conversation until you send or clear them.
 - Uninstalling the app removes its private storage (database, settings,

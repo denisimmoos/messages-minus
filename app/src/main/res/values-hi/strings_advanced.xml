@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">बातचीत मौजूद बातचीत से मेल खाती है</string>
     <string name="transfer_conflict_conversation_unresolved">बातचीत मेल नहीं खा सकी</string>
     <string name="transfer_conflict_record_unreadable">रिकॉर्ड पढ़ा नहीं जा सका</string>
-    <string name="transfer_conflict_part_too_large">अटैचमेंट बहुत बड़ा है</string>
 </resources>

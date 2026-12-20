@@ -34,7 +34,6 @@
     <string name="settings_import_backup">बैकअप आयात करें</string>
     <string name="settings_loading">संदेश लोड हो रहे हैं</string>
     <string name="settings_loading_progress">संदेश लोड हो रहे हैं %s</string>
-    <string name="settings_mark_read">सभी संवाद पढ़े गए के रूप में चिह्नित</string>
     <string name="settings_countdown_placeholder">%s सेकंड</string>
     <string name="settings_advanced_delete_permanently">स्थायी रूप से हटाएं?</string>
     <string name="settings_advanced_warning">इस चेतावनी को फिर से न दिखाएं</string>
@@ -58,11 +57,8 @@
     <string name="settings_bubble_back_closes_subtitle">बंद: बैक बबल को खुला रखता है</string>
     <string name="settings_delivery_reports_title">डिलीवरी रिपोर्ट</string>
     <string name="settings_delivery_reports_subtitle">जानें कि SMS संदेश कब वितरित हुआ</string>
-    <string name="settings_mark_read_title">सभी को पढ़े के रूप में चिह्नित करें</string>
     <string name="settings_bubbles_title">बबल</string>
     <string name="contact_bubble_conversation">बबल में दिखाएं</string>
-    <string name="settings_mark_read_confirm_title">सभी को पढ़े के रूप में चिह्नित करें?</string>
-    <string name="settings_mark_read_confirm_message">सभी संवादों के अपढ़े बैज साफ़ हो जाएंगे। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="settings_theme_title">थीम चुनें</string>
     <string name="settings_pinned_title">पिन किए गए संवाद</string>
     <string name="settings_swipe_actions_title">स्वाइप क्रियाएँ</string>
@@ -97,22 +93,22 @@
     <string name="settings_blocked_numbers_title">स्पैमर</string>
     <string name="settings_blocked_numbers_none">कोई नंबर स्पैम के रूप में चिह्नित नहीं है</string>
     <plurals name="settings_blocked_numbers_count">
-        <item quantity="one">%1$d ब्लॉक</item>
-        <item quantity="other">%1$d ब्लॉक</item>
+        <item quantity="one">स्पैम के रूप में चिह्नित: %1$d</item>
+        <item quantity="other">स्पैम के रूप में चिह्नित: %1$d</item>
     </plurals>
     <string name="settings_privacy_title">गोपनीयता मोड</string>
     <string name="settings_applock_title">एप लॉक</string>
     <string name="settings_applock_subtitle">एप खोलने के लिए फिंगरप्रिंट या PIN आवश्यक</string>
     <string name="settings_trash_title">कूड़ा</string>
     <string name="settings_retention_title">स्वतः हटाएं</string>
-    <string name="settings_choose_retention">कूड़ा, ब्लॉक किए गए संदेश और ब्लॉक किए गए प्रेषक पर लागू:</string>
-    <string name="settings_retention_subtitle">कूड़ा और ब्लॉक किए गए प्रेषकों के संदेश स्वतः हटा दिए जाते हैं</string>
+    <string name="settings_choose_retention">ट्रैश और स्पैम पर लागू होता है:</string>
+    <string name="settings_retention_subtitle">ट्रैश और स्पैम अपने आप हट जाते हैं</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d दिन</item>
         <item quantity="other">%1$d दिन</item>
     </plurals>
     <string name="settings_retention_trash">हटाए गए संवाद</string>
-    <string name="settings_retention_blocked">ब्लॉक किए गए प्रेषक</string>
+    <string name="settings_retention_blocked">स्पैम</string>
     <string name="settings_retention_after">कब हटाएं</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">%1$d दिन बाद स्वतः हटाएं</item>
@@ -120,7 +116,7 @@
     </plurals>
     <string name="settings_retention_action_off">इस फ़ोल्डर के लिए स्वतः हटाना बंद है</string>
     <string name="settings_retention_keep_trash">हटाए गए संवाद इस अवधि तक रखें</string>
-    <string name="settings_retention_keep_spam">ब्लॉक किए गए संदेश और प्रेषक इस अवधि तक रखें</string>
+    <string name="settings_retention_keep_spam">स्पैम इतने समय रखें</string>
     <string name="settings_backup_title">संदेशों का बैकअप लें</string>
     <string name="settings_backup_location_default">डिफ़ॉल्ट फ़ोल्डर</string>
     <string name="settings_backup_location_failed">यह फ़ोल्डर बैकअप के लिए इस्तेमाल नहीं किया जा सकता</string>
@@ -140,10 +136,6 @@
     <string name="settings_backup_saved_location_unencrypted">अनएन्क्रिप्टेड बैकअप %s में सहेजा गया</string>
     <string name="settings_import_title">संदेश आयात करें</string>
     <string name="settings_import_subtitle">बैकअप पुनर्स्थापित करें</string>
-    <string name="settings_import_source_title">आयात करने के लिए बैकअप चुनें</string>
-    <string name="settings_import_source_own_title">Messages (.enc)</string>
-    <string name="settings_import_source_sms_ie_title">SMS आयात/निर्यात (.zip, .json)</string>
-    <string name="settings_import_quik_title">QUIK (QKSMS) बैकअप</string>
     <string name="settings_pinch_zoom_title">टेक्स्ट ज़ूम के लिए पिंच करें</string>
     <string name="settings_import_failed">आयात विफल: %s</string>
     <string name="settings_merge_title">मौजूदा संदेशों के साथ मर्ज करें</string>
@@ -155,17 +147,6 @@
     <string name="settings_theme_dark">डार्क</string>
     <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">सिस्टम डिफ़ॉल्ट</string>
-    <string name="settings_calendar_title">कैलेंडर</string>
-    <string name="settings_choose_calendar">कैलेंडर चुनें</string>
-    <string name="calendar_auto">स्वचालित (भाषा के अनुसार)</string>
-    <string name="calendar_gregorian">ग्रेगोरियन</string>
-    <string name="calendar_persian">फ़ारसी (जलाली)</string>
-    <string name="calendar_hijri">इस्लामी (उम्म अल-क़ुरा)</string>
-    <string name="calendar_hebrew">हिब्रू</string>
-    <string name="calendar_buddhist">बौद्ध</string>
-    <string name="calendar_japanese">जापानी</string>
-    <string name="calendar_indian">भारतीय (साका)</string>
-    <string name="calendar_coptic">कॉप्टिक</string>
     <string name="convo_your_prefix">"आप: "</string>
     <plurals name="settings_restored_msg">
         <item quantity="one">%1$d संदेश बहाल हुआ। मौजूदा संवाद रखे गए।</item>
@@ -178,9 +159,9 @@
     <string name="settings_swipe_actions_change">बदलें</string>
     <string name="settings_link_behaviour_footer">चुनें कि आपके संदेशों में लिंक कैसा व्यवहार करें: सादे टेक्स्ट के रूप में रहें, टैप करने पर खुलें, या खोलने से पहले पूछें।</string>
     <string name="settings_notif_footer">चुनें कौन-सी बातचीत आपको सूचित करे, क्या उनमें ध्वनि हो, और सूचना कितनी देर तक रहे।</string>
-    <string name="settings_auto_delete_footer">हटाई गई बातचीत, अवरुद्ध संदेश और अवरुद्ध प्रेषक पहले स्पैम और अवरुद्ध में भेजे जाते हैं, फिर मिटाए जाते हैं। स्वतः-हटाना बंद होने पर कुछ भी नहीं मिटता।</string>
+    <string name="settings_auto_delete_footer">हटाई गई चैट और स्पैम आपके चुने समय के बाद मिटा दिए जाते हैं। स्वतः हटाएं बंद रहने पर कुछ नहीं मिटता।</string>
     <string name="settings_accessibility_footer">सुगम्यता मोड्यूल पाठ, स्पर्श क्षेत्र और कंट्रास्ट बड़ा करता है। बदलाव पूरे ऐप पर लागू होते हैं।</string>
-    <string name="settings_inbox_footer">अभिलेखन, स्वाइप क्रियाएँ, अवरुद्ध करना और विलंबित भेजना संदेश सूची की बातचीतों पर लागू होते हैं।</string>
+    <string name="settings_inbox_footer">स्वाइप कार्रवाइयाँ, स्पैम और देरी से भेजना आपके इनबॉक्स की चैट पर लागू होते हैं।</string>
     <string name="settings_search_hint">सेटिंग खोजें</string>
     <string name="settings_search_none">कोई सेटिंग मेल नहीं खाती</string>
     <string name="settings_theme_dynamic">डायनामिक</string>

@@ -2,9 +2,9 @@
 <resources>
     <!-- Chat actions & labels -->
     <string name="chat_archive">संग्रहित</string>
-    <string name="chat_unblock">अनब्लॉक</string>
-    <string name="chat_moved_to_spam">स्पैम में भेजा गया और ब्लॉक किया गया</string>
-    <string name="chat_unblock_number">नंबर अनब्लॉक करें</string>
+    <string name="chat_unblock">स्पैम नहीं</string>
+    <string name="chat_moved_to_spam">स्पैम के रूप में चिह्नित</string>
+    <string name="chat_unblock_number">स्पैम नहीं</string>
     <string name="chat_forward">आगे भेजें</string>
     <string name="chat_forward_to">आगे भेजें</string>
     <string name="chat_share">साझा करें</string>
@@ -66,9 +66,9 @@
     <string name="chat_archived">संवाद संग्रहीत किया गया</string>
     <string name="chat_moved_to_trash">संवाद कूड़े में ले जाया गया</string>
     <string name="chat_forwarded">संदेश आगे भेजा गया</string>
-    <string name="chat_blocked_send">यह नंबर ब्लॉक है। भेजने के लिए अनब्लॉक करें?</string>
-    <string name="chat_number_blocked">नंबर ब्लॉक किया गया</string>
-    <string name="chat_number_unblocked">नंबर अनब्लॉक किया गया</string>
+    <string name="chat_blocked_send">यह नंबर स्पैम के रूप में चिह्नित है। भेजने के लिए इसे स्पैम नहीं के रूप में चिह्नित करें?</string>
+    <string name="chat_number_blocked">स्पैम के रूप में चिह्नित</string>
+    <string name="chat_number_unblocked">स्पैम नहीं के रूप में चिह्नित</string>
     <string name="chat_retry">पुनः प्रयास करें</string>
     <string name="chat_retry_sim">SIM के साथ पुनः प्रयास करें</string>
     <string name="chat_sending_via">%s के माध्यम से भेजा जा रहा है</string>
@@ -138,11 +138,6 @@
     <string name="chat_search_counter">%1$d / %2$d</string>
     <string name="chat_scroll_to_latest">नवीनतम संदेश पर जाएँ</string>
     <string name="access_zoom_reset">ज़ूम %1$d%%, रीसेट करने के लिए टैप करें</string>
-    <string name="chat_star">स्टार करें</string>
-    <string name="chat_unstar">स्टार हटाएँ</string>
-    <string name="chat_starred">संदेश स्टार किया गया</string>
-    <string name="chat_unstarred">स्टार हटाया गया</string>
-    <string name="chat_message_starred">स्टार किया गया संदेश</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d फ़ोटो</item>
         <item quantity="other">%1$d फ़ोटो</item>

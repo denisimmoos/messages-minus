@@ -2,7 +2,6 @@
 <resources>
     <!-- Shared action labels -->
     <string name="common_cancel">취소</string>
-    <string name="common_continue">계속</string>
     <string name="common_ok">확인</string>
     <string name="common_delete">삭제</string>
     <string name="common_close">닫기</string>
@@ -18,7 +17,7 @@
     <string name="access_delete_forever">영구 삭제</string>
     <string name="access_archive">보관</string>
     <string name="access_pinned">고정됨</string>
-    <string name="access_blocked">차단됨</string>
+    <string name="access_blocked">스팸</string>
     <string name="access_start_chat">채팅 시작</string>
     <string name="access_loading_messages">메시지 로딩 중</string>
     <string name="access_photo">사진</string>
@@ -49,7 +48,7 @@
     <string name="sheet_archive">보관</string>
     <string name="sheet_delete">삭제</string>
     <!-- Detail row labels -->
-    <string name="common_unblock">차단 해제</string>
+    <string name="common_unblock">스팸 아님</string>
     <string name="swipe_action_pin">고정</string>
     <string name="access_mark_read">읽음으로 표시</string>
     <string name="access_mark_unread">안 읽음으로 표시</string>

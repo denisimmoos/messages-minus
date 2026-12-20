@@ -59,14 +59,14 @@ private val sampleEntries = listOf(
     TransferEntry(
         timestamp = 1_756_998_000_000L,
         operation = TransferOperation.IMPORT,
-        format = "sms-ie",
+        format = "RAW",
         mode = "merge",
         succeeded = true,
         detail = "Imported 3 of 5 message(s)",
         added = 3,
         seen = 5,
         skipped = 2,
-        conflicts = mapOf(Repository.Conflict.PART_TOO_LARGE to 2)
+        conflicts = mapOf(Repository.Conflict.ALREADY_PRESENT to 2)
     ),
     TransferEntry(
         timestamp = 1_756_997_000_000L,

@@ -48,6 +48,6 @@ class SettingsTidyTest {
     fun autoDeleteAndSpammerTextsMatchWhatTheyDo() {
         fun text(key: String) = Regex("""<string name="$key">([^<]*)</string>""")
             .find(strings)?.groupValues?.get(1) ?: error("$key missing")
-        assertTrue(text("settings_retention_subtitle").contains("messages from blocked senders"))
+        assertTrue(text("settings_retention_subtitle").contains("spam"))
     }
 }

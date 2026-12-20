@@ -190,10 +190,10 @@ class NotificationChannelWiringTest {
         assertTrue("the first-run import is gone", requery >= 0)
         val afterRequery = activity.indexOf("reconcileAsync(this)", requery)
         assertTrue("the first-run import leaves stale channels behind", afterRequery > requery)
-        // The restore and sms-ie paths still clean up after themselves.
+        // A restore still cleans up after itself.
         assertTrue(
-            "a restored/imported database never reconciles its channels",
-            Regex("syncChannelsAfterBulkImport\\(\\)").findAll(activity).count() >= 3
+            "a restored database never reconciles its channels",
+            Regex("syncChannelsAfterBulkImport\\(\\)").findAll(activity).count() >= 2
         )
     }
 

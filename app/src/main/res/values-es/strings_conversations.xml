@@ -23,9 +23,9 @@
     <string name="new_chat_send_to">Enviar a %s</string>
     <string name="text_placeholder">Mensaje de texto</string>
     <string name="conversations_archived">Archivadas</string>
-    <string name="conversations_spam_blocked">Bloqueadas</string>
+    <string name="conversations_spam_blocked">Spam</string>
     <string name="conversations_back_to_top">Volver arriba</string>
-    <string name="conversations_spam_blocked_empty">No hay conversaciones bloqueadas</string>
+    <string name="conversations_spam_blocked_empty">No hay spam</string>
     <string name="conversations_allow_sms_access">Permitir acceso a SMS</string>
     <string name="conversations_sms_permission">Messages necesita permiso para leer tus SMS para que tus conversaciones aparezcan aquí.</string>
 
@@ -34,8 +34,8 @@
         <item quantity="one">Esto eliminará %1$d elemento de esta pestaña. No se puede deshacer.</item>
         <item quantity="other">Esto eliminará los %1$d elementos de esta pestaña. No se puede deshacer.</item>
     </plurals>
-    <string name="spam_conversation_deleted">Conversación bloqueada eliminada</string>
-    <string name="spam_conversations_cleared">Conversaciones bloqueadas vaciadas</string>
+    <string name="spam_conversation_deleted">Chat de spam eliminado</string>
+    <string name="spam_conversations_cleared">Spam vaciado</string>
     <string name="convo_marked_read">Marcado como leído</string>
     <string name="convo_marked_unread">Marcado como no leído</string>
     <string name="convo_pinned">Fijado</string>
@@ -44,8 +44,4 @@
     <string name="search_scope_unread">No leídos</string>
     <string name="search_scope_unread_empty">No hay conversaciones sin leer</string>
     <string name="search_scope_no_results">Sin resultados</string>
-    <string name="search_filter_from">De %s</string>
-    <string name="search_filter_attachments">Con adjunto</string>
-    <string name="search_filter_before">Antes de %s</string>
-    <string name="search_filter_after">Después de %s</string>
 </resources>

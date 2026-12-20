@@ -2,7 +2,6 @@
 <resources>
     <!-- Shared action labels -->
     <string name="common_cancel">إلغاء</string>
-    <string name="common_continue">متابعة</string>
     <string name="common_ok">موافق</string>
     <string name="common_delete">حذف</string>
     <string name="common_close">إغلاق</string>
@@ -18,7 +17,7 @@
     <string name="access_delete_forever">حذف نهائيًا</string>
     <string name="access_archive">أرشفة</string>
     <string name="access_pinned">مثبّت</string>
-    <string name="access_blocked">محظورة</string>
+    <string name="access_blocked">الرسائل المزعجة</string>
     <string name="access_start_chat">بدء محادثة</string>
     <string name="access_loading_messages">جارٍ تحميل الرسائل</string>
     <string name="access_photo">صورة</string>
@@ -49,7 +48,7 @@
     <string name="sheet_archive">أرشفة</string>
     <string name="sheet_delete">حذف</string>
     <!-- Detail row labels -->
-    <string name="common_unblock">إلغاء الحظر</string>
+    <string name="common_unblock">ليست مزعجة</string>
     <string name="swipe_action_pin">تثبيت</string>
     <string name="access_mark_read">تعليم كمقروء</string>
     <string name="access_mark_unread">تعليم كغير مقروء</string>

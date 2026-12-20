@@ -15,7 +15,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.crash.CrashReportDialog
-import com.redpantyhose.messages_minus.data.CalendarSystem
 import com.redpantyhose.messages_minus.diagnostics.DiagnosticsDialog
 import com.redpantyhose.messages_minus.ui.ArchiveInboundChoiceDialog
 import com.redpantyhose.messages_minus.ui.AutoDeleteDurationAction
@@ -25,7 +24,6 @@ import com.redpantyhose.messages_minus.ui.MarkAsSpamDialog
 import com.redpantyhose.messages_minus.ui.SpamModeRow
 import com.redpantyhose.messages_minus.ui.SpammerRow
 import com.redpantyhose.messages_minus.data.SpamMode
-import com.redpantyhose.messages_minus.ui.CalendarPickerDialog
 import com.redpantyhose.messages_minus.ui.DetailActionButton
 import com.redpantyhose.messages_minus.ui.DetailCardRow
 import com.redpantyhose.messages_minus.ui.DetailsLoading
@@ -202,19 +200,6 @@ private fun CrashReportDialogPreview() {
 @Composable
 private fun ArchiveInboundChoiceDialogPreview() {
     Stage { ArchiveInboundChoiceDialog(onBringToInbox = {}, onKeepArchived = {}) }
-}
-
-@PreviewLightDark
-@Preview(name = "Calendar picker", showBackground = true, widthDp = 380, heightDp = 620)
-@Composable
-private fun CalendarPickerDialogPreview() {
-    Stage {
-        CalendarPickerDialog(
-            choice = CalendarSystem.AUTO,
-            onChoose = {},
-            onDismiss = {}
-        )
-    }
 }
 
 @PreviewLightDark

@@ -5,15 +5,15 @@
     <string name="spam_mark_intro">इस नंबर से नए संदेश:</string>
     <string name="spam_mode_delete">आते ही हटाएं</string>
     <string name="spam_mode_delete_hint">कभी सहेजे नहीं जाते, कोई सूचना नहीं</string>
-    <string name="spam_mode_keep">ब्लॉक किए गए फ़ोल्डर में रखें</string>
+    <string name="spam_mode_keep">स्पैम फ़ोल्डर में रखें</string>
     <string name="spam_mode_keep_hint">चुपचाप, अपने-आप खाली होता है</string>
     <string name="spam_trash_chat">इस चैट को ट्रैश में ले जाएं</string>
     <string name="spammers_marked">%1$s को चिह्नित</string>
     <string name="spammers_mode_delete">आते ही हटाए जाते हैं</string>
-    <string name="spammers_mode_keep">ब्लॉक किए गए में रखे जाते हैं</string>
+    <string name="spammers_mode_keep">स्पैम में रखे गए</string>
     <plurals name="spammers_since">
         <item quantity="one">तब से %1$d</item>
         <item quantity="other">तब से %1$d</item>
     </plurals>
-    <string name="spammers_unblocked">अनब्लॉक किया गया</string>
+    <string name="spammers_unblocked">स्पैम नहीं के रूप में चिह्नित</string>
 </resources>

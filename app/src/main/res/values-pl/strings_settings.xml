@@ -34,7 +34,6 @@
     <string name="settings_import_backup">Importuj kopię zapasową</string>
     <string name="settings_loading">Ładowanie wiadomości</string>
     <string name="settings_loading_progress">Ładowanie wiadomości załadowano %s</string>
-    <string name="settings_mark_read">Wszystkie rozmowy oznaczone jako przeczytane</string>
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Usunąć trwale?</string>
     <string name="settings_advanced_warning">Nie pokazuj ponownie tego ostrzeżenia</string>
@@ -58,11 +57,8 @@
     <string name="settings_bubble_back_closes_subtitle">Wyłączone: Wstecz pozostawia dymek otwarty</string>
     <string name="settings_delivery_reports_title">Raporty dostarczenia</string>
     <string name="settings_delivery_reports_subtitle">Dowiedz się, kiedy wiadomość SMS została dostarczona</string>
-    <string name="settings_mark_read_title">Oznacz wszystkie jako przeczytane</string>
     <string name="settings_bubbles_title">Dymki</string>
     <string name="contact_bubble_conversation">Pokaż w dymku</string>
-    <string name="settings_mark_read_confirm_title">Oznaczyć wszystkie jako przeczytane?</string>
-    <string name="settings_mark_read_confirm_message">Odznaki nieprzeczytanych zostaną usunięte ze wszystkich rozmów. Tej operacji nie można cofnąć.</string>
     <string name="settings_theme_title">Wybierz motyw</string>
     <string name="settings_pinned_title">Przypięte rozmowy</string>
     <string name="settings_swipe_actions_title">Akcje przesunięcia</string>
@@ -99,18 +95,18 @@
     <string name="settings_blocked_numbers_title">Spamerzy</string>
     <string name="settings_blocked_numbers_none">Brak numerów oznaczonych jako spam</string>
     <plurals name="settings_blocked_numbers_count">
-        <item quantity="one">%1$d zablokowany</item>
-        <item quantity="few">%1$d zablokowane</item>
-        <item quantity="many">%1$d zablokowanych</item>
-        <item quantity="other">%1$d zablokowanych</item>
+        <item quantity="one">Oznaczone jako spam: %1$d</item>
+        <item quantity="few">Oznaczone jako spam: %1$d</item>
+        <item quantity="many">Oznaczone jako spam: %1$d</item>
+        <item quantity="other">Oznaczone jako spam: %1$d</item>
     </plurals>
     <string name="settings_privacy_title">Tryb prywatności</string>
     <string name="settings_applock_title">Blokada aplikacji</string>
     <string name="settings_applock_subtitle">Wymagaj odcisku palca lub PIN do otwarcia aplikacji</string>
     <string name="settings_trash_title">Kosz</string>
     <string name="settings_retention_title">Automatyczne usuwanie</string>
-    <string name="settings_choose_retention">Dotyczy Kosza, zablokowanych wiadomości i zablokowanych nadawców:</string>
-    <string name="settings_retention_subtitle">Kosz i wiadomości od zablokowanych nadawców są usuwane automatycznie</string>
+    <string name="settings_choose_retention">Dotyczy kosza i spamu:</string>
+    <string name="settings_retention_subtitle">Kosz i spam są usuwane automatycznie</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d dzień</item>
         <item quantity="few">%1$d dni</item>
@@ -118,7 +114,7 @@
         <item quantity="other">%1$d dni</item>
     </plurals>
     <string name="settings_retention_trash">Usunięte rozmowy</string>
-    <string name="settings_retention_blocked">Zablokowani nadawcy</string>
+    <string name="settings_retention_blocked">Spam</string>
     <string name="settings_retention_after">Usuń po</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">Automatyczne usuwanie po %1$d dniu</item>
@@ -128,7 +124,7 @@
     </plurals>
     <string name="settings_retention_action_off">Automatyczne usuwanie jest wyłączone dla tego folderu</string>
     <string name="settings_retention_keep_trash">Przechowuj usunięte rozmowy przez</string>
-    <string name="settings_retention_keep_spam">Przechowuj zablokowane wiadomości i nadawców przez</string>
+    <string name="settings_retention_keep_spam">Przechowuj spam przez</string>
     <string name="settings_backup_title">Kopia zapasowa wiadomości</string>
     <string name="settings_backup_location_default">domyślny folder</string>
     <string name="settings_backup_location_failed">Tego folderu nie można używać do kopii zapasowych</string>
@@ -148,10 +144,6 @@
     <string name="settings_backup_saved_location_unencrypted">Nieszyfrowana kopia zapisana w %s</string>
     <string name="settings_import_title">Importuj wiadomości</string>
     <string name="settings_import_subtitle">Przywróć kopię zapasową</string>
-    <string name="settings_import_source_title">Wybierz kopię zapasową do zaimportowania</string>
-    <string name="settings_import_source_own_title">Messages (.enc)</string>
-    <string name="settings_import_source_sms_ie_title">Import/eksport SMS (.zip, .json)</string>
-    <string name="settings_import_quik_title">Kopia QUIK (QKSMS)</string>
     <string name="settings_pinch_zoom_title">Powiększanie tekstu szczypaniem</string>
     <string name="settings_import_failed">Import nie powiódł się: %s</string>
     <string name="settings_merge_title">Scal z istniejącymi wiadomościami</string>
@@ -163,17 +155,6 @@
     <string name="settings_theme_dark">Ciemny</string>
     <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">Domyślne systemowe</string>
-    <string name="settings_calendar_title">Kalendarz</string>
-    <string name="settings_choose_calendar">Wybierz kalendarz</string>
-    <string name="calendar_auto">Automatycznie (według języka)</string>
-    <string name="calendar_gregorian">Gregoriański</string>
-    <string name="calendar_persian">Perski (dżalali)</string>
-    <string name="calendar_hijri">Islamski (Umm al-Qura)</string>
-    <string name="calendar_hebrew">Hebrajski</string>
-    <string name="calendar_buddhist">Buddyjski</string>
-    <string name="calendar_japanese">Japoński</string>
-    <string name="calendar_indian">Indyjski (saka)</string>
-    <string name="calendar_coptic">Koptyjski</string>
     <string name="convo_your_prefix">"Ty: "</string>
     <plurals name="settings_restored_msg">
         <item quantity="one">Przywrócono %1$d wiadomość. Istniejące rozmowy zachowane.</item>
@@ -188,9 +169,9 @@
     <string name="settings_swipe_actions_change">ZMIEŃ</string>
     <string name="settings_link_behaviour_footer">Wybierz, jak mają się zachowywać linki w wiadomościach: pozostać zwykłym tekstem, otwierać się po dotknięciu lub pytać przed otwarciem.</string>
     <string name="settings_notif_footer">Wybierz, które rozmowy Cię powiadamiają, czy wydają dźwięk i jak długo trwa powiadomienie.</string>
-    <string name="settings_auto_delete_footer">Usunięte rozmowy, zablokowane wiadomości i zablokowani nadawcy są najpierw przenoszeni do Spam i zablokowani, a dopiero potem kasowani. Gdy automatyczne usuwanie jest wyłączone, nic nie zostaje skasowane.</string>
+    <string name="settings_auto_delete_footer">Usunięte czaty i spam są kasowane po wybranym czasie. Gdy automatyczne usuwanie jest wyłączone, nic nie jest kasowane.</string>
     <string name="settings_accessibility_footer">Tryb ułatwień dostępu powiększa tekst, obszary dotyku i kontrast. Zmiany dotyczą całej aplikacji.</string>
-    <string name="settings_inbox_footer">Archiwizacja, gesty przesuwania, blokowanie i opóźnione wysyłanie dotyczą rozmów na liście wiadomości.</string>
+    <string name="settings_inbox_footer">Akcje przesunięcia, spam i opóźnione wysyłanie dotyczą czatów w skrzynce odbiorczej.</string>
     <string name="settings_search_hint">Szukaj w ustawieniach</string>
     <string name="settings_search_none">Żadne ustawienie nie pasuje</string>
     <string name="settings_theme_dynamic">Dynamiczny</string>

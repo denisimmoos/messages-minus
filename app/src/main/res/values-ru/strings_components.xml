@@ -2,7 +2,6 @@
 <resources>
     <!-- Shared action labels -->
     <string name="common_cancel">Отмена</string>
-    <string name="common_continue">Продолжить</string>
     <string name="common_ok">ОК</string>
     <string name="common_delete">Удалить</string>
     <string name="common_close">Закрыть</string>
@@ -18,7 +17,7 @@
     <string name="access_delete_forever">Удалить безвозвратно</string>
     <string name="access_archive">Архив</string>
     <string name="access_pinned">Закреплено</string>
-    <string name="access_blocked">Заблокировано</string>
+    <string name="access_blocked">Спам</string>
     <string name="access_start_chat">Начать чат</string>
     <string name="access_loading_messages">Загрузка сообщений</string>
     <string name="access_photo">Фото</string>
@@ -49,7 +48,7 @@
     <string name="sheet_archive">В архив</string>
     <string name="sheet_delete">Удалить</string>
     <!-- Detail row labels -->
-    <string name="common_unblock">Разблокировать</string>
+    <string name="common_unblock">Не спам</string>
     <string name="swipe_action_pin">Закрепить</string>
     <string name="access_mark_read">Отметить прочитанным</string>
     <string name="access_mark_unread">Отметить непрочитанным</string>

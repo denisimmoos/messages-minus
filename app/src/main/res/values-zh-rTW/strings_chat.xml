@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="chat_archive">封存</string>
-    <string name="chat_unblock">解除封鎖</string>
-    <string name="chat_moved_to_spam">已移至垃圾郵件並封鎖</string>
-    <string name="chat_unblock_number">解除封鎖號碼</string>
+    <string name="chat_unblock">不是垃圾訊息</string>
+    <string name="chat_moved_to_spam">已標示為垃圾訊息</string>
+    <string name="chat_unblock_number">不是垃圾訊息</string>
     <string name="chat_forward">轉寄</string>
     <string name="chat_forward_to">轉寄給</string>
     <string name="chat_share">分享</string>
@@ -64,9 +64,9 @@
     <string name="chat_archived">對話已封存</string>
     <string name="chat_moved_to_trash">對話已移至垃圾桶</string>
     <string name="chat_forwarded">訊息已轉寄</string>
-    <string name="chat_blocked_send">此號碼已封鎖。解除封鎖即可傳送？</string>
-    <string name="chat_number_blocked">號碼已封鎖</string>
-    <string name="chat_number_unblocked">號碼已解除封鎖</string>
+    <string name="chat_blocked_send">此號碼已標示為垃圾訊息。要標示為非垃圾訊息後傳送嗎？</string>
+    <string name="chat_number_blocked">已標示為垃圾訊息</string>
+    <string name="chat_number_unblocked">已標示為非垃圾訊息</string>
     <string name="chat_retry">重試</string>
     <string name="chat_retry_sim">重試使用 SIM 卡</string>
     <string name="chat_sending_via">透過 %s 傳送</string>
@@ -134,11 +134,6 @@
     <string name="chat_search_counter">%1$d/%2$d</string>
     <string name="chat_scroll_to_latest">跳至最新訊息</string>
     <string name="access_zoom_reset">縮放 %1$d%%，點按重設</string>
-    <string name="chat_star">加星號</string>
-    <string name="chat_unstar">取消星號</string>
-    <string name="chat_starred">已加星號</string>
-    <string name="chat_unstarred">已取消星號</string>
-    <string name="chat_message_starred">已加星號的訊息</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d 張相片</item>
         <item quantity="other">%1$d 張相片</item>

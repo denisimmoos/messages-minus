@@ -48,8 +48,6 @@ data class Message(
     val deliveredAt: Long = 0,
     /** Who sent it. Blank means the conversation's own address. */
     val address: String = "",
-    /** Bookmarked by the user (#394). Local only; the provider has no column. */
-    val starred: Boolean = false,
     /**
      * The provider MMS this row came from, or 0 for an SMS or a local message.
      *

@@ -42,5 +42,4 @@
     <string name="transfer_conflict_conversation_merged">会话已与现有会话合并</string>
     <string name="transfer_conflict_conversation_unresolved">无法匹配会话</string>
     <string name="transfer_conflict_record_unreadable">无法读取记录</string>
-    <string name="transfer_conflict_part_too_large">附件过大</string>
 </resources>

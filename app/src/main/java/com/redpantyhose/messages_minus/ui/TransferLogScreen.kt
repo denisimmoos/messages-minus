@@ -308,8 +308,6 @@ private fun conflictLabel(reason: String): String = when (reason) {
         stringResource(R.string.transfer_conflict_conversation_unresolved)
     com.redpantyhose.messages_minus.data.Repository.Conflict.RECORD_UNREADABLE ->
         stringResource(R.string.transfer_conflict_record_unreadable)
-    com.redpantyhose.messages_minus.data.Repository.Conflict.PART_TOO_LARGE ->
-        stringResource(R.string.transfer_conflict_part_too_large)
     else -> reason
 }
 
