@@ -1,6 +1,5 @@
 # Messages
 
-[![VirusTotal](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/an1ndra/Messages/Develop/.github/virustotal.json)](https://github.com/an1ndra/Messages/releases/latest)
 [![Release](https://img.shields.io/github/v/release/an1ndra/Messages?label=Release&logo=github)](https://github.com/an1ndra/Messages/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/an1ndra/Messages/total?label=Downloads&logo=github)](https://github.com/an1ndra/Messages/releases)
 [![F-Droid](https://img.shields.io/f-droid/v/com.redpantyhose.messages_minus?label=F-Droid&logo=fdroid)](https://f-droid.org/en/packages/com.redpantyhose.messages_minus/)
@@ -47,7 +46,7 @@ Built with **Kotlin + Jetpack Compose + Material 3 (M3)**. No internet permissio
 ### GitHub Releases
 <a href="https://github.com/an1ndra/Messages/releases/latest"><img src="docs/get-it-on-github.png" alt="Get it on GitHub" height="80"></a>
 
-Download the latest APK directly from [GitHub Releases](https://github.com/an1ndra/Messages/releases/latest) — no store account needed. Every release is scanned with VirusTotal (report posted on the release page).
+Download the latest APK directly from [GitHub Releases](https://github.com/denisimmoos/Messages/releases) — no store account needed.
 
 ### F-Droid
 <a href="https://f-droid.org/en/packages/com.redpantyhose.messages_minus/"><img src="docs/get-it-on-fdroid.png" alt="Get it on F-Droid" height="80"></a>

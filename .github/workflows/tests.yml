@@ -1,0 +1,75 @@
+# Runs the unit tests on pushes to any branch, but only when a change can
+# affect the APK: README, docs and agent skills start no run. A green run on
+# main or development starts release.yml, which releases a new version
+# without testing again. A new file outside app/ and mms/ that the build
+# reads must be added to the paths below.
+name: Tests
+
+on:
+  push:
+    branches:
+      - '**'
+    paths: &apk
+      - 'app/**'
+      - 'mms/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    paths: *apk
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    # Pull requests only from forks: a branch of this repo was tested by its push.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      # main only moves forward to a commit development already tested.
+      - name: Skip a commit that already passed
+        id: tested
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PASSED=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$GITHUB_SHA&status=success&per_page=1" -q '.total_count' || echo 0)
+          if [ "${PASSED:-0}" -gt 0 ]; then
+            echo "::notice::Commit $GITHUB_SHA already passed the tests: not tested again."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.tested.outputs.skip != 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: steps.tested.outputs.skip != 'true'
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@67621b124fd2e251c5e8a0e6e3b91318f2287669 # v6.3.0
+        if: steps.tested.outputs.skip != 'true'
+        with:
+          validate-wrappers: true
+
+      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
+        if: steps.tested.outputs.skip != 'true'
+        with:
+          packages: 'platform-tools'
+
+      - name: Unit tests
+        if: steps.tested.outputs.skip != 'true'
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :mms:testDebugUnitTest

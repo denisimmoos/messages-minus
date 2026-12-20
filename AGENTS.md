@@ -3,7 +3,7 @@
 Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offline SMS/MMS app for Android.
 **Kotlin + Jetpack Compose + Material 3**, min SDK 29.
 
-- Repo: `denisimmoos/Messages`, work branch **`development`** (upstream branch: `Develop`).
+- Repo: `denisimmoos/Messages`. Default and work branch **`development`** (pre-releases); `main` gets the stable releases; `Develop` mirrors upstream.
 - App id and code package `com.redpantyhose.messages_minus` (sources under `com/redpantyhose/messages_minus/`), label "Messages Minus", so it installs next to the original app.
 
 ## Environment
@@ -16,6 +16,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 
 - The SDK path goes in `local.properties` (`sdk.dir=`). Cloud containers have no KVM, so there is no emulator there: JUnit plus Denis's phone test.
 - The sideload build must always be signed with the same fixed key, or Android refuses the update ("app cannot install"). Never commit the keystore. See `.agents/skills/release`.
+- CI: `.github/workflows/tests.yml` tests every push; `release.yml` releases when the version is raised (even minor on `main`, odd minor with a dash on `development`; see `.agents/skills/release`).
 - `scripts/` is a submodule pointing at upstream's Messages-scripts, which this fork can't fetch. Use the regression scripts only when it is checked out.
 
 ## Project layout

@@ -14,7 +14,8 @@ This repository is a fork of `an1ndra/Messages`.
 
 - `development`: all work lands here. **Always kept: never delete, rename or rewrite it.**
 - `Develop`: the upstream development line `development` was created from. Only updated from upstream, never committed to directly.
-- `main`: releases only. It only moves forward to a tested commit of `development`.
+- `main`: full releases only (even minor: 1.2.0, 1.4.0). It only moves forward to a tested commit of `development`; nothing is committed on it directly.
+- `development` is the default branch and carries the pre-releases (odd minor with a dash: 1.1.0-beta). Version rules: `.agents/skills/release`.
 - Work branches (`fix/...`, `feature/...`) start from `development` and are merged back into it.
 
 ## Rules

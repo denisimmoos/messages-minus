@@ -1,3 +1,27 @@
+// The version is the two plain lines versionCode/versionName in defaultConfig.
+// F-Droid reads them as written, so they stay literal values. Raise both to
+// release; the code follows from the name and always goes up:
+// (major*10000 + minor*100 + patch)*100 + stage, stage = 10+n alpha,
+// 30+n beta, 50+n rc (n = number after the label, 0..19), 90 final.
+// 1.1.0-beta -> 1010030, 1.2.0 -> 1020090. Even minor = stable on main,
+// odd minor = pre-release on development (.agents/skills/branches).
+// The release workflow passes -PappVersion=<name>; it must match versionName.
+fun versionCodeFor(name: String): Int {
+    val m = Regex("""^(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z]+)\.?(\d*))?$""").matchEntire(name)
+        ?: throw GradleException("Version must look like 1.2.3, 1.2.3-beta or 1.2.3-rc2, got: $name")
+    val (major, minor, patch) = m.destructured.toList().take(3).map { it.toInt() }
+    if (minor > 99 || patch > 99) throw GradleException("Minor and patch must be 0 to 99: $name")
+    val label = m.groupValues[4].lowercase()
+    val stage = if (label.isEmpty()) 90 else {
+        val base = mapOf("alpha" to 10, "beta" to 30, "rc" to 50)[label]
+            ?: throw GradleException("Label must be alpha, beta or rc: $name")
+        val n = m.groupValues[5].ifEmpty { "0" }.toInt()
+        if (n > 19) throw GradleException("The number after the label must be 0 to 19: $name")
+        base + n
+    }
+    return (major * 10000 + minor * 100 + patch) * 100 + stage
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -29,9 +53,18 @@ android {
         applicationId = "com.redpantyhose.messages_minus"
         minSdk = 29
         targetSdk = 36
-        versionCode = 41
-        versionName = "1.0.38"
+        versionCode = 1010030
+        versionName = "1.1.0-beta"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    val name = defaultConfig.versionName!!
+    val expected = versionCodeFor(name)
+    if (defaultConfig.versionCode != expected) {
+        throw GradleException("versionCode for $name must be $expected, not ${defaultConfig.versionCode}")
+    }
+    (findProperty("appVersion") as String?)?.removePrefix("v")?.let {
+        if (it != name) throw GradleException("Tag version $it does not match versionName $name")
     }
 
     // RELEASE_KEYSTORE lets a throwaway key stand in for a side build without
@@ -47,7 +80,7 @@ android {
                 if (storePass != null && keyPass != null) {
                     storeFile = ksFile
                     storePassword = storePass
-                    keyAlias = "messages"
+                    keyAlias = System.getenv("KEY_ALIAS") ?: "messages"
                     keyPassword = keyPass
                 }
             }
