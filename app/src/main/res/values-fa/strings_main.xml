@@ -18,10 +18,7 @@
     <string name="default_sms_set">تنظیم به‌عنوان پیش‌فرض</string>
     <!-- Notifications -->
     <string name="notifications_disabled">اعلان‌ها خاموش است — برای پیام‌های جدید هشدار دریافت نمی‌کنید</string>
-    <string name="messages_footer">پیام‌ها 1.0 - پیامک آفلاین</string>
     <string name="settings_backup_restored">پشتیبان بازیابی شد. برای اعمال، برنامه را دوباره اجرا کنید.</string>
-    <string name="settings_saving">در حال ذخیره...</string>
-    <string name="settings_backup_saving">ذخیره محافظت‌شده با پین در Documents/Messages</string>
     <string name="settings_link_tap_info">برای باز کردن وب‌سایت، روی پیوندهای داخل پیام‌ها ضربه بزنید</string>
     <string name="settings_choose_delay">انتخاب کنید پیش از ارسال چه مدت صبر شود:</string>
     <string name="settings_backup_apply">این پشتیبان چگونه روی پیام‌های فعلی شما اعمال شود؟</string>

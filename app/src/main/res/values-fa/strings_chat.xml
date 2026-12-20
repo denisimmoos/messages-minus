@@ -107,7 +107,6 @@
     <string name="chat_next">بعدی</string>
     <string name="chat_cancel">لغو</string>
     <string name="chat_delete">حذف</string>
-    <string name="chat_details_title">جزئیات گفتگو</string>
     <string name="message_details_title">جزئیات پیام</string>
     <string name="message_detail_type">نوع</string>
     <string name="message_detail_to">به</string>

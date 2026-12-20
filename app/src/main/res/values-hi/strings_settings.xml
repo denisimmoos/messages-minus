@@ -40,9 +40,7 @@
     <string name="settings_notif_title">सूचनाएँ</string>
     <string name="settings_notif_subtitle">ध्वनि और अलर्ट</string>
     <string name="settings_send_sound_title">भेजने की ध्वनि</string>
-    <string name="settings_send_sound_subtitle">संदेश भेजने पर ध्वनि बजाएं</string>
     <string name="settings_receive_sound_title">प्राप्त करने की ध्वनि</string>
-    <string name="settings_receive_sound_subtitle">संदेश आने पर ध्वनि बजाएं</string>
     <string name="settings_notif_action_reply_title">उत्तर क्रिया</string>
     <string name="settings_notif_action_reply_subtitle">सूचना पर उत्तर बटन दिखाएँ</string>
     <string name="settings_notif_action_mark_read_title">पढ़ा हुआ के रूप में चिह्नित करें क्रिया</string>
@@ -58,16 +56,12 @@
     <string name="settings_mark_read_title">सभी को पढ़े के रूप में चिह्नित करें</string>
     <string name="settings_bubbles_title">बबल</string>
     <string name="contact_bubble_conversation">बबल में दिखाएं</string>
-    <string name="settings_mark_read_subtitle">प्रत्येक संवाद के लिए अपढ़े बैज साफ़ करें</string>
     <string name="settings_mark_read_confirm_title">सभी को पढ़े के रूप में चिह्नित करें?</string>
     <string name="settings_mark_read_confirm_message">सभी संवादों के अपढ़े बैज साफ़ हो जाएंगे। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="settings_theme_title">थीम चुनें</string>
     <string name="settings_pinned_title">पिन किए गए संवाद</string>
-    <string name="settings_pinned_subtitle">पinned संवादों को शीर्ष पर दिखाएं</string>
     <string name="settings_swipe_actions_title">स्वाइप क्रियाएँ</string>
-    <string name="settings_swipe_actions_subtitle">संग्रहित/हटाने के लिए स्वाइप सक्षम करें</string>
     <string name="settings_unread_top_title">पढ़े नहीं शीर्ष पर</string>
-    <string name="settings_unread_top_subtitle">अपढ़े संदेशों को शीर्ष पर क्रमबद्ध करें</string>
     <string name="settings_forwarding_title">आगे भेजना</string>
     <string name="settings_forwarding_subtitle">संदेश आगे भेजना सक्षम करें</string>
     <string name="settings_drafts_title">ड्राफ्ट</string>
@@ -75,7 +69,6 @@
     <string name="settings_scheduled_title">शीड्यूल किए गए संदेश</string>
     <string name="settings_scheduled_subtitle">संदेश शीड्यूल करना सक्षम करें</string>
     <string name="settings_delayed_title">विलंबित भेजना</string>
-    <string name="settings_delayed_subtitle">संदेश भेजने से पहले प्रतीक्षा करें</string>
     <string name="settings_delay_secs_title">सेकंड में देरी</string>
     <string name="settings_inbox_title">इनबॉक्स सेटिंग्स</string>
     <string name="settings_advanced_title">उन्नत सेटिंग्स</string>
@@ -97,7 +90,6 @@
     <string name="swipe_right_title">दाएँ स्वाइप करें</string>
     <string name="settings_advanced_subtitle">और विकल्प</string>
     <string name="settings_blocking_title">स्पैमर</string>
-    <string name="settings_blocking_subtitle">वे प्रेषक जिन्हें आपने स्पैम चिह्नित किया</string>
     <string name="settings_blocked_numbers_title">स्पैमर</string>
     <string name="settings_blocked_numbers_none">कोई नंबर स्पैम के रूप में चिह्नित नहीं है</string>
     <plurals name="settings_blocked_numbers_count">
@@ -105,12 +97,9 @@
         <item quantity="other">%1$d ब्लॉक</item>
     </plurals>
     <string name="settings_privacy_title">गोपनीयता मोड</string>
-    <string name="settings_privacy_subtitle">स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग से सामग्री छुपाएं</string>
     <string name="settings_applock_title">एप लॉक</string>
     <string name="settings_applock_subtitle">एप खोलने के लिए फिंगरप्रिंट या PIN आवश्यक</string>
     <string name="settings_trash_title">कूड़ा</string>
-    <string name="settings_trash_subtitle">हटाए गए संवाद · 30 दिनों बाद हटाए जाएंगे</string>
-    <string name="settings_spam_blocked_subtitle">ब्लॉक किए गए संवाद यहां रखे जाते हैं</string>
     <string name="settings_retention_title">स्वतः हटाएं</string>
     <string name="settings_choose_retention">कूड़ा, ब्लॉक किए गए संदेश और ब्लॉक किए गए प्रेषक पर लागू:</string>
     <string name="settings_retention_subtitle">कूड़ा और ब्लॉक किए गए प्रेषकों के संदेश स्वतः हटा दिए जाते हैं</string>
@@ -119,9 +108,7 @@
         <item quantity="other">%1$d दिन</item>
     </plurals>
     <string name="settings_retention_trash">हटाए गए संवाद</string>
-    <string name="settings_retention_trash_desc">आपके द्वारा कूड़े में भेजे गए संवाद और संदेश</string>
     <string name="settings_retention_blocked">ब्लॉक किए गए प्रेषक</string>
-    <string name="settings_retention_blocked_desc">आपके द्वारा ब्लॉक किए गए नंबरों से आए संवाद</string>
     <string name="settings_retention_after">कब हटाएं</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">%1$d दिन बाद स्वतः हटाएं</item>
@@ -131,7 +118,6 @@
     <string name="settings_retention_keep_trash">हटाए गए संवाद इस अवधि तक रखें</string>
     <string name="settings_retention_keep_spam">ब्लॉक किए गए संदेश और प्रेषक इस अवधि तक रखें</string>
     <string name="settings_backup_title">संदेशों का बैकअप लें</string>
-    <string name="settings_backup_privacy_disabled">संदेशों का बैकअप लेने के लिए गोपनीयता मोड बंद करें</string>
     <string name="settings_backup_location_default">डिफ़ॉल्ट फ़ोल्डर</string>
     <string name="settings_backup_location_failed">यह फ़ोल्डर बैकअप के लिए इस्तेमाल नहीं किया जा सकता</string>
     <string name="settings_backup_location_default_option">डिफ़ॉल्ट (Documents/Messages)</string>
@@ -191,7 +177,6 @@
     <string name="settings_auto_delete_footer">हटाई गई बातचीत, अवरुद्ध संदेश और अवरुद्ध प्रेषक पहले स्पैम और अवरुद्ध में भेजे जाते हैं, फिर मिटाए जाते हैं। स्वतः-हटाना बंद होने पर कुछ भी नहीं मिटता।</string>
     <string name="settings_accessibility_footer">सुगम्यता मोड्यूल पाठ, स्पर्श क्षेत्र और कंट्रास्ट बड़ा करता है। बदलाव पूरे ऐप पर लागू होते हैं।</string>
     <string name="settings_inbox_footer">अभिलेखन, स्वाइप क्रियाएँ, अवरुद्ध करना और विलंबित भेजना संदेश सूची की बातचीतों पर लागू होते हैं।</string>
-    <string name="settings_scheduled_manage_title">निर्धारित संदेश प्रबंधित करें</string>
     <string name="settings_search_hint">सेटिंग खोजें</string>
     <string name="settings_search_none">कोई सेटिंग मेल नहीं खाती</string>
     <string name="settings_theme_dynamic">डायनामिक</string>

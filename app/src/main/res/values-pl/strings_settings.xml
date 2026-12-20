@@ -40,9 +40,7 @@
     <string name="settings_notif_title">Powiadomienia</string>
     <string name="settings_notif_subtitle">Dźwięk i alerty</string>
     <string name="settings_send_sound_title">Dźwięk wysyłania</string>
-    <string name="settings_send_sound_subtitle">Odtwarzaj dźwięk podczas wysyłania wiadomości</string>
     <string name="settings_receive_sound_title">Dźwięk odbierania</string>
-    <string name="settings_receive_sound_subtitle">Odtwarzaj dźwięk przy odbiorze wiadomości</string>
     <string name="settings_notif_action_reply_title">Akcja Odpowiedz</string>
     <string name="settings_notif_action_reply_subtitle">Pokaż przycisk Odpowiedz w powiadomieniu</string>
     <string name="settings_notif_action_mark_read_title">Akcja Oznacz jako przeczytane</string>
@@ -58,16 +56,12 @@
     <string name="settings_mark_read_title">Oznacz wszystkie jako przeczytane</string>
     <string name="settings_bubbles_title">Dymki</string>
     <string name="contact_bubble_conversation">Pokaż w dymku</string>
-    <string name="settings_mark_read_subtitle">Usuń odznaki nieprzeczytanych dla każdej rozmowy</string>
     <string name="settings_mark_read_confirm_title">Oznaczyć wszystkie jako przeczytane?</string>
     <string name="settings_mark_read_confirm_message">Odznaki nieprzeczytanych zostaną usunięte ze wszystkich rozmów. Tej operacji nie można cofnąć.</string>
     <string name="settings_theme_title">Wybierz motyw</string>
     <string name="settings_pinned_title">Przypięte rozmowy</string>
-    <string name="settings_pinned_subtitle">Pokazuj przypięte rozmowy na górze</string>
     <string name="settings_swipe_actions_title">Akcje przesunięcia</string>
-    <string name="settings_swipe_actions_subtitle">Włącz przesunięcie do archiwizowania/usuwania</string>
     <string name="settings_unread_top_title">Nieprzeczytane na górze</string>
-    <string name="settings_unread_top_subtitle">Sortuj nieprzeczytane wiadomości na górze</string>
     <string name="settings_forwarding_title">Przekazywanie</string>
     <string name="settings_forwarding_subtitle">Włącz przekazywanie wiadomości</string>
     <string name="settings_drafts_title">Wersje robocze</string>
@@ -75,7 +69,6 @@
     <string name="settings_scheduled_title">Wiadomości zaplanowane</string>
     <string name="settings_scheduled_subtitle">Włącz planowanie wiadomości</string>
     <string name="settings_delayed_title">Opóźnione wysyłanie</string>
-    <string name="settings_delayed_subtitle">Czekaj przed wysłaniem wiadomości</string>
     <string name="settings_delay_secs_title">Opóźnienie w sekundach</string>
     <string name="settings_inbox_title">Ustawienia skrzynki odbiorczej</string>
     <string name="settings_advanced_title">Ustawienia zaawansowane</string>
@@ -99,7 +92,6 @@
     <string name="swipe_right_title">Przesuń w prawo</string>
     <string name="settings_advanced_subtitle">Więcej opcji</string>
     <string name="settings_blocking_title">Spamerzy</string>
-    <string name="settings_blocking_subtitle">Nadawcy oznaczeni przez Ciebie jako spam</string>
     <string name="settings_blocked_numbers_title">Spamerzy</string>
     <string name="settings_blocked_numbers_none">Brak numerów oznaczonych jako spam</string>
     <plurals name="settings_blocked_numbers_count">
@@ -109,12 +101,9 @@
         <item quantity="other">%1$d zablokowanych</item>
     </plurals>
     <string name="settings_privacy_title">Tryb prywatności</string>
-    <string name="settings_privacy_subtitle">Ukrywaj zawartość przed zrzutami ekranu i nagrywaniem ekranu</string>
     <string name="settings_applock_title">Blokada aplikacji</string>
     <string name="settings_applock_subtitle">Wymagaj odcisku palca lub PIN do otwarcia aplikacji</string>
     <string name="settings_trash_title">Kosz</string>
-    <string name="settings_trash_subtitle">Usunięte rozmowy · usuwane po 30 dniach</string>
-    <string name="settings_spam_blocked_subtitle">Zablokowane rozmowy są przechowywane tutaj</string>
     <string name="settings_retention_title">Automatyczne usuwanie</string>
     <string name="settings_choose_retention">Dotyczy Kosza, zablokowanych wiadomości i zablokowanych nadawców:</string>
     <string name="settings_retention_subtitle">Kosz i wiadomości od zablokowanych nadawców są usuwane automatycznie</string>
@@ -125,9 +114,7 @@
         <item quantity="other">%1$d dni</item>
     </plurals>
     <string name="settings_retention_trash">Usunięte rozmowy</string>
-    <string name="settings_retention_trash_desc">Rozmowy i wiadomości przeniesione przez Ciebie do Kosza</string>
     <string name="settings_retention_blocked">Zablokowani nadawcy</string>
-    <string name="settings_retention_blocked_desc">Rozmowy od numerów, które zablokowałeś</string>
     <string name="settings_retention_after">Usuń po</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">Automatyczne usuwanie po %1$d dniu</item>
@@ -139,7 +126,6 @@
     <string name="settings_retention_keep_trash">Przechowuj usunięte rozmowy przez</string>
     <string name="settings_retention_keep_spam">Przechowuj zablokowane wiadomości i nadawców przez</string>
     <string name="settings_backup_title">Kopia zapasowa wiadomości</string>
-    <string name="settings_backup_privacy_disabled">Wyłącz tryb prywatności, aby utworzyć kopię zapasową wiadomości</string>
     <string name="settings_backup_location_default">domyślny folder</string>
     <string name="settings_backup_location_failed">Tego folderu nie można używać do kopii zapasowych</string>
     <string name="settings_backup_location_default_option">Domyślny (Documents/Messages)</string>
@@ -201,7 +187,6 @@
     <string name="settings_auto_delete_footer">Usunięte rozmowy, zablokowane wiadomości i zablokowani nadawcy są najpierw przenoszeni do Spam i zablokowani, a dopiero potem kasowani. Gdy automatyczne usuwanie jest wyłączone, nic nie zostaje skasowane.</string>
     <string name="settings_accessibility_footer">Tryb ułatwień dostępu powiększa tekst, obszary dotyku i kontrast. Zmiany dotyczą całej aplikacji.</string>
     <string name="settings_inbox_footer">Archiwizacja, gesty przesuwania, blokowanie i opóźnione wysyłanie dotyczą rozmów na liście wiadomości.</string>
-    <string name="settings_scheduled_manage_title">Zarządzaj zaplanowanymi wiadomościami</string>
     <string name="settings_search_hint">Szukaj w ustawieniach</string>
     <string name="settings_search_none">Żadne ustawienie nie pasuje</string>
     <string name="settings_theme_dynamic">Dynamiczny</string>

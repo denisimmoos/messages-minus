@@ -25,7 +25,7 @@ class SettingsFooterStringsTest {
         "settings_link_behaviour_footer" to listOf(
             "settings_advanced_hide_links", "settings_advanced_highlight_links",
             "settings_advanced_link_warning", "settings_link_tap_info",
-            "settings_advanced_hide_links_desc", "link_warning_confirm",
+            "link_warning_confirm",
         ),
         "settings_notif_footer" to listOf(
             "settings_notif_title", "settings_notif_subtitle",

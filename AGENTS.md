@@ -19,7 +19,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 - The SDK path goes in `local.properties` (`sdk.dir=`). Cloud containers have no KVM, so there is no emulator there: JUnit plus Denis's phone test.
 - **After every change, ask Denis whether he wants a debug app** before building one. The debug app has its own app id and the committed `app/debug.keystore`; the real app comes only from releases, signed with the release key from the secrets. Never commit the release key. See `.agents/skills/release`.
 - CI: `.github/workflows/tests.yml` tests every push; `release.yml` releases when the version is raised (even minor on `main`, odd minor with a dash on `development`; see `.agents/skills/release`).
-- `scripts/` is a submodule pointing at upstream's Messages-scripts, which this fork can't fetch. Use the regression scripts only when it is checked out.
+- Upstream's `scripts/` submodule (emulator regression scripts) was removed: this fork couldn't fetch it. Comments that name `scripts/test-*.sh` refer to upstream's copies.
 
 ## Project layout
 

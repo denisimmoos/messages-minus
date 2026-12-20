@@ -4,7 +4,6 @@
     <string name="conversations_retry_loading">Повторить загрузку</string>
     <string name="conversations_allow_access">Разрешить доступ</string>
     <string name="conversations_open_settings">Открыть настройки приложения</string>
-    <string name="conversations_press_back_exit">Нажмите «Назад» ещё раз для выхода</string>
 
     <!-- New chat -->
     <string name="new_group_hint">Введите имена или номера телефонов</string>

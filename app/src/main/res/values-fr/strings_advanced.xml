@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_reverse_swipe">Inverser les gestes de balayage</string>
-    <string name="settings_advanced_reverse_swipe_desc">Balayer vers la gauche pour archiver et vers la droite pour supprimer</string>
     <string name="settings_advanced_hide_links">Masquer les liens des messages</string>
-    <string name="settings_advanced_hide_links_desc">Ne jamais transformer les liens dans les messages en liens cliquables</string>
     <string name="settings_advanced_highlight_links">Mettre en surbrillance les liens</string>
     <string name="settings_advanced_link_warning">Avertissement d\'ouverture de lien</string>
     <string name="settings_advanced_permanent_delete">Suppression permanente</string>
-    <string name="settings_advanced_permanent_delete_desc">Supprimer les messages immédiatement au lieu de les déplacer dans la corbeille</string>
     <string name="settings_advanced_turn_off">Désactiver « </string>
     <string name="settings_advanced_turn_off_suffix">\" d\'abord</string>
     <string name="settings_advanced_permanent_delete_on">La suppression permanente est activée. Cette conversation et ses messages seront supprimés de votre appareil immédiatement — non déplacés dans la corbeille — et ne peuvent pas être restaurés.</string>
     <string name="settings_font_title">Police</string>
     <string name="settings_advanced_emoji_button">Bouton emoji</string>
-    <string name="settings_advanced_emoji_button_desc">Afficher le bouton emoji dans le champ de message</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">Les images, les notes vocales et les contacts sont envoyés par MMS</string>
     <string name="settings_choose_font">Choisir la police</string>
@@ -21,13 +16,11 @@
     <string name="font_figtree">Figtree</string>
     <string name="font_system">Police par défaut du système</string>
     <string name="diagnostics_title">Diagnostic</string>
-    <string name="diagnostics_subtitle">Diagnostic de l\'appareil et de l\'application pour résoudre les problèmes</string>
     <string name="diagnostics_copy">Copier</string>
     <string name="diagnostics_close">Fermer</string>
     <string name="diagnostics_clip_label">Diagnostic de Messages</string>
     <string name="settings_sim_unknown">SIM inconnue</string>
     <string name="mms_check_title">Prise en charge MMS</string>
-    <string name="mms_check_subtitle">Vérifier chaque carte SIM pour les MMS</string>
     <string name="mms_check_verdict_supported">Activé par l\'opérateur</string>
     <string name="mms_check_verdict_disabled">Désactivé sur cet opérateur</string>
     <string name="mms_check_verdict_no_carrier">Aucun réseau sur cette carte SIM</string>

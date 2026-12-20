@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_reverse_swipe">スワイプアクションを逆にする</string>
-    <string name="settings_advanced_reverse_swipe_desc">左にスワイプしてアーカイブ、右にスワイプして削除</string>
     <string name="settings_advanced_hide_links">メッセージからリンクを非表示</string>
-    <string name="settings_advanced_hide_links_desc">メッセージ内のリンクをタップ可能なリンクにしない</string>
     <string name="settings_advanced_highlight_links">リンクを強調表示</string>
     <string name="settings_advanced_link_warning">リンク開封警告</string>
     <string name="settings_advanced_permanent_delete">完全に削除</string>
-    <string name="settings_advanced_permanent_delete_desc">ゴミ箱に移動するのではなくメッセージを即座に削除</string>
     <string name="settings_advanced_turn_off">まず「\"</string>
     <string name="settings_advanced_turn_off_suffix">\"」をオフにしてください</string>
     <string name="settings_advanced_permanent_delete_on">完全削除がオンになっています。この会話とそのメッセージはゴミ箱に移動されることなくデバイスから即座に削除され、復元できません。</string>
     <string name="settings_font_title">フォント</string>
     <string name="settings_advanced_emoji_button">絵文字ボタン</string>
-    <string name="settings_advanced_emoji_button_desc">メッセージ入力欄に絵文字ボタンを表示</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">写真、音声メッセージ、連絡先は MMS で送信されます</string>
     <string name="settings_choose_font">フォントを選択</string>
@@ -21,13 +16,11 @@
     <string name="font_figtree">Figtree</string>
     <string name="font_system">システム標準</string>
     <string name="diagnostics_title">診断</string>
-    <string name="diagnostics_subtitle">トラブルシューティングのための端末とアプリの診断情報</string>
     <string name="diagnostics_copy">コピー</string>
     <string name="diagnostics_close">閉じる</string>
     <string name="diagnostics_clip_label">Messages の診断情報</string>
     <string name="settings_sim_unknown">不明な SIM</string>
     <string name="mms_check_title">MMS の対応状況</string>
-    <string name="mms_check_subtitle">各 SIM の MMS 対応を確認</string>
     <string name="mms_check_verdict_supported">キャリア側で有効</string>
     <string name="mms_check_verdict_disabled">このキャリアでは無効</string>
     <string name="mms_check_verdict_no_carrier">この SIM にネットワークがありません</string>

@@ -22,10 +22,7 @@
     <!-- Notifications -->
     <string name="notifications_disabled">通知が無効です - 新しいメッセージの通知を受け取れません</string>
 
-    <string name="messages_footer">メッセージ 1.0 - オフラインSMS</string>
     <string name="settings_backup_restored">バックアップを復元しました。適用するにはアプリを再起動してください。</string>
-    <string name="settings_saving">保存中...</string>
-    <string name="settings_backup_saving">PINで保護して Documents/Messages に保存</string>
     <string name="settings_link_tap_info">メッセージ内のリンクをタップしてウェブサイトを開く</string>
     <string name="settings_choose_delay">送信するまでの待ち時間を選択:</string>
     <string name="settings_backup_apply">このバックアップを現在のメッセージにどう適用しますか？</string>

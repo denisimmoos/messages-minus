@@ -19,10 +19,7 @@
 
     <string name="notifications_disabled">已停用通知 — 您將不會收到新訊息通知</string>
 
-    <string name="messages_footer">訊息 1.0 — 離線 SMS</string>
     <string name="settings_backup_restored">已還原備份。重新啟動應用程式以套用。</string>
-    <string name="settings_saving">正在儲存…</string>
-    <string name="settings_backup_saving">PIN 保護儲存至 文件/訊息</string>
     <string name="settings_link_tap_info">輕觸訊息中的連結以開啟網站</string>
     <string name="settings_choose_delay">選擇發送前等待時間：</string>
     <string name="settings_backup_apply">此備份如何套用至目前的訊息？</string>

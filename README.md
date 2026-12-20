@@ -18,7 +18,7 @@ It is a fork of [Messages](https://github.com/an1ndra/Messages) by [an1ndra](htt
 2. Make it the default SMS app when it asks. Only the default SMS app receives messages.
 3. Long press a chat. Tap **Auto-cleanup** to keep that sender's inbox short.
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-chats.png" width="240" alt="Conversation list" /> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-replying.png" width="240" alt="A chat while typing a reply" />
+<img src="docs/screenshots/chats.jpg" width="240" alt="Conversation list" /> <img src="docs/screenshots/replying.jpg" width="240" alt="A chat while typing a reply" />
 
 ## Contents
 

@@ -40,9 +40,7 @@
     <string name="settings_notif_title">Benachrichtigungen</string>
     <string name="settings_notif_subtitle">Ton und Benachrichtigungen</string>
     <string name="settings_send_sound_title">Sendeton</string>
-    <string name="settings_send_sound_subtitle">Ton abspielen beim Senden einer Nachricht</string>
     <string name="settings_receive_sound_title">Eingangston</string>
-    <string name="settings_receive_sound_subtitle">Ton abspielen bei eingegangenen Nachrichten</string>
     <string name="settings_notif_action_reply_title">Antworten-Aktion</string>
     <string name="settings_notif_action_reply_subtitle">Antworten-Schaltfläche in der Benachrichtigung anzeigen</string>
     <string name="settings_notif_action_mark_read_title">Als gelesen markieren-Aktion</string>
@@ -58,16 +56,12 @@
     <string name="settings_mark_read_title">Alle als gelesen markieren</string>
     <string name="settings_bubbles_title">Blasen</string>
     <string name="contact_bubble_conversation">Als Blase anzeigen</string>
-    <string name="settings_mark_read_subtitle">Ungelesen-Markierungen für alle Unterhaltungen entfernen</string>
     <string name="settings_mark_read_confirm_title">Alle als gelesen markieren?</string>
     <string name="settings_mark_read_confirm_message">Die Ungelesen-Markierungen aller Unterhaltungen werden entfernt. Das lässt sich nicht rückgängig machen.</string>
     <string name="settings_theme_title">Design wählen</string>
     <string name="settings_pinned_title">Angeheftete Unterhaltungen</string>
-    <string name="settings_pinned_subtitle">Angeheftete Unterhaltungen oben anzeigen</string>
     <string name="settings_swipe_actions_title">Wischaktionen</string>
-    <string name="settings_swipe_actions_subtitle">Wischen zum Archivieren/Löschen aktivieren</string>
     <string name="settings_unread_top_title">Ungelesen oben</string>
-    <string name="settings_unread_top_subtitle">Ungelesene Nachrichten oben sortieren</string>
     <string name="settings_forwarding_title">Weiterleiten</string>
     <string name="settings_forwarding_subtitle">Nachrichtenweiterleitung aktivieren</string>
     <string name="settings_drafts_title">Entwürfe</string>
@@ -75,7 +69,6 @@
     <string name="settings_scheduled_title">Geplante Nachrichten</string>
     <string name="settings_scheduled_subtitle">Planen von Nachrichten aktivieren</string>
     <string name="settings_delayed_title">Verzögertes Senden</string>
-    <string name="settings_delayed_subtitle">Warten vor dem Senden einer Nachricht</string>
     <string name="settings_delay_secs_title">Verzögerung in Sekunden</string>
     <string name="settings_inbox_title">Posteingangseinstellungen</string>
     <string name="settings_advanced_title">Erweiterte Einstellungen</string>
@@ -97,7 +90,6 @@
     <string name="swipe_right_title">Nach rechts wischen</string>
     <string name="settings_advanced_subtitle">Weitere Optionen</string>
     <string name="settings_blocking_title">Spammer</string>
-    <string name="settings_blocking_subtitle">Absender, die Sie als Spam markiert haben</string>
     <string name="settings_blocked_numbers_title">Spammer</string>
     <string name="settings_blocked_numbers_none">Keine Nummern als Spam markiert</string>
     <plurals name="settings_blocked_numbers_count">
@@ -105,12 +97,9 @@
         <item quantity="other">%1$d blockiert</item>
     </plurals>
     <string name="settings_privacy_title">Privatsphäre-Modus</string>
-    <string name="settings_privacy_subtitle">Inhalt vor Screenshots und Bildschirmaufnahmen schützen</string>
     <string name="settings_applock_title">App-Sperre</string>
     <string name="settings_applock_subtitle">Fingerabdruck oder PIN zum Öffnen der App erforderlich</string>
     <string name="settings_trash_title">Papierkorb</string>
-    <string name="settings_trash_subtitle">Gelöschte Unterhaltungen · nach 30 Tagen endgültig gelöscht</string>
-    <string name="settings_spam_blocked_subtitle">Blockierte Unterhaltungen werden hier aufbewahrt</string>
     <string name="settings_retention_title">Automatisches Löschen</string>
     <string name="settings_choose_retention">Gilt für Papierkorb, blockierte Nachrichten und blockierte Absender:</string>
     <string name="settings_retention_subtitle">Papierkorb und Nachrichten blockierter Absender werden automatisch gelöscht</string>
@@ -119,9 +108,7 @@
         <item quantity="other">%1$d Tage</item>
     </plurals>
     <string name="settings_retention_trash">Gelöschte Unterhaltungen</string>
-    <string name="settings_retention_trash_desc">Unterhaltungen und Nachrichten, die Sie in den Papierkorb verschoben haben</string>
     <string name="settings_retention_blocked">Blockierte Absender</string>
-    <string name="settings_retention_blocked_desc">Unterhaltungen von Nummern, die Sie blockiert haben</string>
     <string name="settings_retention_after">Löschen nach</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">Automatisches Löschen nach %1$d Tag</item>
@@ -131,7 +118,6 @@
     <string name="settings_retention_keep_trash">Gelöschte Unterhaltungen aufbewahren für</string>
     <string name="settings_retention_keep_spam">Blockierte Nachrichten und Absender aufbewahren für</string>
     <string name="settings_backup_title">Nachrichten sichern</string>
-    <string name="settings_backup_privacy_disabled">Private Mode deaktivieren, um Nachrichten zu sichern</string>
     <string name="settings_backup_location_default">dem Standardordner</string>
     <string name="settings_backup_location_failed">Dieser Ordner kann nicht für Sicherungen verwendet werden</string>
     <string name="settings_backup_location_default_option">Standard (Documents/Messages)</string>
@@ -191,7 +177,6 @@
     <string name="settings_auto_delete_footer">Gelöschte Konversationen, blockierte Nachrichten und blockierte Absender werden in „Spam &amp; blockiert“ verschoben, bevor sie endgültig gelöscht werden. Bei ausgeschalteter automatischer Löschung wird nichts gelöscht.</string>
     <string name="settings_accessibility_footer">Der Barrierefreiheitsmodus vergrößert Text, Bedienflächen und Kontrast. Die Änderungen gelten für die gesamte App.</string>
     <string name="settings_inbox_footer">Archivieren, Wischaktionen, Blockieren und verzögertes Senden gelten für Konversationen in der Nachrichtenliste.</string>
-    <string name="settings_scheduled_manage_title">Geplante Nachrichten verwalten</string>
     <string name="settings_search_hint">Einstellungen durchsuchen</string>
     <string name="settings_search_none">Keine Einstellung passt</string>
     <string name="settings_theme_dynamic">Dynamisch</string>

@@ -22,10 +22,7 @@
     <!-- Notifications -->
     <string name="notifications_disabled">Notificações desativadas — você não será alertado sobre novas mensagens</string>
 
-    <string name="messages_footer">Messages 1.0 - SMS offline</string>
     <string name="settings_backup_restored">Backup restaurado. Reinicie o app para aplicar.</string>
-    <string name="settings_saving">Salvando...</string>
-    <string name="settings_backup_saving">Salvamento protegido por PIN em Documentos/Messages</string>
     <string name="settings_link_tap_info">Toque nos links das mensagens para abrir o site</string>
     <string name="settings_choose_delay">Escolha quanto tempo esperar antes de enviar:</string>
     <string name="settings_backup_apply">Como este backup deve ser aplicado às suas mensagens atuais?</string>

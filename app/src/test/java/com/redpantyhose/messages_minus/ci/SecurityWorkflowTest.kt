@@ -18,8 +18,7 @@ import org.junit.Test
  *   '4.39.1'
  *
  * That took out the scheduled scans from 2026-10-19 and the v1.0.31 release
- * run. `dependabot.yml` now groups the action so a split bump cannot recur;
- * these tests hold the invariant itself.
+ * run. These tests hold the invariant itself.
  */
 class SecurityWorkflowTest {
 
@@ -97,15 +96,6 @@ class SecurityWorkflowTest {
         assertTrue(
             "the cap must still be exported under the extractor's variable",
             step.contains("CODEQL_EXTRACTOR_KOTLIN_OVERRIDE_MAXIMUM_VERSION_LIMIT")
-        )
-    }
-
-    @Test
-    fun dependabotGroupsTheCodeqlAction() {
-        val dependabot = File(LocaleCatalog.repoRoot(), ".github/dependabot.yml").readText()
-        assertTrue(
-            "dependabot must group github/codeql-action so init and analyze bump together",
-            dependabot.contains("\"github/codeql-action*\"")
         )
     }
 }

@@ -102,7 +102,6 @@
     <string name="chat_next">Suivant</string>
     <string name="chat_cancel">Annuler</string>
     <string name="chat_delete">Supprimer</string>
-    <string name="chat_details_title">Détails de la conversation</string>
     <string name="message_details_title">Détails du message</string>
     <string name="message_detail_type">Type</string>
     <string name="message_detail_to">À</string>

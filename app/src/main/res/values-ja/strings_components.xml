@@ -10,7 +10,6 @@
     <string name="common_next">次へ</string>
     <!-- Time formatting -->
     <string name="time_now">今</string>
-    <string name="time_today">今日</string>
     <string name="time_minutes">%s分</string>
     <!-- Contacts -->
     <string name="contact_work_profile">職場プロフィールの連絡先</string>
@@ -54,8 +53,6 @@
     <string name="sheet_archive">アーカイブ</string>
     <string name="sheet_delete">削除</string>
     <!-- Detail row labels -->
-    <string name="detail_phone_number">電話番号</string>
-    <string name="detail_messages">メッセージ</string>
     <string name="common_unblock">ブロック解除</string>
     <string name="swipe_action_pin">ピン留め</string>
     <string name="access_mark_read">既読にする</string>

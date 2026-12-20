@@ -106,7 +106,6 @@
     <string name="chat_next">Далее</string>
     <string name="chat_cancel">Отмена</string>
     <string name="chat_delete">Удалить</string>
-    <string name="chat_details_title">Подробности переписки</string>
     <string name="message_details_title">Сведения о сообщении</string>
     <string name="message_detail_type">Тип</string>
     <string name="message_detail_to">Кому</string>

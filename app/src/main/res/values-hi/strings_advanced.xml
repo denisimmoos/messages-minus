@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_reverse_swipe">उल्टा स्वाइप एक्शन</string>
-    <string name="settings_advanced_reverse_swipe_desc">संग्रहीत करने के लिए बाईं ओर स्वाइप करें और हटाने के लिए दाईं ओर स्वाइप करें</string>
     <string name="settings_advanced_hide_links">संदेशों से लिंक छुपाएं</string>
-    <string name="settings_advanced_hide_links_desc">संदेशों में लिंक को कभी भी टैप करने योग्य लिंक में न बदलें</string>
     <string name="settings_advanced_highlight_links">लिंक हाइलाइट करें</string>
     <string name="settings_advanced_link_warning">लिंक खोलने की चेतावनी</string>
     <string name="settings_advanced_permanent_delete">स्थायी हटाना</string>
-    <string name="settings_advanced_permanent_delete_desc">कूड़े में ले जाने के बजाय संदेशों को तुरंत हटाएं</string>
     <string name="settings_advanced_turn_off">पहले \"</string>
     <string name="settings_advanced_turn_off_suffix">\" बंद करें</string>
     <string name="settings_advanced_permanent_delete_on">स्थायी हटाना चालू है। यह संवाद और इसके संदेश आपके डिवाइस से तुरंत हटा दिए जाएंगे — कूड़े में नहीं ले जाए जाएंगे — और बहाल नहीं किए जा सकते।</string>
     <string name="settings_font_title">फ़ॉन्ट</string>
     <string name="settings_advanced_emoji_button">इमोजी बटन</string>
-    <string name="settings_advanced_emoji_button_desc">संदेश फ़ील्ड में इमोजी बटन दिखाएं</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">फ़ोटो, वॉइस नोट और संपर्क MMS से भेजे जाते हैं</string>
     <string name="settings_choose_font">फ़ॉन्ट चुनें</string>
@@ -21,13 +16,11 @@
     <string name="font_figtree">Figtree</string>
     <string name="font_system">सिस्टम डिफ़ॉल्ट</string>
     <string name="diagnostics_title">डायग्नोस्टिक्स</string>
-    <string name="diagnostics_subtitle">समस्या ठीक करने के लिए डिवाइस और ऐप डायग्नोस्टिक्स</string>
     <string name="diagnostics_copy">कॉपी करें</string>
     <string name="diagnostics_close">बंद करें</string>
     <string name="diagnostics_clip_label">Messages डायग्नोस्टिक्स</string>
     <string name="settings_sim_unknown">अज्ञात SIM</string>
     <string name="mms_check_title">MMS समर्थन</string>
-    <string name="mms_check_subtitle">हर SIM से MMS की जाँच करें</string>
     <string name="mms_check_verdict_supported">कैरियर द्वारा सक्षम</string>
     <string name="mms_check_verdict_disabled">इस कैरियर पर बंद है</string>
     <string name="mms_check_verdict_no_carrier">इस SIM पर कोई नेटवर्क नहीं है</string>

@@ -40,9 +40,7 @@
     <string name="settings_notif_title">通知</string>
     <string name="settings_notif_subtitle">サウンドと通知音</string>
     <string name="settings_send_sound_title">送信サウンド</string>
-    <string name="settings_send_sound_subtitle">メッセージ送信中にサウンドを再生</string>
     <string name="settings_receive_sound_title">受信サウンド</string>
-    <string name="settings_receive_sound_subtitle">メッセージ受信時にサウンドを再生</string>
     <string name="settings_notif_action_reply_title">返信アクション</string>
     <string name="settings_notif_action_reply_subtitle">通知に返信ボタンを表示</string>
     <string name="settings_notif_action_mark_read_title">既読にするアクション</string>
@@ -58,16 +56,12 @@
     <string name="settings_mark_read_title">すべて既読にする</string>
     <string name="settings_bubbles_title">バブル</string>
     <string name="contact_bubble_conversation">バブルで表示</string>
-    <string name="settings_mark_read_subtitle">すべての会話の未読バッジを消去</string>
     <string name="settings_mark_read_confirm_title">すべて既読にしますか？</string>
     <string name="settings_mark_read_confirm_message">すべての会話の未読バッジが消去されます。この操作は取り消せません。</string>
     <string name="settings_theme_title">テーマを選択</string>
     <string name="settings_pinned_title">ピン留めされた会話</string>
-    <string name="settings_pinned_subtitle">上部にピン留めされた会話を表示</string>
     <string name="settings_swipe_actions_title">スワイプアクション</string>
-    <string name="settings_swipe_actions_subtitle">スワイプでアーカイブ/削除を有効化</string>
     <string name="settings_unread_top_title">未読を上部に</string>
-    <string name="settings_unread_top_subtitle">未読メッセージを上部にソート</string>
     <string name="settings_forwarding_title">転送</string>
     <string name="settings_forwarding_subtitle">メッセージ転送を有効化</string>
     <string name="settings_drafts_title">下書き</string>
@@ -75,7 +69,6 @@
     <string name="settings_scheduled_title">スケジュールメッセージ</string>
     <string name="settings_scheduled_subtitle">メッセージのスケジュール設定を有効化</string>
     <string name="settings_delayed_title">送信遅延</string>
-    <string name="settings_delayed_subtitle">メッセージ送信中に待機</string>
     <string name="settings_delay_secs_title">遅延秒数</string>
     <string name="settings_inbox_title">受信トレイ設定</string>
     <string name="settings_advanced_title">詳細設定</string>
@@ -97,7 +90,6 @@
     <string name="swipe_right_title">右にスワイプ</string>
     <string name="settings_advanced_subtitle">その他のオプション</string>
     <string name="settings_blocking_title">迷惑送信者</string>
-    <string name="settings_blocking_subtitle">迷惑メッセージとして報告した送信者</string>
     <string name="settings_blocked_numbers_title">迷惑送信者</string>
     <string name="settings_blocked_numbers_none">迷惑メッセージとして報告した番号はありません</string>
     <plurals name="settings_blocked_numbers_count">
@@ -105,12 +97,9 @@
         <item quantity="other">%1$d 件ブロック</item>
     </plurals>
     <string name="settings_privacy_title">プライバシーモード</string>
-    <string name="settings_privacy_subtitle">スクリーンショットや画面録画から内容を非表示</string>
     <string name="settings_applock_title">アプリロック</string>
     <string name="settings_applock_subtitle">アプリを開くのに指紋またはPINを要求</string>
     <string name="settings_trash_title">ゴミ箱</string>
-    <string name="settings_trash_subtitle">削除された会話 · 30日後に消去</string>
-    <string name="settings_spam_blocked_subtitle">ブロックされた会話はここに保管されます</string>
     <string name="settings_retention_title">自動削除</string>
     <string name="settings_choose_retention">ゴミ箱、ブロックしたメッセージ、ブロックした送信者に適用されます:</string>
     <string name="settings_retention_subtitle">ゴミ箱とブロックした送信者のメッセージは自動的に削除されます</string>
@@ -119,9 +108,7 @@
         <item quantity="other">%1$d 日</item>
     </plurals>
     <string name="settings_retention_trash">削除した会話</string>
-    <string name="settings_retention_trash_desc">ゴミ箱に移動した会話とメッセージ</string>
     <string name="settings_retention_blocked">ブロックした送信者</string>
-    <string name="settings_retention_blocked_desc">ブロックした番号からの会話</string>
     <string name="settings_retention_after">削除までの期間</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">%1$d 日後に自動削除</item>
@@ -131,7 +118,6 @@
     <string name="settings_retention_keep_trash">削除した会話を保持する期間</string>
     <string name="settings_retention_keep_spam">ブロックしたメッセージと送信者を保持する期間</string>
     <string name="settings_backup_title">メッセージをバックアップ</string>
-    <string name="settings_backup_privacy_disabled">メッセージをバックアップするにはプライバシーモードをオフにします</string>
     <string name="settings_backup_location_default">デフォルトのフォルダー</string>
     <string name="settings_backup_location_failed">このフォルダーはバックアップに使用できません</string>
     <string name="settings_backup_location_default_option">デフォルト (Documents/Messages)</string>
@@ -191,7 +177,6 @@
     <string name="settings_auto_delete_footer">削除した会話、ブロックしたメッセージと送信者は、完全に消去される前に「スパムとブロック」へ移動されます。自動削除がオフの間は何も消去されません。</string>
     <string name="settings_accessibility_footer">アクセシビリティモードは文字、タッチ領域、コントラストを大きくします。変更はアプリ全体に適用されます。</string>
     <string name="settings_inbox_footer">アーカイブ、スワイプ操作、ブロック、遅延送信は、メッセージ一覧の会話に適用されます。</string>
-    <string name="settings_scheduled_manage_title">予約済みメッセージを管理</string>
     <string name="settings_search_hint">設定を検索</string>
     <string name="settings_search_none">一致する設定がありません</string>
     <string name="settings_theme_dynamic">ダイナミック</string>

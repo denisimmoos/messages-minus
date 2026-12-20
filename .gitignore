@@ -12,15 +12,8 @@ local.properties
 /mms/build
 .kotlin
 screenshots/*
-release.keystore
 *.apk
-.commandcode/
 .cache/
-.opencode/
-demo.keystore
-
-# throwaway key for local demo/personal builds
-demo-sign.keystore
 *.keystore
 *.jks
 

@@ -22,10 +22,7 @@
     <!-- Notifications -->
     <string name="notifications_disabled">Powiadomienia wyłączone — nie będziesz otrzymywać powiadomień o nowych wiadomościach</string>
 
-    <string name="messages_footer">Wiadomości 1.0 — offline SMS</string>
     <string name="settings_backup_restored">Kopia zapasowa przywrócona. Uruchom ponownie aplikację, aby zastosować zmiany.</string>
-    <string name="settings_saving">Zapisywanie…</string>
-    <string name="settings_backup_saving">Zapisz chroniony hasłem PIN w Dokumenty/Messages</string>
     <string name="settings_link_tap_info">Kliknij linki w wiadomościach, aby otworzyć stronę internetową</string>
     <string name="settings_choose_delay">Wybierz, jak długo czekać przed wysłaniem:</string>
     <string name="settings_backup_apply">Jak należy zastosować tę kopię zapasową do bieżących wiadomości?</string>

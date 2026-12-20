@@ -21,8 +21,7 @@ import java.util.concurrent.TimeUnit
  * same disk-first pattern as `MmsPendingSends` — because the process can be
  * gone between the refusal and the re-check. It counts retries already
  * scheduled, so [SendRetryPolicy.MAX_RETRIES] bounds the whole episode even
- * across process deaths. A durable per-row counter in Repository would be
- * sturdier still; see docs/lane8-integrator-patches.md.
+ * across process deaths.
  */
 internal object SendRecheckScheduler {
     private const val PREFS = "sms_send_retries"

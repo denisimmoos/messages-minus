@@ -102,7 +102,6 @@
     <string name="chat_next">下一步</string>
     <string name="chat_cancel">取消</string>
     <string name="chat_delete">刪除</string>
-    <string name="chat_details_title">對話詳情</string>
     <string name="message_details_title">訊息詳細資料</string>
     <string name="message_detail_type">類型</string>
     <string name="message_detail_to">收件者</string>

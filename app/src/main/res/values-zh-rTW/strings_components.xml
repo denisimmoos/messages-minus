@@ -10,7 +10,6 @@
     <string name="common_next">下一步</string>
     <!-- Time formatting -->
     <string name="time_now">現在</string>
-    <string name="time_today">今天</string>
     <string name="time_minutes">%s 分鐘</string>
     <!-- Contacts -->
     <string name="contact_work_profile">工作檔案聯絡人</string>
@@ -54,8 +53,6 @@
     <string name="sheet_archive">封存</string>
     <string name="sheet_delete">刪除</string>
     <!-- Detail row labels -->
-    <string name="detail_phone_number">電話號碼</string>
-    <string name="detail_messages">訊息</string>
     <string name="common_unblock">解除封鎖</string>
     <string name="swipe_action_pin">置頂</string>
     <string name="access_mark_read">標記為已讀</string>

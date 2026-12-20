@@ -9,9 +9,7 @@
     </plurals>
     <!-- Accessibility mode (Advanced settings) -->
     <string name="settings_accessibility_title">Modo de accesibilidad</string>
-    <string name="settings_accessibility_subtitle">Texto más grande, alto contraste y movimiento reducido</string>
     <string name="accessibility_options_title">Opciones de accesibilidad</string>
-    <string name="accessibility_options_subtitle">Personaliza el texto, el contraste y el movimiento</string>
     <string name="accessibility_title">Accesibilidad</string>
     <!-- Text -->
     <string name="a11y_font_size_title">Tamaño de fuente</string>
@@ -21,14 +19,10 @@
     <string name="a11y_font_115">Grande (115 %)</string>
     <string name="a11y_font_130">Muy grande (130 %)</string>
     <string name="a11y_bold_title">Texto en negrita</string>
-    <string name="a11y_bold_desc">Usar pesos de fuente más gruesos</string>
     <!-- Display -->
     <string name="a11y_high_contrast_title">Alto contraste</string>
-    <string name="a11y_high_contrast_desc">Colores y contornos más intensos</string>
     <string name="a11y_large_touch_title">Áreas táctiles más grandes</string>
-    <string name="a11y_large_touch_desc">Zonas de toque más grandes para botones y filas</string>
     <!-- Motion -->
     <string name="a11y_reduce_motion_title">Reducir movimiento</string>
-    <string name="a11y_reduce_motion_desc">Desactivar animaciones y transiciones</string>
     <string name="access_clear_selection">Borrar selección</string>
 </resources>

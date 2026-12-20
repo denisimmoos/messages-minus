@@ -22,10 +22,7 @@
     <!-- Notifications -->
     <string name="notifications_disabled">الإشعارات معطّلة - لن تتلقّى تنبيّهات بالرسائل الجديدة</string>
 
-    <string name="messages_footer">الرسائل 1.0 - رسائل SMS بدون إنترنت</string>
     <string name="settings_backup_restored">تم استعادة النسخة الاحتياطية. أعد تشغيل التطبيق للتطبيق.</string>
-    <string name="settings_saving">جارٍ الحفظ...</string>
-    <string name="settings_backup_saving">حماية بالحفظ فيDocuments/الرسائل</string>
     <string name="settings_link_tap_info">انقر على الروابط في الرسائل لفتح الموقع</string>
     <string name="settings_choose_delay">اختر المدة الزمنية للانتظار قبل الإرسال:</string>
     <string name="settings_backup_apply">كيف يجب تطبيق النسخة الاحتياطية على رسائل الحالية؟</string>

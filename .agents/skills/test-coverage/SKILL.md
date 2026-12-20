@@ -37,4 +37,4 @@ Don't fix it silently inside the test commit. Tell the user what is wrong and wh
 
 ## Regression scripts
 
-`AGENTS.md` of the upstream project also asks for a `scripts/test-*.sh` emulator script per change. Those live in the upstream `scripts/` submodule, which this fork can't reach and the cloud can't run. Write one only when the submodule is checked out and an emulator is available, and say so when you skip it.
+Upstream also asks for a `scripts/test-*.sh` emulator script per change. Its `scripts/` submodule was removed from this fork, which couldn't fetch it, and the cloud has no emulator. JUnit plus Denis's phone test cover changes here.

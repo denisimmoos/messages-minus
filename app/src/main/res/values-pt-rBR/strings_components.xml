@@ -10,7 +10,6 @@
     <string name="common_next">Próximo</string>
     <!-- Time formatting -->
     <string name="time_now">Agora</string>
-    <string name="time_today">Hoje</string>
     <string name="time_minutes">%s min</string>
     <!-- Contacts -->
     <string name="contact_work_profile">Contato do perfil profissional</string>
@@ -54,8 +53,6 @@
     <string name="sheet_archive">Arquivar</string>
     <string name="sheet_delete">Excluir</string>
     <!-- Detail row labels -->
-    <string name="detail_phone_number">Número de telefone</string>
-    <string name="detail_messages">Mensagens</string>
     <string name="common_unblock">Desbloquear</string>
     <string name="swipe_action_pin">Fixar</string>
     <string name="access_mark_read">Marcar como lido</string>

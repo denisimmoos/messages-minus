@@ -78,17 +78,6 @@ class PersianLocaleTest {
         assertEquals(emptyList<String>(), problems.sorted())
     }
 
-    /** Crowdin region-qualifies a bare code by default (fa -> fa-rIR), which
-     *  would export values-fa-rIR and leave values-fa/ untouched. */
-    @Test
-    fun crowdinPinsPersianToTheShippedDirectory() {
-        val config = File(LocaleCatalog.repoRoot(), "crowdin.yml").readText()
-        assertTrue(
-            "crowdin.yml must map fa -> fa, or Crowdin exports values-fa-rIR",
-            Regex("""(?m)^\s+fa:\s*fa\s*$""").containsMatchIn(config)
-        )
-    }
-
     private fun readStrings(dir: File): Map<String, String> {
         val factory = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = false }
         val out = linkedMapOf<String, String>()

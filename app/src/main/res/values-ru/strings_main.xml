@@ -22,10 +22,7 @@
     <!-- Notifications -->
     <string name="notifications_disabled">Уведомления отключены — вы не будете получать оповещения о новых сообщениях</string>
 
-    <string name="messages_footer">Messages 1.0 — офлайн SMS</string>
     <string name="settings_backup_restored">Резервная копия восстановлена. Перезапустите приложение для применения.</string>
-    <string name="settings_saving">Сохранение…</string>
-    <string name="settings_backup_saving">Защита PIN, сохранение в Documents/Messages</string>
     <string name="settings_link_tap_info">Нажмите на ссылки в сообщениях, чтобы открыть веб-сайт</string>
     <string name="settings_choose_delay">Выберите время ожидания перед отправкой:</string>
     <string name="settings_backup_apply">Как применить эту резервную копию к текущим сообщениям?</string>

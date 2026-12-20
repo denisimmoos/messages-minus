@@ -90,11 +90,10 @@ class DeliveryReportsWiringTest {
 
     @Test
     fun theBubbleLabelHasOneOwner() {
-        // The two lists (new and legacy) each drew their own copy of the gate;
-        // the second copy is how a delivered row could read "SMS".
+        // A second, inline copy of the gate is how a delivered row could read "SMS".
         assertTrue(
             "the bubble no longer derives its status word from MessageDetails.meta",
-            Regex("""MessageDetails\.meta\(""").findAll(chatScreen).count() >= 2
+            Regex("""MessageDetails\.meta\(""").containsMatchIn(chatScreen)
         )
         assertFalse(
             "a bubble still decides the status word inline",

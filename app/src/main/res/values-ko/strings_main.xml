@@ -22,10 +22,7 @@
     <!-- Notifications -->
     <string name="notifications_disabled">알림이 비활성화되었습니다 - 새 메시지에 대해 알림이 표시되지 않습니다</string>
 
-    <string name="messages_footer">Messages 1.0 - 오프라인 SMS</string>
     <string name="settings_backup_restored">백업이 복원되었습니다. 적용하려면 앱을 다시 시작하세요.</string>
-    <string name="settings_saving">저장 중...</string>
-    <string name="settings_backup_saving">PIN으로 보호되어 Documents/Messages에 저장됨</string>
     <string name="settings_link_tap_info">메시지에서 링크를 탭하여 웹사이트를 여세요</string>
     <string name="settings_choose_delay">보내기 전 대기 시간을 선택하세요:</string>
     <string name="settings_backup_apply">이 백업을 현재 메시지에 어떻게 적용할까요?</string>

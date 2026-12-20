@@ -49,7 +49,5 @@ class SettingsTidyTest {
         fun text(key: String) = Regex("""<string name="$key">([^<]*)</string>""")
             .find(strings)?.groupValues?.get(1) ?: error("$key missing")
         assertTrue(text("settings_retention_subtitle").contains("messages from blocked senders"))
-        assertTrue(text("settings_retention_trash_desc").contains("messages"))
-        assertTrue(text("settings_blocking_subtitle").contains("marked as spam"))
     }
 }

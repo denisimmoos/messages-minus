@@ -4,7 +4,6 @@
     <string name="conversations_retry_loading">تلاش مجدد برای بارگذاری</string>
     <string name="conversations_allow_access">اجازه دسترسی</string>
     <string name="conversations_open_settings">باز کردن تنظیمات برنامه</string>
-    <string name="conversations_press_back_exit">برای خروج دوباره دکمه بازگشت را بزنید</string>
 
     <!-- New chat -->
     <string name="new_group_hint">نام‌ها یا شماره‌های تلفن را وارد کنید</string>

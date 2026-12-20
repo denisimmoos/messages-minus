@@ -4,7 +4,6 @@
     <string name="conversations_retry_loading">重新載入</string>
     <string name="conversations_allow_access">允許存取</string>
     <string name="conversations_open_settings">開啟設定</string>
-    <string name="conversations_press_back_exit">再按一次返回以退出</string>
 
     <string name="new_group_hint">輸入名稱或電話號碼</string>
     <string name="new_group_mms_title">新增 MMS 群組</string>

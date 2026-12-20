@@ -65,7 +65,6 @@ android {
         targetSdk = 36
         versionCode = 90030
         versionName = "0.9.0-beta"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     val name = defaultConfig.versionName!!
@@ -171,14 +170,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.glance.preview)
     testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.test.ext.junit)
-    // L11 deferred wiring: libs.androidx.compose.ui.test.junit4 is catalogued
-    // (BOM-managed) but intentionally not wired yet. BOM 2026.11.01 maps it to
-    // 1.13.0, which was not in the local Gradle cache at audit time (only
-    // 1.12.1 was). Lead must verify online resolution, then add:
-    //   androidTestImplementation(platform(libs.androidx.compose.bom))
-    //   androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    // assembleDebug/testDebugUnitTest do not resolve androidTest configs.
 
     // Test-only: production still sends through the vendored stack. This is
     // what lets the interop test prove the two stacks read each other's PDUs

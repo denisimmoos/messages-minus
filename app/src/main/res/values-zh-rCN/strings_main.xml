@@ -19,10 +19,7 @@
 
     <string name="notifications_disabled">已禁用通知 — 您将不会收到新消息通知</string>
 
-    <string name="messages_footer">消息 1.0 — 离线 SMS</string>
     <string name="settings_backup_restored">已还原备份。重新启动应用以套用。</string>
-    <string name="settings_saving">正在保存…</string>
-    <string name="settings_backup_saving">PIN 保护保存至 文档/消息</string>
     <string name="settings_link_tap_info">轻触消息中的链接以打开网站</string>
     <string name="settings_choose_delay">选择发送前等待时间：</string>
     <string name="settings_backup_apply">此备份如何套用到当前消息？</string>

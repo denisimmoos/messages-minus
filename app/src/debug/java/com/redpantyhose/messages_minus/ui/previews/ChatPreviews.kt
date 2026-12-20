@@ -23,17 +23,14 @@ import com.redpantyhose.messages_minus.ui.AlphanumericNotice
 import com.redpantyhose.messages_minus.ui.AlbumGrid
 import com.redpantyhose.messages_minus.ui.ChatSearchBar
 import com.redpantyhose.messages_minus.ui.ChatTopBar
-import com.redpantyhose.messages_minus.ui.ConversationDetailsDialog
 import com.redpantyhose.messages_minus.ui.DetailRow
 import com.redpantyhose.messages_minus.ui.LinkWarningDialog
 import com.redpantyhose.messages_minus.ui.MessageSelectionToolbar
-import com.redpantyhose.messages_minus.ui.MessageRow
 import com.redpantyhose.messages_minus.ui.PreviewControl
 import com.redpantyhose.messages_minus.ui.VideoBubble
 import com.redpantyhose.messages_minus.ui.VideoPlayerDialog
 import com.redpantyhose.messages_minus.ui.ScheduledBubble
 import com.redpantyhose.messages_minus.ui.SimPickerDialog
-import com.redpantyhose.messages_minus.ui.SkeletonMessageRow
 import com.redpantyhose.messages_minus.ui.StarBadge
 import com.redpantyhose.messages_minus.ui.TextCopyDialog
 import com.redpantyhose.messages_minus.ui.ForwardPicker
@@ -149,57 +146,6 @@ private fun MessageSelectionToolbarPreview() {
 }
 
 @PreviewLightDark
-@Preview(name = "Message row (blocked)", showBackground = true, widthDp = 380)
-@Composable
-private fun MessageRowSpamPreview() {
-    Stage {
-        MessageRow(
-            msg = sampleMessage(1, "Congratulations, you have won a prize", isMe = false),
-            showDividerBefore = false,
-            showStatus = true,
-            deliveryReports = true,
-            onRetry = {},
-            onLongPress = {},
-            highlightLinks = true
-        )
-        MessageRow(
-            msg = sampleMessage(2, "Reply STOP to opt out", isMe = true, status = "sent"),
-            showDividerBefore = true,
-            showStatus = true,
-            deliveryReports = true,
-            onRetry = {},
-            onLongPress = {}
-        )
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Message row (locked)", showBackground = true, widthDp = 380)
-@Composable
-private fun MessageRowLockedPreview() {
-    Stage {
-        MessageRow(
-            msg = sampleMessage(3, "Hidden until unlocked", isMe = false, locked = true),
-            showDividerBefore = false,
-            showStatus = true,
-            deliveryReports = true,
-            isUnlocked = false,
-            onLockUnlock = {},
-            onDelete = {}
-        )
-        MessageRow(
-            msg = sampleMessage(4, "Now visible", isMe = false, locked = true),
-            showDividerBefore = true,
-            showStatus = true,
-            deliveryReports = true,
-            isUnlocked = true,
-            onLockUnlock = {},
-            onDelete = {}
-        )
-    }
-}
-
-@PreviewLightDark
 @Preview(name = "Scheduled bubble", showBackground = true, widthDp = 380)
 @Composable
 private fun ScheduledBubblePreview() {
@@ -239,21 +185,6 @@ private fun DetailRowPreview() {
         DetailRow("Type", "SMS")
         DetailRow("To", "+15551230001")
         DetailRow("Sent", "12 Oct 2025, 09:41")
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Skeleton message rows", showBackground = true, widthDp = 380)
-@Composable
-private fun SkeletonMessageRowPreview() {
-    Stage {
-        ProvideShimmer {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SkeletonMessageRow()
-                SkeletonMessageRow()
-                SkeletonMessageRow()
-            }
-        }
     }
 }
 
@@ -318,20 +249,6 @@ private fun PreviewControlPreview() {
 private fun LinkWarningDialogPreview() {
     Stage {
         LinkWarningDialog("http://suspicious.example.com/claim", onDismiss = {}, onOpen = {})
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Conversation details dialog", showBackground = true, widthDp = 380)
-@Composable
-private fun ConversationDetailsDialogPreview() {
-    Stage {
-        ConversationDetailsDialog(
-            address = "+15551230001",
-            name = "Priya Raman",
-            messageCount = 128,
-            onDismiss = {}
-        )
     }
 }
 

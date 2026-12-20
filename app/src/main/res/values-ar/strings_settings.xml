@@ -40,9 +40,7 @@
     <string name="settings_notif_title">الإشعارات</string>
     <string name="settings_notif_subtitle">الصوت والتنبيهات</string>
     <string name="settings_send_sound_title">صوت الإرسال</string>
-    <string name="settings_send_sound_subtitle">تشغيل الصوت عند إرسال رسالة</string>
     <string name="settings_receive_sound_title">صوت الاستلام</string>
-    <string name="settings_receive_sound_subtitle">تشغيل صوت عند وصول رسالة</string>
     <string name="settings_notif_action_reply_title">إجراء الرد</string>
     <string name="settings_notif_action_reply_subtitle">إظهار زر الرد في الإشعار</string>
     <string name="settings_notif_action_mark_read_title">إجراء وضع علامة كمقروء</string>
@@ -58,16 +56,12 @@
     <string name="settings_mark_read_title">وضع علامة على الكل كمقروء</string>
     <string name="settings_bubbles_title">الفقاعات</string>
     <string name="contact_bubble_conversation">إظهار في فقاعة</string>
-    <string name="settings_mark_read_subtitle">إزالة علامات الرسائل غير المقروءة لجميع المحادثات</string>
     <string name="settings_mark_read_confirm_title">وضع علامة على الكل كمقروء؟</string>
     <string name="settings_mark_read_confirm_message">ستتم إزالة علامات غير المقروء من جميع المحادثات. لا يمكن التراجع عن ذلك.</string>
     <string name="settings_theme_title">اختيار المظهر</string>
     <string name="settings_pinned_title">المحادثات المثبّتة</string>
-    <string name="settings_pinned_subtitle">عرض المحادثات المثبّتة في الأعلى</string>
     <string name="settings_swipe_actions_title">إجراءات التمرير</string>
-    <string name="settings_swipe_actions_subtitle">تمكين التمرير للأرشفة/الحذف</string>
     <string name="settings_unread_top_title">غير المقروء في الأعلى</string>
-    <string name="settings_unread_top_subtitle">ترتيب الرسائل غير المقروءة في الأعلى</string>
     <string name="settings_forwarding_title">إعادة التوجيه</string>
     <string name="settings_forwarding_subtitle">تمكين إعادة توجيه الرسائل</string>
     <string name="settings_drafts_title">المسودات</string>
@@ -75,7 +69,6 @@
     <string name="settings_scheduled_title">الرسائل المجدولة</string>
     <string name="settings_scheduled_subtitle">تمكين جدولة الرسائل</string>
     <string name="settings_delayed_title">الإرسال المتأخر</string>
-    <string name="settings_delayed_subtitle">الانتظار قبل إرسال الرسالة</string>
     <string name="settings_delay_secs_title">ثواني التأخير</string>
     <string name="settings_inbox_title">إعدادات صندوق الوارد</string>
     <string name="settings_advanced_title">إعدادات متقدمة</string>
@@ -101,7 +94,6 @@
     <string name="swipe_right_title">اسحب لليمين</string>
     <string name="settings_advanced_subtitle">خيارات أخرى</string>
     <string name="settings_blocking_title">المرسلون المزعجون</string>
-    <string name="settings_blocking_subtitle">المرسلون الذين وضعت عليهم علامة رسائل مزعجة</string>
     <string name="settings_blocked_numbers_title">المرسلون المزعجون</string>
     <string name="settings_blocked_numbers_none">لا توجد أرقام عليها علامة مزعج</string>
     <plurals name="settings_blocked_numbers_count">
@@ -113,12 +105,9 @@
         <item quantity="other">%1$d محظورة</item>
     </plurals>
     <string name="settings_privacy_title">وضع الخصوصية</string>
-    <string name="settings_privacy_subtitle">إخفاء المحتوى من لقطات الشاشة وتسجيل الشاشة</string>
     <string name="settings_applock_title">قفل التطبيق</string>
     <string name="settings_applock_subtitle">مطلوب بصمة وجه أو رقم سري لفتح التطبيق</string>
     <string name="settings_trash_title">سلة المحذوفات</string>
-    <string name="settings_trash_subtitle">المحادثات المحذوفة · تُحذف نهائيًا بعد 30 يومًا</string>
-    <string name="settings_spam_blocked_subtitle">تُحفظ المحادثات المحظورة هنا</string>
     <string name="settings_retention_title">حذف تلقائي</string>
     <string name="settings_choose_retention">ينطبق على سلة المحذوفات والرسائل المحظورة والمرسلين المحظورين:</string>
     <string name="settings_retention_subtitle">يتم حذف سلة المحذوفات ورسائل المرسلين المحظورين تلقائيًا</string>
@@ -131,9 +120,7 @@
         <item quantity="other">%1$d يومًا</item>
     </plurals>
     <string name="settings_retention_trash">المحادثات المحذوفة</string>
-    <string name="settings_retention_trash_desc">المحادثات والرسائل التي نقلتها إلى سلة المحذوفات</string>
     <string name="settings_retention_blocked">المرسلون المحظورون</string>
-    <string name="settings_retention_blocked_desc">المحادثات القادمة من أرقام حظرتها</string>
     <string name="settings_retention_after">الحذف بعد</string>
     <plurals name="settings_retention_action_active">
         <item quantity="zero">حذف تلقائي بعد %1$d يومًا</item>
@@ -147,7 +134,6 @@
     <string name="settings_retention_keep_trash">الاحتفاظ بالمحادثات المحذوفة لمدة</string>
     <string name="settings_retention_keep_spam">الاحتفاظ بالرسائل والمرسلين المحظورين لمدة</string>
     <string name="settings_backup_title">نسخ الرسائل احتياطيًا</string>
-    <string name="settings_backup_privacy_disabled">أوقف وضع الخصوصية لنسخ الرسائل احتياطيًا</string>
     <string name="settings_backup_location_default">المجلد الافتراضي</string>
     <string name="settings_backup_location_failed">لا يمكن استخدام هذا المجلد للنسخ الاحتياطية</string>
     <string name="settings_backup_location_default_option">افتراضي (Documents/Messages)</string>
@@ -211,7 +197,6 @@
     <string name="settings_auto_delete_footer">لا ُحذف المحادثات والرسائل المحظورة والمرسلون المحظورون إلا بعد نقلهم إلى البريد غير المرغوب والمحظور. لا شيء يُحذف إلا إيقاف الحذف التلقائي.</string>
     <string name="settings_accessibility_footer">يكبّر وضع إمكانية الوصول النص ومناطق اللمس والتباين. تسري التغييرات على التطبيق كله.</string>
     <string name="settings_inbox_footer">ينطبق الأرشفة وإجراءات السحب والحظر والإرسال المؤجل على المحادثات في قائمة الرسائل.</string>
-    <string name="settings_scheduled_manage_title">إدارة الرسائل المجدولة</string>
     <string name="settings_search_hint">البحث في الإعدادات</string>
     <string name="settings_search_none">لا توجد إعدادات مطابقة</string>
     <string name="settings_theme_dynamic">ديناميكي</string>

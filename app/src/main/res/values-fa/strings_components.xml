@@ -10,7 +10,6 @@
     <string name="common_next">بعدی</string>
     <!-- Time formatting -->
     <string name="time_now">اکنون</string>
-    <string name="time_today">امروز</string>
     <string name="time_minutes">%s دقیقه</string>
     <!-- Contacts -->
     <string name="contact_work_profile">مخاطب نمایه کاری</string>
@@ -54,8 +53,6 @@
     <string name="sheet_archive">بایگانی</string>
     <string name="sheet_delete">حذف</string>
     <!-- Detail row labels -->
-    <string name="detail_phone_number">شماره تلفن</string>
-    <string name="detail_messages">پیام‌ها</string>
     <string name="common_unblock">رفع مسدودی</string>
     <string name="swipe_action_pin">سنجاق</string>
     <string name="access_mark_read">علامت‌گذاری به‌عنوان خوانده‌شده</string>

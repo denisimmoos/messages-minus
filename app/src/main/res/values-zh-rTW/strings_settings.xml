@@ -40,9 +40,7 @@
     <string name="settings_notif_title">通知</string>
     <string name="settings_notif_subtitle">音效和提醒</string>
     <string name="settings_send_sound_title">傳送聲音</string>
-    <string name="settings_send_sound_subtitle">傳送訊息時播放聲音</string>
     <string name="settings_receive_sound_title">接收聲音</string>
-    <string name="settings_receive_sound_subtitle">收到訊息時播放聲音</string>
     <string name="settings_notif_action_reply_title">回覆操作</string>
     <string name="settings_notif_action_reply_subtitle">在通知上顯示回覆按鈕</string>
     <string name="settings_notif_action_mark_read_title">標示為已讀操作</string>
@@ -58,16 +56,12 @@
     <string name="settings_mark_read_title">全部標記為已讀</string>
     <string name="settings_bubbles_title">氣泡</string>
     <string name="contact_bubble_conversation">以氣泡形式顯示</string>
-    <string name="settings_mark_read_subtitle">清除所有對話的未讀徽章</string>
     <string name="settings_mark_read_confirm_title">全部標記為已讀？</string>
     <string name="settings_mark_read_confirm_message">所有對話的未讀徽章都將被清除。此操作無法復原。</string>
     <string name="settings_theme_title">選擇主題</string>
     <string name="settings_pinned_title">置頂對話</string>
-    <string name="settings_pinned_subtitle">在上方顯示置頂的對話</string>
     <string name="settings_swipe_actions_title">滑動手勢</string>
-    <string name="settings_swipe_actions_subtitle">啟用滑動手勢來封存/刪除</string>
     <string name="settings_unread_top_title">未讀訊息置頂</string>
-    <string name="settings_unread_top_subtitle">將未讀訊息排在上方</string>
     <string name="settings_forwarding_title">轉寄</string>
     <string name="settings_forwarding_subtitle">允許轉寄訊息</string>
     <string name="settings_drafts_title">草稿</string>
@@ -75,7 +69,6 @@
     <string name="settings_scheduled_title">排定訊息</string>
     <string name="settings_scheduled_subtitle">允許排定訊息發送時間</string>
     <string name="settings_delayed_title">延遲傳送</string>
-    <string name="settings_delayed_subtitle">傳送訊息前等待時間</string>
     <string name="settings_delay_secs_title">延遲秒數</string>
     <string name="settings_inbox_title">收件匣設定</string>
     <string name="settings_advanced_title">進階設定</string>
@@ -97,7 +90,6 @@
     <string name="swipe_right_title">向右滑動</string>
     <string name="settings_advanced_subtitle">更多選項</string>
     <string name="settings_blocking_title">垃圾訊息傳送者</string>
-    <string name="settings_blocking_subtitle">你標記為垃圾訊息的寄件者</string>
     <string name="settings_blocked_numbers_title">垃圾訊息傳送者</string>
     <string name="settings_blocked_numbers_none">沒有標示為垃圾訊息的號碼</string>
     <plurals name="settings_blocked_numbers_count">
@@ -105,12 +97,9 @@
         <item quantity="other">已封鎖 %1$d 個</item>
     </plurals>
     <string name="settings_privacy_title">隱私模式</string>
-    <string name="settings_privacy_subtitle">從螢幕截圖和錄製中隱藏內容</string>
     <string name="settings_applock_title">應用程式鎖定</string>
     <string name="settings_applock_subtitle">開啟應用程式時需要指紋或密碼驗證</string>
     <string name="settings_trash_title">垃圾桶</string>
-    <string name="settings_trash_subtitle">已刪除的對話 · 30 天後自動清除</string>
-    <string name="settings_spam_blocked_subtitle">已封鎖的對話會保存在這裡</string>
     <string name="settings_retention_title">自動刪除</string>
     <string name="settings_choose_retention">適用於垃圾桶、被封鎖的訊息與被封鎖的寄件者：</string>
     <string name="settings_retention_subtitle">垃圾桶和被封鎖寄件者的訊息會自動清除</string>
@@ -119,9 +108,7 @@
         <item quantity="other">%1$d 天</item>
     </plurals>
     <string name="settings_retention_trash">已刪除的對話</string>
-    <string name="settings_retention_trash_desc">你移到垃圾桶的對話和訊息</string>
     <string name="settings_retention_blocked">被封鎖的寄件者</string>
-    <string name="settings_retention_blocked_desc">來自你已封鎖號碼的對話</string>
     <string name="settings_retention_after">刪除時間</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">%1$d 天後自動刪除</item>
@@ -131,7 +118,6 @@
     <string name="settings_retention_keep_trash">保留已刪除的對話</string>
     <string name="settings_retention_keep_spam">保留被封鎖的訊息與寄件者</string>
     <string name="settings_backup_title">備份訊息</string>
-    <string name="settings_backup_privacy_disabled">請關閉隱私模式以備份訊息</string>
     <string name="settings_backup_location_default">預設資料夾</string>
     <string name="settings_backup_location_failed">此資料夾無法用於備份</string>
     <string name="settings_backup_location_default_option">預設 (Documents/Messages)</string>
@@ -191,7 +177,6 @@
     <string name="settings_auto_delete_footer">已刪除的對話、被封鎖的訊息和被封鎖的傳送者會先移至「垃圾郵件和已封鎖」，然後才徹底清除。關閉自動刪除時不會清除任何內容。</string>
     <string name="settings_accessibility_footer">無障礙模式會放大文字、點按區域和對比度。更改會套用至整個應用程式。</string>
     <string name="settings_inbox_footer">封存、滑動操作、封鎖和延遲傳送適用於訊息清單中的對話。</string>
-    <string name="settings_scheduled_manage_title">管理排定訊息</string>
     <string name="settings_search_hint">搜尋設定</string>
     <string name="settings_search_none">沒有相符的設定</string>
     <string name="settings_theme_dynamic">動態</string>

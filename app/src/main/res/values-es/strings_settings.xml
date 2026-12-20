@@ -40,9 +40,7 @@
     <string name="settings_notif_title">Notificaciones</string>
     <string name="settings_notif_subtitle">Sonido y alertas</string>
     <string name="settings_send_sound_title">Sonido de envío</string>
-    <string name="settings_send_sound_subtitle">Reproducir sonido al enviar un mensaje</string>
     <string name="settings_receive_sound_title">Sonido de recepción</string>
-    <string name="settings_receive_sound_subtitle">Reproducir un sonido al llegar un mensaje</string>
     <string name="settings_notif_action_reply_title">Acción de responder</string>
     <string name="settings_notif_action_reply_subtitle">Mostrar un botón de responder en la notificación</string>
     <string name="settings_notif_action_mark_read_title">Acción de marcar como leído</string>
@@ -58,16 +56,12 @@
     <string name="settings_mark_read_title">Marcar todas como leídas</string>
     <string name="settings_bubbles_title">Burbujas</string>
     <string name="contact_bubble_conversation">Mostrar en una burbuja</string>
-    <string name="settings_mark_read_subtitle">Borrar insignias de no leídas de todas las conversaciones</string>
     <string name="settings_mark_read_confirm_title">¿Marcar todas como leídas?</string>
     <string name="settings_mark_read_confirm_message">Se borrarán las insignias de no leídas de todas las conversaciones. No se puede deshacer.</string>
     <string name="settings_theme_title">Elegir tema</string>
     <string name="settings_pinned_title">Conversaciones fijas</string>
-    <string name="settings_pinned_subtitle">Mostrar conversaciones fijas en la parte superior</string>
     <string name="settings_swipe_actions_title">Acciones al deslizar</string>
-    <string name="settings_swipe_actions_subtitle">Habilitar deslizar para archivar/eliminar</string>
     <string name="settings_unread_top_title">No leídas arriba</string>
-    <string name="settings_unread_top_subtitle">Ordenar mensajes no leídos en la parte superior</string>
     <string name="settings_forwarding_title">Reenvío</string>
     <string name="settings_forwarding_subtitle">Habilitar reenvío de mensajes</string>
     <string name="settings_drafts_title">Borradores</string>
@@ -75,7 +69,6 @@
     <string name="settings_scheduled_title">Mensajes programados</string>
     <string name="settings_scheduled_subtitle">Habilitar programación de mensajes</string>
     <string name="settings_delayed_title">Envío diferido</string>
-    <string name="settings_delayed_subtitle">Esperar antes de enviar un mensaje</string>
     <string name="settings_delay_secs_title">Segundos de retraso</string>
     <string name="settings_inbox_title">Configuración de la bandeja de entrada</string>
     <string name="settings_advanced_title">Configuración avanzada</string>
@@ -97,7 +90,6 @@
     <string name="swipe_right_title">Deslizar a la derecha</string>
     <string name="settings_advanced_subtitle">Más opciones</string>
     <string name="settings_blocking_title">Remitentes de spam</string>
-    <string name="settings_blocking_subtitle">Remitentes que marcaste como spam</string>
     <string name="settings_blocked_numbers_title">Remitentes de spam</string>
     <string name="settings_blocked_numbers_none">Ningún número marcado como spam</string>
     <plurals name="settings_blocked_numbers_count">
@@ -105,12 +97,9 @@
         <item quantity="other">%1$d bloqueados</item>
     </plurals>
     <string name="settings_privacy_title">Modo privado</string>
-    <string name="settings_privacy_subtitle">Ocultar contenido en capturas de pantalla y grabación de pantalla</string>
     <string name="settings_applock_title">Bloqueo de la app</string>
     <string name="settings_applock_subtitle">Requerir huella o PIN para abrir la app</string>
     <string name="settings_trash_title">Papelera</string>
-    <string name="settings_trash_subtitle">Conversaciones eliminadas · se eliminan después de 30 días</string>
-    <string name="settings_spam_blocked_subtitle">Las conversaciones bloqueadas se conservan aquí</string>
     <string name="settings_retention_title">Eliminación automática</string>
     <string name="settings_choose_retention">Se aplica a la papelera, los mensajes bloqueados y los remitentes bloqueados:</string>
     <string name="settings_retention_subtitle">La papelera y los mensajes de remitentes bloqueados se eliminan automáticamente</string>
@@ -119,9 +108,7 @@
         <item quantity="other">%1$d días</item>
     </plurals>
     <string name="settings_retention_trash">Conversaciones eliminadas</string>
-    <string name="settings_retention_trash_desc">Conversaciones y mensajes que moviste a la papelera</string>
     <string name="settings_retention_blocked">Remitentes bloqueados</string>
-    <string name="settings_retention_blocked_desc">Conversaciones de números que bloqueaste</string>
     <string name="settings_retention_after">Eliminar después de</string>
     <plurals name="settings_retention_action_active">
         <item quantity="one">Eliminación automática después de %1$d día</item>
@@ -131,7 +118,6 @@
     <string name="settings_retention_keep_trash">Conservar las conversaciones eliminadas durante</string>
     <string name="settings_retention_keep_spam">Conservar los mensajes y remitentes bloqueados durante</string>
     <string name="settings_backup_title">Copia de seguridad de mensajes</string>
-    <string name="settings_backup_privacy_disabled">Desactiva el modo privado para hacer una copia de seguridad de los mensajes</string>
     <string name="settings_backup_location_default">la carpeta predeterminada</string>
     <string name="settings_backup_location_failed">Esta carpeta no se puede usar para copias de seguridad</string>
     <string name="settings_backup_location_default_option">Predeterminada (Documents/Messages)</string>
@@ -191,7 +177,6 @@
     <string name="settings_auto_delete_footer">Las conversaciones eliminadas, los mensajes bloqueados y los remitentes bloqueados se trasladan a Spam y bloqueados antes de borrarse. No se borra nada mientras la eliminación automática esté desactivada.</string>
     <string name="settings_accessibility_footer">El modo de accesibilidad aumenta el texto, las áreas táctiles y el contraste. Los cambios se aplican a toda la app.</string>
     <string name="settings_inbox_footer">Archivar, gestos de deslizar, bloqueo y envío con retardo se aplican a las conversaciones de la lista de mensajes.</string>
-    <string name="settings_scheduled_manage_title">Gestionar mensajes programados</string>
     <string name="settings_search_hint">Buscar en ajustes</string>
     <string name="settings_search_none">Ningún ajuste coincide</string>
     <string name="settings_theme_dynamic">Dinámico</string>

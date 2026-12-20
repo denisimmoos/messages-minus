@@ -4,7 +4,6 @@
     <string name="conversations_retry_loading">إعادة المحاولة</string>
     <string name="conversations_allow_access">السماح بالوصول</string>
     <string name="conversations_open_settings">فتح إعدادات التطبيق</string>
-    <string name="conversations_press_back_exit">انقر زر الرجوع مرة أخرى للخروج</string>
 
     <!-- New chat -->
     <string name="new_group_hint">اكتب أسماء أو أرقام هواتف</string>

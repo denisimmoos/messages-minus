@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_reverse_swipe">反转滑动方向</string>
-    <string name="settings_advanced_reverse_swipe_desc">向左滑动归档，向右滑动删除</string>
     <string name="settings_advanced_hide_links">隐藏消息中的链接</string>
-    <string name="settings_advanced_hide_links_desc">不要将链接转换为可点击的文字</string>
     <string name="settings_advanced_highlight_links">高亮链接</string>
     <string name="settings_advanced_link_warning">打开链接警告</string>
     <string name="settings_advanced_permanent_delete">永久删除</string>
-    <string name="settings_advanced_permanent_delete_desc">直接删除消息，不放入回收站</string>
     <string name="settings_advanced_turn_off">关闭「</string>
     <string name="settings_advanced_turn_off_suffix">」</string>
     <string name="settings_advanced_permanent_delete_on">永久删除已开启。此对话及其消息将立即从您的设备上移除 — 不会移至回收站 — 且无法恢复。</string>
     <string name="settings_font_title">字体</string>
     <string name="settings_advanced_emoji_button">表情符号按钮</string>
-    <string name="settings_advanced_emoji_button_desc">在消息输入框中显示表情符号按钮</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">照片、语音消息和联系人通过 MMS 发送</string>
     <string name="settings_choose_font">选择字体</string>
@@ -21,13 +16,11 @@
     <string name="font_figtree">Figtree</string>
     <string name="font_system">系统默认</string>
     <string name="diagnostics_title">诊断</string>
-    <string name="diagnostics_subtitle">用于排查问题的设备和应用诊断信息</string>
     <string name="diagnostics_copy">复制</string>
     <string name="diagnostics_close">关闭</string>
     <string name="diagnostics_clip_label">Messages 诊断信息</string>
     <string name="settings_sim_unknown">未知 SIM 卡</string>
     <string name="mms_check_title">MMS 支持</string>
-    <string name="mms_check_subtitle">检查每张 SIM 卡的 MMS 支持情况</string>
     <string name="mms_check_verdict_supported">运营商已启用</string>
     <string name="mms_check_verdict_disabled">该运营商已关闭</string>
     <string name="mms_check_verdict_no_carrier">此 SIM 卡无网络</string>

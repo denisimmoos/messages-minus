@@ -11,7 +11,6 @@
 
     <!-- Time formatting -->
     <string name="time_now">Now</string>
-    <string name="time_today">Today</string>
     <string name="time_minutes">%s min</string>
 
     <!-- Contacts -->
@@ -57,8 +56,6 @@
     <string name="sheet_archive">Archive</string>
     <string name="sheet_delete">Delete</string>
     <!-- Detail row labels -->
-    <string name="detail_phone_number">Phone number</string>
-    <string name="detail_messages">Messages</string>
     <string name="common_unblock">Unblock</string>
     <string name="swipe_action_pin">Pin</string>
     <string name="access_mark_read">Mark as read</string>

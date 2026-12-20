@@ -4,7 +4,6 @@
     <string name="conversations_retry_loading">重新加载</string>
     <string name="conversations_allow_access">允许访问</string>
     <string name="conversations_open_settings">打开设置</string>
-    <string name="conversations_press_back_exit">再按一次返回以退出</string>
 
     <string name="new_group_hint">输入姓名或电话号码</string>
     <string name="new_group_mms_title">新建 MMS 群组</string>

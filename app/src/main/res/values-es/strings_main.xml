@@ -22,10 +22,7 @@
     <!-- Notifications -->
     <string name="notifications_disabled">Notificaciones desactivadas — no recibirás alertas de nuevos mensajes</string>
 
-    <string name="messages_footer">Messages 1.0 - SMS sin conexión</string>
     <string name="settings_backup_restored">Copia de seguridad restaurada. Reinicia la app para aplicar.</string>
-    <string name="settings_saving">Guardando...</string>
-    <string name="settings_backup_saving">Guardado protegido con PIN en Documentos/Messages</string>
     <string name="settings_link_tap_info">Toca los enlaces en los mensajes para abrir el sitio web</string>
     <string name="settings_choose_delay">Elige cuánto tiempo esperar antes de enviar:</string>
     <string name="settings_backup_apply">¿Cómo se debe aplicar esta copia de seguridad a tus mensajes actuales?</string>

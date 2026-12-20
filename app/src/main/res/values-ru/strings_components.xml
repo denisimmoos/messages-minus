@@ -10,7 +10,6 @@
     <string name="common_next">Далее</string>
     <!-- Time formatting -->
     <string name="time_now">Сейчас</string>
-    <string name="time_today">Сегодня</string>
     <string name="time_minutes">%s мин</string>
     <!-- Contacts -->
     <string name="contact_work_profile">Рабочий контакт</string>
@@ -54,8 +53,6 @@
     <string name="sheet_archive">В архив</string>
     <string name="sheet_delete">Удалить</string>
     <!-- Detail row labels -->
-    <string name="detail_phone_number">Номер телефона</string>
-    <string name="detail_messages">Сообщения</string>
     <string name="common_unblock">Разблокировать</string>
     <string name="swipe_action_pin">Закрепить</string>
     <string name="access_mark_read">Отметить прочитанным</string>

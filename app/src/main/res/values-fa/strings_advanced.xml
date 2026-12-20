@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_reverse_swipe">معکوس کردن کنش‌های کشیدن</string>
-    <string name="settings_advanced_reverse_swipe_desc">برای بایگانی به چپ و برای حذف به راست بکشید</string>
     <string name="settings_advanced_hide_links">پنهان کردن پیوندها در پیام‌ها</string>
-    <string name="settings_advanced_hide_links_desc">پیوندهای داخل پیام‌ها هرگز قابل لمس نشوند</string>
     <string name="settings_advanced_highlight_links">برجسته کردن پیوندها</string>
     <string name="settings_advanced_link_warning">هشدار باز شدن پیوند</string>
     <string name="settings_advanced_permanent_delete">حذف دائمی</string>
-    <string name="settings_advanced_permanent_delete_desc">پیام‌ها فوراً حذف شوند و به سطل زباله نروند</string>
     <string name="settings_advanced_turn_off">ابتدا «</string>
     <string name="settings_advanced_turn_off_suffix">» را خاموش کنید</string>
     <string name="settings_advanced_permanent_delete_on">حذف دائمی روشن است. این گفتگو و پیام‌هایش فوراً از دستگاه شما پاک می‌شوند و به سطل زباله نمی‌روند؛ بازیابی آن‌ها ممکن نیست.</string>
     <string name="settings_font_title">فونت</string>
     <string name="settings_advanced_emoji_button">دکمه ایموجی</string>
-    <string name="settings_advanced_emoji_button_desc">نمایش دکمه ایموجی در کادر پیام</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">عکس‌ها، پیام‌های صوتی و مخاطبین با MMS ارسال می‌شوند</string>
     <string name="settings_choose_font">انتخاب فونت</string>
@@ -21,13 +16,11 @@
     <string name="font_figtree">Figtree</string>
     <string name="font_system">پیش‌فرض سیستم</string>
     <string name="diagnostics_title">عیب‌یابی</string>
-    <string name="diagnostics_subtitle">اطلاعات دستگاه و برنامه برای رفع اشکال</string>
     <string name="diagnostics_copy">کپی</string>
     <string name="diagnostics_close">بستن</string>
     <string name="diagnostics_clip_label">اطلاعات عیب‌یابی پیام‌ها</string>
     <string name="settings_sim_unknown">سیم‌کارت ناشناس</string>
     <string name="mms_check_title">پشتیبانی MMS</string>
-    <string name="mms_check_subtitle">بررسی MMS برای هر سیم‌کارت</string>
     <string name="mms_check_verdict_supported">فعال از سوی اپراتور</string>
     <string name="mms_check_verdict_disabled">در این اپراتور خاموش است</string>
     <string name="mms_check_verdict_no_carrier">شبکه‌ای روی این سیم‌کارت نیست</string>

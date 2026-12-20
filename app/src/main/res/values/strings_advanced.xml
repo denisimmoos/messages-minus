@@ -1,20 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_reverse_swipe">Reverse swipe actions</string>
-    <string name="settings_advanced_reverse_swipe_desc">Swipe left to archive and right to delete</string>
     <string name="settings_advanced_hide_links">Hide links from messages</string>
-    <string name="settings_advanced_hide_links_desc">Never turn links in messages into tappable links</string>
     <string name="settings_advanced_highlight_links">Highlight links</string>
     <string name="settings_advanced_link_warning">Link open warning</string>
     <string name="settings_advanced_permanent_delete">Permanent delete</string>
-    <string name="settings_advanced_permanent_delete_desc">Delete messages immediately instead of moving them to trash</string>
     <string name="settings_advanced_turn_off">Turn off "</string>
     <string name="settings_advanced_turn_off_suffix">" first</string>
     <string name="settings_advanced_permanent_delete_on">Permanent delete is on. This conversation and its messages will be removed from your device right away — not moved to trash — and cannot be restored.</string>
 
     <string name="settings_font_title">Font</string>
     <string name="settings_advanced_emoji_button">Emoji button</string>
-    <string name="settings_advanced_emoji_button_desc">Show the emoji button in the message field</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">Pictures, voice notes and contacts are sent over MMS</string>
     <string name="settings_choose_font">Choose font</string>
@@ -24,14 +19,12 @@
 
 
     <string name="diagnostics_title">Diagnostics</string>
-    <string name="diagnostics_subtitle">Device and app diagnostics for troubleshooting</string>
     <string name="diagnostics_copy">Copy</string>
     <string name="diagnostics_close">Close</string>
     <string name="diagnostics_clip_label">Messages diagnostics</string>
     <string name="settings_sim_unknown">Unknown SIM</string>
 
     <string name="mms_check_title">MMS support</string>
-    <string name="mms_check_subtitle">Check each SIM for MMS</string>
     <string name="mms_check_verdict_supported">Enabled by carrier</string>
     <string name="mms_check_verdict_disabled">Off on this carrier</string>
     <string name="mms_check_verdict_no_carrier">No network on this SIM</string>

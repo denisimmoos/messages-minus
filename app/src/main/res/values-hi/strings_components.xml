@@ -10,7 +10,6 @@
     <string name="common_next">अगला</string>
     <!-- Time formatting -->
     <string name="time_now">अभी</string>
-    <string name="time_today">आज</string>
     <string name="time_minutes">%s मिनट</string>
     <!-- Contacts -->
     <string name="contact_work_profile">कार्य प्रोफ़ाइल संपर्क</string>
@@ -54,8 +53,6 @@
     <string name="sheet_archive">संग्रहित करें</string>
     <string name="sheet_delete">हटाएं</string>
     <!-- Detail row labels -->
-    <string name="detail_phone_number">फ़ोन नंबर</string>
-    <string name="detail_messages">संदेश</string>
     <string name="common_unblock">अवरुद्ध हटाएँ</string>
     <string name="swipe_action_pin">पिन करें</string>
     <string name="access_mark_read">पढ़ा चिह्नित करें</string>

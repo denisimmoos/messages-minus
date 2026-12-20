@@ -4,7 +4,6 @@
     <string name="conversations_retry_loading">Tentar carregar novamente</string>
     <string name="conversations_allow_access">Permitir acesso</string>
     <string name="conversations_open_settings">Abrir configurações do app</string>
-    <string name="conversations_press_back_exit">Pressione voltar novamente para sair</string>
 
     <!-- New chat -->
     <string name="new_group_hint">Digite nomes ou números de telefone</string>

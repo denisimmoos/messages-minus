@@ -490,18 +490,6 @@ fun formatListTime(
     }
 }
 
-fun formatDividerTime(
-    ts: Long,
-    ctx: android.content.Context,
-    calendar: CalendarSystem = SettingsStore.calendarSystemOf(ctx)
-): String {
-    return when {
-        sameDay(ts, System.currentTimeMillis()) -> ctx.getString(R.string.time_today)
-        isYesterday(ts) -> ctx.getString(R.string.time_yesterday)
-        else -> formatDate(ts, DateStyle.DayWithAbbrevWeekday, calendar)
-    }
-}
-
 fun formatTimeOnly(ts: Long, is24Hour: Boolean): String =
     timeOnlyFormatter(is24Hour).format(zoned(ts))
 

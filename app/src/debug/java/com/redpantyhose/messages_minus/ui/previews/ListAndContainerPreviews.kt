@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.redpantyhose.messages_minus.data.SwipeAction
-import com.redpantyhose.messages_minus.ui.ChatMessageList
 import com.redpantyhose.messages_minus.ui.ConversationsTab
 import com.redpantyhose.messages_minus.ui.EmptyTrash
 import com.redpantyhose.messages_minus.ui.GroupedRowList
@@ -31,61 +30,6 @@ private fun SettingsGroupPreview() {
             SettingsRow(title = "Storage", position = RowPosition.MIDDLE, onClick = {})
             SettingsRow(title = "Help", position = RowPosition.LAST, onClick = {})
         }
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Chat message list", showBackground = true, widthDp = 380, heightDp = 620)
-@Composable
-private fun ChatMessageListPreview() {
-    Stage {
-        ChatMessageList(
-            messages = listOf(
-                sampleMessage(1, "Are we still on for tomorrow?", isMe = false, timestamp = SAMPLE_TS_OLD),
-                sampleMessage(2, "Yes. I'll bring the tickets.", isMe = true, timestamp = SAMPLE_TS_OLD + 60_000),
-                sampleMessage(3, "Delivered", isMe = true, status = "delivered", timestamp = SAMPLE_TS_OLD + 120_000),
-                sampleMessage(4, "This one did not go out", isMe = true, status = "failed", timestamp = SAMPLE_TS)
-            ),
-            listState = androidx.compose.foundation.lazy.rememberLazyListState(),
-            deliveryReports = true,
-            sims = listOf(sampleSim()),
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
-            forwardingEnabled = true,
-            unlockedIds = emptySet(),
-            showEntrySkeleton = false,
-            onRetry = {},
-            onRetryWithPicker = { _ -> },
-            onLongPress = {},
-            onLockUnlock = { _, _ -> },
-            onDeleteMessage = {}
-        )
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Chat message list (loading skeleton)", showBackground = true, widthDp = 380, heightDp = 620)
-@Composable
-private fun ChatMessageListSkeletonPreview() {
-    Stage {
-        ChatMessageList(
-            messages = emptyList(),
-            listState = androidx.compose.foundation.lazy.rememberLazyListState(),
-            deliveryReports = true,
-            sims = listOf(sampleSim()),
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
-            forwardingEnabled = true,
-            unlockedIds = emptySet(),
-            showEntrySkeleton = true,
-            onRetry = {},
-            onRetryWithPicker = { _ -> },
-            onLongPress = {},
-            onLockUnlock = { _, _ -> },
-            onDeleteMessage = {}
-        )
     }
 }
 

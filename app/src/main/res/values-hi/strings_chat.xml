@@ -106,7 +106,6 @@
     <string name="chat_next">अगला</string>
     <string name="chat_cancel">रद्द करें</string>
     <string name="chat_delete">हटाएं</string>
-    <string name="chat_details_title">संवाद विवरण</string>
     <string name="message_details_title">संदेश विवरण</string>
     <string name="message_detail_type">प्रकार</string>
     <string name="message_detail_to">इसे</string>

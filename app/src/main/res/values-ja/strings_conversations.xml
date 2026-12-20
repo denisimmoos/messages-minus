@@ -4,7 +4,6 @@
     <string name="conversations_retry_loading">再読み込み</string>
     <string name="conversations_allow_access">アクセスを許可</string>
     <string name="conversations_open_settings">アプリ設定を開く</string>
-    <string name="conversations_press_back_exit">再度戻るを押して終了</string>
 
     <!-- New chat -->
     <string name="new_group_hint">名前または電話番号を入力</string>
