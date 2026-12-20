@@ -167,7 +167,7 @@ class SenderCleanupPolicyTest {
     @Test
     fun bothConversationListsUseTheSameCheck() {
         val root = File(System.getProperty("user.dir")).let { if (File(it, "src").exists()) it else File(it, "app") }
-        for (path in listOf("ConversationsScreen.kt", "legacy/LegacyConversationsScreen.kt")) {
+        for (path in listOf("ConversationsScreen.kt")) {
             val text = File(root, "src/main/java/com/redpantyhose/messages_minus/ui/$path").readText()
             assertTrue(path, text.contains("SenderCleanupPolicy.offeredFor(sheetConvo.members)"))
         }

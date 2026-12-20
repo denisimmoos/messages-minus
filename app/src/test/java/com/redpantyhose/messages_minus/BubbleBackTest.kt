@@ -77,7 +77,6 @@ class BubbleBackTest {
         // chat declined it.
         for (file in listOf(
             "java/com/redpantyhose/messages_minus/ui/ConversationsScreen.kt",
-            "java/com/redpantyhose/messages_minus/ui/legacy/LegacyConversationsScreen.kt"
         )) {
             val screen = src(file)
             assertTrue(
@@ -132,8 +131,8 @@ class BubbleBackTest {
             )
         )
         assertEquals(
-            "both conversation lists (new and legacy) must open through the guarded helper",
-            2,
+            "the conversation list must open through the guarded helper",
+            1,
             Regex("retireFullChatBubble\\(id\\)").findAll(activity).count()
         )
     }
@@ -214,11 +213,6 @@ class BubbleBackTest {
         assertTrue(
             "the setting is not offered in the new settings UI",
             src("java/com/redpantyhose/messages_minus/ui/AdvancedSubScreens.kt")
-                .contains("settings_bubble_back_closes_title")
-        )
-        assertTrue(
-            "the setting is not offered in the legacy settings UI",
-            src("java/com/redpantyhose/messages_minus/ui/legacy/LegacyAdvancedSettingsScreen.kt")
                 .contains("settings_bubble_back_closes_title")
         )
     }

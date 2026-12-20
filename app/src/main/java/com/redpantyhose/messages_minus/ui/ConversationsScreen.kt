@@ -308,7 +308,6 @@ fun ConversationsScreen(
         RowSettings(
             pinnedEnabled = vm.settings.pinnedEnabled,
             draftsEnabled = vm.settings.draftsEnabled,
-            archivingEnabled = vm.settings.archivingEnabled,
             blockingEnabled = vm.settings.blockingEnabled,
             swipeEnabled = leftSwipe || rightSwipe,
             swipeLeftAction = vm.settings.swipeLeftAction,
@@ -430,12 +429,6 @@ fun ConversationsScreen(
         ) { vm.setPinned(convo.id, !wasPinned) }
     }
 
-    fun blockWithUndo(convo: Conversation) {
-        vm.blockNumber(convo.address)
-        showUndo(context.getString(R.string.convo_blocked)) { vm.unblockNumber(convo.address) }
-    }
-
-    val showArchiving = vm.settings.archivingEnabled || archivedMessages.isNotEmpty()
     val unreadAtTop = vm.settings.unreadAtTopEnabled
 
     val resolved = rememberSearchQueryFilters(query, vm.settings.calendarSystem)
@@ -586,7 +579,6 @@ fun ConversationsScreen(
             if (selectionActive) {
                 ConversationSelectionBar(
                     selectedCount = selectedIds.size,
-                    archivingEnabled = rowSettings.archivingEnabled,
                     onClear = { selectedIds = emptySet() },
                     onDelete = { trashSelection() },
                     onArchive = { archiveSelection() },
@@ -637,10 +629,8 @@ fun ConversationsScreen(
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.weight(1f)
                         )
-                        if (showArchiving) {
-                            IconButton(onClick = { showArchived = true }) {
-                                Icon(Icons.Rounded.Archive, stringResource(R.string.conversations_archived))
-                            }
+                        IconButton(onClick = { showArchived = true }) {
+                            Icon(Icons.Rounded.Archive, stringResource(R.string.conversations_archived))
                         }
                         IconButton(onClick = { searching = true }) {
                             Icon(Icons.Outlined.Search, stringResource(R.string.icon_search))
@@ -886,7 +876,7 @@ fun ConversationsScreen(
                                 onArchive = { archiveWithUndo(convo) },
                                 onToggleRead = { markReadWithUndo(convo) },
                                 onTogglePin = { pinWithUndo(convo) },
-                                onBlock = { blockWithUndo(convo) },
+                                onBlock = { spamDialogConvo = convo },
                                 onLongClick = { sheetConvoId = convo.id }
                             )
                         }
@@ -970,10 +960,8 @@ fun ConversationsScreen(
                             MaterialTheme.colorScheme.primary
                         ) { sheetConvoId = -1L; vm.togglePin(sheetConvo.id) }
                     }
-                    if (rowSettings.archivingEnabled) {
-                        SheetActionRow(Icons.Rounded.Archive, stringResource(R.string.sheet_archive), MaterialTheme.colorScheme.primary) {
-                            sheetConvoId = -1L; archiveWithUndo(sheetConvo)
-                        }
+                    SheetActionRow(Icons.Rounded.Archive, stringResource(R.string.sheet_archive), MaterialTheme.colorScheme.primary) {
+                        sheetConvoId = -1L; archiveWithUndo(sheetConvo)
                     }
                     SheetActionRow(
                         Icons.Rounded.SelectAll,
@@ -1354,7 +1342,7 @@ fun SwipeAction.labelRes(unread: Boolean = false): Int = when (this) {
     // summary stays neutral. The swipe background uses a11yLabelRes() instead.
     SwipeAction.MARK_READ_UNREAD -> R.string.swipe_action_mark_read
     SwipeAction.PIN -> R.string.swipe_action_pin
-    SwipeAction.BLOCK -> R.string.swipe_action_block
+    SwipeAction.BLOCK -> R.string.spam_mark
     SwipeAction.OFF -> R.string.swipe_action_off
 }
 
@@ -1367,10 +1355,8 @@ fun SwipeAction.a11yLabelRes(unread: Boolean): Int = when (this) {
 
 internal data class RowSettings(
     val pinnedEnabled: Boolean,
-    /** Legacy rows gate on these; the redesigned list treats them as always on. */
     val draftsEnabled: Boolean = true,
     val reverseSwipe: Boolean = false,
-    val archivingEnabled: Boolean,
     val blockingEnabled: Boolean,
     val swipeEnabled: Boolean,
     val swipeLeftAction: SwipeAction = SwipeAction.ARCHIVE,

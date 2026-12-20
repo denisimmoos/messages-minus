@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">डायग्नोस्टिक्स के साथ खोलें</string>
     <string name="about_open_without">बिना खोलें</string>
     <string name="about_share_subtitle">किसी दोस्त को इस ऐप के बारे में बताएँ।</string>
-    <string name="about_share_text">Messages देखें — एक मुफ़्त ऑफ़लाइन SMS ऐप, बिना विज्ञापन, बिना खाते और बिना ट्रैकिंग के।\n\nडाउनलोड: %1$s\nF-Droid: %2$s</string>
-    <string name="about_share_title">Messages साझा करें</string>
+    <string name="about_share_text">Messages⁻ देखें — एक मुफ़्त ऑफ़लाइन SMS ऐप, बिना विज्ञापन, बिना खाते और बिना ट्रैकिंग के।\n\nडाउनलोड: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_title">Messages⁻ साझा करें</string>
     <string name="about_star_subtitle">ऐप पसंद आया? इसे स्टार दें — इससे दूसरों को इसे ढूँढने में मदद मिलती है।</string>
     <string name="about_star_title">GitHub पर स्टार दें</string>
     <string name="settings_about_title">ऐप के बारे में</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">सभी को पढ़े के रूप में चिह्नित करें?</string>
     <string name="settings_mark_read_confirm_message">सभी संवादों के अपढ़े बैज साफ़ हो जाएंगे। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="settings_theme_title">थीम चुनें</string>
-    <string name="settings_archiving_title">आर्काइव</string>
-    <string name="settings_archiving_subtitle">संवाद संग्रहीत करने की अनुमति दें</string>
     <string name="settings_pinned_title">पिन किए गए संवाद</string>
     <string name="settings_pinned_subtitle">पinned संवादों को शीर्ष पर दिखाएं</string>
     <string name="settings_swipe_actions_title">स्वाइप क्रियाएँ</string>
@@ -95,12 +93,11 @@
     <string name="settings_link_needs_highlight">पहले “लिंक हाइलाइट करें” चालू करें</string>
     <string name="swipe_action_off">कोई नहीं</string>
     <string name="swipe_action_mark_read">पढ़ा/अपठा चिह्नित करें</string>
-    <string name="swipe_action_block">अवरुद्ध करें</string>
     <string name="swipe_left_title">बाएँ स्वाइप करें</string>
     <string name="swipe_right_title">दाएँ स्वाइप करें</string>
     <string name="settings_advanced_subtitle">और विकल्प</string>
     <string name="settings_blocking_title">स्पैमर</string>
-    <string name="settings_blocking_subtitle">संदेश भेजने से संख्याओं को ब्लॉक करें</string>
+    <string name="settings_blocking_subtitle">वे प्रेषक जिन्हें आपने स्पैम चिह्नित किया</string>
     <string name="settings_blocked_numbers_title">स्पैमर</string>
     <string name="settings_blocked_numbers_none">कोई नंबर स्पैम के रूप में चिह्नित नहीं है</string>
     <plurals name="settings_blocked_numbers_count">
@@ -116,13 +113,13 @@
     <string name="settings_spam_blocked_subtitle">ब्लॉक किए गए संवाद यहां रखे जाते हैं</string>
     <string name="settings_retention_title">स्वतः हटाएं</string>
     <string name="settings_choose_retention">कूड़ा, ब्लॉक किए गए संदेश और ब्लॉक किए गए प्रेषक पर लागू:</string>
-    <string name="settings_retention_subtitle">कूड़ा, ब्लॉक किए गए संदेश और ब्लॉक किए गए प्रेषक स्वतः हटा दिए जाते हैं</string>
+    <string name="settings_retention_subtitle">कूड़ा और ब्लॉक किए गए प्रेषकों के संदेश स्वतः हटा दिए जाते हैं</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d दिन</item>
         <item quantity="other">%1$d दिन</item>
     </plurals>
     <string name="settings_retention_trash">हटाए गए संवाद</string>
-    <string name="settings_retention_trash_desc">आपके द्वारा कूड़े में भेजे गए संवाद</string>
+    <string name="settings_retention_trash_desc">आपके द्वारा कूड़े में भेजे गए संवाद और संदेश</string>
     <string name="settings_retention_blocked">ब्लॉक किए गए प्रेषक</string>
     <string name="settings_retention_blocked_desc">आपके द्वारा ब्लॉक किए गए नंबरों से आए संवाद</string>
     <string name="settings_retention_after">कब हटाएं</string>
@@ -194,8 +191,6 @@
     <string name="settings_auto_delete_footer">हटाई गई बातचीत, अवरुद्ध संदेश और अवरुद्ध प्रेषक पहले स्पैम और अवरुद्ध में भेजे जाते हैं, फिर मिटाए जाते हैं। स्वतः-हटाना बंद होने पर कुछ भी नहीं मिटता।</string>
     <string name="settings_accessibility_footer">सुगम्यता मोड्यूल पाठ, स्पर्श क्षेत्र और कंट्रास्ट बड़ा करता है। बदलाव पूरे ऐप पर लागू होते हैं।</string>
     <string name="settings_inbox_footer">अभिलेखन, स्वाइप क्रियाएँ, अवरुद्ध करना और विलंबित भेजना संदेश सूची की बातचीतों पर लागू होते हैं।</string>
-    <string name="settings_new_ui_title">पुनः डिज़ाइन किया गया इंटरफ़ेस</string>
-    <string name="settings_new_ui_subtitle">नई सेटिंग्स और सूची लेआउट का उपयोग करें</string>
     <string name="settings_scheduled_manage_title">निर्धारित संदेश प्रबंधित करें</string>
     <string name="settings_search_hint">सेटिंग खोजें</string>
     <string name="settings_search_none">कोई सेटिंग मेल नहीं खाती</string>

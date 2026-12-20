@@ -34,15 +34,4 @@ class BulkDeleteWiringTest {
                 body.contains("R.string.convo_moved_to_trash_count")
         )
     }
-
-    @Test
-    fun theLegacyListDecidesBeforePromisingAnUndo() {
-        val body = selectionBody(read("legacy/LegacyConversationsScreen.kt"))
-        assertTrue("bulk delete must ask BulkDelete", body.contains("BulkDelete"))
-        assertTrue(
-            "an erased batch must not be called a Trash move",
-            body.contains("R.string.convo_deleted_count") &&
-                body.contains("R.string.convo_moved_to_trash_count")
-        )
-    }
 }

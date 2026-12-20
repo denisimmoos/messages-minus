@@ -66,14 +66,6 @@ class FreshInstallDefaultsTest {
     }
 
     @Test
-    fun theDesignedUiIsTheDefault() {
-        assertTrue(
-            "a user who never touched the switch must land on the redesigned screens",
-            store.contains("prefs.getBoolean(KEY_USE_NEW_UI, true)")
-        )
-    }
-
-    @Test
     fun theFontFallbackStaysSystemSoOnlyTheSeedChangesTheDefault() {
         assertTrue(
             "unseeded reads must keep the old fallback; the seed is what moves a new user",

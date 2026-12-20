@@ -64,13 +64,24 @@ import com.redpantyhose.messages_minus.ui.theme.AppMarkBlue
  * diff but fails the unit test.
  */
 internal object AboutLinks {
-    const val REPO_URL = "https://github.com/an1ndra/Messages"
+    const val REPO_URL = "https://github.com/denisimmoos/messages-minus"
     /** The developer chip opens this, so the credit is also a way to reach them. */
-    const val PROFILE_URL = "https://github.com/an1ndra"
-    /** Where the signed APKs live, for anyone who does not use a store. */
-    const val RELEASE_URL = "https://github.com/an1ndra/Messages/releases/latest"
+    const val PROFILE_URL = "https://github.com/denisimmoos"
     const val FDROID_URL = "https://f-droid.org/packages/com.redpantyhose.messages_minus/"
-    const val DEVELOPER = "an1ndra"
+    const val DEVELOPER = "denisimmoos"
+
+    /** A version with a dash (0.9.0-beta) is a pre-release from development;
+     *  a plain one (1.0.0) is a stable release from main. */
+    fun branchFor(versionName: String): String =
+        if (versionName.substringBefore(" ").contains('-')) "development" else "main"
+
+    /** The repository at the branch this build came from. */
+    fun repoUrl(versionName: String): String = "$REPO_URL/tree/${branchFor(versionName)}"
+
+    /** Where the signed APKs live: the newest stable release, or the release
+     *  list for a pre-release (latest skips pre-releases). */
+    fun releaseUrl(versionName: String): String =
+        if (branchFor(versionName) == "main") "$REPO_URL/releases/latest" else "$REPO_URL/releases"
 
     /**
      * GitHub silently drops an issue form's prefill when the body is longer
@@ -108,7 +119,7 @@ internal object AboutLinks {
      * title is read next to everybody else's English reports.
      */
     fun issueTitle(versionName: String): String =
-        "Messages $versionName on Android ${Build.VERSION.RELEASE}"
+        "Messages⁻ $versionName on Android ${Build.VERSION.RELEASE}"
 
     fun issueUrl(title: String, body: String): String {
         val base = "$issuesUrl?title=${queryValue(title)}"
@@ -192,7 +203,7 @@ private fun openAboutUrl(context: Context, url: String) {
 private fun shareApp(context: Context, chooserTitle: String, text: String) {
     android.util.Log.d(
         "AboutAction",
-        "share len=${text.length} release=${text.contains(AboutLinks.RELEASE_URL)} " +
+        "share len=${text.length} release=${text.contains(AboutLinks.REPO_URL)} " +
             "fdroid=${text.contains(AboutLinks.FDROID_URL)}"
     )
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
@@ -232,7 +243,7 @@ internal fun AboutScreen(
 
     val shareIntro = stringResource(
         R.string.about_share_text,
-        AboutLinks.RELEASE_URL,
+        AboutLinks.releaseUrl(versionName),
         AboutLinks.FDROID_URL
     )
     val chooserTitle = stringResource(R.string.about_share_title)
@@ -278,7 +289,7 @@ internal fun AboutScreen(
                     position = RowPosition.FIRST,
                     title = stringResource(R.string.about_star_title),
                     subtitle = stringResource(R.string.about_star_subtitle),
-                    onClick = { openAboutUrl(context, AboutLinks.REPO_URL) }
+                    onClick = { openAboutUrl(context, AboutLinks.repoUrl(versionName)) }
                 )
                 SettingsRow(
                     position = RowPosition.MIDDLE,

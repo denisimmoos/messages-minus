@@ -88,7 +88,6 @@ class AmoledThemeWiringTest {
     fun bothSettingsScreensOfferAndLabelAmoled() {
         listOf(
             "src/main/java/com/redpantyhose/messages_minus/ui/SettingsScreen.kt",
-            "src/main/java/com/redpantyhose/messages_minus/ui/legacy/LegacySettingsScreen.kt"
         ).forEach { path ->
             val src = read(path)
             assertTrue("$path: picker has no amoled entry",

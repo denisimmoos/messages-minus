@@ -47,7 +47,6 @@
     <string name="convo_marked_unread">به‌عنوان خوانده‌نشده علامت خورد</string>
     <string name="convo_pinned">سنجاق شد</string>
     <string name="convo_unpinned">سنجاق برداشته شد</string>
-    <string name="convo_blocked">شماره مسدود شد</string>
     <string name="search_scope_all">همه</string>
     <string name="search_scope_unread">خوانده‌نشده</string>
     <string name="search_scope_starred">ستاره‌دار</string>

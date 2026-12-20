@@ -49,7 +49,6 @@
     <string name="convo_marked_unread">Oznaczono jako nieprzeczytane</string>
     <string name="convo_pinned">Przypięto</string>
     <string name="convo_unpinned">Odpięto</string>
-    <string name="convo_blocked">Numer zablokowany</string>
     <string name="search_scope_all">Wszystkie</string>
     <string name="search_scope_unread">Nieprzeczytane</string>
     <string name="search_scope_starred">Oznaczone</string>

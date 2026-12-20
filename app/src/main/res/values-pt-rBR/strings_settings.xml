@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">Abrir com diagnósticos</string>
     <string name="about_open_without">Abrir sem</string>
     <string name="about_share_subtitle">Conte para um amigo sobre este app.</string>
-    <string name="about_share_text">Conheça o Messages: um app de SMS gratuito e offline, sem anúncios, sem conta e sem rastreamento.\n\nBaixar: %1$s\nF-Droid: %2$s</string>
-    <string name="about_share_title">Compartilhar o Messages</string>
+    <string name="about_share_text">Conheça o Messages⁻: um app de SMS gratuito e offline, sem anúncios, sem conta e sem rastreamento.\n\nBaixar: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_title">Compartilhar o Messages⁻</string>
     <string name="about_star_subtitle">Gostou do app? Dê uma estrela, isso ajuda outras pessoas a encontrá-lo.</string>
     <string name="about_star_title">Dar uma estrela no GitHub</string>
     <string name="settings_about_title">Sobre</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">Marcar todas como lidas?</string>
     <string name="settings_mark_read_confirm_message">Os badges de não lidas serão limpos em todas as conversas. Não é possível desfazer.</string>
     <string name="settings_theme_title">Escolher tema</string>
-    <string name="settings_archiving_title">Arquivamento</string>
-    <string name="settings_archiving_subtitle">Permitir arquivar conversas</string>
     <string name="settings_pinned_title">Conversas fixadas</string>
     <string name="settings_pinned_subtitle">Mostrar conversas fixadas no topo</string>
     <string name="settings_swipe_actions_title">Ações ao deslizar</string>
@@ -95,12 +93,11 @@
     <string name="settings_link_needs_highlight">Ative primeiro “Destacar links”</string>
     <string name="swipe_action_off">Nenhum</string>
     <string name="swipe_action_mark_read">Marcar como lido/não lido</string>
-    <string name="swipe_action_block">Bloquear</string>
     <string name="swipe_left_title">Deslizar para a esquerda</string>
     <string name="swipe_right_title">Deslizar para a direita</string>
     <string name="settings_advanced_subtitle">Mais opções</string>
     <string name="settings_blocking_title">Remetentes de spam</string>
-    <string name="settings_blocking_subtitle">Bloquear números que enviam mensagens</string>
+    <string name="settings_blocking_subtitle">Remetentes que você marcou como spam</string>
     <string name="settings_blocked_numbers_title">Remetentes de spam</string>
     <string name="settings_blocked_numbers_none">Nenhum número marcado como spam</string>
     <plurals name="settings_blocked_numbers_count">
@@ -116,13 +113,13 @@
     <string name="settings_spam_blocked_subtitle">Conversas bloqueadas ficam guardadas aqui</string>
     <string name="settings_retention_title">Exclusão automática</string>
     <string name="settings_choose_retention">Aplica-se à lixeira, às mensagens bloqueadas e aos remetentes bloqueados:</string>
-    <string name="settings_retention_subtitle">A lixeira, as mensagens bloqueadas e os remetentes bloqueados são removidos automaticamente</string>
+    <string name="settings_retention_subtitle">A lixeira e as mensagens de remetentes bloqueados são removidas automaticamente</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d dias</item>
         <item quantity="other">%1$d dias</item>
     </plurals>
     <string name="settings_retention_trash">Conversas excluídas</string>
-    <string name="settings_retention_trash_desc">Conversas que você moveu para a Lixeira</string>
+    <string name="settings_retention_trash_desc">Conversas e mensagens que você moveu para a Lixeira</string>
     <string name="settings_retention_blocked">Remetentes bloqueados</string>
     <string name="settings_retention_blocked_desc">Conversas de números que você bloqueou</string>
     <string name="settings_retention_after">Excluir após</string>
@@ -194,8 +191,6 @@
     <string name="settings_auto_delete_footer">Conversas excluídas, mensagens e remetentes bloqueados vão primeiro para Spam e bloqueados antes de serem apagados. Nada é apagado enquanto a exclusão automática estiver desligada.</string>
     <string name="settings_accessibility_footer">O modo de acessibilidade aumenta o texto, as áreas de toque e o contraste. As mudanças valem para todo o app.</string>
     <string name="settings_inbox_footer">Arquivar, gestos de deslizar, bloqueio e envio atrasado valem para as conversas na lista de mensagens.</string>
-    <string name="settings_new_ui_title">Interface redesenhada</string>
-    <string name="settings_new_ui_subtitle">Usar o novo layout de configurações e listas</string>
     <string name="settings_scheduled_manage_title">Gerenciar mensagens agendadas</string>
     <string name="settings_search_hint">Buscar nas configurações</string>
     <string name="settings_search_none">Nenhuma configuração corresponde</string>

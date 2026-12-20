@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">Open with diagnostics</string>
     <string name="about_open_without">Open without</string>
     <string name="about_share_subtitle">Tell a friend about this app.</string>
-    <string name="about_share_text">Check out Messages — a free, offline SMS app with no ads, no account and no tracking.\n\nDownload: %1$s\nF-Droid: %2$s</string>
-    <string name="about_share_title">Share Messages</string>
+    <string name="about_share_text">Check out Messages⁻ — a free, offline SMS app with no ads, no account and no tracking.\n\nDownload: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_title">Share Messages⁻</string>
     <string name="about_star_subtitle">Like the app? Give it a star, it helps others find it.</string>
     <string name="about_star_title">Star on GitHub</string>
     <string name="settings_about_title">About</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">Mark all as read?</string>
     <string name="settings_mark_read_confirm_message">Unread badges will be cleared on every conversation. This can’t be undone.</string>
     <string name="settings_theme_title">Choose theme</string>
-    <string name="settings_archiving_title">Archiving</string>
-    <string name="settings_archiving_subtitle">Allow archiving conversations</string>
     <string name="settings_pinned_title">Pinned conversations</string>
     <string name="settings_pinned_subtitle">Show pinned conversations at top</string>
     <string name="settings_swipe_actions_title">Swipe actions</string>
@@ -95,12 +93,11 @@
     <string name="settings_link_needs_highlight">Turn on “Highlight links” first</string>
     <string name="swipe_action_off">None</string>
     <string name="swipe_action_mark_read">Mark read/unread</string>
-    <string name="swipe_action_block">Block</string>
     <string name="swipe_left_title">Swipe left</string>
     <string name="swipe_right_title">Swipe right</string>
     <string name="settings_advanced_subtitle">More options</string>
     <string name="settings_blocking_title">Spammers</string>
-    <string name="settings_blocking_subtitle">Block numbers from messaging you</string>
+    <string name="settings_blocking_subtitle">Senders you marked as spam</string>
     <string name="settings_blocked_numbers_title">Spammers</string>
     <string name="settings_blocked_numbers_none">No numbers marked as spam</string>
     <plurals name="settings_blocked_numbers_count">
@@ -117,13 +114,13 @@
     <string name="settings_retention_title">Auto-delete</string>
 
     <string name="settings_choose_retention">Applies to Trash, blocked messages and blocked senders:</string>
-    <string name="settings_retention_subtitle">Trash, blocked messages and blocked senders are deleted automatically</string>
+    <string name="settings_retention_subtitle">Trash and messages from blocked senders are deleted automatically</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
     </plurals>
     <string name="settings_retention_trash">Deleted chats</string>
-    <string name="settings_retention_trash_desc">Chats you moved to Trash</string>
+    <string name="settings_retention_trash_desc">Chats and messages you moved to Trash</string>
     <string name="settings_retention_blocked">Blocked senders</string>
     <string name="settings_retention_blocked_desc">Chats from numbers you blocked</string>
     <string name="settings_retention_after">Delete after</string>
@@ -195,8 +192,6 @@
     <string name="settings_auto_delete_footer">Deleted conversations, blocked messages and blocked senders are moved to Spam &amp; blocked before they are erased. Nothing is erased while Auto-delete is off.</string>
     <string name="settings_accessibility_footer">Accessibility mode enlarges text, tap targets and contrast. Changes apply across the whole app.</string>
     <string name="settings_inbox_footer">Archiving, swipe actions, blocking and delayed sending apply to conversations in the Messages list.</string>
-    <string name="settings_new_ui_title">Redesigned interface</string>
-    <string name="settings_new_ui_subtitle">Use the new settings and list layout</string>
     <string name="settings_scheduled_manage_title">Manage scheduled messages</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_none">No settings match</string>

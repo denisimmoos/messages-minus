@@ -2481,10 +2481,6 @@ class Repository(private val context: Context) {
         out
     }
 
-    /** A plain block, as the chat menu and swipe action make it: new
-     *  messages are kept in the Blocked folder. */
-    fun blockNumber(number: String) = markAsSpam(number, SpamMode.KEEP)
-
     /**
      * Marks [number] as spam. [mode] decides what happens to its next
      * messages; [trashChat] also moves its existing conversations to Trash.

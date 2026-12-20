@@ -4,7 +4,6 @@
     <string name="chat_archive">Archivieren</string>
     <string name="chat_unblock">Entsperren</string>
     <string name="chat_moved_to_spam">In Spam verschoben und blockiert</string>
-    <string name="chat_block_number">Nummer blockieren</string>
     <string name="chat_unblock_number">Nummer entsperren</string>
     <string name="chat_forward">Weiterleiten</string>
     <string name="chat_forward_to">Weiterleiten an</string>

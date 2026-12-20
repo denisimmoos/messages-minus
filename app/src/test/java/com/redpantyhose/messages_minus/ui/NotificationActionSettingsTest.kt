@@ -70,7 +70,6 @@ class NotificationActionSettingsTest {
         listOf(
             "java/com/redpantyhose/messages_minus/ui/AdvancedSubScreens.kt",
             "java/com/redpantyhose/messages_minus/ui/SettingsScreen.kt",
-            "java/com/redpantyhose/messages_minus/ui/legacy/LegacySettingsScreen.kt",
         ).forEach { file ->
             val src = read(file)
             assertTrue("$file still offers a tone picker",
@@ -83,13 +82,12 @@ class NotificationActionSettingsTest {
     @Test
     fun bothUisExposeTheThreeToggles() {
         val newUi = read("java/com/redpantyhose/messages_minus/ui/AdvancedSubScreens.kt")
-        val legacyUi = read("java/com/redpantyhose/messages_minus/ui/legacy/LegacyAdvancedSettingsScreen.kt")
         val titles = listOf(
             "settings_notif_action_reply_title",
             "settings_notif_action_mark_read_title",
             "settings_notif_action_delete_title"
         )
-        listOf("new UI" to newUi, "legacy UI" to legacyUi).forEach { (label, src) ->
+        listOf("new UI" to newUi).forEach { (label, src) ->
             titles.forEach { key ->
                 assertTrue("$label: missing $key", src.contains("R.string.$key"))
             }

@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">附診斷資訊開啟</string>
     <string name="about_open_without">不附診斷開啟</string>
     <string name="about_share_subtitle">把這個應用程式推薦給朋友。</string>
-    <string name="about_share_text">來看看 Messages —— 免費離線簡訊應用程式，無廣告、無帳號、無追蹤。\n\n下載：%1$s\nF-Droid：%2$s</string>
-    <string name="about_share_title">分享 Messages</string>
+    <string name="about_share_text">來看看 Messages⁻ —— 免費離線簡訊應用程式，無廣告、無帳號、無追蹤。\n\n下載：%1$s\nF-Droid：%2$s</string>
+    <string name="about_share_title">分享 Messages⁻</string>
     <string name="about_star_subtitle">喜歡這個應用程式？給它一個星號，幫助其他人找到它。</string>
     <string name="about_star_title">在 GitHub 上加星號</string>
     <string name="settings_about_title">關於</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">全部標記為已讀？</string>
     <string name="settings_mark_read_confirm_message">所有對話的未讀徽章都將被清除。此操作無法復原。</string>
     <string name="settings_theme_title">選擇主題</string>
-    <string name="settings_archiving_title">封存</string>
-    <string name="settings_archiving_subtitle">允許封存對話</string>
     <string name="settings_pinned_title">置頂對話</string>
     <string name="settings_pinned_subtitle">在上方顯示置頂的對話</string>
     <string name="settings_swipe_actions_title">滑動手勢</string>
@@ -95,12 +93,11 @@
     <string name="settings_link_needs_highlight">請先開啟「突顯連結」</string>
     <string name="swipe_action_off">無</string>
     <string name="swipe_action_mark_read">標記為已讀/未讀</string>
-    <string name="swipe_action_block">封鎖</string>
     <string name="swipe_left_title">向左滑動</string>
     <string name="swipe_right_title">向右滑動</string>
     <string name="settings_advanced_subtitle">更多選項</string>
     <string name="settings_blocking_title">垃圾訊息傳送者</string>
-    <string name="settings_blocking_subtitle">封鎖對方無法向您傳送訊息</string>
+    <string name="settings_blocking_subtitle">你標記為垃圾訊息的寄件者</string>
     <string name="settings_blocked_numbers_title">垃圾訊息傳送者</string>
     <string name="settings_blocked_numbers_none">沒有標示為垃圾訊息的號碼</string>
     <plurals name="settings_blocked_numbers_count">
@@ -116,13 +113,13 @@
     <string name="settings_spam_blocked_subtitle">已封鎖的對話會保存在這裡</string>
     <string name="settings_retention_title">自動刪除</string>
     <string name="settings_choose_retention">適用於垃圾桶、被封鎖的訊息與被封鎖的寄件者：</string>
-    <string name="settings_retention_subtitle">垃圾桶、被封鎖的訊息與被封鎖的寄件者會自動清除</string>
+    <string name="settings_retention_subtitle">垃圾桶和被封鎖寄件者的訊息會自動清除</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d 天</item>
         <item quantity="other">%1$d 天</item>
     </plurals>
     <string name="settings_retention_trash">已刪除的對話</string>
-    <string name="settings_retention_trash_desc">你移到垃圾桶的對話</string>
+    <string name="settings_retention_trash_desc">你移到垃圾桶的對話和訊息</string>
     <string name="settings_retention_blocked">被封鎖的寄件者</string>
     <string name="settings_retention_blocked_desc">來自你已封鎖號碼的對話</string>
     <string name="settings_retention_after">刪除時間</string>
@@ -194,8 +191,6 @@
     <string name="settings_auto_delete_footer">已刪除的對話、被封鎖的訊息和被封鎖的傳送者會先移至「垃圾郵件和已封鎖」，然後才徹底清除。關閉自動刪除時不會清除任何內容。</string>
     <string name="settings_accessibility_footer">無障礙模式會放大文字、點按區域和對比度。更改會套用至整個應用程式。</string>
     <string name="settings_inbox_footer">封存、滑動操作、封鎖和延遲傳送適用於訊息清單中的對話。</string>
-    <string name="settings_new_ui_title">重新設計的介面</string>
-    <string name="settings_new_ui_subtitle">使用新的設定與清單版面</string>
     <string name="settings_scheduled_manage_title">管理排定訊息</string>
     <string name="settings_search_hint">搜尋設定</string>
     <string name="settings_search_none">沒有相符的設定</string>

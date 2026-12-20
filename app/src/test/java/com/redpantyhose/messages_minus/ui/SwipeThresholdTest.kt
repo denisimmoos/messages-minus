@@ -21,7 +21,6 @@ class SwipeThresholdTest {
     fun bothConversationScreensGateOnTheSharedFraction() {
         listOf(
             "java/com/redpantyhose/messages_minus/ui/ConversationsScreen.kt",
-            "java/com/redpantyhose/messages_minus/ui/legacy/LegacyConversationsScreen.kt"
         ).forEach { relativePath ->
             val source = File(mainDir(), relativePath).readText()
             assertTrue(

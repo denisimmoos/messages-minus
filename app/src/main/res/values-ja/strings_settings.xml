@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">診断情報付きで開く</string>
     <string name="about_open_without">付けずに開く</string>
     <string name="about_share_subtitle">このアプリを友だちに教える。</string>
-    <string name="about_share_text">Messages をチェック — 広告なし、アカウント不要、追跡なしの無料オフラインSMSアプリ。\n\nダウンロード: %1$s\nF-Droid: %2$s</string>
-    <string name="about_share_title">Messagesを共有</string>
+    <string name="about_share_text">Messages⁻ をチェック — 広告なし、アカウント不要、追跡なしの無料オフラインSMSアプリ。\n\nダウンロード: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_title">Messages⁻を共有</string>
     <string name="about_star_subtitle">気に入ったらスターをお願いします。他の人が見つけやすくなります。</string>
     <string name="about_star_title">GitHubでスターを付ける</string>
     <string name="settings_about_title">アプリについて</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">すべて既読にしますか？</string>
     <string name="settings_mark_read_confirm_message">すべての会話の未読バッジが消去されます。この操作は取り消せません。</string>
     <string name="settings_theme_title">テーマを選択</string>
-    <string name="settings_archiving_title">アーカイブ</string>
-    <string name="settings_archiving_subtitle">会話のアーカイブを許可</string>
     <string name="settings_pinned_title">ピン留めされた会話</string>
     <string name="settings_pinned_subtitle">上部にピン留めされた会話を表示</string>
     <string name="settings_swipe_actions_title">スワイプアクション</string>
@@ -95,12 +93,11 @@
     <string name="settings_link_needs_highlight">先に「リンクを強調」をオンにしてください</string>
     <string name="swipe_action_off">なし</string>
     <string name="swipe_action_mark_read">既読/未読にする</string>
-    <string name="swipe_action_block">ブロック</string>
     <string name="swipe_left_title">左にスワイプ</string>
     <string name="swipe_right_title">右にスワイプ</string>
     <string name="settings_advanced_subtitle">その他のオプション</string>
     <string name="settings_blocking_title">迷惑送信者</string>
-    <string name="settings_blocking_subtitle">メッセージ送信をブロックした番号をブロック</string>
+    <string name="settings_blocking_subtitle">迷惑メッセージとして報告した送信者</string>
     <string name="settings_blocked_numbers_title">迷惑送信者</string>
     <string name="settings_blocked_numbers_none">迷惑メッセージとして報告した番号はありません</string>
     <plurals name="settings_blocked_numbers_count">
@@ -116,13 +113,13 @@
     <string name="settings_spam_blocked_subtitle">ブロックされた会話はここに保管されます</string>
     <string name="settings_retention_title">自動削除</string>
     <string name="settings_choose_retention">ゴミ箱、ブロックしたメッセージ、ブロックした送信者に適用されます:</string>
-    <string name="settings_retention_subtitle">ゴミ箱、ブロックしたメッセージ、ブロックした送信者は自動的に削除されます</string>
+    <string name="settings_retention_subtitle">ゴミ箱とブロックした送信者のメッセージは自動的に削除されます</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d 日</item>
         <item quantity="other">%1$d 日</item>
     </plurals>
     <string name="settings_retention_trash">削除した会話</string>
-    <string name="settings_retention_trash_desc">ゴミ箱に移動した会話</string>
+    <string name="settings_retention_trash_desc">ゴミ箱に移動した会話とメッセージ</string>
     <string name="settings_retention_blocked">ブロックした送信者</string>
     <string name="settings_retention_blocked_desc">ブロックした番号からの会話</string>
     <string name="settings_retention_after">削除までの期間</string>
@@ -194,8 +191,6 @@
     <string name="settings_auto_delete_footer">削除した会話、ブロックしたメッセージと送信者は、完全に消去される前に「スパムとブロック」へ移動されます。自動削除がオフの間は何も消去されません。</string>
     <string name="settings_accessibility_footer">アクセシビリティモードは文字、タッチ領域、コントラストを大きくします。変更はアプリ全体に適用されます。</string>
     <string name="settings_inbox_footer">アーカイブ、スワイプ操作、ブロック、遅延送信は、メッセージ一覧の会話に適用されます。</string>
-    <string name="settings_new_ui_title">再設計されたインターフェース</string>
-    <string name="settings_new_ui_subtitle">新しい設定・一覧レイアウトを使用</string>
     <string name="settings_scheduled_manage_title">予約済みメッセージを管理</string>
     <string name="settings_search_hint">設定を検索</string>
     <string name="settings_search_none">一致する設定がありません</string>

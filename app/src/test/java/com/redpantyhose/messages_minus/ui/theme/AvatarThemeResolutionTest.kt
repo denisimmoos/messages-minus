@@ -109,7 +109,6 @@ class AvatarThemeResolutionTest {
     fun theSwitchIsGoneFromBothUisAndFromSearch() {
         listOf(
             "src/main/java/com/redpantyhose/messages_minus/ui/SettingsScreen.kt",
-            "src/main/java/com/redpantyhose/messages_minus/ui/legacy/LegacySettingsScreen.kt",
             "src/main/java/com/redpantyhose/messages_minus/ui/SettingsSearch.kt"
         ).forEach { path ->
             assertFalse(

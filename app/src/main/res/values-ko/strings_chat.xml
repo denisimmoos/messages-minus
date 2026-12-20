@@ -4,7 +4,6 @@
     <string name="chat_archive">보관</string>
     <string name="chat_unblock">차단 해제</string>
     <string name="chat_moved_to_spam">스팸으로 옮기고 차단함</string>
-    <string name="chat_block_number">번호 차단</string>
     <string name="chat_unblock_number">번호 차단 해제</string>
     <string name="chat_forward">전송</string>
     <string name="chat_forward_to">전송先</string>

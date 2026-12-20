@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">附诊断信息打开</string>
     <string name="about_open_without">不附诊断打开</string>
     <string name="about_share_subtitle">把这款应用推荐给朋友。</string>
-    <string name="about_share_text">来看看 Messages —— 免费离线短信应用，无广告、无账户、无追踪。\n\n下载：%1$s\nF-Droid：%2$s</string>
-    <string name="about_share_title">分享 Messages</string>
+    <string name="about_share_text">来看看 Messages⁻ —— 免费离线短信应用，无广告、无账户、无追踪。\n\n下载：%1$s\nF-Droid：%2$s</string>
+    <string name="about_share_title">分享 Messages⁻</string>
     <string name="about_star_subtitle">喜欢这个应用？给它加个星标，帮助更多人找到它。</string>
     <string name="about_star_title">在 GitHub 上加星标</string>
     <string name="settings_about_title">关于</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">全部标记为已读？</string>
     <string name="settings_mark_read_confirm_message">所有对话的未读徽章都将被清除。此操作无法撤销。</string>
     <string name="settings_theme_title">选择主题</string>
-    <string name="settings_archiving_title">归档</string>
-    <string name="settings_archiving_subtitle">允许归档对话</string>
     <string name="settings_pinned_title">置顶对话</string>
     <string name="settings_pinned_subtitle">在上方显示置顶的对话</string>
     <string name="settings_swipe_actions_title">滑动操作</string>
@@ -95,12 +93,11 @@
     <string name="settings_link_needs_highlight">请先开启“突出显示链接”</string>
     <string name="swipe_action_off">无</string>
     <string name="swipe_action_mark_read">标记为已读/未读</string>
-    <string name="swipe_action_block">屏蔽</string>
     <string name="swipe_left_title">向左滑动</string>
     <string name="swipe_right_title">向右滑动</string>
     <string name="settings_advanced_subtitle">更多选项</string>
     <string name="settings_blocking_title">垃圾信息发送者</string>
-    <string name="settings_blocking_subtitle">阻止对方无法向您发送消息</string>
+    <string name="settings_blocking_subtitle">你标记为垃圾信息的发送者</string>
     <string name="settings_blocked_numbers_title">垃圾信息发送者</string>
     <string name="settings_blocked_numbers_none">没有标记为垃圾信息的号码</string>
     <plurals name="settings_blocked_numbers_count">
@@ -116,13 +113,13 @@
     <string name="settings_spam_blocked_subtitle">已阻止的对话保存在这里</string>
     <string name="settings_retention_title">自动删除</string>
     <string name="settings_choose_retention">适用于回收站、被阻止的消息和被阻止的发送者：</string>
-    <string name="settings_retention_subtitle">回收站、被阻止的消息和被阻止的发送者会自动清除</string>
+    <string name="settings_retention_subtitle">回收站和被阻止发送者的消息会自动清除</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d 天</item>
         <item quantity="other">%1$d 天</item>
     </plurals>
     <string name="settings_retention_trash">已删除的对话</string>
-    <string name="settings_retention_trash_desc">你移入回收站的对话</string>
+    <string name="settings_retention_trash_desc">你移入回收站的对话和消息</string>
     <string name="settings_retention_blocked">被阻止的发送者</string>
     <string name="settings_retention_blocked_desc">来自你已阻止的号码的对话</string>
     <string name="settings_retention_after">删除时间</string>
@@ -194,8 +191,6 @@
     <string name="settings_auto_delete_footer">已删除的对话、被屏蔽的消息和被屏蔽的发送者会先移至“垃圾邮件和已屏蔽”，然后才彻底清除。关闭自动删除时不会清除任何内容。</string>
     <string name="settings_accessibility_footer">无障碍模式会放大文字、点按区域和对比度。更改会应用到整个应用。</string>
     <string name="settings_inbox_footer">归档、滑动操作、屏蔽和延迟发送适用于信息列表中的对话。</string>
-    <string name="settings_new_ui_title">重新设计的界面</string>
-    <string name="settings_new_ui_subtitle">使用新的设置和列表布局</string>
     <string name="settings_scheduled_manage_title">管理定时消息</string>
     <string name="settings_search_hint">搜索设置</string>
     <string name="settings_search_none">没有匹配��设置</string>

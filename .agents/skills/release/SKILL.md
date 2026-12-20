@@ -1,7 +1,7 @@
 ---
 name: release
 description: >
-  Build an APK for the user's phone or publish a release of Messages Minus:
+  Build an APK for the user's phone or publish a release of Messages⁻:
   the sideload build and its fixed key, version numbers, release notes,
   release.yml, and the known traps.
 ---
@@ -12,9 +12,9 @@ Ask the user which one. Never release without an explicit ok.
 
 ## Phone build (sideload)
 
-- `./gradlew assembleSideload -PsideloadKeystore=<path>` → `app/build/outputs/apk/sideload/app-sideload.apk` (about 8 MB: R8 and resource shrinking like release, not debuggable).
+- `./gradlew assembleSideload -PsideloadKeystore=<path>` → `app/build/outputs/apk/sideload/app-sideload.apk` (about 4.6 MB: R8, resource shrinking, `localeFilters` for the 14 locales and compressed dex; not debuggable).
 - The fixed key is in the project's shared files: `messages-signing/sideload.keystore` (store and key password `sideload`, alias `sideload`). Copy it outside `/tmp` before building. Never commit it. Without the property the build falls back to the machine's debug key, and the phone then refuses to update ("App not installed").
-- The app ID is `com.redpantyhose.messages_minus` and the name "Messages Minus", so it installs next to the original Messages app. It does not share data with it.
+- The app ID is `com.redpantyhose.messages_minus` and the name "Messages⁻", so it installs next to the original Messages app. It does not share data with it.
 - The user has no cable. A test build between releases is handed over as a file, not as a tag:
   - In a Claude project thread: copy it to the shared files folder (`messages-cleanup/messages-minus-sideload.apk`) and attach it, with its test plan (`.agents/skills/test-plans`).
   - Locally: give the user the path.
@@ -42,3 +42,6 @@ Even minor = stable on `main` (1.2.0, 1.2.1), no dash. Odd minor = pre-release o
 - A test that passes alone can fail in the full run: source-parsing tests read `src/main` as text and break on renames (see `AGENTS.md`).
 - `lintDebug` has many old errors from upstream; CI does not run it. Don't add new ones.
 - Never reuse or move a tag. A failed release gets a new version.
+- Play Protect blocks a sideloaded SMS app on install ("harmful app blocked"). That is not a signing problem: **More details > Install anyway**. Say so in the test plan.
+- From a Claude cloud session the GitHub proxy can push and read Actions runs, but can't change repository settings (default branch, rename) or read or set secrets. Ask the user to do those, with the exact name (`SIDELOAD_KEYSTORE_BASE64`) and the file to paste (`messages-signing/` in the shared files).
+- The first release after adding the secret needs a manual **Run workflow** of Tests; release.yml then runs after it.

@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">Ouvrir avec les diagnostics</string>
     <string name="about_open_without">Ouvrir sans</string>
     <string name="about_share_subtitle">Parlez de cette application à un ami.</string>
-    <string name="about_share_text">Découvrez Messages — une application SMS hors ligne gratuite, sans publicité, sans compte et sans suivi.\n\nTélécharger : %1$s\nF-Droid : %2$s</string>
-    <string name="about_share_title">Partager Messages</string>
+    <string name="about_share_text">Découvrez Messages⁻ — une application SMS hors ligne gratuite, sans publicité, sans compte et sans suivi.\n\nTélécharger : %1$s\nF-Droid : %2$s</string>
+    <string name="about_share_title">Partager Messages⁻</string>
     <string name="about_star_subtitle">Vous aimez cette application ? Donnez-lui une étoile, elle aide les autres à la trouver.</string>
     <string name="about_star_title">Mettre une étoile sur GitHub</string>
     <string name="settings_about_title">À propos</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">Tout marquer comme lu ?</string>
     <string name="settings_mark_read_confirm_message">Les badges non lus seront effacés pour chaque conversation. Cette action est irréversible.</string>
     <string name="settings_theme_title">Thème</string>
-    <string name="settings_archiving_title">Archivage</string>
-    <string name="settings_archiving_subtitle">Autoriser l\'archivage des conversations</string>
     <string name="settings_pinned_title">Conversations épinglées</string>
     <string name="settings_pinned_subtitle">Afficher les conversations épinglées en haut</string>
     <string name="settings_swipe_actions_title">Gestes de balayage</string>
@@ -95,12 +93,11 @@
     <string name="settings_link_needs_highlight">Activez d\'abord l’option \"Surligner les liens\"</string>
     <string name="swipe_action_off">Aucun</string>
     <string name="swipe_action_mark_read">Marquer comme lu/non lu</string>
-    <string name="swipe_action_block">Bloquer</string>
     <string name="swipe_left_title">Balayer vers la gauche</string>
     <string name="swipe_right_title">Balayer vers la droite</string>
     <string name="settings_advanced_subtitle">Suppression permanente, direction du balayage, comportement des liens</string>
     <string name="settings_blocking_title">Spammeurs</string>
-    <string name="settings_blocking_subtitle">Bloquer les numéros qui vous envoient des messages</string>
+    <string name="settings_blocking_subtitle">Expéditeurs que vous avez signalés comme spam</string>
     <string name="settings_blocked_numbers_title">Spammeurs</string>
     <string name="settings_blocked_numbers_none">Aucun numéro signalé comme spam</string>
     <plurals name="settings_blocked_numbers_count">
@@ -116,13 +113,13 @@
     <string name="settings_spam_blocked_subtitle">Les conversations bloquées sont conservées ici</string>
     <string name="settings_retention_title">Suppression automatique</string>
     <string name="settings_choose_retention">S\'applique à la corbeille, aux messages bloqués et aux expéditeurs bloqués :</string>
-    <string name="settings_retention_subtitle">La corbeille, les messages bloqués et les expéditeurs bloqués sont supprimés automatiquement</string>
+    <string name="settings_retention_subtitle">La corbeille et les messages des expéditeurs bloqués sont supprimés automatiquement</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d jour</item>
         <item quantity="other">%1$d jours</item>
     </plurals>
     <string name="settings_retention_trash">Conversations supprimées</string>
-    <string name="settings_retention_trash_desc">Conversations que vous avez déplacées dans la corbeille</string>
+    <string name="settings_retention_trash_desc">Conversations et messages que vous avez déplacés dans la corbeille</string>
     <string name="settings_retention_blocked">Expéditeurs bloqués</string>
     <string name="settings_retention_blocked_desc">Conversations de numéros que vous avez bloqués</string>
     <string name="settings_retention_after">Supprimer après</string>
@@ -194,8 +191,6 @@
     <string name="settings_auto_delete_footer">Les conversations supprimées, les messages bloqués et les expéditeurs bloqués sont déplacés vers le dossier \"Spam et bloqués\" avant d\'être effacés. Rien n\'est effacé lorsque la fonction \"Suppression automatique\" est désactivée.</string>
     <string name="settings_accessibility_footer">Le mode d\'accessibilité agrandit le texte, les zones interactives et renforce le contraste. Ces modifications s\'appliquent à l\'ensemble de l\'application.</string>
     <string name="settings_inbox_footer">Les fonctions d\'archivage, d\'actions par glissement, de blocage et d\'envoi différé s\'appliquent aux conversations dans la liste des messages.</string>
-    <string name="settings_new_ui_title">Interface repensée</string>
-    <string name="settings_new_ui_subtitle">Utiliser les nouveaux paramètres et la nouvelle mise en page de la liste</string>
     <string name="settings_scheduled_manage_title">Gérer les messages planifiés</string>
     <string name="settings_search_hint">Paramètres de recherche</string>
     <string name="settings_search_none">Aucun paramètre ne correspond</string>

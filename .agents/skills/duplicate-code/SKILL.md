@@ -1,9 +1,9 @@
 ---
 name: duplicate-code
 description: >
-  Find copied code in Messages Minus and remove it without changing
+  Find copied code in Messages⁻ and remove it without changing
   behaviour, and avoid new copies: the duplicate scripts, what may stay
-  copied, the legacy UI, and the traps of scripted edits. Use for a cleanup
+  copied, removing a whole UI, and the traps of scripted edits. Use for a cleanup
   or "duplicate code" request, before adding code that looks like code
   elsewhere, and in reviews.
 ---
@@ -19,12 +19,17 @@ From the repo root:
 - `python3 .agents/skills/duplicate-code/scripts/dups.py`: every file pair with 10+ equal lines.
 - `python3 .agents/skills/duplicate-code/scripts/dupranges.py <a.kt> <b.kt>`: each block of one pair with its line ranges (paths relative to `app/src/main/java/com/redpantyhose/messages_minus/`).
 
-## The legacy UI
+## Removing a whole surface (how `ui/legacy` went)
 
-Most copies are between the redesigned screens and `ui/legacy/` (Settings, Conversations, Advanced settings, Accessibility). The app keeps both: "New UI" is a setting. So:
+The old UI and its "New UI" switch were removed in 0.9.0-beta. What that took, for the next removal:
 
-- A change to one screen is made in its legacy twin too (the long-press sheet, the settings rows). Grep both before committing.
-- Shared logic moves into a helper both call (`SheetActionRow`, `SenderCleanupDialog`, `MarkAsSpamDialog` are shared this way). Layout may stay copied.
+- Collapse every `if (switch) New(...) else Old(...)` call site first, then `git rm` the package and its previews.
+- Retire the setting: delete the property, put its key into `SettingsStore.RETIRED_KEYS`, delete its strings in all 14 locales.
+- Tests that counted both copies ("expected 2") now expect 1. Tests that only covered the old copy go.
+- A preview of the removed code may have been the only one calling a shared composable (`ScheduledRow`, `ChatSchedulePicker`): `PreviewCoverageTest` then fails. Add a real preview, don't drop the check.
+- Grep the comments too: "shared by the redesigned and the legacy list" goes stale.
+
+Shared logic lives in one helper (`SheetActionRow`, `SenderCleanupDialog`, `MarkAsSpamDialog`).
 
 ## Avoid new copies
 
@@ -48,3 +53,4 @@ Before writing a second dialog, row or screen of the same kind, search for the f
 - Assert one match per file, and write nothing if any match fails. Check `git diff --stat` for sizes you did not expect.
 - `open(p, 'w').write(open(p).read() ...)` empties the file before reading it: read first, then write.
 - An interrupted command may have done half of its edits: check the files before running it again.
+- A regex that deletes "the test about X" from many files over-deletes: brace matching by regex breaks Kotlin. Restore with `git checkout HEAD -- <file>` and edit by hand.

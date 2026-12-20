@@ -38,41 +38,8 @@ class EmojiButtonPlacementTest {
     }
 
     @Test
-    fun theLegacyInboxCardOwnsTheEmojiSwitch() {
-        val settings = source("ui/legacy/LegacySettingsScreen.kt")
-        assertTrue(
-            "legacy inbox card must draw the emoji switch",
-            settings.contains("R.string.settings_advanced_emoji_button")
-        )
-        assertTrue(
-            "the legacy switch must write the emoji setting",
-            settings.contains("vm.settings.emojiButtonEnabled = it")
-        )
-
-        val advanced = source("ui/legacy/LegacyAdvancedSettingsScreen.kt")
-        assertFalse(
-            "legacy Advanced settings must no longer draw the emoji switch",
-            advanced.contains("R.string.settings_advanced_emoji_button")
-        )
-    }
-
-    @Test
     fun settingsSearchSendsEmojiResultsToTheInbox() {
         val search = source("ui/SettingsSearch.kt")
-        val legacyCard = search.substringAfter("card(Route.SETTINGS, 2,")
-            .substringBefore("card(Route.SETTINGS, 3,")
-        assertTrue(
-            "legacy search must place emoji in the inbox card",
-            legacyCard.contains("R.string.settings_advanced_emoji_button")
-        )
-
-        val legacyAdvanced = search.substringAfter("card(Route.ADVANCED, 11,")
-            .substringBefore("card(Route.ADVANCED, 12,")
-        assertFalse(
-            "legacy search must not place emoji in Advanced",
-            legacyAdvanced.contains("R.string.settings_advanced_emoji_button")
-        )
-
         val newInbox = search.substringAfter("screen(Route.INBOX, R.string.settings_inbox_title,")
             .substringBefore("screen(Route.INBOX_RULES,")
         assertTrue(

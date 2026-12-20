@@ -55,7 +55,6 @@ class SettingsStore(context: Context) {
         const val KEY_DELIVERY_REPORTS = "delivery_reports_enabled"
         const val KEY_SIM_SUBSCRIPTION_ID = "sim_subscription_id"
         const val KEY_PINNED_ENABLED = "pinned_enabled"
-        const val KEY_ARCHIVING_ENABLED = "archiving_enabled"
         const val KEY_ARCHIVE_INBOUND_CHOICE_ASKED = "archive_inbound_choice_asked"
         const val KEY_KEEP_ARCHIVED_ON_INBOUND = "keep_archived_on_inbound"
         const val KEY_SWIPE_ACTIONS_ENABLED = "swipe_actions_enabled"
@@ -103,7 +102,6 @@ class SettingsStore(context: Context) {
         const val KEY_PERMANENT_DELETE = "permanent_delete_enabled"
         const val KEY_PERMANENT_DELETE_WARN = "permanent_delete_warn"
         const val KEY_REVERSE_SWIPE = "reverse_swipe_enabled"
-        const val KEY_USE_NEW_UI = "use_new_ui"
         const val KEY_DRAFTS_ENABLED = "drafts_enabled"
         const val KEY_SWIPE_LEFT_ACTION = "swipe_left_action"
         const val KEY_SWIPE_RIGHT_ACTION = "swipe_right_action"
@@ -128,7 +126,7 @@ class SettingsStore(context: Context) {
         /** Preferences of removed features (spam scoring, keyword blocking). */
         val RETIRED_KEYS = setOf(
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
-            "retention_keyword_messages"
+            "retention_keyword_messages", "use_new_ui", "archiving_enabled"
         )
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
@@ -273,10 +271,6 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_PINNED_ENABLED, true)
         set(v) { prefs.edit().putBoolean(KEY_PINNED_ENABLED, v).apply(); _revision.value++ }
 
-    var archivingEnabled: Boolean
-        get() = prefs.getBoolean(KEY_ARCHIVING_ENABLED, true)
-        set(v) { prefs.edit().putBoolean(KEY_ARCHIVING_ENABLED, v).apply(); _revision.value++ }
-
     var blockingEnabled: Boolean
         get() = prefs.getBoolean(KEY_BLOCKING_ENABLED, true)
         set(v) { prefs.edit().putBoolean(KEY_BLOCKING_ENABLED, v).apply(); _revision.value++ }
@@ -316,17 +310,7 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_FORWARDING_ENABLED, true)
         set(v) { prefs.edit().putBoolean(KEY_FORWARDING_ENABLED, v).apply(); _revision.value++ }
 
-    /**
-     * Which settings/chat surface to render. Fresh installs start on the
-     * redesigned screens; the pre-redesign views under `ui/legacy` stay
-     * reachable through this switch. Both read the same store, so data stays in
-     * sync either way.
-     */
-    var useNewUi: Boolean
-        get() = prefs.getBoolean(KEY_USE_NEW_UI, true)
-        set(v) { prefs.edit().putBoolean(KEY_USE_NEW_UI, v).apply(); _revision.value++ }
-
-    /** Legacy chat surfaces still gate on this. */
+    /** Whether unsent text is kept as a draft and shown in the list. */
     var draftsEnabled: Boolean
         get() = prefs.getBoolean(KEY_DRAFTS_ENABLED, true)
         set(v) { prefs.edit().putBoolean(KEY_DRAFTS_ENABLED, v).apply(); _revision.value++ }

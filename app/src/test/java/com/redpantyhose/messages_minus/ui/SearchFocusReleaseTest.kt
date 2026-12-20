@@ -65,9 +65,8 @@ class SearchFocusReleaseTest {
     @Test
     fun bothConversationListsRouteResultTapsThroughTheFocusRelease() {
         val newList = source("ui/ConversationsScreen.kt")
-        val legacyList = source("ui/legacy/LegacyConversationsScreen.kt")
 
-        listOf(newList, legacyList).forEach { list ->
+        listOf(newList).forEach { list ->
             assertTrue("the list must construct the focus release", list.contains("SearchFocusRelease("))
             assertTrue(
                 "a result tap must clear focus before the callback",

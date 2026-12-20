@@ -23,7 +23,6 @@ class ConversationListWiringTest {
 
     private val screens = listOf(
         "java/com/redpantyhose/messages_minus/ui/ConversationsScreen.kt",
-        "java/com/redpantyhose/messages_minus/ui/legacy/LegacyConversationsScreen.kt"
     )
 
     @Test

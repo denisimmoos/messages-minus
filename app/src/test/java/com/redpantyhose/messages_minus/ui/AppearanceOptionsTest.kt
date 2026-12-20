@@ -22,12 +22,11 @@ class AppearanceOptionsTest {
     private fun read(rel: String) = File(app, rel).readText()
 
     @Test
-    fun theRedesignedInterfaceIsTheDefault() {
-        assertTrue(
-            "a fresh install should get the new UI",
-            read("src/main/java/com/redpantyhose/messages_minus/data/SettingsStore.kt")
-                .contains("getBoolean(KEY_USE_NEW_UI, true)")
-        )
+    fun theOldInterfaceSwitchIsRetired() {
+        val store = read("src/main/java/com/redpantyhose/messages_minus/data/SettingsStore.kt")
+        assertTrue("the old switch is wiped from upgraded installs", store.contains("\"use_new_ui\""))
+        assertTrue("nothing reads the old switch any more", !store.contains("KEY_USE_NEW_UI"))
+        assertTrue("the legacy screens are gone", !File(app, "src/main/java/com/redpantyhose/messages_minus/ui/legacy").exists())
     }
 
     @Test

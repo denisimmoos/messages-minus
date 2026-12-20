@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">فتح مع بيانات التشخيص</string>
     <string name="about_open_without">فتح بدونها</string>
     <string name="about_share_subtitle">أخبر صديقًا عن هذا التطبيق.</string>
-    <string name="about_share_text">جرّب Messages — تطبيق SMS مجاني يعمل دون إنترنت، بلا إعلانات ولا حساب ولا تتبّع.\n\nتنزيل: %1$s\nF-Droid: %2$s</string>
-    <string name="about_share_title">مشاركة Messages</string>
+    <string name="about_share_text">جرّب Messages⁻ — تطبيق SMS مجاني يعمل دون إنترنت، بلا إعلانات ولا حساب ولا تتبّع.\n\nتنزيل: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_title">مشاركة Messages⁻</string>
     <string name="about_star_subtitle">هل أعجبك التطبيق؟ أضف له نجمة — فهذا يساعد الآخرين على العثور عليه.</string>
     <string name="about_star_title">أضف نجمة على GitHub</string>
     <string name="settings_about_title">حول</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">وضع علامة على الكل كمقروء؟</string>
     <string name="settings_mark_read_confirm_message">ستتم إزالة علامات غير المقروء من جميع المحادثات. لا يمكن التراجع عن ذلك.</string>
     <string name="settings_theme_title">اختيار المظهر</string>
-    <string name="settings_archiving_title">الأرشفة</string>
-    <string name="settings_archiving_subtitle">السماح بأرشفة المحادثات</string>
     <string name="settings_pinned_title">المحادثات المثبّتة</string>
     <string name="settings_pinned_subtitle">عرض المحادثات المثبّتة في الأعلى</string>
     <string name="settings_swipe_actions_title">إجراءات التمرير</string>
@@ -99,12 +97,11 @@
     <string name="settings_link_needs_highlight">فعّل «إبراز الروابط» أولاً</string>
     <string name="swipe_action_off">لا شيء</string>
     <string name="swipe_action_mark_read">تعليم كمقروء/غير مقروء</string>
-    <string name="swipe_action_block">حظر</string>
     <string name="swipe_left_title">اسحب لليسار</string>
     <string name="swipe_right_title">اسحب لليمين</string>
     <string name="settings_advanced_subtitle">خيارات أخرى</string>
     <string name="settings_blocking_title">المرسلون المزعجون</string>
-    <string name="settings_blocking_subtitle">حظر الأرقام من مراسلتك</string>
+    <string name="settings_blocking_subtitle">المرسلون الذين وضعت عليهم علامة رسائل مزعجة</string>
     <string name="settings_blocked_numbers_title">المرسلون المزعجون</string>
     <string name="settings_blocked_numbers_none">لا توجد أرقام عليها علامة مزعج</string>
     <plurals name="settings_blocked_numbers_count">
@@ -124,7 +121,7 @@
     <string name="settings_spam_blocked_subtitle">تُحفظ المحادثات المحظورة هنا</string>
     <string name="settings_retention_title">حذف تلقائي</string>
     <string name="settings_choose_retention">ينطبق على سلة المحذوفات والرسائل المحظورة والمرسلين المحظورين:</string>
-    <string name="settings_retention_subtitle">يتم حذف سلة المحذوفات والرسائل المحظورة والمرسلين المحظورين تلقائيًا</string>
+    <string name="settings_retention_subtitle">يتم حذف سلة المحذوفات ورسائل المرسلين المحظورين تلقائيًا</string>
     <plurals name="settings_retention_days">
         <item quantity="zero">%1$d يومًا</item>
         <item quantity="one">%1$d يومًا</item>
@@ -134,7 +131,7 @@
         <item quantity="other">%1$d يومًا</item>
     </plurals>
     <string name="settings_retention_trash">المحادثات المحذوفة</string>
-    <string name="settings_retention_trash_desc">المحادثات التي نقلتها إلى سلة المحذوفات</string>
+    <string name="settings_retention_trash_desc">المحادثات والرسائل التي نقلتها إلى سلة المحذوفات</string>
     <string name="settings_retention_blocked">المرسلون المحظورون</string>
     <string name="settings_retention_blocked_desc">المحادثات القادمة من أرقام حظرتها</string>
     <string name="settings_retention_after">الحذف بعد</string>
@@ -214,8 +211,6 @@
     <string name="settings_auto_delete_footer">لا ُحذف المحادثات والرسائل المحظورة والمرسلون المحظورون إلا بعد نقلهم إلى البريد غير المرغوب والمحظور. لا شيء يُحذف إلا إيقاف الحذف التلقائي.</string>
     <string name="settings_accessibility_footer">يكبّر وضع إمكانية الوصول النص ومناطق اللمس والتباين. تسري التغييرات على التطبيق كله.</string>
     <string name="settings_inbox_footer">ينطبق الأرشفة وإجراءات السحب والحظر والإرسال المؤجل على المحادثات في قائمة الرسائل.</string>
-    <string name="settings_new_ui_title">واجهة معاد تصميمها</string>
-    <string name="settings_new_ui_subtitle">استخدام تخطيط الإعدادات والقوائم الجديد</string>
     <string name="settings_scheduled_manage_title">إدارة الرسائل المجدولة</string>
     <string name="settings_search_hint">البحث في الإعدادات</string>
     <string name="settings_search_none">لا توجد إعدادات مطابقة</string>

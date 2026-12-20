@@ -4,7 +4,6 @@
     <string name="chat_archive">بایگانی</string>
     <string name="chat_unblock">رفع مسدودی</string>
     <string name="chat_moved_to_spam">به هرزنامه و مسدود منتقل شد</string>
-    <string name="chat_block_number">مسدود کردن شماره</string>
     <string name="chat_unblock_number">رفع مسدودی شماره</string>
     <string name="chat_forward">بازفرست</string>
     <string name="chat_forward_to">بازفرست به</string>

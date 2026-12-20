@@ -4,7 +4,6 @@
     <string name="chat_archive">Archive</string>
     <string name="chat_unblock">Unblock</string>
     <string name="chat_moved_to_spam">Moved to Spam &amp; blocked</string>
-    <string name="chat_block_number">Block number</string>
     <string name="chat_unblock_number">Unblock number</string>
     <string name="chat_forward">Forward</string>
     <string name="chat_forward_to">Forward to</string>

@@ -4,7 +4,6 @@
     <string name="chat_archive">アーカイブ</string>
     <string name="chat_unblock">ブロック解除</string>
     <string name="chat_moved_to_spam">迷惑メールに移動してブロックしました</string>
-    <string name="chat_block_number">番号をブロック</string>
     <string name="chat_unblock_number">ブロック解除</string>
     <string name="chat_forward">転送</string>
     <string name="chat_forward_to">転送先</string>

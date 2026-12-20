@@ -96,7 +96,6 @@ fun InboxSettingsScreen(
     val context = LocalContext.current
     val revision by vm.settings.revision.collectAsStateWithLifecycle()
 
-    var archiving by remember(revision) { mutableStateOf(vm.settings.archivingEnabled) }
     var pinned by remember(revision) { mutableStateOf(vm.settings.pinnedEnabled) }
     var leftAction by remember(revision) { mutableStateOf(vm.settings.swipeLeftAction) }
     var rightAction by remember(revision) { mutableStateOf(vm.settings.swipeRightAction) }
@@ -176,12 +175,6 @@ fun InboxSettingsScreen(
                         context
                     ),
                     onClick = { calendarDialog = true }
-                )
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_archiving_title),
-                    checked = archiving,
-                    onChecked = { archiving = it; vm.settings.archivingEnabled = it }
                 )
                 SettingsRow(
                     position = RowPosition.MIDDLE,

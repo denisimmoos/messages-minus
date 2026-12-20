@@ -51,7 +51,6 @@ class UndoSnackbarWiringTest {
             "archiveWithUndo",
             "markReadWithUndo",
             "pinWithUndo",
-            "blockWithUndo",
             "trashSelection",
             "archiveSelection"
         ).forEach { funName ->

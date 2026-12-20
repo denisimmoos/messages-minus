@@ -47,7 +47,6 @@
     <string name="convo_marked_unread">未読にしました</string>
     <string name="convo_pinned">ピン留めしました</string>
     <string name="convo_unpinned">ピンを外しました</string>
-    <string name="convo_blocked">番号をブロックしました</string>
     <string name="search_scope_all">すべて</string>
     <string name="search_scope_unread">未読</string>
     <string name="search_scope_starred">スター付き</string>

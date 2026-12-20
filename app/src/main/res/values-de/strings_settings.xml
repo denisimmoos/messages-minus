@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">Mit Diagnose öffnen</string>
     <string name="about_open_without">Ohne öffnen</string>
     <string name="about_share_subtitle">Erzähl einem Freund von dieser App.</string>
-    <string name="about_share_text">Schau dir Messages an — eine freie Offline-SMS-App ohne Werbung, ohne Konto und ohne Tracking.\n\nDownload: %1$s\nF-Droid: %2$s</string>
-    <string name="about_share_title">Messages teilen</string>
+    <string name="about_share_text">Schau dir Messages⁻ an — eine freie Offline-SMS-App ohne Werbung, ohne Konto und ohne Tracking.\n\nDownload: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_title">Messages⁻ teilen</string>
     <string name="about_star_subtitle">Gefällt mir die App? Gib ihr einen Stern, es hilft anderen, sie zu finden.</string>
     <string name="about_star_title">Auf GitHub mit Stern markieren</string>
     <string name="settings_about_title">Über</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">Alle als gelesen markieren?</string>
     <string name="settings_mark_read_confirm_message">Die Ungelesen-Markierungen aller Unterhaltungen werden entfernt. Das lässt sich nicht rückgängig machen.</string>
     <string name="settings_theme_title">Design wählen</string>
-    <string name="settings_archiving_title">Archivierung</string>
-    <string name="settings_archiving_subtitle">Archivieren von Unterhaltungen ermöglichen</string>
     <string name="settings_pinned_title">Angeheftete Unterhaltungen</string>
     <string name="settings_pinned_subtitle">Angeheftete Unterhaltungen oben anzeigen</string>
     <string name="settings_swipe_actions_title">Wischaktionen</string>
@@ -95,12 +93,11 @@
     <string name="settings_link_needs_highlight">Zuerst „Links hervorheben“ aktivieren</string>
     <string name="swipe_action_off">Keine</string>
     <string name="swipe_action_mark_read">Als gelesen markieren</string>
-    <string name="swipe_action_block">Blockieren</string>
     <string name="swipe_left_title">Nach links wischen</string>
     <string name="swipe_right_title">Nach rechts wischen</string>
     <string name="settings_advanced_subtitle">Weitere Optionen</string>
     <string name="settings_blocking_title">Spammer</string>
-    <string name="settings_blocking_subtitle">Nummern blockieren, die Sie anschreiben möchten</string>
+    <string name="settings_blocking_subtitle">Absender, die Sie als Spam markiert haben</string>
     <string name="settings_blocked_numbers_title">Spammer</string>
     <string name="settings_blocked_numbers_none">Keine Nummern als Spam markiert</string>
     <plurals name="settings_blocked_numbers_count">
@@ -116,13 +113,13 @@
     <string name="settings_spam_blocked_subtitle">Blockierte Unterhaltungen werden hier aufbewahrt</string>
     <string name="settings_retention_title">Automatisches Löschen</string>
     <string name="settings_choose_retention">Gilt für Papierkorb, blockierte Nachrichten und blockierte Absender:</string>
-    <string name="settings_retention_subtitle">Papierkorb, blockierte Nachrichten und blockierte Absender werden automatisch gelöscht</string>
+    <string name="settings_retention_subtitle">Papierkorb und Nachrichten blockierter Absender werden automatisch gelöscht</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d Tag</item>
         <item quantity="other">%1$d Tage</item>
     </plurals>
     <string name="settings_retention_trash">Gelöschte Unterhaltungen</string>
-    <string name="settings_retention_trash_desc">Unterhaltungen, die Sie in den Papierkorb verschoben haben</string>
+    <string name="settings_retention_trash_desc">Unterhaltungen und Nachrichten, die Sie in den Papierkorb verschoben haben</string>
     <string name="settings_retention_blocked">Blockierte Absender</string>
     <string name="settings_retention_blocked_desc">Unterhaltungen von Nummern, die Sie blockiert haben</string>
     <string name="settings_retention_after">Löschen nach</string>
@@ -194,8 +191,6 @@
     <string name="settings_auto_delete_footer">Gelöschte Konversationen, blockierte Nachrichten und blockierte Absender werden in „Spam &amp; blockiert“ verschoben, bevor sie endgültig gelöscht werden. Bei ausgeschalteter automatischer Löschung wird nichts gelöscht.</string>
     <string name="settings_accessibility_footer">Der Barrierefreiheitsmodus vergrößert Text, Bedienflächen und Kontrast. Die Änderungen gelten für die gesamte App.</string>
     <string name="settings_inbox_footer">Archivieren, Wischaktionen, Blockieren und verzögertes Senden gelten für Konversationen in der Nachrichtenliste.</string>
-    <string name="settings_new_ui_title">Neugestaltete Oberfläche</string>
-    <string name="settings_new_ui_subtitle">Neues Layout für Einstellungen und Listen verwenden</string>
     <string name="settings_scheduled_manage_title">Geplante Nachrichten verwalten</string>
     <string name="settings_search_hint">Einstellungen durchsuchen</string>
     <string name="settings_search_none">Keine Einstellung passt</string>

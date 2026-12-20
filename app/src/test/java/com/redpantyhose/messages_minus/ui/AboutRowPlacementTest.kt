@@ -24,7 +24,6 @@ class AboutRowPlacementTest {
     private fun source(path: String) = File(main, "java/com/redpantyhose/messages_minus/$path").readText()
 
     private val settings = source("ui/SettingsScreen.kt")
-    private val legacy = source("ui/legacy/LegacySettingsScreen.kt")
     private val mainActivity = source("MainActivity.kt")
     private val search = source("ui/SettingsSearch.kt")
 
@@ -79,10 +78,6 @@ class AboutRowPlacementTest {
             "Settings no longer prints its own footer; the version lives on About",
             settings.contains("SettingsFooter(stringResource(R.string.messages_footer))")
         )
-        assertFalse(
-            "the legacy sheet no longer prints the same line",
-            legacy.contains("stringResource(R.string.messages_footer)")
-        )
     }
 
     @Test
@@ -110,7 +105,7 @@ class AboutRowPlacementTest {
         assertTrue(
             "the template's %1\$s is the release and %2\$s the F-Droid listing",
             Regex(
-                """R\.string\.about_share_text,\s*AboutLinks\.RELEASE_URL,\s*AboutLinks\.FDROID_URL"""
+                """R\.string\.about_share_text,\s*AboutLinks\.releaseUrl\(versionName\),\s*AboutLinks\.FDROID_URL"""
             ).containsMatchIn(screen)
         )
     }
@@ -122,7 +117,7 @@ class AboutRowPlacementTest {
         // remembered offset of 0 while the list settled. Two guards keep it from
         // ever overruling the reader, and both are timing-dependent enough that
         // only the source can pin them.
-        for ((name, src) in listOf("Settings" to settings, "legacy settings" to legacy)) {
+        for ((name, src) in listOf("Settings" to settings)) {
             assertTrue(
                 "$name must skip the restore when nothing was remembered",
                 Regex("""if \(target > 0\) \{""").containsMatchIn(src)
@@ -151,7 +146,7 @@ class AboutRowPlacementTest {
     fun theListKeepsItsBottomMarginWithoutTheFooter() {
         // The footer supplied the space under the last card; removing it left
         // the About row flush against the bottom inset.
-        for ((name, src) in listOf("Settings" to settings, "legacy settings" to legacy)) {
+        for ((name, src) in listOf("Settings" to settings)) {
             assertTrue(
                 "$name must close the list with room under the last row",
                 src.contains("Spacer(Modifier.height(SettingsLayout.BOTTOM_GAP))")
@@ -161,16 +156,6 @@ class AboutRowPlacementTest {
         assertTrue(
             "the About screen ends with the same gap",
             about.contains("Spacer(Modifier.height(SettingsLayout.BOTTOM_GAP))")
-        )
-    }
-
-    @Test
-    fun theLegacySheetRendersTheSameRow() {
-        assertTrue("legacy row", legacy.contains("R.string.settings_about_title"))
-        assertTrue("legacy opens the same route", legacy.contains("onOpenAbout"))
-        assertTrue(
-            "the legacy row is searchable, or the index test fails",
-            search.contains("R.string.settings_about_title")
         )
     }
 

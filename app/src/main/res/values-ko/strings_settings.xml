@@ -12,8 +12,8 @@
     <string name="about_open_with_diagnostics">진단 정보와 함께 열기</string>
     <string name="about_open_without">진단 정보 없이 열기</string>
     <string name="about_share_subtitle">친구에게 이 앱을 알려 주세요.</string>
-    <string name="about_share_text">Messages를 확인해 보세요. 광고도 계정도 추적도 없는 무료 오프라인 SMS 앱입니다.\n\n다운로드: %1$s\nF-Droid: %2$s</string>
-    <string name="about_share_title">Messages 공유</string>
+    <string name="about_share_text">Messages⁻를 확인해 보세요. 광고도 계정도 추적도 없는 무료 오프라인 SMS 앱입니다.\n\n다운로드: %1$s\nF-Droid: %2$s</string>
+    <string name="about_share_title">Messages⁻ 공유</string>
     <string name="about_star_subtitle">앱이 마음에 드시나요? 별표를 눌러 주세요. 다른 사람이 찾는 데 도움이 됩니다.</string>
     <string name="about_star_title">GitHub에서 별표 주기</string>
     <string name="settings_about_title">앱 정보</string>
@@ -62,8 +62,6 @@
     <string name="settings_mark_read_confirm_title">모두 읽음으로 표시할까요?</string>
     <string name="settings_mark_read_confirm_message">모든 대화의 안 읽음 배지가 제거됩니다. 되돌릴 수 없습니다.</string>
     <string name="settings_theme_title">테마 선택</string>
-    <string name="settings_archiving_title">보관</string>
-    <string name="settings_archiving_subtitle">대화 보관 허용</string>
     <string name="settings_pinned_title">고정된 대화</string>
     <string name="settings_pinned_subtitle">상단에 고정된 대화 표시</string>
     <string name="settings_swipe_actions_title">스와이프 작업</string>
@@ -95,12 +93,11 @@
     <string name="settings_link_needs_highlight">먼저 “링크 강조”를 켜세요</string>
     <string name="swipe_action_off">없음</string>
     <string name="swipe_action_mark_read">읽음/안 읽음으로 표시</string>
-    <string name="swipe_action_block">차단</string>
     <string name="swipe_left_title">왼쪽으로 스위프</string>
     <string name="swipe_right_title">오른쪽으로 스위프</string>
     <string name="settings_advanced_subtitle">기타 옵션</string>
     <string name="settings_blocking_title">스패머</string>
-    <string name="settings_blocking_subtitle">메시지를 보내는 번호 차단</string>
+    <string name="settings_blocking_subtitle">스팸으로 표시한 발신자</string>
     <string name="settings_blocked_numbers_title">스패머</string>
     <string name="settings_blocked_numbers_none">스팸으로 표시된 번호가 없습니다</string>
     <plurals name="settings_blocked_numbers_count">
@@ -116,13 +113,13 @@
     <string name="settings_spam_blocked_subtitle">차단된 대화는 여기에 보관됩니다</string>
     <string name="settings_retention_title">자동 삭제</string>
     <string name="settings_choose_retention">휴지통, 차단된 메시지 및 차단된 발신자에 적용됩니다:</string>
-    <string name="settings_retention_subtitle">휴지통, 차단된 메시지 및 차단된 발신자는 자동으로 삭제됩니다</string>
+    <string name="settings_retention_subtitle">휴지통과 차단된 발신자의 메시지는 자동으로 삭제됩니다</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d일</item>
         <item quantity="other">%1$d일</item>
     </plurals>
     <string name="settings_retention_trash">삭제된 대화</string>
-    <string name="settings_retention_trash_desc">휴지통으로 옮긴 대화</string>
+    <string name="settings_retention_trash_desc">휴지통으로 옮긴 대화와 메시지</string>
     <string name="settings_retention_blocked">차단된 발신자</string>
     <string name="settings_retention_blocked_desc">차단한 번호와의 대화</string>
     <string name="settings_retention_after">삭제 시점</string>
@@ -194,8 +191,6 @@
     <string name="settings_auto_delete_footer">삭제한 대화, 차단한 메시지와 차단한 발신자는 완전히 지우기 전에 스팸 및 차단으로 이동됩니다. 자동 삭제가 꺼져 있으면 아무것도 지워지지 않습니다.</string>
     <string name="settings_accessibility_footer">접근성 모드는 글자, 터치 영역, 대비를 크게 합니다. 변경 사항은 앱 전체에 적용됩니다.</string>
     <string name="settings_inbox_footer">보관, 스와이프 동작, 차단, 예약 전송은 메시지 목록의 대화에 적용됩니다.</string>
-    <string name="settings_new_ui_title">재설계된 인터페이스</string>
-    <string name="settings_new_ui_subtitle">새 설정 및 목록 레이아웃 사용</string>
     <string name="settings_scheduled_manage_title">예약 메시지 관리</string>
     <string name="settings_search_hint">설정 검색</string>
     <string name="settings_search_none">일치하는 설정 없음</string>

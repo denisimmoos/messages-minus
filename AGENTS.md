@@ -1,10 +1,12 @@
-# AGENTS.md: Messages Minus
+# AGENTS.md: Messages⁻
 
 Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offline SMS/MMS app for Android.
 **Kotlin + Jetpack Compose + Material 3**, min SDK 29.
 
 - Repo: `denisimmoos/messages-minus`. Default and work branch **`development`** (pre-releases); `main` gets the stable releases; `Develop` mirrors upstream.
-- App id and code package `com.redpantyhose.messages_minus` (sources under `com/redpantyhose/messages_minus/`), label "Messages Minus", so it installs next to the original app.
+- App id and code package `com.redpantyhose.messages_minus` (sources under `com/redpantyhose/messages_minus/`), so it installs next to the original app.
+- The name users see is **Messages⁻**, with a raised minus (U+207B), everywhere: label, About, share texts, README, release titles. `messages-minus` is only the technical name (repo, APK file, app id).
+- About links follow the build: a version with a dash links to `development`, a stable one to `main` (`AboutLinks.branchFor`).
 
 ## Environment
 
@@ -23,7 +25,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 
 - `app/src/main/java/com/redpantyhose/messages_minus/`
   - `data/`: the database (`Db.kt`), `Repository`, settings, import and sync, and pure decision objects.
-  - `ui/`: screens and dialogs. `ui/legacy/` is the older UI and has copies of many screens (`.agents/skills/duplicate-code`).
+  - `ui/`: screens and dialogs. There is one UI: the old `ui/legacy/` screens and the "New UI" switch were removed in 0.9.0-beta.
   - `sms/`: sending, receiving and MMS. `widget/`: the Glance home screen widgets. `diagnostics/`, `crash/`, `voice/`, `share/`.
 - `app/src/debug/.../ui/previews/`: all Compose previews.
 - `app/src/main/res/values*/strings_*.xml`: strings in 14 locales.
@@ -49,6 +51,10 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 - Compose's `Color.red/green/blue` are `Float` 0..1, not packed ARGB: scale and round before formatting.
 - A new `when` key in `MainActivity`'s `AnimatedContent` looks like a route to `NavTransitionDepthTest`: add it to `NON_ROUTE_WHEN_KEYS` if it is not a screen.
 - "Amoled", "SMS", "PIN" and the app name stay untranslated.
+- **Every Block is Mark as spam.** The chat menu, the contact page, the swipe action and the long-press sheet all open `MarkAsSpamDialog`; there is no silent block.
+- **A removed setting's key goes into `SettingsStore.RETIRED_KEYS`**, so upgraded installs drop it (`SpamModeTest` pins the list).
+- **Auto-cleanup is for 1:1 chats only:** `SenderCleanupPolicy.offeredFor(members)` is `members.size <= 1`.
+- Play Protect flags every sideloaded SMS app ("harmful app blocked"). That is expected; **More details > Install anyway** installs it.
 
 ## Skills
 
@@ -66,7 +72,7 @@ Read the skill before doing the work it covers. They live in `.agents/skills/<na
 | `database` | Changing a table, column, migration or the backup. |
 | `translations` | Adding, renaming or removing a string. |
 | `compose-previews` | Adding or renaming a visual composable. |
-| `duplicate-code` | Changing a screen that also exists in `ui/legacy`, or a cleanup. |
+| `duplicate-code` | A cleanup, or code that looks like code elsewhere. |
 | `android-review` | Reviewing a change for Android pitfalls (lifecycle, permissions, threads). |
 | `battery` | Touching sync, observers, workers or notifications. |
 | `widgets` | Changing the home screen widgets. |

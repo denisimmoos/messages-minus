@@ -1194,10 +1194,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun blockNumber(number: String) {
-        scope.launch(Dispatchers.IO) { repo.blockNumber(number) }
-    }
-
     /** Mark as spam from the long-press sheet; see [com.redpantyhose.messages_minus.data.SpamMode]. */
     fun markAsSpam(number: String, mode: com.redpantyhose.messages_minus.data.SpamMode, trashChat: Boolean) {
         scope.launch(Dispatchers.IO) { repo.markAsSpam(number, mode, trashChat) }
@@ -1892,8 +1888,6 @@ open class MainActivity : FragmentActivity() {
                 val aboutScroll = rememberScrollState()
                 val contactDetailsScroll = rememberScrollState()
                 val inboxScroll = rememberScrollState()
-                val settingsRevision by vm.settings.revision.collectAsStateWithLifecycle()
-                val useNewUi = settingsRevision.let { vm.settings.useNewUi }
                 val trashConversationList = rememberLazyListState()
                 val trashMessageList = rememberLazyListState()
                 val spamConversationList = rememberLazyListState()
@@ -2130,20 +2124,7 @@ open class MainActivity : FragmentActivity() {
                 val listWeight = 0.4f
 
                 val conversationList: @Composable () -> Unit = {
-                    if (useNewUi) ConversationsScreen(
-                        vm = vm,
-                        onOpenConversation = { id, query ->
-                            com.redpantyhose.messages_minus.sms.NotificationHelper
-                                .clearConversationNotification(this@MainActivity, id)
-                            retireFullChatBubble(id)
-                            chatId = id
-                            chatSearchQuery = handoffSearchQuery(query)
-                            navRoute = "chat"
-                        },
-                        onNewChat = { navRoute = "new" },
-                        onOpenSettings = { navRoute = "settings" },
-                        backHandled = bubbleBackHandled,
-                    ) else com.redpantyhose.messages_minus.ui.legacy.ConversationsScreen(
+                    ConversationsScreen(
                         vm = vm,
                         onOpenConversation = { id, query ->
                             com.redpantyhose.messages_minus.sms.NotificationHelper
@@ -2271,24 +2252,13 @@ open class MainActivity : FragmentActivity() {
                                         },
                                         onBack = { navRoute = "new-group" }
                                     )
-                                    "settings" -> if (useNewUi) SettingsScreen(
+                                    "settings" -> SettingsScreen(
                                         vm = vm,
                                         onBack = { navRoute = "list" },
                                         onOpenTrash = { navRoute = "trash" },
                                         onOpenAdvanced = { navRoute = "advanced" },
                                         onOpenSpamBlocked = { navRoute = "spam" },
                                         onOpenInbox = { navRoute = "inbox" },
-                                        onOpenScheduled = { navRoute = "scheduled" },
-                                        onOpenAbout = { navRoute = "about" },
-                                        scrollState = settingsScroll
-                                    ) else com.redpantyhose.messages_minus.ui.legacy.SettingsScreen(
-                                        onOpenRoute = { route -> navRoute = route },
-                                        onOpenJumpTarget = { row -> settingsJumpTarget = row },
-                                        vm = vm,
-                                        onBack = { navRoute = "list" },
-                                        onOpenTrash = { navRoute = "trash" },
-                                        onOpenAdvanced = { navRoute = "advanced" },
-                                        onOpenSpamBlocked = { navRoute = "spam" },
                                         onOpenScheduled = { navRoute = "scheduled" },
                                         onOpenAbout = { navRoute = "about" },
                                         scrollState = settingsScroll
@@ -2303,7 +2273,7 @@ open class MainActivity : FragmentActivity() {
                                         vm = vm,
                                         onBack = { navRoute = "inbox" }
                                     )
-                                    "advanced" -> if (useNewUi) AdvancedSettingsScreen(
+                                    "advanced" -> AdvancedSettingsScreen(
                                         vm = vm,
                                         onBack = { navRoute = "settings" },
 onOpenAccessibility = { navRoute = "accessibility" },
@@ -2317,14 +2287,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
                                             navRoute = route
                                         },
                                         scrollState = advancedScroll
-                                    ) else com.redpantyhose.messages_minus.ui.legacy.AdvancedSettingsScreen(
-                                        vm = vm,
-                                        onBack = { navRoute = "settings" },
-                                        onOpenAccessibility = { navRoute = "accessibility" },
-                                        onOpenMmsCheck = { navRoute = "mms-check" },
-                                        onOpenTransferLog = { navRoute = "transfer-log" },
-                                        searchRow = settingsJumpTarget,
-                                        onSearchRowHandled = { settingsJumpTarget = null },
                                     )
                                     "transfer-log" -> TransferLogScreen(
                                         entries = vm.transferLog.value,
@@ -2363,15 +2325,10 @@ onOpenAccessibility = { navRoute = "accessibility" },
                                         vm = vm,
                                         onBack = { navRoute = "advanced" }
                                     )
-                                    "accessibility" -> if (useNewUi) AccessibilityScreen(
+                                    "accessibility" -> AccessibilityScreen(
                                         vm = vm,
                                         onBack = { navRoute = "advanced" },
                                         scrollState = accessibilityScroll
-                                    ) else com.redpantyhose.messages_minus.ui.legacy.AccessibilityScreen(
-                                        vm = vm,
-                                        onBack = { navRoute = "advanced" },
-                                        searchRow = settingsJumpTarget,
-                                        onSearchRowHandled = { settingsJumpTarget = null },
                                     )
                                     "trash" -> TrashScreen(
                                         vm = vm,

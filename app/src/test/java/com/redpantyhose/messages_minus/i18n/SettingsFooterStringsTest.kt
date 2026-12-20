@@ -40,7 +40,7 @@ class SettingsFooterStringsTest {
             "a11y_bold_title", "a11y_reduce_motion_title",
         ),
         "settings_inbox_footer" to listOf(
-            "settings_inbox_title", "settings_archiving_title", "settings_pinned_title",
+            "settings_inbox_title", "settings_pinned_title",
             "swipe_left_title", "swipe_right_title", "settings_unread_top_title",
             "settings_forwarding_title", "settings_blocking_title",
             "settings_scheduled_title", "settings_delayed_title",

@@ -113,7 +113,6 @@ private fun ConversationSelectionPreview() {
     Stage {
         ConversationSelectionBar(
             selectedCount = 2,
-            archivingEnabled = true,
             onClear = {},
             onDelete = {},
             onArchive = {},

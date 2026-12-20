@@ -45,7 +45,6 @@
     <string name="convo_marked_unread">Als ungelesen markiert</string>
     <string name="convo_pinned">Angeheftet</string>
     <string name="convo_unpinned">Losgelöst</string>
-    <string name="convo_blocked">Nummer blockiert</string>
     <string name="search_scope_all">Alle</string>
     <string name="search_scope_unread">Ungelesen</string>
     <string name="search_scope_starred">Markiert</string>

@@ -59,11 +59,11 @@ class NotificationBubbleFullChatRetireTest {
     }
 
     @Test
-    fun openingTheListThreadRetiresItsBubbleInBothUis() {
+    fun openingTheListThreadRetiresItsBubble() {
         val activity = src("MainActivity.kt")
         Regex("""clearConversationNotification\(this@MainActivity, id\)\s*retireFullChatBubble\(id\)""")
             .findAll(activity)
-            .let { assertEquals("the in-app open path skips the retire", 2, it.count()) }
+            .let { assertEquals("the in-app open path skips the retire", 1, it.count()) }
         assertTrue(
             "opening a chat from the list inside the bubble retires the bubble that hosts it",
             activity.contains("if (!bubbleMode) com.redpantyhose.messages_minus.sms.NotificationHelper")

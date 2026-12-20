@@ -4,7 +4,6 @@
     <string name="chat_archive">أرشفة</string>
     <string name="chat_unblock">إلغاء الحظر</string>
     <string name="chat_moved_to_spam">تم النقل إلى الرسائل غير المرغوبة وحظر المحادثة</string>
-    <string name="chat_block_number">حظر الرقم</string>
     <string name="chat_unblock_number">إلغاء حظر الرقم</string>
     <string name="chat_forward">إعادة توجيه</string>
     <string name="chat_forward_to">إعادة توجيه إلى</string>

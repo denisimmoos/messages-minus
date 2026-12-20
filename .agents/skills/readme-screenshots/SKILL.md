@@ -1,7 +1,7 @@
 ---
 name: readme-screenshots
 description: >
-  Make README images of Messages Minus with demo data and no personal data,
+  Make README images of Messages⁻ with demo data and no personal data,
   from Compose previews or an emulator. Use for new or changed screenshots.
 ---
 

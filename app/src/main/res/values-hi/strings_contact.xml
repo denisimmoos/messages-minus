@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="contact_block">ब्लॉक करें</string>
-    <string name="contact_block_confirm">%s — आप इस नंबर से कॉल या संदेश प्राप्त नहीं करेंगे।</string>
-    <string name="contact_block_report">नंबर ब्लॉक करें</string>
     <string name="contact_notification_profile">सूचना प्रोफ़ाइल</string>
     <string name="contact_one_person">1 अन्य व्यक्ति</string>
     <string name="contact_add_people">लोगों को जोड़ें</string>

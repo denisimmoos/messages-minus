@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages Minus</string>
+    <string name="app_name">Messages⁻</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">메시지에 액세스하려면 인증하세요</string>

@@ -77,7 +77,7 @@ class ContactDetailsDrillInTest {
             Regex("""drillIn = """).findAll(screen).count(),
         )
         val bubbles = screen.substringAfter("R.string.contact_bubble_conversation")
-            .substringBefore("contact_block_report")
+            .substringBefore("R.string.spam_mark")
         assertFalse(
             "the bubbles row must stay a plain switch",
             bubbles.contains("drillIn"),

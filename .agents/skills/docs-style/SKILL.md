@@ -1,7 +1,7 @@
 ---
 name: docs-style
 description: >
-  How to write user help in Messages Minus with progressive disclosure:
+  How to write user help in Messages⁻ with progressive disclosure:
   README, docs pages and in-app texts. Read before writing or changing any
   user-facing explanation.
 ---
@@ -48,3 +48,7 @@ In the long-press menu of a conversation. New messages from the number are delet
 1. Read only layer 1. Can a new user start?
 2. Each `<details>` has at most 5 controls.
 3. Links between README and `docs/` work both ways.
+
+## README layout
+
+The README follows denisimmoos/mighty-calendar-alarms: badges, one paragraph, the fork line, a `[!NOTE]` on why the fork exists and that it is vibe coded, 🚀 Quick start (3 steps), a Contents table, one `###` per feature with its `<details>`, then 🔒 Privacy and permissions, 🐞 Common issues, 📥 Install, 📜 License, 🏅 Credits and a closing badge row. The original app and its developer, an1ndra, are always credited and linked. Check every path and default against the code before writing it (`RetentionPolicy.DEFAULT_DAYS`, the settings screens in `SettingsSearch`).

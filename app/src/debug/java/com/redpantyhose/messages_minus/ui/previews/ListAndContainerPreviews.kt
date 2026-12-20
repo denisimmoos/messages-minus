@@ -14,8 +14,6 @@ import com.redpantyhose.messages_minus.ui.RowPosition
 import com.redpantyhose.messages_minus.ui.SettingsGroup
 import com.redpantyhose.messages_minus.ui.SettingsRow
 import com.redpantyhose.messages_minus.ui.SwipeActionsScreen
-import com.redpantyhose.messages_minus.ui.legacy.SettingsCard
-import com.redpantyhose.messages_minus.ui.legacy.SettingsGroup as LegacySettingsGroup
 
 @PreviewLightDark
 @Preview(name = "Settings group (new UI)", showBackground = true, widthDp = 380)
@@ -32,51 +30,6 @@ private fun SettingsGroupPreview() {
             SettingsRow(title = "Linked devices", position = RowPosition.FIRST, onClick = {})
             SettingsRow(title = "Storage", position = RowPosition.MIDDLE, onClick = {})
             SettingsRow(title = "Help", position = RowPosition.LAST, onClick = {})
-        }
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Settings group (legacy UI)", showBackground = true, widthDp = 380)
-@Composable
-private fun LegacySettingsGroupPreview() {
-    Stage {
-        LegacySettingsGroup {
-            com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                title = "Notifications",
-                subtitle = "Sound and alerts",
-                onClick = {}
-            )
-            com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                title = "Notification sound",
-                subtitle = "Default (system)",
-                onClick = {}
-            )
-        }
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Legacy search card wrapper", showBackground = true, widthDp = 380)
-@Composable
-private fun SettingsCardPreview() {
-    // SettingsCard is what records a card's offset for the search jump, so it
-    // is previewed with the same indices the search index assigns.
-    Stage {
-        SettingsCard(card = 0) {
-            com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                title = "Redesigned interface",
-                subtitle = "Use the new settings and list layout",
-                checked = false,
-                onChecked = {}
-            )
-        }
-        SettingsCard(card = 7) {
-            com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                title = "MMS support check",
-                subtitle = "What your carrier reports",
-                onClick = {}
-            )
         }
     }
 }

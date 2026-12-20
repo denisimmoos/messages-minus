@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages Minus</string>
+    <string name="app_name">Messages⁻</string>
     <!-- App lock & permissions -->
     <string name="lock_title">برای دسترسی به پیام‌هایتان احراز هویت کنید</string>
     <string name="lock_unlock_title">باز کردن قفل پیام‌ها</string>

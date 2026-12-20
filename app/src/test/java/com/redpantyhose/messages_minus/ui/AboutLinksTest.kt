@@ -17,29 +17,39 @@ class AboutLinksTest {
 
     @Test
     fun theRepositoryAndItsIssueFormAreTheDestinations() {
-        assertEquals("https://github.com/an1ndra/Messages", AboutLinks.REPO_URL)
+        assertEquals("https://github.com/denisimmoos/messages-minus", AboutLinks.REPO_URL)
         assertEquals(
-            "https://github.com/an1ndra/Messages/issues/new",
+            "https://github.com/denisimmoos/messages-minus/issues/new",
             AboutLinks.issuesUrl
         )
     }
 
     @Test
+    fun betaBuildsLinkToDevelopmentAndStableBuildsToMain() {
+        assertEquals("development", AboutLinks.branchFor("0.9.0-beta"))
+        assertEquals("development", AboutLinks.branchFor("1.3.0-rc1"))
+        assertEquals("main", AboutLinks.branchFor("1.2.0"))
+        assertEquals("https://github.com/denisimmoos/messages-minus/tree/development", AboutLinks.repoUrl("0.9.0-beta"))
+        assertEquals("https://github.com/denisimmoos/messages-minus/tree/main", AboutLinks.repoUrl("1.2.0"))
+        assertEquals("denisimmoos", AboutLinks.DEVELOPER)
+    }
+
+    @Test
     fun theDeveloperChipPointsAtTheProfile() {
-        assertEquals("https://github.com/an1ndra", AboutLinks.PROFILE_URL)
+        assertEquals("https://github.com/denisimmoos", AboutLinks.PROFILE_URL)
     }
 
     @Test
     fun theIssueTitleNamesTheBuildThatReported() {
         val title = AboutLinks.issueTitle("1.0.31")
         assertTrue("title should name the version: $title", title.contains("1.0.31"))
-        assertTrue("title should say it came from Messages: $title", title.startsWith("Messages "))
+        assertTrue("title should say it came from Messages⁻: $title", title.startsWith("Messages⁻ "))
     }
 
     @Test
     fun aBlankBodyLeavesTheFormEmpty() {
         assertEquals(
-            "https://github.com/an1ndra/Messages/issues/new?title=Messages%201.0.31",
+            "https://github.com/denisimmoos/messages-minus/issues/new?title=Messages%201.0.31",
             AboutLinks.issueUrl("Messages 1.0.31", "")
         )
     }
@@ -140,8 +150,12 @@ class AboutLinksTest {
     @Test
     fun sharingPointsAtWhereTheAppCanBeDownloaded() {
         assertEquals(
-            "https://github.com/an1ndra/Messages/releases/latest",
-            AboutLinks.RELEASE_URL
+            "https://github.com/denisimmoos/messages-minus/releases/latest",
+            AboutLinks.releaseUrl("1.2.0")
+        )
+        assertEquals(
+            "https://github.com/denisimmoos/messages-minus/releases",
+            AboutLinks.releaseUrl("0.9.0-beta")
         )
         assertEquals(
             "https://f-droid.org/packages/com.redpantyhose.messages_minus/",

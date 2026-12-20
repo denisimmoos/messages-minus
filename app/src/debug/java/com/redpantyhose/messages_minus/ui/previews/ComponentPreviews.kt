@@ -151,80 +151,6 @@ private fun SwipeActionRowsPreview() {
 }
 
 @PreviewLightDark
-@Preview(name = "Settings row (legacy UI)", showBackground = true, widthDp = 380)
-@Composable
-private fun SettingsRowLegacyPreview() {
-    MessagesTheme(mode = "system") {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background)
-                .padding(12.dp)
-        ) {
-            com.redpantyhose.messages_minus.ui.legacy.SettingsGroup {
-                com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                    title = "Notifications",
-                    subtitle = "Sound and alerts",
-                    checked = true,
-                    onChecked = {}
-                )
-                com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                    title = "Notification sound",
-                    subtitle = "Default (system)",
-                    onClick = {}
-                )
-                com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                    title = "Delivery reports",
-                    subtitle = null,
-                    checked = false,
-                    onChecked = {}
-                )
-                com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                    title = "Disabled row",
-                    subtitle = "Greyed out at 38% alpha",
-                    enabled = false,
-                    onClick = {}
-                )
-            }
-        }
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Legacy row highlighted", showBackground = true, widthDp = 380)
-@Composable
-private fun LegacyRowHighlightedPreview() {
-    // What a search result flashes when the jump lands on it. The highlighted
-    // title is matched by string inside SettingsRow, so it is set by name here.
-    MessagesTheme(mode = "system") {
-        androidx.compose.runtime.CompositionLocalProvider(
-            com.redpantyhose.messages_minus.ui.legacy.LocalHighlightedSetting provides "Diagnostics"
-        ) {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background)
-                    .padding(12.dp)
-            ) {
-                com.redpantyhose.messages_minus.ui.legacy.SettingsGroup {
-                    com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                        title = "Redesigned interface",
-                        subtitle = "Use the new settings and list layout",
-                        checked = false,
-                        onChecked = {}
-                    )
-                    com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                        title = "Diagnostics",
-                        subtitle = "Device and app diagnostics for troubleshooting",
-                        onClick = {}
-                    )
-                }
-            }
-        }
-    }
-}
-
-@PreviewLightDark
 @Preview(name = "Swipe action previews", showBackground = true, widthDp = 380)
 @Composable
 private fun SwipeActionPreviewGrid() {
@@ -284,66 +210,6 @@ private fun ConversationAvatarsPreview() {
             )
             ConversationAvatar(name = "+15551230004", address = "+15551230004")
         }
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Avatars (large touch)", showBackground = true, widthDp = 380)
-@Composable
-private fun AvatarsLargeTouchPreview() {
-    Stage(a11y = A11yOptions(enabled = true, largeTouchTargets = true)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            PersonAvatar(key = "+15551230001", size = 56.dp)
-            Spacer(Modifier.width(12.dp))
-            PersonAvatar(key = "Sarah", size = 56.dp)
-        }
-        com.redpantyhose.messages_minus.ui.legacy.SettingsGroup {
-            com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                title = "Large touch targets",
-                subtitle = "Rows grow to 72dp when accessibility mode is on",
-                checked = true,
-                onChecked = {}
-            )
-        }
-    }
-}
-
-/**
- * Font scale is previewed through the app's own accessibility setting rather than
- * `@PreviewFontScales`, because that is the multiplier that actually ships: the
- * theme composes a Density from `A11yOptions.fontScalePercent` on top of the
- * system scale. The extremes come from `PERCENT_OPTIONS`, so a value outside that
- * range cannot be selected in the app and is not worth rendering.
- */
-@PreviewLightDark
-@Preview(name = "Font scale 130% (largest)", showBackground = true, widthDp = 380)
-@Composable
-private fun FontScaleLargestPreview() {
-    Stage(a11y = A11yOptions(enabled = true, fontScalePercent = 130)) {
-        com.redpantyhose.messages_minus.ui.legacy.SettingsGroup {
-            com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                title = "Notifications",
-                subtitle = "Sound, vibration and alerts",
-                checked = true,
-                onChecked = {}
-            )
-            com.redpantyhose.messages_minus.ui.legacy.SettingsRow(
-                title = "Message font size",
-                subtitle = "130% of the system size",
-                onClick = {}
-            )
-        }
-        ChatBubble(
-            msg = bubble("Does this still fit on one line at 130%?", isMe = false, id = 500L),
-            showTime = true,
-            onTap = {},
-            deliveryReports = true,
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
-            isUnlocked = true,
-            showSimIndicator = false
-        )
     }
 }
 
@@ -864,5 +730,90 @@ private fun LocationDialogPreview() {
 private fun AttachTilePreview() {
     Stage {
         AttachTile(label = "Gallery", icon = Icons.Rounded.Image, width = 104.dp, height = 96.dp, onClick = {})
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Avatars (large touch)", showBackground = true, widthDp = 380)
+@Composable
+private fun AvatarsLargeTouchPreview() {
+    Stage(a11y = A11yOptions(enabled = true, largeTouchTargets = true)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            PersonAvatar(key = "+15551230001", size = 56.dp)
+            Spacer(Modifier.width(12.dp))
+            PersonAvatar(key = "Sarah", size = 56.dp)
+        }
+        SettingsRow(
+            title = "Large touch targets",
+            subtitle = "Rows grow to 72dp when accessibility mode is on",
+            checked = true,
+            onChecked = {}
+        )
+    }
+}
+
+/**
+ * Font scale is previewed through the app's own accessibility setting, because
+ * that is the multiplier that ships: the theme composes a Density from
+ * `A11yOptions.fontScalePercent` on top of the system scale.
+ */
+@PreviewLightDark
+@Preview(name = "Font scale 130% (largest)", showBackground = true, widthDp = 380)
+@Composable
+private fun FontScaleLargestPreview() {
+    Stage(a11y = A11yOptions(enabled = true, fontScalePercent = 130)) {
+        SettingsRow(
+            title = "Notifications",
+            subtitle = "Sound, vibration and alerts",
+            checked = true,
+            onChecked = {},
+            position = RowPosition.FIRST
+        )
+        SettingsRow(
+            title = "Message font size",
+            subtitle = "130% of the system size",
+            onClick = {},
+            position = RowPosition.LAST
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Scheduled message row", showBackground = true, widthDp = 380)
+@Composable
+private fun ScheduledRowPreview() {
+    Stage() {
+        com.redpantyhose.messages_minus.ui.ScheduledRow(
+            address = "+15551230001",
+            label = "Sarah",
+            body = "Happy birthday! 🎉",
+            timestamp = 1_800_000_000_000L,
+            onOpenChat = {},
+            onReschedule = {},
+            onCancel = {},
+            onEditBody = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Schedule picker (date step)", showBackground = true, widthDp = 380, heightDp = 640)
+@Composable
+private fun ChatSchedulePickerPreview() {
+    Stage() {
+        com.redpantyhose.messages_minus.ui.ChatSchedulePicker(
+            visible = true,
+            step = "date",
+            conversationId = 1L,
+            address = "+15551230001",
+            draft = "See you tomorrow",
+            scheduledDateMillis = null,
+            scheduledHour = 9,
+            scheduledMinute = 0,
+            onDateSelected = {},
+            onTimeSelected = { _, _ -> },
+            onSchedule = {},
+            onDismiss = {}
+        )
     }
 }

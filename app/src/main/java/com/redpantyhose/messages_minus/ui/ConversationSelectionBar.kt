@@ -23,13 +23,11 @@ import com.redpantyhose.messages_minus.R
 
 /**
  * The contextual bar that replaces the inbox title while conversations are
- * selected (#340). Shared by the redesigned and the legacy conversation lists,
- * so the two surfaces cannot drift apart.
+ * selected (#340).
  */
 @Composable
 fun ConversationSelectionBar(
     selectedCount: Int,
-    archivingEnabled: Boolean,
     onClear: () -> Unit,
     onDelete: () -> Unit,
     onArchive: () -> Unit,
@@ -63,13 +61,11 @@ fun ConversationSelectionBar(
                     tint = MaterialTheme.colorScheme.error
                 )
             }
-            if (archivingEnabled) {
-                IconButton(onClick = onArchive) {
-                    Icon(
-                        Icons.Rounded.Archive,
-                        contentDescription = stringResource(R.string.access_archive)
-                    )
-                }
+            IconButton(onClick = onArchive) {
+                Icon(
+                    Icons.Rounded.Archive,
+                    contentDescription = stringResource(R.string.access_archive)
+                )
             }
             IconButton(onClick = onSelectAll) {
                 Icon(

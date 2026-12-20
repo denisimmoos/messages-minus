@@ -1,6 +1,6 @@
 # Shows every copied block between two files, with the line range in each, using the same
 # filter as dups.py. Paths are relative to app/src/main/java/com/anindra/messages/.
-# Run from the repo root: python3 <this file> ui/SettingsScreen.kt ui/legacy/LegacySettingsScreen.kt
+# Run from the repo root: python3 <this file> ui/SettingsScreen.kt ui/InboxSettingsScreen.kt
 import re
 import sys
 

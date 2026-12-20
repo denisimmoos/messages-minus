@@ -516,7 +516,7 @@ onBack: () -> Unit,
                 if (!isGroup) {
                     DetailCardRow(
                         icon = Icons.Rounded.Block,
-                        title = stringResource(R.string.contact_block_report),
+                        title = stringResource(R.string.spam_mark),
                         titleColor = MaterialTheme.colorScheme.error,
                         iconColor = MaterialTheme.colorScheme.error,
                         onClick = { showBlockDialog = true }
@@ -621,20 +621,14 @@ onBack: () -> Unit,
     }
 
     if (showBlockDialog) {
-        AlertDialog(
-            onDismissRequest = { showBlockDialog = false },
-            title = { Text(stringResource(R.string.contact_block_report)) },
-            text = { DialogText(context.getString(R.string.contact_block_confirm, formatPhoneNumber(address))) },
-            confirmButton = {
-                TextButton(onClick = {
-                    showBlockDialog = false
-                    vm.blockNumber(address)
-                    numberIsBlocked = true
-                }) { Text(stringResource(R.string.contact_block)) }
+        MarkAsSpamDialog(
+            senderName = if (name == address) display else name,
+            onConfirm = { mode, trashChat ->
+                showBlockDialog = false
+                vm.markAsSpam(address, mode, trashChat)
+                numberIsBlocked = true
             },
-            dismissButton = {
-                TextButton(onClick = { showBlockDialog = false }) { Text(stringResource(R.string.common_cancel)) }
-            }
+            onDismiss = { showBlockDialog = false }
         )
     }
 }

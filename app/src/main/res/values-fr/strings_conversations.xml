@@ -45,7 +45,6 @@
     <string name="convo_marked_unread">Marqué comme non lu</string>
     <string name="convo_pinned">Épinglé</string>
     <string name="convo_unpinned">Désépinglé</string>
-    <string name="convo_blocked">Numéro bloqué</string>
     <string name="search_scope_all">Tous</string>
     <string name="search_scope_unread">Non lus</string>
     <string name="search_scope_starred">Favoris</string>

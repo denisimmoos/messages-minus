@@ -25,8 +25,9 @@ class BlockedBadgeDismissTest {
 
     @Test
     fun blockNumberCancelsTheSendersNotifications() {
-        // Block and Mark as spam both write the marker through restoreSpamMarker.
-        assertTrue(repository.contains("fun blockNumber(number: String) = markAsSpam(number, SpamMode.KEEP)"))
+        // Every Block entry point goes through Mark as spam, which writes the
+        // marker through restoreSpamMarker.
+        assertTrue(!repository.contains("fun blockNumber("))
         assertTrue(Regex("""fun markAsSpam\([\s\S]*?restoreSpamMarker\(""").containsMatchIn(repository))
         val body = Regex("""fun restoreSpamMarker\(entry: BlockedNumber\) \{[\s\S]*?\n    \}""")
             .find(repository)?.value ?: error("restoreSpamMarker not found")

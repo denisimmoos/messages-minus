@@ -3,7 +3,6 @@
     <string name="chat_archive">封存</string>
     <string name="chat_unblock">解除封鎖</string>
     <string name="chat_moved_to_spam">已移至垃圾郵件並封鎖</string>
-    <string name="chat_block_number">封鎖號碼</string>
     <string name="chat_unblock_number">解除封鎖號碼</string>
     <string name="chat_forward">轉寄</string>
     <string name="chat_forward_to">轉寄給</string>

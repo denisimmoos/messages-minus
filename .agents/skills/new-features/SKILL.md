@@ -1,7 +1,7 @@
 ---
 name: new-features
 description: >
-  How a new feature or any new UI comes to Messages Minus: ask first, a
+  How a new feature or any new UI comes to Messages⁻: ask first, a
   mockup before any UI code, then build, test and hand over. Use whenever a
   request or a bug report implies a new button, screen, setting or gesture.
 ---
@@ -10,7 +10,7 @@ description: >
 
 1. **Ask first.** New UI (a button, screen, setting, gesture) is never added on your own initiative, even when it looks obvious. Describe what you would add and wait for a yes. Fixes to existing behaviour don't need this.
 2. **Mockup before code.** After the yes, show a mockup of every new or changed screen and dialog before writing UI code: an HTML page in the app's look (Material 3, the app's colours), published as an artifact in a Claude session. Show the states that matter (defaults, empty, error). Iterate on the mockup, not on code.
-3. **Agree the details.** Defaults, limits, what happens to existing data, and what happens on the legacy UI too (`.agents/skills/duplicate-code`).
+3. **Agree the details.** Defaults, limits, what happens to existing data, and which existing entry points must lead to it too (every Block opens Mark as spam, for example).
 4. **Build** on `development` or a work branch (`.agents/skills/branches`):
    - strings in all 14 locales (`.agents/skills/translations`);
    - previews for every new composable (`.agents/skills/compose-previews`);

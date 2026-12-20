@@ -132,7 +132,6 @@ internal val fullRowSettings = RowSettings(
     pinnedEnabled = true,
     draftsEnabled = true,
     reverseSwipe = false,
-    archivingEnabled = true,
     blockingEnabled = true,
     swipeEnabled = true
 )
@@ -140,7 +139,6 @@ internal val fullRowSettings = RowSettings(
 /** Everything off, which is the minimal row a user can configure. */
 internal val minimalRowSettings = RowSettings(
     pinnedEnabled = false,
-    archivingEnabled = false,
     blockingEnabled = false,
     swipeEnabled = false
 )

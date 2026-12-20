@@ -25,7 +25,6 @@ class InboxSkeletonTest {
     fun aSyncInFlightKeepsTheSkeletonOnBothScreens() {
         listOf(
             "java/com/redpantyhose/messages_minus/ui/ConversationsScreen.kt",
-            "java/com/redpantyhose/messages_minus/ui/legacy/LegacyConversationsScreen.kt"
         ).forEach { path ->
             val screen = src(path)
             assertTrue(

@@ -38,7 +38,6 @@ import com.redpantyhose.messages_minus.ui.ReschedulePicker
 import com.redpantyhose.messages_minus.ui.RowPosition
 import com.redpantyhose.messages_minus.ui.SettingsFooter
 import com.redpantyhose.messages_minus.ui.SettingsScaffold
-import com.redpantyhose.messages_minus.ui.legacy.SettingsSearchResults
 import com.redpantyhose.messages_minus.ui.TrashMessageRow
 import com.redpantyhose.messages_minus.ui.TrashRow
 
@@ -317,15 +316,4 @@ private fun EmptyStatesPreview() {
 @Composable
 private fun ReschedulePickerPreview() {
     Stage { ReschedulePicker(timestamp = SAMPLE_TS, onDone = {}, onDismiss = {}) }
-}
-
-@PreviewLightDark
-@Preview(name = "Settings search results", showBackground = true, widthDp = 380)
-@Composable
-private fun SettingsSearchResultsPreview() {
-    // The indices are the ones SettingsSearch.LEGACY_OPTIONS assigns, so this
-    // renders the same labels a real search would return.
-    Stage {
-        SettingsSearchResults(results = listOf(3, 9, 15), onPick = {})
-    }
 }

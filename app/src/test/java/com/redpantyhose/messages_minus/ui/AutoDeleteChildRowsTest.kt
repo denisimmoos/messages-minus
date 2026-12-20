@@ -36,16 +36,6 @@ class AutoDeleteChildRowsTest {
         src.substring(start, end)
     }
 
-    /** The old UI's inline block inside Advanced settings (card 13). */
-    private val legacyScreen: String by lazy {
-        val src = File(main, "java/com/redpantyhose/messages_minus/ui/legacy/LegacyAdvancedSettingsScreen.kt").readText()
-        val start = src.indexOf("SettingsCard(13) {")
-        assertTrue("card 13 (Auto-delete) not found in the legacy screen", start > 0)
-        val end = src.indexOf("Spacer(Modifier.height(8.dp))", start)
-        assertTrue("could not find the end of card 13", end > start)
-        src.substring(start, end)
-    }
-
     private val childRows = listOf(
         "settings_retention_trash",
         "settings_retention_keep_trash",
@@ -96,13 +86,10 @@ class AutoDeleteChildRowsTest {
     fun theRedesignedScreenHidesItsChildRows() = assertGated(newScreen, "new UI")
 
     @Test
-    fun theOldScreenHidesItsChildRows() = assertGated(legacyScreen, "legacy UI")
-
-    @Test
     fun noUiRendersTheChildRowsGreyedOut() {
         // Belt and braces: whichever implementation someone edits, the old
         // inert pattern must not come back.
-        listOf("AdvancedSubScreens.kt" to newScreen, "LegacyAdvancedSettingsScreen.kt" to legacyScreen)
+        listOf("AdvancedSubScreens.kt" to newScreen)
             .forEach { (file, screen) ->
                 assertTrue(
                     "$file still disables child rows on `retentionOn` instead of hiding them",
@@ -130,14 +117,6 @@ class AutoDeleteChildRowsTest {
         assertTrue(
             "new UI: keep_trash should require retentionTrash as well",
             newScreen.contains("if (retentionTrash) {")
-        )
-        assertTrue(
-            "legacy UI: keep_trash should require retentionTrash as well",
-            legacyScreen.contains("if (retentionTrash) {")
-        )
-        assertTrue(
-            "legacy UI: keep_spam should require the blocked-sender bucket as well",
-            legacyScreen.contains("if (retentionBlocked) {")
         )
     }
 }

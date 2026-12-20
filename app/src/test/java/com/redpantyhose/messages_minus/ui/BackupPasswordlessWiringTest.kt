@@ -26,9 +26,6 @@ class BackupPasswordlessWiringTest {
     private val newUi: String by lazy {
         File(main, "java/com/redpantyhose/messages_minus/ui/SettingsScreen.kt").readText()
     }
-    private val legacyUi: String by lazy {
-        File(main, "java/com/redpantyhose/messages_minus/ui/legacy/LegacySettingsScreen.kt").readText()
-    }
     private val baseStrings: String by lazy {
         File(main, "res/values/strings_settings.xml").readText()
     }
@@ -76,7 +73,7 @@ class BackupPasswordlessWiringTest {
 
     @Test
     fun bothUisSaveWithoutAPinWhenThePinIsEmpty() {
-        listOf("new UI" to newUi, "legacy UI" to legacyUi).forEach { (label, src) ->
+        listOf("new UI" to newUi).forEach { (label, src) ->
             assertTrue(
                 "$label: Save must treat an empty PIN as 'back up without one'",
                 src.contains("mode == PinDialogMode.SET && pin.isEmpty()")

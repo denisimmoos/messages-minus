@@ -1,7 +1,7 @@
 ---
 name: emulator-testing
 description: >
-  Verify a change of Messages Minus: JUnit tests, then (only on a machine
+  Verify a change of Messages⁻: JUnit tests, then (only on a machine
   with hardware acceleration) an emulator with a working modem for SMS, then
   the user's phone test. Diagnostics as an assertion surface instead of
   screenshots. Use when testing a fix.

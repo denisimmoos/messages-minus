@@ -158,7 +158,7 @@ class ContactDetailsWiringTest {
         val blockRow = screen.substringAfter("contact_notification_profile")
         assertTrue(
             "Block number must be gated on !isGroup",
-            Regex("""if \(!isGroup\) \{[\s\S]{0,200}?contact_block_report""").containsMatchIn(blockRow),
+            Regex("""if \(!isGroup\) \{[\s\S]{0,200}?R.string.spam_mark""").containsMatchIn(blockRow),
         )
     }
 
@@ -176,7 +176,7 @@ class ContactDetailsWiringTest {
             Regex("""fun listLabel\([\s\S]{0,400}?BidiText\.groupTitle\(groupTitle\)""")
                 .containsMatchIn(helpers),
         )
-        listOf("ui/ConversationsScreen.kt", "ui/legacy/LegacyConversationsScreen.kt").forEach { path ->
+        listOf("ui/ConversationsScreen.kt").forEach { path ->
             val src = locate(path)
             assertTrue("$path must use the shared label", src.contains("ContactDetails.listLabel("))
             assertTrue(

@@ -47,7 +47,6 @@
     <string name="convo_marked_unread">Marcado como no leído</string>
     <string name="convo_pinned">Fijado</string>
     <string name="convo_unpinned">Desfijado</string>
-    <string name="convo_blocked">Número bloqueado</string>
     <string name="search_scope_all">Todos</string>
     <string name="search_scope_unread">No leídos</string>
     <string name="search_scope_starred">Destacados</string>

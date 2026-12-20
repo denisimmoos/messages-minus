@@ -4,7 +4,6 @@
     <string name="chat_archive">Архив</string>
     <string name="chat_unblock">Разблокировать</string>
     <string name="chat_moved_to_spam">Перемещено в спам и заблокировано</string>
-    <string name="chat_block_number">Заблокировать номер</string>
     <string name="chat_unblock_number">Разблокировать номер</string>
     <string name="chat_forward">Переслать</string>
     <string name="chat_forward_to">Переслать</string>

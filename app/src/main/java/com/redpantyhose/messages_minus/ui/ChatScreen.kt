@@ -1139,6 +1139,7 @@ fun ChatScreen(
         addr.isNotBlank() && isPhoneNumber(addr) && !numberIsBlocked
     }
     var showPermanentDeleteDialog by remember { mutableStateOf(false) }
+    var showSpamDialog by remember { mutableStateOf(false) }
 
     var forwardingMessageIds by remember { mutableStateOf<List<Long>>(emptyList()) }
     var showForwardPicker by remember { mutableStateOf(false) }
@@ -1911,13 +1912,7 @@ fun ChatScreen(
                         onBack()
                     }
                 },
-                onBlock = {
-                    convo?.address?.let { addr ->
-                        vm.blockNumber(addr)
-                        Toast.makeText(context, context.getString(R.string.chat_moved_to_spam), Toast.LENGTH_SHORT).show()
-                        onBack()
-                    }
-                },
+                onBlock = { if (convo?.address != null) showSpamDialog = true },
                 onUnblock = {
                     convo?.address?.let { addr ->
                         vm.unblockNumber(addr)
@@ -2574,6 +2569,21 @@ fun ChatScreen(
         )
     }
 
+    if (showSpamDialog) {
+        convo?.let { c ->
+            MarkAsSpamDialog(
+                senderName = if (c.name == c.address) BidiText.ltr(c.display) else c.name,
+                onConfirm = { mode, trashChat ->
+                    showSpamDialog = false
+                    vm.markAsSpam(c.address, mode, trashChat)
+                    Toast.makeText(context, context.getString(R.string.chat_moved_to_spam), Toast.LENGTH_SHORT).show()
+                    onBack()
+                },
+                onDismiss = { showSpamDialog = false }
+            )
+        } ?: run { showSpamDialog = false }
+    }
+
     if (showPermanentDeleteDialog) {
         PermanentDeleteConfirmDialog(
             onConfirm = { dontShowAgain ->
@@ -3022,7 +3032,7 @@ internal fun ChatTopBar(
                             )
                         } else {
                             DropdownMenuItem(
-                                text = { Text(stringResource(R.string.chat_block_number)) },
+                                text = { Text(stringResource(R.string.spam_mark)) },
                                 onClick = { onMenuDismiss(); onBlock() }
                             )
                         }

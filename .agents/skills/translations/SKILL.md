@@ -1,7 +1,7 @@
 ---
 name: translations
 description: >
-  Every user-facing string of Messages Minus exists in 14 locales, in the
+  Every user-facing string of Messages⁻ exists in 14 locales, in the
   same key order, with matching placeholders and plurals. Read before adding,
   renaming or removing a string.
 ---
@@ -26,6 +26,6 @@ description: >
 
 - Write real translations, not English copies. A word that is the same in English (for example "Spammers" in Spanish) still needs a native wording when the key is tracked.
 - Escape apostrophes (`l\'arrivée`).
-- Brand and technical names stay as they are: "Messages Minus", "SMS", "MMS", "PIN", "Amoled".
+- Brand and technical names stay as they are: "Messages⁻", "SMS", "MMS", "PIN", "Amoled".
 - Removing a feature removes its strings from all 14 locales and from the tests' key lists.
 - Translations for the upstream project come through Crowdin (`crowdin.yml`); this fork edits the files directly.

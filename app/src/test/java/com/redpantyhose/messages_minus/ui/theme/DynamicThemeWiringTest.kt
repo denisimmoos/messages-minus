@@ -111,7 +111,6 @@ class DynamicThemeWiringTest {
     fun bothSettingsScreensOfferAndLabelDynamic() {
         listOf(
             "src/main/java/com/redpantyhose/messages_minus/ui/SettingsScreen.kt",
-            "src/main/java/com/redpantyhose/messages_minus/ui/legacy/LegacySettingsScreen.kt"
         ).forEach { path ->
             val src = read(path)
             assertTrue(
