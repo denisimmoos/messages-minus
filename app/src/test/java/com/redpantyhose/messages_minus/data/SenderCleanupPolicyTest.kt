@@ -99,7 +99,8 @@ class SenderCleanupPolicyTest {
 
     @Test
     fun theRuleTableIsCreatedAndMigrated() {
-        assertTrue(sources.contains("CREATE TABLE IF NOT EXISTS sender_cleanup("))
+        assertTrue(sources.contains("CREATE TABLE IF NOT EXISTS \$name("))
+        assertTrue(sources.contains("private fun createSenderCleanup(db: SQLiteDatabase, name: String = \"sender_cleanup\")"))
         assertTrue(Regex("if \\(oldVersion < 36\\) createSenderCleanup\\(db\\)").containsMatchIn(sources))
         assertTrue(Regex("conversation_id INTEGER PRIMARY KEY REFERENCES conversations\\(id\\) ON DELETE CASCADE").containsMatchIn(sources))
     }

@@ -95,22 +95,7 @@ class Db(context: Context) :
                 sub_id INTEGER NOT NULL DEFAULT -1)"""
         )
         db.execSQL("CREATE INDEX idx_scheduled_timestamp ON scheduled_messages(timestamp)")
-        db.execSQL(
-            """CREATE TABLE conversation_notifications(
-                conversation_id INTEGER PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,
-                notifications_enabled INTEGER NOT NULL DEFAULT 1,
-                sound TEXT NOT NULL DEFAULT '')"""
-        )
-        db.execSQL(
-            """CREATE TABLE participants(
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                normalized_destination TEXT NOT NULL UNIQUE,
-                send_destination TEXT NOT NULL,
-                display_destination TEXT NOT NULL,
-                comparable_destination TEXT NOT NULL,
-                country_code TEXT NOT NULL DEFAULT '',
-                sub_id INTEGER NOT NULL DEFAULT -1)"""
-        )
+        createParticipants(db, "participants")
         db.execSQL("ALTER TABLE conversations ADD COLUMN group_title TEXT NOT NULL DEFAULT ''")
         db.execSQL("ALTER TABLE conversations ADD COLUMN group_title_custom INTEGER NOT NULL DEFAULT 0")
         db.execSQL("ALTER TABLE conversations ADD COLUMN provider_thread_id INTEGER NOT NULL DEFAULT 0")
@@ -141,16 +126,59 @@ class Db(context: Context) :
     }
 
     /** One cleanup rule per conversation; no row means the rule is off. */
-    private fun createSenderCleanup(db: SQLiteDatabase) {
+    private fun createSenderCleanup(db: SQLiteDatabase, name: String = "sender_cleanup") {
         db.execSQL(
-            """CREATE TABLE IF NOT EXISTS sender_cleanup(
+            """CREATE TABLE IF NOT EXISTS $name(
                 conversation_id INTEGER PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,
                 mode TEXT NOT NULL,
                 minutes INTEGER NOT NULL,
                 keep_count INTEGER NOT NULL,
-                skip_trash INTEGER NOT NULL DEFAULT 0,
                 destination TEXT NOT NULL DEFAULT 'archive')"""
         )
+    }
+
+    /** How a number is shown, per E.164 number: the list's display form. */
+    private fun createParticipants(db: SQLiteDatabase, name: String) {
+        db.execSQL(
+            """CREATE TABLE $name(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                normalized_destination TEXT NOT NULL UNIQUE,
+                display_destination TEXT NOT NULL)"""
+        )
+    }
+
+    /**
+     * v42: drops what nothing reads any more. The per-chat notification
+     * table (#339 moved that to Android's channels), the starred-message
+     * index, the participant columns only ever written (send form, comparable
+     * form, country, SIM) and the cleanup rules' old Skip Trash flag (v38).
+     * Participant rows for numbers no chat uses go too; they are refilled on
+     * the next message. Tables are rebuilt rather than altered because SQLite
+     * on Android 10 and 11 cannot drop a column. `conversations.category` and
+     * `messages.starred` stay, empty: other tables reference those two, so a
+     * rebuild would cascade.
+     */
+    private fun dropUnusedSchema(db: SQLiteDatabase) {
+        db.execSQL("DROP TABLE IF EXISTS conversation_notifications")
+        db.execSQL("DROP INDEX IF EXISTS idx_messages_starred")
+        createParticipants(db, "participants_v42")
+        db.execSQL(
+            """INSERT INTO participants_v42(id, normalized_destination, display_destination)
+               SELECT id, normalized_destination, display_destination FROM participants
+               WHERE normalized_destination IN (SELECT address FROM conversations)
+                  OR normalized_destination IN (SELECT address FROM conversation_recipients)"""
+        )
+        db.execSQL("DROP TABLE participants")
+        db.execSQL("ALTER TABLE participants_v42 RENAME TO participants")
+        if (hasColumn(db, "sender_cleanup", "skip_trash")) {
+            createSenderCleanup(db, "sender_cleanup_v42")
+            db.execSQL(
+                """INSERT INTO sender_cleanup_v42(conversation_id, mode, minutes, keep_count, destination)
+                   SELECT conversation_id, mode, minutes, keep_count, destination FROM sender_cleanup"""
+            )
+            db.execSQL("DROP TABLE sender_cleanup")
+            db.execSQL("ALTER TABLE sender_cleanup_v42 RENAME TO sender_cleanup")
+        }
     }
 
     /**
@@ -402,6 +430,7 @@ class Db(context: Context) :
             // A chat's own mute (#5): 0 = not muted, Long.MAX_VALUE = always.
             db.execSQL("ALTER TABLE conversations ADD COLUMN muted_until INTEGER NOT NULL DEFAULT 0")
         }
+        if (oldVersion < 42) dropUnusedSchema(db)
     }
 
     /**
@@ -563,12 +592,6 @@ class Db(context: Context) :
     }
 
     override fun onOpen(db: SQLiteDatabase) {
-        db.execSQL(
-            """CREATE TABLE IF NOT EXISTS conversation_notifications(
-                conversation_id INTEGER PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,
-                notifications_enabled INTEGER NOT NULL DEFAULT 1,
-                sound TEXT NOT NULL DEFAULT '')"""
-        )
         // The ALTER/INDEX healing below only needs to run once per install; running
         // it on every DB open rebuilds the unique index over the whole messages
         // table (and re-throws exceptions) on the main thread at app start.

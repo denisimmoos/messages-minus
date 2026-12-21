@@ -53,7 +53,7 @@ private const val TAG_IMPORT = "BackupImport"
 /** Tag for the MMS provider-import trace; see com.redpantyhose.messages_minus.sms.MmsTrace. */
 private const val TRACE = "MmsImport"
 
-internal const val DB_VERSION = 41
+internal const val DB_VERSION = 42
 
 class Repository(private val context: Context) {
 
@@ -560,35 +560,27 @@ class Repository(private val context: Context) {
     private fun canonical(address: String): String =
         AddressIdentity.canonical(address, PhoneNumberUtils.region())
 
-    /** Inserts/refreshes the participant row (display form, country, SIM) for a
-     *  canonical address. No-op for non-phone addresses (alphanumeric senders). */
-    private fun upsertParticipant(database: SQLiteDatabase, address: String, subId: Int = -1) {
+    /** Inserts/refreshes the participant row (display form) for a canonical
+     *  address. No-op for non-phone addresses (alphanumeric senders). */
+    private fun upsertParticipant(database: SQLiteDatabase, address: String) {
         if (!PhoneNumberUtils.isLikelyPhoneNumber(address)) return
         val region = PhoneNumberUtils.region()
         val e164 = PhoneNumberUtils.toE164(address, region) ?: return
         val display = PhoneNumberUtils.displayFor(e164, region)
-        val country = PhoneNumberUtils.regionFor(e164)
         // UPDATE, then INSERT when nothing matched — not `INSERT … ON CONFLICT
         // DO UPDATE`. Upsert needs SQLite 3.24 and Android 10 ships 3.22, where
         // that statement is a syntax error: the migration runs on a background
         // thread at startup, so the mistake took the whole process down on the
         // first launch of any installation that had message history.
         val refreshed = ContentValues().apply {
-            put("send_destination", e164)
             put("display_destination", display)
-            put("country_code", country)
-            put("sub_id", subId)
         }
         if (database.update("participants", refreshed, "normalized_destination=?", arrayOf(e164)) > 0) {
             return
         }
         val inserted = ContentValues().apply {
             put("normalized_destination", e164)
-            put("send_destination", e164)
             put("display_destination", display)
-            put("comparable_destination", e164.lowercase())
-            put("country_code", country)
-            put("sub_id", subId)
         }
         try {
             database.insertOrThrow("participants", null, inserted)
@@ -654,7 +646,7 @@ class Repository(private val context: Context) {
                 put("name", displayName ?: contactNameFor(target) ?: target)
             }
             convoId = db.writableDatabase.insert("conversations", null, cv)
-            upsertParticipant(db.writableDatabase, target, subId)
+            upsertParticipant(db.writableDatabase, target)
             if (convoId > 0) inheritSenderCleanupRule(convoId, target)
             // Every conversation needs its own address as a recipient, or adding
             // a second person would build a group that drops the original.
@@ -1057,10 +1049,10 @@ class Repository(private val context: Context) {
             if (threadId > 0) put("provider_thread_id", threadId)
         }
         val id = db.writableDatabase.insertOrThrow("conversations", null, cv)
-        upsertParticipant(db.writableDatabase, primary, subId)
+        upsertParticipant(db.writableDatabase, primary)
         val ordered = listOf(primary) + members.filter { it != primary }
         for (address in ordered.distinct()) {
-            upsertParticipant(db.writableDatabase, address, subId)
+            upsertParticipant(db.writableDatabase, address)
             db.writableDatabase.execSQL(
                 "INSERT OR IGNORE INTO conversation_recipients(conversation_id, address) VALUES(?,?)",
                 arrayOf(id, address)
@@ -2416,10 +2408,6 @@ class Repository(private val context: Context) {
     // own (chat details → Notifications) and that channel's settings in Android
     // (off / silent / sound). The app keeps no mute of its own — a second switch
     // could only ever disagree with the channel (#339).
-    //
-    // The `conversation_notifications` columns stay for restores: older backups
-    // carry `notifications_enabled` and `sound`, and dropping them would cost a
-    // migration for values nothing reads any more.
 
     /**
      * One conversation's notification-channel inputs, or null when the row is
@@ -3331,10 +3319,9 @@ class Repository(private val context: Context) {
                     target.execSQL("DELETE FROM messages")
                     target.execSQL("DELETE FROM conversations")
                     target.execSQL("DELETE FROM participants")
-                    // Replace also owns the per-chat settings and the blocklist:
-                    // the backup's rows are what the restored database should
-                    // have, exactly as the file-swap path leaves them.
-                    target.execSQL("DELETE FROM conversation_notifications")
+                    // Replace also owns the blocklist: the backup's rows are
+                    // what the restored database should have, exactly as the
+                    // file-swap path leaves them.
                     target.execSQL("DELETE FROM blocked_numbers")
                 }
                 val conversationColumns = mutableSetOf<String>()
@@ -3522,37 +3509,23 @@ class Repository(private val context: Context) {
                     )
                 }
 
-                // conversation_notifications arrived after v8, so a backup from an
-                // older build simply does not have the table. Per-conversation
-                // notification settings are then left at their default, which is
-                // what a fresh conversation gets anyway.
-                if (backupHasTable(backup, "conversation_notifications")) {
-                    // A per-conversation sound only exists from schema v29; an
-                    // older backup has the table without the column, so the
-                    // select has to adapt rather than assume it.
-                    val hasSound = backupHasColumn(backup, "conversation_notifications", "sound")
-                    val columns = if (hasSound) "conversation_id,notifications_enabled,sound"
-                    else "conversation_id,notifications_enabled"
+                // Cleanup rules (v36); before v38 a rule had Skip Trash
+                // instead of a destination, read the way v38 converted it.
+                if (backupHasTable(backup, "sender_cleanup")) {
+                    val destination = if (backupHasColumn(backup, "sender_cleanup", "destination")) "destination"
+                    else "CASE skip_trash WHEN 1 THEN 'delete' ELSE 'trash' END"
                     backup.rawQuery(
-                        "SELECT $columns FROM conversation_notifications", null
+                        "SELECT conversation_id,mode,minutes,keep_count,$destination FROM sender_cleanup", null
                     ).use { c ->
                         while (c.moveToNext()) {
                             val tId = convoMap[c.getLong(0)] ?: continue
-                            if (hasSound) {
-                                target.execSQL(
-                                    "INSERT OR IGNORE INTO conversation_notifications(conversation_id,notifications_enabled,sound) VALUES(?,?,?)",
-                                    arrayOf<Any?>(tId, c.getInt(1), c.getString(2) ?: "")
-                                )
-                            } else {
-                                target.execSQL(
-                                    "INSERT OR IGNORE INTO conversation_notifications(conversation_id,notifications_enabled) VALUES(?,?)",
-                                    arrayOf<Any?>(tId, c.getInt(1))
-                                )
-                            }
+                            target.execSQL(
+                                "INSERT OR IGNORE INTO sender_cleanup(conversation_id,mode,minutes,keep_count,destination) VALUES(?,?,?,?,?)",
+                                arrayOf<Any?>(tId, c.getString(1), c.getInt(2), c.getInt(3), c.getString(4))
+                            )
                         }
                     }
-                } else {
-                    Log.i(TAG_IMPORT, "backup predates conversation_notifications; using defaults")
+                    hasSenderCleanupRules = null
                 }
 
                 // Own copy patterns arrived with v40; an older backup has none.
@@ -4808,7 +4781,7 @@ class Repository(private val context: Context) {
                                 arrayOf(MmsSupport.TRANSPORT_MMS, message.id)
                             )
                             refreshed.add(cid)
-                            upsertParticipant(database, address, message.subId)
+                            upsertParticipant(database, address)
                             if (!message.isMe && present.isEmpty() && MmsBlockRouting.shouldNotify(decision)) imported.add(
                                 MmsSupport.InboundMms(
                                     address,
@@ -4981,12 +4954,6 @@ class Repository(private val context: Context) {
                     arrayOf(p.toString(), id.toString())
                 )
                 db.writableDatabase.execSQL(
-                    """UPDATE conversation_notifications SET conversation_id=?
-                       WHERE conversation_id=? AND NOT EXISTS(
-                         SELECT 1 FROM conversation_notifications WHERE conversation_id=?)""",
-                    arrayOf(p.toString(), id.toString(), p.toString())
-                )
-                db.writableDatabase.execSQL(
                     "DELETE FROM conversations WHERE id=?", arrayOf(id.toString())
                 )
             }
@@ -5003,7 +4970,7 @@ class Repository(private val context: Context) {
     /** One-shot (per install) migration to canonical E.164 addresses:
      *  1. rewrites each phone-number conversation's address to its E.164 form,
      *  2. folds conversations whose spellings normalize to the same person,
-     *  3. populates the participants table (display form, country, SIM),
+     *  3. populates the participants table (display form),
      *  4. renames fallback names that still hold the old raw address.
      *  Re-runs its display pass when the device region changes (SIM/locale).
      *  Safe to call repeatedly; actual work happens once. */
@@ -5086,12 +5053,6 @@ class Repository(private val context: Context) {
                             db.writableDatabase.execSQL(
                                 "UPDATE messages SET conversation_id=? WHERE conversation_id=?",
                                 arrayOf(primary.first.toString(), id.toString())
-                            )
-                            db.writableDatabase.execSQL(
-                                """UPDATE conversation_notifications SET conversation_id=?
-                                   WHERE conversation_id=? AND NOT EXISTS(
-                                     SELECT 1 FROM conversation_notifications WHERE conversation_id=?)""",
-                                arrayOf(primary.first.toString(), id.toString(), primary.first.toString())
                             )
                             db.writableDatabase.execSQL(
                                 "DELETE FROM conversations WHERE id=?", arrayOf(id.toString())

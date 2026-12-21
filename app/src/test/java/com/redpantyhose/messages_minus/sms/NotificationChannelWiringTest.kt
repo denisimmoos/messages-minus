@@ -96,37 +96,13 @@ class NotificationChannelWiringTest {
     }
 
     @Test
-    fun thePerConversationSoundColumnStaysForRestores() {
-        // Nothing reads the column any more — a chat's tone belongs to its system
-        // channel — but backups written before the change still carry it, so the
-        // schema and the restore path keep it rather than paying for a migration.
-        // Schema and its migrations live in Db since its extraction.
+    fun thePerConversationTableIsGone() {
+        // Nothing read conversation_notifications since the channels took over
+        // (#339); v42 drops it, and a restore no longer copies it.
         val schema = src("data/Db.kt")
-        assertTrue(
-            "fresh schema lost the sound column",
-            schema.contains("notifications_enabled INTEGER NOT NULL DEFAULT 1,\n                sound TEXT NOT NULL DEFAULT ''")
-        )
-        assertTrue(
-            "no v29 migration for the sound column",
-            schema.contains("ALTER TABLE conversation_notifications ADD COLUMN sound TEXT NOT NULL DEFAULT ''")
-        )
-    }
-
-    @Test
-    fun backupImportCarriesTheConversationSoundButToleratesOldBackups() {
-        val repo = src("data/Repository.kt")
-        assertTrue(
-            "backup import never looks for the sound column",
-            repo.contains("backupHasColumn(backup, \"conversation_notifications\", \"sound\")")
-        )
-        assertTrue(
-            "old backups (no sound column) must still import",
-            repo.contains("\"conversation_id,notifications_enabled\"")
-        )
-        assertTrue(
-            "sound is not selected on a v29 backup",
-            repo.contains("\"conversation_id,notifications_enabled,sound\"")
-        )
+        assertTrue(schema.contains("DROP TABLE IF EXISTS conversation_notifications"))
+        assertTrue(!schema.contains("CREATE TABLE conversation_notifications(\n                conversation_id INTEGER PRIMARY KEY REFERENCES conversations(id) ON DELETE CASCADE,\n                notifications_enabled INTEGER NOT NULL DEFAULT 1,\n                sound"))
+        assertTrue(!src("data/Repository.kt").contains("conversation_notifications"))
     }
 
     @Test

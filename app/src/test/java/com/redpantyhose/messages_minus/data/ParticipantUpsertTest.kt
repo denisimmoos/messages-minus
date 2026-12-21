@@ -42,12 +42,13 @@ class ParticipantUpsertTest {
     }
 
     @Test
-    fun everyColumnTheUpsertKeptIsStillWritten() {
-        listOf(
-            "normalized_destination", "send_destination", "display_destination",
-            "comparable_destination", "country_code", "sub_id"
-        ).forEach { column ->
+    fun theUpsertWritesOnlyTheColumnsThatAreRead() {
+        listOf("normalized_destination", "display_destination").forEach { column ->
             assertTrue("$column is no longer written", upsert.contains("\"$column\""))
+        }
+        // Dropped in v42: written on every message, read by nothing.
+        listOf("send_destination", "comparable_destination", "country_code", "sub_id").forEach { column ->
+            assertTrue("$column is written again", !upsert.contains("\"$column\""))
         }
         assertTrue(
             "a concurrent writer's row is refreshed rather than left stale",
