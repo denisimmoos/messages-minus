@@ -10,5 +10,6 @@ Every UI change is shown as a mockup before it is built (`.agents/skills/new-fea
 | [tap-to-copy](tap-to-copy/README.md) | Settings › Chats › Tap to copy | #3, #29 |
 | [mute-chat](mute-chat/README.md) | Mute a single chat | #5 |
 | [open-as-link](open-as-link/README.md) | Own patterns: open the match as a link | #32 |
+| [message-gestures](message-gestures/README.md) | Swipe and double-tap a message | #33 |
 
 The permissions page (#28) and location links (#30) have no mockup here: #28's was never saved as an image, and #30 changed no screen layout.
