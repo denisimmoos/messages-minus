@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">पिन किए गए संवाद</string>
     <string name="settings_swipe_actions_title">स्वाइप क्रियाएँ</string>
     <string name="settings_unread_top_title">पढ़े नहीं शीर्ष पर</string>
-    <string name="settings_drafts_title">ड्राफ्ट</string>
-    <string name="settings_drafts_subtitle">अभेजे गए पाठ को ड्राफ्ट के रूप में ऑटो-सहेजें</string>
     <string name="settings_scheduled_title">शीड्यूल किए गए संदेश</string>
     <string name="settings_delayed_title">विलंबित भेजना</string>
     <string name="settings_delay_secs_title">सेकंड में देरी</string>

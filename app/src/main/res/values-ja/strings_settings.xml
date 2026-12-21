@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">ピン留めされた会話</string>
     <string name="settings_swipe_actions_title">スワイプアクション</string>
     <string name="settings_unread_top_title">未読を上部に</string>
-    <string name="settings_drafts_title">下書き</string>
-    <string name="settings_drafts_subtitle">未送信テキストを自動で下書きとして保存</string>
     <string name="settings_scheduled_title">スケジュールメッセージ</string>
     <string name="settings_delayed_title">送信遅延</string>
     <string name="settings_delay_secs_title">遅延秒数</string>

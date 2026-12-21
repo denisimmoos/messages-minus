@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">گفتگوهای سنجاق‌شده</string>
     <string name="settings_swipe_actions_title">کنش‌های کشیدن</string>
     <string name="settings_unread_top_title">خوانده‌نشده‌ها در بالا</string>
-    <string name="settings_drafts_title">پیش‌نویس‌ها</string>
-    <string name="settings_drafts_subtitle">ذخیره خودکار متن ارسال‌نشده به‌عنوان پیش‌نویس</string>
     <string name="settings_scheduled_title">پیام‌های زمان‌بندی‌شده</string>
     <string name="settings_delayed_title">ارسال با تأخیر</string>
     <string name="settings_delay_secs_title">ثانیه‌های تأخیر</string>

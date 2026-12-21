@@ -28,12 +28,7 @@ class InboxSettingsOptionsTest {
     }
 
     @Test
-    fun theInboxScreenOwnsBothSwitches() {
-        assertTrue(
-            "the Drafts switch is not on the inbox screen",
-            inbox.contains("R.string.settings_drafts_title") &&
-                inbox.contains("vm.settings.draftsEnabled = it")
-        )
+    fun theInboxScreenOwnsTheSimSwitch() {
         assertTrue(
             "the SIM indicator switch is not on the inbox screen",
             inbox.contains("R.string.settings_sim_indicator") &&
@@ -50,12 +45,6 @@ class InboxSettingsOptionsTest {
             "nothing reads the SIM indicator any more, so the switch is decorative",
             chat.contains("vm.settings.showSimIndicator")
         )
-        val list = source("app/src/main/java/com/redpantyhose/messages_minus/ui/ConversationsScreen.kt")
-        assertTrue(
-            "nothing reads the drafts setting any more, so the switch is decorative",
-            list.contains("draftsEnabled = vm.settings.draftsEnabled") ||
-                list.contains("settings.draftsEnabled")
-        )
     }
 
     @Test
@@ -63,10 +52,6 @@ class InboxSettingsOptionsTest {
         val inboxRows = SettingsSearch.NEW_OPTIONS
             .filter { it.route == SettingsSearch.Route.INBOX }
             .map { it.rowRes }
-        assertTrue(
-            "searching Drafts does not lead to the inbox screen",
-            inboxRows.contains(R.string.settings_drafts_title)
-        )
         assertTrue(
             "searching SIM indicator does not lead to the inbox screen",
             inboxRows.contains(R.string.settings_sim_indicator)

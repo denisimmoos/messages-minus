@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">Pinned conversations</string>
     <string name="settings_swipe_actions_title">Swipe actions</string>
     <string name="settings_unread_top_title">Unread at top</string>
-    <string name="settings_drafts_title">Drafts</string>
-    <string name="settings_drafts_subtitle">Auto-save unsent text as drafts</string>
     <string name="settings_scheduled_title">Scheduled messages</string>
     <string name="settings_delayed_title">Delayed sending</string>
     <string name="settings_delay_secs_title">Delay seconds</string>

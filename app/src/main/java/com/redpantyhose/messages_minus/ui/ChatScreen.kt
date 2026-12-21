@@ -1588,7 +1588,7 @@ fun ChatScreen(
     // clean back-navigation. The first loaded value is the stored draft, so
     // it is adopted as "already saved" rather than rewritten.
     LaunchedEffect(draft, draftLoaded) {
-        if (!draftLoaded || !vm.settings.draftsEnabled) return@LaunchedEffect
+        if (!draftLoaded) return@LaunchedEffect
         val saved = lastSavedDraft
         if (saved == null) {
             lastSavedDraft = draft

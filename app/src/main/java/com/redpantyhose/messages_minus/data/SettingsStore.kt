@@ -82,7 +82,6 @@ class SettingsStore(context: Context) {
         const val KEY_PERMANENT_DELETE = "permanent_delete_enabled"
         const val KEY_PERMANENT_DELETE_WARN = "permanent_delete_warn"
         const val KEY_REVERSE_SWIPE = "reverse_swipe_enabled"
-        const val KEY_DRAFTS_ENABLED = "drafts_enabled"
         const val KEY_SWIPE_LEFT_ACTION = "swipe_left_action"
         const val KEY_SWIPE_RIGHT_ACTION = "swipe_right_action"
         const val KEY_LINK_WARNING = "link_open_warning_enabled"
@@ -91,7 +90,8 @@ class SettingsStore(context: Context) {
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
             "retention_keyword_messages", "use_new_ui", "archiving_enabled",
             "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system",
-            "default_sms_prompt_seen", "bubble_back_closes", "forwarding_enabled"
+            "default_sms_prompt_seen", "bubble_back_closes", "forwarding_enabled",
+            "drafts_enabled"
         )
 
         /** Per-conversation preferences of removed features: one key per chat. */
@@ -269,11 +269,6 @@ class SettingsStore(context: Context) {
     var retentionBlockedSenders: Boolean
         get() = prefs.getBoolean(KEY_RETENTION_BLOCKED, true)
         set(v) { prefs.edit().putBoolean(KEY_RETENTION_BLOCKED, v).apply(); _revision.value++ }
-
-    /** Whether unsent text is kept as a draft and shown in the list. */
-    var draftsEnabled: Boolean
-        get() = prefs.getBoolean(KEY_DRAFTS_ENABLED, true)
-        set(v) { prefs.edit().putBoolean(KEY_DRAFTS_ENABLED, v).apply(); _revision.value++ }
 
     /**
      * The legacy master "swipe actions" switch.

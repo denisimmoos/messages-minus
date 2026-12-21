@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">Conversations épinglées</string>
     <string name="settings_swipe_actions_title">Gestes de balayage</string>
     <string name="settings_unread_top_title">Non lus en haut</string>
-    <string name="settings_drafts_title">Brouillons</string>
-    <string name="settings_drafts_subtitle">Sauvegarde automatique du texte non envoyé en brouillons</string>
     <string name="settings_scheduled_title">Messages planifiés</string>
     <string name="settings_delayed_title">Envoi différé</string>
     <string name="settings_delay_secs_title">Secondes de délai</string>

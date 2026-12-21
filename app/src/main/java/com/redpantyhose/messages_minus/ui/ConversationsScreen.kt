@@ -274,7 +274,6 @@ fun ConversationsScreen(
     val rowSettings = remember(settingsRevision) {
         RowSettings(
             pinnedEnabled = vm.settings.pinnedEnabled,
-            draftsEnabled = vm.settings.draftsEnabled,
             blockingEnabled = vm.settings.blockingEnabled,
             swipeEnabled = leftSwipe || rightSwipe,
             swipeLeftAction = vm.settings.swipeLeftAction,
@@ -1181,7 +1180,6 @@ fun SwipeAction.a11yLabelRes(unread: Boolean): Int = when (this) {
 
 internal data class RowSettings(
     val pinnedEnabled: Boolean,
-    val draftsEnabled: Boolean = true,
     val reverseSwipe: Boolean = false,
     val blockingEnabled: Boolean,
     val swipeEnabled: Boolean,
@@ -1210,7 +1208,7 @@ internal fun ConversationRow(
     val senderLabel = ContactDetails.listLabel(
         convo.groupTitle, convo.name, convo.address, BidiText.ltr(convo.display)
     )
-    val hasDraft = settings.draftsEnabled && convo.draft.isNotBlank()
+    val hasDraft = convo.draft.isNotBlank()
     val scheduledLabel = LocalScheduledPreview.current[convo.id]
     val previewLabel = ConversationPreview.text(
         convo,
@@ -1218,8 +1216,7 @@ internal fun ConversationRow(
         scheduledLabel,
         context.getString(R.string.chat_draft_prefix),
         context.getString(R.string.chat_scheduled_prefix),
-        context.getString(R.string.convo_your_prefix),
-        draftsShown = settings.draftsEnabled
+        context.getString(R.string.convo_your_prefix)
     )
     val a11yLabel = A11y.describe(
         senderLabel,
