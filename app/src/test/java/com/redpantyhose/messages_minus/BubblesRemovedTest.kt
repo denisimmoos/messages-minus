@@ -76,7 +76,7 @@ class BubblesRemovedTest {
 
     @Test
     fun upgradedInstallsDropTheBubblePreferences() {
-        val stored = setOf("bubble_back_closes", "bubble_off_12", "bubble_off_7", "theme_mode", "notifications_enabled")
+        val stored = setOf("bubble_back_closes", "bubble_off_12", "bubble_off_7", "theme_mode", "swipe_actions_enabled")
         assertEquals(
             setOf("bubble_back_closes", "bubble_off_12", "bubble_off_7"),
             SettingsStore.staleKeys(stored).toSet()

@@ -34,8 +34,6 @@ class SettingsStore(context: Context) {
         const val THEME_DYNAMIC_AMOLED = "dynamic_amoled"
 
         const val KEY_THEME = "theme_mode"
-        const val KEY_NOTIFICATIONS = "notifications_enabled"
-        const val KEY_SOUNDS = "message_sounds_enabled"
         const val KEY_DELIVERY_REPORTS = "delivery_reports_enabled"
         const val KEY_SIM_SUBSCRIPTION_ID = "sim_subscription_id"
         const val KEY_PINNED_ENABLED = "pinned_enabled"
@@ -45,7 +43,6 @@ class SettingsStore(context: Context) {
         const val KEY_ARCHIVE_INBOUND_CHOICE_ASKED = "archive_inbound_choice_asked"
         const val KEY_KEEP_ARCHIVED_ON_INBOUND = "keep_archived_on_inbound"
         const val KEY_SWIPE_ACTIONS_ENABLED = "swipe_actions_enabled"
-        const val KEY_BLOCKING_ENABLED = "blocking_enabled"
         const val KEY_RETENTION_TRASH_DAYS = "retention_trash_days"
         const val KEY_RETENTION_SPAM_DAYS = "retention_spam_days"
         const val KEY_RETENTION_ENABLED = "retention_enabled"
@@ -104,7 +101,9 @@ class SettingsStore(context: Context) {
             "pinch_zoom_enabled",
             // #35: the Accessibility screen removed; text follows Android's font size.
             "a11y_enabled", "a11y_font_scale", "a11y_bold", "a11y_high_contrast",
-            "a11y_reduce_motion", "a11y_large_touch"
+            "a11y_reduce_motion", "a11y_large_touch",
+            // #35: master switches nothing in the app could turn off.
+            "notifications_enabled", "message_sounds_enabled", "blocking_enabled"
         )
 
         /** Per-conversation preferences of removed features: one key per chat. */
@@ -121,7 +120,6 @@ class SettingsStore(context: Context) {
         const val KEY_LAST_BACKUP_AT = "last_backup_at"
         const val KEY_LAST_BACKUP_OK = "last_backup_ok"
         const val KEY_LAST_BACKUP_DETAIL = "last_backup_detail"
-        const val DEFAULTS_NOTIFICATIONS = true
         const val DEFAULTS_SOUNDS = true
         const val DEFAULTS_DELIVERY = false
         const val DEFAULTS_SIM_SUBSCRIPTION_ID = -1
@@ -144,14 +142,6 @@ class SettingsStore(context: Context) {
     /** The calendar dates render in, from the phone's language; never [CalendarSystem.AUTO]. */
     val calendarSystem: CalendarSystem
         get() = CalendarSystem.forLanguage(Locale.getDefault())
-
-    var notificationsEnabled: Boolean
-        get() = prefs.getBoolean(KEY_NOTIFICATIONS, DEFAULTS_NOTIFICATIONS)
-        set(v) { prefs.edit().putBoolean(KEY_NOTIFICATIONS, v).apply(); _revision.value++ }
-
-    var soundsEnabled: Boolean
-        get() = prefs.getBoolean(KEY_SOUNDS, DEFAULTS_SOUNDS)
-        set(v) { prefs.edit().putBoolean(KEY_SOUNDS, v).apply(); _revision.value++ }
 
     var deliveryReportsEnabled: Boolean
         get() = prefs.getBoolean(KEY_DELIVERY_REPORTS, DEFAULTS_DELIVERY)
@@ -253,10 +243,6 @@ class SettingsStore(context: Context) {
     var pinnedEnabled: Boolean
         get() = prefs.getBoolean(KEY_PINNED_ENABLED, true)
         set(v) { prefs.edit().putBoolean(KEY_PINNED_ENABLED, v).apply(); _revision.value++ }
-
-    var blockingEnabled: Boolean
-        get() = prefs.getBoolean(KEY_BLOCKING_ENABLED, true)
-        set(v) { prefs.edit().putBoolean(KEY_BLOCKING_ENABLED, v).apply(); _revision.value++ }
 
     var retentionTrashDays: Int
         get() = RetentionPolicy.normalizedDays(

@@ -60,7 +60,8 @@ class SpamModeTest {
                 "bubble_back_closes", "forwarding_enabled", "drafts_enabled", "emoji_button_enabled", "emoji_recents",
                 "notif_action_delete", "pinch_zoom_enabled",
                 "a11y_enabled", "a11y_font_scale", "a11y_bold", "a11y_high_contrast",
-                "a11y_reduce_motion", "a11y_large_touch"),
+                "a11y_reduce_motion", "a11y_large_touch",
+                "notifications_enabled", "message_sounds_enabled", "blocking_enabled"),
             SettingsStore.RETIRED_KEYS
         )
     }

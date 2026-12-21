@@ -179,8 +179,7 @@ class TransferLogTest {
             permissions = emptyList(),
             locale = "en_US",
             timeZone = "UTC",
-            themeMode = "system",
-            notificationsEnabled = true
+            themeMode = "system"
         ),
         selectedSubId = -1,
         phoneStateGranted = false,

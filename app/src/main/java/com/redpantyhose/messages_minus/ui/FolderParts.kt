@@ -32,7 +32,6 @@ import com.redpantyhose.messages_minus.data.TrashedMessage
 /** Folder rows are plain inbox rows: no swipe, no pin, no Block. */
 private val folderRowSettings = RowSettings(
     pinnedEnabled = false,
-    blockingEnabled = false,
     swipeEnabled = false
 )
 

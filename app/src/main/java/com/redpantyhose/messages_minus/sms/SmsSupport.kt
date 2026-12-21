@@ -445,15 +445,10 @@ object NotificationHelper {
         com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(context, label, value)
     }
 
-    internal fun canPost(context: Context): Boolean {
-        val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
-        if (!app.repository.settings.notificationsEnabled) return false
-        if (android.os.Build.VERSION.SDK_INT >= 33 &&
-            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-            != PackageManager.PERMISSION_GRANTED
-        ) return false
-        return true
-    }
+    internal fun canPost(context: Context): Boolean =
+        android.os.Build.VERSION.SDK_INT < 33 ||
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
 
     fun show(
         context: Context,
@@ -834,16 +829,14 @@ object NotificationHelper {
      */
     internal fun shouldWake(
         keyguardLocked: Boolean,
-        notificationsEnabled: Boolean,
         receiveSoundEnabled: Boolean
     ): Boolean =
-        keyguardLocked && notificationsEnabled && receiveSoundEnabled
+        keyguardLocked && receiveSoundEnabled
 
-    /** Same policy, reading the three inputs off the settings store. */
+    /** Same policy, reading the sound switch off the settings store. */
     internal fun shouldWake(settings: SettingsStore, keyguardLocked: Boolean): Boolean =
         shouldWake(
             keyguardLocked = keyguardLocked,
-            notificationsEnabled = settings.notificationsEnabled,
             receiveSoundEnabled = settings.receiveSoundEnabled
         )
 

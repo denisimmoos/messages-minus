@@ -133,7 +133,6 @@ data class AppDetails(
     val resolvedAvatarInk: String = "",
     /** The edge the back-to-top shortcut animates in from, as the button declares it. */
     val backToTopEntry: String = "",
-    val notificationsEnabled: Boolean,
     val sendSound: Boolean = false,
     val receiveSound: Boolean = false,
     val privacyMode: Boolean = false,
@@ -322,7 +321,6 @@ object DiagnosticsReport {
             // value that would make two identical builds look different.
             appendLine("Avatar ink: ${data.appDetails.resolvedAvatarInk} on the fixed GM palette")
             appendLine("Reduce motion (system): ${data.appDetails.systemReduceMotion}")
-            appendLine("Notifications enabled: ${data.appDetails.notificationsEnabled}")
             appendLine("Full-screen intent: ${if (data.appDetails.fullScreenIntentGranted) "granted" else "denied"}")
             appendLine("Exact alarms: ${if (data.appDetails.exactAlarmsAllowed) "allowed" else "not allowed, scheduled sends may be late"}")
             appendLine("Channel importance: ${data.appDetails.channelImportanceLabel}")
@@ -722,7 +720,6 @@ object DiagnosticsReport {
                 )
             ),
             backToTopEntry = BackToTop.ENTRY_DESCRIPTION,
-            notificationsEnabled = settings.notificationsEnabled,
             sendSound = settings.sendSoundEnabled,
             receiveSound = settings.receiveSoundEnabled,
             privacyMode = settings.privacyModeEnabled,

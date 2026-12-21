@@ -537,7 +537,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             SmsSender.groupMmsEnabled(getApplication(), subId)
         ) {
             val stored = repo.sendTextAsMms(conversationId, body, subId) ?: return
-            if (settings.soundsEnabled) NotificationHelper.playSentSound(getApplication())
+            NotificationHelper.playSentSound(getApplication())
             val handedOff = SmsSender.sendMms(
                 getApplication(), listOf(stored.id), recipients, emptyList(), subId, body
             )
@@ -548,7 +548,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         val stored = repo.sendText(conversationId, body, subId) ?: return
-        if (settings.soundsEnabled) NotificationHelper.playSentSound(getApplication())
+        NotificationHelper.playSentSound(getApplication())
         // A group is one stored message sent once per recipient. The row is
         // marked failed only when every hand-off failed, since a partial
         // send is still a send.
@@ -638,9 +638,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             // The rows exist now, so the composer may stop holding the pictures
             // and their caption; the hand-off below only decides the status.
             onStored(stored.size)
-            if (settings.soundsEnabled) {
-                NotificationHelper.playSentSound(getApplication(), "mms")
-            }
+            NotificationHelper.playSentSound(getApplication(), "mms")
             // A group MMS addresses every member in one PDU, unlike SMS which
             // is sent once per person.
             val recipients = repo.conversationRecipients(conversationId)

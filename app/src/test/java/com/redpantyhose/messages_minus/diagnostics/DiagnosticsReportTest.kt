@@ -26,8 +26,7 @@ class DiagnosticsReportTest {
         ),
         locale = "en_US",
         timeZone = "America/New_York",
-        themeMode = "system",
-        notificationsEnabled = true
+        themeMode = "system"
     )
     private val deviceExtra = DeviceExtra(
         release = "15",

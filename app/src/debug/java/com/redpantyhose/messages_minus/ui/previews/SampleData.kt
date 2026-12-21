@@ -134,13 +134,11 @@ internal fun sampleContact(
 internal val fullRowSettings = RowSettings(
     pinnedEnabled = true,
     reverseSwipe = false,
-    blockingEnabled = true,
     swipeEnabled = true
 )
 
 /** Everything off, which is the minimal row a user can configure. */
 internal val minimalRowSettings = RowSettings(
     pinnedEnabled = false,
-    blockingEnabled = false,
     swipeEnabled = false
 )

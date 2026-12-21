@@ -1744,7 +1744,6 @@ fun ChatScreen(
                 currentSimId = currentSimId,
                 menuOpen = menuOpen,
                 numberIsBlocked = numberIsBlocked,
-                blockingEnabled = vm.settings.blockingEnabled,
                 sendCountdown = sendCountdown,
                 onBack = ::leaveChat,
                 onOpenDetails = onOpenDetails,
@@ -2706,7 +2705,6 @@ internal fun ChatTopBar(
     currentSimId: Int,
     menuOpen: Boolean,
     numberIsBlocked: Boolean,
-    blockingEnabled: Boolean,
     sendCountdown: Int,
     onBack: () -> Unit,
     onOpenDetails: () -> Unit,
@@ -2839,18 +2837,16 @@ internal fun ChatTopBar(
                         text = { Text(stringResource(R.string.chat_delete)) },
                         onClick = { onMenuDismiss(); onDelete() }
                     )
-                    if (blockingEnabled) {
-                        if (numberIsBlocked) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.chat_unblock_number)) },
-                                onClick = { onMenuDismiss(); onUnblock() }
-                            )
-                        } else {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.spam_mark)) },
-                                onClick = { onMenuDismiss(); onBlock() }
-                            )
-                        }
+                    if (numberIsBlocked) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.chat_unblock_number)) },
+                            onClick = { onMenuDismiss(); onUnblock() }
+                        )
+                    } else {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.spam_mark)) },
+                            onClick = { onMenuDismiss(); onBlock() }
+                        )
                     }
                 }
             }

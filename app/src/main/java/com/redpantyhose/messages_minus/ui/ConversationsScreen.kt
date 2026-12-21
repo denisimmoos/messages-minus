@@ -277,7 +277,6 @@ fun ConversationsScreen(
     val rowSettings = remember(settingsRevision) {
         RowSettings(
             pinnedEnabled = vm.settings.pinnedEnabled,
-            blockingEnabled = vm.settings.blockingEnabled,
             swipeEnabled = leftSwipe || rightSwipe,
             swipeLeftAction = vm.settings.swipeLeftAction,
             swipeRightAction = vm.settings.swipeRightAction,
@@ -881,10 +880,8 @@ fun ConversationsScreen(
                     SheetActionRow(Icons.Rounded.Delete, stringResource(R.string.sheet_delete), MaterialTheme.colorScheme.error) {
                         sheetConvoId = -1L; moveToTrash(sheetConvo)
                     }
-                    if (rowSettings.blockingEnabled) {
-                        SheetActionRow(Icons.Rounded.Block, stringResource(R.string.spam_mark), MaterialTheme.colorScheme.error) {
-                            spamDialogConvo = sheetConvo; sheetConvoId = -1L
-                        }
+                    SheetActionRow(Icons.Rounded.Block, stringResource(R.string.spam_mark), MaterialTheme.colorScheme.error) {
+                        spamDialogConvo = sheetConvo; sheetConvoId = -1L
                     }
                 }
             }
@@ -1250,7 +1247,6 @@ fun SwipeAction.a11yLabelRes(unread: Boolean): Int = when (this) {
 internal data class RowSettings(
     val pinnedEnabled: Boolean,
     val reverseSwipe: Boolean = false,
-    val blockingEnabled: Boolean,
     val swipeEnabled: Boolean,
     val swipeLeftAction: SwipeAction = SwipeAction.ARCHIVE,
     val swipeRightAction: SwipeAction = SwipeAction.DELETE,

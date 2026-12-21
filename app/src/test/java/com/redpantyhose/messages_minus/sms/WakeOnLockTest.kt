@@ -11,7 +11,6 @@ class WakeOnLockTest {
         assertTrue(
             NotificationHelper.shouldWake(
                 keyguardLocked = true,
-                notificationsEnabled = true,
                 receiveSoundEnabled = true
             )
         )
@@ -22,18 +21,6 @@ class WakeOnLockTest {
         assertFalse(
             NotificationHelper.shouldWake(
                 keyguardLocked = false,
-                notificationsEnabled = true,
-                receiveSoundEnabled = true
-            )
-        )
-    }
-
-    @Test
-    fun neverWakesWithNotificationsOff() {
-        assertFalse(
-            NotificationHelper.shouldWake(
-                keyguardLocked = true,
-                notificationsEnabled = false,
                 receiveSoundEnabled = true
             )
         )
@@ -44,7 +31,6 @@ class WakeOnLockTest {
         assertFalse(
             NotificationHelper.shouldWake(
                 keyguardLocked = true,
-                notificationsEnabled = true,
                 receiveSoundEnabled = false
             )
         )
@@ -55,7 +41,6 @@ class WakeOnLockTest {
         assertTrue(
             NotificationHelper.shouldWake(
                 keyguardLocked = true,
-                notificationsEnabled = true,
                 receiveSoundEnabled = true
             )
         )
