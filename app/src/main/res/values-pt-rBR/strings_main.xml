@@ -53,7 +53,6 @@
     <string name="notification_channel_convo_desc">Notificações desta conversa</string>
     <string name="notif_title_private">Nova mensagem</string>
     <string name="notif_body_private">Você tem uma nova mensagem</string>
-    <string name="notif_action_delete">Excluir</string>
     <string name="notif_action_reply">Responder</string>
     <string name="notif_action_mark_read">Marcar como lida</string>
     <string name="notif_you">Você</string>

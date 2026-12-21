@@ -73,7 +73,6 @@ class SettingsStore(context: Context) {
         const val KEY_RECEIVE_SOUND = "receive_sound_enabled"
         const val KEY_NOTIF_ACTION_REPLY = "notif_action_reply"
         const val KEY_NOTIF_ACTION_MARK_READ = "notif_action_mark_read"
-        const val KEY_NOTIF_ACTION_DELETE = "notif_action_delete"
         const val KEY_SUGGESTED_REPLIES = "suggested_replies_enabled"
         const val KEY_SHOW_SIM_INDICATOR = "show_sim_indicator"
         const val KEY_MMS_ENABLED = "mms_enabled"
@@ -89,7 +88,8 @@ class SettingsStore(context: Context) {
             "retention_keyword_messages", "use_new_ui", "archiving_enabled",
             "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system",
             "default_sms_prompt_seen", "bubble_back_closes", "forwarding_enabled",
-            "drafts_enabled", "emoji_button_enabled", "emoji_recents"
+            "drafts_enabled", "emoji_button_enabled", "emoji_recents",
+            "notif_action_delete"
         )
 
         /** Per-conversation preferences of removed features: one key per chat. */
@@ -369,10 +369,6 @@ class SettingsStore(context: Context) {
     var notifActionMarkRead: Boolean
         get() = prefs.getBoolean(KEY_NOTIF_ACTION_MARK_READ, true)
         set(v) { prefs.edit().putBoolean(KEY_NOTIF_ACTION_MARK_READ, v).apply(); _revision.value++ }
-
-    var notifActionDelete: Boolean
-        get() = prefs.getBoolean(KEY_NOTIF_ACTION_DELETE, true)
-        set(v) { prefs.edit().putBoolean(KEY_NOTIF_ACTION_DELETE, v).apply(); _revision.value++ }
 
     /**
      * One-tap replies above the composer and on the notification (#483). Off by

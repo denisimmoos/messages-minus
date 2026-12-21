@@ -49,8 +49,6 @@
     <string name="settings_notif_action_reply_subtitle">نمایش دکمه پاسخ روی اعلان</string>
     <string name="settings_notif_action_mark_read_title">کنش علامت‌گذاری به‌عنوان خوانده‌شده</string>
     <string name="settings_notif_action_mark_read_subtitle">نمایش دکمه خوانده‌شدن روی اعلان</string>
-    <string name="settings_notif_action_delete_title">کنش حذف</string>
-    <string name="settings_notif_action_delete_subtitle">نمایش دکمه حذف روی اعلان</string>
     <string name="settings_suggested_replies_title">پاسخ‌های پیشنهادی</string>
     <string name="settings_suggested_replies_subtitle">پاسخ‌های یک‌لمسی بالای کادر پیام و روی اعلان پیشنهاد شود</string>
     <string name="settings_delivery_reports_title">گزارش‌های تحویل</string>

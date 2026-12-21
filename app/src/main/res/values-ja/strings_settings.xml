@@ -49,8 +49,6 @@
     <string name="settings_notif_action_reply_subtitle">通知に返信ボタンを表示</string>
     <string name="settings_notif_action_mark_read_title">既読にするアクション</string>
     <string name="settings_notif_action_mark_read_subtitle">通知に既読にするボタンを表示</string>
-    <string name="settings_notif_action_delete_title">削除アクション</string>
-    <string name="settings_notif_action_delete_subtitle">通知に削除ボタンを表示</string>
     <string name="settings_suggested_replies_title">返信の候補</string>
     <string name="settings_suggested_replies_subtitle">メッセージ欄の上と通知にワンタップの返信を表示します</string>
     <string name="settings_delivery_reports_title">配信レポート</string>

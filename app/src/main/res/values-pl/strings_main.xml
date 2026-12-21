@@ -53,7 +53,6 @@
     <string name="notification_channel_convo_desc">Powiadomienia dla tej rozmowy</string>
     <string name="notif_title_private">Nowa wiadomość</string>
     <string name="notif_body_private">Masz nową wiadomość</string>
-    <string name="notif_action_delete">Usuń</string>
     <string name="notif_action_reply">Odpowiedz</string>
     <string name="notif_action_mark_read">Oznacz jako przeczytane</string>
     <string name="notif_you">Ty</string>

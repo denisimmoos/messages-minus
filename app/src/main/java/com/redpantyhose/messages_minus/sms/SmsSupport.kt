@@ -559,21 +559,6 @@ object NotificationHelper {
             0, context.getString(R.string.notif_action_mark_read), markReadIntent
         ).build()
 
-        val deleteData = Intent(context, DeleteMessageReceiver::class.java)
-        deleteData.action = DeleteMessageReceiver.ACTION_DELETE
-        deleteData.setPackage(context.packageName)
-        deleteData.putExtra(DeleteMessageReceiver.EXTRA_ADDRESS, from)
-        deleteData.putExtra(DeleteMessageReceiver.EXTRA_NOTIF_ID, notifId)
-        convoId?.let { deleteData.putExtra(DeleteMessageReceiver.EXTRA_CONVERSATION_ID, it) }
-        val deleteIntent = PendingIntent.getBroadcast(
-            context, reqCode + 2000,
-            deleteData,
-            PendingIntent.FLAG_IMMUTABLE
-        )
-        val deleteAction = NotificationCompat.Action.Builder(
-            0, context.getString(R.string.notif_action_delete), deleteIntent
-        ).build()
-
         val senderName = app.repository.contactNameFor(from) ?: from
         // The person's own picture in the panel and in the shortcut (#354
         // follow-up); privacy mode keeps the identity out of the shade's
@@ -709,11 +694,20 @@ object NotificationHelper {
             copyAction(body, whole = true, label = context.getString(R.string.notif_action_copy), offset = 4000)
 
         val actionSettings = app.repository.settings
-        if (copyCodeAction != null) builder.addAction(copyCodeAction)
-        if (copyMessageAction != null) builder.addAction(copyMessageAction)
-        if (actionSettings.notifActionReply && replyAction != null) builder.addAction(replyAction)
-        if (actionSettings.notifActionMarkRead) builder.addAction(markReadAction)
-        if (actionSettings.notifActionDelete) builder.addAction(deleteAction)
+        NotificationActionPlan.actions(
+            hasCode = copyCodeAction != null,
+            canCopy = copyMessageAction != null,
+            canReply = replyAction != null,
+            replyOn = actionSettings.notifActionReply,
+            markReadOn = actionSettings.notifActionMarkRead
+        ).forEach { action ->
+            when (action) {
+                NotificationActionPlan.Action.COPY_CODE -> copyCodeAction?.let(builder::addAction)
+                NotificationActionPlan.Action.COPY -> copyMessageAction?.let(builder::addAction)
+                NotificationActionPlan.Action.REPLY -> replyAction?.let(builder::addAction)
+                NotificationActionPlan.Action.MARK_READ -> builder.addAction(markReadAction)
+            }
+        }
         try {
             NotificationManagerCompat.from(context).notify(notifId, builder.build())
         } catch (_: SecurityException) {

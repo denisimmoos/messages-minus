@@ -5,9 +5,9 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The notification's Reply, Mark as read and Delete actions are each opt-in from
+ * The notification's Reply and Mark as read actions are each opt-in from
  * Advanced settings (Notifications). Each action must be gated by its own
- * setting, and both UIs must expose the three toggles — the legacy UI keeps its
+ * setting, and both UIs must expose the two toggles — the legacy UI keeps its
  * notification options inline in the Advanced screen, the new UI uses the
  * dedicated Notification settings screen.
  */
@@ -25,20 +25,19 @@ class NotificationActionSettingsTest {
     @Test
     fun theBuilderGatesEachActionOnItsOwnSetting() {
         val sms = read("java/com/redpantyhose/messages_minus/sms/SmsSupport.kt")
-        listOf("notifActionReply", "notifActionMarkRead", "notifActionDelete").forEach { setting ->
+        listOf("notifActionReply", "notifActionMarkRead").forEach { setting ->
             assertTrue("SmsSupport never reads $setting", sms.contains(setting))
         }
     }
 
     @Test
-    fun theSettingsStoreDefinesTheThreeKeys() {
+    fun theSettingsStoreDefinesTheTwoKeys() {
         val store = read("java/com/redpantyhose/messages_minus/data/SettingsStore.kt")
         listOf(
             "KEY_NOTIF_ACTION_REPLY",
-            "KEY_NOTIF_ACTION_MARK_READ",
-            "KEY_NOTIF_ACTION_DELETE"
+            "KEY_NOTIF_ACTION_MARK_READ"
         ).forEach { key -> assertTrue("missing $key", store.contains(key)) }
-        listOf("notifActionReply", "notifActionMarkRead", "notifActionDelete").forEach { prop ->
+        listOf("notifActionReply", "notifActionMarkRead").forEach { prop ->
             assertTrue("missing property $prop", store.contains("var $prop:"))
         }
     }
@@ -80,12 +79,11 @@ class NotificationActionSettingsTest {
     }
 
     @Test
-    fun bothUisExposeTheThreeToggles() {
+    fun theUiExposesTheTwoToggles() {
         val newUi = read("java/com/redpantyhose/messages_minus/ui/AdvancedSubScreens.kt")
         val titles = listOf(
             "settings_notif_action_reply_title",
-            "settings_notif_action_mark_read_title",
-            "settings_notif_action_delete_title"
+            "settings_notif_action_mark_read_title"
         )
         listOf("new UI" to newUi).forEach { (label, src) ->
             titles.forEach { key ->

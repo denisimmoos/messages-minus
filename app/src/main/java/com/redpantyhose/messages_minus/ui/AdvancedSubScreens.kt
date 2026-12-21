@@ -63,7 +63,6 @@ fun NotificationSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     var receiveSound by remember(revision) { mutableStateOf(vm.settings.receiveSoundEnabled) }
     var actionReply by remember(revision) { mutableStateOf(vm.settings.notifActionReply) }
     var actionMarkRead by remember(revision) { mutableStateOf(vm.settings.notifActionMarkRead) }
-    var actionDelete by remember(revision) { mutableStateOf(vm.settings.notifActionDelete) }
     var suggestedReplies by remember(revision) { mutableStateOf(vm.settings.suggestedRepliesEnabled) }
 
     SettingsScaffold(
@@ -107,13 +106,6 @@ fun NotificationSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 subtitle = stringResource(R.string.settings_notif_action_mark_read_subtitle),
                 checked = actionMarkRead,
                 onChecked = { actionMarkRead = it; vm.settings.notifActionMarkRead = it }
-            )
-            SettingsRow(
-                position = RowPosition.MIDDLE,
-                title = stringResource(R.string.settings_notif_action_delete_title),
-                subtitle = stringResource(R.string.settings_notif_action_delete_subtitle),
-                checked = actionDelete,
-                onChecked = { actionDelete = it; vm.settings.notifActionDelete = it }
             )
             SettingsRow(
                 position = RowPosition.LAST,

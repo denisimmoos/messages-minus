@@ -50,10 +50,11 @@ class CopyCodeActionTest {
         assertTrue(src.contains("OtpNotificationPolicy.codeOf(text)"))
         assertTrue(src.contains("R.string.notif_action_copy_code, code"))
         assertTrue(src.contains(".setAuthenticationRequired(true)"))
-        val copyAt = src.indexOf("builder.addAction(copyCodeAction)")
-        val wholeAt = src.indexOf("builder.addAction(copyMessageAction)")
-        assertTrue(copyAt in 0 until wholeAt)
-        assertTrue(wholeAt < src.indexOf("builder.addAction(replyAction)"))
+        assertTrue(
+            "the order comes from NotificationActionPlan, which pins OTP, Copy, Reply",
+            src.contains("NotificationActionPlan.Action.COPY_CODE -> copyCodeAction?.let(builder::addAction)") &&
+                src.contains("NotificationActionPlan.Action.COPY -> copyMessageAction?.let(builder::addAction)")
+        )
         assertTrue(src.contains("copyAction(body, whole = true, label = context.getString(R.string.notif_action_copy)"))
     }
 

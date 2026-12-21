@@ -122,8 +122,8 @@ Most messages need no app at all.
 <details>
 <summary><code>Actions and sounds</code></summary>
 
-**Reply, Mark as read, Delete**\
-Buttons on the notification. Switch each one on or off in **Settings > Advanced settings > Notifications**.
+**Copy code, Copy, Reply, Mark as read**\
+Buttons on the notification, at most three, in that order. Switch Reply and Mark as read on or off in **Settings > Advanced settings > Notifications**.
 
 **Suggested replies**\
 One-tap answers above the message box and on the notification.

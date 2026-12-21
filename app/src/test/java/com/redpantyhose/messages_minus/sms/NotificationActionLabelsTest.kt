@@ -35,7 +35,7 @@ class NotificationActionLabelsTest {
 
     private fun value(key: String, dir: String): String? = strings(dir)[key]
 
-    private val labels = listOf("notif_action_reply", "notif_action_mark_read", "notif_action_delete")
+    private val labels = listOf("notif_action_reply", "notif_action_mark_read")
 
     @Test
     fun everyActionLabelComesFromAResource() {
