@@ -483,9 +483,7 @@ private fun InputBarPreview() {
                 placeholder = "Text message",
                 onDraftChange = {},
                 onSend = {},
-                onEmojiToggle = {},
                 onAttach = {},
-                showEmojiButton = true,
                 sims = listOf(
                     SimCard(
                         subscriptionId = 1,
@@ -519,9 +517,7 @@ private fun InputBarEmptyPreview() {
                 onDraftChange = {},
                 onSend = {},
                 onSchedule = {},
-                onEmojiToggle = {},
                 onAttach = {},
-                showEmojiButton = true
             )
         }
     }
@@ -542,9 +538,7 @@ private fun InputBarNearLimitPreview() {
                 placeholder = "Text message",
                 onDraftChange = {},
                 onSend = {},
-                onEmojiToggle = {},
                 onAttach = {},
-                showEmojiButton = true
             )
         }
     }
@@ -565,10 +559,8 @@ private fun InputBarTextOnlyPreview() {
                 placeholder = "Text message",
                 onDraftChange = {},
                 onSend = {},
-                onEmojiToggle = {},
                 onAttach = {},
                 attachEnabled = false,
-                showEmojiButton = false
             )
         }
     }
@@ -634,9 +626,7 @@ private fun InputBarSuggestionsPreview() {
                 placeholder = "Text message",
                 onDraftChange = {},
                 onSend = {},
-                onEmojiToggle = {},
                 onAttach = {},
-                showEmojiButton = true,
                 suggestions = listOf(ReplySuggestion.YES, ReplySuggestion.NO)
             )
         }

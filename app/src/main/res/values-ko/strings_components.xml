@@ -33,7 +33,6 @@
     <string name="icon_more_options">추가 옵션</string>
     <string name="icon_call">전화</string>
     <string name="icon_attach">첨부</string>
-    <string name="icon_emoji">이모지</string>
     <string name="icon_send">보내기</string>
     <string name="icon_close_search">검색 닫기</string>
     <string name="icon_back_to_inbox">받은 편지함으로 돌아가기</string>

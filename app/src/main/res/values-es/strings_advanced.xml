@@ -7,7 +7,6 @@
     <string name="settings_advanced_turn_off">Desactivar «</string>
     <string name="settings_advanced_turn_off_suffix">\" primero</string>
     <string name="settings_advanced_permanent_delete_on">La eliminación permanente está activada. Esta conversación y sus mensajes se eliminarán de tu dispositivo de inmediato — no se moverán a la papelera — y no podrán ser restaurados.</string>
-    <string name="settings_advanced_emoji_button">Botón de emoji</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">Las fotos, vídeos y contactos se envían por MMS</string>
     <string name="diagnostics_title">Diagnóstico</string>

@@ -8,7 +8,6 @@
     <string name="settings_advanced_turn_off_suffix">" first</string>
     <string name="settings_advanced_permanent_delete_on">Permanent delete is on. This conversation and its messages will be removed from your device right away — not moved to trash — and cannot be restored.</string>
 
-    <string name="settings_advanced_emoji_button">Emoji button</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">Pictures, videos and contacts are sent over MMS</string>
 

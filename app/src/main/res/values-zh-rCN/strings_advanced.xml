@@ -7,7 +7,6 @@
     <string name="settings_advanced_turn_off">关闭「</string>
     <string name="settings_advanced_turn_off_suffix">」</string>
     <string name="settings_advanced_permanent_delete_on">永久删除已开启。此对话及其消息将立即从您的设备上移除 — 不会移至回收站 — 且无法恢复。</string>
-    <string name="settings_advanced_emoji_button">表情符号按钮</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">照片、视频和联系人通过 MMS 发送</string>
     <string name="diagnostics_title">诊断</string>

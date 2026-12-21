@@ -71,7 +71,7 @@ class AttachTrayWiringTest {
 
     @Test
     fun openingTheTrayTakesTheKeyboardAway() {
-        val attach = chat.substringAfter("onAttach = {").substringBefore("showEmojiButton")
+        val attach = chat.substringAfter("onAttach = {").substringBefore("attachOpen = attachOpen,")
         assertTrue("opening the tray must clear focus", attach.contains("focusManager.clearFocus()"))
         assertTrue("and hide the keyboard", attach.contains("keyboard?.hide()"))
         assertTrue(

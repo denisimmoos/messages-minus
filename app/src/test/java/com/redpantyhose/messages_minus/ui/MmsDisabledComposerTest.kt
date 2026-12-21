@@ -9,8 +9,7 @@ import org.junit.Test
  * With MMS switched off the app sends text only.
  *
  * A voice note, a picture and a contact card are all MMS parts, so the composer
- * must not offer any of them. Turning MMS off turns the emoji setting on so the
- * button fills the empty slot; after that the setting alone hides the button.
+ * must not offer any of them.
  */
 class MmsDisabledComposerTest {
 
@@ -41,30 +40,10 @@ class MmsDisabledComposerTest {
     }
 
     @Test
-    fun theEmojiSettingAloneDecidesTheButton() {
+    fun theDraftTakesTheEmptySlotWhenThePlusIsGone() {
         assertTrue(
-            "the composer reads only the setting after the switch has done its job",
-            chat.contains("showEmojiButton = vm.settings.emojiButtonEnabled,")
-        )
-        assertFalse(
-            "there is no MMS override left in the composer",
-            chat.contains("showEmojiButton = vm.settings.emojiButtonEnabled ||")
-        )
-        assertTrue(
-            "it is drawn in the slot the plus had, not a second one",
-            chat.contains("if (!attachEnabled) {") && chat.contains("} else IconButton(onClick = onAttach) {")
-        )
-        assertTrue(
-            "the trailing emoji button must not double up",
-            chat.contains("if (showEmojiButton && attachEnabled) {")
-        )
-    }
-
-    @Test
-    fun theDraftTakesTheEmptyEmojiSlotWhenBothButtonsAreGone() {
-        assertTrue(
-            "one condition owns the leading slot",
-            chat.contains("val hasLeadingButton = attachEnabled || showEmojiButton")
+            "the plus alone owns the leading slot",
+            chat.contains("val hasLeadingButton = attachEnabled\n")
         )
         assertTrue(
             "the 48dp slot is composed only when a button fills it",
@@ -77,14 +56,10 @@ class MmsDisabledComposerTest {
     }
 
     @Test
-    fun turningMmsOffTurnsTheEmojiSettingOnButItCanBeDisabledAfter() {
+    fun oneHelperTurnsMmsOnAndOff() {
         assertTrue(
             "one helper owns the turn-off behaviour",
             main.contains("fun setMmsEnabled(enabled: Boolean)")
-        )
-        assertTrue(
-            "the emoji button fills the slot the plus left",
-            main.contains("if (!enabled) settings.emojiButtonEnabled = true")
         )
         assertTrue(
             "the settings switch uses that helper",

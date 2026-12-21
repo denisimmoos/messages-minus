@@ -7,7 +7,6 @@
     <string name="settings_advanced_turn_off">ابتدا «</string>
     <string name="settings_advanced_turn_off_suffix">» را خاموش کنید</string>
     <string name="settings_advanced_permanent_delete_on">حذف دائمی روشن است. این گفتگو و پیام‌هایش فوراً از دستگاه شما پاک می‌شوند و به سطل زباله نمی‌روند؛ بازیابی آن‌ها ممکن نیست.</string>
-    <string name="settings_advanced_emoji_button">دکمه ایموجی</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">عکس‌ها، ویدیوها و مخاطبین با MMS ارسال می‌شوند</string>
     <string name="diagnostics_title">عیب‌یابی</string>

@@ -90,7 +90,6 @@ class TranslationParityTest {
     fun newlyTranslatedKeysAreNotLeftInEnglish() {
         val mustBeLocalized = setOf(
             "access_open_conversation", "settings_accessibility_title", "a11y_font_130",
-            "settings_advanced_emoji_button",
             "diagnostics_clip_label", "settings_sim_unknown", "chat_moved_to_spam",
             "chat_select_all", "chat_trash", "message_details_title", "message_status_failed",
             "chat_alphanumeric_notice", "notif_you", "crash_report_title", "crash_report_message", "crash_report_clip_label",

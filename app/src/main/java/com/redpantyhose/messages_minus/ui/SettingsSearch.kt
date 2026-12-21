@@ -65,7 +65,6 @@ object SettingsSearch {
             R.string.settings_delivery_reports_title,
             R.string.settings_sim_indicator,
             R.string.settings_pinch_zoom_title,
-            R.string.settings_advanced_emoji_button,
             R.string.settings_blocking_title,
             R.string.settings_delayed_title,
             R.string.settings_delay_secs_title)

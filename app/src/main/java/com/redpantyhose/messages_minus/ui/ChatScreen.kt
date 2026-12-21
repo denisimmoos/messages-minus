@@ -90,7 +90,6 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.EmojiEmotions
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Download
@@ -240,7 +239,6 @@ import kotlinx.coroutines.launch
 import androidx.compose.runtime.mutableStateListOf
 
 
-private val EMOJIS = MessageReactions.EMOJI
 
 /**
  * What the list needs to know about its own bottom: whether the *last* row is on
@@ -945,7 +943,6 @@ fun ChatScreen(
     var draftLoaded by remember { mutableStateOf(false) }
     var lastSavedDraft by remember { mutableStateOf<String?>(null) }
     var lastDraftSaveAt by remember { mutableLongStateOf(0L) }
-    var showEmoji by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
     // The attachment tray takes the keyboard's place rather than covering the
     // chat, so opening it dismisses the IME and closing it gives the field back.
@@ -1043,7 +1040,6 @@ fun ChatScreen(
         vm.send(conversationId, toSend, currentSimId)
         vm.saveDraft(conversationId, "")
         draft = ""
-        showEmoji = false
     }
 
     // SIM management
@@ -1220,7 +1216,6 @@ fun ChatScreen(
             pendingMedia.clear()
             draft = ""
             vm.saveDraft(conversationId, "")
-            showEmoji = false
         }
     }
 
@@ -1770,36 +1765,6 @@ fun ChatScreen(
                     .background(MaterialTheme.colorScheme.background)
                     .navigationBarsPadding()
             ) {
-                AnimatedVisibility(
-                    visible = showEmoji && !selectionActive,
-                    enter = if (reduceMotion) fadeIn(tween(0))
-                    else fadeIn(motionTween(false, Motion.DURATION_SHORT4)) +
-                        expandVertically(
-                            animationSpec = motionSpring(false),
-                            expandFrom = Alignment.Top
-                        ),
-                    exit = if (reduceMotion) fadeOut(tween(0))
-                    else fadeOut(motionTween(false, Motion.DURATION_SHORT4)) +
-                        shrinkVertically(
-                            animationSpec = motionSpring(false),
-                            shrinkTowards = Alignment.Top
-                        )
-                ) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly
-                    ) {
-                        EMOJIS.forEach { e ->
-                            Text(
-                                e,
-                                style = MaterialTheme.typography.headlineMedium,
-                                modifier = Modifier
-                                    .clickable { draft += e }
-                                    .padding(6.dp)
-                            )
-                        }
-                    }
-                }
                 if (pendingMedia.isNotEmpty()) {
                     Row(
                         Modifier
@@ -1899,7 +1864,6 @@ fun ChatScreen(
                                         vm.send(conversationId, text, currentSimId)
                                         vm.saveDraft(conversationId, "")
                                         draft = ""
-                                        showEmoji = false
                                     }
                                 }
                             }
@@ -1917,10 +1881,6 @@ fun ChatScreen(
                                 showSchedulePicker = true
                             }
                         },
-                        onEmojiToggle = {
-                            attachOpen = false
-                            showEmoji = !showEmoji
-                        },
                         onAttach = {
                             if (attachOpen) {
                                 attachOpen = false
@@ -1931,7 +1891,6 @@ fun ChatScreen(
                             } else {
                                 attachOpen = true
                                 keyboardSwap = false
-                                showEmoji = false
                                 // Clearing the whole focus owner, not just this
                                 // requester: that is what drops the IME, and the
                                 // tray then grows into the space it left.
@@ -1954,9 +1913,6 @@ fun ChatScreen(
                         // must not reserve an inset as well, or the tray lands on
                         // top of it.
                         composerBottomInset = composerInset,
-                        // With MMS off the plus has nothing to open, so the
-                        // emoji button uses its slot when the setting is on.
-                        showEmojiButton = vm.settings.emojiButtonEnabled,
                         showSmsSegmentCount = !isGroupConversation &&
                             SmsSegments.countEnabledFor(
                                 selectedSim?.mccMnc,
@@ -2480,7 +2436,6 @@ fun ChatScreen(
                     Toast.makeText(context, context.getString(R.string.chat_scheduled_for, timeText), Toast.LENGTH_SHORT).show()
                     vm.saveDraft(conversationId, "")
                     draft = ""
-                    showEmoji = false
                     showSchedulePicker = false
                 }
             },
@@ -3551,7 +3506,6 @@ internal fun InputBar(
     onDraftChange: (String) -> Unit,
     onSend: () -> Unit,
     onSchedule: () -> Unit = {},
-    onEmojiToggle: () -> Unit,
     onAttach: () -> Unit,
     /** False when the app does not send MMS: no plus, and no tray behind it. */
     attachEnabled: Boolean = true,
@@ -3563,7 +3517,6 @@ internal fun InputBar(
     onFieldFocus: () -> Unit = {},
     /** Height the bar sits above. Null means the IME's guarded inset decides. */
     composerBottomInset: Dp? = null,
-    showEmojiButton: Boolean = false,
     /** False when the text leaves as MMS (a group thread): segment counts are
      *  an SMS billing question there, not a length limit. */
     showSmsSegmentCount: Boolean = true,
@@ -3585,9 +3538,8 @@ internal fun InputBar(
         } else {
             null
         }
-    val hasLeadingButton = attachEnabled || showEmojiButton
-    val hasTrailingButton =
-        SimSwitcher.shouldShowSwitch(sims.size) || (showEmojiButton && attachEnabled)
+    val hasLeadingButton = attachEnabled
+    val hasTrailingButton = SimSwitcher.shouldShowSwitch(sims.size)
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -3660,22 +3612,7 @@ internal fun InputBar(
                     ) {
                         if (hasLeadingButton) {
                         Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                            if (!attachEnabled) {
-                                // The plus has nothing to open, so its slot
-                                // carries the emoji button when enabled.
-                                if (showEmojiButton) {
-                                    IconButton(
-                                        onClick = onEmojiToggle,
-                                        modifier = Modifier.size(40.dp)
-                                    ) {
-                                        Icon(
-                                            Icons.Rounded.EmojiEmotions,
-                                            stringResource(R.string.icon_emoji),
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                }
-                            } else IconButton(onClick = onAttach) {
+                            IconButton(onClick = onAttach) {
                                 // One ring, one animation: the plus turns 45° into the
                                 // cross that closes the tray, so closing it is the same
                                 // control it was opened with.
@@ -3787,14 +3724,6 @@ internal fun InputBar(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.surface,
                                     modifier = Modifier.align(Alignment.Center)
-                                )
-                            }
-                        }
-                        if (showEmojiButton && attachEnabled) {
-                            IconButton(onClick = onEmojiToggle, modifier = Modifier.size(40.dp)) {
-                                Icon(
-                                    Icons.Rounded.EmojiEmotions, stringResource(R.string.icon_emoji),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }

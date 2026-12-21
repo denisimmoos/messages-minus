@@ -7,7 +7,6 @@
     <string name="settings_advanced_turn_off">Désactiver « </string>
     <string name="settings_advanced_turn_off_suffix">\" d\'abord</string>
     <string name="settings_advanced_permanent_delete_on">La suppression permanente est activée. Cette conversation et ses messages seront supprimés de votre appareil immédiatement — non déplacés dans la corbeille — et ne peuvent pas être restaurés.</string>
-    <string name="settings_advanced_emoji_button">Bouton emoji</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">Les images, les vidéos et les contacts sont envoyés par MMS</string>
     <string name="diagnostics_title">Diagnostic</string>

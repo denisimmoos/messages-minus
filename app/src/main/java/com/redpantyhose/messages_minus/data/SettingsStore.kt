@@ -76,8 +76,6 @@ class SettingsStore(context: Context) {
         const val KEY_NOTIF_ACTION_DELETE = "notif_action_delete"
         const val KEY_SUGGESTED_REPLIES = "suggested_replies_enabled"
         const val KEY_SHOW_SIM_INDICATOR = "show_sim_indicator"
-        const val KEY_EMOJI_BUTTON = "emoji_button_enabled"
-        const val KEY_EMOJI_RECENTS = "emoji_recents"
         const val KEY_MMS_ENABLED = "mms_enabled"
         const val KEY_PERMANENT_DELETE = "permanent_delete_enabled"
         const val KEY_PERMANENT_DELETE_WARN = "permanent_delete_warn"
@@ -91,7 +89,7 @@ class SettingsStore(context: Context) {
             "retention_keyword_messages", "use_new_ui", "archiving_enabled",
             "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system",
             "default_sms_prompt_seen", "bubble_back_closes", "forwarding_enabled",
-            "drafts_enabled"
+            "drafts_enabled", "emoji_button_enabled", "emoji_recents"
         )
 
         /** Per-conversation preferences of removed features: one key per chat. */
@@ -122,7 +120,6 @@ class SettingsStore(context: Context) {
         const val DEFAULTS_SOUNDS = true
         const val DEFAULTS_DELIVERY = false
         const val DEFAULTS_SIM_SUBSCRIPTION_ID = -1
-        const val DEFAULTS_EMOJI_BUTTON = false
         const val DEFAULTS_UNREAD_AT_TOP = false
 
         /** Per-conversation key holding that chat's zoom (#348). */
@@ -390,26 +387,11 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_SHOW_SIM_INDICATOR, true)
         set(v) { prefs.edit().putBoolean(KEY_SHOW_SIM_INDICATOR, v).apply(); _revision.value++ }
 
-    var emojiButtonEnabled: Boolean
-        get() = prefs.getBoolean(KEY_EMOJI_BUTTON, DEFAULTS_EMOJI_BUTTON)
-        set(v) { prefs.edit().putBoolean(KEY_EMOJI_BUTTON, v).apply(); _revision.value++ }
-
-
-    /** Recently used emoji, most recent first; encoded by [EmojiRecents]. */
-    var emojiRecents: List<String>
-        get() = EmojiRecents.decode(prefs.getString(KEY_EMOJI_RECENTS, null))
-        set(v) {
-            prefs.edit().putString(KEY_EMOJI_RECENTS, EmojiRecents.encode(v)).apply()
-            _revision.value++
-        }
-
     /**
      * Whether the app will send MMS at all.
      *
      * Turning it off leaves text messaging untouched: the composer loses its
-     * attach button and its tray. Turning it off turns the emoji setting on so the button
-     * fills the empty slot; the user can switch the emoji button off again and
-     * the composer will keep it off. Incoming MMS is still received — a
+     * attach button and its tray. Incoming MMS is still received — a
      * picture someone sends is not something the setting should throw away.
      */
     var mmsEnabled: Boolean

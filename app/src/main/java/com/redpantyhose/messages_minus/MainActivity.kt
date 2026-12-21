@@ -116,10 +116,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val repo: Repository = (app as MessagesApplication).repository
     val settings = repo.settings
 
-    /** Turning MMS off leaves the plus slot empty, so the emoji button fills it. */
     fun setMmsEnabled(enabled: Boolean) {
         settings.mmsEnabled = enabled
-        if (!enabled) settings.emojiButtonEnabled = true
     }
     // A throw escaping a fire-and-forget launch on a bare SupervisorJob reaches
     // the default uncaught handler and kills the process. Record it as a crash
