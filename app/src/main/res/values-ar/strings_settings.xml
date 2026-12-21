@@ -60,7 +60,7 @@
     <string name="settings_delayed_title">الإرسال المتأخر</string>
     <string name="settings_delay_off">إيقاف</string>
     <string name="settings_inbox_title">المحادثات</string>
-    <string name="settings_inbox_subtitle">الوارد، الروابط، الإرسال</string>
+    <string name="settings_inbox_subtitle">الوارد، انقر للنسخ، الروابط، الإرسال</string>
     <string name="settings_chats_section_inbox">صندوق الوارد</string>
     <string name="settings_chats_section_in_chat">داخل المحادثة</string>
     <string name="settings_chats_section_sending">الإرسال</string>

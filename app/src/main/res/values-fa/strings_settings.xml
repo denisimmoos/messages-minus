@@ -60,7 +60,7 @@
     <string name="settings_delayed_title">ارسال با تأخیر</string>
     <string name="settings_delay_off">خاموش</string>
     <string name="settings_inbox_title">گفتگوها</string>
-    <string name="settings_inbox_subtitle">صندوق ورودی، پیوندها، ارسال</string>
+    <string name="settings_inbox_subtitle">صندوق ورودی، لمس برای کپی، پیوندها، ارسال</string>
     <string name="settings_chats_section_inbox">صندوق ورودی</string>
     <string name="settings_chats_section_in_chat">درون گفتگو</string>
     <string name="settings_chats_section_sending">ارسال</string>

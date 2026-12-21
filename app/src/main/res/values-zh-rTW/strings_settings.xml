@@ -60,7 +60,7 @@
     <string name="settings_delayed_title">延遲傳送</string>
     <string name="settings_delay_off">關閉</string>
     <string name="settings_inbox_title">聊天</string>
-    <string name="settings_inbox_subtitle">收件匣、連結、傳送</string>
+    <string name="settings_inbox_subtitle">收件匣、輕觸複製、連結、傳送</string>
     <string name="settings_chats_section_inbox">收件匣</string>
     <string name="settings_chats_section_in_chat">聊天中</string>
     <string name="settings_chats_section_sending">傳送</string>

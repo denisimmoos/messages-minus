@@ -60,7 +60,7 @@
     <string name="settings_delayed_title">Opóźnione wysyłanie</string>
     <string name="settings_delay_off">Wył.</string>
     <string name="settings_inbox_title">Czaty</string>
-    <string name="settings_inbox_subtitle">Skrzynka odbiorcza, linki, wysyłanie</string>
+    <string name="settings_inbox_subtitle">Skrzynka odbiorcza, dotknij, aby skopiować, linki, wysyłanie</string>
     <string name="settings_chats_section_inbox">Skrzynka odbiorcza</string>
     <string name="settings_chats_section_in_chat">W czacie</string>
     <string name="settings_chats_section_sending">Wysyłanie</string>

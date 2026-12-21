@@ -60,7 +60,7 @@
     <string name="settings_delayed_title">Envio atrasado</string>
     <string name="settings_delay_off">Desativado</string>
     <string name="settings_inbox_title">Conversas</string>
-    <string name="settings_inbox_subtitle">Caixa de entrada, links, envio</string>
+    <string name="settings_inbox_subtitle">Caixa de entrada, tocar para copiar, links, envio</string>
     <string name="settings_chats_section_inbox">Caixa de entrada</string>
     <string name="settings_chats_section_in_chat">Na conversa</string>
     <string name="settings_chats_section_sending">Envio</string>

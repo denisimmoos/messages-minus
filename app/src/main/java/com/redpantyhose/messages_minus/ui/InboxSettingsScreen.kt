@@ -174,13 +174,6 @@ fun InboxSettingsScreen(
                 )
                 SettingsRow(
                     position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.copy_title),
-                    subtitle = stringResource(R.string.copy_subtitle),
-                    trailing = { ChangeAffordance() },
-                    onClick = { showTapToCopy = true }
-                )
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
                     title = stringResource(R.string.settings_unread_top_title),
                     checked = unreadAtTop,
                     onChecked = { unreadAtTop = it; vm.settings.unreadAtTopEnabled = it }
@@ -196,6 +189,13 @@ fun InboxSettingsScreen(
                 SettingsSectionHeader(stringResource(R.string.settings_chats_section_in_chat))
                 SettingsRow(
                     position = RowPosition.FIRST,
+                    title = stringResource(R.string.copy_title),
+                    subtitle = stringResource(R.string.copy_subtitle),
+                    trailing = { ChangeAffordance() },
+                    onClick = { showTapToCopy = true }
+                )
+                SettingsRow(
+                    position = RowPosition.MIDDLE,
                     title = stringResource(R.string.settings_link_behaviour_title),
                     subtitle = stringResource(R.string.settings_link_behaviour_subtitle),
                     onClick = onOpenLinks

@@ -60,7 +60,7 @@
     <string name="settings_delayed_title">Отложенная отправка</string>
     <string name="settings_delay_off">Выкл.</string>
     <string name="settings_inbox_title">Чаты</string>
-    <string name="settings_inbox_subtitle">Входящие, ссылки, отправка</string>
+    <string name="settings_inbox_subtitle">Входящие, копирование нажатием, ссылки, отправка</string>
     <string name="settings_chats_section_inbox">Входящие</string>
     <string name="settings_chats_section_in_chat">В чате</string>
     <string name="settings_chats_section_sending">Отправка</string>

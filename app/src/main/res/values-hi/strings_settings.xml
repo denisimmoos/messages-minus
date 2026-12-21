@@ -60,7 +60,7 @@
     <string name="settings_delayed_title">विलंबित भेजना</string>
     <string name="settings_delay_off">बंद</string>
     <string name="settings_inbox_title">चैट</string>
-    <string name="settings_inbox_subtitle">इनबॉक्स, लिंक, भेजना</string>
+    <string name="settings_inbox_subtitle">इनबॉक्स, कॉपी करने के लिए टैप, लिंक, भेजना</string>
     <string name="settings_chats_section_inbox">इनबॉक्स</string>
     <string name="settings_chats_section_in_chat">चैट में</string>
     <string name="settings_chats_section_sending">भेजना</string>

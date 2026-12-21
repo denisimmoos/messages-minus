@@ -60,7 +60,7 @@
     <string name="settings_delayed_title">지연 전송</string>
     <string name="settings_delay_off">사용 안함</string>
     <string name="settings_inbox_title">채팅</string>
-    <string name="settings_inbox_subtitle">받은편지함, 링크, 보내기</string>
+    <string name="settings_inbox_subtitle">받은편지함, 탭하여 복사, 링크, 보내기</string>
     <string name="settings_chats_section_inbox">받은편지함</string>
     <string name="settings_chats_section_in_chat">채팅 안</string>
     <string name="settings_chats_section_sending">보내기</string>

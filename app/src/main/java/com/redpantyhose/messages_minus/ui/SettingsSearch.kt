@@ -62,12 +62,12 @@ object SettingsSearch {
             R.string.settings_pinned_title,
             R.string.swipe_left_title,
             R.string.swipe_right_title,
-            R.string.copy_title,
             R.string.settings_unread_top_title,
             R.string.settings_delivery_reports_title,
             R.string.settings_sim_indicator,
             R.string.settings_pinch_zoom_title,
             R.string.settings_blocking_title,
+            R.string.copy_title,
             R.string.settings_link_behaviour_title,
             R.string.settings_delayed_title)
         screen(Route.ADVANCED, R.string.settings_advanced_title,
