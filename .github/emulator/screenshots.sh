@@ -46,7 +46,7 @@ sms +15550104 1 $((3*DAY)) "Table for four on Friday?"
 sms +15550104 2 $((3*DAY-5*MIN)) "Yes, booked the table for seven."
 sms +15550103 1 $((2*DAY)) "Can you bring the photos on Sunday?"
 sms +15550103 2 $((2*DAY-HOUR)) "Will do."
-sms +15550108 1 $((2*DAY+3*HOUR)) "Your appointment is confirmed for Tuesday at 10:30."
+sms +15550108 1 $((2*DAY+3*HOUR)) "Your appointment is confirmed for Tuesday at half past ten."
 sms +15550109 1 $((1*DAY)) "Your one-time code is 482915. Do not share it."
 sms +15550102 2 $((22*HOUR)) "Running ten minutes late."
 sms +15550102 1 $((21*HOUR)) "See you then."
@@ -74,7 +74,11 @@ tapText() { # tap the first node whose text or description is $1
   read -r x1 y1 x2 y2 < <(echo "$b" | tr -d '[]' | tr ',' ' ' | sed 's/\]\[/ /')
   adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))
 }
-shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "took $1"; }
+shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "took $1"; texts; }
+texts() { # what is on screen, for the log
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb shell cat /sdcard/ui.xml | tr -d '\r' | grep -oE '(text|content-desc)="[^"]+"' | tr '\n' '|'; echo
+}
 
 adb shell cmd uimode night yes
 adb shell am start -W -n "$PKG/com.redpantyhose.messages_minus.MainActivity" >/dev/null
@@ -99,3 +103,7 @@ sleep 3
 shot code-light
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/last-ui.xml"
 ls -la "$OUT"
+# The artifact store is out of reach from some machines: print the images too.
+for f in "$OUT"/*.png; do
+  echo "=====BEGIN $(basename "$f")"; base64 -w 0 "$f"; echo; echo "=====END"
+done
