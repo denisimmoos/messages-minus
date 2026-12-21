@@ -33,6 +33,6 @@ class ScheduledRowVisibilityTest {
 
     @Test
     fun theCountComesFromTheLiveScheduledMessagesFlow() {
-        assertTrue(settings.contains("vm.scheduledMessages().collectAsState"))
+        assertTrue(settings.contains("remember(vm) { vm.scheduledMessages() }.collectAsState"))
     }
 }

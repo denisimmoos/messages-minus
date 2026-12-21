@@ -36,9 +36,8 @@ class ScheduledMessageSender : BroadcastReceiver() {
                         // Read the row back: the card can outlive a reschedule,
                         // and the alarm's own extras would then be stale.
                         val row = repo.scheduledMessageById(id)
-                        if (row != null) {
+                        if (row != null && repo.claimScheduledMessage(row.id)) {
                             send(context, row.id, row.address, row.body, row.subId)
-                            repo.deleteScheduledMessage(row.id)
                         } else {
                             ScheduledNotifications.cancel(context, id)
                         }
@@ -49,9 +48,10 @@ class ScheduledMessageSender : BroadcastReceiver() {
                         val subId = intent.getIntExtra(EXTRA_SUB_ID, -1)
                         // send() marks the stored row failed and notifies when
                         // the hand-off is refused; the schedule entry is
-                        // consumed either way, as before.
-                        send(context, id, address, body, subId)
-                        repo.deleteScheduledMessage(id)
+                        // consumed either way. A row already taken (sent at
+                        // boot, sent from its card, cancelled) is not sent again.
+                        if (repo.claimScheduledMessage(id)) send(context, id, address, body, subId)
+                        else ScheduledNotifications.cancel(context, id)
                     }
                 }
             } catch (e: Throwable) {
@@ -141,8 +141,9 @@ class ScheduledMessageSender : BroadcastReceiver() {
                 try {
                     when (rescheduleAction(row.timestamp, now)) {
                         RescheduleAction.SEND_NOW -> {
-                            dispatch(context, row.address, row.body, row.subId)
-                            repo.deleteScheduledMessage(row.id)
+                            if (repo.claimScheduledMessage(row.id)) {
+                                dispatch(context, row.address, row.body, row.subId)
+                            }
                             ScheduledNotifications.cancel(context, row.id)
                         }
                         RescheduleAction.SCHEDULE_FUTURE -> schedule(

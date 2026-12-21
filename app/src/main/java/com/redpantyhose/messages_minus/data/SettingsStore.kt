@@ -165,9 +165,14 @@ class SettingsStore(context: Context) {
         get() = prefs.getInt(KEY_SIM_SUBSCRIPTION_ID, DEFAULTS_SIM_SUBSCRIPTION_ID)
         set(v) { prefs.edit().putInt(KEY_SIM_SUBSCRIPTION_ID, v).apply(); _revision.value++ }
 
+    /** Set after every sync; only a real change counts as one, since each
+     *  change redraws the home-screen widgets. */
     var firstImportDone: Boolean
         get() = prefs.getBoolean(KEY_FIRST_IMPORT_DONE, false)
-        set(v) { prefs.edit().putBoolean(KEY_FIRST_IMPORT_DONE, v).apply(); _revision.value++ }
+        set(v) {
+            if (v == firstImportDone) return
+            prefs.edit().putBoolean(KEY_FIRST_IMPORT_DONE, v).apply(); _revision.value++
+        }
 
     var participantsMigrated: Boolean
         get() = prefs.getBoolean(KEY_PARTICIPANTS_MIGRATED, false)

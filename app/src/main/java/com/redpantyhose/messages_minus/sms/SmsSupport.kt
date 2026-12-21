@@ -198,6 +198,9 @@ object NotificationHelper {
         val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
         val settings = app.repository.settings
         val soundOn = settings.receiveSoundEnabled
+        // One read of the existing ids: deleting ids that are long gone cost
+        // a call into the system per id, on every notification posted.
+        val existing = nm.notificationChannels.mapTo(HashSet()) { it.id }
         NotificationCategory.entries.forEach { category ->
             val id = NotificationChannels.forCategory(category, soundOn)
             // Only a post rebuilds a channel the user quieted: at launch the
@@ -225,10 +228,10 @@ object NotificationHelper {
             // The per-tone ids the old picker minted are deleted here. The id no
             // longer moves with a tone, so nothing else ever deletes a channel.
             NotificationChannels.categoryVariants(category)
-                .filter { it != id }
+                .filter { it != id && it in existing }
                 .forEach { nm.deleteNotificationChannel(it) }
         }
-        NotificationChannels.LEGACY_VARIANTS.forEach { nm.deleteNotificationChannel(it) }
+        NotificationChannels.LEGACY_VARIANTS.filter { it in existing }.forEach { nm.deleteNotificationChannel(it) }
         ensureDownloadChannels(context)
     }
 

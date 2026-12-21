@@ -53,8 +53,16 @@ class NotificationChannelWiringTest {
         )
         assertTrue(
             "legacy single-channel variants are never cleaned up",
-            src("sms/SmsSupport.kt").contains("LEGACY_VARIANTS.forEach")
+            src("sms/SmsSupport.kt").contains("LEGACY_VARIANTS.filter { it in existing }.forEach")
         )
+    }
+
+    @Test
+    fun onlyChannelsThatExistAreDeleted() {
+        // Each delete is a call into the system, and ensureChannels runs on every post.
+        val s = src("sms/SmsSupport.kt")
+        assertTrue(s.contains("val existing = nm.notificationChannels.mapTo(HashSet()) { it.id }"))
+        assertTrue(s.contains(".filter { it != id && it in existing }"))
     }
 
     @Test

@@ -2028,9 +2028,18 @@ class Repository(private val context: Context) {
                 nextDue = nextDue?.let { minOf(it, due) } ?: due
             }
         }
-        com.redpantyhose.messages_minus.sms.SenderCleanupAlarm.arm(context, nextDue)
+        // The pass runs after every change; the alarm is set again only when
+        // its time moved, or once that time has come (the alarm fired).
+        if (nextDue != armedCleanupAt || nextDue?.let { it <= now } == true) {
+            com.redpantyhose.messages_minus.sms.SenderCleanupAlarm.arm(context, nextDue)
+            armedCleanupAt = nextDue
+        }
         if (changed) notifyChanged()
     }
+
+    /** When the cleanup alarm was last set for; a fresh process sets it once. */
+    @Volatile
+    private var armedCleanupAt: Long? = Long.MIN_VALUE
 
     private fun trashMessagesBlocking(ids: List<Long>, now: Long, archived: Boolean) {
         ids.chunked(500).forEach { chunk ->
@@ -2089,10 +2098,13 @@ class Repository(private val context: Context) {
         buckets: Set<RetentionBucket>,
         trashDays: Int,
         spamDays: Int
-    ) {
-        if (buckets.isEmpty()) return
+    ) = runOnIo {
+        // On the database thread like every other write, and the lists are told
+        // when something went: an open Trash kept showing purged chats.
+        if (buckets.isEmpty()) return@runOnIo
         val now = System.currentTimeMillis()
         val stale = mutableListOf<Long>()
+        var purged = false
 
         // Collect every stale id first, and purge the provider rows BEFORE
         // deleting the local ones: purgeProviderMessages joins messages /
@@ -2117,6 +2129,7 @@ class Repository(private val context: Context) {
             db.readableDatabase.rawQuery(
                 "SELECT id FROM messages WHERE ${RetentionPolicy.TRASHED_MESSAGE_SQL}", arg
             ).use { c -> while (c.moveToNext()) trashedMessages += c.getLong(0) }
+            purged = trashedMessages.isNotEmpty()
             deleteMessagesForeverBlocking(trashedMessages)
             db.writableDatabase.execSQL(
                 "DELETE FROM messages WHERE conversation_id IN " +
@@ -2135,6 +2148,7 @@ class Repository(private val context: Context) {
             )
             db.writableDatabase.execSQL("DELETE FROM conversations WHERE $sql", arg)
         }
+        if (purged || stale.isNotEmpty()) notifyChanged()
     }
 
     /** The lines a grouped notification should carry: only what the other person
@@ -2627,6 +2641,17 @@ class Repository(private val context: Context) {
     fun deleteScheduledMessage(id: Long) {
         db.writableDatabase.execSQL("DELETE FROM scheduled_messages WHERE id=?", arrayOf(id))
         notifyChanged()
+    }
+
+    /**
+     * Takes a due row off the queue before it is sent; true for exactly one
+     * caller. A boot starts the app and the boot receiver, and both re-sent a
+     * row that came due while the phone was off; the alarm could add a third.
+     */
+    fun claimScheduledMessage(id: Long): Boolean {
+        val taken = db.writableDatabase.delete("scheduled_messages", "id=?", arrayOf(id.toString())) > 0
+        if (taken) notifyChanged()
+        return taken
     }
 
     suspend fun scheduledMessageById(id: Long): ScheduledMessage? = runOnIoAsync {
@@ -3860,6 +3885,8 @@ class Repository(private val context: Context) {
     }
 
 @Volatile private var syncRunning = false
+    private var syncAgain = false
+    private val syncLock = Any()
 
     /** True until a sync that actually had SMS access completes. */
     val needsInitialImport: Boolean get() = !settings.firstImportDone
@@ -4134,8 +4161,12 @@ class Repository(private val context: Context) {
     }
 
     fun syncFromSystem() {
-        if (syncRunning) return
-        syncRunning = true
+        synchronized(syncLock) {
+            // A change that lands while a sync runs may come after its read:
+            // run once more when it ends instead of dropping the request.
+            if (syncRunning) { syncAgain = true; return }
+            syncRunning = true
+        }
         syncExecutor.execute {
             try {
                 val resolver = context.contentResolver
@@ -4147,10 +4178,11 @@ class Repository(private val context: Context) {
                 changed = changed || repairFabricatedAddresses()
                 android.util.Log.d("RepoSync", "Starting syncFromSystem")
                 linkStoredProviderIds()
-                // Count first so the read phase (which can take a while on a phone
-                // with a large provider) shows a moving bar instead of an apparently
-                // frozen loading screen; the count is cheap and indexed.
-                val total = try {
+                // Count first so the read phase of the first import (which can take
+                // a while on a phone with a large provider) shows a moving bar
+                // instead of an apparently frozen loading screen. Later syncs show
+                // no bar, so they skip the count.
+                val total = if (!initial) 0 else try {
                     resolver.query(
                         android.provider.Telephony.Sms.CONTENT_URI,
                         arrayOf("COUNT(*)"), null, null, null
@@ -4377,7 +4409,11 @@ class Repository(private val context: Context) {
             } finally {
                 _initialSyncProgress.value = null
                 _initialSyncDone.value = true
-                syncRunning = false
+                val again = synchronized(syncLock) {
+                    syncRunning = false
+                    syncAgain.also { syncAgain = false }
+                }
+                if (again) syncFromSystem()
             }
         }
     }

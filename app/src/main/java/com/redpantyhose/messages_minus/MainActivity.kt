@@ -109,6 +109,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
 
 /** How long a Contacts change waits before the picker's list is re-read. */
 private const val CONTACT_RELOAD_DEBOUNCE_MS = 500L
@@ -2324,7 +2325,11 @@ onOpenAccessibility = { navRoute = "accessibility" },
         com.redpantyhose.messages_minus.sms.MmsFacade.profiles(this).invalidate()
         // Catch MMS whose WAP push was missed (e.g. the app was not the default
         // handler at the time); they stay announced in the provider until fetched.
-        com.redpantyhose.messages_minus.sms.MmsDownloader.requestPending(this)
+        // Off the main thread: it reads the provider and prunes staging files.
+        val app = applicationContext
+        lifecycleScope.launch(Dispatchers.IO) {
+            runCatching { com.redpantyhose.messages_minus.sms.MmsDownloader.requestPending(app) }
+        }
     }
 
     override fun onPause() {
