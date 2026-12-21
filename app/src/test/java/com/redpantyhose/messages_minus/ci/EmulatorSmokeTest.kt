@@ -47,6 +47,7 @@ class EmulatorSmokeTest {
         val job = tests.substringAfter("\n  emulator:")
         // cmdline-tools/latest on the runner is too old for current images.
         assertTrue(job.contains("grep -v /latest/ | sort -V | tail -1"))
+        assertTrue(job.contains("export ANDROID_AVD_HOME=\"${'$'}HOME/.android/avd\""))
         assertTrue(job.contains("timeout 180 adb wait-for-device"))
         assertTrue(job.contains("tail -80 \"${'$'}RUNNER_TEMP/emulator.log\""))
         assertTrue(job.contains("timeout-minutes: 30"))
