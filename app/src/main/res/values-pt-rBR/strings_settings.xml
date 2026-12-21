@@ -59,6 +59,10 @@
     <string name="settings_scheduled_title">Mensagens agendadas</string>
     <string name="settings_delayed_title">Envio atrasado</string>
     <string name="settings_delay_off">Desativado</string>
+    <string name="settings_map_links_title">Links de localização</string>
+    <string name="settings_map_links_choose">Em qual mapa a localização enviada abre</string>
+    <string name="settings_map_custom">Seu próprio link</string>
+    <string name="settings_map_custom_hint">Use {lat} e {lon} no lugar das coordenadas</string>
     <string name="settings_inbox_title">Conversas</string>
     <string name="settings_inbox_subtitle">Caixa de entrada, tocar para copiar, links, envio</string>
     <string name="settings_chats_section_inbox">Caixa de entrada</string>

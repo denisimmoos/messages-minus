@@ -59,6 +59,10 @@
     <string name="settings_scheduled_title">예약 메시지</string>
     <string name="settings_delayed_title">지연 전송</string>
     <string name="settings_delay_off">사용 안함</string>
+    <string name="settings_map_links_title">위치 링크</string>
+    <string name="settings_map_links_choose">보낸 위치가 열리는 지도</string>
+    <string name="settings_map_custom">직접 입력한 링크</string>
+    <string name="settings_map_custom_hint">좌표 자리에 {lat}와 {lon}을 넣으세요</string>
     <string name="settings_inbox_title">채팅</string>
     <string name="settings_inbox_subtitle">받은편지함, 탭하여 복사, 링크, 보내기</string>
     <string name="settings_chats_section_inbox">받은편지함</string>

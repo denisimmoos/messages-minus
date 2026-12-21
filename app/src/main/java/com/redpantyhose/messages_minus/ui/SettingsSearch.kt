@@ -69,7 +69,8 @@ object SettingsSearch {
             R.string.settings_blocking_title,
             R.string.copy_title,
             R.string.settings_link_behaviour_title,
-            R.string.settings_delayed_title)
+            R.string.settings_delayed_title,
+            R.string.settings_map_links_title)
         screen(Route.ADVANCED, R.string.settings_advanced_title,
             R.string.settings_accessibility_title,
             R.string.accessibility_options_title,

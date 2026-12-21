@@ -106,6 +106,9 @@ fun InboxSettingsScreen(
         mutableIntStateOf(DelayedSending.choice(vm.settings.delayedSendingEnabled, vm.settings.delaySeconds))
     }
     var delayDialog by remember { mutableStateOf(false) }
+    var mapProvider by remember(revision) { mutableStateOf(vm.settings.mapProvider) }
+    var mapTemplate by remember(revision) { mutableStateOf(vm.settings.mapTemplate) }
+    var mapDialog by remember { mutableStateOf(false) }
     var showBlocked by remember { mutableStateOf(false) }
     val blockedNumbers by vm.blockedNumbers().collectAsStateWithLifecycle(emptyList())
     val conversations by vm.conversations.collectAsStateWithLifecycle(emptyList())
@@ -225,7 +228,7 @@ fun InboxSettingsScreen(
                     onClick = { delayDialog = true }
                 )
                 SettingsRow(
-                    position = RowPosition.LAST,
+                    position = RowPosition.MIDDLE,
                     title = stringResource(R.string.settings_delivery_reports_title),
                     subtitle = stringResource(R.string.settings_delivery_reports_subtitle),
                     checked = deliveryReports,
@@ -233,6 +236,12 @@ fun InboxSettingsScreen(
                         deliveryReports = it
                         vm.settings.deliveryReportsEnabled = it
                     }
+                )
+                SettingsRow(
+                    position = RowPosition.LAST,
+                    title = stringResource(R.string.settings_map_links_title),
+                    subtitle = mapProvider.brand ?: mapTemplate,
+                    onClick = { mapDialog = true }
                 )
             }
             Spacer(Modifier.height(SettingsLayout.BOTTOM_GAP))
@@ -252,6 +261,23 @@ fun InboxSettingsScreen(
             onUnblock = { vm.unblockNumber(it.number) },
             onUndo = vm::restoreSpamMarker,
             onDismiss = { showBlocked = false }
+        )
+    }
+
+    if (mapDialog) {
+        MapProviderDialog(
+            selected = mapProvider,
+            template = mapTemplate,
+            onPick = { picked, template ->
+                mapProvider = picked
+                vm.settings.mapProvider = picked
+                if (picked == com.redpantyhose.messages_minus.data.MapProvider.CUSTOM) {
+                    mapTemplate = template.trim()
+                    vm.settings.mapTemplate = template
+                }
+                mapDialog = false
+            },
+            onDismiss = { mapDialog = false }
         )
     }
 
@@ -344,6 +370,79 @@ internal fun SwipeActionDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) }
+        }
+    )
+}
+
+/**
+ * Picks which map a location sent from the + tray links to. A named provider
+ * is picked with one tap; "Your own link" opens a field and is saved with OK
+ * once the link carries both variables.
+ */
+@Composable
+internal fun MapProviderDialog(
+    selected: com.redpantyhose.messages_minus.data.MapProvider,
+    template: String,
+    onPick: (com.redpantyhose.messages_minus.data.MapProvider, String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val custom = com.redpantyhose.messages_minus.data.MapProvider.CUSTOM
+    var choice by remember { mutableStateOf(selected) }
+    var draft by remember { mutableStateOf(template) }
+    val draftValid = com.redpantyhose.messages_minus.data.MapLinks.isValidTemplate(draft)
+    fun pick(provider: com.redpantyhose.messages_minus.data.MapProvider) {
+        choice = provider
+        if (provider != custom) onPick(provider, draft)
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_map_links_title)) },
+        text = {
+            Column {
+                DialogText(
+                    stringResource(R.string.settings_map_links_choose),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+                com.redpantyhose.messages_minus.data.MapProvider.entries.forEach { provider ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { pick(provider) }
+                            .heightIn(min = A11y.MIN_TOUCH_DP.dp)
+                    ) {
+                        RadioButton(selected = choice == provider, onClick = { pick(provider) })
+                        Spacer(Modifier.width(8.dp))
+                        Text(provider.brand ?: stringResource(R.string.settings_map_custom))
+                    }
+                }
+                if (choice == custom) {
+                    androidx.compose.material3.OutlinedTextField(
+                        value = draft,
+                        onValueChange = { draft = it },
+                        singleLine = true,
+                        isError = draft.isNotBlank() && !draftValid,
+                        placeholder = { Text("https://…?lat={lat}&lon={lon}") },
+                        supportingText = { Text(stringResource(R.string.settings_map_custom_hint)) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp)
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            if (choice == custom) {
+                TextButton(onClick = { onPick(custom, draft) }, enabled = draftValid) {
+                    Text(stringResource(R.string.common_ok))
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_cancel))
+            }
         }
     )
 }

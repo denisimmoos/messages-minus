@@ -59,6 +59,10 @@
     <string name="settings_scheduled_title">الرسائل المجدولة</string>
     <string name="settings_delayed_title">الإرسال المتأخر</string>
     <string name="settings_delay_off">إيقاف</string>
+    <string name="settings_map_links_title">روابط الموقع</string>
+    <string name="settings_map_links_choose">الخريطة التي يُفتح فيها الموقع الذي ترسله</string>
+    <string name="settings_map_custom">رابطك الخاص</string>
+    <string name="settings_map_custom_hint">استخدم {lat} و{lon} في موضع الإحداثيات</string>
     <string name="settings_inbox_title">المحادثات</string>
     <string name="settings_inbox_subtitle">الوارد، انقر للنسخ، الروابط، الإرسال</string>
     <string name="settings_chats_section_inbox">صندوق الوارد</string>

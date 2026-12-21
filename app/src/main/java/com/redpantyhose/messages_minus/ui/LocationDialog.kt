@@ -51,7 +51,10 @@ import com.redpantyhose.messages_minus.R
 @Composable
 internal fun LocationDialog(
     onDismiss: () -> Unit,
-    onSend: (String) -> Unit
+    onSend: (String) -> Unit,
+    provider: com.redpantyhose.messages_minus.data.MapProvider =
+        com.redpantyhose.messages_minus.data.MapProvider.DEFAULT,
+    template: String = ""
 ) {
     val context = LocalContext.current
     var state by remember { mutableStateOf<LocationFixState>(LocationFixState.Idle) }
@@ -82,7 +85,7 @@ internal fun LocationDialog(
             else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
         },
         onSend = { fix ->
-            onSend(LocationShare.geoLink(fix.latitude, fix.longitude))
+            onSend(com.redpantyhose.messages_minus.data.MapLinks.link(provider, fix.latitude, fix.longitude, template))
             onDismiss()
         },
         onDismiss = onDismiss

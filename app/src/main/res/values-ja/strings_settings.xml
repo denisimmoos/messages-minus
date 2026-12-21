@@ -59,6 +59,10 @@
     <string name="settings_scheduled_title">スケジュールメッセージ</string>
     <string name="settings_delayed_title">送信遅延</string>
     <string name="settings_delay_off">オフ</string>
+    <string name="settings_map_links_title">位置情報のリンク</string>
+    <string name="settings_map_links_choose">送信した位置情報を開く地図</string>
+    <string name="settings_map_custom">独自のリンク</string>
+    <string name="settings_map_custom_hint">座標の位置に {lat} と {lon} を入れてください</string>
     <string name="settings_inbox_title">チャット</string>
     <string name="settings_inbox_subtitle">受信トレイ、タップしてコピー、リンク、送信</string>
     <string name="settings_chats_section_inbox">受信トレイ</string>

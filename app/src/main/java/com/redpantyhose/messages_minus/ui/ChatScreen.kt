@@ -2280,7 +2280,9 @@ fun ChatScreen(
     if (showLocationDialog) {
         LocationDialog(
             onDismiss = { showLocationDialog = false },
-            onSend = { link -> vm.send(conversationId, link, currentSimId) }
+            onSend = { link -> vm.send(conversationId, link, currentSimId) },
+            provider = vm.settings.mapProvider,
+            template = vm.settings.mapTemplate
         )
     }
 

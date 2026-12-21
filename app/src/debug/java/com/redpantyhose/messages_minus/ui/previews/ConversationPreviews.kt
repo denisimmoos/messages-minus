@@ -25,6 +25,8 @@ import com.redpantyhose.messages_minus.ui.SearchScopeChips
 import com.redpantyhose.messages_minus.ui.SheetActionRow
 import com.redpantyhose.messages_minus.ui.StartChatFab
 import com.redpantyhose.messages_minus.ui.SwipeActionDialog
+import com.redpantyhose.messages_minus.ui.MapProviderDialog
+import com.redpantyhose.messages_minus.data.MapProvider
 import com.redpantyhose.messages_minus.R
 
 /** The long-press action sheet, in both the destructive and the neutral tone. */
@@ -171,6 +173,15 @@ private fun ConversationRowFlagsPreview() {
 private fun SwipeActionDialogPreview() {
     Stage {
         SwipeActionDialog(current = SwipeAction.DELETE, onPick = {}, onDismiss = {})
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Location links dialog", showBackground = true, widthDp = 380)
+@Composable
+private fun MapProviderDialogPreview() {
+    Stage {
+        MapProviderDialog(selected = MapProvider.CUSTOM, template = "https://example.org/?lat={lat}&lon={lon}", onPick = { _, _ -> }, onDismiss = {})
     }
 }
 

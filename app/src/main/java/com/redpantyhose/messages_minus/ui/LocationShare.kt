@@ -10,46 +10,12 @@ import android.location.LocationManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import java.util.Locale
 
 /**
- * A location shared in a text.
- *
- * The link is a `geo:` URI rather than a picture of a map: it survives being
- * forwarded, it opens in whatever maps app the recipient has, and it costs one
- * SMS instead of an MMS. Nothing here touches the network — the point of the
- * feature is that a pinned map would not work on the phone that needs it.
+ * Reads where the phone is, for the Location tile. The link it becomes is
+ * built by [com.redpantyhose.messages_minus.data.MapLinks].
  */
 object LocationShare {
-
-    /**
-     * Five decimals is about 1.1 m — street level, but not the ~10 cm a
-     * six-decimal link advertised. The recipient gets a rough area unless the
-     * sender edits the dialog's field to be more precise on purpose.
-     */
-    internal const val DECIMALS = 5
-
-    /** Pure formatter for the coordinates alone; [geoLink] wraps it. */
-    internal fun formatCoordinates(latitude: Double, longitude: Double): String =
-        String.format(Locale.ROOT, "%.${DECIMALS}f,%.${DECIMALS}f", latitude, longitude)
-
-    fun geoLink(latitude: Double, longitude: Double): String =
-        "geo:" + formatCoordinates(latitude, longitude)
-
-    /** The same link with a human label, which is what most people will read. */
-    fun geoLink(latitude: Double, longitude: Double, label: String): String {
-        val clean = label.trim()
-        if (clean.isEmpty()) return geoLink(latitude, longitude)
-        // Encode the separators a query cannot carry. URLEncoder would turn
-        // spaces into '+', which a geo: parser reads as a literal plus.
-        val encoded = clean
-            .replace("%", "%25")
-            .replace(" ", "%20")
-            .replace("?", "%3F")
-            .replace("&", "%26")
-            .replace("#", "%23")
-        return geoLink(latitude, longitude) + "?q=" + encoded
-    }
 
     fun hasPermission(context: Context): Boolean =
         context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==

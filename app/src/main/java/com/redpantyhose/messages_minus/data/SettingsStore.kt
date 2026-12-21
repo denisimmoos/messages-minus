@@ -56,6 +56,8 @@ class SettingsStore(context: Context) {
         const val KEY_NOTIF_CLEARED_PREFIX = "notif_cleared_"
         const val KEY_DELAYED_SENDING_ENABLED = "delayed_sending_enabled"
         const val KEY_DELAY_SECONDS = "delay_seconds"
+        const val KEY_MAP_PROVIDER = "map_provider"
+        const val KEY_MAP_TEMPLATE = "map_template"
         const val KEY_HIGHLIGHT_LINKS = "highlight_links"
         const val KEY_HIDE_LINKS = "hide_links"
         const val KEY_PRIVACY_MODE = "privacy_mode"
@@ -376,6 +378,16 @@ class SettingsStore(context: Context) {
     var delaySeconds: Int
         get() = DelayedSending.seconds(prefs.getInt(KEY_DELAY_SECONDS, 3))
         set(v) { prefs.edit().putInt(KEY_DELAY_SECONDS, v).apply(); _revision.value++ }
+
+    /** Which map a location sent from the + tray links to. */
+    var mapProvider: MapProvider
+        get() = MapProvider.fromStorage(prefs.getString(KEY_MAP_PROVIDER, null))
+        set(v) { prefs.edit().putString(KEY_MAP_PROVIDER, v.storage).apply(); _revision.value++ }
+
+    /** The user's own map link, with `{lat}` and `{lon}`; used by [MapProvider.CUSTOM]. */
+    var mapTemplate: String
+        get() = prefs.getString(KEY_MAP_TEMPLATE, "") ?: ""
+        set(v) { prefs.edit().putString(KEY_MAP_TEMPLATE, v.trim()).apply(); _revision.value++ }
 
     var sendSoundEnabled: Boolean
         get() = prefs.getBoolean(KEY_SEND_SOUND, DEFAULTS_SOUNDS)

@@ -45,7 +45,7 @@ class LocationDialogWiringTest {
     @Test
     fun sendIsDeadUntilThereIsAFix() {
         assertTrue(dialog.contains("enabled = ready != null"))
-        assertTrue(dialog.contains("LocationShare.geoLink(fix.latitude, fix.longitude)"))
+        assertTrue(dialog.contains("MapLinks.link(provider, fix.latitude, fix.longitude, template)"))
     }
 
     @Test

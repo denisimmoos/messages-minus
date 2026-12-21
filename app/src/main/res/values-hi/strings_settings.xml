@@ -59,6 +59,10 @@
     <string name="settings_scheduled_title">शीड्यूल किए गए संदेश</string>
     <string name="settings_delayed_title">विलंबित भेजना</string>
     <string name="settings_delay_off">बंद</string>
+    <string name="settings_map_links_title">स्थान लिंक</string>
+    <string name="settings_map_links_choose">आपका भेजा गया स्थान किस मैप में खुले</string>
+    <string name="settings_map_custom">आपका अपना लिंक</string>
+    <string name="settings_map_custom_hint">निर्देशांकों की जगह {lat} और {lon} लिखें</string>
     <string name="settings_inbox_title">चैट</string>
     <string name="settings_inbox_subtitle">इनबॉक्स, कॉपी करने के लिए टैप, लिंक, भेजना</string>
     <string name="settings_chats_section_inbox">इनबॉक्स</string>

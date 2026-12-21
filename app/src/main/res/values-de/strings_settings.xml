@@ -59,6 +59,10 @@
     <string name="settings_scheduled_title">Geplante Nachrichten</string>
     <string name="settings_delayed_title">Verzögertes Senden</string>
     <string name="settings_delay_off">Aus</string>
+    <string name="settings_map_links_title">Standortlinks</string>
+    <string name="settings_map_links_choose">In welcher Karte sich ein gesendeter Standort öffnet</string>
+    <string name="settings_map_custom">Eigener Link</string>
+    <string name="settings_map_custom_hint">{lat} und {lon} stehen für die Koordinaten</string>
     <string name="settings_inbox_title">Unterhaltungen</string>
     <string name="settings_inbox_subtitle">Posteingang, Tippen zum Kopieren, Links, Senden</string>
     <string name="settings_chats_section_inbox">Posteingang</string>

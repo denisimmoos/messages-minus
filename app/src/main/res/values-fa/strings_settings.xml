@@ -59,6 +59,10 @@
     <string name="settings_scheduled_title">پیام‌های زمان‌بندی‌شده</string>
     <string name="settings_delayed_title">ارسال با تأخیر</string>
     <string name="settings_delay_off">خاموش</string>
+    <string name="settings_map_links_title">پیوندهای مکان</string>
+    <string name="settings_map_links_choose">مکانی که می‌فرستید در کدام نقشه باز شود</string>
+    <string name="settings_map_custom">پیوند خودتان</string>
+    <string name="settings_map_custom_hint">به جای مختصات از {lat} و {lon} استفاده کنید</string>
     <string name="settings_inbox_title">گفتگوها</string>
     <string name="settings_inbox_subtitle">صندوق ورودی، لمس برای کپی، پیوندها، ارسال</string>
     <string name="settings_chats_section_inbox">صندوق ورودی</string>

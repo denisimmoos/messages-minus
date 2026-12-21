@@ -59,6 +59,10 @@
     <string name="settings_scheduled_title">Запланированные сообщения</string>
     <string name="settings_delayed_title">Отложенная отправка</string>
     <string name="settings_delay_off">Выкл.</string>
+    <string name="settings_map_links_title">Ссылки на местоположение</string>
+    <string name="settings_map_links_choose">В какой карте открывается отправленное местоположение</string>
+    <string name="settings_map_custom">Своя ссылка</string>
+    <string name="settings_map_custom_hint">Укажите {lat} и {lon} на месте координат</string>
     <string name="settings_inbox_title">Чаты</string>
     <string name="settings_inbox_subtitle">Входящие, копирование нажатием, ссылки, отправка</string>
     <string name="settings_chats_section_inbox">Входящие</string>
