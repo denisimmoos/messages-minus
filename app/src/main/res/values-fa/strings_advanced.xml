@@ -17,6 +17,7 @@
     <string name="mms_check_title">پشتیبانی MMS</string>
     <string name="mms_check_verdict_supported">فعال از سوی اپراتور</string>
     <string name="mms_check_verdict_disabled">در این اپراتور خاموش است</string>
+    <string name="mms_check_verdict_shut_down">در این کشور تعطیل شده است</string>
     <string name="mms_check_verdict_no_carrier">شبکه‌ای روی این سیم‌کارت نیست</string>
     <string name="mms_check_verdict_unknown">بررسی نشد</string>
     <string name="mms_check_number_hidden">شماره از سوی اپراتور به اشتراک گذاشته نشده</string>

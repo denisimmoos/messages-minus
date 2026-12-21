@@ -22,6 +22,8 @@
     <string name="location_imprecise">अभी बहुत सटीक नहीं</string>
     <string name="location_approximate_warning">सटीक स्थान बंद है, इसलिए यह लगभग 2 किमी तक दूर हो सकता है। स्थान में Messages⁻ के लिए सटीक चालू करें।</string>
     <string name="location_turn_on_precise">चालू करें</string>
+    <string name="chat_mms_unavailable_title">MMS उपलब्ध नहीं है</string>
+    <string name="chat_mms_unavailable_body">आपका कैरियर अब MMS से फ़ोटो, वीडियो या ऑडियो नहीं पहुँचाता। स्थान और संपर्क अब भी टेक्स्ट के रूप में भेजे जाते हैं।</string>
     <string name="attach_wrong_image">यह फ़ाइल छवि नहीं है</string>
     <string name="attach_wrong_video">यह फ़ाइल वीडियो नहीं है</string>
     <string name="attach_wrong_audio">यह फ़ाइल ऑडियो फ़ाइल नहीं है</string>

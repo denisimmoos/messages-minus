@@ -33,6 +33,18 @@ object ContactShare {
      * folded to one line and semicolons (the property separator) are dropped:
      * either would leave the receiving app a malformed card.
      */
+    /**
+     * The contact as a plain SMS, for a SIM that cannot send MMS: the name on
+     * the first line and the number on the second, which the receiving phone
+     * turns into a tappable number.
+     */
+    fun asText(name: String, number: String): String {
+        val cleanNumber = number.replace("\n", "").replace("\r", "").trim()
+        val cleanName = name.replace("\n", " ").replace("\r", " ").trim()
+        return if (cleanName.isEmpty() || cleanName == cleanNumber) cleanNumber
+        else "$cleanName\n$cleanNumber"
+    }
+
     fun vCard(name: String, number: String): String {
         val cleanNumber = number.replace("\n", "").replace("\r", "").trim()
         val cleanName = name.trim()

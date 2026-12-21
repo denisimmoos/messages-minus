@@ -22,6 +22,8 @@
     <string name="location_imprecise">아직 정확하지 않음</string>
     <string name="location_approximate_warning">정확한 위치가 꺼져 있어 최대 약 2km까지 차이 날 수 있습니다. 위치에서 Messages⁻의 정확한 위치를 켜세요.</string>
     <string name="location_turn_on_precise">켜기</string>
+    <string name="chat_mms_unavailable_title">MMS를 사용할 수 없음</string>
+    <string name="chat_mms_unavailable_body">통신사가 더 이상 MMS로 사진, 동영상, 오디오를 전달하지 않습니다. 위치와 연락처는 계속 텍스트로 전송됩니다.</string>
     <string name="attach_wrong_image">이 파일은 이미지가 아닙니다</string>
     <string name="attach_wrong_video">이 파일은 동영상이 아닙니다</string>
     <string name="attach_wrong_audio">이 파일은 오디오 파일이 아닙니다</string>

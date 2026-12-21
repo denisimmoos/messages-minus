@@ -17,6 +17,7 @@
     <string name="mms_check_title">Suporte a MMS</string>
     <string name="mms_check_verdict_supported">Ativado pela operadora</string>
     <string name="mms_check_verdict_disabled">Desativado nesta operadora</string>
+    <string name="mms_check_verdict_shut_down">Encerrado neste país</string>
     <string name="mms_check_verdict_no_carrier">Sem rede neste chip</string>
     <string name="mms_check_verdict_unknown">Não foi possível verificar</string>
     <string name="mms_check_number_hidden">A operadora não informa o número</string>

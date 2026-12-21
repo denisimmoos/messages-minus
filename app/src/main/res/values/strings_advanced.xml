@@ -21,6 +21,7 @@
     <string name="mms_check_title">MMS support</string>
     <string name="mms_check_verdict_supported">Enabled by carrier</string>
     <string name="mms_check_verdict_disabled">Off on this carrier</string>
+    <string name="mms_check_verdict_shut_down">Shut down in this country</string>
     <string name="mms_check_verdict_no_carrier">No network on this SIM</string>
     <string name="mms_check_verdict_unknown">Could not be checked</string>
     <string name="mms_check_number_hidden">Number not shared by carrier</string>

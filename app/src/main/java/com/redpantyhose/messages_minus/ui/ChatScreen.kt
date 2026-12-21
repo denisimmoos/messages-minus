@@ -996,6 +996,13 @@ fun ChatScreen(
     var currentSimId by remember { mutableIntStateOf(vm.settings.simSubscriptionId) }
     var sims by remember { mutableStateOf(emptyList<SimCard>()) }
     val carrierCapBytes = remember(currentSimId) { vm.carrierMaxMessageSize() }
+    // A SIM whose carrier has switched MMS off cannot send a picture at all, so
+    // those tiles explain instead of staging something that will only fail.
+    val mediaAllowed = remember(currentSimId) {
+        com.redpantyhose.messages_minus.sms.SimMmsProbe
+            .forSubscription(context, currentSimId)?.canSendMedia != false
+    }
+    var showMmsUnavailable by remember { mutableStateOf(false) }
 
     var numberIsBlocked by remember { mutableStateOf(false) }
     var showBlockedDialog by remember { mutableStateOf(false) }
@@ -1167,7 +1174,12 @@ fun ChatScreen(
     ) { uri ->
         if (uri != null) {
             val picked = ContactShare.read(context, uri)
-            val card = picked?.takeIf { ContactShare.isSendable(it.second) }
+            val sendable = picked?.takeIf { ContactShare.isSendable(it.second) }
+            if (sendable != null && !mediaAllowed) {
+                vm.send(conversationId, ContactShare.asText(sendable.first, sendable.second), currentSimId)
+                return@rememberLauncherForActivityResult
+            }
+            val card = sendable
                 ?.let { (name, number) -> ContactShare.writeCard(context, name, number) }
             if (card != null) {
                 vm.sendMediaMessage(conversationId, card, "", MmsSupport.KIND_CONTACT)
@@ -1973,8 +1985,13 @@ fun ChatScreen(
                     AttachTray(
                         cameraLabel = stringResource(R.string.chat_media_camera),
                         cameraIcon = Icons.Rounded.CameraAlt,
-                        onCamera = {
+                        cameraMuted = !mediaAllowed,
+                        onCamera = camera@{
                             attachOpen = false
+                            if (!mediaAllowed) {
+                                showMmsUnavailable = true
+                                return@camera
+                            }
                             val dir = File(context.cacheDir, "camera").apply { mkdirs() }
                             val file = File(dir, "photo_${System.currentTimeMillis()}.jpg")
                             cameraFileUri = FileProvider.getUriForFile(
@@ -1988,9 +2005,14 @@ fun ChatScreen(
                         actions = listOf(
                             AttachAction(
                                 label = stringResource(R.string.chat_media_gallery),
-                                icon = Icons.Rounded.Image
+                                icon = Icons.Rounded.Image,
+                                muted = !mediaAllowed
                             ) {
                                 attachOpen = false
+                                if (!mediaAllowed) {
+                                    showMmsUnavailable = true
+                                    return@AttachAction
+                                }
                                 launchOrExplain(R.string.chat_gallery_unavailable) {
                                     galleryLauncher.launch(
                                         PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
@@ -1999,9 +2021,14 @@ fun ChatScreen(
                             },
                             AttachAction(
                                 label = stringResource(R.string.chat_media_video),
-                                icon = Icons.Rounded.Videocam
+                                icon = Icons.Rounded.Videocam,
+                                muted = !mediaAllowed
                             ) {
                                 attachOpen = false
+                                if (!mediaAllowed) {
+                                    showMmsUnavailable = true
+                                    return@AttachAction
+                                }
                                 launchOrExplain(R.string.chat_gallery_unavailable) {
                                     videoLauncher.launch(
                                         PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)
@@ -2010,9 +2037,14 @@ fun ChatScreen(
                             },
                             AttachAction(
                                 label = stringResource(R.string.chat_media_audio),
-                                icon = Icons.Rounded.Audiotrack
+                                icon = Icons.Rounded.Audiotrack,
+                                muted = !mediaAllowed
                             ) {
                                 attachOpen = false
+                                if (!mediaAllowed) {
+                                    showMmsUnavailable = true
+                                    return@AttachAction
+                                }
                                 launchOrExplain(R.string.chat_gallery_unavailable) {
                                     audioLauncher.launch(arrayOf("audio/*"))
                                 }
@@ -2275,6 +2307,19 @@ fun ChatScreen(
             }
 
         }
+    }
+
+    if (showMmsUnavailable) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showMmsUnavailable = false },
+            title = { Text(stringResource(R.string.chat_mms_unavailable_title)) },
+            text = { Text(stringResource(R.string.chat_mms_unavailable_body)) },
+            confirmButton = {
+                TextButton(onClick = { showMmsUnavailable = false }) {
+                    Text(stringResource(R.string.common_ok))
+                }
+            }
+        )
     }
 
     if (showLocationDialog) {

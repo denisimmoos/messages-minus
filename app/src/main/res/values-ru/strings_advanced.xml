@@ -17,6 +17,7 @@
     <string name="mms_check_title">Поддержка MMS</string>
     <string name="mms_check_verdict_supported">Включено оператором</string>
     <string name="mms_check_verdict_disabled">Отключено у этого оператора</string>
+    <string name="mms_check_verdict_shut_down">Отключено в этой стране</string>
     <string name="mms_check_verdict_no_carrier">Нет сети на этой SIM-карте</string>
     <string name="mms_check_verdict_unknown">Не удалось проверить</string>
     <string name="mms_check_number_hidden">Оператор не сообщает номер</string>

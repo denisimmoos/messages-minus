@@ -87,4 +87,12 @@ class ContactShareTest {
         val card = "BEGIN:VCARD\nVERSION:3.0\nTEL;TYPE=CELL:+1555771010\nEND:VCARD"
         assertEquals("+1555771010" to "+1555771010", ContactShare.parse(card))
     }
+
+    @Test
+    fun withoutMmsAContactGoesAsTwoLinesOfText() {
+        assertEquals("Anna Muster\n+41 79 123 45 67", ContactShare.asText(" Anna Muster ", "+41 79 123 45 67\n"))
+        assertEquals("+41791234567", ContactShare.asText("", "+41791234567"))
+        assertEquals("+41791234567", ContactShare.asText("+41791234567", "+41791234567"))
+        assertEquals("A B\n123456", ContactShare.asText("A\nB", "123456"))
+    }
 }

@@ -17,6 +17,7 @@
     <string name="mms_check_title">MMS 支持</string>
     <string name="mms_check_verdict_supported">运营商已启用</string>
     <string name="mms_check_verdict_disabled">该运营商已关闭</string>
+    <string name="mms_check_verdict_shut_down">该国家/地区已停用</string>
     <string name="mms_check_verdict_no_carrier">此 SIM 卡无网络</string>
     <string name="mms_check_verdict_unknown">无法检查</string>
     <string name="mms_check_number_hidden">运营商未提供号码</string>

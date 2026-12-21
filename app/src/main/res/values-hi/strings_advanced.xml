@@ -17,6 +17,7 @@
     <string name="mms_check_title">MMS समर्थन</string>
     <string name="mms_check_verdict_supported">कैरियर द्वारा सक्षम</string>
     <string name="mms_check_verdict_disabled">इस कैरियर पर बंद है</string>
+    <string name="mms_check_verdict_shut_down">इस देश में बंद कर दिया गया है</string>
     <string name="mms_check_verdict_no_carrier">इस SIM पर कोई नेटवर्क नहीं है</string>
     <string name="mms_check_verdict_unknown">जाँच नहीं हो सकी</string>
     <string name="mms_check_number_hidden">कैरियर नंबर साझा नहीं करता</string>

@@ -17,6 +17,7 @@
     <string name="mms_check_title">MMS 지원 여부</string>
     <string name="mms_check_verdict_supported">통신사에서 활성화</string>
     <string name="mms_check_verdict_disabled">이 통신사에서 꺼짐</string>
+    <string name="mms_check_verdict_shut_down">이 국가에서 서비스 종료</string>
     <string name="mms_check_verdict_no_carrier">이 SIM에 네트워크 없음</string>
     <string name="mms_check_verdict_unknown">확인할 수 없음</string>
     <string name="mms_check_number_hidden">통신사가 번호를 제공하지 않음</string>

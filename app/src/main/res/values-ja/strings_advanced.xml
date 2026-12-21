@@ -17,6 +17,7 @@
     <string name="mms_check_title">MMS の対応状況</string>
     <string name="mms_check_verdict_supported">キャリア側で有効</string>
     <string name="mms_check_verdict_disabled">このキャリアでは無効</string>
+    <string name="mms_check_verdict_shut_down">この国では提供終了</string>
     <string name="mms_check_verdict_no_carrier">この SIM にネットワークがありません</string>
     <string name="mms_check_verdict_unknown">確認できませんでした</string>
     <string name="mms_check_number_hidden">キャリアが番号を公開していません</string>

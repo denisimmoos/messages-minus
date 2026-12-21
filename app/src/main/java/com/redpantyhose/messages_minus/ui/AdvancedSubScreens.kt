@@ -370,6 +370,7 @@ private fun mmsCheckSubtitle(check: SimMmsCheck): String {
         when (check.verdict) {
             MmsVerdict.SUPPORTED -> R.string.mms_check_verdict_supported
             MmsVerdict.CARRIER_DISABLED -> R.string.mms_check_verdict_disabled
+            MmsVerdict.SHUT_DOWN -> R.string.mms_check_verdict_shut_down
             MmsVerdict.NO_CARRIER -> R.string.mms_check_verdict_no_carrier
             MmsVerdict.UNKNOWN -> R.string.mms_check_verdict_unknown
         }

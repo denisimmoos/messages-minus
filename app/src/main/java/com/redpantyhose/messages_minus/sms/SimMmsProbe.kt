@@ -26,6 +26,16 @@ object SimMmsProbe {
     fun run(context: Context): List<SimMmsCheck> =
         SimCards.load(context).map { check(context, it) }
 
+    /**
+     * The check for the SIM a chat sends from: [subscriptionId], or the first
+     * SIM when it names none that is present. Null without any SIM.
+     */
+    fun forSubscription(context: Context, subscriptionId: Int): SimMmsCheck? {
+        val sims = SimCards.load(context)
+        val sim = sims.firstOrNull { it.subscriptionId == subscriptionId } ?: sims.firstOrNull()
+        return sim?.let { check(context, it) }
+    }
+
     private fun check(context: Context, sim: SimCard): SimMmsCheck {
         val number = sim.number?.takeIf { it.isNotBlank() }
         val simRegion = sim.countryIso?.uppercase()?.takeIf { it.isNotBlank() }
@@ -43,7 +53,8 @@ object SimMmsProbe {
                 CarrierConfigManager.KEY_MMS_MAX_MESSAGE_SIZE_INT,
                 MmsConfig.DEFAULT_MAX_MESSAGE_SIZE
             ),
-            hasNetwork = !sim.mccMnc.isNullOrBlank()
+            hasNetwork = !sim.mccMnc.isNullOrBlank(),
+            mccMnc = sim.mccMnc
         )
         Log.i(TAG, "SIM ${sim.subscriptionId} (${sim.carrierName}): ${result.verdict}")
         return result

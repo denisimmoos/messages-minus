@@ -22,6 +22,8 @@
     <string name="location_imprecise">Todavía no es muy precisa</string>
     <string name="location_approximate_warning">La ubicación precisa está desactivada, así que puede desviarse hasta unos 2 km. Activa Precisa para Messages⁻ en Ubicación.</string>
     <string name="location_turn_on_precise">Activar</string>
+    <string name="chat_mms_unavailable_title">MMS no está disponible</string>
+    <string name="chat_mms_unavailable_body">Tu operador ya no entrega fotos, vídeos ni audio por MMS. Las ubicaciones y los contactos se siguen enviando como texto.</string>
     <string name="attach_wrong_image">Ese archivo no es una imagen</string>
     <string name="attach_wrong_video">Ese archivo no es un vídeo</string>
     <string name="attach_wrong_audio">Ese archivo no es un archivo de audio</string>

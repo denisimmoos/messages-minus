@@ -51,6 +51,8 @@ internal fun attachAccentName(index: Int): String = if (index % 2 == 0) "primary
 internal data class AttachAction(
     val label: String,
     val icon: ImageVector,
+    /** The SIM cannot send this kind: the tile is dimmed, and a tap explains. */
+    val muted: Boolean = false,
     val onClick: () -> Unit
 )
 
@@ -85,6 +87,9 @@ internal object AttachTrayMetrics {
 
     /** Fraction of a tile's height the icon sits above its centre. */
     const val ICON_LIFT = 0.07f
+
+    /** A tile whose kind the SIM cannot send. */
+    const val MUTED_ALPHA = 0.5f
 
     /** The label's distance from the tile's bottom edge, as a fraction of it. */
     const val LABEL_INSET_FRACTION = 0.08f
@@ -142,11 +147,12 @@ internal fun AttachTray(
     cameraIcon: ImageVector,
     actions: List<AttachAction>,
     modifier: Modifier = Modifier,
+    cameraMuted: Boolean = false,
     /** The height the keyboard last had, so the tray takes exactly its slot. */
     keyboardHeight: Dp? = null
 ) {
     val colors = MaterialTheme.colorScheme
-    val tiles = listOf(AttachAction(cameraLabel, cameraIcon, onCamera)) + actions
+    val tiles = listOf(AttachAction(cameraLabel, cameraIcon, cameraMuted, onCamera)) + actions
     val rows = (tiles.size + AttachTrayMetrics.COLUMNS - 1) / AttachTrayMetrics.COLUMNS
     Column(
         modifier
@@ -192,7 +198,9 @@ internal fun AttachTray(
                                     width = sizes.tile,
                                     height = sizes.tileHeight,
                                     onClick = action.onClick,
-                                    iconTint = attachAccent(index, colors)
+                                    iconTint = if (action.muted) colors.onSurfaceVariant
+                                    else attachAccent(index, colors),
+                                    muted = action.muted
                                 )
                             }
                             // A final row with fewer tiles keeps their width
@@ -219,7 +227,8 @@ internal fun AttachTile(
     height: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    iconTint: Color = Color.Unspecified
+    iconTint: Color = Color.Unspecified,
+    muted: Boolean = false
 ) {
     val colors = MaterialTheme.colorScheme
     val reduceMotion = LocalReduceMotion.current
@@ -243,6 +252,7 @@ internal fun AttachTile(
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
+                alpha = if (muted) AttachTrayMetrics.MUTED_ALPHA else 1f
             },
         shape = RoundedCornerShape(width * AttachTrayMetrics.RADIUS_FRACTION),
         color = colors.surfaceContainerHighest,

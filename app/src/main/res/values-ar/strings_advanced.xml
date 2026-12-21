@@ -17,6 +17,7 @@
     <string name="mms_check_title">دعم MMS</string>
     <string name="mms_check_verdict_supported">مُفعّل لدى الشركة</string>
     <string name="mms_check_verdict_disabled">معطّلة لدى مشغّل الشبكة</string>
+    <string name="mms_check_verdict_shut_down">متوقفة في هذا البلد</string>
     <string name="mms_check_verdict_no_carrier">لا توجد شبكة على هذه البطاقة</string>
     <string name="mms_check_verdict_unknown">تعذّر الفحص</string>
     <string name="mms_check_number_hidden">المشغّل لا يشارك الرقم</string>

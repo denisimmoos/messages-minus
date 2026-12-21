@@ -10,6 +10,9 @@ enum class MmsVerdict {
     /** The carrier explicitly reports MMS as off. */
     CARRIER_DISABLED,
 
+    /** The SIM's country has shut MMS down, whatever the phone's config says. */
+    SHUT_DOWN,
+
     /** The SIM carries no network (no MCC/MNC), so there is nothing to check. */
     NO_CARRIER,
 
@@ -43,7 +46,9 @@ data class SimMmsCheck(
      * Whether the SIM is attached to a network at all. Taken from the SIM's
      * MCC/MNC, which is blank when it has none.
      */
-    val hasNetwork: Boolean = true
+    val hasNetwork: Boolean = true,
+    /** The SIM's network code, for [MmsShutdown]. */
+    val mccMnc: String? = null
 ) {
     /**
      * The verdict reads the carrier's own MMS flag and nothing else.
@@ -59,12 +64,37 @@ data class SimMmsCheck(
     val verdict: MmsVerdict
         get() = when {
             !hasNetwork -> MmsVerdict.NO_CARRIER
+            MmsShutdown.covers(mccMnc) -> MmsVerdict.SHUT_DOWN
             mmsEnabledByCarrier == null -> MmsVerdict.UNKNOWN
             !mmsEnabledByCarrier -> MmsVerdict.CARRIER_DISABLED
             else -> MmsVerdict.SUPPORTED
         }
 
     val supported: Boolean get() = verdict == MmsVerdict.SUPPORTED
+
+    /**
+     * Whether a picture, clip or voice note can leave this SIM at all. Only a
+     * definite no counts: an UNKNOWN config still lets the send be tried.
+     */
+    val canSendMedia: Boolean
+        get() = verdict != MmsVerdict.CARRIER_DISABLED && verdict != MmsVerdict.SHUT_DOWN
+}
+
+/**
+ * Networks whose operators have switched MMS off, by mobile country code.
+ *
+ * The phone's carrier config often still says MMS is on for them, so the flag
+ * alone cannot be trusted there. Switzerland (228): Swisscom ended MMS in
+ * January 2023, Salt in 2023 and Sunrise in 2024, and the resellers on their
+ * networks went with them.
+ */
+object MmsShutdown {
+    val COUNTRY_CODES = setOf("228")
+
+    fun covers(mccMnc: String?): Boolean {
+        val mcc = mccMnc?.trim()?.take(3) ?: return false
+        return mcc.length == 3 && mcc in COUNTRY_CODES
+    }
 }
 
 /** Carrier MMS flag, narrowed to what the verdict needs so it can be faked. */

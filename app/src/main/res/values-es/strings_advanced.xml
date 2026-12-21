@@ -17,6 +17,7 @@
     <string name="mms_check_title">Compatibilidad con MMS</string>
     <string name="mms_check_verdict_supported">Activado por el operador</string>
     <string name="mms_check_verdict_disabled">Desactivado en este operador</string>
+    <string name="mms_check_verdict_shut_down">Desactivado en este país</string>
     <string name="mms_check_verdict_no_carrier">Sin red en esta SIM</string>
     <string name="mms_check_verdict_unknown">No se ha podido comprobar</string>
     <string name="mms_check_number_hidden">El operador no comparte el número</string>

@@ -22,6 +22,8 @@
     <string name="location_imprecise">ليس دقيقًا بعد</string>
     <string name="location_approximate_warning">الموقع الدقيق متوقف، لذا قد يبعد هذا الموقع حتى 2 كم تقريبًا. فعّل «دقيق» لتطبيق Messages⁻ ضمن الموقع.</string>
     <string name="location_turn_on_precise">تفعيل</string>
+    <string name="chat_mms_unavailable_title">رسائل MMS غير متاحة</string>
+    <string name="chat_mms_unavailable_body">لم يعد مشغّل شبكتك يوصل الصور أو الفيديو أو الصوت عبر MMS. لا يزال الموقع وجهات الاتصال يُرسلان كنص.</string>
     <string name="attach_wrong_image">هذا الملف ليس صورة</string>
     <string name="attach_wrong_video">هذا الملف ليس فيديو</string>
     <string name="attach_wrong_audio">هذا الملف ليس ملف صوت</string>
