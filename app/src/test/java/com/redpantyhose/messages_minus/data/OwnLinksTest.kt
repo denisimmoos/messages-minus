@@ -133,4 +133,18 @@ class OwnLinksTest {
         assertTrue(chat.contains("styles = TextLinkStyles(SpanStyle(color = ownLinkColor, textDecoration = TextDecoration.Underline))"))
         assertTrue(chat.contains("val ownLinkColor = MaterialTheme.colorScheme.error"))
     }
+
+    @Test
+    fun denisIncidentTextsUnderlineTheWholeNumber() {
+        val config = own(OwnPattern(1, "inc", "(INC\\d+)", link = "https://x.ch/{1}"))
+        val texts = mapOf(
+            "INC3889729; Hafas; Echtzeitdaten werden seit 11:18 Uhr wieder angezeigt" to OwnMatch(0..9, "https://x.ch/INC3889729"),
+            "Telefonie für SBB Agenten beeinträchtigt; INC4151865" to OwnMatch(42..51, "https://x.ch/INC4151865"),
+            "INC4151865 3CLogic CCaaS; Beginn Major 15:35 Uhr" to OwnMatch(0..9, "https://x.ch/INC4151865"),
+        )
+        for ((body, expected) in texts) {
+            assertEquals(body, listOf(expected), CopyPatterns.ownMatches(body, config.ownCompiled))
+            assertEquals(body, emptyList<IntRange>(), OtpDetector.findRanges(body, "CH", config))
+        }
+    }
 }
