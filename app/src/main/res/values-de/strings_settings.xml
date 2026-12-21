@@ -12,7 +12,7 @@
     <string name="about_open_with_diagnostics">Mit Diagnose öffnen</string>
     <string name="about_open_without">Ohne öffnen</string>
     <string name="about_share_subtitle">Erzähl einem Freund von dieser App.</string>
-    <string name="about_share_text">Schau dir Messages⁻ an — eine freie Offline-SMS-App ohne Werbung, ohne Konto und ohne Tracking.\n\nDownload: %1$s</string>
+    <string name="about_share_text">Schauen Sie sich Messages⁻ an — eine freie Offline-SMS-App ohne Werbung, ohne Konto und ohne Tracking.\n\nDownload: %1$s</string>
     <string name="about_share_title">Messages⁻ teilen</string>
     <string name="about_readme_subtitle">Was die App kann, wie man sie installiert und benutzt.</string>
     <string name="about_readme_title">README auf GitHub</string>
@@ -135,7 +135,7 @@
     <string name="settings_restore_title">Alles ersetzen</string>
     <string name="settings_restore_subtitle">Löscht Ihre aktuellen Nachrichten und stellt die Sicherung wieder her</string>
     <string name="settings_replace_confirm_title">Alle Nachrichten ersetzen?</string>
-    <string name="settings_replace_confirm_text">Deine aktuellen Nachrichten (%1$d Chats, %2$d Nachrichten) werden gelöscht und durch die Sicherung ersetzt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="settings_replace_confirm_text">Ihre aktuellen Nachrichten (%1$d Chats, %2$d Nachrichten) werden gelöscht und durch die Sicherung ersetzt. Das lässt sich nicht rückgängig machen.</string>
     <string name="settings_delay_with_value">%s Sekunden vor dem Senden</string>
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_dark">Dunkel</string>

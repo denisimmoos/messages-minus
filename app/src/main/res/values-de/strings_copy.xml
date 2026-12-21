@@ -2,10 +2,10 @@
 <resources>
     <string name="copy_title">Tippen zum Kopieren</string>
     <string name="copy_subtitle">Codes, Telefonnummern, IBANs, Sendungs- und Flugnummern in Nachrichten unterstreichen, damit ein Tippen sie kopiert</string>
-    <string name="copy_intro">Tippe in einem Chat auf ein markiertes Element, um es zu kopieren. Halte einen Eintrag gedrückt, um seine Muster zu sehen.</string>
+    <string name="copy_intro">Tippen Sie in einem Chat auf ein markiertes Element, um es zu kopieren. Halten Sie einen Eintrag gedrückt, um seine Muster zu sehen.</string>
     <string name="copy_section_types">Was kopiert werden kann</string>
     <string name="copy_otp_title">Einmalcodes</string>
-    <string name="copy_otp_desc">Kopiert den Code aus Login- und Bestätigungs-SMS, auch aus der Benachrichtigung. Wähle, welche Muster zählen.</string>
+    <string name="copy_otp_desc">Kopiert den Code aus Login- und Bestätigungs-SMS, auch aus der Benachrichtigung. Wählen Sie, welche Muster zählen.</string>
     <string name="copy_section_own">Eigene Muster</string>
     <string name="copy_own_desc">Kopiere alles, was eine Regex findet, in jedem Chat. Der Teil in Klammern wird kopiert.</string>
     <string name="copy_own_add">Muster hinzufügen</string>
@@ -23,16 +23,16 @@
     <string name="copy_own_err_invalid">Das ist keine gültige Regex.</string>
     <string name="copy_own_err_matches_empty">Dieses Muster passt auf leeren Text. Es muss mindestens ein Zeichen finden.</string>
     <string name="copy_own_err_too_slow">Eine Wiederholung in einer Wiederholung, wie (a+)+, kann die App einfrieren. Schreiben Sie sie ohne die äußere Wiederholung.</string>
-    <string name="copy_own_err_empty">Gib ein Muster ein.</string>
+    <string name="copy_own_err_empty">Geben Sie ein Muster ein.</string>
     <string name="copy_own_help_title">So schreiben Sie ein Muster</string>
     <string name="copy_own_help">\\d{6} findet sechs Ziffern: \"123456\".\nSetze den Code in Klammern, um nur diesen Teil zu kopieren: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignoriert Gross- und Kleinschreibung.\n[A-Z0-9]{6} findet Codes aus Buchstaben und Ziffern wie \"A1B2C3\".\nProbiere es vor dem Speichern im Testfeld aus.</string>
     <string name="copy_own_link">Als Link öffnen (optional)</string>
     <string name="copy_own_link_hint">{match} ist der ganze Treffer, {1}, {2}… der Teil in dieser Klammer. Leer lassen, um zu kopieren.</string>
     <string name="copy_own_opens">Öffnet: %1$s</string>
-    <string name="copy_own_link_help_title">So schreibst du einen Link</string>
-    <string name="copy_own_link_help">Gib eine Webadresse ein. Ein Tipp auf den unterstrichenen Text im Chat öffnet sie dann im Browser, statt ihn zu kopieren.\n{match} wird durch alles ersetzt, was das Muster gefunden hat: TICKET-\\d+ mit https://tickets.example.com/{match} öffnet …/TICKET-4821.\n{1}, {2}… werden durch den Teil in der ersten, zweiten… Klammer ersetzt: TICKET-(\\d+) mit …/{1} öffnet …/4821.\nDie Adresse beginnt mit https:// oder http://, und der Name der Website darf nicht aus der Nachricht kommen.\nLässt du das Feld leer, kopiert ein Tipp wie bisher.</string>
-    <string name="copy_own_link_err_web">Gib eine Webadresse ein, die mit https:// oder http:// beginnt, ohne Leerzeichen.</string>
-    <string name="copy_own_link_err_host">Der Name der Website darf nicht aus der Nachricht kommen: Setze {match} oder {1} hinter den ersten /.</string>
+    <string name="copy_own_link_help_title">So schreiben Sie einen Link</string>
+    <string name="copy_own_link_help">Geben Sie eine Webadresse ein. Ein Tipp auf den unterstrichenen Text im Chat öffnet sie dann im Browser, statt ihn zu kopieren.\n{match} wird durch alles ersetzt, was das Muster gefunden hat: TICKET-\\d+ mit https://tickets.example.com/{match} öffnet …/TICKET-4821.\n{1}, {2}… werden durch den Teil in der ersten, zweiten… Klammer ersetzt: TICKET-(\\d+) mit …/{1} öffnet …/4821.\nDie Adresse beginnt mit https:// oder http://, und der Name der Website darf nicht aus der Nachricht kommen.\nLassen Sie das Feld leer, kopiert ein Tipp wie bisher.</string>
+    <string name="copy_own_link_err_web">Geben Sie eine Webadresse ein, die mit https:// oder http:// beginnt, ohne Leerzeichen.</string>
+    <string name="copy_own_link_err_host">Der Name der Website darf nicht aus der Nachricht kommen: Setzen Sie {match} oder {1} hinter den ersten /.</string>
     <string name="copy_own_link_err_group">{%1$d} nennt eine Klammer, die das Muster nicht hat.</string>
     <string name="copy_save">Speichern</string>
     <string name="copy_sheet_builtin">Eingebaut, nur lesen.</string>
@@ -40,7 +40,7 @@
     <string name="copy_sheet_copy">Muster kopieren</string>
     <string name="copy_patterns_copied">Muster kopiert</string>
     <string name="otp_patterns_title">Muster für Einmalcodes</string>
-    <string name="otp_patterns_intro">Eingebaute Muster lassen sich ausschalten, aber nicht löschen. Halte eine Regel gedrückt, um alle Muster zu sehen.</string>
+    <string name="otp_patterns_intro">Eingebaute Muster lassen sich ausschalten, aber nicht löschen. Halten Sie eine Regel gedrückt, um alle Muster zu sehen.</string>
     <string name="otp_keywords_footer">Starke Schlüsselwörter (STRONG) sind u. a. %1$s. Schwache Schlüsselwörter (WEAK), bei denen der Code direkt daneben stehen muss, sind u. a. %2$s. Alle 14 App-Sprachen sind abgedeckt.</string>
     <string name="otp_rule_keyword_before">Schlüsselwort, dann der Code</string>
     <string name="otp_rule_keyword_before_desc">\"Your OTP is 482913\", \"Ihr Code lautet 4821\"</string>
@@ -67,7 +67,7 @@
     <string name="copy_auto_title">Automatisch kopieren</string>
     <string name="copy_auto_desc">Kommt eine SMS an, landet ihr Code oder ihre Nummer direkt in der Zwischenablage, als vertraulich markiert. Ein Eintrag pro SMS: zuerst der Code, dann IBAN, Sendungsnummer, Flugnummer, Telefonnummer.</string>
     <string name="copy_phone_title">Telefonnummern</string>
-    <string name="copy_phone_desc">Tippe auf eine Nummer, um sie zu kopieren, anzurufen oder ihr zu schreiben. Nie als Code gewertet.</string>
+    <string name="copy_phone_desc">Tippen Sie auf eine Nummer, um sie zu kopieren, anzurufen oder ihr zu schreiben. Nie als Code gewertet.</string>
     <string name="copy_iban_title">IBANs</string>
     <string name="copy_iban_desc">Kopiert eine Kontonummer ohne Leerzeichen. Nur gültige IBANs werden unterstrichen.</string>
     <string name="copy_tracking_title">Sendungsnummern</string>
