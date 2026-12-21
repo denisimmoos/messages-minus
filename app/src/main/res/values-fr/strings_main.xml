@@ -19,7 +19,6 @@
     <!-- Notifications -->
     <string name="notifications_disabled">Notifications désactivées — vous ne serez pas alerté des nouveaux messages</string>
     <string name="settings_backup_restored">Sauvegarde restaurée. Redémarrez l\'application pour appliquer.</string>
-    <string name="settings_link_tap_info">Appuyez sur les liens dans les messages pour ouvrir le site web</string>
     <string name="settings_choose_delay">Choisissez la durée d\'attente avant l\'envoi :</string>
     <string name="settings_backup_apply">Comment cette sauvegarde doit-elle être appliquée à vos messages actuels ?</string>
     <string name="settings_backup_pin_protection">Votre sauvegarde est protégée par ce PIN. Vous en aurez besoin pour restaurer - même après avoir réinstallé l\'application ou sur un nouvel téléphone.</string>
@@ -37,7 +36,6 @@
     <string name="lock_error_no_screen_lock">Le verrouillage de l\'application ne peut pas être utilisé car cet appareil n\'a pas de verrouillage d\'écran (empreinte digitale, visage ou PIN) pour vérifier votre identité.</string>
     <string name="sim_default">Par défaut</string>
     <string name="time_yesterday">Hier</string>
-    <string name="link_warning_confirm">Confirmer avant d\'ouvrir les liens externes</string>
     <string name="notification_channel_desc">Notifications de nouveaux messages</string>
     <string name="notification_channel_mms_download_title">Téléchargements de messages</string>
     <string name="notification_channel_mms_download_desc">Affiché pendant le téléchargement d\'un message photo ou vidéo</string>

@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">¿Eliminar permanentemente?</string>
     <string name="settings_advanced_warning">No mostrar este aviso nuevamente</string>
-    <string name="settings_sim_indicator">Indicador de SIM</string>
-    <string name="settings_sim_indicator_desc">Mostrar qué SIM se usó para cada mensaje</string>
     <string name="sim_slot_suffix">" · SIM %s"</string>
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Notificaciones</string>
     <string name="settings_notif_subtitle">Sonido y alertas</string>
-    <string name="settings_send_sound_title">Sonido de envío</string>
-    <string name="settings_receive_sound_title">Sonido de recepción</string>
-    <string name="settings_notif_action_reply_title">Acción de responder</string>
-    <string name="settings_notif_action_reply_subtitle">Mostrar un botón de responder en la notificación</string>
-    <string name="settings_notif_action_mark_read_title">Acción de marcar como leído</string>
-    <string name="settings_notif_action_mark_read_subtitle">Mostrar un botón de marcar como leído en la notificación</string>
     <string name="settings_suggested_replies_title">Respuestas sugeridas</string>
     <string name="settings_suggested_replies_subtitle">Ofrecer respuestas de un toque sobre el cuadro de mensaje y en la notificación</string>
     <string name="settings_delivery_reports_title">Informes de entrega</string>
     <string name="settings_delivery_reports_subtitle">Conoce cuándo se entrega un mensaje SMS</string>
     <string name="settings_theme_title">Elegir tema</string>
-    <string name="settings_pinned_title">Conversaciones fijas</string>
     <string name="settings_swipe_actions_title">Deslizar un chat</string>
-    <string name="settings_unread_top_title">No leídas arriba</string>
     <string name="settings_scheduled_title">Mensajes programados</string>
     <string name="settings_delayed_title">Envío diferido</string>
     <string name="settings_delay_off">Desactivado</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">Tu propio enlace</string>
     <string name="settings_map_custom_hint">Usa {lat} y {lon} donde van las coordenadas</string>
     <string name="settings_inbox_title">Conversaciones</string>
-    <string name="settings_inbox_subtitle">Bandeja de entrada, tocar para copiar, enlaces, envío</string>
+    <string name="settings_inbox_subtitle">Bandeja de entrada, tocar para copiar, envío</string>
     <string name="settings_chats_section_inbox">Bandeja de entrada</string>
     <string name="settings_chats_section_in_chat">En un chat</string>
     <string name="settings_chats_section_sending">Envío</string>
@@ -78,9 +68,6 @@
             <item quantity="one">%1$d programado</item>
             <item quantity="other">%1$d programados</item>
         </plurals>
-    <string name="settings_link_behaviour_title">Comportamiento de enlaces</string>
-    <string name="settings_link_behaviour_subtitle">Ocultar, resaltar, avisar</string>
-    <string name="settings_link_needs_highlight">Activa primero «Resaltar enlaces»</string>
     <string name="swipe_action_off">Ninguno</string>
     <string name="swipe_action_mark_read">Marcar como leído/no leído</string>
     <string name="swipe_left_title">Deslizar a la izquierda</string>
@@ -138,7 +125,6 @@
     <string name="settings_delay_with_value">%ds antes de enviar</string>
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Oscuro</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">Predeterminado del sistema</string>
     <string name="convo_your_prefix">"Tú: "</string>
     <plurals name="settings_restored_msg">
@@ -150,11 +136,8 @@
     <string name="settings_save">Guardar</string>
     <string name="settings_import">Importar</string>
     <string name="settings_swipe_actions_change">CAMBIAR</string>
-    <string name="settings_link_behaviour_footer">Elige cómo se comportan los enlaces en tus mensajes: quedar como texto sin formato, abrirse al tocarlos o pedirte confirmación antes de abrirlos.</string>
-    <string name="settings_notif_footer">Elige los sonidos, los botones de una notificación y las respuestas sugeridas. Qué chats te avisan, y cómo, se ajusta en la configuración de notificaciones de Android.</string>
+    <string name="settings_notif_footer">Aquí eliges las respuestas sugeridas. Los sonidos, y qué chats te avisan y cómo, se ajustan en la configuración de notificaciones de Android.</string>
     <string name="settings_auto_delete_footer">Los chats y mensajes de la papelera, y el spam, se borran tras los días que elijas. Mientras el borrado automático esté desactivado, no se borra nada.</string>
     <string name="settings_inbox_footer">Desliza un chat de la bandeja de entrada a la izquierda o a la derecha para hacer la acción que elijas aquí.</string>
-    <string name="settings_theme_dynamic">Dinámico</string>
-    <string name="settings_theme_dynamic_amoled">AMOLED dinámico</string>
     <string name="settings_periodic_backup_pin_note">Las copias automáticas se cifran con este PIN. Guárdalo bien: sin él no se pueden restaurar.</string>
 </resources>

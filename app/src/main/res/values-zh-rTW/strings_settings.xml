@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%s 秒</string>
     <string name="settings_advanced_delete_permanently">永久刪除？</string>
     <string name="settings_advanced_warning">不再顯示此警告</string>
-    <string name="settings_sim_indicator">SIM 指標</string>
-    <string name="settings_sim_indicator_desc">顯示每則訊息使用的 SIM 卡</string>
     <string name="sim_slot_suffix">" · SIM %s"</string>
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">通知</string>
     <string name="settings_notif_subtitle">音效和提醒</string>
-    <string name="settings_send_sound_title">傳送聲音</string>
-    <string name="settings_receive_sound_title">接收聲音</string>
-    <string name="settings_notif_action_reply_title">回覆操作</string>
-    <string name="settings_notif_action_reply_subtitle">在通知上顯示回覆按鈕</string>
-    <string name="settings_notif_action_mark_read_title">標示為已讀操作</string>
-    <string name="settings_notif_action_mark_read_subtitle">在通知上顯示標示為已讀按鈕</string>
     <string name="settings_suggested_replies_title">建議回覆</string>
     <string name="settings_suggested_replies_subtitle">在訊息框上方和通知中提供一鍵回覆</string>
     <string name="settings_delivery_reports_title">送達報告</string>
     <string name="settings_delivery_reports_subtitle">追蹤 SMS 訊息是否已成功送達</string>
     <string name="settings_theme_title">選擇主題</string>
-    <string name="settings_pinned_title">置頂對話</string>
     <string name="settings_swipe_actions_title">滑動對話</string>
-    <string name="settings_unread_top_title">未讀訊息置頂</string>
     <string name="settings_scheduled_title">排定訊息</string>
     <string name="settings_delayed_title">延遲傳送</string>
     <string name="settings_delay_off">關閉</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">自訂連結</string>
     <string name="settings_map_custom_hint">在座標位置填入 {lat} 和 {lon}</string>
     <string name="settings_inbox_title">聊天</string>
-    <string name="settings_inbox_subtitle">收件匣、輕觸複製、連結、傳送</string>
+    <string name="settings_inbox_subtitle">收件匣、輕觸複製、傳送</string>
     <string name="settings_chats_section_inbox">收件匣</string>
     <string name="settings_chats_section_in_chat">聊天中</string>
     <string name="settings_chats_section_sending">傳送</string>
@@ -78,9 +68,6 @@
             <item quantity="one">已預定 %1$d 則</item>
             <item quantity="other">已預定 %1$d 則</item>
         </plurals>
-    <string name="settings_link_behaviour_title">連結行為</string>
-    <string name="settings_link_behaviour_subtitle">隱藏、高亮、警告</string>
-    <string name="settings_link_needs_highlight">請先開啟「突顯連結」</string>
     <string name="swipe_action_off">無</string>
     <string name="swipe_action_mark_read">標記為已讀/未讀</string>
     <string name="swipe_left_title">向左滑動</string>
@@ -138,7 +125,6 @@
     <string name="settings_delay_with_value">傳送前等待 %s 秒</string>
     <string name="settings_theme_light">淺色</string>
     <string name="settings_theme_dark">深色</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">系統預設</string>
     <string name="convo_your_prefix">"我："</string>
     <plurals name="settings_restored_msg">
@@ -150,11 +136,8 @@
     <string name="settings_save">儲存</string>
     <string name="settings_import">匯入</string>
     <string name="settings_swipe_actions_change">更改</string>
-    <string name="settings_link_behaviour_footer">選擇訊息中連結的行為：保持為純文字、點選時開啟，或開啟前先詢問你。</string>
-    <string name="settings_notif_footer">選擇提示音、通知上的按鈕和建議回覆。哪些對話通知你以及如何通知，在 Android 的通知設定中設定。</string>
+    <string name="settings_notif_footer">在這裡選擇建議回覆。提示音，以及哪些對話通知你、如何通知，在 Android 的通知設定中設定。</string>
     <string name="settings_auto_delete_footer">垃圾桶中的對話和訊息以及垃圾訊息，會在你選擇的天數後清除。自動刪除關閉時不會清除任何內容。</string>
     <string name="settings_inbox_footer">在收件匣中向左或向右滑動對話，即可執行此處選擇的動作。</string>
-    <string name="settings_theme_dynamic">動態</string>
-    <string name="settings_theme_dynamic_amoled">動態 AMOLED</string>
     <string name="settings_periodic_backup_pin_note">自動備份使用此 PIN 加密。請妥善保管：沒有它將無法還原備份。</string>
 </resources>

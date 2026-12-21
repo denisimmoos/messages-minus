@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%s ثانیه</string>
     <string name="settings_advanced_delete_permanently">برای همیشه حذف شود؟</string>
     <string name="settings_advanced_warning">دیگر این هشدار را نشان نده</string>
-    <string name="settings_sim_indicator">نشانگر سیم‌کارت</string>
-    <string name="settings_sim_indicator_desc">نمایش اینکه هر پیام از کدام سیم‌کارت فرستاده شده</string>
     <string name="sim_slot_suffix">" • سیم‌کارت %s"</string>
     <string name="settings_sim_label">سیم‌کارت %s</string>
     <string name="settings_notif_title">اعلان‌ها</string>
     <string name="settings_notif_subtitle">صدا و هشدارها</string>
-    <string name="settings_send_sound_title">صدای ارسال</string>
-    <string name="settings_receive_sound_title">صدای دریافت</string>
-    <string name="settings_notif_action_reply_title">کنش پاسخ</string>
-    <string name="settings_notif_action_reply_subtitle">نمایش دکمه پاسخ روی اعلان</string>
-    <string name="settings_notif_action_mark_read_title">کنش علامت‌گذاری به‌عنوان خوانده‌شده</string>
-    <string name="settings_notif_action_mark_read_subtitle">نمایش دکمه خوانده‌شدن روی اعلان</string>
     <string name="settings_suggested_replies_title">پاسخ‌های پیشنهادی</string>
     <string name="settings_suggested_replies_subtitle">پاسخ‌های یک‌لمسی بالای کادر پیام و روی اعلان پیشنهاد شود</string>
     <string name="settings_delivery_reports_title">گزارش‌های تحویل</string>
     <string name="settings_delivery_reports_subtitle">بفهمید پیامک چه زمانی تحویل داده می‌شود</string>
     <string name="settings_theme_title">انتخاب پوسته</string>
-    <string name="settings_pinned_title">گفتگوهای سنجاق‌شده</string>
     <string name="settings_swipe_actions_title">کشیدن گفتگو</string>
-    <string name="settings_unread_top_title">خوانده‌نشده‌ها در بالا</string>
     <string name="settings_scheduled_title">پیام‌های زمان‌بندی‌شده</string>
     <string name="settings_delayed_title">ارسال با تأخیر</string>
     <string name="settings_delay_off">خاموش</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">پیوند خودتان</string>
     <string name="settings_map_custom_hint">به جای مختصات از {lat} و {lon} استفاده کنید</string>
     <string name="settings_inbox_title">گفتگوها</string>
-    <string name="settings_inbox_subtitle">صندوق ورودی، لمس برای کپی، پیوندها، ارسال</string>
+    <string name="settings_inbox_subtitle">صندوق ورودی، لمس برای کپی، ارسال</string>
     <string name="settings_chats_section_inbox">صندوق ورودی</string>
     <string name="settings_chats_section_in_chat">درون گفتگو</string>
     <string name="settings_chats_section_sending">ارسال</string>
@@ -78,9 +68,6 @@
             <item quantity="one">%1$d زمان‌بندی‌شده</item>
             <item quantity="other">%1$d زمان‌بندی‌شده</item>
         </plurals>
-    <string name="settings_link_behaviour_title">رفتار پیوندها</string>
-    <string name="settings_link_behaviour_subtitle">پنهان کردن، برجسته کردن، هشدار</string>
-    <string name="settings_link_needs_highlight">ابتدا «برجسته کردن پیوندها» را روشن کنید</string>
     <string name="swipe_action_off">هیچ</string>
     <string name="swipe_action_mark_read">خوانده یا خوانده‌نشده</string>
     <string name="swipe_left_title">کشیدن به چپ</string>
@@ -138,7 +125,6 @@
     <string name="settings_delay_with_value">%d ثانیه پیش از ارسال</string>
     <string name="settings_theme_light">روشن</string>
     <string name="settings_theme_dark">تیره</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">پیش‌فرض سیستم</string>
     <string name="convo_your_prefix">"شما: "</string>
     <plurals name="settings_restored_msg">
@@ -150,11 +136,8 @@
     <string name="settings_save">ذخیره</string>
     <string name="settings_import">وارد کردن</string>
     <string name="settings_swipe_actions_change">تغییر</string>
-    <string name="settings_link_behaviour_footer">انتخاب کنید پیوندهای داخل پیام‌ها چگونه رفتار کنند: متن ساده بمانند، با ضربه باز شوند، یا پیش از باز شدن بپرسند.</string>
-    <string name="settings_notif_footer">صداها، دکمه‌های اعلان و پاسخ‌های پیشنهادی را انتخاب کنید. اینکه کدام گفتگوها و چگونه اعلان بدهند، در تنظیمات اعلان Android تعیین می‌شود.</string>
+    <string name="settings_notif_footer">پاسخ‌های پیشنهادی را اینجا انتخاب کنید. صداها، و اینکه کدام گفتگوها و چگونه اعلان بدهند، در تنظیمات اعلان Android تعیین می‌شود.</string>
     <string name="settings_auto_delete_footer">گفتگوها و پیام‌های سطل زباله و هرزنامه‌ها پس از روزهایی که انتخاب می‌کنید پاک می‌شوند. تا وقتی حذف خودکار خاموش است، چیزی پاک نمی‌شود.</string>
     <string name="settings_inbox_footer">یک گفتگو را در صندوق ورودی به چپ یا راست بکشید تا کاری که اینجا انتخاب می‌کنید انجام شود.</string>
-    <string name="settings_theme_dynamic">پویا</string>
-    <string name="settings_theme_dynamic_amoled">AMOLED پویا</string>
     <string name="settings_periodic_backup_pin_note">پشتیبان‌های خودکار با این پین رمزگذاری می‌شوند. آن را نگه دارید: بدون آن قابل بازیابی نیستند.</string>
 </resources>

@@ -23,7 +23,6 @@
     <string name="notifications_disabled">Powiadomienia wyłączone — nie będziesz otrzymywać powiadomień o nowych wiadomościach</string>
 
     <string name="settings_backup_restored">Kopia zapasowa przywrócona. Uruchom ponownie aplikację, aby zastosować zmiany.</string>
-    <string name="settings_link_tap_info">Kliknij linki w wiadomościach, aby otworzyć stronę internetową</string>
     <string name="settings_choose_delay">Wybierz, jak długo czekać przed wysłaniem:</string>
     <string name="settings_backup_apply">Jak należy zastosować tę kopię zapasową do bieżących wiadomości?</string>
     <string name="settings_backup_pin_protection">Twoja kopia zapasowa jest chroniona tym hasłem PIN. Będziesz jej potrzebować do przywrócenia — nawet po ponownej instalacji aplikacji lub na nowym telefonie.</string>
@@ -41,7 +40,6 @@
     <string name="lock_error_no_screen_lock">Blokady aplikacji nie można używać, ponieważ to urządzenie nie ma blokady ekranu (odbitnik, twarz lub PIN) do weryfikacji Twojej tożsamości.</string>
     <string name="sim_default">Domyślne</string>
     <string name="time_yesterday">Wczoraj</string>
-    <string name="link_warning_confirm">Potwierdzaj przed otwarciem zewnętrznych linków</string>
     <string name="notification_channel_desc">Powiadomienia o nowych wiadomościach</string>
     <string name="notification_channel_mms_download_title">Pobierane wiadomości</string>
     <string name="notification_channel_mms_download_desc">Wyświetlane, gdy pobierana jest wiadomość ze zdjęciem lub filmem</string>

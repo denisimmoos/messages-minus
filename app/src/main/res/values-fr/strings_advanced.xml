@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_hide_links">Masquer les liens des messages</string>
-    <string name="settings_advanced_highlight_links">Mettre en surbrillance les liens</string>
-    <string name="settings_advanced_link_warning">Avertissement d\'ouverture de lien</string>
     <string name="settings_advanced_permanent_delete">Suppression permanente</string>
-    <string name="settings_turn_off_first">Désactivez d\'abord « %1$s »</string>
     <string name="settings_advanced_permanent_delete_on">La suppression permanente est activée. Cette conversation et ses messages seront supprimés de votre appareil immédiatement — non déplacés dans la corbeille — et ne peuvent pas être restaurés.</string>
-    <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">Les images, les vidéos et les contacts sont envoyés par MMS</string>
     <string name="diagnostics_title">Diagnostic</string>
     <string name="diagnostics_copy">Copier</string>
     <string name="diagnostics_close">Fermer</string>

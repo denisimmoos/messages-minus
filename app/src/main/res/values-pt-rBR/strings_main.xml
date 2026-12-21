@@ -23,7 +23,6 @@
     <string name="notifications_disabled">Notificações desativadas — você não será alertado sobre novas mensagens</string>
 
     <string name="settings_backup_restored">Backup restaurado. Reinicie o app para aplicar.</string>
-    <string name="settings_link_tap_info">Toque nos links das mensagens para abrir o site</string>
     <string name="settings_choose_delay">Escolha quanto tempo esperar antes de enviar:</string>
     <string name="settings_backup_apply">Como este backup deve ser aplicado às suas mensagens atuais?</string>
     <string name="settings_backup_pin_protection">Seu backup é protegido por este PIN. Você precisará dele para restaurar — mesmo após reinstalar o app ou em um telefone novo.</string>
@@ -41,7 +40,6 @@
     <string name="lock_error_no_screen_lock">O bloqueio do app não pode ser usado porque este dispositivo não tem bloqueio de tela (impressão digital, rosto ou PIN) para verificar sua identidade.</string>
     <string name="sim_default">Padrão</string>
     <string name="time_yesterday">Ontem</string>
-    <string name="link_warning_confirm">Confirmar antes de abrir links externos</string>
     <string name="notification_channel_desc">Notificações de mensagens novas</string>
     <string name="notification_channel_mms_download_title">Downloads de mensagens</string>
     <string name="notification_channel_mms_download_desc">Mostrado enquanto uma mensagem com foto ou vídeo é baixada</string>

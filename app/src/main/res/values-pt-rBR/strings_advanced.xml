@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_hide_links">Ocultar links das mensagens</string>
-    <string name="settings_advanced_highlight_links">Destacar links</string>
-    <string name="settings_advanced_link_warning">Aviso de abertura de link</string>
     <string name="settings_advanced_permanent_delete">Exclusão permanente</string>
-    <string name="settings_turn_off_first">Desative \"%1$s\" primeiro</string>
     <string name="settings_advanced_permanent_delete_on">A exclusão permanente está ativada. Esta conversa e suas mensagens serão removidas do seu dispositivo imediatamente — não movidas para a lixeira — e não poderão ser restauradas.</string>
-    <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">Fotos, vídeos e contatos são enviados por MMS</string>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="diagnostics_copy">Copiar</string>
     <string name="diagnostics_close">Fechar</string>

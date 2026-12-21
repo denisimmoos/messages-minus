@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Delete permanently?</string>
     <string name="settings_advanced_warning">Do not show this warning again</string>
-    <string name="settings_sim_indicator">SIM indicator</string>
-    <string name="settings_sim_indicator_desc">Show which SIM was used for each message</string>
     <string name="sim_slot_suffix">" • SIM %s"</string>
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Notifications</string>
     <string name="settings_notif_subtitle">Sound and alerts</string>
-    <string name="settings_send_sound_title">Send sound</string>
-    <string name="settings_receive_sound_title">Receive sound</string>
-    <string name="settings_notif_action_reply_title">Reply action</string>
-    <string name="settings_notif_action_reply_subtitle">Show a reply button on the notification</string>
-    <string name="settings_notif_action_mark_read_title">Mark as read action</string>
-    <string name="settings_notif_action_mark_read_subtitle">Show a mark-as-read button on the notification</string>
     <string name="settings_suggested_replies_title">Suggested replies</string>
     <string name="settings_suggested_replies_subtitle">Offer one-tap replies above the message box and on the notification</string>
     <string name="settings_delivery_reports_title">Delivery reports</string>
     <string name="settings_delivery_reports_subtitle">Find out when an SMS message is delivered</string>
     <string name="settings_theme_title">Choose theme</string>
-    <string name="settings_pinned_title">Pinned conversations</string>
     <string name="settings_swipe_actions_title">Swipe a chat</string>
-    <string name="settings_unread_top_title">Unread at top</string>
     <string name="settings_scheduled_title">Scheduled messages</string>
     <string name="settings_delayed_title">Delayed sending</string>
     <string name="settings_delay_off">Off</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">Your own link</string>
     <string name="settings_map_custom_hint">Use {lat} and {lon} where the coordinates go</string>
     <string name="settings_inbox_title">Chats</string>
-    <string name="settings_inbox_subtitle">Inbox, tap to copy, links, sending</string>
+    <string name="settings_inbox_subtitle">Inbox, tap to copy, sending</string>
     <string name="settings_chats_section_inbox">Inbox</string>
     <string name="settings_chats_section_in_chat">In a chat</string>
     <string name="settings_chats_section_sending">Sending</string>
@@ -78,9 +68,6 @@
             <item quantity="one">%1$d scheduled</item>
             <item quantity="other">%1$d scheduled</item>
         </plurals>
-    <string name="settings_link_behaviour_title">Link behaviour</string>
-    <string name="settings_link_behaviour_subtitle">Hide, highlight, warn</string>
-    <string name="settings_link_needs_highlight">Turn on “Highlight links” first</string>
     <string name="swipe_action_off">None</string>
     <string name="swipe_action_mark_read">Mark read/unread</string>
     <string name="swipe_left_title">Swipe left</string>
@@ -139,7 +126,6 @@
     <string name="settings_delay_with_value">%ds before sending</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">System default</string>
     <string name="convo_your_prefix">"You: "</string>
     <plurals name="settings_restored_msg">
@@ -151,11 +137,8 @@
     <string name="settings_save">Save</string>
     <string name="settings_import">Import</string>
     <string name="settings_swipe_actions_change">CHANGE</string>
-    <string name="settings_link_behaviour_footer">Choose how links in your messages behave: stay as plain text, open when you tap them, or ask before opening.</string>
-    <string name="settings_notif_footer">Choose the sounds, the buttons on a notification and suggested replies. Which chats notify you, and how, is set in Android\'s notification settings.</string>
+    <string name="settings_notif_footer">Choose suggested replies here. Sounds, and which chats notify you and how, are set in Android\'s notification settings.</string>
     <string name="settings_auto_delete_footer">Chats and messages in Trash, and spam, are erased after the days you choose. Nothing is erased while Auto-delete is off.</string>
     <string name="settings_inbox_footer">Swipe a chat in the inbox to the left or right to run the action you pick here.</string>
-    <string name="settings_theme_dynamic">Dynamic</string>
-    <string name="settings_theme_dynamic_amoled">Dynamic AMOLED</string>
     <string name="settings_periodic_backup_pin_note">Automatic backups are encrypted with this PIN. Keep it safe: without it they cannot be restored.</string>
 </resources>

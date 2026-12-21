@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_hide_links">Links in Nachrichten verstecken</string>
-    <string name="settings_advanced_highlight_links">Links hervorheben</string>
-    <string name="settings_advanced_link_warning">Link-Öffnen-Warnung</string>
     <string name="settings_advanced_permanent_delete">Endgültig löschen</string>
-    <string name="settings_turn_off_first">Deaktivieren Sie zuerst „%1$s“</string>
     <string name="settings_advanced_permanent_delete_on">Endgültiges Löschen ist aktiviert. Diese Unterhaltung und ihre Nachrichten werden sofort von Ihrem Gerät entfernt — nicht in den Papierkorb verschoben — und können nicht wiederhergestellt werden.</string>
-    <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">Bilder, Videos und Kontakte werden über MMS gesendet</string>
     <string name="diagnostics_title">Diagnose</string>
     <string name="diagnostics_copy">Kopieren</string>
     <string name="diagnostics_close">Schließen</string>

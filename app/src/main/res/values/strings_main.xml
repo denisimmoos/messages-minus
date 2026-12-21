@@ -23,7 +23,6 @@
     <string name="notifications_disabled">Notifications disabled — you won\'t be alerted for new messages</string>
 
     <string name="settings_backup_restored">Backup restored. Restart app to apply.</string>
-    <string name="settings_link_tap_info">Tap links in messages to open the website</string>
     <string name="settings_choose_delay">Choose how long to wait before sending:</string>
     <string name="settings_backup_apply">How should this backup be applied to your current messages?</string>
     <string name="settings_backup_pin_protection">Your backup is protected by this PIN. You will need it to restore - even after reinstalling the app or on a new phone.</string>
@@ -41,7 +40,6 @@
     <string name="lock_error_no_screen_lock">App lock cannot be used because this device has no screen lock (fingerprint, face, or PIN) to verify it is you.</string>
     <string name="sim_default">Default</string>
     <string name="time_yesterday">Yesterday</string>
-    <string name="link_warning_confirm">Confirm before opening external links</string>
     <string name="notification_channel_desc">New message notifications</string>
     <string name="notification_channel_mms_download_title">Message downloads</string>
     <string name="notification_channel_mms_download_desc">Shown while a picture or video message is downloading</string>

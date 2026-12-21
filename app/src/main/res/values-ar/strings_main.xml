@@ -23,7 +23,6 @@
     <string name="notifications_disabled">الإشعارات معطّلة - لن تتلقّى تنبيّهات بالرسائل الجديدة</string>
 
     <string name="settings_backup_restored">تم استعادة النسخة الاحتياطية. أعد تشغيل التطبيق للتطبيق.</string>
-    <string name="settings_link_tap_info">انقر على الروابط في الرسائل لفتح الموقع</string>
     <string name="settings_choose_delay">اختر المدة الزمنية للانتظار قبل الإرسال:</string>
     <string name="settings_backup_apply">كيف يجب تطبيق النسخة الاحتياطية على رسائل الحالية؟</string>
     <string name="settings_backup_pin_protection">نسختك الاحتياطية محمية بهذا الرقم السري. ستحتاجه لاستعادته - حتى بعد إعادة تثبيت التطبيق أو على هاتف جديد.</string>
@@ -41,7 +40,6 @@
     <string name="lock_error_no_screen_lock">لا يمكن استخدام قفل التطبيق لأن هذا الجهاز لا يحتوي على قفل شاشة (بصمة وجه، بصمة إصبع، أو رقم سري) للتحقق من هويتك.</string>
     <string name="sim_default">الافتراضي</string>
     <string name="time_yesterday">أمس</string>
-    <string name="link_warning_confirm">تأكيد قبل فتح الروابط الخارجية</string>
     <string name="notification_channel_desc">إشعارات الرسائل الجديدة</string>
     <string name="notification_channel_mms_download_title">تنزيلات الرسائل</string>
     <string name="notification_channel_mms_download_desc">يظهر أثناء تنزيل رسالة صورة أو فيديو</string>

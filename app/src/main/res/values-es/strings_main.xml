@@ -23,7 +23,6 @@
     <string name="notifications_disabled">Notificaciones desactivadas — no recibirás alertas de nuevos mensajes</string>
 
     <string name="settings_backup_restored">Copia de seguridad restaurada. Reinicia la app para aplicar.</string>
-    <string name="settings_link_tap_info">Toca los enlaces en los mensajes para abrir el sitio web</string>
     <string name="settings_choose_delay">Elige cuánto tiempo esperar antes de enviar:</string>
     <string name="settings_backup_apply">¿Cómo se debe aplicar esta copia de seguridad a tus mensajes actuales?</string>
     <string name="settings_backup_pin_protection">Tu copia de seguridad está protegida con este PIN. Lo necesitarás para restaurarla, incluso después de reinstalar la app o en un teléfono nuevo.</string>
@@ -41,7 +40,6 @@
     <string name="lock_error_no_screen_lock">El bloqueo de la app no se puede usar porque este dispositivo no tiene un bloqueo de pantalla (huella, rostro o PIN) para verificar que eres tú.</string>
     <string name="sim_default">Predeterminada</string>
     <string name="time_yesterday">Ayer</string>
-    <string name="link_warning_confirm">Confirmar antes de abrir enlaces externos</string>
     <string name="notification_channel_desc">Notificaciones de mensajes nuevos</string>
     <string name="notification_channel_mms_download_title">Descargas de mensajes</string>
     <string name="notification_channel_mms_download_desc">Se muestra mientras se descarga un mensaje con foto o vídeo</string>

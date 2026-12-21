@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_hide_links">إخفاء الروابط من الرسائل</string>
-    <string name="settings_advanced_highlight_links">تسليط الضوء على الروابط</string>
-    <string name="settings_advanced_link_warning">تحذير فتح الرابط</string>
     <string name="settings_advanced_permanent_delete">حذف نهائي</string>
-    <string name="settings_turn_off_first">أوقف \"%1$s\" أولاً</string>
     <string name="settings_advanced_permanent_delete_on">الحذف النهائي مفعّل. سيتم إزالة هذه المحادثة ورسائلها من جهازك فورًا - لن تُنقل إلى سلة المحذوفات - ولا يمكن استعادتها.</string>
-    <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">تُرسل الصور ومقاطع الفيديو وجهات الاتصال عبر MMS</string>
     <string name="diagnostics_title">التشخيص</string>
     <string name="diagnostics_copy">نسخ</string>
     <string name="diagnostics_close">إغلاق</string>

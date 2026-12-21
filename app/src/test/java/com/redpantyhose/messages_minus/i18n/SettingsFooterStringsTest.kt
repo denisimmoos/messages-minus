@@ -22,22 +22,17 @@ class SettingsFooterStringsTest {
 
     /** Each footer's key, and the rows it sits underneath. */
     private val footers = mapOf(
-        "settings_link_behaviour_footer" to listOf(
-            "settings_advanced_hide_links", "settings_advanced_highlight_links",
-            "settings_advanced_link_warning", "settings_link_tap_info",
-            "link_warning_confirm",
-        ),
         "settings_notif_footer" to listOf(
             "settings_notif_title", "settings_notif_subtitle",
-            "settings_receive_sound_title", "settings_notif_manage_channels",
+            "settings_notif_manage_channels", "settings_suggested_replies_title",
         ),
         "settings_auto_delete_footer" to listOf(
             "settings_retention_title", "settings_retention_blocked",
             "settings_retention_keep_spam",
         ),
         "settings_inbox_footer" to listOf(
-            "settings_inbox_title", "settings_pinned_title",
-            "swipe_left_title", "swipe_right_title", "settings_unread_top_title",
+            "settings_inbox_title",
+            "swipe_left_title", "swipe_right_title",
             "settings_blocking_title",
             "settings_scheduled_title", "settings_delayed_title",
         ),

@@ -19,7 +19,6 @@
     <!-- Notifications -->
     <string name="notifications_disabled">Benachrichtigungen deaktiviert — Sie werden nicht über neue Nachrichten informiert</string>
     <string name="settings_backup_restored">Sicherung wiederhergestellt. App neu starten, um Änderungen zu übernehmen.</string>
-    <string name="settings_link_tap_info">Tippen Sie auf Links in Nachrichten, um die Website zu öffnen</string>
     <string name="settings_choose_delay">Wählen Sie, wie lange gewartet werden soll, bevor die Nachricht gesendet wird:</string>
     <string name="settings_backup_apply">Wie soll diese Sicherung auf Ihre aktuellen Nachrichten angewendet werden?</string>
     <string name="settings_backup_pin_protection">Ihre Sicherung ist durch diese PIN geschützt. Sie benötigen sie zur Wiederherstellung — auch nach einer Neuinstallation der App oder auf einem neuen Telefon.</string>
@@ -37,7 +36,6 @@
     <string name="lock_error_no_screen_lock">Die App-Sperre kann nicht verwendet werden, da dieses Gerät über keine Bildschirmsperre (Fingerabdruck, Gesicht oder PIN) verfügt, um Ihre Identität zu überprüfen.</string>
     <string name="sim_default">Standard</string>
     <string name="time_yesterday">Gestern</string>
-    <string name="link_warning_confirm">Bestätigen vor dem Öffnen externer Links</string>
     <string name="notification_channel_desc">Benachrichtigungen für neue Nachrichten</string>
     <string name="notification_channel_mms_download_title">Nachrichten-Downloads</string>
     <string name="notification_channel_mms_download_desc">Wird angezeigt, während ein Bild oder eine Video-Nachricht heruntergeladen wird</string>

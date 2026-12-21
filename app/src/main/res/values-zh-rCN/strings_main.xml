@@ -20,7 +20,6 @@
     <string name="notifications_disabled">已禁用通知 — 您将不会收到新消息通知</string>
 
     <string name="settings_backup_restored">已还原备份。重新启动应用以套用。</string>
-    <string name="settings_link_tap_info">轻触消息中的链接以打开网站</string>
     <string name="settings_choose_delay">选择发送前等待时间：</string>
     <string name="settings_backup_apply">此备份如何套用到当前消息？</string>
     <string name="settings_backup_pin_protection">此备份受此 PIN 码保护。还原时需要它 — 即使重新安装应用或在新手机上也一样。</string>
@@ -38,7 +37,6 @@
     <string name="lock_error_no_screen_lock">应用锁定无法使用，因为此设备没有屏幕锁定（指纹、人脸或密码）来验证您的身份。</string>
     <string name="sim_default">默认</string>
     <string name="time_yesterday">昨天</string>
-    <string name="link_warning_confirm">打开外部链接前确认</string>
     <string name="notification_channel_desc">新消息通知</string>
     <string name="notification_channel_mms_download_title">信息下载</string>
     <string name="notification_channel_mms_download_desc">在下载图片或视频信息时显示</string>

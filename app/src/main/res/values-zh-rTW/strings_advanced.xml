@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_hide_links">隱藏訊息中的連結</string>
-    <string name="settings_advanced_highlight_links">突顯連結</string>
-    <string name="settings_advanced_link_warning">開啟連結警告</string>
     <string name="settings_advanced_permanent_delete">永久刪除</string>
-    <string name="settings_turn_off_first">請先關閉「%1$s」</string>
     <string name="settings_advanced_permanent_delete_on">永久刪除已開啟。此對話及其訊息將立即從您的裝置上移除 — 不會移至垃圾桶 — 且無法復原。</string>
-    <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">照片、影片和聯絡人透過 MMS 傳送</string>
     <string name="diagnostics_title">診斷</string>
     <string name="diagnostics_copy">複製</string>
     <string name="diagnostics_close">關閉</string>

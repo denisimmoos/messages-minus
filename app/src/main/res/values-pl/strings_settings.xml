@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Usunąć trwale?</string>
     <string name="settings_advanced_warning">Nie pokazuj ponownie tego ostrzeżenia</string>
-    <string name="settings_sim_indicator">Wskaźnik SIM</string>
-    <string name="settings_sim_indicator_desc">Pokaż, która SIM została użyta do każdej wiadomości</string>
     <string name="sim_slot_suffix">" · SIM %s"</string>
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Powiadomienia</string>
     <string name="settings_notif_subtitle">Dźwięk i alerty</string>
-    <string name="settings_send_sound_title">Dźwięk wysyłania</string>
-    <string name="settings_receive_sound_title">Dźwięk odbierania</string>
-    <string name="settings_notif_action_reply_title">Akcja Odpowiedz</string>
-    <string name="settings_notif_action_reply_subtitle">Pokaż przycisk Odpowiedz w powiadomieniu</string>
-    <string name="settings_notif_action_mark_read_title">Akcja Oznacz jako przeczytane</string>
-    <string name="settings_notif_action_mark_read_subtitle">Pokaż przycisk Oznacz jako przeczytane w powiadomieniu</string>
     <string name="settings_suggested_replies_title">Sugerowane odpowiedzi</string>
     <string name="settings_suggested_replies_subtitle">Proponuj odpowiedzi jednym dotknięciem nad polem wiadomości i w powiadomieniu</string>
     <string name="settings_delivery_reports_title">Raporty dostarczenia</string>
     <string name="settings_delivery_reports_subtitle">Dowiedz się, kiedy wiadomość SMS została dostarczona</string>
     <string name="settings_theme_title">Wybierz motyw</string>
-    <string name="settings_pinned_title">Przypięte rozmowy</string>
     <string name="settings_swipe_actions_title">Przesuń czat</string>
-    <string name="settings_unread_top_title">Nieprzeczytane na górze</string>
     <string name="settings_scheduled_title">Wiadomości zaplanowane</string>
     <string name="settings_delayed_title">Opóźnione wysyłanie</string>
     <string name="settings_delay_off">Wył.</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">Własny link</string>
     <string name="settings_map_custom_hint">Użyj {lat} i {lon} w miejscu współrzędnych</string>
     <string name="settings_inbox_title">Czaty</string>
-    <string name="settings_inbox_subtitle">Skrzynka odbiorcza, dotknij, aby skopiować, linki, wysyłanie</string>
+    <string name="settings_inbox_subtitle">Skrzynka odbiorcza, dotknij, aby skopiować, wysyłanie</string>
     <string name="settings_chats_section_inbox">Skrzynka odbiorcza</string>
     <string name="settings_chats_section_in_chat">W czacie</string>
     <string name="settings_chats_section_sending">Wysyłanie</string>
@@ -80,9 +70,6 @@
             <item quantity="many">%1$d zaplanowanych</item>
             <item quantity="other">%1$d zaplanowanych</item>
         </plurals>
-    <string name="settings_link_behaviour_title">Zachowanie linków</string>
-    <string name="settings_link_behaviour_subtitle">Ukryj, wyróżnij, ostrzegaj</string>
-    <string name="settings_link_needs_highlight">Najpierw włącz „Wyróżnij linki”</string>
     <string name="swipe_action_off">Brak</string>
     <string name="swipe_action_mark_read">Oznacz jako przeczytane/nieprzeczytane</string>
     <string name="swipe_left_title">Przesuń w lewo</string>
@@ -146,7 +133,6 @@
     <string name="settings_delay_with_value">%ds przed wysłaniem</string>
     <string name="settings_theme_light">Jasny</string>
     <string name="settings_theme_dark">Ciemny</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">Domyślne systemowe</string>
     <string name="convo_your_prefix">"Ty: "</string>
     <plurals name="settings_restored_msg">
@@ -160,11 +146,8 @@
     <string name="settings_save">Zapisz</string>
     <string name="settings_import">Importuj</string>
     <string name="settings_swipe_actions_change">ZMIEŃ</string>
-    <string name="settings_link_behaviour_footer">Wybierz, jak mają się zachowywać linki w wiadomościach: pozostać zwykłym tekstem, otwierać się po dotknięciu lub pytać przed otwarciem.</string>
-    <string name="settings_notif_footer">Wybierz dźwięki, przyciski powiadomienia i sugerowane odpowiedzi. Które czaty powiadamiają i jak, ustawisz w ustawieniach powiadomień Androida.</string>
+    <string name="settings_notif_footer">Tutaj wybierzesz sugerowane odpowiedzi. Dźwięki oraz to, które czaty powiadamiają i jak, ustawisz w ustawieniach powiadomień Androida.</string>
     <string name="settings_auto_delete_footer">Czaty i wiadomości w koszu oraz spam są usuwane po wybranej liczbie dni. Gdy automatyczne usuwanie jest wyłączone, nic nie jest usuwane.</string>
     <string name="settings_inbox_footer">Przesuń czat w skrzynce odbiorczej w lewo lub w prawo, aby wykonać wybraną tu czynność.</string>
-    <string name="settings_theme_dynamic">Dynamiczny</string>
-    <string name="settings_theme_dynamic_amoled">Dynamiczny AMOLED</string>
     <string name="settings_periodic_backup_pin_note">Automatyczne kopie są szyfrowane tym kodem PIN. Zachowaj go: bez niego nie da się ich przywrócić.</string>
 </resources>

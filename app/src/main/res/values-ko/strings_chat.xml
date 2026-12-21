@@ -63,7 +63,6 @@
     <string name="chat_add_to_contacts">추가</string>
     <string name="chat_contact_saved">연락처를 Downloads/Messages에 저장했습니다</string>
     <string name="chat_contact_save_failed">연락처를 저장하지 못했습니다</string>
-    <string name="chat_mms_disabled">MMS가 꺼져 있어 사진과 동영상을 보낼 수 없습니다</string>
 
 
     <!-- Status messages -->

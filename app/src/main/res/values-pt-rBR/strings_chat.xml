@@ -63,7 +63,6 @@
     <string name="chat_add_to_contacts">Adicionar</string>
     <string name="chat_contact_saved">Contato salvo em Downloads/Messages</string>
     <string name="chat_contact_save_failed">Não foi possível salvar o contato</string>
-    <string name="chat_mms_disabled">MMS está desativado — não é possível enviar fotos nem vídeos</string>
 
 
     <!-- Status messages -->

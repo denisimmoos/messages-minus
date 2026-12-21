@@ -23,7 +23,6 @@
     <string name="notifications_disabled">Уведомления отключены — вы не будете получать оповещения о новых сообщениях</string>
 
     <string name="settings_backup_restored">Резервная копия восстановлена. Перезапустите приложение для применения.</string>
-    <string name="settings_link_tap_info">Нажмите на ссылки в сообщениях, чтобы открыть веб-сайт</string>
     <string name="settings_choose_delay">Выберите время ожидания перед отправкой:</string>
     <string name="settings_backup_apply">Как применить эту резервную копию к текущим сообщениям?</string>
     <string name="settings_backup_pin_protection">Ваша резервная копия защищена этим PIN-кодом. Он потребуется для восстановления — даже после переустановки приложения или на новом телефоне.</string>
@@ -41,7 +40,6 @@
     <string name="lock_error_no_screen_lock">Блокировку приложения нельзя использовать, так как на устройстве не настроена блокировка экрана (отпечаток, лицо или PIN) для проверки личности.</string>
     <string name="sim_default">Основная</string>
     <string name="time_yesterday">Вчера</string>
-    <string name="link_warning_confirm">Подтверждать открытие внешних ссылок</string>
     <string name="notification_channel_desc">Уведомления о новых сообщениях</string>
     <string name="notification_channel_mms_download_title">Загрузки сообщений</string>
     <string name="notification_channel_mms_download_desc">Показывается, пока загружается сообщение с фото или видео</string>

@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%s сек</string>
     <string name="settings_advanced_delete_permanently">Удалить безвозвратно?</string>
     <string name="settings_advanced_warning">Больше не показывать это предупреждение</string>
-    <string name="settings_sim_indicator">Индикатор SIM</string>
-    <string name="settings_sim_indicator_desc">Показывать, какая SIM использовалась для каждого сообщения</string>
     <string name="sim_slot_suffix">" · SIM %s"</string>
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Уведомления</string>
     <string name="settings_notif_subtitle">Звук и оповещения</string>
-    <string name="settings_send_sound_title">Звук отправки</string>
-    <string name="settings_receive_sound_title">Звук получения</string>
-    <string name="settings_notif_action_reply_title">Действие «Ответить»</string>
-    <string name="settings_notif_action_reply_subtitle">Показывать кнопку «Ответить» в уведомлении</string>
-    <string name="settings_notif_action_mark_read_title">Действие «Отметить как прочитанное»</string>
-    <string name="settings_notif_action_mark_read_subtitle">Показывать кнопку «Отметить как прочитанное» в уведомлении</string>
     <string name="settings_suggested_replies_title">Предлагаемые ответы</string>
     <string name="settings_suggested_replies_subtitle">Предлагать ответы в одно касание над полем сообщения и в уведомлении</string>
     <string name="settings_delivery_reports_title">Отчёты о доставке</string>
     <string name="settings_delivery_reports_subtitle">Узнавать, когда SMS-сообщение доставлено</string>
     <string name="settings_theme_title">Выбрать тему</string>
-    <string name="settings_pinned_title">Закреплённые переписки</string>
     <string name="settings_swipe_actions_title">Свайп по чату</string>
-    <string name="settings_unread_top_title">Непрочитанные вверху</string>
     <string name="settings_scheduled_title">Запланированные сообщения</string>
     <string name="settings_delayed_title">Отложенная отправка</string>
     <string name="settings_delay_off">Выкл.</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">Своя ссылка</string>
     <string name="settings_map_custom_hint">Укажите {lat} и {lon} на месте координат</string>
     <string name="settings_inbox_title">Чаты</string>
-    <string name="settings_inbox_subtitle">Входящие, копирование нажатием, ссылки, отправка</string>
+    <string name="settings_inbox_subtitle">Входящие, копирование нажатием, отправка</string>
     <string name="settings_chats_section_inbox">Входящие</string>
     <string name="settings_chats_section_in_chat">В чате</string>
     <string name="settings_chats_section_sending">Отправка</string>
@@ -80,9 +70,6 @@
             <item quantity="many">Запланировано: %1$d</item>
             <item quantity="other">Запланировано: %1$d</item>
         </plurals>
-    <string name="settings_link_behaviour_title">Поведение ссылок</string>
-    <string name="settings_link_behaviour_subtitle">Скрыть, выделить, предупреждать</string>
-    <string name="settings_link_needs_highlight">Сначала включите «Выделять ссылки»</string>
     <string name="swipe_action_off">Нет</string>
     <string name="swipe_action_mark_read">Отметить прочитанным/непрочитанным</string>
     <string name="swipe_left_title">Свайп влево</string>
@@ -146,7 +133,6 @@
     <string name="settings_delay_with_value">%d сек до отправки</string>
     <string name="settings_theme_light">Светлая</string>
     <string name="settings_theme_dark">Тёмная</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">Системные</string>
     <string name="convo_your_prefix">"Вы: "</string>
     <plurals name="settings_restored_msg">
@@ -160,11 +146,8 @@
     <string name="settings_save">Сохранить</string>
     <string name="settings_import">Импорт</string>
     <string name="settings_swipe_actions_change">ИЗМЕНИТЬ</string>
-    <string name="settings_link_behaviour_footer">Выберите, как ведут себя ссылки в сообщениях: оставаться обычным текстом, открываться по нажатию или спрашивать перед открытием.</string>
-    <string name="settings_notif_footer">Выберите звуки, кнопки уведомления и варианты ответа. Какие чаты присылают уведомления и как, задаётся в настройках уведомлений Android.</string>
+    <string name="settings_notif_footer">Здесь выбираются варианты ответа. Звуки, а также какие чаты присылают уведомления и как, задаются в настройках уведомлений Android.</string>
     <string name="settings_auto_delete_footer">Чаты и сообщения в корзине, а также спам стираются через выбранное число дней. Пока автоудаление выключено, ничего не стирается.</string>
     <string name="settings_inbox_footer">Проведите по чату во входящих влево или вправо, чтобы выполнить выбранное здесь действие.</string>
-    <string name="settings_theme_dynamic">Динамическая</string>
-    <string name="settings_theme_dynamic_amoled">Динамический AMOLED</string>
     <string name="settings_periodic_backup_pin_note">Автоматические копии шифруются этим PIN-кодом. Сохраните его: без него их нельзя восстановить.</string>
 </resources>

@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%s ثانية</string>
     <string name="settings_advanced_delete_permanently">حذف نهائيًا؟</string>
     <string name="settings_advanced_warning">لا تعرض هذا التحذير مرة أخرى</string>
-    <string name="settings_sim_indicator">مؤشر شريحة SIM</string>
-    <string name="settings_sim_indicator_desc">عرض شريحة SIM المستخدمة لكل رسالة</string>
     <string name="sim_slot_suffix">" · شريحة %s"</string>
     <string name="settings_sim_label">شريحة %s</string>
     <string name="settings_notif_title">الإشعارات</string>
     <string name="settings_notif_subtitle">الصوت والتنبيهات</string>
-    <string name="settings_send_sound_title">صوت الإرسال</string>
-    <string name="settings_receive_sound_title">صوت الاستلام</string>
-    <string name="settings_notif_action_reply_title">إجراء الرد</string>
-    <string name="settings_notif_action_reply_subtitle">إظهار زر الرد في الإشعار</string>
-    <string name="settings_notif_action_mark_read_title">إجراء وضع علامة كمقروء</string>
-    <string name="settings_notif_action_mark_read_subtitle">إظهار زر وضع علامة كمقروء في الإشعار</string>
     <string name="settings_suggested_replies_title">الردود المقترحة</string>
     <string name="settings_suggested_replies_subtitle">اقترح ردودًا بلمسة واحدة فوق مربع الرسالة وعلى الإشعار</string>
     <string name="settings_delivery_reports_title">تقارير التسليم</string>
     <string name="settings_delivery_reports_subtitle">معرفة متى يتم تسليم رسالة SMS</string>
     <string name="settings_theme_title">اختيار المظهر</string>
-    <string name="settings_pinned_title">المحادثات المثبّتة</string>
     <string name="settings_swipe_actions_title">سحب محادثة</string>
-    <string name="settings_unread_top_title">غير المقروء في الأعلى</string>
     <string name="settings_scheduled_title">الرسائل المجدولة</string>
     <string name="settings_delayed_title">الإرسال المتأخر</string>
     <string name="settings_delay_off">إيقاف</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">رابطك الخاص</string>
     <string name="settings_map_custom_hint">استخدم {lat} و{lon} في موضع الإحداثيات</string>
     <string name="settings_inbox_title">المحادثات</string>
-    <string name="settings_inbox_subtitle">الوارد، انقر للنسخ، الروابط، الإرسال</string>
+    <string name="settings_inbox_subtitle">الوارد، انقر للنسخ، الإرسال</string>
     <string name="settings_chats_section_inbox">صندوق الوارد</string>
     <string name="settings_chats_section_in_chat">داخل المحادثة</string>
     <string name="settings_chats_section_sending">الإرسال</string>
@@ -82,9 +72,6 @@
             <item quantity="many">%1$d مجدولة</item>
             <item quantity="other">%1$d مجدولة</item>
         </plurals>
-    <string name="settings_link_behaviour_title">سلوك الروابط</string>
-    <string name="settings_link_behaviour_subtitle">إخفاء وإبراز وتحذير</string>
-    <string name="settings_link_needs_highlight">فعّل «إبراز الروابط» أولاً</string>
     <string name="swipe_action_off">لا شيء</string>
     <string name="swipe_action_mark_read">تعليم كمقروء/غير مقروء</string>
     <string name="swipe_left_title">اسحب لليسار</string>
@@ -154,7 +141,6 @@
     <string name="settings_delay_with_value">%d ثانية قبل الإرسال</string>
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_dark">داكن</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">تفضيلات النظام</string>
     <string name="convo_your_prefix">"أنت: "</string>
     <plurals name="settings_restored_msg">
@@ -170,11 +156,8 @@
     <string name="settings_save">حفظ</string>
     <string name="settings_import">استيراد</string>
     <string name="settings_swipe_actions_change">تغيير</string>
-    <string name="settings_link_behaviour_footer">اختر سلوك الروابط في رسائلك: تبقى نصًا عاديًا، أو تُفتح عند الضغط عليها، أو يسألك التطبيق قبل فتحها.</string>
-    <string name="settings_notif_footer">اختر الأصوات والأزرار في الإشعار والردود المقترحة. تُضبط المحادثات التي تُرسل إشعارات وطريقة ذلك في إعدادات الإشعارات في Android.</string>
+    <string name="settings_notif_footer">اختر الردود المقترحة هنا. تُضبط الأصوات، والمحادثات التي تُرسل إشعارات وطريقة ذلك، في إعدادات الإشعارات في Android.</string>
     <string name="settings_auto_delete_footer">تُمحى المحادثات والرسائل في المهملات والرسائل غير المرغوب فيها بعد الأيام التي تختارها. لا يُمحى شيء ما دام الحذف التلقائي متوقفًا.</string>
     <string name="settings_inbox_footer">اسحب محادثة في البريد الوارد إلى اليسار أو اليمين لتنفيذ الإجراء الذي تختاره هنا.</string>
-    <string name="settings_theme_dynamic">ديناميكي</string>
-    <string name="settings_theme_dynamic_amoled">AMOLED ديناميكي</string>
     <string name="settings_periodic_backup_pin_note">تُشفَّر النسخ الاحتياطية التلقائية بهذا الرمز. احتفظ به جيدًا: بدونه لا يمكن استعادتها.</string>
 </resources>

@@ -23,7 +23,6 @@
     <string name="notifications_disabled">सूचनाएँ अक्षम — आपको नए संदेशों के लिए सूचित नहीं किया जाएगा</string>
 
     <string name="settings_backup_restored">बैकअप बहाल हुआ। लागू करने के लिए एप पुनः प्रारंभ करें।</string>
-    <string name="settings_link_tap_info">संदेशों में लिंक पर टैप करने से वेबसाइट खुलती है</string>
     <string name="settings_choose_delay">भेजने से पहले कितना इंतज़ार करें, यह चुनें:</string>
     <string name="settings_backup_apply">इस बैकअप को आपके मौजूदा संदेशों पर कैसे लागू किया जाए?</string>
     <string name="settings_backup_pin_protection">आपका बैकअप इस PIN द्वारा सुरक्षित है। आपको इसे बहाल करने की आवश्यकता होगी — एप रीइंस्टॉल करने के बाद या नए फ़ोन पर भी।</string>
@@ -41,7 +40,6 @@
     <string name="lock_error_no_screen_lock">एप लॉक का उपयोग नहीं किया जा सकता क्योंकि इस डिवाइस पर कोई स्क्रीन लॉक (फिंगरप्रिंट, फेस या PIN) नहीं है जो यह सत्यापित कर सके कि आप ही आप हैं।</string>
     <string name="sim_default">डिफ़ॉल्ट</string>
     <string name="time_yesterday">कल</string>
-    <string name="link_warning_confirm">बाहरी लिंक खोलने से पहले पुष्टि करें</string>
     <string name="notification_channel_desc">नए संदेश सूचनाएँ</string>
     <string name="notification_channel_mms_download_title">संदेश डाउनलोड</string>
     <string name="notification_channel_mms_download_desc">फ़ोटो या वीडियो संदेश डाउनलोड होने के दौरान दिखता है</string>

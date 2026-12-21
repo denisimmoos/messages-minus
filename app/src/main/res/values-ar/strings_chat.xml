@@ -63,7 +63,6 @@
     <string name="chat_add_to_contacts">إضافة</string>
     <string name="chat_contact_saved">تم حفظ جهة الاتصال في Downloads/Messages</string>
     <string name="chat_contact_save_failed">تعذّر حفظ جهة الاتصال</string>
-    <string name="chat_mms_disabled">MMS متوقف — لا يمكن إرسال الصور أو مقاطع الفيديو</string>
 
 
     <!-- Status messages -->

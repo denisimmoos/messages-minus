@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%s초</string>
     <string name="settings_advanced_delete_permanently">영구 삭제하시겠습니까?</string>
     <string name="settings_advanced_warning">이 경고를 다시 표시하지 않음</string>
-    <string name="settings_sim_indicator">SIM 표시기</string>
-    <string name="settings_sim_indicator_desc">각 메시지에 사용된 SIM 표시</string>
     <string name="sim_slot_suffix">" · SIM %s"</string>
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">알림</string>
     <string name="settings_notif_subtitle">소리 및 알림</string>
-    <string name="settings_send_sound_title">전송 소리</string>
-    <string name="settings_receive_sound_title">수신 소리</string>
-    <string name="settings_notif_action_reply_title">답장 작업</string>
-    <string name="settings_notif_action_reply_subtitle">알림에 답장 버튼 표시</string>
-    <string name="settings_notif_action_mark_read_title">읽음으로 표시 작업</string>
-    <string name="settings_notif_action_mark_read_subtitle">알림에 읽음으로 표시 버튼 표시</string>
     <string name="settings_suggested_replies_title">추천 답장</string>
     <string name="settings_suggested_replies_subtitle">메시지 입력창 위와 알림에 한 번의 탭으로 보낼 답장을 제안합니다</string>
     <string name="settings_delivery_reports_title">전달 보고서</string>
     <string name="settings_delivery_reports_subtitle">SMS 메시지가 전달된 시기를 확인하세요</string>
     <string name="settings_theme_title">테마 선택</string>
-    <string name="settings_pinned_title">고정된 대화</string>
     <string name="settings_swipe_actions_title">채팅 스와이프</string>
-    <string name="settings_unread_top_title">안 읽은 것을 상단에</string>
     <string name="settings_scheduled_title">예약 메시지</string>
     <string name="settings_delayed_title">지연 전송</string>
     <string name="settings_delay_off">사용 안함</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">직접 입력한 링크</string>
     <string name="settings_map_custom_hint">좌표 자리에 {lat}와 {lon}을 넣으세요</string>
     <string name="settings_inbox_title">채팅</string>
-    <string name="settings_inbox_subtitle">받은편지함, 탭하여 복사, 링크, 보내기</string>
+    <string name="settings_inbox_subtitle">받은편지함, 탭하여 복사, 보내기</string>
     <string name="settings_chats_section_inbox">받은편지함</string>
     <string name="settings_chats_section_in_chat">채팅 안</string>
     <string name="settings_chats_section_sending">보내기</string>
@@ -78,9 +68,6 @@
             <item quantity="one">%1$d개 예약됨</item>
             <item quantity="other">%1$d개 예약됨</item>
         </plurals>
-    <string name="settings_link_behaviour_title">링크 동작</string>
-    <string name="settings_link_behaviour_subtitle">가리기, 강조, 경고</string>
-    <string name="settings_link_needs_highlight">먼저 “링크 강조”를 켜세요</string>
     <string name="swipe_action_off">없음</string>
     <string name="swipe_action_mark_read">읽음/안 읽음으로 표시</string>
     <string name="swipe_left_title">왼쪽으로 스위프</string>
@@ -138,7 +125,6 @@
     <string name="settings_delay_with_value">전송 전 %d초 대기</string>
     <string name="settings_theme_light">밝게</string>
     <string name="settings_theme_dark">어둡게</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">시스템 기본값</string>
     <string name="convo_your_prefix">"나: "</string>
     <plurals name="settings_restored_msg">
@@ -150,11 +136,8 @@
     <string name="settings_save">저장</string>
     <string name="settings_import">가져오기</string>
     <string name="settings_swipe_actions_change">변경</string>
-    <string name="settings_link_behaviour_footer">메시지의 링크 동작을 선택하세요: 일반 텍스트로 유지, 탭하여 열기, 열기 전에 묻기.</string>
-    <string name="settings_notif_footer">소리, 알림 버튼, 추천 답장을 선택하세요. 어떤 채팅이 어떻게 알릴지는 Android 알림 설정에서 정합니다.</string>
+    <string name="settings_notif_footer">여기서 추천 답장을 선택하세요. 소리와 어떤 채팅이 어떻게 알릴지는 Android 알림 설정에서 정합니다.</string>
     <string name="settings_auto_delete_footer">휴지통의 채팅과 메시지, 스팸은 선택한 일수가 지나면 지워집니다. 자동 삭제가 꺼져 있으면 아무것도 지워지지 않습니다.</string>
     <string name="settings_inbox_footer">받은편지함에서 채팅을 왼쪽이나 오른쪽으로 밀면 여기서 고른 동작을 실행합니다.</string>
-    <string name="settings_theme_dynamic">다이내믹</string>
-    <string name="settings_theme_dynamic_amoled">다이나믹 AMOLED</string>
     <string name="settings_periodic_backup_pin_note">자동 백업은 이 PIN으로 암호화됩니다. 잘 보관하세요. PIN 없이는 복원할 수 없습니다.</string>
 </resources>

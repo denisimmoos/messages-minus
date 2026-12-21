@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Supprimer définitivement ?</string>
     <string name="settings_advanced_warning">Ne plus afficher cet avertissement</string>
-    <string name="settings_sim_indicator">Indicateur SIM</string>
-    <string name="settings_sim_indicator_desc">Afficher quelle SIM a été utilisée pour chaque message</string>
     <string name="sim_slot_suffix">" • SIM %s"</string>
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Notifications</string>
     <string name="settings_notif_subtitle">Afficher les notifications de messages</string>
-    <string name="settings_send_sound_title">Son d\'envoi</string>
-    <string name="settings_receive_sound_title">Son de réception</string>
-    <string name="settings_notif_action_reply_title">Action \"Répondre\"</string>
-    <string name="settings_notif_action_reply_subtitle">Afficher un bouton de réponse dans la notification</string>
-    <string name="settings_notif_action_mark_read_title">Action \"Marquer comme lu\"</string>
-    <string name="settings_notif_action_mark_read_subtitle">Afficher un bouton \"Marquer comme lu\" sur la notification</string>
     <string name="settings_suggested_replies_title">Réponses suggérées</string>
     <string name="settings_suggested_replies_subtitle">Proposer des réponses en un clic au-dessus de la boîte de message et sur la notification</string>
     <string name="settings_delivery_reports_title">Rapports de livraison</string>
     <string name="settings_delivery_reports_subtitle">Savoir quand un message SMS est livré</string>
     <string name="settings_theme_title">Thème</string>
-    <string name="settings_pinned_title">Conversations épinglées</string>
     <string name="settings_swipe_actions_title">Balayer une conversation</string>
-    <string name="settings_unread_top_title">Non lus en haut</string>
     <string name="settings_scheduled_title">Messages planifiés</string>
     <string name="settings_delayed_title">Envoi différé</string>
     <string name="settings_delay_off">Désactivé</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">Votre propre lien</string>
     <string name="settings_map_custom_hint">Utilisez {lat} et {lon} à la place des coordonnées</string>
     <string name="settings_inbox_title">Conversations</string>
-    <string name="settings_inbox_subtitle">Boîte de réception, toucher pour copier, liens, envoi</string>
+    <string name="settings_inbox_subtitle">Boîte de réception, toucher pour copier, envoi</string>
     <string name="settings_chats_section_inbox">Boîte de réception</string>
     <string name="settings_chats_section_in_chat">Dans une conversation</string>
     <string name="settings_chats_section_sending">Envoi</string>
@@ -78,9 +68,6 @@
         <item quantity="one">%1$d planifié</item>
         <item quantity="other">%1$d planifié(s)</item>
     </plurals>
-    <string name="settings_link_behaviour_title">Comportement des liens</string>
-    <string name="settings_link_behaviour_subtitle">Masquer, mettre en évidence, avertir</string>
-    <string name="settings_link_needs_highlight">Activez d\'abord l’option \"Surligner les liens\"</string>
     <string name="swipe_action_off">Aucun</string>
     <string name="swipe_action_mark_read">Marquer comme lu/non lu</string>
     <string name="swipe_left_title">Balayer vers la gauche</string>
@@ -138,7 +125,6 @@
     <string name="settings_delay_with_value">%ds avant l\'envoi</string>
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_dark">Sombre</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">Par défaut système</string>
     <string name="convo_your_prefix">"Vous : "</string>
     <plurals name="settings_restored_msg">
@@ -150,11 +136,8 @@
     <string name="settings_save">Enregistrer</string>
     <string name="settings_import">Importer</string>
     <string name="settings_swipe_actions_change">Changer</string>
-    <string name="settings_link_behaviour_footer">Choisissez comment les liens de vos messages doivent se comporter : rester sous forme de texte brut, s\'ouvrir lorsque vous appuyez dessus ou demander confirmation avant de s\'ouvrir.</string>
-    <string name="settings_notif_footer">Choisissez les sons, les boutons d\'une notification et les réponses suggérées. Les conversations qui vous notifient, et comment, se règlent dans les paramètres de notification d\'Android.</string>
+    <string name="settings_notif_footer">Choisissez ici les réponses suggérées. Les sons, et les conversations qui vous notifient et comment, se règlent dans les paramètres de notification d\'Android.</string>
     <string name="settings_auto_delete_footer">Les conversations et messages de la corbeille, et le spam, sont effacés après le nombre de jours choisi. Rien n\'est effacé tant que la suppression automatique est désactivée.</string>
     <string name="settings_inbox_footer">Balayez une conversation de la boîte de réception vers la gauche ou la droite pour lancer l\'action choisie ici.</string>
-    <string name="settings_theme_dynamic">Dynamique</string>
-    <string name="settings_theme_dynamic_amoled">AMOLED dynamique</string>
     <string name="settings_periodic_backup_pin_note">Les sauvegardes automatiques sont chiffrées avec ce code PIN. Conservez-le : sans lui, elles ne peuvent pas être restaurées.</string>
 </resources>

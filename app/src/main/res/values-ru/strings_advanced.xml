@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_hide_links">Скрыть ссылки из сообщений</string>
-    <string name="settings_advanced_highlight_links">Подсвечивать ссылки</string>
-    <string name="settings_advanced_link_warning">Предупреждение при открытии ссылки</string>
     <string name="settings_advanced_permanent_delete">Удаление безвозвратно</string>
-    <string name="settings_turn_off_first">Сначала отключите «%1$s»</string>
     <string name="settings_advanced_permanent_delete_on">Удаление безвозвратно включено. Эта переписка и её сообщения будут немедленно удалены с устройства — без перемещения в корзину — и не могут быть восстановлены.</string>
-    <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">Фото, видео и контакты отправляются через MMS</string>
     <string name="diagnostics_title">Диагностика</string>
     <string name="diagnostics_copy">Копировать</string>
     <string name="diagnostics_close">Закрыть</string>

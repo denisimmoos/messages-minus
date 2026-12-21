@@ -24,9 +24,10 @@ class TextAccuracyTest {
             }
 
     @Test
-    fun theTurnOffHintIsOneSentenceWithItsOwnQuotes() {
+    fun theTurnOffHintsAreGone() {
+        // #36: the last "turn off X first" hint went with the link switches.
         for (dir in dirs) {
-            assertTrue(dir.name, strings(dir, "settings_turn_off_first")!!.contains("%1\$s"))
+            assertEquals(dir.name, null, strings(dir, "settings_turn_off_first"))
             assertEquals(dir.name, null, strings(dir, "settings_advanced_turn_off"))
             assertEquals(dir.name, null, strings(dir, "settings_advanced_turn_off_suffix"))
         }

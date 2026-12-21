@@ -1,14 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_advanced_hide_links">Hide links from messages</string>
-    <string name="settings_advanced_highlight_links">Highlight links</string>
-    <string name="settings_advanced_link_warning">Link open warning</string>
     <string name="settings_advanced_permanent_delete">Permanent delete</string>
-    <string name="settings_turn_off_first">Turn off \"%1$s\" first</string>
     <string name="settings_advanced_permanent_delete_on">Permanent delete is on. This conversation and its messages will be removed from your device right away — not moved to trash — and cannot be restored.</string>
 
-    <string name="settings_mms_enabled">MMS</string>
-    <string name="settings_mms_enabled_summary">Pictures, videos and contacts are sent over MMS</string>
 
 
     <string name="diagnostics_title">Diagnostics</string>

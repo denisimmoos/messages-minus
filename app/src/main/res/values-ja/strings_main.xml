@@ -23,7 +23,6 @@
     <string name="notifications_disabled">通知が無効です - 新しいメッセージの通知を受け取れません</string>
 
     <string name="settings_backup_restored">バックアップを復元しました。適用するにはアプリを再起動してください。</string>
-    <string name="settings_link_tap_info">メッセージ内のリンクをタップしてウェブサイトを開く</string>
     <string name="settings_choose_delay">送信するまでの待ち時間を選択:</string>
     <string name="settings_backup_apply">このバックアップを現在のメッセージにどう適用しますか？</string>
     <string name="settings_backup_pin_protection">バックアップはこのPINで保護されています。アプリの再インストールや新しい phoneでも復元するために必要です。</string>
@@ -41,7 +40,6 @@
     <string name="lock_error_no_screen_lock">デバイスに画面ロック（指紋、顔、PIN）がないため、アプリロックを使用できません。</string>
     <string name="sim_default">既定</string>
     <string name="time_yesterday">昨日</string>
-    <string name="link_warning_confirm">外部リンクを開く前に確認する</string>
     <string name="notification_channel_desc">新しいメッセージの通知</string>
     <string name="notification_channel_mms_download_title">メッセージのダウンロード</string>
     <string name="notification_channel_mms_download_desc">写真や動画のメッセージをダウンロードしている間に表示されます</string>

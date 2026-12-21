@@ -63,7 +63,6 @@
     <string name="chat_add_to_contacts">Добавить</string>
     <string name="chat_contact_saved">Контакт сохранён в Downloads/Messages</string>
     <string name="chat_contact_save_failed">Не удалось сохранить контакт</string>
-    <string name="chat_mms_disabled">MMS отключено — фото и видео отправить нельзя</string>
 
 
     <!-- Status messages -->

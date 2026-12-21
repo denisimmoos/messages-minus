@@ -36,26 +36,16 @@
     <string name="settings_countdown_placeholder">%s सेकंड</string>
     <string name="settings_advanced_delete_permanently">स्थायी रूप से हटाएं?</string>
     <string name="settings_advanced_warning">इस चेतावनी को फिर से न दिखाएं</string>
-    <string name="settings_sim_indicator">SIM इंडिकेटर</string>
-    <string name="settings_sim_indicator_desc">दरसाएं कि प्रत्येक संदेश के लिए कौन सी SIM का उपयोग किया गया</string>
     <string name="sim_slot_suffix">" · SIM %s"</string>
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">सूचनाएँ</string>
     <string name="settings_notif_subtitle">ध्वनि और अलर्ट</string>
-    <string name="settings_send_sound_title">भेजने की ध्वनि</string>
-    <string name="settings_receive_sound_title">प्राप्त करने की ध्वनि</string>
-    <string name="settings_notif_action_reply_title">उत्तर क्रिया</string>
-    <string name="settings_notif_action_reply_subtitle">सूचना पर उत्तर बटन दिखाएँ</string>
-    <string name="settings_notif_action_mark_read_title">पढ़ा हुआ के रूप में चिह्नित करें क्रिया</string>
-    <string name="settings_notif_action_mark_read_subtitle">सूचना पर पढ़ा हुआ के रूप में चिह्नित करें बटन दिखाएँ</string>
     <string name="settings_suggested_replies_title">सुझाए गए जवाब</string>
     <string name="settings_suggested_replies_subtitle">संदेश बॉक्स के ऊपर और सूचना पर एक टैप वाले जवाब सुझाएँ</string>
     <string name="settings_delivery_reports_title">डिलीवरी रिपोर्ट</string>
     <string name="settings_delivery_reports_subtitle">जानें कि SMS संदेश कब वितरित हुआ</string>
     <string name="settings_theme_title">थीम चुनें</string>
-    <string name="settings_pinned_title">पिन किए गए संवाद</string>
     <string name="settings_swipe_actions_title">चैट स्वाइप करें</string>
-    <string name="settings_unread_top_title">पढ़े नहीं शीर्ष पर</string>
     <string name="settings_scheduled_title">शीड्यूल किए गए संदेश</string>
     <string name="settings_delayed_title">विलंबित भेजना</string>
     <string name="settings_delay_off">बंद</string>
@@ -64,7 +54,7 @@
     <string name="settings_map_custom">आपका अपना लिंक</string>
     <string name="settings_map_custom_hint">निर्देशांकों की जगह {lat} और {lon} लिखें</string>
     <string name="settings_inbox_title">चैट</string>
-    <string name="settings_inbox_subtitle">इनबॉक्स, कॉपी करने के लिए टैप, लिंक, भेजना</string>
+    <string name="settings_inbox_subtitle">इनबॉक्स, कॉपी करने के लिए टैप, भेजना</string>
     <string name="settings_chats_section_inbox">इनबॉक्स</string>
     <string name="settings_chats_section_in_chat">चैट में</string>
     <string name="settings_chats_section_sending">भेजना</string>
@@ -78,9 +68,6 @@
             <item quantity="one">%1$d निर्धारित</item>
             <item quantity="other">%1$d निर्धारित</item>
         </plurals>
-    <string name="settings_link_behaviour_title">लिंक व्यवहार</string>
-    <string name="settings_link_behaviour_subtitle">छिपाएँ, हाइलाइट करें, चेतावनी</string>
-    <string name="settings_link_needs_highlight">पहले “लिंक हाइलाइट करें” चालू करें</string>
     <string name="swipe_action_off">कोई नहीं</string>
     <string name="swipe_action_mark_read">पढ़ा/अपठा चिह्नित करें</string>
     <string name="swipe_left_title">बाएँ स्वाइप करें</string>
@@ -138,7 +125,6 @@
     <string name="settings_delay_with_value">%ds बाद भेजें</string>
     <string name="settings_theme_light">लाइट</string>
     <string name="settings_theme_dark">डार्क</string>
-    <string name="settings_theme_amoled">Amoled</string>
     <string name="settings_theme_system">सिस्टम डिफ़ॉल्ट</string>
     <string name="convo_your_prefix">"आप: "</string>
     <plurals name="settings_restored_msg">
@@ -150,11 +136,8 @@
     <string name="settings_save">सहेजें</string>
     <string name="settings_import">आयात करें</string>
     <string name="settings_swipe_actions_change">बदलें</string>
-    <string name="settings_link_behaviour_footer">चुनें कि आपके संदेशों में लिंक कैसा व्यवहार करें: सादे टेक्स्ट के रूप में रहें, टैप करने पर खुलें, या खोलने से पहले पूछें।</string>
-    <string name="settings_notif_footer">ध्वनियाँ, सूचना के बटन और सुझाए गए जवाब चुनें। कौन-सी चैट सूचना दे और कैसे, यह Android की सूचना सेटिंग में तय होता है।</string>
+    <string name="settings_notif_footer">यहाँ सुझाए गए जवाब चुनें। ध्वनियाँ, और कौन-सी चैट सूचना दे और कैसे, यह Android की सूचना सेटिंग में तय होता है।</string>
     <string name="settings_auto_delete_footer">ट्रैश में चैट और संदेश, और स्पैम, आपके चुने गए दिनों के बाद मिटा दिए जाते हैं। स्वतः हटाना बंद रहने पर कुछ नहीं मिटता।</string>
     <string name="settings_inbox_footer">इनबॉक्स में किसी चैट को बाएँ या दाएँ स्वाइप करें, ताकि यहाँ चुनी गई कार्रवाई हो।</string>
-    <string name="settings_theme_dynamic">डायनामिक</string>
-    <string name="settings_theme_dynamic_amoled">डायनामिक AMOLED</string>
     <string name="settings_periodic_backup_pin_note">अपने-आप बनने वाले बैकअप इस पिन से एन्क्रिप्ट होते हैं। इसे संभालकर रखें: इसके बिना उन्हें वापस नहीं लाया जा सकता।</string>
 </resources>

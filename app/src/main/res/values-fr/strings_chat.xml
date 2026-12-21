@@ -62,7 +62,6 @@
     <string name="chat_add_to_contacts">Ajouter aux contacts</string>
     <string name="chat_contact_saved">Contact enregistré dans Téléchargements/Messages</string>
     <string name="chat_contact_save_failed">Impossible d\'enregistrer le contact</string>
-    <string name="chat_mms_disabled">MMS est désactivé : les images et les vidéos ne peuvent pas être envoyées</string>
     <!-- Voice messages -->
     <!-- Status messages -->
     <string name="chat_archived">Conversation archivée</string>
