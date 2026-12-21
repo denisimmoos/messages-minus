@@ -50,9 +50,6 @@ enum class ImportMode { REPLACE, MERGE }
 /** Log tag for backup imports. */
 private const val TAG_IMPORT = "BackupImport"
 
-/** How often the importer reports progress, in records. */
-private const val IMPORT_PROGRESS_EVERY = 250
-
 /** Tag for the MMS provider-import trace; see com.redpantyhose.messages_minus.sms.MmsTrace. */
 private const val TRACE = "MmsImport"
 
@@ -2976,21 +2973,6 @@ class Repository(private val context: Context) {
         )
     }
 
-    /** Drops every stored message and conversation, leaving settings intact. */
-    fun clearAllMessages() {
-        val database = db.writableDatabase
-        database.beginTransaction()
-        try {
-            database.execSQL("DELETE FROM messages")
-            database.execSQL("DELETE FROM conversations")
-            database.execSQL("DELETE FROM participants")
-            database.setTransactionSuccessful()
-        } finally {
-            database.endTransaction()
-        }
-        notifyChanged()
-    }
-
     fun importDatabase(
         context: Context,
         sourceUri: android.net.Uri,
@@ -3473,8 +3455,8 @@ class Repository(private val context: Context) {
                                 put("reactions", m.getString(7))
                                 put("sys_id", sysId)
                                 put("transport", transport)
-                                put("locked", m.getInt(9))
-                                put("sub_id", m.getInt(10))
+                                put("locked", m.getInt(LegacyBackupSchema.LOCKED_INDEX))
+                                put("sub_id", m.getInt(LegacyBackupSchema.SUB_ID_INDEX))
                             }
                         )
                         if (insertId <= 0) continue
@@ -3717,20 +3699,6 @@ class Repository(private val context: Context) {
             )
         }
         rows
-    }
-
-    /**
-     * Newest incoming message in [conversationId], used by the notification
-     * Delete action (#285) to trash the message the notification is showing.
-     */
-    suspend fun latestReceivedMessageIdSuspend(conversationId: Long): Long? = runOnIoAsync {
-        var found: Long? = null
-        db.readableDatabase.rawQuery(
-            "SELECT id FROM messages WHERE conversation_id=? AND deleted_at=0 AND is_me=0 " +
-                "ORDER BY timestamp DESC, id DESC LIMIT 1",
-            arrayOf(conversationId.toString())
-        ).use { c -> if (c.moveToFirst()) found = c.getLong(0) }
-        found
     }
 
     private val contactCache = ContactNameCache()

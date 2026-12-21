@@ -73,12 +73,6 @@ class FakeContentResolver(
 
     fun queries(): List<Query> = selections.toList()
 
-    fun seedMessage(values: Map<String, Any?>): Long {
-        val id = nextMessageId++
-        messages[id] = LinkedHashMap(values).apply { put(BaseColumns._ID, id) }
-        return id
-    }
-
     fun seedPendingRow(values: Map<String, Any?>) {
         val id = values[BaseColumns._ID] ?: nextPendingId++
         pending += LinkedHashMap(values).apply { put(BaseColumns._ID, id) }

@@ -1,7 +1,6 @@
 package com.redpantyhose.messages_minus.mms.spi
 
 import com.redpantyhose.messages_minus.mms.FittedAttachment
-import com.redpantyhose.messages_minus.mms.SendAddressSource
 import com.redpantyhose.messages_minus.mms.SendHeaderPolicy
 import com.redpantyhose.messages_minus.mms.SendReqBuilder
 import com.redpantyhose.messages_minus.mms.SendReqOutcome
@@ -32,7 +31,6 @@ class SendPduFactsTest {
     private val now = 1_700_000_000L
 
     private fun built(
-        sender: SendAddressSource = SendAddressSource { null },
         addresses: List<String> = listOf("+15551230000"),
         caption: String = "",
     ): Pdu {
@@ -45,7 +43,6 @@ class SendPduFactsTest {
                 subscriptionId = Wire.SUBSCRIPTION_ID,
                 headers = SendHeaderPolicy.DEFAULT,
             ),
-            sender,
             now,
         )
         return (outcome as SendReqOutcome.Built).pdu
@@ -59,12 +56,6 @@ class SendPduFactsTest {
         // Most carriers fill the sender in from the SIM. A report that showed a
         // blank From would hide the difference between that and a wrong number.
         assertEquals(SendPduFacts.INSERT_ADDRESS_TOKEN, factsOf(built()).from)
-    }
-
-    @Test
-    fun aKnownLineStillReportsTheInsertAddressToken() {
-        val pdu = built(sender = SendAddressSource { "+15550001111" })
-        assertEquals(SendPduFacts.INSERT_ADDRESS_TOKEN, factsOf(pdu).from)
     }
 
     @Test

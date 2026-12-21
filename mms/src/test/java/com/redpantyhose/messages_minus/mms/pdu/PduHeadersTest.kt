@@ -122,10 +122,9 @@ class PduHeadersTest {
     }
 
     @Test
-    fun aRelativeExpiryIsHeldAsADeltaAndNotAsAnAbsoluteTime() {
+    fun aRelativeExpiryIsNotStoredAsAnAbsoluteTime() {
         val headers = PduHeaders().apply { setLong(HeaderField.EXPIRY, HeaderField.VALUE_RELATIVE_TOKEN.toLong()) }
         assertNull(headers.longOrNull(HeaderField.EXPIRY))
-        assertNull(headers.relativeExpirySeconds())
 
         val real = PduHeaders().apply { setLong(HeaderField.EXPIRY, 1_700_000_000L) }
         assertEquals(1_700_000_000L, real.longOrNull(HeaderField.EXPIRY))

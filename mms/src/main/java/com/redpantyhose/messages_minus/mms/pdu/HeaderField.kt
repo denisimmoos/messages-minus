@@ -200,21 +200,6 @@ object HeaderField {
         MESSAGE_CLASS_AUTO to MESSAGE_CLASS_AUTO_STR,
     )
 
-    fun messageClassName(octet: Int): String? = MESSAGE_CLASS_NAMES[octet]
-
-    private val STATUS_NAMES = mapOf(
-        STATUS_EXPIRED to "expired",
-        STATUS_RETRIEVED to "retrieved",
-        STATUS_REJECTED to "rejected",
-        STATUS_DEFERRED to "deferred",
-        STATUS_UNRECOGNIZED to "unrecognized",
-        STATUS_INDETERMINATE to "indeterminate",
-        STATUS_FORWARDED to "forwarded",
-        STATUS_UNREACHABLE to "unreachable",
-    )
-
-    fun statusName(octet: Int): String? = STATUS_NAMES[octet]
-
     /** Octet for a message-class token string, or null when the name is unknown. */
     fun messageClassOctetFor(name: String): Int? =
         MESSAGE_CLASS_NAMES.entries.firstOrNull { it.value == name }?.key

@@ -171,7 +171,6 @@ class MmsSupportTest {
             MmsSupport.Part(7, "video/mp4")
         ))
         assertEquals("video", content.mediaType)
-        assertEquals(7L, content.mediaId)
         assertEquals(listOf(7L), content.videoIds)
         assertEquals("", content.body)
         assertEquals(listOf("video" to 7L), content.mediaRows())
@@ -298,7 +297,6 @@ class MmsSupportTest {
         assertEquals(0, content.omittedParts)
         assertEquals("Listen", content.body)
         assertEquals("audio", content.mediaType)
-        assertEquals(3L, content.mediaId)
         assertEquals(null, content.imageId)
     }
 
@@ -318,7 +316,6 @@ class MmsSupportTest {
             MmsSupport.Part(4, "image/jpeg")
         ))
         assertEquals("image", content.mediaType)
-        assertEquals(4L, content.mediaId)
         // The audio part is now a row of its own (voice notes must not be
         // dropped on import), so nothing is omitted any more.
         assertEquals(0, content.omittedParts)

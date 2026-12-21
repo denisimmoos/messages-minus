@@ -13,7 +13,6 @@ class CarrierProfileTest {
             CarrierProfile.KEY_MAX_IMAGE_WIDTH to 1_024,
             CarrierProfile.KEY_MAX_IMAGE_HEIGHT to 768,
             CarrierProfile.KEY_NOTIFY_WAP_MMSC to false,
-            CarrierProfile.KEY_TRANS_ID_ENABLED to false,
             CarrierProfile.KEY_GROUP_MMS_ENABLED to true,
             CarrierProfile.KEY_HTTP_SOCKET_TIMEOUT to 45_000,
             CarrierProfile.KEY_UA_PROFILE_URL to "http://app.example/u.xml",
@@ -30,7 +29,6 @@ class CarrierProfileTest {
         assertEquals(768, profile.maxImageHeight())
         assertEquals(45_000, profile.httpSocketTimeout())
         assertFalse(profile.notifyWapMmsc())
-        assertFalse(profile.transIdEnabled())
         assertTrue(profile.groupMmsEnabled())
         assertEquals("http://app.example/u.xml", profile.uaProfUrl())
         assertEquals("AppDefault/1.0", profile.userAgent())
@@ -44,7 +42,6 @@ class CarrierProfileTest {
                 CarrierProfile.KEY_MAX_IMAGE_WIDTH to 2_048,
                 CarrierProfile.KEY_MAX_IMAGE_HEIGHT to 1_536,
                 CarrierProfile.KEY_NOTIFY_WAP_MMSC to true,
-                CarrierProfile.KEY_TRANS_ID_ENABLED to true,
                 CarrierProfile.KEY_GROUP_MMS_ENABLED to false,
                 CarrierProfile.KEY_HTTP_SOCKET_TIMEOUT to 90_000,
                 CarrierProfile.KEY_UA_PROFILE_URL to "http://carrier.example/u.xml",
@@ -57,7 +54,6 @@ class CarrierProfileTest {
         assertEquals(2_048, profile.maxImageWidth())
         assertEquals(1_536, profile.maxImageHeight())
         assertTrue(profile.notifyWapMmsc())
-        assertTrue(profile.transIdEnabled())
         assertFalse(profile.groupMmsEnabled())
         assertEquals(90_000, profile.httpSocketTimeout())
         assertEquals("http://carrier.example/u.xml", profile.uaProfUrl())
@@ -84,7 +80,6 @@ class CarrierProfileTest {
         assertEquals(CarrierProfile.DEFAULT_MAX_IMAGE_HEIGHT, profile.maxImageHeight())
         assertEquals(CarrierProfile.DEFAULT_SOCKET_TIMEOUT_MS, profile.httpSocketTimeout())
         assertFalse(profile.notifyWapMmsc())
-        assertFalse(profile.transIdEnabled())
         assertTrue(profile.groupMmsEnabled())
         assertNull(profile.uaProfUrl())
         assertNull(profile.userAgent())
@@ -110,7 +105,6 @@ class CarrierProfileTest {
             profile::maxImageHeight,
             profile::httpSocketTimeout,
             profile::notifyWapMmsc,
-            profile::transIdEnabled,
             profile::groupMmsEnabled,
             profile::uaProfUrl,
             profile::userAgent,
@@ -193,7 +187,6 @@ class CarrierProfileTest {
         assertEquals("maxImageWidth", CarrierProfile.KEY_MAX_IMAGE_WIDTH)
         assertEquals("maxImageHeight", CarrierProfile.KEY_MAX_IMAGE_HEIGHT)
         assertEquals("enabledNotifyWapMMSC", CarrierProfile.KEY_NOTIFY_WAP_MMSC)
-        assertEquals("enableMmsTransId", CarrierProfile.KEY_TRANS_ID_ENABLED)
         assertEquals("enableGroupMms", CarrierProfile.KEY_GROUP_MMS_ENABLED)
         assertEquals("httpSocketTimeout", CarrierProfile.KEY_HTTP_SOCKET_TIMEOUT)
         assertEquals("mmsUaProfileUrl", CarrierProfile.KEY_UA_PROFILE_URL)

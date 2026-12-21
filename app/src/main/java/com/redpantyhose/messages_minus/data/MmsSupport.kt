@@ -113,10 +113,6 @@ object MmsSupport {
                 else -> "text"
             }
 
-        val mediaId: Long?
-            get() = imageId ?: videoIds.firstOrNull() ?: audioId ?: audioIds.firstOrNull()
-                ?: contactIds.firstOrNull()
-
         /** Every attachment this MMS carries, in the order it should be shown, as
          *  (mediaType, partId). Empty for a text-only MMS. */
         fun mediaRows(): List<Pair<String, Long>> = buildList {
@@ -244,8 +240,6 @@ object MmsSupport {
 
     private val VIDEO_EXTENSIONS = listOf(".mp4", ".3gp", ".mkv", ".webm")
     private val AUDIO_EXTENSIONS = listOf(".m4a", ".mp3", ".amr", ".ogg", ".aac")
-
-    data class OutgoingPart(val name: String, val mimeType: String, val isText: Boolean)
 
     /**
      * Normalises an MMS provider `date` to milliseconds.

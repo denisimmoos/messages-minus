@@ -1,6 +1,5 @@
 package com.redpantyhose.messages_minus.mms.fit
 
-import android.net.Uri
 import com.redpantyhose.messages_minus.mms.pdu.ContentTypes
 import com.redpantyhose.messages_minus.mms.spi.AttachmentFitter
 import com.redpantyhose.messages_minus.mms.spi.FitOutcome
@@ -46,7 +45,4 @@ object AttachmentReader {
         }
         return if (out.size() == 0) null else out.toByteArray()
     }
-
-    fun mimeTypeOf(resolver: android.content.ContentResolver, uri: Uri, fallback: String): String =
-        resolver.getType(uri)?.takeIf { it.isNotBlank() } ?: fallback
 }

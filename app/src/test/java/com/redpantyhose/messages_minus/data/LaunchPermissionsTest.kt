@@ -7,7 +7,6 @@ import org.junit.Test
 
 class LaunchPermissionsTest {
 
-    private val allGranted: (String) -> Boolean = { true }
     private val noneGranted: (String) -> Boolean = { false }
 
     @Test

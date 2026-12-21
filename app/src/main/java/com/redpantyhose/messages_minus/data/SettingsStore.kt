@@ -288,35 +288,10 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_RETENTION_BLOCKED, true)
         set(v) { prefs.edit().putBoolean(KEY_RETENTION_BLOCKED, v).apply(); _revision.value++ }
 
-    /**
-     * The legacy master "swipe actions" switch.
-     *
-     * It is a view over the per-direction actions — the single source of truth —
-     * so the legacy and the new settings cannot disagree. Off turns both
-     * directions off; on restores the pre-per-direction pair, honouring the
-     * legacy reverse setting.
-     */
-    var swipeActionsEnabled: Boolean
-        get() = SwipeAction.anyEnabled(swipeLeftAction, swipeRightAction)
-        set(v) {
-            val (left, right) = SwipeAction.legacyPair(v, reverseSwipeEnabled)
-            swipeLeftAction = left
-            swipeRightAction = right
-        }
-
-    var reverseSwipeEnabled: Boolean
-        get() = prefs.getBoolean(KEY_REVERSE_SWIPE, false)
-        set(v) { prefs.edit().putBoolean(KEY_REVERSE_SWIPE, v).apply(); _revision.value++ }
-
     var unreadAtTopEnabled: Boolean
         get() = prefs.getBoolean(KEY_UNREAD_AT_TOP_ENABLED, DEFAULTS_UNREAD_AT_TOP)
         set(v) { prefs.edit().putBoolean(KEY_UNREAD_AT_TOP_ENABLED, v).apply(); _revision.value++ }
 
-    /**
-     * Whether pinching a chat scales its text (#348). On by default, and
-     * off means the gesture is not installed at all, so a two-finger drag
-     * scrolls like any other drag.
-     */
     /**
      * The newest message timestamp the user has already dealt with for this
      * conversation: they either dismissed its notification or read it.
@@ -338,6 +313,11 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_PERMISSIONS_SETUP_SEEN, false)
         set(v) { prefs.edit().putBoolean(KEY_PERMISSIONS_SETUP_SEEN, v).apply(); _revision.value++ }
 
+    /**
+     * Whether pinching a chat scales its text (#348). On by default, and
+     * off means the gesture is not installed at all, so a two-finger drag
+     * scrolls like any other drag.
+     */
     var pinchZoomEnabled: Boolean
         get() = prefs.getBoolean(KEY_PINCH_ZOOM, true)
         set(v) { prefs.edit().putBoolean(KEY_PINCH_ZOOM, v).apply(); _revision.value++ }

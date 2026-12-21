@@ -22,7 +22,6 @@ import org.junit.Test
 class SendReqBuilderTest {
 
     private val now = 1_700_000_000L
-    private val noSender = SendAddressSource { null }
 
     private fun request(
         addresses: List<String> = listOf("+15551230000", "+15559998888"),
@@ -45,11 +44,9 @@ class SendReqBuilderTest {
         attachmentBytes: ByteArray = ByteArray(64),
         profile: CarrierProfile = profileOf(CarrierProfile.KEY_MAX_MESSAGE_SIZE to 300_000),
         headers: SendHeaderPolicy = SendHeaderPolicy.DEFAULT,
-        sender: SendAddressSource = noSender,
     ): Pdu {
         val outcome = SendReqBuilder.build(
             request(addresses, caption, attachmentBytes, profile, headers),
-            sender,
             now,
         )
         assertTrue("expected a built PDU, got $outcome", outcome is SendReqOutcome.Built)
@@ -115,7 +112,6 @@ class SendReqBuilderTest {
             request(caption = "").copy(
                 attachments = listOf(FittedAttachment("text/x-vcard", ByteArray(64)))
             ),
-            noSender,
             now,
         )
         assertTrue("expected a built PDU, got $outcome", outcome is SendReqOutcome.Built)
@@ -135,7 +131,7 @@ class SendReqBuilderTest {
     fun aTextOnlyGroupMessageStillBuildsItsPresentation() {
         // A group text leaves as one MMS with no attachment (#448); it is a text
         // part and a SMIL slide, addressed to everyone.
-        val outcome = SendReqBuilder.build(request().copy(attachments = emptyList()), noSender, now)
+        val outcome = SendReqBuilder.build(request().copy(attachments = emptyList()), now)
         assertTrue("expected a built PDU, got $outcome", outcome is SendReqOutcome.Built)
         val pdu = (outcome as SendReqOutcome.Built).pdu
         val body = pdu.body!!
@@ -148,7 +144,7 @@ class SendReqBuilderTest {
     @Test
     fun aTextOnlyMessageWithNothingToLayOutIsStillRefused() {
         val outcome = SendReqBuilder.build(
-            request().copy(attachments = emptyList(), caption = "   "), noSender, now,
+            request().copy(attachments = emptyList(), caption = "   "), now,
         )
         assertEquals(SendReqOutcome.NoPresentation, outcome)
     }
@@ -158,7 +154,6 @@ class SendReqBuilderTest {
         val outcome = SendReqBuilder.build(
             request(profile = profileOf(CarrierProfile.KEY_GROUP_MMS_ENABLED to false))
                 .copy(attachments = emptyList()),
-            noSender,
             now,
         )
         assertEquals(SendReqOutcome.GroupMmsUnsupported, outcome)
@@ -205,7 +200,7 @@ class SendReqBuilderTest {
             subscriptionId = Wire.SUBSCRIPTION_ID,
             headers = SendHeaderPolicy.DEFAULT,
         )
-        val outcome = SendReqBuilder.build(request, noSender, now)
+        val outcome = SendReqBuilder.build(request, now)
         assertTrue("expected a built PDU, got $outcome", outcome is SendReqOutcome.Built)
         return (outcome as SendReqOutcome.Built).pdu
     }
@@ -238,7 +233,6 @@ class SendReqBuilderTest {
     fun theCarrierDecidesWhetherAGroupSendIsAllowed() {
         val outcome = SendReqBuilder.build(
             request(profile = profileOf(CarrierProfile.KEY_GROUP_MMS_ENABLED to false)),
-            noSender,
             now,
         )
         assertEquals(SendReqOutcome.GroupMmsUnsupported, outcome)
@@ -255,29 +249,21 @@ class SendReqBuilderTest {
 
     @Test
     fun noUsableRecipientIsNotABuiltPdu() {
-        assertEquals(SendReqOutcome.NoRecipients, SendReqBuilder.build(request(addresses = emptyList()), noSender, now))
+        assertEquals(SendReqOutcome.NoRecipients, SendReqBuilder.build(request(addresses = emptyList()), now))
     }
 
     @Test
     fun aMediaTypeWithNoSmilElementIsRefusedRatherThanSentBlank() {
         val outcome = SendReqBuilder.build(
             request().copy(attachments = listOf(FittedAttachment("application/octet-stream", ByteArray(8))), caption = ""),
-            noSender,
             now,
         )
         assertEquals(SendReqOutcome.NoPresentation, outcome)
     }
 
     @Test
-    fun withoutAKnownSenderTheFromHeaderIsTheInsertAddressToken() {
+    fun theFromHeaderIsTheInsertAddressToken() {
         val parsed = parseOrFail(composed(built()))
-        assertEquals(EncodedStringValue.insertAddressToken(), parsed.from)
-    }
-
-    @Test
-    fun aKnownSenderStillUsesTheInsertAddressToken() {
-        val pdu = built(sender = SendAddressSource { "+15550001111" })
-        val parsed = parseOrFail(composed(pdu))
         assertEquals(EncodedStringValue.insertAddressToken(), parsed.from)
     }
 
@@ -312,7 +298,6 @@ class SendReqBuilderTest {
         val first = built().transactionId
         val second = SendReqBuilder.build(
             request(),
-            noSender,
             now,
         ).let { (it as SendReqOutcome.Built).pdu.transactionId }
         assertTrue("two sends in one second must not share a transaction id", first != second)

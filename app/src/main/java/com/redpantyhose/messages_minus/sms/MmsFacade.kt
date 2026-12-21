@@ -5,7 +5,6 @@ import android.telephony.TelephonyManager
 import com.redpantyhose.messages_minus.data.SimCards
 import com.redpantyhose.messages_minus.mms.Mms
 import com.redpantyhose.messages_minus.mms.RoamingAwareAutoDownload
-import com.redpantyhose.messages_minus.mms.SendAddressSource
 import com.redpantyhose.messages_minus.mms.debug.LogcatMmsDiagnostics
 import com.redpantyhose.messages_minus.mms.debug.MmsDebugRecorder
 import com.redpantyhose.messages_minus.mms.fit.DefaultAttachmentFitter
@@ -105,8 +104,6 @@ internal object MmsFacade {
                 enabled = { true },
                 roaming = { subscriptionId -> isRoaming(app, subscriptionId) },
             ),
-            // Submissions carry the insert-address token; the platform fills From from the SIM.
-            sendAddress = SendAddressSource { null },
             carrierConfig = CarrierProfileStore.platformSource(app),
             diagnostics = diagnostics,
         )

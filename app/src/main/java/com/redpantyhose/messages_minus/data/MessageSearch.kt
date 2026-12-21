@@ -69,8 +69,4 @@ object MessageSearch {
      *  in a query stay literal. Callers wrap it in `%…%` themselves. */
     fun likeEscape(query: String): String =
         query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-
-    /** Whitespace-separated terms of [query], for tokenised matching. */
-    fun searchTokens(query: String): List<String> =
-        query.split(Regex("\\s+")).filter { it.isNotBlank() }
 }

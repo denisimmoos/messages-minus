@@ -8,11 +8,8 @@ package com.redpantyhose.messages_minus.ui
  */
 object MessageReactions {
 
-    /** The emoji the reaction bar offers, shared with the composer's emoji panel. */
+    /** The emoji the reaction bar offers. */
     val EMOJI = listOf("👍", "😂", "❤️", "🔥", "😢", "😮", "🙏", "🎉")
-
-    /** How many emoji the reaction bar shows at once. */
-    const val BAR_SIZE = 8
 
     /**
      * Tap-to-toggle: an emoji is either on the message (count 1) or absent.

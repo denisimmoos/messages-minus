@@ -99,8 +99,6 @@ class CarrierProfile(
 
     fun notifyWapMmsc(): Boolean = layeredBoolean(KEY_NOTIFY_WAP_MMSC, false)
 
-    fun transIdEnabled(): Boolean = layeredBoolean(KEY_TRANS_ID_ENABLED, false)
-
     fun groupMmsEnabled(): Boolean = layeredBoolean(KEY_GROUP_MMS_ENABLED, true)
 
     fun httpSocketTimeout(): Int = layeredInt(KEY_HTTP_SOCKET_TIMEOUT, DEFAULT_SOCKET_TIMEOUT_MS)
@@ -141,7 +139,6 @@ class CarrierProfile(
         const val KEY_MAX_IMAGE_WIDTH = "maxImageWidth"
         const val KEY_MAX_IMAGE_HEIGHT = "maxImageHeight"
         const val KEY_NOTIFY_WAP_MMSC = "enabledNotifyWapMMSC"
-        const val KEY_TRANS_ID_ENABLED = "enableMmsTransId"
         const val KEY_GROUP_MMS_ENABLED = "enableGroupMms"
         const val KEY_HTTP_SOCKET_TIMEOUT = "httpSocketTimeout"
         const val KEY_UA_PROFILE_URL = "mmsUaProfileUrl"

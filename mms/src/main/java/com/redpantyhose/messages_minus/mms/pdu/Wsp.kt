@@ -32,14 +32,6 @@ class WspWriter {
         out.write((value or 0x80) and 0xFF)
     }
 
-    /** Only valid below [LENGTH_QUOTE]; wider values need [appendValueLength]. */
-    fun appendShortLength(value: Int) {
-        if (value < 0 || value > MAX_SHORT_LENGTH) {
-            throw IllegalArgumentException("short-length out of range: $value")
-        }
-        out.write(value)
-    }
-
     fun appendValueLength(value: Int) {
         if (value < 0) throw IllegalArgumentException("value-length out of range: $value")
         if (value < LENGTH_QUOTE) {
@@ -84,11 +76,6 @@ class WspWriter {
         }
     }
 
-    /** Short-integer when it fits, otherwise a long-integer. */
-    fun appendIntegerValue(value: Long) {
-        if (value in 0..0x7F) appendShortInteger(value.toInt()) else appendLongInteger(value)
-    }
-
     /** A 0x7F quote is required when the first byte would otherwise read as a token. */
     fun appendTextString(value: String) = appendTextStringBytes(value.toByteArray(Charsets.UTF_8))
 
@@ -116,8 +103,6 @@ class WspWriter {
     }
 
     fun appendBytes(bytes: ByteArray) = out.write(bytes, 0, bytes.size)
-
-    fun appendRawByte(value: Int) = out.write(value and 0xFF)
 
     /** Builds `value-length(value())` in one step. */
     fun <T> appendValueLengthPrefixed(block: WspWriter.() -> T): T {

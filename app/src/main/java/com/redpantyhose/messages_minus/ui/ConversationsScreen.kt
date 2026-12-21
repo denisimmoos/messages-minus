@@ -1411,10 +1411,6 @@ internal fun ConversationRow(
     }
 }
 
-private enum class ConversationAction {
-    Pin, Unpin, Archive, Unarchive, Delete, Block
-}
-
 @Composable
 internal fun SheetActionRow(
     icon: ImageVector,

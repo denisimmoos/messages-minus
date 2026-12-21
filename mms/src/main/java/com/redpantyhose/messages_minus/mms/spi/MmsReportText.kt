@@ -57,10 +57,6 @@ object MmsReportText {
         return "$scheme://$host$port" + if (dropsSomething) "/$MASK" else ""
     }
 
-    /** A comma-joined recipient list, each entry masked. */
-    fun maskedRecipients(value: String): String =
-        value.split(',').joinToString(",") { maskedAddress(it) }
-
     private val URL_IN_TEXT = Regex("""https?://[^\s"'<>]+""")
     private val PLUS_NUMBER_IN_TEXT = Regex("""\+\d[\d\s().-]{4,}\d(?:/[A-Za-z][\w=-]*)?""")
     private val BARE_NUMBER_IN_TEXT = Regex("""\b\d{10,}\b""")

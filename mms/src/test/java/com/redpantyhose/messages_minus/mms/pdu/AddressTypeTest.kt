@@ -1,7 +1,6 @@
 package com.redpantyhose.messages_minus.mms.pdu
 
 import com.redpantyhose.messages_minus.mms.FittedAttachment
-import com.redpantyhose.messages_minus.mms.SendAddressSource
 import com.redpantyhose.messages_minus.mms.SendHeaderPolicy
 import com.redpantyhose.messages_minus.mms.SendReqBuilder
 import com.redpantyhose.messages_minus.mms.SendReqOutcome
@@ -74,7 +73,6 @@ class AddressTypeTest {
                 subscriptionId = Wire.SUBSCRIPTION_ID,
                 headers = SendHeaderPolicy.DEFAULT,
             ),
-            SendAddressSource { null },
             1_700_000_000L,
         )
         assertTrue("expected a built PDU, got $built", built is SendReqOutcome.Built)

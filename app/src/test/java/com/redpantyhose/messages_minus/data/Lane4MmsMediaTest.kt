@@ -26,7 +26,6 @@ class Lane4MmsMediaTest {
             MmsSupport.Part(3, "audio/mp4"),
         ))
         assertEquals("image", content.mediaType)
-        assertEquals(4L, content.mediaId)
         assertEquals(listOf("image" to 4L, "audio" to 3L), content.mediaRows())
         assertEquals(0, content.omittedParts)
     }

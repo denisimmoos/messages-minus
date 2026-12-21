@@ -81,9 +81,6 @@ object ConversationAvatar {
         return icon
     }
 
-    /** Live cache entry count, for tests and Diagnostics. */
-    internal fun cacheSize(): Int = cache.size()
-
     /**
      * Drops every cached picture. A contact edit changes the photo behind an
      * address whose cache entry is otherwise still fresh, and waiting out the

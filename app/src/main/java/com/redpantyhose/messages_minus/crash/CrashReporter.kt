@@ -102,7 +102,6 @@ object CrashReportStore {
         dir(context).listFiles()?.forEach { it.delete() }
     }
 
-    const val REPORT_FILE = "messages-crash-report.txt"
     const val ZIP_FILE = "messages-crash-report.zip"
 
     /** Bundles every stored report into a zip in Downloads/Messages (no share

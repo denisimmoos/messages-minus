@@ -24,14 +24,6 @@ object Wire {
 
     const val SUBSCRIPTION_ID = 1
 
-    /** M-Send.conf, 1.2, with [responseStatus] and transaction id `T-1`. */
-    fun sendConf(responseStatus: Int = HeaderField.RESPONSE_STATUS_OK): ByteArray = octets(
-        MESSAGE_TYPE, MessageType.SEND_CONF,
-        MMS_VERSION, MMS_VERSION_1_2,
-        HeaderField.RESPONSE_STATUS, responseStatus,
-        HeaderField.TRANSACTION_ID, 'T'.code, '-'.code, '1'.code, TERMINATOR,
-    )
-
     /** M-Retrieve.conf, 1.2, with one `text/plain` part per entry. */
     fun retrieveConf(vararg parts: Pair<String, String>): ByteArray {
         val body = ByteArrayOutputStream()

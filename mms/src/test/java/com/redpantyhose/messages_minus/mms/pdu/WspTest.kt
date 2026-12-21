@@ -77,18 +77,6 @@ class WspTest {
     }
 
     @Test
-    fun integerValuePicksTheNarrowerOfTheTwoForms() {
-        val small = WspWriter().apply { appendIntegerValue(0x7F) }.toByteArray()
-        assertArrayEquals(hex(0xFF), small)
-
-        val large = WspWriter().apply { appendIntegerValue(0x80) }.toByteArray()
-        assertArrayEquals(hex(0x01, 0x80), large)
-
-        assertEquals(0x7FL, WspReader(small).readIntegerValue())
-        assertEquals(0x80L, WspReader(large).readIntegerValue())
-    }
-
-    @Test
     fun textStringQuotesALeadingByteThatWouldOtherwiseReadAsAToken() {
         val plain = WspWriter().apply { appendTextString("hi") }.toByteArray()
         assertArrayEquals(hex(0x68, 0x69, 0x00), plain)

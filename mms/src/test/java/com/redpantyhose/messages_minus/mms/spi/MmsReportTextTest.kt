@@ -78,14 +78,6 @@ class MmsReportTextTest {
     }
 
     @Test
-    fun aRecipientListIsMaskedEntryByEntry() {
-        assertEquals(
-            "+***0000/TYPE=PLMN,+***8888/TYPE=PLMN",
-            MmsReportText.maskedRecipients("+15551230000/TYPE=PLMN,+15559998888/TYPE=PLMN")
-        )
-    }
-
-    @Test
     fun theMaskedTextCarriesNoneOfTheOriginal() {
         val masked = MmsReportText.maskedAddress("+94723889854/TYPE=PLMN")
         assertFalse(masked.contains("94723889854"))

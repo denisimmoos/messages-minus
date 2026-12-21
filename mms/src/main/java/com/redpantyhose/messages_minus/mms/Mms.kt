@@ -50,17 +50,6 @@ class WspMmsCodec(
 }
 
 /**
- * Retained for callers that still pass a sender address.
- *
- * Outgoing submissions always carry the insert-address token: the handset and
- * MMSC fill From from the SIM. A submission that names a line itself can be
- * rejected when that spelling differs from the one the carrier sees.
- */
-fun interface SendAddressSource {
-    fun addressOf(subscriptionId: Int): String?
-}
-
-/**
  * The outbound headers that describe the message rather than the transaction.
  *
  * The delivery and read report headers are the carrier's to decide and come from
@@ -186,7 +175,7 @@ object SendReqBuilder {
             SMIL_PART_COUNT +
             if (caption.isNotBlank()) TEXT_PART_COUNT else 0
 
-    fun build(request: SendReqRequest, sender: SendAddressSource, nowSeconds: Long): SendReqOutcome {
+    fun build(request: SendReqRequest, nowSeconds: Long): SendReqOutcome {
         val recipients = request.addresses.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
         if (recipients.isEmpty()) return SendReqOutcome.NoRecipients
         if (recipients.size > 1 && !request.profile.groupMmsEnabled()) {
@@ -430,7 +419,6 @@ class Mms(
     private val carrierProfiles: CarrierProfileStore,
     private val autoDownload: AutoDownloadPolicy,
     private val codec: MmsPduCodec = WspMmsCodec(),
-    private val sendAddress: SendAddressSource = SendAddressSource { null },
     private val carrierConfig: CarrierConfigSource = CarrierConfigSource { null },
     private val diagnostics: MmsDiagnostics = object : MmsDiagnostics {},
     private val nowSeconds: () -> Long = { System.currentTimeMillis() / 1000 },
@@ -459,7 +447,6 @@ class Mms(
                 subscriptionId = message.subscriptionId,
                 headers = sendHeadersFor(message.subscriptionId),
             ),
-            sendAddress,
             nowSeconds(),
         )
         val pdu = when (built) {

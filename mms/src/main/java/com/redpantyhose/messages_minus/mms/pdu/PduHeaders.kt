@@ -20,8 +20,6 @@ class PduHeaders {
     private var from: EncodedStringValue? = null
     private var messageClassOctet: Int? = null
     private var messageClassText: String? = null
-    private var relativeExpiryDelta: Long? = null
-    private var relativeDeliveryTimeDelta: Long? = null
 
     val fieldCodes: Set<Int>
         get() = buildSet {
@@ -39,7 +37,6 @@ class PduHeaders {
         encoded.clear(); encodedLists.clear()
         contentType = null; from = null
         messageClassOctet = null; messageClassText = null
-        relativeExpiryDelta = null; relativeDeliveryTimeDelta = null
     }
 
     // Octet fields.
@@ -55,28 +52,12 @@ class PduHeaders {
     // Long-integer fields.
 
     fun setLong(field: Int, value: Long) {
-        when (field) {
-            HeaderField.EXPIRY ->
-                if (value == HeaderField.VALUE_RELATIVE_TOKEN.toLong()) {
-                    relativeExpiryDelta = null; longs.remove(field)
-                } else longs[field] = value
-
-            HeaderField.DELIVERY_TIME ->
-                if (value == HeaderField.VALUE_RELATIVE_TOKEN.toLong()) {
-                    relativeDeliveryTimeDelta = null; longs.remove(field)
-                } else longs[field] = value
-
-            else -> longs[field] = value
-        }
+        val relative = (field == HeaderField.EXPIRY || field == HeaderField.DELIVERY_TIME) &&
+            value == HeaderField.VALUE_RELATIVE_TOKEN.toLong()
+        if (relative) longs.remove(field) else longs[field] = value
     }
 
     fun longOrNull(field: Int): Long? = longs[field]
-
-    fun longOr(field: Int, fallback: Long): Long = longs[field] ?: fallback
-
-    fun relativeExpirySeconds(): Long? = relativeExpiryDelta
-
-    fun relativeDeliveryTimeSeconds(): Long? = relativeDeliveryTimeDelta
 
     // Text-string and quoted-string fields.
 
@@ -85,8 +66,6 @@ class PduHeaders {
     }
 
     fun textOrNull(field: Int): String? = texts[field]
-
-    fun textOr(field: Int, fallback: String): String = texts[field] ?: fallback
 
     fun setQuoted(field: Int, value: String) {
         quoted[field] = value
@@ -120,8 +99,6 @@ class PduHeaders {
     }
 
     fun contentTypeOrNull(): String? = contentType
-
-    fun contentTypeOr(fallback: String): String = contentType ?: fallback
 
     fun setFrom(value: EncodedStringValue?) {
         from = value
@@ -160,8 +137,6 @@ class PduHeaders {
         other.from?.let { from = it }
         messageClassOctet = other.messageClassOctet
         messageClassText = other.messageClassText
-        relativeExpiryDelta = other.relativeExpiryDelta
-        relativeDeliveryTimeDelta = other.relativeDeliveryTimeDelta
     }
 
     /**
@@ -203,14 +178,5 @@ class PduHeaders {
             val names = absent.joinToString(",") { "0x%02X".format(it) }
             throw MalformedPduException("type 0x%02X missing headers %s".format(messageType, names))
         }
-    }
-
-    companion object {
-        private val MESSAGE_CLASS_NAMES = mapOf(
-            HeaderField.MESSAGE_CLASS_PERSONAL_STR to HeaderField.MESSAGE_CLASS_PERSONAL,
-            HeaderField.MESSAGE_CLASS_ADVERTISEMENT_STR to HeaderField.MESSAGE_CLASS_ADVERTISEMENT,
-            HeaderField.MESSAGE_CLASS_INFORMATIONAL_STR to HeaderField.MESSAGE_CLASS_INFORMATIONAL,
-            HeaderField.MESSAGE_CLASS_AUTO_STR to HeaderField.MESSAGE_CLASS_AUTO,
-        )
     }
 }

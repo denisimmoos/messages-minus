@@ -110,7 +110,6 @@ class PduBody {
         return String(bytes, CharacterSets.charsetFor(charset))
     }
 
-    fun totalDataBytes(): Long = parts.sumOf { (it.data?.size ?: 0).toLong() }
 }
 
 /**
@@ -155,14 +154,8 @@ open class Pdu(
     val status: Int? get() = headers.octetOrNull(HeaderField.STATUS)
 
     val isSendReq: Boolean get() = messageType == MessageType.SEND_REQ
-    val isSendConf: Boolean get() = messageType == MessageType.SEND_CONF
     val isNotificationInd: Boolean get() = messageType == MessageType.NOTIFICATION_IND
-    val isNotifyRespInd: Boolean get() = messageType == MessageType.NOTIFYRESP_IND
     val isRetrieveConf: Boolean get() = messageType == MessageType.RETRIEVE_CONF
-    val isAcknowledgeInd: Boolean get() = messageType == MessageType.ACKNOWLEDGE_IND
-    val isDeliveryInd: Boolean get() = messageType == MessageType.DELIVERY_IND
-    val isReadRecInd: Boolean get() = messageType == MessageType.READ_REC_IND
-    val isReadOrigInd: Boolean get() = messageType == MessageType.READ_ORIG_IND
 
     /**
      * True when the PDU declares a body it actually carries. A Retrieve-conf
@@ -176,17 +169,6 @@ open class Pdu(
                 body != null && (retrieveStatus == null || retrieveStatus == HeaderField.RETRIEVE_STATUS_OK)
             else -> false
         }
-
-    /**
-     * A transaction id is required on everything this app sends or answers. It
-     * is generated from the clock, which is enough to correlate a transaction
-     * within one device session.
-     */
-    fun ensureTransactionId(nowMillis: Long = System.currentTimeMillis()) {
-        if (headers.textOrNull(HeaderField.TRANSACTION_ID).isNullOrBlank()) {
-            headers.setText(HeaderField.TRANSACTION_ID, "T" + nowMillis.toString(16))
-        }
-    }
 
     fun copy(): Pdu = Pdu(messageType, mmsVersion).also {
         it.headers.copyFrom(headers)
