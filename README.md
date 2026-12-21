@@ -1,9 +1,8 @@
 <!--suppress CheckImageSize -->
 <p align="center"><img src="docs/icon.png" width="128" alt="M⁻ app icon" /></p>
+<p align="center"><em>"SMS, MMS, and it cleans up after itself."</em></p>
 
 # M⁻
-
-**SMS, MMS, and it cleans up after itself.**
 
 [![Latest release](https://img.shields.io/github/v/release/denisimmoos/messages-minus?sort=semver&label=release)](https://github.com/denisimmoos/messages-minus/releases/latest) [![Latest beta](https://img.shields.io/github/v/tag/denisimmoos/messages-minus?include_prereleases&sort=semver&label=beta)](https://github.com/denisimmoos/messages-minus/tags)
 
