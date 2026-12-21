@@ -3110,12 +3110,16 @@ private fun rememberLinkedText(
     // produceState remembers its value WITHOUT keys, so an async redaction would
     // keep painting the previous (unredacted) text and only swap it once the
     // coroutine lands — every link bubble flashes its URL when the option is
-    // turned on. Hiding removes content, so resolve it before the first paint;
-    // hideUrls memoizes, so this is a cache hit on recomposition.
+    // turned on. Hiding removes content, so the redacted text is the first
+    // value (hideUrls memoizes, so this is a cache hit on recomposition); the
+    // styling, with tappable codes and numbers, follows off the main thread.
     val base = if (hide) {
-        remember(body, copyConfig) {
-            styledBody(hideUrls(body), linkColor, emptyMap(), null, null, copyConfig)
-        }
+        val hidden = remember(body) { hideUrls(body) }
+        produceState(AnnotatedString(hidden), hidden, textColor, linkColor, copyConfig) {
+            value = withContext(Dispatchers.Default) {
+                styledBody(hidden, linkColor, emptyMap(), null, effectiveOtpClick, copyConfig, copyableClick)
+            }
+        }.value
     } else {
         produceState(AnnotatedString(body), body, highlight, textColor, linkColor, copyConfig) {
             value = withContext(Dispatchers.Default) {

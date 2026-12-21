@@ -165,15 +165,19 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
                 .repostUnread(this@MessagesApplication, onlyMissing = true)
             // Reply nudges were removed. An install that had them keeps the
             // queued work, its card and its channel otherwise, and the worker
-            // class no longer exists to run it.
-            androidx.work.WorkManager.getInstance(this@MessagesApplication).apply {
-                cancelUniqueWork("messages-reply-nudge")
-                cancelUniqueWork("messages-reply-nudge-check")
-            }
-            getSystemService(android.app.NotificationManager::class.java)?.let { nm ->
-                nm.activeNotifications.filter { it.tag == "nudge" }
-                    .forEach { nm.cancel(it.tag, it.id) }
-                nm.deleteNotificationChannel("messages_nudge")
+            // class no longer exists to run it. Once per install is enough:
+            // starting WorkManager on every launch only for this was waste.
+            if (!repository.settings.nudgeCleanupDone) {
+                androidx.work.WorkManager.getInstance(this@MessagesApplication).apply {
+                    cancelUniqueWork("messages-reply-nudge")
+                    cancelUniqueWork("messages-reply-nudge-check")
+                }
+                getSystemService(android.app.NotificationManager::class.java)?.let { nm ->
+                    nm.activeNotifications.filter { it.tag == "nudge" }
+                        .forEach { nm.cancel(it.tag, it.id) }
+                    nm.deleteNotificationChannel("messages_nudge")
+                }
+                repository.settings.nudgeCleanupDone = true
             }
             // Safety net, not the primary path: BootReceiver re-arms after a
             // reboot, but a missed/late boot broadcast or a re-granted

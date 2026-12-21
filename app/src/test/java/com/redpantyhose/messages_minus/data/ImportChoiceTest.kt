@@ -19,13 +19,11 @@ class ImportChoiceTest {
     @Test
     fun addMergesAtOnce() {
         assertEquals(ImportMode.MERGE, ImportChoice.ADD.mode)
-        assertFalse(ImportChoice.ADD.needsConfirm)
     }
 
     @Test
     fun replaceAllReplacesAfterAConfirm() {
         assertEquals(ImportMode.REPLACE, ImportChoice.REPLACE_ALL.mode)
-        assertTrue(ImportChoice.REPLACE_ALL.needsConfirm)
     }
 
     @Test

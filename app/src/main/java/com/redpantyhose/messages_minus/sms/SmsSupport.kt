@@ -428,6 +428,23 @@ object NotificationHelper {
             ?.sortedBy { it.first }
             .orEmpty()
 
+    /**
+     * Copy automatically (#29): a new text's code, IBAN, tracking, flight or
+     * phone number goes straight to the clipboard, marked sensitive. Never in
+     * privacy mode or with the app lock on.
+     */
+    private fun autoCopyNewText(context: Context, from: String, body: String, silentRepost: Boolean) {
+        val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
+        val settings = app.repository.settings
+        val privacyMode = settings.privacyModeEnabled || settings.appLockEnabled
+        val copyConfig = app.repository.copyConfig()
+        if (!com.redpantyhose.messages_minus.data.CopyableDetector.autoCopies(copyConfig.autoCopy, privacyMode, silentRepost)) return
+        val value = com.redpantyhose.messages_minus.data.CopyableDetector
+            .autoCopyValue(body, PhoneNumberUtils.region(), copyConfig) ?: return
+        val label = app.repository.contactNameFor(from) ?: from
+        com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(context, label, value)
+    }
+
     internal fun canPost(context: Context): Boolean {
         val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
         if (!app.repository.settings.notificationsEnabled) return false
@@ -456,6 +473,10 @@ object NotificationHelper {
          *  back on it instead of the currently-selected SIM. -1 = unknown. */
         subId: Int = -1
     ) {
+        // Before any early return: Copy automatically also works while the chat
+        // is open or notifications are off.
+        autoCopyNewText(context, from, body, silentRepost)
+
         // Skip notification if user is already reading this conversation
         if (NotificationPolicy.skipForOpenThread(
                 ForegroundTracker.isAppInForeground,
@@ -697,14 +718,6 @@ object NotificationHelper {
         val copyCodeAction = if (privacyMode) null else OtpNotificationPolicy.codeOf(text, PhoneNumberUtils.region(), app.repository.copyConfig())?.let { code ->
             copyAction(code, whole = false, label = context.getString(R.string.notif_action_copy_code, code), offset = 3000)
         }
-        // Copy automatically (#29): a new text's code, IBAN, tracking, flight or
-        // phone number goes straight to the clipboard, marked sensitive.
-        val copyConfig = app.repository.copyConfig()
-        if (com.redpantyhose.messages_minus.data.CopyableDetector.autoCopies(copyConfig.autoCopy, privacyMode, silentRepost)) {
-            com.redpantyhose.messages_minus.data.CopyableDetector
-                .autoCopyValue(text, PhoneNumberUtils.region(), copyConfig)
-                ?.let { com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(context, senderName, it) }
-        }
         val copyMessageAction = if (privacyMode || body.isBlank()) null else
             copyAction(body, whole = true, label = context.getString(R.string.notif_action_copy), offset = 4000)
 
@@ -725,7 +738,34 @@ object NotificationHelper {
         }
         try {
             NotificationManagerCompat.from(context).notify(notifId, builder.build())
+            postedIdentity[notifId] = contactIdentity(context, from)
         } catch (_: SecurityException) {
+        }
+    }
+
+    /** The contact name and picture each live card was posted with, by notification id. */
+    private val postedIdentity = java.util.concurrent.ConcurrentHashMap<Int, String>()
+
+    /** Name and picture of [address]'s contact, as one comparable string. */
+    private fun contactIdentity(context: Context, address: String): String {
+        val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
+        val photo = runCatching {
+            com.redpantyhose.messages_minus.data.ContactLookup.photoFor(context, address)
+        }.getOrNull()
+        return listOf(app.repository.contactNameFor(address).orEmpty(), photo?.first.orEmpty(), photo?.second?.toString().orEmpty())
+            .joinToString("|")
+    }
+
+    /** Re-posts, silently, the live cards whose contact name or picture changed. */
+    private fun repostChangedContacts(context: Context) {
+        val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
+        if (!canPost(context)) return
+        val live = NotificationManagerCompat.from(context).activeNotifications
+            .mapTo(HashSet()) { it.id }
+        for (row in app.repository.unreadForRepostBlocking()) {
+            val id = row.conversationId.toInt()
+            if (!BadgePolicy.shouldRepostForContact(id in live, postedIdentity[id], contactIdentity(context, row.address))) continue
+            show(context, row.address, row.snippet, silentRepost = true, conversationId = row.conversationId)
         }
     }
 
@@ -783,7 +823,8 @@ object NotificationHelper {
                 ConversationShortcut.ensureShortcut(context, id, address, name)
             }
             // Silent: the pictures change, the messages they announce do not.
-            repostUnread(context)
+            // Only cards whose contact actually changed are posted again.
+            repostChangedContacts(context)
         }, "contact-avatar-refresh").start()
     }
 

@@ -28,6 +28,7 @@
     <string name="copy_own_help">\\d{6} يطابق ستة أرقام: \"123456\".\nضع الرمز بين قوسين لنسخ هذا الجزء فقط: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) يتجاهل حالة الأحرف.\n[A-Z0-9]{6} يطابق رموزًا من أحرف وأرقام مثل \"A1B2C3\".\nجرّبه في حقل التجربة قبل الحفظ.</string>
     <string name="copy_save">حفظ</string>
     <string name="copy_sheet_builtin">مدمج، للقراءة فقط.</string>
+    <string name="copy_sheet_builtin_note">مدمج، للقراءة فقط. %1$s</string>
     <string name="copy_sheet_copy">نسخ الأنماط</string>
     <string name="copy_patterns_copied">تم نسخ الأنماط</string>
     <string name="otp_patterns_title">أنماط رموز الاستخدام لمرة واحدة</string>

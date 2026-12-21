@@ -28,6 +28,7 @@
     <string name="copy_own_help">\\d{6} matches six digits: \"123456\".\nPut the code in brackets to copy only that part: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignores upper and lower case.\n[A-Z0-9]{6} matches letter-and-digit codes like \"A1B2C3\".\nTry it in the test field before saving.</string>
     <string name="copy_save">Save</string>
     <string name="copy_sheet_builtin">Built-in, read-only.</string>
+    <string name="copy_sheet_builtin_note">Built-in, read-only. %1$s</string>
     <string name="copy_sheet_copy">Copy patterns</string>
     <string name="copy_patterns_copied">Patterns copied</string>
     <string name="otp_patterns_title">One-time code patterns</string>

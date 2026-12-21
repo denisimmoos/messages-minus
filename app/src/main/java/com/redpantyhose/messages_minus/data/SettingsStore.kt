@@ -88,6 +88,8 @@ class SettingsStore(context: Context) {
         const val KEY_SWIPE_RIGHT_ACTION = "swipe_right_action"
         const val KEY_LINK_WARNING = "link_open_warning_enabled"
         const val KEY_PERMISSIONS_SETUP_SEEN = "permissions_setup_seen"
+        /** Set once the leftovers of the removed reply nudges were cleared. */
+        const val KEY_NUDGE_CLEANUP_DONE = "nudge_cleanup_done"
         /** Preferences of removed features (spam scoring, keyword blocking, inbox tabs). */
         val RETIRED_KEYS = setOf(
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
@@ -317,6 +319,11 @@ class SettingsStore(context: Context) {
     var permissionsSetupSeen: Boolean
         get() = prefs.getBoolean(KEY_PERMISSIONS_SETUP_SEEN, false)
         set(v) { prefs.edit().putBoolean(KEY_PERMISSIONS_SETUP_SEEN, v).apply(); _revision.value++ }
+
+    /** Whether the reply-nudge leftovers were already cleared on this install. */
+    var nudgeCleanupDone: Boolean
+        get() = prefs.getBoolean(KEY_NUDGE_CLEANUP_DONE, false)
+        set(v) { prefs.edit().putBoolean(KEY_NUDGE_CLEANUP_DONE, v).apply() }
 
     /**
      * Whether pinching a chat scales its text (#348). On by default, and

@@ -9,8 +9,9 @@
     <uses-permission android:name="android.permission.RECEIVE_MMS" />
     <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <!-- Attaching a location sends a maps link to where the phone is. Coarse
-         only: fine location is never requested by any call site. -->
+    <!-- Attaching a location sends a maps link to where the phone is. The
+         app asks for fine location (coarse is enough when that is all the
+         user allows; Settings > Permissions shows "Approximate" then). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

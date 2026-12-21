@@ -85,7 +85,19 @@ class CopyableDetectorTest {
             .map { File(it, "app/src/main/java/com/redpantyhose/messages_minus/sms/SmsSupport.kt") }
             .first { it.isFile }.readText()
         assertTrue(src.contains("CopyableDetector.autoCopies(copyConfig.autoCopy, privacyMode, silentRepost)"))
-        assertTrue(src.contains("SensitiveClipboard.copySensitive(context, senderName, it)"))
+        assertTrue(src.contains("SensitiveClipboard.copySensitive(context, label, value)"))
+    }
+
+    @Test
+    fun copyAutomaticallyRunsBeforeTheNotificationCanBeSkipped() {
+        val src = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, "app/src/main/java/com/redpantyhose/messages_minus/sms/SmsSupport.kt") }
+            .first { it.isFile }.readText()
+        val show = src.substring(src.indexOf("    fun show("))
+        val copy = show.indexOf("autoCopyNewText(context, from, body, silentRepost)")
+        assertTrue(copy > 0)
+        assertTrue("the open chat skip must come after the copy", copy < show.indexOf("skipForOpenThread"))
+        assertTrue("notifications off must come after the copy", copy < show.indexOf("if (!canPost(context)) return"))
     }
 
     @Test

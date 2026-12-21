@@ -72,7 +72,9 @@ class CopyPatternsTest {
             .first { it.isFile }.readText()
         assertTrue(repo.contains("if (CopyPatterns.problemOf(regex) != null || !known.add(regex)) continue"))
         assertFalse(Regex("""\n\s+copyConfigLoaded = false""").containsMatchIn(repo))
-        assertEquals(2, Regex("""publishCopySettings\(readCopyPatterns\(\)\)""").findAll(repo).count())
+        // The two restore paths, plus refreshCopySettings, which reads and
+        // publishes on the db thread so quick switch taps stay in order.
+        assertEquals(3, Regex("""publishCopySettings\(readCopyPatterns\(\)\)""").findAll(repo).count())
     }
 
     @Test

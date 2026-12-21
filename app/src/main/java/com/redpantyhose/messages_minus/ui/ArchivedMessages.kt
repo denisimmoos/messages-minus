@@ -70,12 +70,12 @@ internal fun FolderTabs(
         FilterChip(
             selected = !showMessages,
             onClick = { onShowMessages(false) },
-            label = { Text(if (chatCount == null) chats else "$chats · $chatCount") }
+            label = { Text(if (chatCount == null) chats else stringResource(R.string.folder_chip_count, chats, chatCount)) }
         )
         FilterChip(
             selected = showMessages,
             onClick = { onShowMessages(true) },
-            label = { Text(stringResource(R.string.trash_tab_messages) + " · " + messageCount) }
+            label = { Text(stringResource(R.string.folder_chip_count, stringResource(R.string.trash_tab_messages), messageCount)) }
         )
     }
 }

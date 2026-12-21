@@ -20,4 +20,5 @@
     <string name="folder_archive_hint">Messages you archived, or that Auto-cleanup moved here. Open a sender to restore or delete them.</string>
     <string name="folder_archive_empty">No archived messages</string>
     <string name="folder_delete_all_confirm">Delete all these messages from %1$s for good? They can\'t be restored.</string>
+    <string name="folder_chip_count">%1$s · %2$d</string>
 </resources>

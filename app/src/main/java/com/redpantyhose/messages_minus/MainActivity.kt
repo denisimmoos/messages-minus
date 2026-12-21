@@ -395,10 +395,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun emptyMessageTrash() = scope.launch { repo.emptyMessageTrashSuspend() }
 
-    fun deleteBlockedConversation(conversationId: Long, address: String) =
-        scope.launch(Dispatchers.IO) { repo.deleteBlockedConversation(conversationId, address) }
+    fun deleteSpamConversation(conversationId: Long) = scope.launch(Dispatchers.IO) {
+        repo.deleteSpamConversationSuspend(conversationId)
+        com.redpantyhose.messages_minus.sms.NotificationHelper.deleteConversationChannels(getApplication(), conversationId)
+    }
 
-    fun unblockAllNumbers() = scope.launch(Dispatchers.IO) { repo.unblockAllNumbers() }
+    fun emptySpam() = scope.launch(Dispatchers.IO) {
+        repo.emptySpamSuspend()
+        com.redpantyhose.messages_minus.sms.NotificationHelper.pruneConversationChannels(getApplication())
+    }
 
     fun setLocked(messageId: Long, locked: Boolean) =
         scope.launch { repo.setLockedSuspend(messageId, locked) }

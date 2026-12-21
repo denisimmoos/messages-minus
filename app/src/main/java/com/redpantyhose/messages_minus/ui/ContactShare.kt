@@ -27,13 +27,6 @@ object ContactShare {
     const val MIN_DIGITS = 7
 
     /**
-     * vCard 3.0, which is the version every Android contacts app imports.
-     *
-     * A line break inside a property ends it, so a two-line contact name is
-     * folded to one line and semicolons (the property separator) are dropped:
-     * either would leave the receiving app a malformed card.
-     */
-    /**
      * The contact as a plain SMS, for a SIM that cannot send MMS: the name on
      * the first line and the number on the second, which the receiving phone
      * turns into a tappable number.
@@ -45,6 +38,13 @@ object ContactShare {
         else "$cleanName\n$cleanNumber"
     }
 
+    /**
+     * vCard 3.0, which is the version every Android contacts app imports.
+     *
+     * A line break inside a property ends it, so a two-line contact name is
+     * folded to one line and semicolons (the property separator) are dropped:
+     * either would leave the receiving app a malformed card.
+     */
     fun vCard(name: String, number: String): String {
         val cleanNumber = number.replace("\n", "").replace("\r", "").trim()
         val cleanName = name.trim()

@@ -21,18 +21,14 @@ class MmsRecheckWorker(
 
     override suspend fun doWork(): Result {
         val app = applicationContext
-        val pending = runCatching {
-            MmsProviderReader(app.contentResolver).pendingDownloads()
-        }.getOrElse {
-            MmsTrace.w(TAG, "re-check pending query failed: ${it.message}")
-            emptyList()
-        }
-        if (pending.isEmpty()) {
+        // requestPending reads the announced rows itself; its count is the
+        // answer, so the provider is queried once per run, not twice.
+        val pending = MmsDownloader.requestPending(app)
+        if (pending == 0) {
             MmsTrace.i(TAG, "MMS re-check: nothing pending, stopping")
             return Result.success()
         }
-        MmsTrace.i(TAG, "MMS re-check: ${pending.size} still pending")
-        MmsDownloader.requestPending(app)
+        MmsTrace.i(TAG, "MMS re-check: $pending still pending")
         return if (runAttemptCount + 1 >= MAX_ATTEMPTS) {
             MmsTrace.i(TAG, "MMS re-check: retry budget spent, stopping")
             Result.success()

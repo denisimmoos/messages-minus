@@ -1,8 +1,8 @@
 package com.redpantyhose.messages_minus.data
 
 /**
- * Archive → Cleaned groups the messages Auto-cleanup archived into one thread
- * per sender, the way the inbox groups a chat.
+ * Archive → Messages groups the single archived messages (by Auto-cleanup or
+ * by hand) into one thread per sender, the way the inbox groups a chat.
  */
 object CleanedThreads {
 
