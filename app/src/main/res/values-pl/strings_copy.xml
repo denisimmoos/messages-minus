@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">Dotknij, aby skopiować</string>
-    <string name="copy_subtitle">Podkreślaj kody i własne wzorce w wiadomościach, aby kopiować je jednym dotknięciem</string>
+    <string name="copy_subtitle">Podkreślaj kody, numery telefonów, IBAN-y, numery przesyłek i lotów, aby kopiować je jednym dotknięciem</string>
     <string name="copy_intro">Dotknij wyróżnionego elementu w czacie, aby go skopiować. Przytrzymaj pozycję, aby zobaczyć jej wzorce.</string>
     <string name="copy_section_types">Co można kopiować</string>
     <string name="copy_otp_title">Kody jednorazowe</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">„A1B2C3”, gdy w tekście jest słowo kluczowe</string>
     <string name="otp_rule_lone_number">Pojedyncza liczba</string>
     <string name="otp_rule_lone_number_desc">4 do 8 cyfr, gdy to jedyna liczba w tekście. Nigdy rok, kwota ani numer telefonu.</string>
+    <string name="copy_auto_title">Kopiuj automatycznie</string>
+    <string name="copy_auto_desc">Gdy przyjdzie SMS, jego kod lub numer trafia od razu do schowka, oznaczony jako poufny. Jedna pozycja na SMS: najpierw kod, potem IBAN, numer przesyłki, numer lotu, numer telefonu.</string>
+    <string name="copy_phone_title">Numery telefonów</string>
+    <string name="copy_phone_desc">Dotknij numeru, aby go skopiować, zadzwonić lub napisać. Nigdy nie jest traktowany jako kod.</string>
+    <string name="copy_iban_title">Numery IBAN</string>
+    <string name="copy_iban_desc">Kopiuje numer konta bez spacji. Podkreślane są tylko prawidłowe IBAN-y.</string>
+    <string name="copy_tracking_title">Numery przesyłek</string>
+    <string name="copy_tracking_desc">Kopiuje numery paczek Poczty Szwajcarskiej, DHL, UPS i innych przewoźników.</string>
+    <string name="copy_flight_title">Numery lotów</string>
+    <string name="copy_flight_desc">Kopiuje numery lotów, np. LX 1612, gdy SMS wspomina o locie, boardingu lub bramce.</string>
+    <string name="copy_phone_sheet_note">To nie regex: numery znajduje libphonenumber, biblioteka kontaktów Androida. Liczą się numery z Twojego regionu, z kodem kraju oraz europejskie z co najmniej 8 cyframi.</string>
+    <string name="copy_iban_sheet_note">Podkreślany tylko, gdy długość dla kraju i cyfry kontrolne się zgadzają.</string>
+    <string name="copy_tracking_sheet_note">Międzynarodowe numery pocztowe są też sprawdzane cyfrą kontrolną. 10-cyfrowe numery DHL Express liczą się tylko, gdy w SMS-ie jest DHL.</string>
+    <string name="copy_flight_sheet_note">Tylko gdy SMS wspomina o locie, boardingu, bramce lub to samo w innym języku.</string>
+    <string name="copy_phone_copy">Kopiuj</string>
+    <string name="copy_phone_call">Zadzwoń</string>
+    <string name="copy_phone_message">Wyślij wiadomość</string>
 </resources>

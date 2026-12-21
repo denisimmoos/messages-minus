@@ -1077,6 +1077,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun setCopyTypeEnabled(type: com.redpantyhose.messages_minus.data.CopyType, enabled: Boolean) {
+        scope.launch(Dispatchers.IO) { repo.setCopyTypeEnabled(type, enabled) }
+    }
+
+    fun setCopyAuto(enabled: Boolean) {
+        scope.launch(Dispatchers.IO) { repo.setCopyAuto(enabled) }
+    }
+
     fun setCopyPatternEnabled(id: Long, enabled: Boolean) {
         scope.launch(Dispatchers.IO) { repo.setCopyPatternEnabled(id, enabled) }
     }

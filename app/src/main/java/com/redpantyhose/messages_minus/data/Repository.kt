@@ -155,7 +155,9 @@ class Repository(private val context: Context) {
     fun refreshCopySettings() {
         val own = runOnIo { readCopyPatterns() }
         val off = settings.otpRulesOff.mapNotNull { OtpRule.fromKey(it) }.toSet()
-        CopySettings.publish(CopyConfig(otpOff = off, own = own))
+        val typesOff = settings.copyTypesOff
+        val types = CopyType.entries.filter { it.key !in typesOff }.toSet()
+        CopySettings.publish(CopyConfig(otpOff = off, own = own, types = types, autoCopy = settings.copyAuto))
         copyConfigLoaded = true
     }
 
@@ -163,6 +165,18 @@ class Repository(private val context: Context) {
         val off = settings.otpRulesOff.toMutableSet()
         if (enabled) off -= rule.key else off += rule.key
         settings.otpRulesOff = off
+        refreshCopySettings()
+    }
+
+    fun setCopyTypeEnabled(type: CopyType, enabled: Boolean) {
+        val off = settings.copyTypesOff.toMutableSet()
+        if (enabled) off -= type.key else off += type.key
+        settings.copyTypesOff = off
+        refreshCopySettings()
+    }
+
+    fun setCopyAuto(enabled: Boolean) {
+        settings.copyAuto = enabled
         refreshCopySettings()
     }
 

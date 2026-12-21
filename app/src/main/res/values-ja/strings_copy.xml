@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">タップしてコピー</string>
-    <string name="copy_subtitle">メッセージ内のコードと独自パターンに下線を引き、タップでコピーできるようにします</string>
+    <string name="copy_subtitle">メッセージ内のコード、電話番号、IBAN、追跡番号、便名に下線を引き、タップでコピーできるようにします</string>
     <string name="copy_intro">チャット内の強調表示された項目をタップするとコピーされます。項目を長押しするとパターンが表示されます。</string>
     <string name="copy_section_types">コピーできるもの</string>
     <string name="copy_otp_title">ワンタイムコード</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">テキストにキーワードがある場合の「A1B2C3」</string>
     <string name="otp_rule_lone_number">単独の数字</string>
     <string name="otp_rule_lone_number_desc">テキスト内の唯一の数字である4～8桁。年、金額、電話番号は対象外です。</string>
+    <string name="copy_auto_title">自動でコピー</string>
+    <string name="copy_auto_desc">SMSが届くと、そのコードや番号が機密としてクリップボードに直接コピーされます。1件につき1つ: まずコード、次にIBAN、追跡番号、便名、電話番号の順です。</string>
+    <string name="copy_phone_title">電話番号</string>
+    <string name="copy_phone_desc">番号をタップしてコピー、発信、メッセージ送信ができます。コードとはみなされません。</string>
+    <string name="copy_iban_title">IBAN</string>
+    <string name="copy_iban_desc">口座番号をスペースなしでコピーします。有効なIBANだけに下線が引かれます。</string>
+    <string name="copy_tracking_title">追跡番号</string>
+    <string name="copy_tracking_desc">スイスポスト、DHL、UPSなどの荷物番号をコピーします。</string>
+    <string name="copy_flight_title">便名</string>
+    <string name="copy_flight_desc">SMSにフライト、搭乗、ゲートの記載があるとき、LX 1612のような便名をコピーします。</string>
+    <string name="copy_phone_sheet_note">正規表現ではありません: 番号はAndroidの連絡先が使うライブラリlibphonenumberで検出します。お住まいの地域の番号、国番号付きの番号、8桁以上のヨーロッパの番号が対象です。</string>
+    <string name="copy_iban_sheet_note">国ごとの桁数とチェックディジットが正しい場合のみ下線が引かれます。</string>
+    <string name="copy_tracking_sheet_note">国際郵便番号はチェックディジットでも確認します。10桁のDHL Express番号はSMSにDHLとある場合のみ対象です。</string>
+    <string name="copy_flight_sheet_note">SMSにフライト、搭乗、ゲート、または他の言語の同じ語がある場合のみ。</string>
+    <string name="copy_phone_copy">コピー</string>
+    <string name="copy_phone_call">発信</string>
+    <string name="copy_phone_message">メッセージを送信</string>
 </resources>

@@ -3044,6 +3044,17 @@ private fun rememberLinkedText(
         )
         Toast.makeText(otpContext, otpContext.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
     }
+    var phoneActions by remember { mutableStateOf<com.redpantyhose.messages_minus.data.Copyable?>(null) }
+    val copyableClick: (com.redpantyhose.messages_minus.data.Copyable) -> Unit = { found ->
+        if (found.type == com.redpantyhose.messages_minus.data.CopyType.PHONE) phoneActions = found
+        else {
+            com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(
+                otpContext, otpContext.getString(R.string.chat_copied), found.value
+            )
+            Toast.makeText(otpContext, otpContext.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
+        }
+    }
+    phoneActions?.let { found -> PhoneNumberActionsDialog(found.value, onDismiss = { phoneActions = null }) }
     val linkColor = if (highlight) textColor.copy(alpha = 0.8f) else MaterialTheme.colorScheme.primary
     val copyConfig by com.redpantyhose.messages_minus.data.CopySettings.state.collectAsState()
     val searchBackground = MaterialTheme.colorScheme.tertiaryContainer.copy(
@@ -3069,7 +3080,7 @@ private fun rememberLinkedText(
                             (spanned.getSpanStart(it)..spanned.getSpanEnd(it) - 1) to it.url
                         }
                 } else emptyMap()
-                styledBody(body, linkColor, urls, onLinkClick, effectiveOtpClick, copyConfig)
+                styledBody(body, linkColor, urls, onLinkClick, effectiveOtpClick, copyConfig, copyableClick)
             }
         }.value
     }
@@ -3093,7 +3104,8 @@ private fun styledBody(
     urls: Map<IntRange, String>,
     onLinkClick: ((String) -> Unit)?,
     onOtpClick: ((String) -> Unit)? = null,
-    copyConfig: com.redpantyhose.messages_minus.data.CopyConfig = com.redpantyhose.messages_minus.data.CopyConfig()
+    copyConfig: com.redpantyhose.messages_minus.data.CopyConfig = com.redpantyhose.messages_minus.data.CopyConfig(),
+    onCopyableClick: ((com.redpantyhose.messages_minus.data.Copyable) -> Unit)? = null
 ): AnnotatedString {
     val iso = BidiText.isolateNumberRuns(body, urls.keys.toList())
     android.util.Log.d(
@@ -3115,9 +3127,27 @@ private fun styledBody(
         out.addStyle(SpanStyle(color = linkColor), range.first, range.last + 1)
         out.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), range.first, range.last + 1)
     }
-    OtpDetector.findRanges(body, com.redpantyhose.messages_minus.data.PhoneNumberUtils.region(), copyConfig)
+    val region = com.redpantyhose.messages_minus.data.PhoneNumberUtils.region()
+    val codeRanges = OtpDetector.findRanges(body, region, copyConfig)
         .filter { r -> urls.keys.none { s -> r.first >= s.first && r.last <= s.last } }
-        .forEach { r ->
+    // Phone numbers, IBANs, tracking and flight numbers (#29): tap to copy.
+    com.redpantyhose.messages_minus.data.CopyableDetector.find(body, region, copyConfig.types)
+        .filter { c ->
+            urls.keys.none { s -> c.range.first <= s.last && s.first <= c.range.last } &&
+                codeRanges.none { r -> c.range.first <= r.last && r.first <= c.range.last }
+        }
+        .forEach { c ->
+            val range = iso.remap(c.range)
+            out.addStyle(SpanStyle(color = linkColor), range.first, range.last + 1)
+            out.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), range.first, range.last + 1)
+            onCopyableClick?.let { onClick ->
+                out.addLink(
+                    LinkAnnotation.Clickable(tag = "copy-${c.type.key}", linkInteractionListener = { onClick(c) }),
+                    range.first, range.last + 1
+                )
+            }
+        }
+    codeRanges.forEach { r ->
             val range = iso.remap(r)
             out.addStyle(SpanStyle(color = linkColor), range.first, range.last + 1)
             out.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), range.first, range.last + 1)

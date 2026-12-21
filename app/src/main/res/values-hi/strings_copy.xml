@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">कॉपी करने के लिए टैप करें</string>
-    <string name="copy_subtitle">संदेशों में कोड और आपके अपने पैटर्न को रेखांकित करें, ताकि एक टैप में कॉपी हों</string>
+    <string name="copy_subtitle">संदेशों में कोड, फ़ोन नंबर, IBAN, ट्रैकिंग और फ़्लाइट नंबर रेखांकित करें, ताकि एक टैप में कॉपी हों</string>
     <string name="copy_intro">चैट में हाइलाइट किए गए आइटम पर टैप करके उसे कॉपी करें। किसी प्रविष्टि के पैटर्न देखने के लिए उसे दबाकर रखें।</string>
     <string name="copy_section_types">क्या कॉपी हो सकता है</string>
     <string name="copy_otp_title">वन-टाइम कोड</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">टेक्स्ट में कीवर्ड होने पर “A1B2C3”</string>
     <string name="otp_rule_lone_number">अकेली संख्या</string>
     <string name="otp_rule_lone_number_desc">4 से 8 अंक, जब यह टेक्स्ट की इकलौती संख्या हो। कभी साल, राशि या फ़ोन नंबर नहीं।</string>
+    <string name="copy_auto_title">अपने-आप कॉपी करें</string>
+    <string name="copy_auto_desc">SMS आने पर उसका कोड या नंबर सीधे क्लिपबोर्ड पर जाता है, संवेदनशील के रूप में चिह्नित। हर SMS से एक चीज़: पहले कोड, फिर IBAN, ट्रैकिंग नंबर, फ़्लाइट नंबर, फ़ोन नंबर।</string>
+    <string name="copy_phone_title">फ़ोन नंबर</string>
+    <string name="copy_phone_desc">किसी नंबर पर टैप करके उसे कॉपी करें, कॉल करें या संदेश भेजें। कभी कोड नहीं माना जाता।</string>
+    <string name="copy_iban_title">IBAN</string>
+    <string name="copy_iban_desc">बैंक खाता नंबर बिना स्पेस के कॉपी करता है। केवल मान्य IBAN रेखांकित होते हैं।</string>
+    <string name="copy_tracking_title">ट्रैकिंग नंबर</string>
+    <string name="copy_tracking_desc">Swiss Post, DHL, UPS और अन्य कूरियर के पार्सल नंबर कॉपी करता है।</string>
+    <string name="copy_flight_title">फ़्लाइट नंबर</string>
+    <string name="copy_flight_desc">जब SMS में फ़्लाइट, बोर्डिंग या गेट का ज़िक्र हो, तो LX 1612 जैसे फ़्लाइट नंबर कॉपी करता है।</string>
+    <string name="copy_phone_sheet_note">यह regex नहीं है: नंबर libphonenumber ढूँढता है, जिसका उपयोग Android संपर्क करते हैं। आपके क्षेत्र के नंबर, देश कोड वाले नंबर और 8 या अधिक अंकों वाले यूरोपीय नंबर गिने जाते हैं।</string>
+    <string name="copy_iban_sheet_note">केवल तभी रेखांकित होता है जब देश के लिए लंबाई और जाँच अंक सही हों।</string>
+    <string name="copy_tracking_sheet_note">अंतरराष्ट्रीय डाक नंबर उनके जाँच अंक से भी जाँचे जाते हैं। 10 अंकों वाले DHL Express नंबर तभी गिने जाते हैं जब SMS में DHL लिखा हो।</string>
+    <string name="copy_flight_sheet_note">केवल तब जब SMS में फ़्लाइट, बोर्डिंग, गेट या किसी अन्य भाषा में यही लिखा हो।</string>
+    <string name="copy_phone_copy">कॉपी करें</string>
+    <string name="copy_phone_call">कॉल करें</string>
+    <string name="copy_phone_message">संदेश भेजें</string>
 </resources>

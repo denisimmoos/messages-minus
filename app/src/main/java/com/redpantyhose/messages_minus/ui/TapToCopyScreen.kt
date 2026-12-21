@@ -50,6 +50,8 @@ import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.CopyConfig
 import com.redpantyhose.messages_minus.data.CopyPatterns
+import com.redpantyhose.messages_minus.data.CopyType
+import com.redpantyhose.messages_minus.data.CopyableDetector
 import com.redpantyhose.messages_minus.data.OtpRule
 import com.redpantyhose.messages_minus.data.OwnPattern
 import com.redpantyhose.messages_minus.data.SensitiveClipboard
@@ -85,6 +87,30 @@ internal object OtpRuleLabels {
     }
 }
 
+/** The other copyable types (#29): title, description and the sheet's note. */
+internal object CopyTypeLabels {
+    fun title(type: CopyType): Int = when (type) {
+        CopyType.PHONE -> R.string.copy_phone_title
+        CopyType.IBAN -> R.string.copy_iban_title
+        CopyType.TRACKING -> R.string.copy_tracking_title
+        CopyType.FLIGHT -> R.string.copy_flight_title
+    }
+
+    fun description(type: CopyType): Int = when (type) {
+        CopyType.PHONE -> R.string.copy_phone_desc
+        CopyType.IBAN -> R.string.copy_iban_desc
+        CopyType.TRACKING -> R.string.copy_tracking_desc
+        CopyType.FLIGHT -> R.string.copy_flight_desc
+    }
+
+    fun note(type: CopyType): Int = when (type) {
+        CopyType.PHONE -> R.string.copy_phone_sheet_note
+        CopyType.IBAN -> R.string.copy_iban_sheet_note
+        CopyType.TRACKING -> R.string.copy_tracking_sheet_note
+        CopyType.FLIGHT -> R.string.copy_flight_sheet_note
+    }
+}
+
 /** A list of named regexes shown in the long-press sheet. */
 internal data class PatternSheetContent(val title: String, val note: String, val patterns: List<Pair<String, String>>)
 
@@ -108,6 +134,13 @@ fun TapToCopyRoute(vm: AppViewModel, onBack: () -> Unit) {
             com.redpantyhose.messages_minus.ui.OtpDetector.patternsOf(rule).map { name to it }
         }
     )
+    val typeSheets = CopyType.entries.associateWith { type ->
+        PatternSheetContent(
+            title = stringResource(CopyTypeLabels.title(type)),
+            note = stringResource(R.string.copy_sheet_builtin) + " " + stringResource(CopyTypeLabels.note(type)),
+            patterns = CopyableDetector.patternsOf(type)
+        )
+    }
     val ownSheetNote = stringResource(R.string.copy_own_desc)
     val ownTitle = stringResource(R.string.copy_section_own)
 
@@ -126,6 +159,9 @@ fun TapToCopyRoute(vm: AppViewModel, onBack: () -> Unit) {
             onBack = onBack,
             onOpenOtp = { showOtp = true },
             onOtpLongPress = { sheet = otpSheet },
+            onAutoCopy = vm::setCopyAuto,
+            onTypeToggle = vm::setCopyTypeEnabled,
+            onTypeLongPress = { sheet = typeSheets.getValue(it) },
             onOwnLongPress = {
                 sheet = PatternSheetContent(ownTitle, ownSheetNote, config.own.map { it.name to it.regex })
             },
@@ -181,6 +217,9 @@ internal fun TapToCopyScreen(
     onBack: () -> Unit,
     onOpenOtp: () -> Unit,
     onOtpLongPress: () -> Unit,
+    onAutoCopy: (Boolean) -> Unit,
+    onTypeToggle: (CopyType, Boolean) -> Unit,
+    onTypeLongPress: (CopyType) -> Unit,
     onOwnLongPress: () -> Unit,
     onAdd: () -> Unit,
     onEdit: (OwnPattern) -> Unit,
@@ -189,14 +228,33 @@ internal fun TapToCopyScreen(
 ) {
     SettingsScaffold(title = stringResource(R.string.copy_title), onBack = onBack) {
         SettingsFooter(stringResource(R.string.copy_intro))
+        Spacer(Modifier.height(SettingsLayout.ROW_GAP))
+        SettingsRow(
+            title = stringResource(R.string.copy_auto_title),
+            subtitle = stringResource(R.string.copy_auto_desc),
+            checked = config.autoCopy,
+            onChecked = onAutoCopy
+        )
         SettingsSectionHeader(stringResource(R.string.copy_section_types))
         SettingsRow(
             title = stringResource(R.string.copy_otp_title),
             subtitle = stringResource(R.string.copy_otp_desc),
+            position = RowPosition.FIRST,
             onClick = onOpenOtp,
             onLongClick = onOtpLongPress,
             trailing = { ChangeAffordance() }
         )
+        val types = CopyType.entries
+        types.forEachIndexed { i, type ->
+            SettingsRow(
+                title = stringResource(CopyTypeLabels.title(type)),
+                subtitle = stringResource(CopyTypeLabels.description(type)),
+                position = if (i == types.lastIndex) RowPosition.LAST else RowPosition.MIDDLE,
+                checked = type in config.types,
+                onChecked = { onTypeToggle(type, it) },
+                onLongClick = { onTypeLongPress(type) }
+            )
+        }
         OwnPatternsSection(config.own, onOwnLongPress, onAdd, onEdit, onToggle, onDelete)
     }
 }
@@ -413,4 +471,37 @@ internal fun PatternSheetBody(content: PatternSheetContent, onCopy: () -> Unit, 
             Button(onClick = onDismiss) { Text(stringResource(R.string.common_close)) }
         }
     }
+}
+
+/** Tapping a phone number in a chat (#29): copy it, call it or text it. */
+@Composable
+internal fun PhoneNumberActionsDialog(number: String, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(number) },
+        text = {
+            Column {
+                TextButton(onClick = {
+                    SensitiveClipboard.copySensitive(context, context.getString(R.string.chat_copied), number)
+                    Toast.makeText(context, context.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
+                    onDismiss()
+                }) { Text(stringResource(R.string.copy_phone_copy)) }
+                TextButton(onClick = {
+                    runCatching {
+                        context.startActivity(android.content.Intent(android.content.Intent.ACTION_DIAL, android.net.Uri.parse("tel:$number")))
+                    }
+                    onDismiss()
+                }) { Text(stringResource(R.string.copy_phone_call)) }
+                TextButton(onClick = {
+                    runCatching {
+                        context.startActivity(android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("smsto:$number")))
+                    }
+                    onDismiss()
+                }) { Text(stringResource(R.string.copy_phone_message)) }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } }
+    )
 }

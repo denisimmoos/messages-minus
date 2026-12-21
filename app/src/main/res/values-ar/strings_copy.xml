@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">انقر للنسخ</string>
-    <string name="copy_subtitle">وضع خط تحت الرموز وأنماطك الخاصة في الرسائل لنسخها بنقرة واحدة</string>
+    <string name="copy_subtitle">وضع خط تحت الرموز وأرقام الهواتف وأرقام IBAN والتتبع والرحلات في الرسائل لنسخها بنقرة واحدة</string>
     <string name="copy_intro">انقر على عنصر مميز في المحادثة لنسخه. اضغط مطولًا على أي بند لرؤية أنماطه.</string>
     <string name="copy_section_types">ما يمكن نسخه</string>
     <string name="copy_otp_title">رموز الاستخدام لمرة واحدة</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">«A1B2C3» عند وجود كلمة مفتاحية في النص</string>
     <string name="otp_rule_lone_number">رقم منفرد</string>
     <string name="otp_rule_lone_number_desc">من 4 إلى 8 أرقام إذا كان الرقم الوحيد في النص. ليس سنة ولا مبلغًا ولا رقم هاتف أبدًا.</string>
+    <string name="copy_auto_title">النسخ التلقائي</string>
+    <string name="copy_auto_desc">عند وصول رسالة، يُنسخ رمزها أو رقمها مباشرة إلى الحافظة مع تمييزه كحساس. عنصر واحد لكل رسالة: الرمز أولًا، ثم IBAN، ثم رقم التتبع، ثم رقم الرحلة، ثم رقم الهاتف.</string>
+    <string name="copy_phone_title">أرقام الهواتف</string>
+    <string name="copy_phone_desc">انقر على رقم لنسخه أو الاتصال به أو مراسلته. لا يُعتبر رمزًا أبدًا.</string>
+    <string name="copy_iban_title">أرقام IBAN</string>
+    <string name="copy_iban_desc">ينسخ رقم الحساب المصرفي دون مسافات. لا يُوضع خط إلا تحت أرقام IBAN الصالحة.</string>
+    <string name="copy_tracking_title">أرقام التتبع</string>
+    <string name="copy_tracking_desc">ينسخ أرقام الطرود من البريد السويسري وDHL وUPS وشركات أخرى.</string>
+    <string name="copy_flight_title">أرقام الرحلات</string>
+    <string name="copy_flight_desc">ينسخ أرقام الرحلات مثل LX 1612 عندما تذكر الرسالة رحلة أو صعودًا أو بوابة.</string>
+    <string name="copy_phone_sheet_note">ليس تعبير regex: تُكتشف الأرقام بمكتبة libphonenumber التي تستخدمها جهات اتصال Android. تُحتسب أرقام منطقتك والأرقام برمز الدولة والأرقام الأوروبية المكونة من 8 أرقام أو أكثر.</string>
+    <string name="copy_iban_sheet_note">لا يُوضع خط تحته إلا إذا كان الطول مناسبًا للدولة وأرقام التحقق صحيحة.</string>
+    <string name="copy_tracking_sheet_note">تُفحص أرقام البريد الدولي أيضًا برقم التحقق. أرقام DHL Express المكونة من 10 أرقام لا تُحتسب إلا إذا ذكرت الرسالة DHL.</string>
+    <string name="copy_flight_sheet_note">فقط عندما تذكر الرسالة رحلة أو صعودًا أو بوابة أو ما يماثلها بلغة أخرى.</string>
+    <string name="copy_phone_copy">نسخ</string>
+    <string name="copy_phone_call">اتصال</string>
+    <string name="copy_phone_message">إرسال رسالة</string>
 </resources>

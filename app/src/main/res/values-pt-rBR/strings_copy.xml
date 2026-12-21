@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">Tocar para copiar</string>
-    <string name="copy_subtitle">Sublinhar códigos e seus próprios padrões nas mensagens, para copiá-los com um toque</string>
+    <string name="copy_subtitle">Sublinhar códigos, telefones, IBANs, rastreios e números de voo nas mensagens, para copiá-los com um toque</string>
     <string name="copy_intro">Toque em um item destacado em uma conversa para copiá-lo. Toque e segure uma entrada para ver seus padrões.</string>
     <string name="copy_section_types">O que pode ser copiado</string>
     <string name="copy_otp_title">Códigos de uso único</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">“A1B2C3” quando há uma palavra-chave no texto</string>
     <string name="otp_rule_lone_number">Um número sozinho</string>
     <string name="otp_rule_lone_number_desc">4 a 8 dígitos quando é o único número do texto. Nunca um ano, um valor ou um número de telefone.</string>
+    <string name="copy_auto_title">Copiar automaticamente</string>
+    <string name="copy_auto_desc">Quando chega um SMS, o código ou número vai direto para a área de transferência, marcado como sensível. Um item por SMS: primeiro o código, depois IBAN, rastreio, número do voo e telefone.</string>
+    <string name="copy_phone_title">Números de telefone</string>
+    <string name="copy_phone_desc">Toque em um número para copiá-lo, ligar ou enviar uma mensagem. Nunca é tomado como código.</string>
+    <string name="copy_iban_title">IBANs</string>
+    <string name="copy_iban_desc">Copia um número de conta sem espaços. Só IBANs válidos são sublinhados.</string>
+    <string name="copy_tracking_title">Códigos de rastreio</string>
+    <string name="copy_tracking_desc">Copia números de encomendas dos Correios suíços, DHL, UPS e outras transportadoras.</string>
+    <string name="copy_flight_title">Números de voo</string>
+    <string name="copy_flight_desc">Copia números de voo como LX 1612 quando o SMS menciona um voo, embarque ou portão.</string>
+    <string name="copy_phone_sheet_note">Não é uma regex: os números são encontrados pela libphonenumber, a biblioteca dos contatos do Android. Contam os números da sua região, os com código do país e os europeus com 8 ou mais dígitos.</string>
+    <string name="copy_iban_sheet_note">Só é sublinhado se o comprimento para o país e os dígitos de verificação estiverem certos.</string>
+    <string name="copy_tracking_sheet_note">Números postais internacionais também são verificados pelo dígito de controle. Números DHL Express de 10 dígitos só contam se o SMS disser DHL.</string>
+    <string name="copy_flight_sheet_note">Só quando o SMS fala em voo, embarque, portão ou o mesmo em outro idioma.</string>
+    <string name="copy_phone_copy">Copiar</string>
+    <string name="copy_phone_call">Ligar</string>
+    <string name="copy_phone_message">Enviar mensagem</string>
 </resources>

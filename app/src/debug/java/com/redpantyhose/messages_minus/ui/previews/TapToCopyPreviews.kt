@@ -25,7 +25,7 @@ private val sampleOwn = listOf(
 private fun TapToCopyScreenPreview() {
     MessagesTheme(mode = "system") {
         TapToCopyScreen(
-            config = CopyConfig(own = sampleOwn), onBack = {}, onOpenOtp = {}, onOtpLongPress = {},
+            config = CopyConfig(own = sampleOwn), onBack = {}, onOpenOtp = {}, onOtpLongPress = {}, onAutoCopy = {}, onTypeToggle = { _, _ -> }, onTypeLongPress = {},
             onOwnLongPress = {}, onAdd = {}, onEdit = {}, onToggle = { _, _ -> }, onDelete = {}
         )
     }
@@ -76,4 +76,10 @@ private fun PatternSheetPreview() {
     MessagesTheme(mode = "system") {
         PatternSheet(PatternSheetContent("IBANs", "Built-in, read-only.", emptyList()), onCopy = {}, onDismiss = {})
     }
+}
+
+@PreviewLightDark
+@Composable
+private fun PhoneNumberActionsDialogPreview() {
+    MessagesTheme(mode = "system") { com.redpantyhose.messages_minus.ui.PhoneNumberActionsDialog("0791234567", onDismiss = {}) }
 }

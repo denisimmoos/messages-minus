@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">Toucher pour copier</string>
-    <string name="copy_subtitle">Souligner les codes et vos propres motifs dans les messages, pour les copier d\'un toucher</string>
+    <string name="copy_subtitle">Souligner codes, numéros de téléphone, IBAN, numéros de suivi et de vol dans les messages, pour les copier d\'un toucher</string>
     <string name="copy_intro">Touchez un élément surligné dans une conversation pour le copier. Appuyez longuement sur une entrée pour voir ses motifs.</string>
     <string name="copy_section_types">Ce qui peut être copié</string>
     <string name="copy_otp_title">Codes à usage unique</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">« A1B2C3 » si un mot-clé est dans le texte</string>
     <string name="otp_rule_lone_number">Un nombre seul</string>
     <string name="otp_rule_lone_number_desc">4 à 8 chiffres s\'il est le seul nombre du texte. Jamais une année, un montant ou un numéro de téléphone.</string>
+    <string name="copy_auto_title">Copier automatiquement</string>
+    <string name="copy_auto_desc">À l\'arrivée d\'un SMS, son code ou numéro va directement dans le presse-papiers, marqué comme sensible. Un élément par SMS : d\'abord le code, puis IBAN, numéro de suivi, numéro de vol, numéro de téléphone.</string>
+    <string name="copy_phone_title">Numéros de téléphone</string>
+    <string name="copy_phone_desc">Touchez un numéro pour le copier, l\'appeler ou lui écrire. Jamais pris pour un code.</string>
+    <string name="copy_iban_title">IBAN</string>
+    <string name="copy_iban_desc">Copie un numéro de compte sans espaces. Seuls les IBAN valides sont soulignés.</string>
+    <string name="copy_tracking_title">Numéros de suivi</string>
+    <string name="copy_tracking_desc">Copie les numéros de colis de La Poste suisse, DHL, UPS et d\'autres transporteurs.</string>
+    <string name="copy_flight_title">Numéros de vol</string>
+    <string name="copy_flight_desc">Copie les numéros de vol comme LX 1612 quand le SMS parle d\'un vol, d\'embarquement ou de porte.</string>
+    <string name="copy_phone_sheet_note">Pas une regex : les numéros sont trouvés par libphonenumber, la bibliothèque des contacts Android. Comptent les numéros de votre région, ceux avec indicatif pays et les numéros européens de 8 chiffres ou plus.</string>
+    <string name="copy_iban_sheet_note">Souligné seulement si la longueur pour le pays et les chiffres de contrôle sont corrects.</string>
+    <string name="copy_tracking_sheet_note">Les numéros postaux internationaux sont aussi vérifiés par leur chiffre de contrôle. Les numéros DHL Express à 10 chiffres ne comptent que si le SMS dit DHL.</string>
+    <string name="copy_flight_sheet_note">Seulement si le SMS parle de vol, d\'embarquement, de porte ou l\'équivalent dans une autre langue.</string>
+    <string name="copy_phone_copy">Copier</string>
+    <string name="copy_phone_call">Appeler</string>
+    <string name="copy_phone_message">Envoyer un message</string>
 </resources>

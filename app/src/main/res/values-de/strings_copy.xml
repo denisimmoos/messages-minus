@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">Tippen zum Kopieren</string>
-    <string name="copy_subtitle">Codes und eigene Muster in Nachrichten unterstreichen, damit ein Tippen sie kopiert</string>
+    <string name="copy_subtitle">Codes, Telefonnummern, IBANs, Sendungs- und Flugnummern in Nachrichten unterstreichen, damit ein Tippen sie kopiert</string>
     <string name="copy_intro">Tippe in einem Chat auf ein markiertes Element, um es zu kopieren. Halte einen Eintrag gedrückt, um seine Muster zu sehen.</string>
     <string name="copy_section_types">Was kopiert werden kann</string>
     <string name="copy_otp_title">Einmalcodes</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">„A1B2C3“, wenn ein Schlüsselwort im Text steht</string>
     <string name="otp_rule_lone_number">Eine einzelne Zahl</string>
     <string name="otp_rule_lone_number_desc">4 bis 8 Ziffern, wenn es die einzige Zahl im Text ist. Nie eine Jahreszahl, ein Betrag oder eine Telefonnummer.</string>
+    <string name="copy_auto_title">Automatisch kopieren</string>
+    <string name="copy_auto_desc">Kommt eine SMS an, landet ihr Code oder ihre Nummer direkt in der Zwischenablage, als vertraulich markiert. Ein Eintrag pro SMS: zuerst der Code, dann IBAN, Sendungsnummer, Flugnummer, Telefonnummer.</string>
+    <string name="copy_phone_title">Telefonnummern</string>
+    <string name="copy_phone_desc">Tippe auf eine Nummer, um sie zu kopieren, anzurufen oder ihr zu schreiben. Nie als Code gewertet.</string>
+    <string name="copy_iban_title">IBANs</string>
+    <string name="copy_iban_desc">Kopiert eine Kontonummer ohne Leerzeichen. Nur gültige IBANs werden unterstrichen.</string>
+    <string name="copy_tracking_title">Sendungsnummern</string>
+    <string name="copy_tracking_desc">Kopiert Paketnummern von der Post, DHL, UPS und anderen.</string>
+    <string name="copy_flight_title">Flugnummern</string>
+    <string name="copy_flight_desc">Kopiert Flugnummern wie LX 1612, wenn die SMS einen Flug, Boarding oder ein Gate erwähnt.</string>
+    <string name="copy_phone_sheet_note">Keine Regex: Telefonnummern findet libphonenumber, die Bibliothek der Android-Kontakte. Es zählen Nummern deiner Region, Nummern mit Ländervorwahl und europäische Nummern mit 8 oder mehr Ziffern.</string>
+    <string name="copy_iban_sheet_note">Nur unterstrichen, wenn die Länge für das Land und die Prüfziffern stimmen.</string>
+    <string name="copy_tracking_sheet_note">Internationale Postnummern werden zusätzlich über ihre Prüfziffer geprüft. 10-stellige DHL-Express-Nummern zählen nur, wenn DHL in der SMS steht.</string>
+    <string name="copy_flight_sheet_note">Nur wenn die SMS Flug, Boarding, Gate oder dasselbe in einer anderen Sprache erwähnt.</string>
+    <string name="copy_phone_copy">Kopieren</string>
+    <string name="copy_phone_call">Anrufen</string>
+    <string name="copy_phone_message">Nachricht senden</string>
 </resources>

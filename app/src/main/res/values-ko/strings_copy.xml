@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">탭하여 복사</string>
-    <string name="copy_subtitle">메시지의 코드와 내 패턴에 밑줄을 그어 한 번 탭으로 복사합니다</string>
+    <string name="copy_subtitle">메시지의 코드, 전화번호, IBAN, 운송장 번호, 항공편 번호에 밑줄을 그어 한 번 탭으로 복사합니다</string>
     <string name="copy_intro">채팅에서 강조 표시된 항목을 탭하면 복사됩니다. 항목을 길게 누르면 패턴이 표시됩니다.</string>
     <string name="copy_section_types">복사할 수 있는 항목</string>
     <string name="copy_otp_title">일회용 코드</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">텍스트에 키워드가 있을 때 “A1B2C3”</string>
     <string name="otp_rule_lone_number">단독 숫자</string>
     <string name="otp_rule_lone_number_desc">텍스트의 유일한 숫자인 4~8자리. 연도, 금액, 전화번호는 제외됩니다.</string>
+    <string name="copy_auto_title">자동 복사</string>
+    <string name="copy_auto_desc">문자가 오면 코드나 번호가 민감 정보로 표시되어 바로 클립보드에 복사됩니다. 문자당 하나: 먼저 코드, 그다음 IBAN, 운송장 번호, 항공편 번호, 전화번호 순입니다.</string>
+    <string name="copy_phone_title">전화번호</string>
+    <string name="copy_phone_desc">번호를 탭하여 복사, 전화 걸기 또는 메시지 보내기를 할 수 있습니다. 코드로 간주되지 않습니다.</string>
+    <string name="copy_iban_title">IBAN</string>
+    <string name="copy_iban_desc">계좌 번호를 공백 없이 복사합니다. 유효한 IBAN에만 밑줄이 그어집니다.</string>
+    <string name="copy_tracking_title">운송장 번호</string>
+    <string name="copy_tracking_desc">스위스 우체국, DHL, UPS 등 택배 번호를 복사합니다.</string>
+    <string name="copy_flight_title">항공편 번호</string>
+    <string name="copy_flight_desc">문자에 항공편, 탑승, 게이트가 언급되면 LX 1612 같은 항공편 번호를 복사합니다.</string>
+    <string name="copy_phone_sheet_note">정규식이 아닙니다: 번호는 Android 연락처가 쓰는 라이브러리 libphonenumber가 찾습니다. 내 지역 번호, 국가 번호가 있는 번호, 8자리 이상의 유럽 번호가 해당됩니다.</string>
+    <string name="copy_iban_sheet_note">국가별 길이와 검증 숫자가 맞을 때만 밑줄이 그어집니다.</string>
+    <string name="copy_tracking_sheet_note">국제 우편 번호는 검증 숫자로도 확인합니다. 10자리 DHL Express 번호는 문자에 DHL이 있을 때만 해당됩니다.</string>
+    <string name="copy_flight_sheet_note">문자에 항공편, 탑승, 게이트 또는 다른 언어의 같은 말이 있을 때만.</string>
+    <string name="copy_phone_copy">복사</string>
+    <string name="copy_phone_call">전화 걸기</string>
+    <string name="copy_phone_message">메시지 보내기</string>
 </resources>

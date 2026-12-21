@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">輕觸複製</string>
-    <string name="copy_subtitle">在訊息中為驗證碼和你的自訂規則加底線，輕觸一下即可複製</string>
+    <string name="copy_subtitle">在訊息中為驗證碼、電話號碼、IBAN、追蹤編號和航班號碼加底線，輕觸一下即可複製</string>
     <string name="copy_intro">在聊天中輕觸醒目標示的內容即可複製。長按某個項目可查看其規則。</string>
     <string name="copy_section_types">可複製的內容</string>
     <string name="copy_otp_title">一次性驗證碼</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">文字中有關鍵字時的「A1B2C3」</string>
     <string name="otp_rule_lone_number">單獨的數字</string>
     <string name="otp_rule_lone_number_desc">文字中唯一的 4 到 8 位數字。年份、金額和電話號碼除外。</string>
+    <string name="copy_auto_title">自動複製</string>
+    <string name="copy_auto_desc">收到簡訊時，其中的驗證碼或號碼會直接複製到剪貼簿，並標示為敏感內容。每則簡訊一項：先是驗證碼，然後是 IBAN、追蹤編號、航班號碼、電話號碼。</string>
+    <string name="copy_phone_title">電話號碼</string>
+    <string name="copy_phone_desc">輕觸號碼可複製、撥打或傳送訊息。不會被視為驗證碼。</string>
+    <string name="copy_iban_title">IBAN</string>
+    <string name="copy_iban_desc">複製不含空格的銀行帳號。只為有效的 IBAN 加底線。</string>
+    <string name="copy_tracking_title">追蹤編號</string>
+    <string name="copy_tracking_desc">複製瑞士郵政、DHL、UPS 等貨運公司的包裹編號。</string>
+    <string name="copy_flight_title">航班號碼</string>
+    <string name="copy_flight_desc">簡訊提到航班、登機或登機門時，複製 LX 1612 這類航班號碼。</string>
+    <string name="copy_phone_sheet_note">不是規則運算式：號碼由 Android 聯絡人使用的 libphonenumber 程式庫辨識。包括你所在地區的號碼、含國碼的號碼，以及 8 位數以上的歐洲號碼。</string>
+    <string name="copy_iban_sheet_note">只有當該國的長度和檢查碼都正確時才加底線。</string>
+    <string name="copy_tracking_sheet_note">國際郵件編號也會以檢查碼核對。10 位數的 DHL Express 編號只有在簡訊提到 DHL 時才算。</string>
+    <string name="copy_flight_sheet_note">僅當簡訊提到航班、登機、登機門或其他語言中的相同字詞時。</string>
+    <string name="copy_phone_copy">複製</string>
+    <string name="copy_phone_call">撥打</string>
+    <string name="copy_phone_message">傳送訊息</string>
 </resources>

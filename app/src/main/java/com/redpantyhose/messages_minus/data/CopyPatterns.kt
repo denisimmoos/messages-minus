@@ -35,6 +35,10 @@ data class OwnPattern(
 data class CopyConfig(
     val otpOff: Set<OtpRule> = emptySet(),
     val own: List<OwnPattern> = emptyList(),
+    /** The other types a tap copies (#29); all on by default. */
+    val types: Set<CopyType> = CopyType.entries.toSet(),
+    /** Copy automatically: a new text's best value goes to the clipboard (#29). Off by default. */
+    val autoCopy: Boolean = false,
 ) {
     /** The enabled own patterns, compiled; a pattern that no longer compiles is left out. */
     val ownRegexes: List<Regex> by lazy {

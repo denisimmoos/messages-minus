@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">لمس برای کپی</string>
-    <string name="copy_subtitle">زیر کدها و الگوهای خودتان در پیام‌ها خط بکشد تا با یک لمس کپی شوند</string>
+    <string name="copy_subtitle">زیر کدها، شماره تلفن‌ها، شماره حساب‌ها، کدهای رهگیری و شماره پروازها خط بکشد تا با یک لمس کپی شوند</string>
     <string name="copy_intro">روی مورد برجسته در گفتگو بزنید تا کپی شود. یک مورد را نگه دارید تا الگوهایش را ببینید.</string>
     <string name="copy_section_types">چه چیزهایی کپی می‌شود</string>
     <string name="copy_otp_title">کدهای یک‌بارمصرف</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">کدی که با حرف و رقم شروع می‌شود، وقتی کلیدواژه در متن باشد</string>
     <string name="otp_rule_lone_number">یک عدد تنها</string>
     <string name="otp_rule_lone_number_desc">۴ تا ۸ رقم وقتی تنها عدد متن باشد. هرگز سال، مبلغ یا شمارهٔ تلفن نیست.</string>
+    <string name="copy_auto_title">کپی خودکار</string>
+    <string name="copy_auto_desc">وقتی پیامکی می‌رسد، کد یا شماره‌اش مستقیم به کلیپ‌بورد می‌رود و حساس علامت می‌خورد. یک مورد در هر پیامک: اول کد، سپس شماره حساب بین‌المللی، کد رهگیری، شماره پرواز و شماره تلفن.</string>
+    <string name="copy_phone_title">شماره تلفن‌ها</string>
+    <string name="copy_phone_desc">روی شماره بزنید تا کپی شود، تماس بگیرید یا پیام بفرستید. هرگز کد حساب نمی‌شود.</string>
+    <string name="copy_iban_title">شماره حساب بین‌المللی</string>
+    <string name="copy_iban_desc">شماره حساب را بدون فاصله کپی می‌کند. فقط شماره‌های معتبر خط‌دار می‌شوند.</string>
+    <string name="copy_tracking_title">کدهای رهگیری</string>
+    <string name="copy_tracking_desc">شماره بسته‌های پست سوئیس و شرکت‌های حمل دیگر را کپی می‌کند.</string>
+    <string name="copy_flight_title">شماره پرواز</string>
+    <string name="copy_flight_desc">شماره پرواز را وقتی پیامک از پرواز، سوار شدن یا گیت حرف می‌زند کپی می‌کند.</string>
+    <string name="copy_phone_sheet_note">عبارت منظم نیست: شماره‌ها را کتابخانهٔ مخاطبان اندروید پیدا می‌کند. شماره‌های منطقهٔ شما، شماره‌های دارای کد کشور و شماره‌های اروپایی با ۸ رقم یا بیشتر حساب می‌شوند.</string>
+    <string name="copy_iban_sheet_note">فقط وقتی خط‌دار می‌شود که طول برای کشور و رقم‌های کنترلی درست باشند.</string>
+    <string name="copy_tracking_sheet_note">شماره‌های پستی بین‌المللی با رقم کنترلی هم بررسی می‌شوند. شماره‌های ۱۰ رقمی پست سریع فقط وقتی حساب می‌شوند که نام شرکت در پیامک باشد.</string>
+    <string name="copy_flight_sheet_note">فقط وقتی پیامک از پرواز، سوار شدن، گیت یا معادل آن در زبانی دیگر حرف بزند.</string>
+    <string name="copy_phone_copy">کپی</string>
+    <string name="copy_phone_call">تماس</string>
+    <string name="copy_phone_message">ارسال پیام</string>
 </resources>

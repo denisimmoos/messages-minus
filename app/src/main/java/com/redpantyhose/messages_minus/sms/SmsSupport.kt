@@ -691,6 +691,14 @@ object NotificationHelper {
         val copyCodeAction = if (privacyMode) null else OtpNotificationPolicy.codeOf(text, PhoneNumberUtils.region(), app.repository.copyConfig())?.let { code ->
             copyAction(code, whole = false, label = context.getString(R.string.notif_action_copy_code, code), offset = 3000)
         }
+        // Copy automatically (#29): a new text's code, IBAN, tracking, flight or
+        // phone number goes straight to the clipboard, marked sensitive.
+        val copyConfig = app.repository.copyConfig()
+        if (com.redpantyhose.messages_minus.data.CopyableDetector.autoCopies(copyConfig.autoCopy, privacyMode, silentRepost)) {
+            com.redpantyhose.messages_minus.data.CopyableDetector
+                .autoCopyValue(text, PhoneNumberUtils.region(), copyConfig)
+                ?.let { com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(context, senderName, it) }
+        }
         val copyMessageAction = if (privacyMode || body.isBlank()) null else
             copyAction(body, whole = true, label = context.getString(R.string.notif_action_copy), offset = 4000)
 

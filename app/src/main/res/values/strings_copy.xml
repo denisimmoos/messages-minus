@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">Tap to copy</string>
-    <string name="copy_subtitle">Underline codes and your own patterns in messages, so one tap copies them</string>
+    <string name="copy_subtitle">Underline codes, phone numbers, IBANs, tracking and flight numbers in messages, so one tap copies them</string>
     <string name="copy_intro">Tap a highlighted item in a chat to copy it. Long-press an entry to see its patterns.</string>
     <string name="copy_section_types">What can be copied</string>
     <string name="copy_otp_title">One-time codes</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">\"A1B2C3\" when a keyword is in the text</string>
     <string name="otp_rule_lone_number">A lone number</string>
     <string name="otp_rule_lone_number_desc">4 to 8 digits when it is the only number in the text. Never a year, an amount or a phone number.</string>
+    <string name="copy_auto_title">Copy automatically</string>
+    <string name="copy_auto_desc">When a text arrives, its code or number goes straight to the clipboard, marked sensitive. One item per text: code first, then IBAN, tracking number, flight number, phone number.</string>
+    <string name="copy_phone_title">Phone numbers</string>
+    <string name="copy_phone_desc">Tap a number to copy it, call it or send it a message. Never taken for a code.</string>
+    <string name="copy_iban_title">IBANs</string>
+    <string name="copy_iban_desc">Copies a bank account number without spaces. Only valid IBANs are underlined.</string>
+    <string name="copy_tracking_title">Tracking numbers</string>
+    <string name="copy_tracking_desc">Copies parcel numbers from Swiss Post, DHL, UPS and other carriers.</string>
+    <string name="copy_flight_title">Flight numbers</string>
+    <string name="copy_flight_desc">Copies flight numbers like LX 1612 when the text mentions a flight, boarding or gate.</string>
+    <string name="copy_phone_sheet_note">Not a regex: phone numbers are found by libphonenumber, the library Android\'s contacts use. Numbers of your region count, numbers with a country code, and European numbers with 8 or more digits.</string>
+    <string name="copy_iban_sheet_note">Only underlined when the length for the country and the check digits are right.</string>
+    <string name="copy_tracking_sheet_note">International post numbers are also checked by their check digit. 10-digit DHL Express numbers only count when the text says DHL.</string>
+    <string name="copy_flight_sheet_note">Only when the text says flight, boarding, gate or the same in another language.</string>
+    <string name="copy_phone_copy">Copy</string>
+    <string name="copy_phone_call">Call</string>
+    <string name="copy_phone_message">Send message</string>
 </resources>

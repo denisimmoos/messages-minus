@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="copy_title">Нажмите, чтобы скопировать</string>
-    <string name="copy_subtitle">Подчёркивать коды и свои шаблоны в сообщениях, чтобы копировать их одним нажатием</string>
+    <string name="copy_subtitle">Подчёркивать коды, номера телефонов, IBAN, трек-номера и номера рейсов, чтобы копировать их одним нажатием</string>
     <string name="copy_intro">Нажмите на выделенный элемент в чате, чтобы скопировать его. Удерживайте пункт, чтобы увидеть его шаблоны.</string>
     <string name="copy_section_types">Что можно копировать</string>
     <string name="copy_otp_title">Одноразовые коды</string>
@@ -54,4 +54,21 @@
     <string name="otp_rule_letters_digits_desc">«A1B2C3», если в тексте есть ключевое слово</string>
     <string name="otp_rule_lone_number">Одиночное число</string>
     <string name="otp_rule_lone_number_desc">От 4 до 8 цифр, если это единственное число в тексте. Никогда не год, не сумма и не номер телефона.</string>
+    <string name="copy_auto_title">Копировать автоматически</string>
+    <string name="copy_auto_desc">Когда приходит SMS, его код или номер сразу попадает в буфер обмена с пометкой «конфиденциально». Один элемент на SMS: сначала код, затем IBAN, трек-номер, номер рейса, номер телефона.</string>
+    <string name="copy_phone_title">Номера телефонов</string>
+    <string name="copy_phone_desc">Нажмите на номер, чтобы скопировать, позвонить или написать. Никогда не считается кодом.</string>
+    <string name="copy_iban_title">IBAN</string>
+    <string name="copy_iban_desc">Копирует номер счёта без пробелов. Подчёркиваются только действительные IBAN.</string>
+    <string name="copy_tracking_title">Трек-номера</string>
+    <string name="copy_tracking_desc">Копирует номера посылок Почты Швейцарии, DHL, UPS и других перевозчиков.</string>
+    <string name="copy_flight_title">Номера рейсов</string>
+    <string name="copy_flight_desc">Копирует номера рейсов вроде LX 1612, если в SMS упоминается рейс, посадка или выход.</string>
+    <string name="copy_phone_sheet_note">Не регулярное выражение: номера находит libphonenumber — библиотека контактов Android. Учитываются номера вашего региона, номера с кодом страны и европейские номера из 8 и более цифр.</string>
+    <string name="copy_iban_sheet_note">Подчёркивается, только если длина для страны и контрольные цифры верны.</string>
+    <string name="copy_tracking_sheet_note">Международные почтовые номера также проверяются по контрольной цифре. 10-значные номера DHL Express учитываются, только если в SMS есть DHL.</string>
+    <string name="copy_flight_sheet_note">Только если в SMS говорится о рейсе, посадке, выходе или то же на другом языке.</string>
+    <string name="copy_phone_copy">Копировать</string>
+    <string name="copy_phone_call">Позвонить</string>
+    <string name="copy_phone_message">Написать</string>
 </resources>

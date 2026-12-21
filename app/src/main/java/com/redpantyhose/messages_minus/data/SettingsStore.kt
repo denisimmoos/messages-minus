@@ -40,6 +40,8 @@ class SettingsStore(context: Context) {
         const val KEY_SIM_SUBSCRIPTION_ID = "sim_subscription_id"
         const val KEY_PINNED_ENABLED = "pinned_enabled"
         const val KEY_OTP_RULES_OFF = "otp_rules_off"
+        const val KEY_COPY_TYPES_OFF = "copy_types_off"
+        const val KEY_COPY_AUTO = "copy_auto"
         const val KEY_ARCHIVE_INBOUND_CHOICE_ASKED = "archive_inbound_choice_asked"
         const val KEY_KEEP_ARCHIVED_ON_INBOUND = "keep_archived_on_inbound"
         const val KEY_SWIPE_ACTIONS_ENABLED = "swipe_actions_enabled"
@@ -234,6 +236,16 @@ class SettingsStore(context: Context) {
     var otpRulesOff: Set<String>
         get() = prefs.getStringSet(KEY_OTP_RULES_OFF, emptySet())?.toSet() ?: emptySet()
         set(v) { prefs.edit().putStringSet(KEY_OTP_RULES_OFF, v.toSet()).apply(); _revision.value++ }
+
+    /** Tap-to-copy types the user switched off ([CopyType.key]s, #29). */
+    var copyTypesOff: Set<String>
+        get() = prefs.getStringSet(KEY_COPY_TYPES_OFF, emptySet())?.toSet() ?: emptySet()
+        set(v) { prefs.edit().putStringSet(KEY_COPY_TYPES_OFF, v.toSet()).apply(); _revision.value++ }
+
+    /** Copy automatically (#29): off by default. */
+    var copyAuto: Boolean
+        get() = prefs.getBoolean(KEY_COPY_AUTO, false)
+        set(v) { prefs.edit().putBoolean(KEY_COPY_AUTO, v).apply(); _revision.value++ }
 
     var pinnedEnabled: Boolean
         get() = prefs.getBoolean(KEY_PINNED_ENABLED, true)
