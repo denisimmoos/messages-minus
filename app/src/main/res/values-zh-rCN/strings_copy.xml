@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">测试文本中没有匹配的内容。</string>
     <string name="copy_own_err_invalid">这不是有效的正则表达式。</string>
     <string name="copy_own_err_matches_empty">此规则会匹配空文本。它必须至少匹配一个字符。</string>
+    <string name="copy_own_err_too_slow">重复中嵌套重复（如 (a+)+）可能让应用卡死。请去掉外层重复。</string>
     <string name="copy_own_err_empty">请输入规则。</string>
     <string name="copy_own_help_title">如何编写规则</string>
     <string name="copy_own_help">\\d{6} 匹配六位数字： \"123456\".\n把验证码放在括号里即可只复制这一部分: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) 忽略大小写。\n[A-Z0-9]{6} 匹配字母和数字组成的代码，例如 \"A1B2C3\".\n保存前请在测试框中试一试。</string>

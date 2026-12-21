@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">測試文字中沒有符合的內容。</string>
     <string name="copy_own_err_invalid">這不是有效的規則運算式。</string>
     <string name="copy_own_err_matches_empty">此規則會比對到空白文字。它必須至少比對一個字元。</string>
+    <string name="copy_own_err_too_slow">重複中嵌套重複（如 (a+)+）可能讓應用程式卡住。請移除外層重複。</string>
     <string name="copy_own_err_empty">請輸入規則。</string>
     <string name="copy_own_help_title">如何撰寫規則</string>
     <string name="copy_own_help">\\d{6} 比對六位數字： \"123456\".\n把驗證碼放在括號裡即可只複製這一部分: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) 忽略大小寫。\n[A-Z0-9]{6} 比對英文字母和數字組成的代碼，例如 \"A1B2C3\".\n儲存前請在測試欄位中試試看。</string>

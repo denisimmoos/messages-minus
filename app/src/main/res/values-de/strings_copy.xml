@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">Nichts im Testtext passt.</string>
     <string name="copy_own_err_invalid">Das ist keine gültige Regex.</string>
     <string name="copy_own_err_matches_empty">Dieses Muster passt auf leeren Text. Es muss mindestens ein Zeichen finden.</string>
+    <string name="copy_own_err_too_slow">Eine Wiederholung in einer Wiederholung, wie (a+)+, kann die App einfrieren. Schreib sie ohne die äußere Wiederholung.</string>
     <string name="copy_own_err_empty">Gib ein Muster ein.</string>
     <string name="copy_own_help_title">So schreibst du ein Muster</string>
     <string name="copy_own_help">\\d{6} findet sechs Ziffern: \"123456\".\nSetze den Code in Klammern, um nur diesen Teil zu kopieren: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignoriert Gross- und Kleinschreibung.\n[A-Z0-9]{6} findet Codes aus Buchstaben und Ziffern wie \"A1B2C3\".\nProbiere es vor dem Speichern im Testfeld aus.</string>

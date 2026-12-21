@@ -149,8 +149,14 @@ class Repository(private val context: Context) {
     }
 
     /** Reads the own patterns and the OTP rule switches and publishes them to the chat and the notifications. */
-    fun refreshCopySettings() {
-        val own = runOnIo { readCopyPatterns() }
+    fun refreshCopySettings() = publishCopySettings(runOnIo { readCopyPatterns() })
+
+    /**
+     * Publishes [own] with the switches. A restore calls this with the
+     * patterns read on its own thread: open chats and the next notification
+     * use the restored patterns at once, not only after the next app start.
+     */
+    private fun publishCopySettings(own: List<OwnPattern>) {
         val off = settings.otpRulesOff.mapNotNull { OtpRule.fromKey(it) }.toSet()
         val typesOff = settings.copyTypesOff
         val types = CopyType.entries.filter { it.key !in typesOff }.toSet()
@@ -3112,7 +3118,7 @@ class Repository(private val context: Context) {
                 db = Db(context)
                 // The swapped file carries its own blocklist and copy patterns.
                 blockedCache.clear()
-                copyConfigLoaded = false
+                publishCopySettings(readCopyPatterns())
                 // A restored backup should be fully visible: lift any
                 // conversations that were in the trash when the backup was made,
                 // and keep them out of the Archive for the same reason (#405).
@@ -3537,7 +3543,8 @@ class Repository(private val context: Context) {
                     backup.rawQuery("SELECT name,regex,enabled FROM copy_patterns ORDER BY position,id", null).use { c ->
                         while (c.moveToNext() && known.size < CopyPatterns.MAX_OWN) {
                             val regex = c.getString(1)
-                            if (!known.add(regex)) continue
+                            // A backup is a file anyone can hand over: check it like typed input.
+                            if (CopyPatterns.problemOf(regex) != null || !known.add(regex)) continue
                             target.execSQL(
                                 "INSERT INTO copy_patterns(name,regex,enabled,position) VALUES(?,?,?,?)",
                                 arrayOf<Any?>(c.getString(0), regex, c.getInt(2), known.size)
@@ -3554,7 +3561,7 @@ class Repository(private val context: Context) {
         // Blocked numbers can arrive from the backup; a cached "not blocked"
         // would let the next message from one of them through.
         blockedCache.clear()
-        copyConfigLoaded = false
+        publishCopySettings(readCopyPatterns())
         return MergeReport(added, conflicts)
     }
 

@@ -432,6 +432,7 @@ private fun problemText(regex: String, problem: CopyPatterns.Problem?): String? 
     regex.isEmpty() || problem == null -> null
     problem == CopyPatterns.Problem.INVALID -> stringResource(R.string.copy_own_err_invalid)
     problem == CopyPatterns.Problem.MATCHES_EMPTY -> stringResource(R.string.copy_own_err_matches_empty)
+    problem == CopyPatterns.Problem.TOO_SLOW -> stringResource(R.string.copy_own_err_too_slow)
     else -> stringResource(R.string.copy_own_err_empty)
 }
 

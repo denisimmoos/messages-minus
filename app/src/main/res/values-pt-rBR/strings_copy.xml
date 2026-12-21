@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">Nada no texto de teste corresponde.</string>
     <string name="copy_own_err_invalid">Isto não é uma regex válida.</string>
     <string name="copy_own_err_matches_empty">Este padrão corresponde a texto vazio. Ele precisa encontrar pelo menos um caractere.</string>
+    <string name="copy_own_err_too_slow">Uma repetição dentro de outra, como (a+)+, pode travar o app. Escreva sem a repetição externa.</string>
     <string name="copy_own_err_empty">Digite um padrão.</string>
     <string name="copy_own_help_title">Como escrever um padrão</string>
     <string name="copy_own_help">\\d{6} encontra seis dígitos: \"123456\".\nColoque o código entre parênteses para copiar só essa parte: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignora maiúsculas e minúsculas.\n[A-Z0-9]{6} encontra códigos de letras e dígitos como \"A1B2C3\".\nTeste no campo de teste antes de salvar.</string>

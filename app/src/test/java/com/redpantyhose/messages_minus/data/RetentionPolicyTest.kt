@@ -138,4 +138,16 @@ class RetentionPolicyTest {
             RetentionPolicy.sql(RetentionBucket.BLOCKED_SENDERS)
         )
     }
+
+    @Test
+    fun everyDaysPickerOffersOnlyTheOptionsThatSurvive() {
+        // A picker that offered 180 saved it, and the store read it back as 30.
+        val ui = generateSequence(java.io.File("").absoluteFile) { it.parentFile }
+            .map { java.io.File(it, "app/src/main/java/com/redpantyhose/messages_minus/ui") }
+            .first { it.isDirectory }
+        val literal = Regex("""listOf\(\s*7\s*,\s*30""")
+        val hits = ui.walkTopDown().filter { it.isFile && literal.containsMatchIn(it.readText()) }.map { it.name }.toList()
+        assertEquals(emptyList<String>(), hits)
+        assertTrue(java.io.File(ui, "AdvancedSubScreens.kt").readText().contains("RetentionPolicy.DAY_OPTIONS.forEach"))
+    }
 }

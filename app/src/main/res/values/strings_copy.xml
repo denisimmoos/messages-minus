@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">Nothing in the test text matches.</string>
     <string name="copy_own_err_invalid">This is not a valid regex.</string>
     <string name="copy_own_err_matches_empty">This pattern matches empty text. Make it match at least one character.</string>
+    <string name="copy_own_err_too_slow">A repeat inside a repeat, like (a+)+, can freeze the app. Write it without the outer repeat.</string>
     <string name="copy_own_err_empty">Enter a pattern.</string>
     <string name="copy_own_help_title">How to write a pattern</string>
     <string name="copy_own_help">\\d{6} matches six digits: \"123456\".\nPut the code in brackets to copy only that part: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignores upper and lower case.\n[A-Z0-9]{6} matches letter-and-digit codes like \"A1B2C3\".\nTry it in the test field before saving.</string>

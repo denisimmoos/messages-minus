@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">Rien dans le texte de test ne correspond.</string>
     <string name="copy_own_err_invalid">Ce n\'est pas une regex valide.</string>
     <string name="copy_own_err_matches_empty">Ce motif correspond à un texte vide. Il doit trouver au moins un caractère.</string>
+    <string name="copy_own_err_too_slow">Une répétition dans une répétition, comme (a+)+, peut bloquer l\'app. Écrivez-la sans la répétition extérieure.</string>
     <string name="copy_own_err_empty">Saisissez un motif.</string>
     <string name="copy_own_help_title">Comment écrire un motif</string>
     <string name="copy_own_help">\\d{6} trouve six chiffres : \"123456\".\nMettez le code entre parenthèses pour ne copier que cette partie: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignore majuscules et minuscules.\n[A-Z0-9]{6} trouve les codes en lettres et chiffres comme \"A1B2C3\".\nEssayez-le dans le champ de test avant d\'enregistrer.</string>

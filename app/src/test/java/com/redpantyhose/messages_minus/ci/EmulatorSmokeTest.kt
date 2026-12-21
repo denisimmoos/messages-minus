@@ -43,6 +43,32 @@ class EmulatorSmokeTest {
     }
 
     @Test
+    fun aStuckEmulatorFailsFastWithItsLog() {
+        val job = tests.substringAfter("\n  emulator:")
+        // cmdline-tools/latest on the runner is too old for current images.
+        assertTrue(job.contains("grep -v /latest/ | sort -V | tail -1"))
+        assertTrue(job.contains("timeout 180 adb wait-for-device"))
+        assertTrue(job.contains("tail -80 \"${'$'}RUNNER_TEMP/emulator.log\""))
+        assertTrue(job.contains("timeout-minutes: 30"))
+    }
+
+    @Test
+    fun lintRunsWithTheTestsAndItsDownloadsAreRetried() {
+        assertTrue(tests.contains(":app:testDebugUnitTest :mms:testDebugUnitTest :app:lintDebug :mms:lintDebug"))
+        assertTrue(tests.contains(":mms:dependencies --configuration androidLintTool"))
+    }
+
+    @Test
+    fun theSdkLicencesAreNotPrintedIntoEveryLog() {
+        val release = File(root, ".github/workflows/release.yml").readText()
+        listOf(tests, release).forEach { workflow ->
+            val setups = Regex("android-actions/setup-android@").findAll(workflow).count()
+            val quiet = Regex("log-accepted-android-sdk-licenses: false").findAll(workflow).count()
+            assertTrue(setups > 0 && setups == quiet)
+        }
+    }
+
+    @Test
     fun theSmokeTestReceivesAnSmsAsTheDefaultApp() {
         assertTrue(smoke.canExecute())
         val script = smoke.readText()

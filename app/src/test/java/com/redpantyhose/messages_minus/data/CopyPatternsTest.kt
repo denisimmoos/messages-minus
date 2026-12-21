@@ -43,6 +43,39 @@ class CopyPatternsTest {
     }
 
     @Test
+    fun aRepeatInsideARepeatIsRefused() {
+        // Android's regex engine copies the text first, so the step budget
+        // above never fires on a phone: these shapes must not get saved.
+        for (bad in listOf("(a+)+b", "(\\w*\\s?)*x", "((ab)*c)+", "(x|y+){2,}", "(?:\\d+-)*z", "([a-z]+)*\\d"))
+            assertEquals(bad, CopyPatterns.Problem.TOO_SLOW, CopyPatterns.problemOf(bad))
+        for (ok in listOf("code:\\s*(\\d{4,8})", "(\\d{3})-(\\d{3})", "[(+)]+\\d", "(ab){2,5}", "(a+)b+", "\\(a+\\)+", "\\Q(a+)+\\E", "(?:TAN|PIN):\\s?(\\d+)"))
+            assertNull(ok, CopyPatterns.problemOf(ok))
+        assertNull(CopyPatterns.sample("aaaa", "(a+)+"))
+    }
+
+    @Test
+    fun aRestoredOrOldNestedRepeatIsNotUsed() {
+        val config = CopyConfig(own = listOf(OwnPattern(1, "old", "(a+)+b"), OwnPattern(2, "fine", "TAN:(\\d{6})")))
+        assertEquals(listOf("TAN:(\\d{6})"), config.ownRegexes.map { it.pattern })
+    }
+
+    @Test
+    fun onlyTheStartOfALongTextIsRead() {
+        val text = "x".repeat(CopyPatterns.MAX_TEXT) + " 123456"
+        assertEquals(emptyList<IntRange>(), CopyPatterns.ranges(text, Regex("\\d{6}")))
+    }
+
+    @Test
+    fun aRestoreChecksAndRepublishesThePatterns() {
+        val repo = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, "app/src/main/java/com/redpantyhose/messages_minus/data/Repository.kt") }
+            .first { it.isFile }.readText()
+        assertTrue(repo.contains("if (CopyPatterns.problemOf(regex) != null || !known.add(regex)) continue"))
+        assertFalse(Regex("""\n\s+copyConfigLoaded = false""").containsMatchIn(repo))
+        assertEquals(2, Regex("""publishCopySettings\(readCopyPatterns\(\)\)""").findAll(repo).count())
+    }
+
+    @Test
     fun aDisabledOrBrokenOwnPatternIsNotUsed() {
         val config = CopyConfig(
             own = listOf(

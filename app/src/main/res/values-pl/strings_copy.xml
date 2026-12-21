@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">Nic w tekście testowym nie pasuje.</string>
     <string name="copy_own_err_invalid">To nie jest prawidłowy regex.</string>
     <string name="copy_own_err_matches_empty">Ten wzorzec pasuje do pustego tekstu. Musi znaleźć co najmniej jeden znak.</string>
+    <string name="copy_own_err_too_slow">Powtórzenie w powtórzeniu, np. (a+)+, może zawiesić aplikację. Zapisz je bez zewnętrznego powtórzenia.</string>
     <string name="copy_own_err_empty">Wpisz wzorzec.</string>
     <string name="copy_own_help_title">Jak napisać wzorzec</string>
     <string name="copy_own_help">\\d{6} znajduje sześć cyfr: \"123456\".\nUmieść kod w nawiasach, aby skopiować tylko tę część: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignoruje wielkość liter.\n[A-Z0-9]{6} znajduje kody z liter i cyfr, np. \"A1B2C3\".\nWypróbuj go w polu testowym przed zapisaniem.</string>

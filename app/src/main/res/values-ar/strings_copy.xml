@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">لا شيء في نص التجربة يطابق.</string>
     <string name="copy_own_err_invalid">هذا ليس تعبير regex صالحًا.</string>
     <string name="copy_own_err_matches_empty">هذا النمط يطابق نصًا فارغًا. يجب أن يطابق حرفًا واحدًا على الأقل.</string>
+    <string name="copy_own_err_too_slow">التكرار داخل تكرار، مثل (a+)+، قد يجمّد التطبيق. اكتبه بدون التكرار الخارجي.</string>
     <string name="copy_own_err_empty">أدخل نمطًا.</string>
     <string name="copy_own_help_title">كيف تكتب نمطًا</string>
     <string name="copy_own_help">\\d{6} يطابق ستة أرقام: \"123456\".\nضع الرمز بين قوسين لنسخ هذا الجزء فقط: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) يتجاهل حالة الأحرف.\n[A-Z0-9]{6} يطابق رموزًا من أحرف وأرقام مثل \"A1B2C3\".\nجرّبه في حقل التجربة قبل الحفظ.</string>

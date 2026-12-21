@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">परीक्षण टेक्स्ट में कुछ भी मेल नहीं खाता।</string>
     <string name="copy_own_err_invalid">यह मान्य regex नहीं है।</string>
     <string name="copy_own_err_matches_empty">यह पैटर्न खाली टेक्स्ट से मेल खाता है। इसे कम से कम एक अक्षर ढूँढना चाहिए।</string>
+    <string name="copy_own_err_too_slow">दोहराव के अंदर दोहराव, जैसे (a+)+, ऐप को रोक सकता है। इसे बाहरी दोहराव के बिना लिखें।</string>
     <string name="copy_own_err_empty">एक पैटर्न लिखें।</string>
     <string name="copy_own_help_title">पैटर्न कैसे लिखें</string>
     <string name="copy_own_help">\\d{6} छह अंक ढूँढता है: \"123456\".\nकेवल वही हिस्सा कॉपी करने के लिए कोड को कोष्ठक में रखें: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) बड़े-छोटे अक्षरों को अनदेखा करता है।\n[A-Z0-9]{6} अक्षर-और-अंक वाले कोड ढूँढता है, जैसे \"A1B2C3\".\nसहेजने से पहले परीक्षण फ़ील्ड में आज़माएँ।</string>

@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">テスト用テキストに一致するものはありません。</string>
     <string name="copy_own_err_invalid">有効な正規表現ではありません。</string>
     <string name="copy_own_err_matches_empty">このパターンは空のテキストに一致します。少なくとも1文字に一致させてください。</string>
+    <string name="copy_own_err_too_slow">(a+)+ のような繰り返しの中の繰り返しは、アプリを固まらせることがあります。外側の繰り返しを外してください。</string>
     <string name="copy_own_err_empty">パターンを入力してください。</string>
     <string name="copy_own_help_title">パターンの書き方</string>
     <string name="copy_own_help">\\d{6} は6桁の数字に一致: \"123456\".\nその部分だけコピーするにはコードを括弧で囲みます: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) は大文字と小文字を区別しません。\n[A-Z0-9]{6} は英数字のコードに一致: \"A1B2C3\".\n保存する前にテスト欄で試してください。</string>

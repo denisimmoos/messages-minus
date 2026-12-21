@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">چیزی در متن آزمایشی مطابقت ندارد.</string>
     <string name="copy_own_err_invalid">این یک عبارت منظم معتبر نیست.</string>
     <string name="copy_own_err_matches_empty">این الگو با متن خالی مطابقت دارد. باید دست‌کم یک نویسه پیدا کند.</string>
+    <string name="copy_own_err_too_slow">تکرار درون تکرار، مانند (a+)+، می‌تواند برنامه را قفل کند. آن را بدون تکرار بیرونی بنویسید.</string>
     <string name="copy_own_err_empty">یک الگو وارد کنید.</string>
     <string name="copy_own_help_title">نوشتن الگو</string>
     <string name="copy_own_help">الگوی ‏\\d{6}‏ شش رقم پیدا می‌کند: ۱۲۳۴۵۶.\nکد را در پرانتز بگذارید تا فقط همان بخش کپی شود.\nعلامت ‏(?i)‏ بزرگی و کوچکی حروف را نادیده می‌گیرد.\nالگوی ‏[A-Z0-9]{6}‏ کدهای حرف و رقم را پیدا می‌کند.\nپیش از ذخیره در فیلد آزمایشی امتحانش کنید.</string>

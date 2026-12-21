@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.MmsVerdict
+import com.redpantyhose.messages_minus.data.RetentionPolicy
 import com.redpantyhose.messages_minus.data.SimMmsCheck
 import com.redpantyhose.messages_minus.sms.NotificationHelper
 import com.redpantyhose.messages_minus.sms.SimMmsProbe
@@ -214,7 +215,7 @@ fun AutoDeleteSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             },
             text = {
                 Column {
-                    listOf(7, 30, 90, 180, 365).forEach { days ->
+                    RetentionPolicy.DAY_OPTIONS.forEach { days ->
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)

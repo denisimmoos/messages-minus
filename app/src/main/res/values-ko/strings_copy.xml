@@ -22,6 +22,7 @@
     <string name="copy_own_no_match">테스트 텍스트에 일치하는 항목이 없습니다.</string>
     <string name="copy_own_err_invalid">올바른 정규식이 아닙니다.</string>
     <string name="copy_own_err_matches_empty">이 패턴은 빈 텍스트와 일치합니다. 최소 한 글자와 일치해야 합니다.</string>
+    <string name="copy_own_err_too_slow">(a+)+처럼 반복 안에 반복이 있으면 앱이 멈출 수 있습니다. 바깥쪽 반복 없이 작성하세요.</string>
     <string name="copy_own_err_empty">패턴을 입력하세요.</string>
     <string name="copy_own_help_title">패턴 작성 방법</string>
     <string name="copy_own_help">\\d{6} 는 숫자 6자리와 일치: \"123456\".\n그 부분만 복사하려면 코드를 괄호로 묶으세요: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i)는 대소문자를 무시합니다.\n[A-Z0-9]{6} 는 영문자와 숫자 코드와 일치: \"A1B2C3\".\n저장하기 전에 테스트 칸에서 확인해 보세요.</string>
