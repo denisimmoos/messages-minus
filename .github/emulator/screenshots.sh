@@ -89,7 +89,7 @@ bounds() { # centre of the first node whose text or description is $1
 }
 tapRaw() { local c; c=$(bounds "$1") || return 1; adb shell input tap $c; }
 tapText() { unAnr; tapRaw "$1"; }
-pressText() { unAnr; local c; c=$(bounds "$1") || return 1; adb shell input swipe $c $c 900; }
+pressText() { unAnr; local c; c=$(bounds "$1") || return 1; adb shell input swipe $c $c 3500; }
 texts() { # what is on screen, for the log
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb shell cat /sdcard/ui.xml | tr -d '\r' | grep -oE '(text|content-desc)="[^"]+"' | tr '\n' '|'; echo
@@ -142,14 +142,17 @@ shot details-light
 tapText "Mute"; sleep 3
 shot mute-light
 
-# Archive and Settings.
+# Archive: archive the parcel chat first, so there is something to show.
+open
+pressText "Parcel Service"; sleep 3
+tapText "Archive"; sleep 3
 open
 tapText "Archived"; sleep 4
 shot archive-light
 open
 tapText "Settings"; sleep 4
 shot settings-light
-tapText "Chats"; sleep 4
+tapText "Inbox, tap to copy, links, sending"; sleep 4
 shot settings-chats-light
 
 ls -la "$OUT"
