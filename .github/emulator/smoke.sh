@@ -21,7 +21,8 @@ adb install -r -g "$APK" >/dev/null || fail "install failed"
 # Right after boot, older images still hand out their default roles and
 # refuse the request, and Android 12 grants it a moment after the command
 # returns. So ask again every few seconds, for up to a minute.
-isDefault() { adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r' | grep -qx "$PKG"; }
+# Older versions print the holders as a list ("[pkg]"), so match a word.
+isDefault() { adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r' | grep -qE "(^|[^.a-z0-9_])$PKG([^.a-z0-9_]|$)"; }
 for _ in $(seq 1 20); do
   adb shell cmd role add-role-holder android.app.role.SMS "$PKG" 0 ||
     adb shell cmd role add-role-holder android.app.role.SMS "$PKG" || true
