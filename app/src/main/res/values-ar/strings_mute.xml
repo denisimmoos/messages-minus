@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">كتم</string>
+    <string name="mute_off">إيقاف</string>
+    <string name="mute_until">حتى %1$s</string>
+    <string name="mute_always">دائمًا</string>
+    <string name="mute_dialog_title">كتم %1$s</string>
+    <string name="mute_dialog_body">تستمر الرسائل الجديدة في الوصول وتظهر في لوحة الإشعارات، لكن بدون صوت أو اهتزاز أو نافذة منبثقة.</string>
+    <string name="mute_dialog_current">%1$s. اختر مدة جديدة أو ألغِ الكتم.</string>
+    <string name="mute_1_hour">ساعة واحدة</string>
+    <string name="mute_8_hours">8 ساعات</string>
+    <string name="mute_1_week">أسبوع واحد</string>
+    <string name="mute_unmute">إلغاء الكتم</string>
+    <string name="access_muted">مكتومة</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="zero">كتم %1$d محادثة</item>
+        <item quantity="one">كتم %1$d محادثة</item>
+        <item quantity="two">كتم %1$d محادثة</item>
+        <item quantity="few">كتم %1$d محادثة</item>
+        <item quantity="many">كتم %1$d محادثة</item>
+        <item quantity="other">كتم %1$d محادثة</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="zero">تم كتم %1$d محادثة</item>
+        <item quantity="one">تم كتم %1$d محادثة</item>
+        <item quantity="two">تم كتم %1$d محادثة</item>
+        <item quantity="few">تم كتم %1$d محادثة</item>
+        <item quantity="many">تم كتم %1$d محادثة</item>
+        <item quantity="other">تم كتم %1$d محادثة</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="zero">تم إلغاء كتم %1$d محادثة</item>
+        <item quantity="one">تم إلغاء كتم %1$d محادثة</item>
+        <item quantity="two">تم إلغاء كتم %1$d محادثة</item>
+        <item quantity="few">تم إلغاء كتم %1$d محادثة</item>
+        <item quantity="many">تم إلغاء كتم %1$d محادثة</item>
+        <item quantity="other">تم إلغاء كتم %1$d محادثة</item>
+    </plurals>
+</resources>

@@ -43,7 +43,8 @@ class Db(context: Context) :
                 draft_date INTEGER NOT NULL DEFAULT 0,
                 deleted_at INTEGER NOT NULL DEFAULT 0,
                 deleted_reason TEXT NOT NULL DEFAULT 'manual',
-                category TEXT NOT NULL DEFAULT '')"""
+                category TEXT NOT NULL DEFAULT '',
+                muted_until INTEGER NOT NULL DEFAULT 0)"""
         )
         db.execSQL(
             """CREATE TABLE messages(
@@ -397,6 +398,10 @@ class Db(context: Context) :
         if (oldVersion < 38) migrateToCleanupDestination(db)
         if (oldVersion < 39) dropInboxCategories(db)
         if (oldVersion < 40) createCopyPatterns(db)
+        if (oldVersion < 41 && !hasColumn(db, "conversations", "muted_until")) {
+            // A chat's own mute (#5): 0 = not muted, Long.MAX_VALUE = always.
+            db.execSQL("ALTER TABLE conversations ADD COLUMN muted_until INTEGER NOT NULL DEFAULT 0")
+        }
     }
 
     /**

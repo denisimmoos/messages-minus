@@ -248,3 +248,46 @@ private fun SenderCleanupPartsPreview() {
         com.redpantyhose.messages_minus.ui.CleanupNumberField("Days", "0", enabled = false) {}
     }
 }
+
+/** Mute (#5): a muted row's bell-off, and the dialog unmuted and muted. */
+@PreviewLightDark
+@Preview(name = "Mute a chat", showBackground = true, widthDp = 380)
+@Composable
+private fun ChatMutePreview() {
+    Stage {
+        ConversationSelectionBar(
+            selectedCount = 1,
+            onClear = {},
+            onDelete = {},
+            onArchive = {},
+            onMarkRead = {},
+            onSelectAll = {},
+            allMuted = true
+        )
+        ConversationRow(
+            context = androidx.compose.ui.platform.LocalContext.current,
+            settings = fullRowSettings,
+            convo = sampleConversation(7, "Priya Raman", "See you at 8 then!")
+                .copy(mutedUntil = com.redpantyhose.messages_minus.data.ChatMute.ALWAYS),
+            workProfile = false,
+            showArchived = false,
+            onClick = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Mute dialog", showBackground = true, widthDp = 380, heightDp = 560)
+@Composable
+private fun ChatMuteDialogPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.ChatMuteDialog(
+            title = "Mute Priya Raman",
+            preselected = com.redpantyhose.messages_minus.data.ChatMute.DEFAULT,
+            currentLabel = null,
+            onMute = {},
+            onUnmute = {},
+            onDismiss = {}
+        )
+    }
+}

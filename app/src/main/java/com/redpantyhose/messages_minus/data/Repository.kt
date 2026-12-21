@@ -56,7 +56,7 @@ private const val IMPORT_PROGRESS_EVERY = 250
 /** Tag for the MMS provider-import trace; see com.redpantyhose.messages_minus.sms.MmsTrace. */
 private const val TRACE = "MmsImport"
 
-internal const val DB_VERSION = 40
+internal const val DB_VERSION = 41
 
 class Repository(private val context: Context) {
 
@@ -279,7 +279,7 @@ class Repository(private val context: Context) {
             """SELECT c.id,c.address,c.name,c.snippet,c.timestamp,c.unread_count,c.last_is_me,
                c.archived,c.blocked,c.pinned,c.draft,c.draft_date,c.deleted_at,
                COALESCE(p.display_destination, c.address), c.group_title, c.group_avatar,
-               $MEMBERS_SQL
+               $MEMBERS_SQL, c.muted_until
                FROM conversations c
                LEFT JOIN participants p ON p.normalized_destination = c.address
                WHERE c.deleted_at=0 AND NOT ${SenderCleanupPolicy.HIDDEN_WHILE_EMPTY_SQL}
@@ -305,7 +305,8 @@ class Repository(private val context: Context) {
                         display = c.getString(13),
                         groupTitle = c.getString(14).orEmpty(),
                         groupAvatar = c.getString(15).orEmpty(),
-                        members = memberList(c.getString(16))
+                        members = memberList(c.getString(16)),
+                        mutedUntil = c.getLong(17)
                     )
                 )
             }
@@ -320,7 +321,7 @@ class Repository(private val context: Context) {
             """SELECT c.id,c.address,c.name,c.snippet,c.timestamp,c.unread_count,c.last_is_me,
                c.archived,c.pinned,c.draft,c.draft_date,c.deleted_at,
                COALESCE(p.display_destination, c.address), c.group_title, c.group_avatar,
-               $MEMBERS_SQL
+               $MEMBERS_SQL, c.muted_until
                FROM conversations c
                LEFT JOIN participants p ON p.normalized_destination = c.address
                WHERE c.id=? AND c.deleted_at=0""",
@@ -343,7 +344,8 @@ class Repository(private val context: Context) {
                     display = c.getString(12),
                     groupTitle = c.getString(13).orEmpty(),
                     groupAvatar = c.getString(14).orEmpty(),
-                    members = memberList(c.getString(15))
+                    members = memberList(c.getString(15)),
+                    mutedUntil = c.getLong(16)
                 )
             }
         }
@@ -2253,6 +2255,22 @@ class Repository(private val context: Context) {
         notifyChanged()
     }
 
+    fun setMutedUntilSuspend(ids: Collection<Long>, mutedUntil: Long) {
+        if (ids.isEmpty()) return
+        db.writableDatabase.execSQL(
+            "UPDATE conversations SET muted_until=? WHERE id IN (${ids.joinToString(",")})",
+            arrayOf(mutedUntil)
+        )
+        notifyChanged()
+    }
+
+    /** Whether a new message in this chat posts silently (#5). */
+    fun isConversationMutedBlocking(conversationId: Long, now: Long = System.currentTimeMillis()): Boolean =
+        db.readableDatabase.rawQuery(
+            "SELECT muted_until FROM conversations WHERE id=?",
+            arrayOf(conversationId.toString())
+        ).use { c -> c.moveToFirst() && ChatMute.isMuted(c.getLong(0), now) }
+
     fun unpinAll() {
         db.writableDatabase.execSQL("UPDATE conversations SET pinned=0 WHERE pinned=1")
         notifyChanged()
@@ -3381,6 +3399,7 @@ class Repository(private val context: Context) {
                                             // under Blocked, not in the inbox.
                                             put("blocked", if (blocked) 1 else 0)
                                             put("blocked_at", if (blocked) blockedAt else 0L)
+                                            put("muted_until", c.getLong(LegacyBackupSchema.MUTED_UNTIL_INDEX))
                                         }
                                     )
                                     if (inserted > 0) isNew = true

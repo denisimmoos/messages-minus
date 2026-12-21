@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">Désactiver le son</string>
+    <string name="mute_off">Désactivé</string>
+    <string name="mute_until">Jusqu\'à %1$s</string>
+    <string name="mute_always">Toujours</string>
+    <string name="mute_dialog_title">Désactiver le son de %1$s</string>
+    <string name="mute_dialog_body">Les nouveaux messages arrivent toujours et s\'affichent dans le volet des notifications, mais sans son, vibration ni pop-up.</string>
+    <string name="mute_dialog_current">%1$s. Choisissez une nouvelle durée ou réactivez le son.</string>
+    <string name="mute_1_hour">1 heure</string>
+    <string name="mute_8_hours">8 heures</string>
+    <string name="mute_1_week">1 semaine</string>
+    <string name="mute_unmute">Réactiver le son</string>
+    <string name="access_muted">Son désactivé</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="one">Désactiver le son de %1$d discussion</item>
+        <item quantity="other">Désactiver le son de %1$d discussions</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="one">Son désactivé pour %1$d discussion</item>
+        <item quantity="other">Son désactivé pour %1$d discussions</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="one">Son réactivé pour %1$d discussion</item>
+        <item quantity="other">Son réactivé pour %1$d discussions</item>
+    </plurals>
+</resources>

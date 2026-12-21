@@ -48,6 +48,7 @@ import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.rounded.Archive
+import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.AutoDelete
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -139,6 +140,7 @@ import com.redpantyhose.messages_minus.ui.theme.startChatContainer
 import com.redpantyhose.messages_minus.ui.theme.startChatContent
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.ChatMute
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.ConversationList
 import com.redpantyhose.messages_minus.data.SwipeAction
@@ -471,6 +473,59 @@ fun ConversationsScreen(
         }
     }
 
+    var muteTargets by remember { mutableStateOf<List<Conversation>>(emptyList()) }
+
+    // Undo puts back each chat's own previous mute, not one shared value.
+    fun applyMute(targets: List<Conversation>, mutedUntil: Long) {
+        val before = targets.associate { it.id to it.mutedUntil }
+        vm.setMutedUntil(before.keys, mutedUntil)
+        val message = context.resources.getQuantityString(
+            if (mutedUntil == ChatMute.OFF) R.plurals.unmute_done else R.plurals.mute_done,
+            before.size, before.size
+        )
+        showUndo(message) {
+            before.entries.groupBy({ it.value }, { it.key }).forEach { (until, ids) ->
+                vm.setMutedUntil(ids, until)
+            }
+        }
+    }
+
+    fun muteSelection() {
+        val ids = ConversationSelection.trashTargets(selectedIds, displayed.map { it.id })
+        if (ids.isEmpty()) return
+        val targets = displayed.filter { it.id in ids }
+        when (ChatMute.bulkAction(targets.map { it.mutedUntil }, System.currentTimeMillis())) {
+            ChatMute.BulkAction.UNMUTE -> {
+                endSelection()
+                applyMute(targets, ChatMute.OFF)
+            }
+            ChatMute.BulkAction.CHOOSE -> muteTargets = targets
+        }
+    }
+
+    if (muteTargets.isNotEmpty()) {
+        val targets = muteTargets
+        ChatMuteDialog(
+            title = if (targets.size == 1) {
+                stringResource(
+                    R.string.mute_dialog_title,
+                    targets[0].let { ContactDetails.listLabel(it.groupTitle, it.name, it.address, BidiText.ltr(it.display)) }
+                )
+            } else {
+                context.resources.getQuantityString(R.plurals.mute_dialog_title_many, targets.size, targets.size)
+            },
+            preselected = ChatMute.DEFAULT,
+            currentLabel = null,
+            onMute = { duration ->
+                muteTargets = emptyList()
+                endSelection()
+                applyMute(targets, ChatMute.until(duration, System.currentTimeMillis()))
+            },
+            onUnmute = {},
+            onDismiss = { muteTargets = emptyList() }
+        )
+    }
+
     fun archiveSelection() {
         val ids = ConversationSelection.trashTargets(selectedIds, displayed.map { it.id })
         if (ids.isEmpty()) return
@@ -508,6 +563,11 @@ fun ConversationsScreen(
                     onDelete = { trashSelection() },
                     onArchive = { archiveSelection() },
                     onMarkRead = { markReadSelection() },
+                    allMuted = ChatMute.bulkAction(
+                        displayed.filter { it.id in selectedIds }.map { it.mutedUntil },
+                        System.currentTimeMillis()
+                    ) == ChatMute.BulkAction.UNMUTE,
+                    onMute = { muteSelection() },
                     onSelectAll = {
                         selectedIds = ConversationSelection.selectAll(displayed.map { it.id })
                     }
@@ -1221,12 +1281,14 @@ internal fun ConversationRow(
         context.getString(R.string.chat_scheduled_prefix),
         context.getString(R.string.convo_your_prefix)
     )
+    val muted = ChatMute.isMuted(convo.mutedUntil, now)
     val a11yLabel = A11y.describe(
         senderLabel,
         previewLabel,
         formatListTime(convo.timestamp, now, context),
         if (convo.unreadCount > 0) context.resources.getQuantityString(R.plurals.access_unread, convo.unreadCount, convo.unreadCount) else null,
         if (convo.pinned && settings.pinnedEnabled) context.getString(R.string.access_pinned) else null,
+        if (muted) context.getString(R.string.access_muted) else null,
         if (selectionMode && selected) context.getString(R.string.contact_selected) else null
     )
     Box(modifier = modifier.fillMaxWidth()) {
@@ -1315,12 +1377,23 @@ internal fun ConversationRow(
             }
             Spacer(Modifier.width(8.dp))
             Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    text = formatListTime(convo.timestamp, now, context),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (convo.unreadCount > 0) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (muted) {
+                        Icon(
+                            Icons.Rounded.NotificationsOff,
+                            contentDescription = null,
+                            modifier = Modifier.size(14.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.width(4.dp))
+                    }
+                    Text(
+                        text = formatListTime(convo.timestamp, now, context),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (convo.unreadCount > 0) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
                 Spacer(Modifier.height(6.dp))
                 if (convo.unreadCount > 0) UnreadBadge(convo.unreadCount) else Spacer(Modifier.height(20.dp))
             }

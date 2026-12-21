@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">म्यूट करें</string>
+    <string name="mute_off">बंद</string>
+    <string name="mute_until">%1$s तक</string>
+    <string name="mute_always">हमेशा</string>
+    <string name="mute_dialog_title">%1$s को म्यूट करें</string>
+    <string name="mute_dialog_body">नए संदेश आते रहेंगे और सूचना पैनल में दिखेंगे, लेकिन बिना आवाज़, कंपन या पॉप-अप के।</string>
+    <string name="mute_dialog_current">%1$s। नया समय चुनें या अनम्यूट करें।</string>
+    <string name="mute_1_hour">1 घंटा</string>
+    <string name="mute_8_hours">8 घंटे</string>
+    <string name="mute_1_week">1 सप्ताह</string>
+    <string name="mute_unmute">अनम्यूट करें</string>
+    <string name="access_muted">म्यूट है</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="one">%1$d चैट म्यूट करें</item>
+        <item quantity="other">%1$d चैट म्यूट करें</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="one">%1$d चैट म्यूट की गई</item>
+        <item quantity="other">%1$d चैट म्यूट की गईं</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="one">%1$d चैट अनम्यूट की गई</item>
+        <item quantity="other">%1$d चैट अनम्यूट की गईं</item>
+    </plurals>
+</resources>

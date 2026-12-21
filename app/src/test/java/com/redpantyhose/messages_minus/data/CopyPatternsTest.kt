@@ -66,7 +66,7 @@ class CopyPatternsTest {
 
     @Test
     fun theTableExistsOnFreshInstallsAndAfterAnUpdate() {
-        assertEquals(40, DB_VERSION)
+        assertTrue(DB_VERSION >= 40)
         val create = db.substringAfter("override fun onCreate(").substringBefore("override fun onUpgrade(")
         assertTrue(create.contains("createCopyPatterns(db)"))
         assertTrue(db.contains("if (oldVersion < 40) createCopyPatterns(db)"))

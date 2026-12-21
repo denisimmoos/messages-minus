@@ -1010,6 +1010,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun unpin(id: Long) = scope.launch { repo.setPinnedSuspend(id, false) }
 
     fun setPinned(id: Long, pinned: Boolean) = scope.launch { repo.setPinnedSuspend(id, pinned) }
+    fun setMutedUntil(ids: Collection<Long>, mutedUntil: Long) = scope.launch { repo.setMutedUntilSuspend(ids, mutedUntil) }
 
     fun archiveConversation(id: Long) = scope.launch {
         repo.setArchivedSuspend(id, true)

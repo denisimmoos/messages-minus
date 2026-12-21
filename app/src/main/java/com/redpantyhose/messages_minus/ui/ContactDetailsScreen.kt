@@ -39,6 +39,7 @@ import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.PhotoCamera
@@ -87,6 +88,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.ChatMute
 import com.redpantyhose.messages_minus.AppViewModel
 import kotlinx.coroutines.withContext
 import com.redpantyhose.messages_minus.data.SavedContact
@@ -176,6 +178,15 @@ onBack: () -> Unit,
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     var showBlockDialog by remember { mutableStateOf(false) }
+    var showMuteDialog by remember { mutableStateOf(false) }
+    // Re-read on every tick so "Until 15:42" turns into "Off" when the time is up.
+    var now by remember { androidx.compose.runtime.mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(convo?.mutedUntil) {
+        while (true) {
+            now = System.currentTimeMillis()
+            kotlinx.coroutines.delay(30_000L)
+        }
+    }
     var numberIsBlocked by remember { mutableStateOf(false) }
     LaunchedEffect(address) { numberIsBlocked = vm.isNumberBlocked(address) }
 
@@ -493,6 +504,13 @@ onBack: () -> Unit,
                         null
                     }
                 )
+                val mutedUntil = convo?.mutedUntil ?: ChatMute.OFF
+                DetailCardRow(
+                    icon = Icons.Rounded.NotificationsOff,
+                    title = stringResource(R.string.mute_action),
+                    subtitle = chatMuteLabel(context, mutedUntil, now),
+                    onClick = { showMuteDialog = true }
+                )
                 // Blocking one member would block the whole thread, so a group has
                 // nothing here to block.
                 if (!isGroup) {
@@ -602,6 +620,24 @@ onBack: () -> Unit,
         }
     }
 
+    if (showMuteDialog) {
+        val mutedUntil = convo?.mutedUntil ?: ChatMute.OFF
+        val muted = ChatMute.isMuted(mutedUntil, now)
+        ChatMuteDialog(
+            title = stringResource(R.string.mute_dialog_title, name),
+            preselected = ChatMute.preselect(mutedUntil, now),
+            currentLabel = if (muted) chatMuteLabel(context, mutedUntil, now) else null,
+            onMute = { duration ->
+                showMuteDialog = false
+                vm.setMutedUntil(listOf(conversationId), ChatMute.until(duration, System.currentTimeMillis()))
+            },
+            onUnmute = {
+                showMuteDialog = false
+                vm.setMutedUntil(listOf(conversationId), ChatMute.OFF)
+            },
+            onDismiss = { showMuteDialog = false }
+        )
+    }
     if (showBlockDialog) {
         MarkAsSpamDialog(
             senderName = if (name == address) display else name,
@@ -660,6 +696,7 @@ internal fun DetailActionButton(
 internal fun DetailCardRow(
     icon: ImageVector,
     title: String,
+    subtitle: String? = null,
     titleColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSurface,
     iconColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSurfaceVariant,
     drillIn: Boolean = false,
@@ -680,12 +717,20 @@ internal fun DetailCardRow(
             tint = iconColor
         )
         Spacer(Modifier.width(16.dp))
-        Text(
-            title,
-            style = MaterialTheme.typography.bodyLarge,
-            color = titleColor,
-            modifier = Modifier.weight(1f)
-        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = titleColor
+            )
+            if (subtitle != null) {
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
         if (drillIn) {
             Spacer(Modifier.width(8.dp))
             Icon(

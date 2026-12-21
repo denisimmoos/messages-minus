@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">Без звука</string>
+    <string name="mute_off">Выкл.</string>
+    <string name="mute_until">До %1$s</string>
+    <string name="mute_always">Всегда</string>
+    <string name="mute_dialog_title">Отключить звук: %1$s</string>
+    <string name="mute_dialog_body">Новые сообщения по-прежнему приходят и видны в панели уведомлений, но без звука, вибрации и всплывающего окна.</string>
+    <string name="mute_dialog_current">%1$s. Выберите новое время или включите звук.</string>
+    <string name="mute_1_hour">1 час</string>
+    <string name="mute_8_hours">8 часов</string>
+    <string name="mute_1_week">1 неделя</string>
+    <string name="mute_unmute">Включить звук</string>
+    <string name="access_muted">Без звука</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="one">Отключить звук в %1$d чате</item>
+        <item quantity="few">Отключить звук в %1$d чатах</item>
+        <item quantity="many">Отключить звук в %1$d чатах</item>
+        <item quantity="other">Отключить звук в %1$d чата</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="one">Звук отключён в %1$d чате</item>
+        <item quantity="few">Звук отключён в %1$d чатах</item>
+        <item quantity="many">Звук отключён в %1$d чатах</item>
+        <item quantity="other">Звук отключён в %1$d чата</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="one">Звук включён в %1$d чате</item>
+        <item quantity="few">Звук включён в %1$d чатах</item>
+        <item quantity="many">Звук включён в %1$d чатах</item>
+        <item quantity="other">Звук включён в %1$d чата</item>
+    </plurals>
+</resources>

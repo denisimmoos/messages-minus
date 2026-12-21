@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">Stummschalten</string>
+    <string name="mute_off">Aus</string>
+    <string name="mute_until">Bis %1$s</string>
+    <string name="mute_always">Immer</string>
+    <string name="mute_dialog_title">%1$s stummschalten</string>
+    <string name="mute_dialog_body">Neue Nachrichten kommen weiterhin an und erscheinen in der Benachrichtigungsleiste, aber ohne Ton, Vibration oder Pop-up.</string>
+    <string name="mute_dialog_current">%1$s. Wähle eine neue Dauer oder hebe die Stummschaltung auf.</string>
+    <string name="mute_1_hour">1 Stunde</string>
+    <string name="mute_8_hours">8 Stunden</string>
+    <string name="mute_1_week">1 Woche</string>
+    <string name="mute_unmute">Stummschaltung aufheben</string>
+    <string name="access_muted">Stummgeschaltet</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="one">%1$d Chat stummschalten</item>
+        <item quantity="other">%1$d Chats stummschalten</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="one">%1$d Chat stummgeschaltet</item>
+        <item quantity="other">%1$d Chats stummgeschaltet</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="one">Ton für %1$d Chat an</item>
+        <item quantity="other">Ton für %1$d Chats an</item>
+    </plurals>
+</resources>

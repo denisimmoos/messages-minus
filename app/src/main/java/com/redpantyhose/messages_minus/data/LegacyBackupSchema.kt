@@ -46,7 +46,7 @@ object LegacyBackupSchema {
      * delete, so a backup can have `deleted_at` and still no `blocked` — the
      * reason the same literal trick is needed for conversations.
      */
-    private val OPTIONAL_CONVERSATIONS = listOf("blocked" to "0", "blocked_at" to "0")
+    private val OPTIONAL_CONVERSATIONS = listOf("blocked" to "0", "blocked_at" to "0", "muted_until" to "0")
 
     /** Every conversation column the merge reads, before the optional tail. */
     private val REQUIRED_CONVERSATIONS = listOf(
@@ -92,4 +92,5 @@ object LegacyBackupSchema {
     /** Same, for [conversationsQuery]. */
     const val BLOCKED_INDEX = 12
     const val BLOCKED_AT_INDEX = 13
+    const val MUTED_UNTIL_INDEX = 14
 }

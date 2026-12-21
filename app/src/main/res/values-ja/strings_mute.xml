@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">ミュート</string>
+    <string name="mute_off">オフ</string>
+    <string name="mute_until">%1$sまで</string>
+    <string name="mute_always">常に</string>
+    <string name="mute_dialog_title">%1$sをミュート</string>
+    <string name="mute_dialog_body">新しいメッセージは届き、通知シェードにも表示されますが、音、バイブレーション、ポップアップはありません。</string>
+    <string name="mute_dialog_current">%1$s。新しい時間を選ぶか、ミュートを解除します。</string>
+    <string name="mute_1_hour">1時間</string>
+    <string name="mute_8_hours">8時間</string>
+    <string name="mute_1_week">1週間</string>
+    <string name="mute_unmute">ミュート解除</string>
+    <string name="access_muted">ミュート中</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="one">%1$d件のチャットをミュート</item>
+        <item quantity="other">%1$d件のチャットをミュート</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="one">%1$d件のチャットをミュートしました</item>
+        <item quantity="other">%1$d件のチャットをミュートしました</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="one">%1$d件のチャットのミュートを解除しました</item>
+        <item quantity="other">%1$d件のチャットのミュートを解除しました</item>
+    </plurals>
+</resources>

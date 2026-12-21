@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">Silenciar</string>
+    <string name="mute_off">Desactivado</string>
+    <string name="mute_until">Hasta %1$s</string>
+    <string name="mute_always">Siempre</string>
+    <string name="mute_dialog_title">Silenciar a %1$s</string>
+    <string name="mute_dialog_body">Los mensajes nuevos siguen llegando y aparecen en el panel de notificaciones, pero sin sonido, vibración ni ventana emergente.</string>
+    <string name="mute_dialog_current">%1$s. Elige otro tiempo o deja de silenciar.</string>
+    <string name="mute_1_hour">1 hora</string>
+    <string name="mute_8_hours">8 horas</string>
+    <string name="mute_1_week">1 semana</string>
+    <string name="mute_unmute">Dejar de silenciar</string>
+    <string name="access_muted">Silenciado</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="one">Silenciar %1$d chat</item>
+        <item quantity="other">Silenciar %1$d chats</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="one">%1$d chat silenciado</item>
+        <item quantity="other">%1$d chats silenciados</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="one">%1$d chat ya no está silenciado</item>
+        <item quantity="other">%1$d chats ya no están silenciados</item>
+    </plurals>
+</resources>

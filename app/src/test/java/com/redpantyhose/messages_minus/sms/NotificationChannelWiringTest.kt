@@ -301,7 +301,7 @@ class NotificationChannelWiringTest {
         )
         assertTrue(
             "the full-screen intent ignores the muted channel",
-            s.contains("!silentRepost && !channelMuted && shouldWake(")
+            s.contains("!silentRepost && !channelMuted && !chatMuted && shouldWake(")
         )
         val repo = src("data/Repository.kt")
         assertTrue(

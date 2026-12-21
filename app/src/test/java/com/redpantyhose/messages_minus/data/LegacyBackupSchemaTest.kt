@@ -101,8 +101,8 @@ class LegacyBackupSchemaTest {
 
         val old = select(preBlockColumns)
         val now = select(preBlockColumns + setOf("blocked", "blocked_at"))
-        assertEquals("column count must be stable", 14, old.size)
-        assertEquals(14, now.size)
+        assertEquals("column count must be stable", 15, old.size)
+        assertEquals(15, now.size)
         assertEquals("deleted_at keeps index 11", "deleted_at", old[11])
         assertEquals("blocked lands at 12", "0", old[LegacyBackupSchema.BLOCKED_INDEX])
         assertEquals("blocked_at lands at 13", "0", old[LegacyBackupSchema.BLOCKED_AT_INDEX])

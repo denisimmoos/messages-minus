@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">静音</string>
+    <string name="mute_off">关闭</string>
+    <string name="mute_until">直到 %1$s</string>
+    <string name="mute_always">始终</string>
+    <string name="mute_dialog_title">将 %1$s 静音</string>
+    <string name="mute_dialog_body">新消息仍会送达并显示在通知栏中，但没有声音、振动或弹出通知。</string>
+    <string name="mute_dialog_current">%1$s。选择新的时长或取消静音。</string>
+    <string name="mute_1_hour">1 小时</string>
+    <string name="mute_8_hours">8 小时</string>
+    <string name="mute_1_week">1 周</string>
+    <string name="mute_unmute">取消静音</string>
+    <string name="access_muted">已静音</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="one">将 %1$d 个聊天静音</item>
+        <item quantity="other">将 %1$d 个聊天静音</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="one">已将 %1$d 个聊天静音</item>
+        <item quantity="other">已将 %1$d 个聊天静音</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="one">已取消 %1$d 个聊天的静音</item>
+        <item quantity="other">已取消 %1$d 个聊天的静音</item>
+    </plurals>
+</resources>

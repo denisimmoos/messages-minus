@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Archive
 import androidx.compose.material.icons.rounded.MarkEmailRead
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.SelectAll
@@ -34,6 +36,8 @@ fun ConversationSelectionBar(
     onArchive: () -> Unit,
     onMarkRead: () -> Unit,
     onSelectAll: () -> Unit,
+    allMuted: Boolean = false,
+    onMute: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Box(modifier = modifier) {
@@ -71,6 +75,12 @@ fun ConversationSelectionBar(
                 Icon(
                     Icons.Rounded.Archive,
                     contentDescription = stringResource(R.string.access_archive)
+                )
+            }
+            IconButton(onClick = onMute) {
+                Icon(
+                    if (allMuted) Icons.Rounded.Notifications else Icons.Rounded.NotificationsOff,
+                    contentDescription = stringResource(if (allMuted) R.string.mute_unmute else R.string.mute_action)
                 )
             }
             IconButton(onClick = onMarkRead) {

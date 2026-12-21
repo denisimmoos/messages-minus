@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">بی‌صدا</string>
+    <string name="mute_off">خاموش</string>
+    <string name="mute_until">تا %1$s</string>
+    <string name="mute_always">همیشه</string>
+    <string name="mute_dialog_title">بی‌صدا کردن %1$s</string>
+    <string name="mute_dialog_body">پیام‌های جدید همچنان می‌رسند و در کشوی اعلان‌ها نشان داده می‌شوند، اما بدون صدا، لرزش یا پنجرهٔ بازشو.</string>
+    <string name="mute_dialog_current">%1$s. زمان جدیدی انتخاب کنید یا صدا را وصل کنید.</string>
+    <string name="mute_1_hour">۱ ساعت</string>
+    <string name="mute_8_hours">۸ ساعت</string>
+    <string name="mute_1_week">۱ هفته</string>
+    <string name="mute_unmute">وصل صدا</string>
+    <string name="access_muted">بی‌صدا</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="one">بی‌صدا کردن %1$d گفتگو</item>
+        <item quantity="other">بی‌صدا کردن %1$d گفتگو</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="one">%1$d گفتگو بی‌صدا شد</item>
+        <item quantity="other">%1$d گفتگو بی‌صدا شد</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="one">صدای %1$d گفتگو وصل شد</item>
+        <item quantity="other">صدای %1$d گفتگو وصل شد</item>
+    </plurals>
+</resources>

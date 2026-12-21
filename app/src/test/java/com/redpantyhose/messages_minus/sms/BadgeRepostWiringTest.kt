@@ -61,11 +61,11 @@ class BadgeRepostWiringTest {
     fun aRepostIsSilentAndNeverWakesTheScreen() {
         assertTrue(
             "a re-post must not alert: hours have passed since the message arrived",
-            sms.contains(".setSilent(silentRepost)")
+            sms.contains(".setSilent(silentRepost")
         )
         assertTrue(
             "a re-post must not attach the full-screen wake intent",
-            Regex("""if \(!silentRepost && !channelMuted && shouldWake\(""").containsMatchIn(sms)
+            Regex("""if \(!silentRepost && [^)]*shouldWake\(""").containsMatchIn(sms)
         )
         assertTrue(
             "the re-post feeds from the unread summaries, silently, on the row's own conversation",

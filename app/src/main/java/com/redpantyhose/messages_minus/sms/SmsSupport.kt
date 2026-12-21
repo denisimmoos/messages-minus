@@ -478,6 +478,8 @@ object NotificationHelper {
         // muted chat must not light the screen up either.
         val channelMuted =
             channelImportanceFor(context, channelId) == NotificationManager.IMPORTANCE_NONE
+        // The app's own mute (#5) still posts, but silently and without a wake.
+        val chatMuted = convoId?.let { app.repository.isConversationMutedBlocking(it) } == true
 
         // stable per-conversation id: hashCode collisions between different
         // senders would otherwise overwrite each other's PendingIntents and
@@ -593,13 +595,14 @@ object NotificationHelper {
         // playing the bundled silent clip instead. The boot re-post is the one
         // exception: hours can have passed since the message arrived, so it
         // must re-appear without alerting (the badge still reads the number).
+        // A chat muted in the app (#5) is the other: silent is exactly its point.
         val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_stat_message)
             .setContentTitle(title)
             .setContentText(text)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setAutoCancel(true)
-            .setSilent(silentRepost)
+            .setSilent(silentRepost || chatMuted)
             // Launchers that render a count read this field, and aggregate it
             // across the app's live notifications.
             .setNumber(BadgePolicy.badgeCount(app.repository.unreadCountFor(convoId)))
@@ -644,7 +647,7 @@ object NotificationHelper {
         // is what turns the screen on. Privacy mode suppresses it because the
         // trampoline would otherwise surface content over the keyguard. A boot
         // re-post wakes nobody — the message is old news by then.
-        if (!silentRepost && !channelMuted && shouldWake(app.repository.settings, keyguardLocked(context))) {
+        if (!silentRepost && !channelMuted && !chatMuted && shouldWake(app.repository.settings, keyguardLocked(context))) {
             builder.setFullScreenIntent(fullScreenIntent(context, reqCode), true)
         }
 

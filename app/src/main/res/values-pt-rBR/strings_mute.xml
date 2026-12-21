@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_action">Silenciar</string>
+    <string name="mute_off">Desativado</string>
+    <string name="mute_until">Até %1$s</string>
+    <string name="mute_always">Sempre</string>
+    <string name="mute_dialog_title">Silenciar %1$s</string>
+    <string name="mute_dialog_body">Novas mensagens continuam chegando e aparecem na aba de notificações, mas sem som, vibração ou pop-up.</string>
+    <string name="mute_dialog_current">%1$s. Escolha um novo tempo ou reative o som.</string>
+    <string name="mute_1_hour">1 hora</string>
+    <string name="mute_8_hours">8 horas</string>
+    <string name="mute_1_week">1 semana</string>
+    <string name="mute_unmute">Reativar som</string>
+    <string name="access_muted">Silenciado</string>
+    <plurals name="mute_dialog_title_many">
+        <item quantity="one">Silenciar %1$d conversa</item>
+        <item quantity="other">Silenciar %1$d conversas</item>
+    </plurals>
+    <plurals name="mute_done">
+        <item quantity="one">%1$d conversa silenciada</item>
+        <item quantity="other">%1$d conversas silenciadas</item>
+    </plurals>
+    <plurals name="unmute_done">
+        <item quantity="one">Som reativado em %1$d conversa</item>
+        <item quantity="other">Som reativado em %1$d conversas</item>
+    </plurals>
+</resources>

@@ -29,7 +29,9 @@ data class Conversation(
      * `conversation_recipients` was written in. Empty for a 1:1: its avatar is
      * the contact's own photo, not a composite.
      */
-    val members: List<String> = emptyList()
+    val members: List<String> = emptyList(),
+    /** See [ChatMute]: 0 = not muted. */
+    val mutedUntil: Long = ChatMute.OFF
 )
 
 data class Message(
