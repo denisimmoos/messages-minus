@@ -159,4 +159,30 @@ class OwnLinksTest {
         assertEquals(emptyList<IntRange>(), OtpDetector.findRanges(body, "CH", config))
         assertEquals(listOf(16..27), CopyPatterns.ranges(body, Regex("INC\\d+")))
     }
+
+    @Test
+    fun controlCharactersFromTheGatewayAreSkippedButLineBreaksStay() {
+        val config = own(OwnPattern(1, "inc", "(INC\\d+)", link = "https://test.ch/{1}"))
+        val body = "beeinträchtigt; INC\u00004151865"
+        assertEquals(
+            listOf(OwnMatch(16..26, "https://test.ch/INC4151865")),
+            CopyPatterns.ownMatches(body, config.ownCompiled)
+        )
+        assertEquals(emptyList<IntRange>(), OtpDetector.findRanges(body, "CH", config))
+        assertEquals(listOf(0..2), CopyPatterns.ranges("a\nb c", Regex("a\\sb")))
+    }
+
+    @Test
+    fun aSpaceTheKeyboardLeftAtTheEndOfTheRegexIsDropped() {
+        // Phone test: "(INC\\d+) " only matched when a space followed the number.
+        assertEquals("(INC\\d+)", CopyPatterns.clean("(INC\\d+) "))
+        assertEquals("a\\s", CopyPatterns.clean(" a\\s\n"))
+        val config = own(OwnPattern(1, "inc", CopyPatterns.clean("(INC\\d+) "), link = "https://test.ch/{1}"))
+        assertEquals(
+            listOf(OwnMatch(24..33, "https://test.ch/INC3889729")),
+            CopyPatterns.ownMatches("werden nicht angezeigt: INC3889729", config.ownCompiled)
+        )
+        val repo = source("data/Repository.kt")
+        assertEquals(2, Regex("""val regex = CopyPatterns.clean\(typed\)""").findAll(repo).count())
+    }
 }

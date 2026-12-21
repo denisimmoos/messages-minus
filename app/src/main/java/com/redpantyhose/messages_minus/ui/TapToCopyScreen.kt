@@ -408,13 +408,14 @@ internal fun OwnPatternDialog(
     var sample by rememberSaveable { mutableStateOf("") }
     var showHelp by rememberSaveable { mutableStateOf(false) }
     var showLinkHelp by rememberSaveable { mutableStateOf(false) }
-    val problem = CopyPatterns.problemOf(regex)
+    val cleaned = CopyPatterns.clean(regex)
+    val problem = CopyPatterns.problemOf(cleaned)
     val url = OwnLinks.normalize(link)
-    val linkProblem = url?.let { OwnLinks.problemOf(it, regex) }
+    val linkProblem = url?.let { OwnLinks.problemOf(it, cleaned) }
     val copied = when {
         problem != null || sample.isEmpty() -> null
-        url != null -> if (linkProblem == null) OwnLinks.sample(sample, regex, url) else null
-        else -> CopyPatterns.sample(sample, regex)
+        url != null -> if (linkProblem == null) OwnLinks.sample(sample, cleaned, url) else null
+        else -> CopyPatterns.sample(sample, cleaned)
     }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -445,7 +446,7 @@ internal fun OwnPatternDialog(
                     label = { Text(stringResource(R.string.copy_own_link)) },
                     isError = linkProblem != null,
                     supportingText = {
-                        Text(linkProblemText(url, regex, linkProblem) ?: stringResource(R.string.copy_own_link_hint))
+                        Text(linkProblemText(url, cleaned, linkProblem) ?: stringResource(R.string.copy_own_link_hint))
                     },
                     textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
@@ -490,7 +491,7 @@ internal fun OwnPatternDialog(
             }
         },
         confirmButton = {
-            Button(onClick = { onSave(name.ifBlank { regex }, regex, url) }, enabled = problem == null && linkProblem == null) {
+            Button(onClick = { onSave(name.ifBlank { cleaned }, cleaned, url) }, enabled = problem == null && linkProblem == null) {
                 Text(stringResource(R.string.copy_save))
             }
         },
