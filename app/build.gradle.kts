@@ -222,3 +222,18 @@ val verifyReleaseSigning = tasks.register(
 tasks.matching { it.name == "assembleRelease" }.configureEach {
     dependsOn(verifyReleaseSigning)
 }
+
+// Many tests read repository files (workflows, README, docs, skills, build
+// files) at run time. Declare them as inputs so the build cache can't replay
+// an old pass after only one of them changed.
+tasks.withType<Test>().configureEach {
+    inputs.files(
+        rootProject.fileTree(".github"),
+        rootProject.fileTree(".agents"),
+        rootProject.fileTree("docs"),
+        rootProject.files(
+            "README.md", "PRIVACY.md", "AGENTS.md", "gradle.properties",
+            "gradle/libs.versions.toml", "app/build.gradle.kts", "mms/build.gradle.kts",
+        ),
+    ).withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("repoFilesReadByTests")
+}

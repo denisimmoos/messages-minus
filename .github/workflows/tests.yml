@@ -1,6 +1,6 @@
 # Runs the unit tests, and starts the app on emulators, on pushes to any
-# branch, but only when a change can affect the APK: README, docs and agent
-# skills start no run. A green run on main or development starts
+# branch, but only when a change can affect the APK or a workflow: README,
+# docs and agent skills start no run. A green run on main or development starts
 # release.yml, which releases a new version without testing again. A new
 # file outside app/ and mms/ that the build reads must be added to the
 # paths below.
@@ -17,8 +17,7 @@ on:
       - '*.gradle.kts'
       - 'gradle.properties'
       - 'gradlew'
-      - '.github/workflows/tests.yml'
-      - '.github/emulator/**'
+      - '.github/**'
   pull_request:
     paths: *apk
   workflow_dispatch:
@@ -148,8 +147,25 @@ jobs:
           CODE=$(gh api -i "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" 2>/dev/null | head -1 | awk '{print $2}')
           if [ "$CODE" != "404" ]; then
             echo "::notice::$TAG is not a new release: emulator check skipped."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          # release.yml only releases pre-releases from development and full
+          # versions from main.
+          NAME="${TAG#v}"
+          if { [ "$BRANCH" = development ] && [[ "$NAME" != *-* ]]; } || { [ "$BRANCH" = main ] && [[ "$NAME" == *-* ]]; }; then
+            echo "::notice::$TAG is not released from $BRANCH: emulator check skipped."
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # A commit whose smoke test already passed on this Android version
+          # (say on development, now moved on to main) is not tested again.
+          RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$GITHUB_SHA&status=success&per_page=20" -q '.workflow_runs[].id' || true)
+          for RUN in $RUNS; do
+            DONE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" -q '[.jobs[] | select(.name == "emulator (Android ${{ matrix.android }})") | .steps[] | select(.name == "Smoke test on Android ${{ matrix.android }}" and .conclusion == "success")] | length' || echo 0)
+            if [ "${DONE:-0}" -gt 0 ]; then
+              echo "::notice::Commit $GITHUB_SHA already passed on Android ${{ matrix.android }}: not tested again."
+              echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          done
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         if: steps.tested.outputs.skip != 'true'
@@ -161,16 +177,14 @@ jobs:
         if: steps.tested.outputs.skip != 'true'
         with:
           validate-wrappers: true
+          # Four matrix entries would each save a cache entry: only read.
+          cache-read-only: true
 
       - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
         if: steps.tested.outputs.skip != 'true'
         with:
           packages: 'platform-tools emulator ${{ matrix.image }}'
           log-accepted-android-sdk-licenses: false
-
-      - name: Build the debug app
-        if: steps.tested.outputs.skip != 'true'
-        run: ./gradlew --no-daemon --build-cache :app:assembleDebug
 
       - name: Enable KVM
         if: steps.tested.outputs.skip != 'true'
@@ -192,7 +206,17 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           AVDMANAGER=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/avdmanager | grep -v /latest/ | sort -V | tail -1)
           echo no | "${AVDMANAGER:-$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager}" create avd -n smoke -k "${{ matrix.image }}" -d pixel_6 --force
-          "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          nohup "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+
+      # The emulator boots while the app builds.
+      - name: Build the debug app
+        if: steps.tested.outputs.skip != 'true'
+        run: ./gradlew --no-daemon --build-cache :app:assembleDebug
+
+      - name: Wait for the emulator
+        if: steps.tested.outputs.skip != 'true'
+        timeout-minutes: 15
+        run: |
           booted() { [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; }
           timeout 180 adb wait-for-device || { tail -80 "$RUNNER_TEMP/emulator.log"; exit 1; }
           for _ in $(seq 1 120); do booted && break; sleep 5; done

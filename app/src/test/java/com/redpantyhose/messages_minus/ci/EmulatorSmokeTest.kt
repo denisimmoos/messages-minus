@@ -22,7 +22,7 @@ class EmulatorSmokeTest {
             assertTrue("tests.yml has no emulator for $it", tests.contains("system-images;$it"))
         }
         assertTrue(tests.contains(".github/emulator/smoke.sh app/build/outputs/apk/debug/app-debug.apk"))
-        assertTrue("a change to the script must start a run", tests.contains("'.github/emulator/**'"))
+        assertTrue("a change to the script or any workflow must start a run", tests.contains("'.github/**'"))
     }
 
     @Test
@@ -82,5 +82,37 @@ class EmulatorSmokeTest {
         assertTrue(script.contains("adb emu sms send"))
         assertTrue(script.contains("FROM messages WHERE body="))
         assertTrue(script.contains("logcat -d -b crash"))
+    }
+
+    @Test
+    fun aCommitThatPassedOnAnAndroidVersionIsNotTestedThereAgain() {
+        val job = tests.substringAfter("\n  emulator:")
+        // A pre-release moved on to main keeps its SHA: no second emulator run.
+        assertTrue(job.contains("head_sha=${'$'}GITHUB_SHA&status=success"))
+        assertTrue(job.contains("select(.name == \"Smoke test on Android ${'$'}{{ matrix.android }}\" and .conclusion == \"success\")"))
+    }
+
+    @Test
+    fun aVersionTheBranchDoesNotReleaseSkipsTheEmulators() {
+        val job = tests.substringAfter("\n  emulator:")
+        assertTrue(job.contains("[ \"${'$'}BRANCH\" = development ] && [[ \"${'$'}NAME\" != *-* ]]"))
+        assertTrue(job.contains("[ \"${'$'}BRANCH\" = main ] && [[ \"${'$'}NAME\" == *-* ]]"))
+    }
+
+    @Test
+    fun theEmulatorBootsWhileTheAppBuilds() {
+        val job = tests.substringAfter("\n  emulator:")
+        assertTrue(job.indexOf("name: Start the emulator") < job.indexOf("name: Build the debug app"))
+        assertTrue(job.indexOf("name: Build the debug app") < job.indexOf("name: Wait for the emulator"))
+        assertTrue(job.contains("cache-read-only: true"))
+    }
+
+    @Test
+    fun repoFilesTheTestsReadAreTestInputs() {
+        val gradle = File(root, "app/build.gradle.kts").readText()
+        assertTrue(gradle.contains("withPropertyName(\"repoFilesReadByTests\")"))
+        listOf("fileTree(\".github\")", "fileTree(\"docs\")", "\"README.md\"").forEach {
+            assertTrue("test inputs miss $it", gradle.contains(it))
+        }
     }
 }
