@@ -1,8 +1,9 @@
-# Runs the unit tests on pushes to any branch, but only when a change can
-# affect the APK: README, docs and agent skills start no run. A green run on
-# main or development starts release.yml, which releases a new version
-# without testing again. A new file outside app/ and mms/ that the build
-# reads must be added to the paths below.
+# Runs the unit tests, and starts the app on emulators, on pushes to any
+# branch, but only when a change can affect the APK: README, docs and agent
+# skills start no run. A green run on main or development starts
+# release.yml, which releases a new version without testing again. A new
+# file outside app/ and mms/ that the build reads must be added to the
+# paths below.
 name: Tests
 
 on:
@@ -17,6 +18,7 @@ on:
       - 'gradle.properties'
       - 'gradlew'
       - '.github/workflows/tests.yml'
+      - '.github/emulator/**'
   pull_request:
     paths: *apk
   workflow_dispatch:
@@ -87,6 +89,11 @@ jobs:
         if: steps.tested.outputs.skip != 'true'
         run: ./gradlew --no-daemon --build-cache :app:testDebugUnitTest :mms:testDebugUnitTest
 
+      # A call to an API newer than Android 10 without a version check.
+      - name: Android version check (lint NewApi)
+        if: steps.tested.outputs.skip != 'true'
+        run: ./gradlew --no-daemon --build-cache :app:lintDebug :mms:lintDebug
+
       - name: Upload test report
         if: failure() && steps.tested.outputs.skip != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -94,3 +101,93 @@ jobs:
           name: test-report
           path: app/build/reports/tests/
           retention-days: 7
+
+  # Starts the debug app on the Android versions where an SMS app's rules
+  # changed: 10 (the oldest supported, SQLite 3.22), 12 (exact alarms),
+  # 14 (full-screen pop-ups) and 17 (the target). .github/emulator/smoke.sh
+  # says what is checked. Only for a push that releases (development or
+  # main with a version that has no tag yet) and when started by hand, so
+  # ordinary pushes stay fast; release.yml waits for it.
+  emulator:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - android: "10"
+            image: "system-images;android-29;google_apis;x86_64"
+          - android: "12"
+            image: "system-images;android-31;google_apis;x86_64"
+          - android: "14"
+            image: "system-images;android-34;google_apis;x86_64"
+          - android: "17"
+            image: "system-images;android-37.0;google_apis;x86_64"
+    name: emulator (Android ${{ matrix.android }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run only for a release
+        id: tested
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then exit 0; fi
+          BRANCH="${GITHUB_REF#refs/heads/}"
+          if [ "$BRANCH" != "development" ] && [ "$BRANCH" != "main" ]; then
+            echo "::notice::Not a release branch: emulator check skipped."
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          TAG="v$(sed -nE 's/^\s*versionName = "([^"]+)".*/\1/p' app/build.gradle.kts | head -1)"
+          CODE=$(gh api -i "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" 2>/dev/null | head -1 | awk '{print $2}')
+          if [ "$CODE" != "404" ]; then
+            echo "::notice::$TAG is not a new release: emulator check skipped."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: steps.tested.outputs.skip != 'true'
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@67621b124fd2e251c5e8a0e6e3b91318f2287669 # v6.3.0
+        if: steps.tested.outputs.skip != 'true'
+        with:
+          validate-wrappers: true
+
+      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
+        if: steps.tested.outputs.skip != 'true'
+        with:
+          packages: 'platform-tools emulator ${{ matrix.image }}'
+
+      - name: Build the debug app
+        if: steps.tested.outputs.skip != 'true'
+        run: ./gradlew --no-daemon --build-cache :app:assembleDebug
+
+      - name: Enable KVM
+        if: steps.tested.outputs.skip != 'true'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Start the emulator
+        if: steps.tested.outputs.skip != 'true'
+        run: |
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n smoke -k "${{ matrix.image }}" -d pixel_6 --force
+          "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          adb wait-for-device
+          for _ in $(seq 1 120); do
+            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break
+            sleep 5
+          done
+          [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] || { tail -50 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          adb shell input keyevent 82
+
+      - name: Smoke test on Android ${{ matrix.android }}
+        if: steps.tested.outputs.skip != 'true'
+        run: .github/emulator/smoke.sh app/build/outputs/apk/debug/app-debug.apk

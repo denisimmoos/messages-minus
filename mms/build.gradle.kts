@@ -12,9 +12,12 @@ android {
         consumerProguardFiles("consumer-rules.pro")
     }
 
+    // Lint guards one thing: no call to an API newer than Android 10 without
+    // a version check, which would crash only on older phones. CI runs it;
+    // the other checks are style noise inherited from upstream.
     lint {
-        abortOnError = false
-        checkReleaseBuilds = true
+        checkOnly += "NewApi"
+        abortOnError = true
     }
 
     compileOptions {

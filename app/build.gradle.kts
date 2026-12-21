@@ -62,7 +62,7 @@ android {
         )
         applicationId = "com.redpantyhose.messages_minus"
         minSdk = 29
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 90030
         versionName = "0.9.0-beta"
     }
@@ -100,6 +100,14 @@ android {
                 }
             }
         }
+    }
+
+    // Lint guards one thing: no call to an API newer than Android 10 without
+    // a version check, which would crash only on older phones. CI runs it;
+    // the other checks are style noise inherited from upstream.
+    lint {
+        checkOnly += "NewApi"
+        abortOnError = true
     }
 
     buildTypes {
