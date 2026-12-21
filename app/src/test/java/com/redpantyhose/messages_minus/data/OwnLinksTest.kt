@@ -159,4 +159,16 @@ class OwnLinksTest {
         assertEquals(emptyList<IntRange>(), OtpDetector.findRanges(body, "CH", config))
         assertEquals(listOf(16..27), CopyPatterns.ranges(body, Regex("INC\\d+")))
     }
+
+    @Test
+    fun controlCharactersFromTheGatewayAreSkippedButLineBreaksStay() {
+        val config = own(OwnPattern(1, "inc", "(INC\\d+)", link = "https://test.ch/{1}"))
+        val body = "beeinträchtigt; INC\u00004151865"
+        assertEquals(
+            listOf(OwnMatch(16..26, "https://test.ch/INC4151865")),
+            CopyPatterns.ownMatches(body, config.ownCompiled)
+        )
+        assertEquals(emptyList<IntRange>(), OtpDetector.findRanges(body, "CH", config))
+        assertEquals(listOf(0..2), CopyPatterns.ranges("a\nb c", Regex("a\\sb")))
+    }
 }

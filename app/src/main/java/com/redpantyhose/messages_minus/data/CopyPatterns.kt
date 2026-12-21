@@ -174,20 +174,27 @@ object CopyPatterns {
     }
 
     /**
-     * [body] without invisible format characters (zero-width space, soft
-     * hyphen, direction marks), which some senders put inside a number. A
-     * pattern sees the text a reader sees; [original] maps its ranges back.
+     * [body] without invisible characters (zero-width space, soft hyphen,
+     * direction marks, and control characters such as NUL that some SMS
+     * gateways leave in a text), which can sit inside a number. A pattern
+     * sees the text a reader sees; [original] maps its ranges back.
      */
     private class Visible(val text: String, private val offsets: IntArray) {
         fun original(r: IntRange): IntRange = offsets[r.first]..offsets[r.last]
 
         companion object {
+            private fun hidden(c: Char): Boolean = when (Character.getType(c)) {
+                Character.FORMAT.toInt() -> true
+                Character.CONTROL.toInt() -> c != '\n' && c != '\r' && c != '\t'
+                else -> false
+            }
+
             fun of(body: String): Visible {
                 val head = body.take(MAX_TEXT)
                 val out = StringBuilder(head.length)
                 val offsets = IntArray(head.length)
                 head.forEachIndexed { i, c ->
-                    if (Character.getType(c) != Character.FORMAT.toInt()) {
+                    if (!hidden(c)) {
                         offsets[out.length] = i
                         out.append(c)
                     }
