@@ -133,13 +133,17 @@ object CopyableDetector {
     /**
      * What Copy automatically puts on the clipboard for a new text: the
      * one-time code first, then IBAN, tracking number, flight number and
-     * phone number. Switched-off types are skipped.
+     * phone number. Switched-off types are skipped, and so is anything
+     * inside an own pattern's match: the chat doesn't underline it there
+     * either, and a match with "Open as link" opens rather than copies (#32).
      */
     fun autoCopyValue(body: String, region: String?, config: CopyConfig): String? {
         OtpDetector.findRanges(body, region, config).firstOrNull()?.let { r ->
             body.substring(r).filter { it.isLetterOrDigit() }.takeIf { it.isNotEmpty() }?.let { return it }
         }
+        val own = CopyPatterns.ownMatches(body, config.ownCompiled).map { it.range }
         val found = find(body, region, config.types)
+            .filter { c -> own.none { o -> c.range.first <= o.last && o.first <= c.range.last } }
         for (type in listOf(CopyType.IBAN, CopyType.TRACKING, CopyType.FLIGHT, CopyType.PHONE)) {
             found.firstOrNull { it.type == type }?.let { return it.value }
         }
