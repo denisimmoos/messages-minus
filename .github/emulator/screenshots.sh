@@ -38,6 +38,9 @@ contact "Mom" "+15550103"
 contact "Emma" "+15550104"
 contact "Jake" "+15550105"
 contact "Sam" "+15550106"
+contact "Parcel Service" "+15550107"
+contact "City Clinic" "+15550108"
+contact "Bank" "+15550109"
 
 sms +15550107 1 $((1*DAY+2*HOUR)) "Your parcel arrives tomorrow between 9 and 12."
 sms +15550105 2 $((4*DAY)) "Did you send the invoice?"
@@ -65,7 +68,8 @@ demo enter
 demo clock -e hhmm 0941
 demo battery -e level 100 -e plugged false
 demo network -e wifi show -e level 4
-demo network -e mobile show -e datatype lte -e level 4
+demo network -e mobile hide
+demo network -e fully true
 demo notifications -e visible false
 
 unAnr() { # tap Wait on any "isn't responding" dialog the slow emulator shows
@@ -78,7 +82,7 @@ unAnr() { # tap Wait on any "isn't responding" dialog the slow emulator shows
 bounds() { # centre of the first node whose text or description is $1
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   local b
-  b=$(adb shell cat /sdcard/ui.xml | tr -d '\r' | grep -oE "(text|content-desc)=\"$1\"[^>]*bounds=\"\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]\"" | head -1 | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]')
+  b=$(adb shell cat /sdcard/ui.xml | tr -d '\r' | grep -oE "(text|content-desc)=\"$1(\. [^\"]*)?\"[^>]*bounds=\"\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]\"" | head -1 | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]')
   [ -n "$b" ] || { echo "no '$1' on screen" >&2; return 1; }
   read -r x1 y1 x2 y2 < <(echo "$b" | sed 's/\]\[/ /; s/[][]//g; s/,/ /g')
   echo "$(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))"
@@ -116,7 +120,7 @@ shot replying-light
 back; back
 
 # Tap to copy: the code in a text is underlined and copies on a tap.
-tapText "Your one-time code is 482915. Do not share it."; sleep 3
+tapText "Bank"; sleep 3
 shot tap-to-copy-light
 back
 
