@@ -8,7 +8,7 @@ description: >
 
 # Tests
 
-Every code change ships with a JUnit test under `app/src/test/java/...` that covers the changed logic. For a bug fix the test must fail before the fix and pass after it. The full suite (about 2,100 tests) must stay green.
+Every code change ships with a JUnit test under `app/src/test/java/...` that covers the changed logic. For a bug fix the test must fail before the fix and pass after it. The full suite (about 2,450 tests in `app` and `mms`) must stay green.
 
 ## Kinds of tests here
 
@@ -16,6 +16,8 @@ Every code change ships with a JUnit test under `app/src/test/java/...` that cov
 - **Source-parsing tests**: about a dozen tests read `src/main` as text and anchor on declarations (`ArchivedInboundTest`, `BlockedBadgeDismissTest`, `PreviewCoverageTest`, `SettingsScrollStateTest`, `NavTransitionDepthTest`). When a rename breaks one, fix the anchor to be visibility-agnostic (`Regex("(?:private|internal|public)?\\s*fun Name\\(")`), don't revert the change.
 - **Resource tests**: `TranslationParityTest`, `PersianLocaleTest`, `BlockedFolderLabelTest` check the 14 locales (`.agents/skills/translations`).
 - **Preview coverage**: every visual composable in `src/main` needs a preview (`.agents/skills/compose-previews`).
+- **Repository checks** in `ci/`: `UnusedCodeTest` (no declaration nobody calls), `SdkLevelsTest` (min 29, target and compile 37), `EmulatorSmokeTest`, `ReleasePipelineTest`, `SecurityWorkflowTest`, `IssueTemplatesTest`. They read workflow, Gradle and doc files at run time.
+- **Lint**: `./gradlew :app:lintDebug :mms:lintDebug` checks only `NewApi` (an API newer than min SDK 29 without a version check) and fails the build. CI runs it with the tests. For a helper that checks the SDK level itself, annotate it with `@ChecksSdkIntAtLeast` instead of suppressing.
 
 ## Cheap tests on the way (do them)
 
@@ -27,8 +29,8 @@ UI-only code, tests that only raise a number without checking behaviour, anythin
 
 ## How
 
-1. While fixing, re-run only what failed: `./gradlew testDebugUnitTest --tests '<class or pattern>'`.
-2. Before a commit, run the full suite once (`./gradlew testDebugUnitTest --continue`), and find failures in `app/build/test-results/testDebugUnitTest/*.xml`.
+1. While fixing, re-run only what failed: `./gradlew :app:testDebugUnitTest --tests '<class or pattern>'`.
+2. Before a commit, run the full suite once (`./gradlew :app:testDebugUnitTest :mms:testDebugUnitTest --continue`), and find failures in `*/build/test-results/testDebugUnitTest/*.xml`. A test that reads a file outside `src/` may come back from the build cache after only that file changed: add `--rerun-tasks` then.
 3. Never skip, disable or loosen a test to get green.
 
 ## A test finds a bug

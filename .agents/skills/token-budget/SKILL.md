@@ -13,7 +13,7 @@ This applies to every task.
 ## Reading
 
 - Search first (grep for the id, string key or function), then read only the lines around the hit. Read a whole file only when it is short or fully needed.
-- The big files are never read whole: `data/Repository.kt` (about 5,800 lines), `ui/ChatScreen.kt` (about 4,800), `MainActivity.kt` (about 3,200), `data/Db.kt`. Grep, then read a window.
+- The big files are never read whole: `data/Repository.kt` (about 5,400 lines), `ui/ChatScreen.kt` (about 4,100), `MainActivity.kt` (about 2,800), `ui/ConversationsScreen.kt` (about 1,500), `data/Db.kt` (about 600). Grep, then read a window.
 - Read a file once per task. Note what matters instead of reading it again.
 - Never read generated or binary files: `build/`, `app/build/`, `.gradle/`, `*.jar`, `*.apk`, fonts, images.
 - String files are split by screen (`values/strings_*.xml`) and exist in 14 locales: grep the key, never read a whole file.

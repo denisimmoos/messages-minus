@@ -44,7 +44,8 @@ Before writing a second dialog, row or screen of the same kind, search for the f
 
 ## Unused code
 
-- A quick finder: count every identifier in `src/main` (plus manifest and resources) and list declarations that appear only once. Check each by hand: data class fields, delegates and reflection are false positives.
+- `UnusedCodeTest` (`app/src/test/.../ci/`) runs with the suite: it fails on any `fun`, `class`, `object` or `interface` in `app/src/main`, `app/src/debug` or `mms/src/main` whose name appears only once. Delete the declaration; only real entry points (delegate operators, test hooks) go into its `ENTRY_POINTS` list.
+- It doesn't see properties, constants or enum entries: for those, count the identifier by hand (plus manifest and resources). Data class fields, delegates and reflection are false positives.
 - Code used only by its own tests is dead too: remove it with those tests.
 - Never remove an import of `getValue`/`setValue`: Kotlin's `by` delegates use them invisibly.
 

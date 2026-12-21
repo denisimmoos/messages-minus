@@ -26,7 +26,7 @@ Show what most people need first. Hide the rest one tap away.
 
 ```markdown
 **Mark as spam**\
-In the long-press menu of a conversation. New messages from the number are deleted as they arrive, or kept silently in the Blocked folder.
+In the long-press menu of a conversation. New messages from the number are deleted as they arrive, or kept silently in the Spam folder.
 ```
 
 - The control's name in bold on its own line, as the app shows it, ending with `\`.

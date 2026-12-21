@@ -14,11 +14,18 @@ sdk.dir=/path/to/android-sdk
 ## Build and test
 
 ```bash
-./gradlew assembleDebug          # app/build/outputs/apk/debug/
-./gradlew testDebugUnitTest      # JUnit tests in app/src/test and mms/src/test
+./gradlew assembleDebug                      # app/build/outputs/apk/debug/
+./gradlew testDebugUnitTest                  # JUnit tests in app/src/test and mms/src/test
+./gradlew :app:lintDebug :mms:lintDebug      # Android API level check (lint NewApi)
 ```
 
-Every push to `development` runs the tests in GitHub Actions (`.github/workflows/tests.yml`).
+The app targets Android 17 (API 37) and runs on Android 10 (API 29) and newer.
+
+## CI
+
+- `.github/workflows/tests.yml` runs the unit tests and the NewApi lint on every push to any branch that changes the app, the `mms` module, the Gradle files or the CI files. A change to README, docs or skills starts no run.
+- The same workflow starts the debug app on emulators with Android 10, 12, 14 and 17 (`.github/emulator/smoke.sh`): install, default SMS app, receive an SMS, no crash. This runs only for a push that will be released, or when started by hand (**Actions > Tests > Run workflow**).
+- A green run on `development` or `main` starts `.github/workflows/release.yml`, which tags and publishes a new version. How versions and releases work is in `.agents/skills/release/SKILL.md`.
 
 ## Layout
 

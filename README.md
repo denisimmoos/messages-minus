@@ -29,8 +29,9 @@ Tap a feature to open it.
 | [Auto-cleanup](#auto-cleanup) | Old messages of a sender clean themselves up. |
 | [Mark as spam](#mark-as-spam) | Stop a sender for good. |
 | [Archive and Trash](#archive-and-trash) | Where chats and cleaned-up messages go. |
-| [Chats](#chats) | Pin, swipe, select, schedule. |
-| [Notifications](#notifications) | Reply, mark read or delete from the notification. |
+| [Chats](#chats) | Pin, swipe, select, mute, schedule. |
+| [Tap to copy](#tap-to-copy) | Copy codes, numbers and IBANs with one tap. |
+| [Notifications](#notifications) | Copy a code, reply or mark read from the notification. |
 | [Privacy](#privacy) | App lock, locked messages, no screenshots. |
 | [Backup and import](#backup-and-import) | Keep your messages safe. Bring them from another app. |
 
@@ -50,7 +51,7 @@ Cleans up each message once it is older than the days and minutes you set. At mo
 Keeps only the newest messages, for example the last 15.
 
 **Destination**\
-**Archive** (default) keeps cleaned-up messages under **Archive > Cleaned up**. **Trash** moves them to Trash. **Delete** removes them at once, with no way back.
+**Archive** (default) keeps cleaned-up messages under **Archive > Messages**. **Trash** moves them to Trash. **Delete** removes them at once, with no way back.
 
 **Which chats**\
 Only chats with one sender. Groups have no Auto-cleanup. Sent, received and locked messages are cleaned up alike.
@@ -71,8 +72,8 @@ New messages from the sender are dropped. **Keep in the Spam folder** keeps them
 **Move this chat to Trash**\
 Also moves what the sender already sent to Trash.
 
-**Settings > Inbox settings > Spammers**\
-Lists everyone you marked as spam. **Unblock** lets a sender through again.
+**Settings > Chats > Spammers**\
+Lists everyone you marked as spam. **Not spam** lets a sender through again.
 </details>
 
 ### Archive and Trash
@@ -82,13 +83,13 @@ Nothing you put away is gone at once.
 <summary><code>Archive, Trash and Auto-delete</code></summary>
 
 **Archive**\
-The box icon at the top of the list. **Chats** holds the chats you archived. **Cleaned up** holds the messages Auto-cleanup archived. Archive is always there.
+The box icon at the top of the list. **Chats** holds the chats you archived. **Messages** holds single messages you archived and the ones Auto-cleanup archived. Archive is always there.
 
-**Trash**\
-In **Settings > Trash**. Holds chats and messages you deleted. Tapping one restores it.
+**Trash and Spam**\
+In **Settings > Trash and spam**. Trash holds chats and messages you deleted; Spam holds what spammers sent if you chose to keep it. Tapping a chat opens it read-only, with buttons to restore it or delete it for good.
 
 **Settings > Advanced settings > Auto-delete**\
-Empties Trash and Spam after a time you choose, 30 days by default. It never touches the Archive.
+Empties Trash and Spam after a time you choose: 7, 30 (default), 90 or 365 days, set for each folder. It never touches the Archive.
 </details>
 
 ### Chats
@@ -101,19 +102,35 @@ The things you do every day.
 Long press a chat, then **Pin**. Pinned chats stay at the top.
 
 **Swipe**\
-Swipe a chat left or right to archive, delete, mark read or mark as spam. Choose the actions in **Settings > Inbox settings**.
+Swipe a chat left or right to archive, delete, mark read or mark as spam. Choose the actions in **Settings > Chats > Swipe actions**.
 
 **Select**\
-Tap the select button at the top. Delete, archive or mark as read many chats at once. **Select all** and **Mark as read** marks everything read.
+Tap the select button at the top. Delete, archive, mute or mark as read many chats at once. **Select all** and **Mark as read** marks everything read.
+
+**Mute**\
+Open a chat's details and tap **Mute**: 1 hour, 8 hours, 1 week or always. New texts still arrive and show in the notification shade, but without sound, vibration or pop-up.
 
 **Schedule**\
 Long press the send button. Pick a date and a time. **Settings > Scheduled messages** lists what is waiting. If exact alarms are off, the app warns you first, because Android may then send late.
 
-**Delayed sending**\
-In **Settings > Inbox settings**. Gives you a few seconds to take a message back.
+**Sending**\
+In **Settings > Chats > Sending**. **Delayed sending** gives you a few seconds to take a message back. **Delivery reports** tell you when an SMS arrived. **Location links** chooses the map a shared location opens in: OpenStreetMap (default), Google, Apple, Bing or your own link.
+</details>
 
-**Codes**\
-One-time passwords are highlighted, so you find them at a glance.
+### Tap to copy
+Codes, numbers and IBANs are underlined. One tap copies them.
+
+<details>
+<summary><code>What can be copied</code></summary>
+
+**Settings > Chats > Tap to copy**\
+One-time codes, phone numbers, IBANs and tracking numbers are on by default; flight numbers are off. Long press an entry to see its patterns.
+
+**Your own patterns**\
+Add a regex to copy anything else. The part in brackets is what gets copied.
+
+**Copy automatically**\
+Off by default. When on, the code or number of a new text goes straight to the clipboard, marked sensitive.
 </details>
 
 ### Notifications
@@ -122,8 +139,8 @@ Most messages need no app at all.
 <details>
 <summary><code>Actions and sounds</code></summary>
 
-**Copy code, Copy, Reply, Mark as read**\
-Buttons on the notification, at most three, in that order. Switch Reply and Mark as read on or off in **Settings > Advanced settings > Notifications**.
+**OTP, Copy, Reply, Mark as read**\
+Buttons on the notification, at most three, in that order. **OTP** copies the code. Switch Reply and Mark as read on or off in **Settings > Notifications**.
 
 **Suggested replies**\
 One-tap answers above the message box and on the notification.
@@ -158,7 +175,7 @@ Saves everything in a file, encrypted with a PIN of 6 to 16 digits, in a folder 
 Backs up by itself, daily or weekly, encrypted with the same PIN. The newest three are kept.
 
 **Settings > Import messages**\
-Restores a Messages⁻ backup. Merge keeps your current messages; Restore replaces them.
+Restores a Messages⁻ backup. **Add to my messages** keeps your current messages; **Replace all** replaces them.
 </details>
 
 ## 🔒 Privacy and permissions
@@ -170,14 +187,15 @@ The app has no internet permission. Messages, contacts and backups never leave t
 
 | Permission | Only for |
 |---|---|
-| SMS and MMS | Sending, receiving and reading messages |
-| Contacts | Names and photos |
-| Notifications | New messages (Android 13+) |
-| Phone state | Choosing a SIM on dual-SIM phones |
-| Photos and media | Attachments |
-| Location | Sharing your location in a chat |
-| Alarms and reminders | Sending scheduled messages on time |
-| Full-screen notifications | Showing a new message over the lock screen (Android 14+) |
+| Default SMS app (SMS and MMS) | Sending, receiving and reading messages |
+| Notifications | Showing new messages (Android 13+) |
+| Alarms and reminders | Sending scheduled messages on time (Android 12+) |
+| Full-screen pop-ups | Waking the screen for a new message (Android 14+) |
+| Contacts | Names and pictures in your chats |
+| Phone | Choosing the SIM card for a text |
+| Location | Sending where you are, only when you attach it |
+
+Attachments go through Android's picker, so the app asks for no photo or file permission.
 
 **Settings > Permissions** shows each one, needed first, with a tap to allow or remove it. The first start walks through them once.
 </details>
@@ -192,12 +210,12 @@ The app has no internet permission. Messages, contacts and backups never leave t
 | Play Protect blocks the install | Sideloaded SMS apps get flagged. Tap **More details > Install anyway**. |
 | No new messages arrive | Make Messages⁻ the default SMS app in Android's **Default apps**. |
 | An update won't install | The APK was signed with another key. Install releases from this repo only. |
-| Messages from a sender vanish | Check **Auto-cleanup** of that chat, and **Settings > Inbox settings > Spammers**. |
+| Messages from a sender vanish | Check **Auto-cleanup** of that chat, and **Settings > Chats > Spammers**. |
 </details>
 
 ## 📥 Install
 
-Download `messages-minus-<version>.apk` from the [latest release](https://github.com/denisimmoos/messages-minus/releases/latest). Betas come first, under [Releases](https://github.com/denisimmoos/messages-minus/releases). Updates keep your messages. Messages⁻ installs next to the original Messages app and does not share data with it.
+Download `messages-minus-v<version>.apk` from the [latest release](https://github.com/denisimmoos/messages-minus/releases/latest). Betas come first, under [Releases](https://github.com/denisimmoos/messages-minus/releases). Updates keep your messages. Messages⁻ installs next to the original Messages app and does not share data with it.
 
 Needs Android 10 or newer.
 

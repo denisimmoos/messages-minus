@@ -1,9 +1,9 @@
 ---
 name: emulator-testing
 description: >
-  Verify a change of Messages⁻: JUnit tests, then (only on a machine
-  with hardware acceleration) an emulator with a working modem for SMS, then
-  the user's phone test. Diagnostics as an assertion surface instead of
+  Verify a change of Messages⁻: JUnit tests, then the CI emulator job
+  on Android 10, 12, 14 and 17 (or a local emulator with hardware
+  acceleration), then the user's phone test. Diagnostics as an assertion surface instead of
   screenshots. Use when testing a fix.
 ---
 
@@ -15,11 +15,12 @@ Say for each change which layers were done.
 
 See `.agents/skills/test-coverage`.
 
-## 2. Emulator (only with KVM or a desktop hypervisor)
+## 2. Emulator
 
-Cloud containers have no KVM: skip this layer there and say so. On a desktop:
+Cloud containers have no KVM: run it there through CI, not locally.
 
-- Images: Android 11 (API 30) and 12 (API 31) are the standing pair; add the current target (API 36) for version-dependent code. AOSP images match a FOSS app.
+- **CI**: the `emulator` job in `.github/workflows/tests.yml` runs `.github/emulator/smoke.sh` on Android 10, 12, 14 and 17 (API 29, 31, 34, 37; google_apis x86_64): install, take the SMS role, open, receive an SMS into the app's database, no crash. It runs only for a push that will be released, or by hand (**Actions > Tests > Run workflow** on a branch). Start it by hand for version-dependent changes.
+- On a desktop with a hypervisor, use the same four images.
 - Start headless: `emulator -avd <avd> -port <even port> -no-boot-anim -no-snapshot &`, then wait for `adb -s emulator-<port> shell getprop sys.boot_completed` = 1. The serial follows the even console port; the adb endpoint is console+1.
 - Make the app the default SMS app: `adb shell cmd role add-role-holder android.app.role.SMS com.redpantyhose.messages_minus`.
 - Inbound SMS: `adb emu sms send +15550100 "text"`. It needs a SIM: `getprop gsm.sim.state` must be `LOADED`. On hosts without a global IPv6 address the modem fails (`Unable to connect character device modem`); an `LD_PRELOAD` shim that clears `AI_ADDRCONFIG` for the emulator fixes it.

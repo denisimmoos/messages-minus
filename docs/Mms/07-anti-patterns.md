@@ -25,8 +25,8 @@ and the cursor is closed twice.
 **A transfer helper that returns false on success.** The persist/transfer result
 is hard-coded false, so the caller overwrites a good result with an I/O error.
 → Symptom: successfully downloaded MMS reported as failed, then retried forever.
-→ Here: the HTTP result type separates `Success` from `Failure`; returning
-  failure from a success path is not expressible.
+→ Here: the platform reports the result as a code, and `MmsResultCode` maps
+  it in one place; a success code cannot turn into a failure.
 
 **A failed-send update that matches nothing.** An in-source TODO admits the
 `content://mms-sms/pending` update silently matches no rows.
@@ -85,8 +85,8 @@ removed from Play devices.
 **`org.apache.http.legacy` is declared `required="false"`.** On a device without
 it, every HTTP path throws `NoClassDefFoundError`. This is in our build today.
 
-→ Here: none of it. OkHttp 4, no hidden-API copies, no DRM path, no optional
-system library.
+→ Here: none of it. No HTTP client at all (the platform transport carries the
+bytes), no hidden-API copies, no DRM path, no optional system library.
 
 ### Android rot
 
@@ -115,7 +115,8 @@ This is the exact failure the repo already documents for theme resolution, where
 a report and the renderer disagreed. **A decision that appears twice will
 eventually disagree.**
 
-→ Here: `MmscHttpClient` states one success rule, in one place, with a test.
+→ Here: there is no HTTP stack in this module. The platform owns the transaction,
+and `MmsResultCode` states the one rule for its result, with a test.
 
 ---
 
@@ -167,10 +168,10 @@ a date in 1970.
 in the parser: a forged `data-length` must be compared against the bytes
 remaining *before* allocating, or a hostile push becomes an allocation flood.
 
-**A silent fallback instead of a typed failure.** An APN that resolves to nothing
-produces an empty MMSC, which surfaces much later as a `MalformedURLException` in
-the HTTP client. The real problem — no APN — is never named.
-→ Return a typed `INVALID_APN` and say so.
+**A silent fallback instead of a typed failure.** A failure that is mapped to a
+generic error hides its cause. The platform's result codes (HTTP failure,
+I/O error, disabled by carrier, unable to connect) each keep their own name in `MmsResultCode`, so Diagnostics can
+name the real problem.
 
 ---
 
@@ -178,14 +179,16 @@ the HTTP client. The real problem — no APN — is never named.
 
 Recorded so nobody spends time trying to "fix" them.
 
-**`NET_CAPABILITY_MMS` binding generally requires being the default SMS app.** The
-direct-MMSC transport is expected to work only in that configuration. This is a
-platform policy, and it is why a second transport ships: when a carrier behaves
-differently, it is a setting rather than a hotfix.
+**`NET_CAPABILITY_MMS` binding generally requires being the default SMS app.** A
+direct-MMSC transport would work only in that configuration and needs the
+`INTERNET` permission, which is why only the platform transport ships.
 
 **The MMSC URL is not ours to resolve.** The platform resolves it from the
-telephony APN database. Our own resolver reads the same provider table, which
-access rules have progressively tightened.
+telephony APN database when it runs the transaction.
+
+**Some countries have switched MMS off.** Swiss carriers shut down MMS in
+2023–24. The app reads the SIM's country and dims the media tiles there
+(`SimMmsCheck`, `MmsShutdown`); there is no code fix for a network without MMS.
 
 **Response PDUs are addressed to the content-location, not always the MMSC.** Only
 when the carrier sets `enabledNotifyWapMMSC`. Getting this wrong means the ack

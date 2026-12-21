@@ -23,17 +23,27 @@ and the reason it is shaped as it is.
 
 ## Documents
 
-| # | Document | Covers |
-|---|---|---|
-| 01 | [architecture.md](architecture.md) | Layers, dependency rules, the transport seam |
-| 02 | [pdu-wire-format.md](02-pdu-wire-format.md) | **The contract.** WSP primitives, headers, multipart |
-| 03 | provider-contract.md | `content://mms` schema, columns, URI shapes |
-| 04 | send-path.md | Outbound, step by step |
-| 05 | receive-path.md | WAP push through to notification |
-| 06 | network-apn-carrier.md | APN, MMSC, binding, carrier profiles |
-| 07 | [anti-patterns.md](07-anti-patterns.md) | What we are fixing, and what would fix it again |
-| 08 | migration.md | Cutting over from `android-smsmms` |
-| 09 | testing.md | What is asserted, and where |
+| Document | Covers |
+|---|---|
+| [02-pdu-wire-format.md](02-pdu-wire-format.md) | **The contract.** WSP primitives, headers, multipart |
+| [07-anti-patterns.md](07-anti-patterns.md) | What we fixed, and what would break it again |
+
+The other planned chapters (architecture, provider contract, send and receive
+paths, carrier setup, migration, testing) were never written; the code and its
+KDoc are the reference for those.
+
+## Layout
+
+| Package | Holds |
+|---|---|
+| `pdu/` | WSP primitives, headers, PDU parser and composer |
+| `smil/` | SMIL build, parse and serialise |
+| `fit/` | Fitting attachments to a carrier's size and dimension limits |
+| `net/` | Carrier profiles and MMS result codes |
+| `spi/` | The interfaces the app implements or calls |
+| `store/` | Reading and writing `content://mms` |
+| `transport/` | The platform transport (`SmsManager`) |
+| `debug/` | Diagnostics for debug builds |
 
 Read 02 before touching `pdu/`. It is the specification the code implements; the
 tests pin the parts of it that round-tripping cannot catch.
@@ -46,9 +56,10 @@ tests pin the parts of it that round-tripping cannot catch.
 - SMIL generation and parsing
 - Persistence against the telephony provider
 - Attachment fitting to a carrier's size and dimension limits
-- Retry policy, carried over from the existing `MmsRetry` semantics
-- Two transports behind one interface: direct-to-MMSC, and the platform
-  `SmsManager`
+- One transport behind an interface: the platform's
+  `SmsManager.sendMultimediaMessage` / `downloadMultimediaMessage`. The module
+  has no HTTP client and opens no socket, which keeps the app free of the
+  `INTERNET` permission. Retry policy lives in the app (`MmsRetry`).
 
 **Not in scope, deliberately**
 
@@ -84,12 +95,13 @@ whatever a carrier pushed at us. See the hostile-input table in 02.
 **No allocation from an unvalidated length.** Check against the bytes remaining
 first. This is the check that stops a hostile push becoming an allocation flood.
 
-**One rule per decision, stated once.** HTTP success, retry classification, image
+**One rule per decision, stated once.** Result codes, retry classification, image
 sizing and carrier limits each have exactly one owner. A second implementation is
 a second answer waiting to disagree.
 
-**Both transports ship.** The seam exists so a carrier that behaves differently
-on one path is a setting change, not a hotfix.
+**Only the platform transport ships.** A direct-to-MMSC client existed and was
+removed: it needed the `INTERNET` permission. The `MmsTransport` seam stays so
+tests can run without the platform.
 
 ## Testing
 
@@ -110,5 +122,5 @@ Coverage that matters most, in order:
 4. **Provider write ordering** — parts before the message row.
 5. **Routing and budgets** in the fitter.
 
-Every change to this package ships with a JUnit test here **and** a
-`scripts/test-*.sh` regression script, per the repo's hard rules.
+Every change to this package ships with a JUnit test here, per the rules in
+[AGENTS.md](../../AGENTS.md).

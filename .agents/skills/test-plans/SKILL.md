@@ -8,7 +8,7 @@ description: >
 
 # Test plans for phone builds
 
-No phone is connected and the cloud has no emulator, so the user's phone test is the last check. A test plan makes it quick and repeatable.
+No phone is connected, and the CI emulators only check the basics (`.agents/skills/emulator-testing`), so the user's phone test is the last check. A test plan makes it quick and repeatable.
 
 ## When
 

@@ -13,8 +13,8 @@ Ask the user which one. Never release without an explicit ok.
 ## Debug build for the phone
 
 - **After every change, ask Denis whether he wants a debug app.** Build and hand it over only when he says yes.
-- `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk` (about 20 MB: not shrunk).
-- It installs next to the real app, like mighty-calendar-alarms' debug builds: app id `com.redpantyhose.messages_minus.debug`, launcher name "Messages⁻ Debug", an orange icon, version `<name>-debug-<short commit>`. It has its own data. It receives SMS only while it is the default SMS app.
+- `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk` (not shrunk).
+- It installs next to the real app: app id `com.redpantyhose.messages_minus.debug`, launcher name "Messages⁻ Debug", an orange icon, version `<name>-debug-<short commit>`. It has its own data. It receives SMS only while it is the default SMS app.
 - It is signed with the committed `app/debug.keystore` (passwords `android`, alias `androiddebugkey`, not secret), so every debug build from any machine installs over the last one.
 - Build it after committing, so the commit in its version is the one pushed.
 - The user has no cable. Hand it over as a file:
@@ -44,7 +44,8 @@ Even minor = stable on `main` (1.2.0, 1.2.1), no dash. Odd minor = pre-release o
 ## Traps
 
 - A test that passes alone can fail in the full run: source-parsing tests read `src/main` as text and break on renames (see `AGENTS.md`).
-- `lintDebug` has many old errors from upstream; CI does not run it. Don't add new ones.
+- Lint checks only `NewApi` and fails the build (`.agents/skills/test-coverage`); CI runs it with the tests. Other lint checks have many old upstream findings and are off.
+- A release push also runs the emulator job on Android 10, 12, 14 and 17 (`.agents/skills/emulator-testing`). If it fails or is cancelled, Tests is not green and nothing is released.
 - Never reuse or move a tag. A failed release gets a new version.
 - Play Protect blocks a downloaded SMS app on install ("harmful app blocked"). That is not a signing problem: **More details > Install anyway**. Say so in the test plan.
 - From a Claude cloud session the GitHub proxy can push and read Actions runs, but can't change repository settings (default branch, rename) or read or set secrets. Ask the user to do those, with the exact name (`SIDELOAD_KEYSTORE_BASE64`) and the file to paste (`messages-signing/` in the shared files).
