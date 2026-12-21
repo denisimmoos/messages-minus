@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">Autentique para acessar suas mensagens</string>
-    <string name="lock_unlock_title">Desbloquear o Messages⁻</string>
+    <string name="lock_unlock_title">Desbloquear o M⁻</string>
     <string name="lock_auth_subtitle">Autentique para revelar estas mensagens</string>
     <string name="lock_change_app_lock_title">Confirme para alterar o bloqueio do app</string>
     <string name="lock_change_app_lock_subtitle">Sua digital, seu rosto ou seu PIN confirma que é você</string>
@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Definir como app SMS padrão?</string>
-    <string name="default_sms_message">O Messages⁻ não é seu app SMS padrão, então as mensagens novas vão para outro app. Defina-o como padrão para enviar e receber mensagens aqui.</string>
+    <string name="default_sms_message">O M⁻ não é seu app SMS padrão, então as mensagens novas vão para outro app. Defina-o como padrão para enviar e receber mensagens aqui.</string>
     <string name="default_sms_set">Definir padrão</string>
 
     <!-- Notifications -->
@@ -105,6 +105,6 @@
     <string name="notif_action_copy">Copiar</string>
     <string name="notif_message_copied">Mensagem copiada</string>
     <string name="notifications_off_title">As notificações estão desativadas</string>
-    <string name="notifications_off_message">Mensagens novas chegam sem pop-up nem som. Ative as notificações do Messages⁻ nas configurações do Android.</string>
+    <string name="notifications_off_message">Mensagens novas chegam sem pop-up nem som. Ative as notificações do M⁻ nas configurações do Android.</string>
     <string name="notifications_off_open">Abrir configurações</string>
 </resources>

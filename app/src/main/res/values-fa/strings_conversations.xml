@@ -27,7 +27,7 @@
     <string name="conversations_back_to_top">بازگشت به بالا</string>
     <string name="conversations_spam_blocked_empty">هرزنامه‌ای نیست</string>
     <string name="conversations_allow_sms_access">اجازه دسترسی به SMS</string>
-    <string name="conversations_sms_permission">Messages⁻ برای نمایش گفتگوها در اینجا به اجازهٔ خواندن پیامک‌های SMS شما نیاز دارد.</string>
+    <string name="conversations_sms_permission">M⁻ برای نمایش گفتگوها در اینجا به اجازهٔ خواندن پیامک‌های SMS شما نیاز دارد.</string>
 
     <string name="spam_empty">خالی</string>
     <plurals name="spam_empty_confirm">

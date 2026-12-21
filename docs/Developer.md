@@ -1,6 +1,6 @@
 # Developer guide
 
-Messages⁻ builds from the command line; Android Studio is optional.
+M⁻ builds from the command line; Android Studio is optional.
 
 ## You need
 

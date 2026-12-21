@@ -1,7 +1,7 @@
 ---
 name: token-budget
 description: >
-  Work token-efficiently in Messages⁻: search before reading, read only
+  Work token-efficiently in M⁻: search before reading, read only
   the needed lines, trim command output, short answers. A rule for every
   task, not only on request.
 ---

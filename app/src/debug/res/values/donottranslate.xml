@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Launcher name of the debug build, which installs next to the real app. -->
-    <string name="app_label_debug" translatable="false">Messages⁻ Debug</string>
+    <string name="app_label_debug" translatable="false">M⁻ Debug</string>
 </resources>

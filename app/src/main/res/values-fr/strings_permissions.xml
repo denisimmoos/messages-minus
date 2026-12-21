@@ -28,11 +28,11 @@
     <string name="permission_allow">Autoriser</string>
     <string name="permission_off">Désactivée</string>
     <string name="permission_approximate">Approximative</string>
-    <string name="setup_title">Configurer Messages⁻</string>
+    <string name="setup_title">Configurer M⁻</string>
     <string name="setup_message">Autorisez ce dont l\'appli a besoin. Vous pourrez tout modifier plus tard dans Paramètres › Autorisations.</string>
     <string name="setup_later">Plus tard</string>
     <string name="setup_continue">Continuer</string>
     <string name="schedule_late_title">Il risque de partir en retard</string>
-    <string name="schedule_late_message">Messages⁻ n\'a pas le droit de régler des alarmes. Android peut alors retenir un message programmé plusieurs minutes quand le téléphone est en veille. Autorisez « Alarmes et rappels » pour l\'envoyer à la minute près.</string>
+    <string name="schedule_late_message">M⁻ n\'a pas le droit de régler des alarmes. Android peut alors retenir un message programmé plusieurs minutes quand le téléphone est en veille. Autorisez « Alarmes et rappels » pour l\'envoyer à la minute près.</string>
     <string name="schedule_late_anyway">Programmer quand même</string>
 </resources>

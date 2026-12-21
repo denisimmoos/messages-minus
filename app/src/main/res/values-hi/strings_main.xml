@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">अपने संदेशों तक पहुँचने के लिए प्रमाणीकृत करें</string>
-    <string name="lock_unlock_title">Messages⁻ अनलॉक करें</string>
+    <string name="lock_unlock_title">M⁻ अनलॉक करें</string>
     <string name="lock_auth_subtitle">इन संदेशों को दिखाने के लिए प्रमाणीकृत करें</string>
     <string name="lock_change_app_lock_title">ऐप लॉक बदलने की पुष्टि करें</string>
     <string name="lock_change_app_lock_subtitle">आपकी उंगली, चेहरा या पिन यह पुष्टि करता है कि आप ही हैं</string>
@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">डिफ़ॉल्ट SMS एप के रूप में सेट करें?</string>
-    <string name="default_sms_message">Messages⁻ आपका डिफ़ॉल्ट SMS एप नहीं है, इसलिए नए संदेश किसी दूसरे एप में जाते हैं। यहाँ संदेश भेजने और पाने के लिए इसे डिफ़ॉल्ट बनाएँ।</string>
+    <string name="default_sms_message">M⁻ आपका डिफ़ॉल्ट SMS एप नहीं है, इसलिए नए संदेश किसी दूसरे एप में जाते हैं। यहाँ संदेश भेजने और पाने के लिए इसे डिफ़ॉल्ट बनाएँ।</string>
     <string name="default_sms_set">डिफ़ॉल्ट सेट करें</string>
 
     <!-- Notifications -->
@@ -105,6 +105,6 @@
     <string name="notif_action_copy">कॉपी करें</string>
     <string name="notif_message_copied">संदेश कॉपी हो गया</string>
     <string name="notifications_off_title">सूचनाएँ बंद हैं</string>
-    <string name="notifications_off_message">नए संदेश बिना पॉप-अप या आवाज़ के आते हैं। Android सेटिंग में Messages⁻ की सूचनाएँ चालू करें।</string>
+    <string name="notifications_off_message">नए संदेश बिना पॉप-अप या आवाज़ के आते हैं। Android सेटिंग में M⁻ की सूचनाएँ चालू करें।</string>
     <string name="notifications_off_open">सेटिंग खोलें</string>
 </resources>

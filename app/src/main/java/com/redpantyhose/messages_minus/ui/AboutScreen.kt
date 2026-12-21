@@ -124,7 +124,7 @@ internal object AboutLinks {
      * title is read next to everybody else's English reports.
      */
     fun issueTitle(versionName: String): String =
-        "Messages⁻ $versionName on Android ${Build.VERSION.RELEASE}"
+        "M⁻ $versionName on Android ${Build.VERSION.RELEASE}"
 
     fun issueUrl(title: String, body: String): String {
         val base = "$issuesUrl?title=${queryValue(title)}"

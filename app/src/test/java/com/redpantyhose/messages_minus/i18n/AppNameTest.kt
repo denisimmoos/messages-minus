@@ -7,7 +7,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The name users see is "Messages⁻" with a raised minus (U+207B) in every
+ * The name users see is "M⁻" with a raised minus (U+207B) in every
  * locale; "messages-minus" is only the technical name.
  */
 class AppNameTest {
@@ -25,9 +25,10 @@ class AppNameTest {
         assertEquals(14, dirs.size)
         for (dir in dirs) {
             val main = File(dir, "strings_main.xml").readText()
-            assertTrue("${dir.name} app_name", main.contains("<string name=\"app_name\">Messages\u207B</string>"))
+            assertTrue("${dir.name} app_name", main.contains("<string name=\"app_name\">M\u207B</string>"))
             dir.listFiles()!!.forEach {
                 assertFalse("${dir.name}/${it.name} still says Messages Minus", it.readText().contains("Messages Minus"))
+                assertFalse("${dir.name}/${it.name} still says Messages\u207B", it.readText().contains("Messages\u207B"))
             }
         }
     }
@@ -35,8 +36,9 @@ class AppNameTest {
     @Test
     fun theReadmeSaysItIsAForkAndCreditsTheOriginal() {
         val readme = File(root, "README.md").readText()
-        assertTrue(readme.startsWith("<!--suppress CheckImageSize -->\n# Messages\u207B"))
+        assertTrue(readme.startsWith("<!--suppress CheckImageSize -->\n# M\u207B\n\n**SMS, MMS, and it cleans up after itself.**\n"))
         assertTrue(readme.contains("It is a fork of [Messages](https://github.com/an1ndra/Messages)"))
         assertFalse(readme.contains("Messages Minus"))
+        assertFalse("the old name Messages\u207B is gone", readme.contains("Messages\u207B"))
     }
 }

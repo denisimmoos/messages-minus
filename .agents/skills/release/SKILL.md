@@ -1,7 +1,7 @@
 ---
 name: release
 description: >
-  Build an APK for the user's phone or publish a release of Messages⁻:
+  Build an APK for the user's phone or publish a release of M⁻:
   the debug build, the release key, version numbers, release notes,
   release.yml, and the known traps.
 ---
@@ -14,14 +14,14 @@ Ask the user which one. Never release without an explicit ok.
 
 - **After every change, ask Denis whether he wants a debug app.** Build and hand it over only when he says yes.
 - `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk` (not shrunk).
-- It installs next to the real app: app id `com.redpantyhose.messages_minus.debug`, launcher name "Messages⁻ Debug", an orange icon, version `<name>-debug-<short commit>`. It has its own data. It receives SMS only while it is the default SMS app.
+- It installs next to the real app: app id `com.redpantyhose.messages_minus.debug`, launcher name "M⁻ Debug", an orange icon, version `<name>-debug-<short commit>`. It has its own data. It receives SMS only while it is the default SMS app.
 - It is signed with the committed `app/debug.keystore` (passwords `android`, alias `androiddebugkey`, not secret), so every debug build from any machine installs over the last one.
 - Build it after committing, so the commit in its version is the one pushed.
 - The user has no cable. Hand it over as a file:
   - In a Claude project thread: copy it to the shared files folder as `messages-cleanup/messages-minus-debug-<short commit>.apk` and attach it, with its test plan (`.agents/skills/test-plans`).
   - Locally: give the user the path.
 
-The real app (`com.redpantyhose.messages_minus`, "Messages⁻") comes only from releases.
+The real app (`com.redpantyhose.messages_minus`, "M⁻") comes only from releases.
 
 ## Versions
 
@@ -36,7 +36,7 @@ Even minor = stable on `main` (1.2.0, 1.2.1), no dash. Odd minor = pre-release o
    - run the **full** unit suite and build the release APK once: `CI=1 ./gradlew :app:assembleRelease` (unsigned) or with `RELEASE_KEYSTORE`, `KEYSTORE_PASSWORD`, `KEY_PASSWORD`, `KEY_ALIAS=sideload` set. R8 shrinks only the release build: a missing keep rule in `app/proguard-rules.pro` crashes it at launch while debug builds work.
 1. Raise `versionName` and `versionCode` in `app/build.gradle.kts` (literal values; F-Droid reads them).
 2. Optional release notes in `docs/release-notes/v<version>.md`; without them GitHub lists the changes.
-   A release on `main` (a version without a dash) **must** have release notes, and they open with a new limerick about Messages⁻ and what this release brings: five lines, rhyme AABBA, then a blank line and the notes. Write a fresh one every time, never reuse one, and keep names and personal data out of it. Pre-releases on `development` get no limerick. ReleaseLimerickTest checks it.
+   A release on `main` (a version without a dash) **must** have release notes, and they open with a new limerick about M⁻ and what this release brings: five lines, rhyme AABBA, then a blank line and the notes. Write a fresh one every time, never reuse one, and keep names and personal data out of it. Pre-releases on `development` get no limerick. ReleaseLimerickTest checks it.
    Add the version on top of the `app-version` list in both `.github/ISSUE_TEMPLATE/*.yml` (IssueTemplatesTest checks it).
 3. One commit, push after the user's ok (`.agents/skills/branches`).
 4. `.github/workflows/tests.yml` runs; after it is green on `development` or `main`, `.github/workflows/release.yml` creates the tag and the release with the signed APK (`messages-minus-v<version>.apk`). A version on the wrong branch is skipped with a notice. It needs the repository secret `SIDELOAD_KEYSTORE_BASE64` (`SIDELOAD_PASSWORD` optional, default `sideload`) and checks the signer is `CN=Messages sideload` (the release key's historic name; its file is `messages-signing/sideload.keystore` in the shared files, never committed), so every release installs over the last.

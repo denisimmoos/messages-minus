@@ -1,17 +1,17 @@
-# AGENTS.md: Messages⁻
+# AGENTS.md: M⁻
 
 Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offline SMS/MMS app for Android.
 **Kotlin + Jetpack Compose + Material 3**, min SDK 29 (Android 10), target and compile SDK 37 (Android 17).
 
 - Repo: `denisimmoos/messages-minus`. Default and work branch **`development`** (pre-releases); `main` gets the stable releases; `Develop` mirrors upstream.
 - App id and code package `com.redpantyhose.messages_minus` (sources under `com/redpantyhose/messages_minus/`), so it installs next to the original app.
-- The name users see is **Messages⁻**, with a raised minus (U+207B), everywhere: label, About, share texts, README, release titles. `messages-minus` is only the technical name (repo, APK file, app id).
+- The name users see is **M⁻**, with a raised minus (U+207B), everywhere: label, About, share texts, README, release titles. `messages-minus` is only the technical name (repo, APK file, app id).
 - About links follow the build: a version with a dash links to `development`, a stable one to `main` (`AboutLinks.branchFor`).
 
 ## Environment
 
 ```bash
-./gradlew assembleDebug                # "Messages⁻ Debug", installs next to the real app
+./gradlew assembleDebug                # "M⁻ Debug", installs next to the real app
 ./gradlew testDebugUnitTest            # JUnit, app/src/test/java/... and mms/src/test/java/...
 ./gradlew :app:lintDebug :mms:lintDebug   # lint NewApi only: an API call newer than min SDK 29 fails
 ```

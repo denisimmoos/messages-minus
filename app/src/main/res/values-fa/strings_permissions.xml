@@ -28,11 +28,11 @@
     <string name="permission_allow">اجازه دادن</string>
     <string name="permission_off">خاموش</string>
     <string name="permission_approximate">تقریبی</string>
-    <string name="setup_title">راه‌اندازی Messages⁻</string>
+    <string name="setup_title">راه‌اندازی M⁻</string>
     <string name="setup_message">آنچه برنامه لازم دارد را مجاز کنید. بعداً می‌توانید هر کدام را در تنظیمات › مجوزها تغییر دهید.</string>
     <string name="setup_later">بعداً</string>
     <string name="setup_continue">ادامه</string>
     <string name="schedule_late_title">ممکن است دیر ارسال شود</string>
-    <string name="schedule_late_message">Messages⁻ اجازهٔ تنظیم زنگ ندارد. در این حالت اندروید ممکن است پیام زمان‌بندی‌شده را تا چند دقیقه نگه دارد، وقتی گوشی بیکار است. «زنگ‌ها و یادآورها» را مجاز کنید تا سر دقیقه ارسال شود.</string>
+    <string name="schedule_late_message">M⁻ اجازهٔ تنظیم زنگ ندارد. در این حالت اندروید ممکن است پیام زمان‌بندی‌شده را تا چند دقیقه نگه دارد، وقتی گوشی بیکار است. «زنگ‌ها و یادآورها» را مجاز کنید تا سر دقیقه ارسال شود.</string>
     <string name="schedule_late_anyway">در هر حال زمان‌بندی کن</string>
 </resources>

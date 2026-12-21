@@ -56,7 +56,7 @@ class AboutLinksTest {
     fun theIssueTitleNamesTheBuildThatReported() {
         val title = AboutLinks.issueTitle("1.0.31")
         assertTrue("title should name the version: $title", title.contains("1.0.31"))
-        assertTrue("title should say it came from Messages⁻: $title", title.startsWith("Messages⁻ "))
+        assertTrue("title should say it came from M⁻: $title", title.startsWith("M⁻ "))
     }
 
     @Test
@@ -182,7 +182,7 @@ class AboutLinksTest {
             .find(res)?.groupValues?.get(1)
         require(entry != null) { "about_share_text is missing" }
         assertTrue("the release link needs a slot: $entry", entry.contains("%1\$s"))
-        assertFalse("Messages⁻ is not on F-Droid: $entry", entry.contains("F-Droid") || entry.contains("%2\$s"))
+        assertFalse("M⁻ is not on F-Droid: $entry", entry.contains("F-Droid") || entry.contains("%2\$s"))
     }
 
     @Test
@@ -220,7 +220,7 @@ class AboutLinksTest {
     fun aboutNamesTheAppLicenceAndPointsToTheReadmeNotAStar() {
         val values = java.io.File(projectFile("app/src/main/res/values/strings_settings.xml")).readText()
         val intro = Regex("""name="about_licences_intro">([^<]*)<""").find(values)!!.groupValues[1]
-        assertTrue(intro, intro.contains("Messages⁻") && intro.contains("GPL v3") && intro.contains("an1ndra"))
+        assertTrue(intro, intro.contains("M⁻") && intro.contains("GPL v3") && intro.contains("an1ndra"))
         assertTrue("the star row is gone", !values.contains("about_star_"))
         assertTrue(java.io.File(projectFile("LICENSE")).readText().contains("GNU GENERAL PUBLIC LICENSE"))
         assertTrue(java.io.File(projectFile("LICENSE")).readText().contains("Version 3"))

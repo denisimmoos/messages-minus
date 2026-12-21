@@ -1,20 +1,22 @@
 <!--suppress CheckImageSize -->
-# Messages⁻
+# M⁻
+
+**SMS, MMS, and it cleans up after itself.**
 
 [![Latest release](https://img.shields.io/github/v/release/denisimmoos/messages-minus?sort=semver&label=release)](https://github.com/denisimmoos/messages-minus/releases/latest) [![Latest beta](https://img.shields.io/github/v/tag/denisimmoos/messages-minus?include_prereleases&sort=semver&label=beta)](https://github.com/denisimmoos/messages-minus/tags)
 
-Messages⁻ is an SMS app that does the bare minimum, and does it well. It sends and receives SMS and MMS, and it cleans up after itself. The app has no internet permission.
+M⁻ is an SMS app that does the bare minimum, and does it well. The app has no internet permission.
 
 It is a fork of [Messages](https://github.com/an1ndra/Messages) by [an1ndra](https://github.com/an1ndra).
 
 > [!NOTE]
-> **Why this fork:** I wanted an SMS app that does only what I need. I loved the original Messages app: an1ndra built a beautiful, private and careful app, and this fork stands entirely on that work. For me it had grown too big, and it was missing the cleanup features I wanted. So Messages⁻ takes things away and adds cleanup: per-sender auto-cleanup, Mark as spam and an Archive for cleaned-up messages.
+> **Why this fork:** I wanted an SMS app that does only what I need. I loved the original Messages app: an1ndra built a beautiful, private and careful app, and this fork stands entirely on that work. For me it had grown too big, and it was missing the cleanup features I wanted. So M⁻ takes things away and adds cleanup: per-sender auto-cleanup, Mark as spam and an Archive for cleaned-up messages.
 >
 > **About this project:** this fork is vibe coded: the changes were written with AI. I made it mainly for my own use and have little time for new features or bug fixes. New versions come at my own pace. For a complete messaging app, use the [original](https://github.com/an1ndra/Messages).
 
 ## 🚀 Quick start
 
-1. Install the APK. Open Messages⁻.
+1. Install the APK. Open M⁻.
 2. Make it the default SMS app when it asks. Only the default SMS app receives messages.
 3. Long press a chat. Tap **Auto-cleanup** to keep that sender's inbox short.
 
@@ -29,7 +31,7 @@ Tap a feature to open it.
 | [Auto-cleanup](#auto-cleanup) | Old messages of a sender clean themselves up. |
 | [Mark as spam](#mark-as-spam) | Stop a sender for good. |
 | [Archive and Trash](#archive-and-trash) | Where chats and cleaned-up messages go. |
-| [Chats](#chats) | Pin, swipe, select, mute, schedule. |
+| [Chats](#chats) | Pin, swipe, select, mute, share, schedule. |
 | [Tap to copy](#tap-to-copy) | Copy codes, numbers and IBANs with one tap, or open your own links. |
 | [Notifications](#notifications) | Copy a code, reply or mark read from the notification. |
 | [Privacy](#privacy) | App lock, locked messages, no screenshots. |
@@ -100,13 +102,19 @@ The things you do every day.
 <img src="docs/screenshots/mute.jpg" width="240" alt="Mute a chat for 1 hour, 8 hours, 1 week or always" /> <img src="docs/screenshots/settings.jpg" width="240" alt="Settings › Chats" />
 
 <details>
-<summary><code>List, swipe and schedule</code></summary>
+<summary><code>List, swipe, share and schedule</code></summary>
 
 **Pin**\
 Long press a chat, then **Pin**. Pinned chats stay at the top.
 
-**Swipe**\
-Swipe a chat left or right to archive, delete, mark read or mark as spam. Choose the actions in **Settings > Chats > Swipe actions**.
+**Swipe a chat**\
+Swipe a chat left or right to archive, delete, mark read or mark as spam. Choose the actions in **Settings > Chats > Swipe a chat**.
+
+**Message gestures**\
+Inside a chat, swipe a message left to archive it, right to move it to Trash, or double-tap it to share it. Pick other actions in **Settings > Chats > Message gestures**: Copy, Forward, Share, Archive, Trash, Lock / unlock, Details or nothing, for each gesture. Locked messages are never archived or trashed by a gesture.
+
+**Share**\
+Select messages and tap **Share** to send several at once. **Share chat** in the chat menu, or a double-tap on a chat in the list, shares the whole chat. Each message is headed by its sender and time, like "Anna (+15550101) · 21.12.26, 14:05". A very long chat goes out as a .txt file.
 
 **Select**\
 Tap the select button at the top. Delete, archive, mute or mark as read many chats at once. **Select all** and **Mark as read** marks everything read.
@@ -193,7 +201,7 @@ Saves everything in a file, encrypted with a PIN of 6 to 16 digits, in a folder 
 Backs up by itself, daily or weekly, encrypted with the same PIN. The newest three are kept.
 
 **Settings > Import messages**\
-Restores a Messages⁻ backup. **Add to my messages** keeps your current messages; **Replace all** replaces them.
+Restores a M⁻ backup. **Add to my messages** keeps your current messages; **Replace all** replaces them.
 </details>
 
 ## 🔒 Privacy and permissions
@@ -226,14 +234,14 @@ Attachments go through Android's picker, so the app asks for no photo or file pe
 | Problem | Fix |
 |---|---|
 | Play Protect blocks the install | Sideloaded SMS apps get flagged. Tap **More details > Install anyway**. |
-| No new messages arrive | Make Messages⁻ the default SMS app in Android's **Default apps**. |
+| No new messages arrive | Make M⁻ the default SMS app in Android's **Default apps**. |
 | An update won't install | The APK was signed with another key. Install releases from this repo only. |
 | Messages from a sender vanish | Check **Auto-cleanup** of that chat, and **Settings > Chats > Spammers**. |
 </details>
 
 ## 📥 Install
 
-Download `messages-minus-v<version>.apk` from the [latest release](https://github.com/denisimmoos/messages-minus/releases/latest). Betas come first, under [Releases](https://github.com/denisimmoos/messages-minus/releases). Updates keep your messages. Messages⁻ installs next to the original Messages app and does not share data with it.
+Download `messages-minus-v<version>.apk` from the [latest release](https://github.com/denisimmoos/messages-minus/releases/latest). Betas come first, under [Releases](https://github.com/denisimmoos/messages-minus/releases). Updates keep your messages. M⁻ installs next to the original Messages app and does not share data with it.
 
 Needs Android 10 or newer.
 
@@ -241,7 +249,7 @@ Needs Android 10 or newer.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-Messages⁻ is licensed under the **GNU General Public License v3.0**, like the original Messages app. Any modified version must be released under the same license with its full source code. See [LICENSE](LICENSE).
+M⁻ is licensed under the **GNU General Public License v3.0**, like the original Messages app. Any modified version must be released under the same license with its full source code. See [LICENSE](LICENSE).
 
 ## 🏅 Credits
 * [Messages](https://github.com/an1ndra/Messages) by [an1ndra](https://github.com/an1ndra) and its contributors. Nearly everything here is their work: the design, the SMS and MMS engine, backups, widgets and the translations. Thank you!
@@ -253,4 +261,4 @@ Build and test steps are in [docs/Developer.md](docs/Developer.md). Rules for ch
 
 ---
 
-[![Latest release](https://img.shields.io/github/v/release/denisimmoos/messages-minus?sort=semver&label=release)](https://github.com/denisimmoos/messages-minus/releases/latest) [![Latest beta](https://img.shields.io/github/v/tag/denisimmoos/messages-minus?include_prereleases&sort=semver&label=beta)](https://github.com/denisimmoos/messages-minus/tags) [![Tests](https://img.shields.io/github/actions/workflow/status/denisimmoos/messages-minus/tests.yml?branch=development&label=tests)](https://github.com/denisimmoos/messages-minus/actions/workflows/tests.yml) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)](#-install) [![Downloads](https://img.shields.io/github/downloads/denisimmoos/messages-minus/total?label=downloads)](https://github.com/denisimmoos/messages-minus/releases) [![No internet permission](https://img.shields.io/badge/internet%20permission-none-brightgreen)](#-privacy-and-permissions) [![Vibe coded](https://img.shields.io/badge/vibe%20coded-with%20AI-blueviolet)](#messages) [![Fork of an1ndra/Messages](https://img.shields.io/badge/fork%20of-an1ndra%2FMessages-lightgrey?logo=github)](https://github.com/an1ndra/Messages) [![Features: minus](https://img.shields.io/badge/features-minus-orange)](#messages) [![OTP clutter: cleaned up](https://img.shields.io/badge/OTP%20clutter-cleaned%20up-brightgreen)](#auto-cleanup)
+[![Latest release](https://img.shields.io/github/v/release/denisimmoos/messages-minus?sort=semver&label=release)](https://github.com/denisimmoos/messages-minus/releases/latest) [![Latest beta](https://img.shields.io/github/v/tag/denisimmoos/messages-minus?include_prereleases&sort=semver&label=beta)](https://github.com/denisimmoos/messages-minus/tags) [![Tests](https://img.shields.io/github/actions/workflow/status/denisimmoos/messages-minus/tests.yml?branch=development&label=tests)](https://github.com/denisimmoos/messages-minus/actions/workflows/tests.yml) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE) [![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)](#-install) [![Downloads](https://img.shields.io/github/downloads/denisimmoos/messages-minus/total?label=downloads)](https://github.com/denisimmoos/messages-minus/releases) [![No internet permission](https://img.shields.io/badge/internet%20permission-none-brightgreen)](#-privacy-and-permissions) [![Vibe coded](https://img.shields.io/badge/vibe%20coded-with%20AI-blueviolet)](#m) [![Fork of an1ndra/Messages](https://img.shields.io/badge/fork%20of-an1ndra%2FMessages-lightgrey?logo=github)](https://github.com/an1ndra/Messages) [![Features: minus](https://img.shields.io/badge/features-minus-orange)](#m) [![OTP clutter: cleaned up](https://img.shields.io/badge/OTP%20clutter-cleaned%20up-brightgreen)](#auto-cleanup)

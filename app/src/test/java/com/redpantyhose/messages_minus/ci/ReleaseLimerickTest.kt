@@ -17,7 +17,7 @@ class ReleaseLimerickTest {
     @Test
     fun theReleaseSkillAsksForALimerickOnMain() {
         val skill = File(root, ".agents/skills/release/SKILL.md").readText()
-        assertTrue(skill.contains("open with a new limerick about Messages⁻"))
+        assertTrue(skill.contains("open with a new limerick about M⁻"))
         assertTrue(skill.contains("five lines, rhyme AABBA"))
     }
 

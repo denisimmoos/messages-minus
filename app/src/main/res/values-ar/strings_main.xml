@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">اعتماد هويتك للوصول إلى رسائلك</string>
-    <string name="lock_unlock_title">فتح قفل Messages⁻</string>
+    <string name="lock_unlock_title">فتح قفل M⁻</string>
     <string name="lock_auth_subtitle">اعتماد هويتك لإظهار هذه الرسائل</string>
     <string name="lock_change_app_lock_title">أكّد لتغيير قفل التطبيق</string>
     <string name="lock_change_app_lock_subtitle">بصمة إصبعك أو وجهك أو رمزك يثبت أنك أنت</string>
@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">تعيين كتطبيق رسائل SMS الافتراضي؟</string>
-    <string name="default_sms_message">Messages⁻ ليس تطبيق الرسائل الافتراضي، لذا تصل الرسائل الجديدة إلى تطبيق آخر. اجعله الافتراضي لإرسال الرسائل واستلامها هنا.</string>
+    <string name="default_sms_message">M⁻ ليس تطبيق الرسائل الافتراضي، لذا تصل الرسائل الجديدة إلى تطبيق آخر. اجعله الافتراضي لإرسال الرسائل واستلامها هنا.</string>
     <string name="default_sms_set">تعيين الافتراضي</string>
 
     <!-- Notifications -->
@@ -105,6 +105,6 @@
     <string name="notif_action_copy">نسخ</string>
     <string name="notif_message_copied">تم نسخ الرسالة</string>
     <string name="notifications_off_title">الإشعارات متوقفة</string>
-    <string name="notifications_off_message">تصل الرسائل الجديدة دون نافذة منبثقة أو صوت. شغّل إشعارات Messages⁻ في إعدادات Android.</string>
+    <string name="notifications_off_message">تصل الرسائل الجديدة دون نافذة منبثقة أو صوت. شغّل إشعارات M⁻ في إعدادات Android.</string>
     <string name="notifications_off_open">فتح الإعدادات</string>
 </resources>

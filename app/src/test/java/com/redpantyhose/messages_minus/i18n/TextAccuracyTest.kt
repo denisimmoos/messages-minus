@@ -54,9 +54,9 @@ class TextAccuracyTest {
 
     @Test
     fun textsThatNameTheAppUseItsName() {
-        for (dir in dirs) for (key in listOf("conversations_sms_permission", "lock_unlock_title", "db_newer_body")) {
+        for (dir in dirs) for (key in listOf("conversations_sms_permission", "lock_unlock_title", "db_newer_body", "about_share_title", "setup_title")) {
             val v = strings(dir, key)!!
-            assertTrue("${dir.name} $key", v.contains("Messages⁻"))
+            assertTrue("${dir.name} $key", v.contains("M⁻"))
             assertFalse("${dir.name} $key", Regex("Messages(?!⁻)").containsMatchIn(v))
         }
     }

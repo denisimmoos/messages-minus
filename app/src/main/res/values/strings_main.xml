@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">Authenticate to access your messages</string>
-    <string name="lock_unlock_title">Unlock Messages⁻</string>
+    <string name="lock_unlock_title">Unlock M⁻</string>
     <string name="lock_auth_subtitle">Authenticate to reveal these messages</string>
     <string name="lock_change_app_lock_title">Confirm to change App lock</string>
     <string name="lock_change_app_lock_subtitle">Your fingerprint, face or PIN confirms this is you</string>
@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Set as default SMS app?</string>
-    <string name="default_sms_message">Messages⁻ isn\'t your default SMS app, so new messages go to another app. Make it the default to send and receive messages here.</string>
+    <string name="default_sms_message">M⁻ isn\'t your default SMS app, so new messages go to another app. Make it the default to send and receive messages here.</string>
     <string name="default_sms_set">Set default</string>
 
     <!-- Notifications -->
@@ -107,6 +107,6 @@
     <string name="notif_action_copy">Copy</string>
     <string name="notif_message_copied">Message copied</string>
     <string name="notifications_off_title">Notifications are off</string>
-    <string name="notifications_off_message">New texts arrive without a pop-up or sound. Turn on notifications for Messages⁻ in Android settings.</string>
+    <string name="notifications_off_message">New texts arrive without a pop-up or sound. Turn on notifications for M⁻ in Android settings.</string>
     <string name="notifications_off_open">Open settings</string>
 </resources>

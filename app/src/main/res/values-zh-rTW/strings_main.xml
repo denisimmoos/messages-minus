@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
 
     <string name="lock_title">驗證以存取您的訊息</string>
-    <string name="lock_unlock_title">解鎖 Messages⁻</string>
+    <string name="lock_unlock_title">解鎖 M⁻</string>
     <string name="lock_auth_subtitle">驗證以顯示這些訊息</string>
     <string name="lock_change_app_lock_title">確認更改應用程式鎖定</string>
     <string name="lock_change_app_lock_subtitle">以指紋、臉部或 PIN 確認是您本人</string>
@@ -14,7 +14,7 @@
     <string name="lock_turn_on">設定螢幕鎖定</string>
 
     <string name="default_sms_title">設為預設訊息應用程式？</string>
-    <string name="default_sms_message">Messages⁻ 不是您的預設簡訊應用程式，新訊息會進入其他應用程式。將其設為預設即可在這裡收發訊息。</string>
+    <string name="default_sms_message">M⁻ 不是您的預設簡訊應用程式，新訊息會進入其他應用程式。將其設為預設即可在這裡收發訊息。</string>
     <string name="default_sms_set">設為預設</string>
 
     <string name="notifications_disabled">已停用通知 — 您將不會收到新訊息通知</string>
@@ -101,6 +101,6 @@
     <string name="notif_action_copy">複製</string>
     <string name="notif_message_copied">已複製訊息</string>
     <string name="notifications_off_title">通知已關閉</string>
-    <string name="notifications_off_message">新訊息到達時不會彈出也不會響鈴。請在 Android 設定中開啟 Messages⁻ 的通知。</string>
+    <string name="notifications_off_message">新訊息到達時不會彈出也不會響鈴。請在 Android 設定中開啟 M⁻ 的通知。</string>
     <string name="notifications_off_open">開啟設定</string>
 </resources>

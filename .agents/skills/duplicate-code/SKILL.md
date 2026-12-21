@@ -1,7 +1,7 @@
 ---
 name: duplicate-code
 description: >
-  Find copied code in Messages⁻ and remove it without changing
+  Find copied code in M⁻ and remove it without changing
   behaviour, and avoid new copies: the duplicate scripts, what may stay
   copied, removing a whole UI, and the traps of scripted edits. Use for a cleanup
   or "duplicate code" request, before adding code that looks like code

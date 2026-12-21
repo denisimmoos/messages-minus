@@ -20,7 +20,7 @@
     <string name="location_waiting">Czekam na dokładny sygnał</string>
     <string name="location_accuracy">Dokładność %1$s</string>
     <string name="location_imprecise">Jeszcze niezbyt dokładna</string>
-    <string name="location_approximate_warning">Dokładna lokalizacja jest wyłączona, więc ta może być oddalona nawet o ok. 2 km. Włącz Dokładną dla Messages⁻ w Lokalizacji.</string>
+    <string name="location_approximate_warning">Dokładna lokalizacja jest wyłączona, więc ta może być oddalona nawet o ok. 2 km. Włącz Dokładną dla M⁻ w Lokalizacji.</string>
     <string name="location_turn_on_precise">Włącz</string>
     <string name="chat_mms_unavailable_title">MMS jest niedostępny</string>
     <string name="chat_mms_unavailable_body">Ta karta SIM nie może wysyłać zdjęć, filmów ani dźwięku przez MMS. Lokalizacje i kontakty nadal wychodzą jako tekst.</string>
@@ -43,7 +43,7 @@
     <string name="chat_contact_unavailable">Ten kontakt nie ma numeru, na który można wysłać.</string>
     <string name="chat_camera_unavailable">Na tym urządzeniu nie ma aplikacji aparatu do zrobienia zdjęcia.</string>
     <string name="db_newer_title">Ta wersja jest starsza niż Twoje wiadomości</string>
-    <string name="db_newer_body">Wiadomości zostały ostatnio otwarte przez nowszą wersję Messages⁻ (dane v%2$d, ta wersja v%1$d). Ta wersja nie potrafi ich odczytać, więc odłożono je jako %3$s, a Messages⁻ startuje puste. Zainstaluj nowszą wersję, aby je odzyskać.</string>
+    <string name="db_newer_body">Wiadomości zostały ostatnio otwarte przez nowszą wersję M⁻ (dane v%2$d, ta wersja v%1$d). Ta wersja nie potrafi ich odczytać, więc odłożono je jako %3$s, a M⁻ startuje puste. Zainstaluj nowszą wersję, aby je odzyskać.</string>
     <string name="db_newer_ok">Rozumiem</string>
     <string name="chat_gallery_unavailable">Żadna aplikacja na tym urządzeniu nie potrafi wybrać zdjęcia.</string>
     <string name="chat_select_all">Zaznacz wszystko</string>

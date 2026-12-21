@@ -1,13 +1,13 @@
-# Privacy Policy — Messages⁻
+# Privacy Policy — M⁻
 
-Messages⁻ (`com.redpantyhose.messages_minus`) is an offline SMS/MMS app for Android.
+M⁻ (`com.redpantyhose.messages_minus`) is an offline SMS/MMS app for Android.
 This policy describes the data the app accesses, why, and where it goes.
 It goes nowhere else.
 
 ## Summary
 
 - **All processing is on-device.** Messages are stored in a local database
-  on this device (and, when Messages⁻ is the default SMS app, in Android's
+  on this device (and, when M⁻ is the default SMS app, in Android's
   system SMS provider, also on this device).
 - **No collection, no sharing, no sale.** The app has no accounts, no ads,
   no analytics, no trackers, and no developer-operated server. Nothing is
@@ -43,7 +43,7 @@ that you did not see and confirm.
 
 | Permission | Purpose |
 |---|---|
-| `SEND_SMS` | Send SMS you compose, when Messages⁻ is the default SMS app |
+| `SEND_SMS` | Send SMS you compose, when M⁻ is the default SMS app |
 | `RECEIVE_SMS` | Receive incoming SMS (`SMS_DELIVER`) |
 | `READ_SMS` | Read message history so threads can be listed in full |
 | `WRITE_SMS` | Persist delivered SMS to the system provider as the default handler |
@@ -85,7 +85,7 @@ simply shows nothing / stays empty instead of crashing or nagging.
 - Drafts are held per conversation until you send or clear them.
 - Uninstalling the app removes its private storage (database, settings,
   drafts). Entries written to Android's system SMS provider while
-  Messages⁻ was the default handler are removed through Android's own
+  M⁻ was the default handler are removed through Android's own
   message deletion / when another default SMS app takes over.
 - Saved media in `Pictures/Messages` etc. is ordinary device storage,
   managed like any other file there.

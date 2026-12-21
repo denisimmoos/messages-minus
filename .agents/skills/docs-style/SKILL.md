@@ -1,7 +1,7 @@
 ---
 name: docs-style
 description: >
-  How to write user help in Messages⁻ with progressive disclosure:
+  How to write user help in M⁻ with progressive disclosure:
   README, docs pages and in-app texts. Read before writing or changing any
   user-facing explanation.
 ---

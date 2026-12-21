@@ -1,7 +1,7 @@
 ---
 name: test-coverage
 description: >
-  Every change in Messages⁻ ships with a JUnit test, and untested logic
+  Every change in M⁻ ships with a JUnit test, and untested logic
   nearby gets one when it is cheap: what counts as easy, the source-parsing
   tests and their traps, and how to run only what you touched.
 ---

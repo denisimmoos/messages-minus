@@ -20,7 +20,7 @@
     <string name="location_waiting">En attente d un signal précis</string>
     <string name="location_accuracy">Précision de %1$s</string>
     <string name="location_imprecise">Pas encore très précise</string>
-    <string name="location_approximate_warning">La position exacte est désactivée : l\'écart peut atteindre environ 2 km. Activez Position exacte pour Messages⁻ dans Localisation.</string>
+    <string name="location_approximate_warning">La position exacte est désactivée : l\'écart peut atteindre environ 2 km. Activez Position exacte pour M⁻ dans Localisation.</string>
     <string name="location_turn_on_precise">Activer</string>
     <string name="chat_mms_unavailable_title">MMS non disponible</string>
     <string name="chat_mms_unavailable_body">Cette SIM ne peut pas envoyer de photos, vidéos ou audio par MMS. Les positions et les contacts partent toujours, en texte.</string>
@@ -43,7 +43,7 @@
     <string name="chat_contact_unavailable">Ce contact ne dispose d\'aucun numéro à envoyer.</string>
     <string name="chat_camera_unavailable">Aucune application appareil photo n\'est installée sur cet appareil pour prendre une photo.</string>
     <string name="db_newer_title">Cette version est plus ancienne que vos messages</string>
-    <string name="db_newer_body">Vos messages ont été ouverts pour la dernière fois avec une version plus récente de Messages⁻ (données : v%2$d, cette version : v%1$d). Cette version ne peut pas les lire ; ils ont donc été déplacés vers %3$s et Messages⁻ démarre vide. Installez la version plus récente pour les récupérer.</string>
+    <string name="db_newer_body">Vos messages ont été ouverts pour la dernière fois avec une version plus récente de M⁻ (données : v%2$d, cette version : v%1$d). Cette version ne peut pas les lire ; ils ont donc été déplacés vers %3$s et M⁻ démarre vide. Installez la version plus récente pour les récupérer.</string>
     <string name="db_newer_ok">Compris</string>
     <string name="chat_gallery_unavailable">Aucune application sur cet appareil ne peut choisir une photo.</string>
     <string name="chat_select_all">Tout sélectionner</string>

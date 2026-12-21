@@ -27,7 +27,7 @@
     <string name="conversations_back_to_top">Наверх</string>
     <string name="conversations_spam_blocked_empty">Спама нет</string>
     <string name="conversations_allow_sms_access">Разрешить доступ к SMS</string>
-    <string name="conversations_sms_permission">Messages⁻ нужен доступ к SMS, чтобы ваши переписки отображались здесь.</string>
+    <string name="conversations_sms_permission">M⁻ нужен доступ к SMS, чтобы ваши переписки отображались здесь.</string>
 
     <string name="spam_empty">Очистить</string>
     <plurals name="spam_empty_confirm">

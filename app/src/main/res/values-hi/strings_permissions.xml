@@ -28,11 +28,11 @@
     <string name="permission_allow">अनुमति दें</string>
     <string name="permission_off">बंद</string>
     <string name="permission_approximate">अनुमानित</string>
-    <string name="setup_title">Messages⁻ सेट अप करें</string>
+    <string name="setup_title">M⁻ सेट अप करें</string>
     <string name="setup_message">ऐप को जो चाहिए उसकी अनुमति दें। हर चीज़ बाद में सेटिंग › अनुमतियाँ में बदल सकते हैं।</string>
     <string name="setup_later">बाद में</string>
     <string name="setup_continue">जारी रखें</string>
     <string name="schedule_late_title">यह देर से जा सकता है</string>
-    <string name="schedule_late_message">Messages⁻ को अलार्म सेट करने की अनुमति नहीं है। फ़ोन निष्क्रिय होने पर Android शेड्यूल किए गए संदेश को कई मिनट रोक सकता है। ठीक समय पर भेजने के लिए “अलार्म और रिमाइंडर” की अनुमति दें।</string>
+    <string name="schedule_late_message">M⁻ को अलार्म सेट करने की अनुमति नहीं है। फ़ोन निष्क्रिय होने पर Android शेड्यूल किए गए संदेश को कई मिनट रोक सकता है। ठीक समय पर भेजने के लिए “अलार्म और रिमाइंडर” की अनुमति दें।</string>
     <string name="schedule_late_anyway">फिर भी शेड्यूल करें</string>
 </resources>

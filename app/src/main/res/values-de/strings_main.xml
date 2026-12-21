@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
     <!-- App lock & permissions -->
     <string name="lock_title">Authentifizieren, um auf Ihre Nachrichten zuzugreifen</string>
-    <string name="lock_unlock_title">Messages⁻ entsperren</string>
+    <string name="lock_unlock_title">M⁻ entsperren</string>
     <string name="lock_auth_subtitle">Authentifizieren, um diese Nachrichten anzuzeigen</string>
     <string name="lock_change_app_lock_title">Bestätigen, um die App-Sperre zu ändern</string>
     <string name="lock_change_app_lock_subtitle">Fingerabdruck, Gesicht oder PIN bestätigen Ihre Identität</string>
@@ -14,7 +14,7 @@
     <string name="lock_turn_on">Bildschirmsperre einrichten</string>
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Als Standard-SMS-App festlegen?</string>
-    <string name="default_sms_message">Messages⁻ ist nicht Ihre Standard-SMS-App, deshalb landen neue Nachrichten in einer anderen App. Legen Sie sie als Standard fest, um hier Nachrichten zu senden und zu empfangen.</string>
+    <string name="default_sms_message">M⁻ ist nicht Ihre Standard-SMS-App, deshalb landen neue Nachrichten in einer anderen App. Legen Sie sie als Standard fest, um hier Nachrichten zu senden und zu empfangen.</string>
     <string name="default_sms_set">Als Standard festlegen</string>
     <!-- Notifications -->
     <string name="notifications_disabled">Benachrichtigungen deaktiviert — Sie werden nicht über neue Nachrichten informiert</string>
@@ -101,6 +101,6 @@
     <string name="notif_action_copy">Kopieren</string>
     <string name="notif_message_copied">Nachricht kopiert</string>
     <string name="notifications_off_title">Benachrichtigungen sind aus</string>
-    <string name="notifications_off_message">Neue Nachrichten kommen ohne Pop-up und ohne Ton. Schalte die Benachrichtigungen für Messages⁻ in den Android-Einstellungen ein.</string>
+    <string name="notifications_off_message">Neue Nachrichten kommen ohne Pop-up und ohne Ton. Schalte die Benachrichtigungen für M⁻ in den Android-Einstellungen ein.</string>
     <string name="notifications_off_open">Einstellungen öffnen</string>
 </resources>

@@ -28,11 +28,11 @@
     <string name="permission_allow">Permitir</string>
     <string name="permission_off">Desativada</string>
     <string name="permission_approximate">Aproximada</string>
-    <string name="setup_title">Configurar o Messages⁻</string>
+    <string name="setup_title">Configurar o M⁻</string>
     <string name="setup_message">Permita o que o app precisa. Você pode mudar cada item depois em Configurações › Permissões.</string>
     <string name="setup_later">Depois</string>
     <string name="setup_continue">Continuar</string>
     <string name="schedule_late_title">Ela pode sair atrasada</string>
-    <string name="schedule_late_message">O Messages⁻ não pode definir alarmes. O Android pode então segurar uma mensagem agendada por muitos minutos enquanto o telefone está ocioso. Permita “Alarmes e lembretes” para enviá-la no minuto certo.</string>
+    <string name="schedule_late_message">O M⁻ não pode definir alarmes. O Android pode então segurar uma mensagem agendada por muitos minutos enquanto o telefone está ocioso. Permita “Alarmes e lembretes” para enviá-la no minuto certo.</string>
     <string name="schedule_late_anyway">Agendar mesmo assim</string>
 </resources>

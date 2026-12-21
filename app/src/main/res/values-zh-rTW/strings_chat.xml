@@ -19,7 +19,7 @@
     <string name="location_waiting">等待精確訊號</string>
     <string name="location_accuracy">精確度 %1$s</string>
     <string name="location_imprecise">還不夠精確</string>
-    <string name="location_approximate_warning">精確位置已關閉，因此誤差可能達到約 2 公里。請在「位置」中為 Messages⁻ 開啟「精確位置」。</string>
+    <string name="location_approximate_warning">精確位置已關閉，因此誤差可能達到約 2 公里。請在「位置」中為 M⁻ 開啟「精確位置」。</string>
     <string name="location_turn_on_precise">開啟</string>
     <string name="chat_mms_unavailable_title">MMS 無法使用</string>
     <string name="chat_mms_unavailable_body">此 SIM 卡無法透過 MMS 傳送相片、影片或音訊。位置和聯絡人仍會以文字傳送。</string>
@@ -42,7 +42,7 @@
     <string name="chat_contact_unavailable">該聯絡人沒有可傳送的號碼。</string>
     <string name="chat_camera_unavailable">此裝置上沒有可拍照的相機應用程式。</string>
     <string name="db_newer_title">此版本比你的訊息舊</string>
-    <string name="db_newer_body">你的訊息上次由較新版本的 Messages⁻ 開啟（資料 v%2$d，此版本 v%1$d）。此版本無法讀取，因此已另存為 %3$s，Messages⁻ 將以空白開始。安裝較新版本即可取回。</string>
+    <string name="db_newer_body">你的訊息上次由較新版本的 M⁻ 開啟（資料 v%2$d，此版本 v%1$d）。此版本無法讀取，因此已另存為 %3$s，M⁻ 將以空白開始。安裝較新版本即可取回。</string>
     <string name="db_newer_ok">知道了</string>
     <string name="chat_gallery_unavailable">此裝置上沒有可選擇相片的应用程式。</string>
     <string name="chat_select_all">全選</string>

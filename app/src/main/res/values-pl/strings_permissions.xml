@@ -30,11 +30,11 @@
     <string name="permission_allow">Zezwól</string>
     <string name="permission_off">Wył.</string>
     <string name="permission_approximate">Przybliżona</string>
-    <string name="setup_title">Konfiguracja Messages⁻</string>
+    <string name="setup_title">Konfiguracja M⁻</string>
     <string name="setup_message">Zezwól na to, czego aplikacja potrzebuje. Każdą rzecz zmienisz później w Ustawienia › Uprawnienia.</string>
     <string name="setup_later">Później</string>
     <string name="setup_continue">Dalej</string>
     <string name="schedule_late_title">Może zostać wysłana z opóźnieniem</string>
-    <string name="schedule_late_message">Messages⁻ nie może ustawiać alarmów. Android może wtedy wstrzymać zaplanowaną wiadomość o wiele minut, gdy telefon jest bezczynny. Zezwól na „Alarmy i przypomnienia”, aby wysłać ją co do minuty.</string>
+    <string name="schedule_late_message">M⁻ nie może ustawiać alarmów. Android może wtedy wstrzymać zaplanowaną wiadomość o wiele minut, gdy telefon jest bezczynny. Zezwól na „Alarmy i przypomnienia”, aby wysłać ją co do minuty.</string>
     <string name="schedule_late_anyway">Zaplanuj mimo to</string>
 </resources>
