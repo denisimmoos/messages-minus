@@ -57,4 +57,15 @@ object BadgePolicy {
         if (address != null) idsToDismiss(null, address.hashCode())?.let { ids += it.first }
         return ids.toList()
     }
+
+    /**
+     * Whether a contact edit has to re-post a conversation's card: only a
+     * card that is in the shade, and only when the name or picture it was
+     * posted with differs from the contact's now. [postedWith] is null when
+     * this process did not post the card; it is re-posted once to be sure.
+     * Contacts change often (sync adapters, call logs), and re-posting every
+     * unread card on each of those was wasted work.
+     */
+    fun shouldRepostForContact(liveNotification: Boolean, postedWith: String?, current: String): Boolean =
+        liveNotification && postedWith != current
 }

@@ -179,12 +179,15 @@ onBack: () -> Unit,
     }
     var showBlockDialog by remember { mutableStateOf(false) }
     var showMuteDialog by remember { mutableStateOf(false) }
-    // Re-read on every tick so "Until 15:42" turns into "Off" when the time is up.
+    // "Until 15:42" turns into "Off" when the time is up: one wake at that
+    // moment, not a ticker every 30 s while the page is open.
     var now by remember { androidx.compose.runtime.mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(convo?.mutedUntil) {
-        while (true) {
+        now = System.currentTimeMillis()
+        val wait = com.redpantyhose.messages_minus.data.ChatMute.msUntilExpiry(convo?.mutedUntil ?: 0L, now)
+        if (wait != null) {
+            kotlinx.coroutines.delay(wait)
             now = System.currentTimeMillis()
-            kotlinx.coroutines.delay(30_000L)
         }
     }
     var numberIsBlocked by remember { mutableStateOf(false) }

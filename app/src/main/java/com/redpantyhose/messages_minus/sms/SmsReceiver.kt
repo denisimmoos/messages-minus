@@ -147,7 +147,7 @@ class SmsReceiver : BroadcastReceiver() {
                     context.contentResolver.insert(
                         Telephony.Sms.Inbox.CONTENT_URI,
                         ProviderInsert.inboxValues(address, body, sentAt, subId, seen = threadOpen)
-                    )?.lastPathSegment?.toLongOrNull()
+                    )?.also(com.redpantyhose.messages_minus.data.ProviderSelfWrites::note)?.lastPathSegment?.toLongOrNull()
                 }
             } else 0L
 

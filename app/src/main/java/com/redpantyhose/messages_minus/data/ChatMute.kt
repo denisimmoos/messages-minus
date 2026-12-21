@@ -23,6 +23,14 @@ object ChatMute {
 
     fun isMuted(mutedUntil: Long, now: Long): Boolean = mutedUntil > now
 
+    /**
+     * How long until a timed mute ends, so a page showing "Until 15:42" can
+     * wake once at that moment instead of ticking. Null when there is
+     * nothing to wait for: not muted, or muted with no end.
+     */
+    fun msUntilExpiry(mutedUntil: Long, now: Long): Long? =
+        if (!isMuted(mutedUntil, now) || mutedUntil == ALWAYS) null else mutedUntil - now
+
     sealed interface Label {
         object Off : Label
         object Always : Label

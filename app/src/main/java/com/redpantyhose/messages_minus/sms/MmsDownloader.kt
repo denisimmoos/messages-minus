@@ -199,8 +199,10 @@ internal object MmsDownloader {
         MmsStaging.uriFor(context, MmsStaging.nameFor(rowId), write = true)
 
     /** Re-requests any announced MMS still waiting to be fetched, covering a
-     *  WAP broadcast that was missed while the app was not the default handler. */
-    fun requestPending(context: Context) {
+     *  WAP broadcast that was missed while the app was not the default handler.
+     *  Returns how many are still announced (0 also when they can't be read),
+     *  so the background re-check needs no second query of its own. */
+    fun requestPending(context: Context): Int {
         // Orphans from dead processes, swept before the pending rows are read
         // so a live announcement's fresh staging file is never a candidate.
         MmsStaging.pruneStale(context)
@@ -209,7 +211,7 @@ internal object MmsDownloader {
         } catch (t: Throwable) {
             // Prune would forget every give-up and retry the message again (#613).
             MmsTrace.w(TAG, "pending MMS query failed: ${t.message}")
-            return
+            return 0
         }
         // The count is the first thing to check when nothing arrives: a WAP push
         // that produced no pending row never reached the download path at all.
@@ -221,7 +223,7 @@ internal object MmsDownloader {
             // Nothing left to fetch, so a scheduled background re-check would
             // only wake up to find the same empty provider.
             MmsRecheckScheduler.cancel(context)
-            return
+            return 0
         }
         // A row whose budget is spent has already been given up on. Handing it a
         // fresh one here is what made a message the carrier cannot serve come
@@ -254,9 +256,10 @@ internal object MmsDownloader {
         }
         if (eligible.isEmpty()) {
             MmsRecheckScheduler.cancel(context)
-            return
+            return rows.size
         }
         for (row in eligible) request(context, row)
+        return rows.size
     }
 
     /**

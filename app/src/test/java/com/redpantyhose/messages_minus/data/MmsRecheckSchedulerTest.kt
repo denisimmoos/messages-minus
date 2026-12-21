@@ -63,7 +63,7 @@ class MmsRecheckSchedulerTest {
         )
         assertTrue(
             "with nothing pending the re-check must stop, not reschedule",
-            workerSource.contains("pending.isEmpty()")
+            workerSource.contains("pending == 0")
         )
     }
 

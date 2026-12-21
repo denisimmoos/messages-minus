@@ -131,7 +131,7 @@ class ConversationShortcutRefreshTest {
         )
         assertTrue(
             "the notification is not reposted, so its large icon keeps the old photo",
-            support.contains("repostUnread(context)")
+            support.contains("repostChangedContacts(context)")
         )
         assertTrue(
             "no shortcut is republished, so the notification keeps the old icon",

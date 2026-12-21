@@ -26,7 +26,9 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
     )
 
     fun read(skip: Set<Long>, consume: (Message) -> Unit) {
-        val threads = threadParticipants()
+        // Two provider queries over every thread: only paid when a sync finds
+        // an MMS it has not imported yet, which most syncs do not.
+        val threads by lazy(LazyThreadSafetyMode.NONE) { threadParticipants() }
         messageCursor()?.use { cursor ->
             val subjectIndex = cursor.getColumnIndex("subject")
             while (cursor.moveToNext()) {

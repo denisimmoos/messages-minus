@@ -78,6 +78,17 @@ fun SpamBlockedScreen(
     var selected by remember { mutableStateOf(emptySet<Long>()) }
     var openChatId by rememberSaveable { mutableStateOf<Long?>(null) }
     var deleteTargets by remember { mutableStateOf<List<Conversation>>(emptyList()) }
+    var deleteCounts by remember { mutableStateOf<com.redpantyhose.messages_minus.data.HiddenMessageCounts?>(null) }
+    // The same cascade lines as Trash (#25): archived or trashed messages of
+    // the chat go with it, and the dialog says how many.
+    LaunchedEffect(deleteTargets) {
+        deleteCounts = null
+        if (deleteTargets.isEmpty()) return@LaunchedEffect
+        val counts = deleteTargets.map { vm.hiddenMessageCounts(it.id) }
+        deleteCounts = com.redpantyhose.messages_minus.data.HiddenMessageCounts(
+            counts.sumOf { it.archived }, counts.sumOf { it.trashed }
+        )
+    }
 
     val visibleIds = blockedConversations.map { it.id }
     LaunchedEffect(visibleIds) { selected = ConversationSelection.prune(selected, visibleIds) }
@@ -182,13 +193,19 @@ fun SpamBlockedScreen(
 
     if (deleteTargets.isNotEmpty()) {
         val names = deleteTargets.joinToString(", ") { senderLabel(it.name, it.address) }
+        val cascade = cascadeDeleteText(deleteCounts)
         AlertDialog(
             onDismissRequest = { deleteTargets = emptyList() },
             title = { Text(stringResource(R.string.trash_delete_conversation)) },
-            text = { DialogText(String.format(context.getString(R.string.trash_delete_forever_confirm), names)) },
+            text = {
+                DialogText(
+                    String.format(context.getString(R.string.trash_delete_forever_confirm), names) +
+                        if (cascade.isEmpty()) "" else "\n\n$cascade"
+                )
+            },
             confirmButton = {
                 TextButton(onClick = {
-                    deleteTargets.forEach { vm.deleteBlockedConversation(it.id, it.address) }
+                    deleteTargets.forEach { vm.deleteSpamConversation(it.id) }
                     deleteTargets = emptyList()
                     selected = emptySet()
                     Toast.makeText(context, context.getString(R.string.spam_conversation_deleted), Toast.LENGTH_SHORT).show()
@@ -210,7 +227,7 @@ fun SpamBlockedScreen(
             text = { DialogText(context.resources.getQuantityString(R.plurals.spam_empty_confirm, count, count)) },
             confirmButton = {
                 TextButton(onClick = {
-                    vm.unblockAllNumbers()
+                    vm.emptySpam()
                     Toast.makeText(context, context.getString(R.string.spam_conversations_cleared), Toast.LENGTH_SHORT).show()
                     showEmptyDialog = false
                 }) {

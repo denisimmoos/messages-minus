@@ -85,6 +85,7 @@ class SmsStatusReceiver : BroadcastReceiver() {
         if (!deferForData) {
             MmsPendingSends.rowOf(context, transactionId)?.let { row ->
                 runCatching {
+                    com.redpantyhose.messages_minus.data.ProviderSelfWrites.note(row)
                     context.contentResolver.update(
                         row,
                         ContentValues().apply {

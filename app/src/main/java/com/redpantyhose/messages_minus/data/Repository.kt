@@ -130,10 +130,6 @@ class Repository(private val context: Context) {
         }
     }
 
-    /**
-     * Runs after the listeners whenever the data changed. The app sets this to
-     * refresh the home-screen widgets, which cannot hold a flow of their own.
-     */
     // ── Tap to copy: own patterns and switched-off OTP rules (#3) ──
 
     @Volatile
@@ -148,8 +144,16 @@ class Repository(private val context: Context) {
         return CopySettings.current
     }
 
-    /** Reads the own patterns and the OTP rule switches and publishes them to the chat and the notifications. */
-    fun refreshCopySettings() = publishCopySettings(runOnIo { readCopyPatterns() })
+    /**
+     * Reads the own patterns and the OTP rule switches and publishes them to
+     * the chat and the notifications. Read and publish both run on the one db
+     * thread, so two quick switch taps can't publish out of order and leave
+     * the older state in place.
+     */
+    fun refreshCopySettings() = runOnIo { publishCopySettings(readCopyPatterns()) }
+
+    /** Guards the read-change-write of the copy switch sets in [settings]. */
+    private val copySwitchLock = Any()
 
     /**
      * Publishes [own] with the switches. A restore calls this with the
@@ -165,16 +169,20 @@ class Repository(private val context: Context) {
     }
 
     fun setOtpRuleEnabled(rule: OtpRule, enabled: Boolean) {
-        val off = settings.otpRulesOff.toMutableSet()
-        if (enabled) off -= rule.key else off += rule.key
-        settings.otpRulesOff = off
+        synchronized(copySwitchLock) {
+            val off = settings.otpRulesOff.toMutableSet()
+            if (enabled) off -= rule.key else off += rule.key
+            settings.otpRulesOff = off
+        }
         refreshCopySettings()
     }
 
     fun setCopyTypeEnabled(type: CopyType, enabled: Boolean) {
-        val off = settings.copyTypesOff.toMutableSet()
-        if (enabled) off -= type.key else off += type.key
-        settings.copyTypesOff = off
+        synchronized(copySwitchLock) {
+            val off = settings.copyTypesOff.toMutableSet()
+            if (enabled) off -= type.key else off += type.key
+            settings.copyTypesOff = off
+        }
         refreshCopySettings()
     }
 
@@ -233,6 +241,10 @@ class Repository(private val context: Context) {
         refreshCopySettings()
     }
 
+    /**
+     * Runs after the listeners whenever the data changed. The app sets this to
+     * refresh the home-screen widgets, which cannot hold a flow of their own.
+     */
     @Volatile
     var onChanged: (() -> Unit)? = null
 
@@ -1469,6 +1481,7 @@ class Repository(private val context: Context) {
                 subId, address
             )
         )
+        linkProviderRow(MmsSupport.TRANSPORT_SMS, sysId)
         unarchiveForInbound(convoId)
         db.writableDatabase.execSQL(
             """UPDATE conversations SET snippet=?,timestamp=?,last_is_me=0,
@@ -1497,28 +1510,25 @@ class Repository(private val context: Context) {
 
     /** Take a conversation out of the Blocked folder and drop the block, so
      *  later mail from that sender is no longer diverted. */
-    fun deleteBlockedConversation(conversationId: Long, address: String) {
-        db.writableDatabase.execSQL(
-            "UPDATE conversations SET blocked=0,blocked_at=0,unread_count=0 WHERE id=?",
-            arrayOf(conversationId)
-        )
-        if (isNumberBlocked(address)) unblockNumber(address)
-        notifyChanged()
-    }
+    /**
+     * Spam → Delete: the chat and its messages go for good, the same as when
+     * Auto-delete empties Spam. The number stays marked as spam (Settings ›
+     * Chats › Spammers), so its next text lands in Spam again.
+     */
+    fun deleteSpamConversationSuspend(conversationId: Long) = deleteConversationSuspend(conversationId)
 
-    /** Drop every blocked sender, emptying the Conversations tab. */
-    fun unblockAllNumbers() {
-        db.writableDatabase.execSQL(
-            "UPDATE conversations SET blocked=0,blocked_at=0,unread_count=0 WHERE blocked=1"
-        )
-        db.writableDatabase.execSQL("DELETE FROM blocked_numbers")
-        notifyChanged()
+    /** Spam → Empty: every spam chat goes for good; the spam list stays. */
+    fun emptySpamSuspend() {
+        val ids = mutableListOf<Long>()
+        db.readableDatabase.rawQuery("SELECT id FROM conversations WHERE blocked=1", null)
+            .use { c -> while (c.moveToNext()) ids += c.getLong(0) }
+        ids.forEach { deleteConversationSuspend(it) }
     }
 
     /** Manually deleted messages kept in Trash → Messages. */
     fun trashedMessages(): Flow<List<TrashedMessage>> = observe { folderMessages(FolderRows.TRASHED_SELECT) }
 
-    /** Messages Auto-cleanup moved to Archive → Cleaned-up messages. */
+    /** Single messages in Archive → Messages, archived by Auto-cleanup or by hand. */
     fun archivedMessages(): Flow<List<TrashedMessage>> = observe { folderMessages(FolderRows.ARCHIVED_SELECT) }
 
     private fun folderMessages(sql: String): List<TrashedMessage> {
@@ -1570,6 +1580,7 @@ class Repository(private val context: Context) {
                VALUES(?,?,?,?,?,?,?,?)""",
             arrayOf<Any?>(convoId, clean, now, 0, "received", sysId, MmsSupport.TRANSPORT_SMS, subId)
         )
+        linkProviderRow(MmsSupport.TRANSPORT_SMS, sysId)
         db.writableDatabase.execSQL(
             """UPDATE conversations SET snippet=?,timestamp=?,last_is_me=0,
                unread_count=0,blocked=1,
@@ -3169,8 +3180,10 @@ class Repository(private val context: Context) {
                     return ImportResult.Error("Failed to replace database file", attempts)
                 }
                 db = Db(context)
-                // The swapped file carries its own blocklist and copy patterns.
+                // The swapped file carries its own blocklist, copy patterns
+                // and provider links.
                 blockedCache.clear()
+                storedProviderIdsLinked = false
                 publishCopySettings(readCopyPatterns())
                 // A restored backup should be fully visible: lift any
                 // conversations that were in the trash when the backup was made,
@@ -3614,6 +3627,7 @@ class Repository(private val context: Context) {
         // Blocked numbers can arrive from the backup; a cached "not blocked"
         // would let the next message from one of them through.
         blockedCache.clear()
+        storedProviderIdsLinked = false
         publishCopySettings(readCopyPatterns())
         return MergeReport(added, conflicts)
     }
@@ -3921,10 +3935,31 @@ class Repository(private val context: Context) {
      * conversation the user had deleted, so deletions came back on restart
      * (#449). Older databases carry the same gap, hence the backfill.
      */
+    /**
+     * Every write that gives a row its provider id also records it in
+     * message_provider_ids ([linkProviderRow]), so the full backfill only
+     * has to run once per process start and again after a restore, not on
+     * every sync: it scans every message.
+     */
+    @Volatile
+    private var storedProviderIdsLinked = false
+
     private fun linkStoredProviderIds() {
+        if (storedProviderIdsLinked) return
         db.writableDatabase.execSQL(
             """INSERT OR IGNORE INTO message_provider_ids(message_id, transport, sys_id)
                SELECT id, transport, sys_id FROM messages WHERE sys_id>0"""
+        )
+        storedProviderIdsLinked = true
+    }
+
+    /** Records the provider row [sysId] of [transport] for the message that holds it. */
+    private fun linkProviderRow(transport: String, sysId: Long) {
+        if (sysId <= 0) return
+        db.writableDatabase.execSQL(
+            """INSERT OR IGNORE INTO message_provider_ids(message_id, transport, sys_id)
+               SELECT id, transport, sys_id FROM messages WHERE transport=? AND sys_id=?""",
+            arrayOf<Any?>(transport, sysId)
         )
     }
 
@@ -4089,6 +4124,13 @@ class Repository(private val context: Context) {
         val resolver = context.contentResolver
         val observer = object : android.database.ContentObserver(null) {
             override fun onChange(selfChange: Boolean) {
+                scheduleProviderResync()
+            }
+
+            override fun onChange(selfChange: Boolean, uri: android.net.Uri?) {
+                // A row this app just wrote (a received or sent text) needs
+                // no sync: the app already holds it.
+                if (ProviderSelfWrites.isOwn(uri)) return
                 scheduleProviderResync()
             }
         }
@@ -5188,7 +5230,7 @@ class Repository(private val context: Context) {
             }
             val sysId = context.contentResolver.insert(
                 android.provider.Telephony.Sms.Sent.CONTENT_URI, cv
-            )?.lastPathSegment?.toLongOrNull() ?: -1L
+            )?.also(ProviderSelfWrites::note)?.lastPathSegment?.toLongOrNull() ?: -1L
             if (sysId > 0) {
                 // Pick the message we just created: same body+is_me+sys_id=0, most recent
                 // for that conversation. The (conversation_id, timestamp DESC) index
@@ -5201,6 +5243,7 @@ class Repository(private val context: Context) {
                        ORDER BY timestamp DESC LIMIT 1)""",
                     arrayOf(sysId.toString(), convoId.toString(), body)
                 )
+                linkProviderRow(MmsSupport.TRANSPORT_SMS, sysId)
             }
         } catch (_: Exception) {
         }
@@ -5311,6 +5354,11 @@ class Repository(private val context: Context) {
                 database.execSQL(
                     "UPDATE messages SET sys_id=? WHERE id=?",
                     arrayOf(sysId.toString(), localId.toString())
+                )
+                database.execSQL(
+                    """INSERT OR IGNORE INTO message_provider_ids(message_id, transport, sys_id)
+                       SELECT id, transport, sys_id FROM messages WHERE id=? AND sys_id>0""",
+                    arrayOf(localId.toString())
                 )
             }
             database.setTransactionSuccessful()
