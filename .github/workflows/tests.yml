@@ -71,6 +71,7 @@ jobs:
         if: steps.tested.outputs.skip != 'true'
         with:
           packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: false
 
       # Plugin and dependency downloads sometimes fail for a moment ("could
       # not resolve plugin artifact"). Resolve them first, with retries, so
@@ -79,27 +80,29 @@ jobs:
         if: steps.tested.outputs.skip != 'true'
         run: |
           for i in 1 2 3; do
-            ./gradlew --no-daemon --quiet :app:dependencies --configuration debugUnitTestRuntimeClasspath > /dev/null && exit 0
+            ./gradlew --no-daemon --quiet \
+              :app:dependencies --configuration debugUnitTestRuntimeClasspath \
+              :mms:dependencies --configuration androidLintTool > /dev/null && exit 0
             echo "::warning::Download attempt $i failed, retrying in $((i * 20)) s"
             sleep $((i * 20))
           done
           exit 1
 
-      - name: Unit tests
+      # Lint's NewApi check finds a call to an API newer than Android 10
+      # without a version check. One Gradle run for both saves a startup.
+      - name: Unit tests and Android version check (lint NewApi)
         if: steps.tested.outputs.skip != 'true'
-        run: ./gradlew --no-daemon --build-cache :app:testDebugUnitTest :mms:testDebugUnitTest
-
-      # A call to an API newer than Android 10 without a version check.
-      - name: Android version check (lint NewApi)
-        if: steps.tested.outputs.skip != 'true'
-        run: ./gradlew --no-daemon --build-cache :app:lintDebug :mms:lintDebug
+        run: ./gradlew --no-daemon --build-cache :app:testDebugUnitTest :mms:testDebugUnitTest :app:lintDebug :mms:lintDebug
 
       - name: Upload test report
         if: failure() && steps.tested.outputs.skip != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: test-report
-          path: app/build/reports/tests/
+          path: |
+            app/build/reports/tests/
+            app/build/reports/lint-results-debug.html
+            mms/build/reports/lint-results-debug.html
           retention-days: 7
 
   # Starts the debug app on the Android versions where an SMS app's rules
@@ -111,7 +114,7 @@ jobs:
   emulator:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -163,6 +166,7 @@ jobs:
         if: steps.tested.outputs.skip != 'true'
         with:
           packages: 'platform-tools emulator ${{ matrix.image }}'
+          log-accepted-android-sdk-licenses: false
 
       - name: Build the debug app
         if: steps.tested.outputs.skip != 'true'
@@ -175,17 +179,21 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # The preinstalled cmdline-tools/latest is too old for current system
+      # images: its AVD points nowhere and the emulator never appears. Use
+      # the newest versioned one setup-android installed, and give up after
+      # a set time with the emulator's log instead of hanging.
       - name: Start the emulator
         if: steps.tested.outputs.skip != 'true'
         run: |
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n smoke -k "${{ matrix.image }}" -d pixel_6 --force
-          "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          adb wait-for-device
-          for _ in $(seq 1 120); do
-            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break
-            sleep 5
-          done
-          [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] || { tail -50 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          set -o pipefail
+          AVDMANAGER=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/avdmanager | grep -v /latest/ | sort -V | tail -1)
+          echo no | "${AVDMANAGER:-$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager}" create avd -n smoke -k "${{ matrix.image }}" -d pixel_6 --force
+          "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          booted() { [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; }
+          timeout 180 adb wait-for-device || { tail -80 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          for _ in $(seq 1 120); do booted && break; sleep 5; done
+          booted || { tail -80 "$RUNNER_TEMP/emulator.log"; exit 1; }
           adb shell input keyevent 82
 
       - name: Smoke test on Android ${{ matrix.android }}

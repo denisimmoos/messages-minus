@@ -120,6 +120,7 @@ jobs:
         if: steps.version.outputs.release == 'true'
         with:
           packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: false
 
       # A branch release follows a green Tests run of this commit; only a tag
       # push tests here.
