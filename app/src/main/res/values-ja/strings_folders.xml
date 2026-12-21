@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">%1$d 件のメッセージをアーカイブしました</item>
+        <item quantity="other">%1$d 件のメッセージをアーカイブしました</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">先にチャットを復元してください</string>
+    <string name="folder_restore_blocked_archived">このチャットは現在アーカイブされています。個別のメッセージを復元する前に、チャット全体を復元してください。</string>
+    <string name="folder_restore_blocked_trash">このチャットは現在ゴミ箱にあります。個別のメッセージを復元する前に、チャット全体を復元してください。</string>
+    <string name="folder_restore_chat">チャットを復元</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">このチャットのアーカイブ済みメッセージ %1$d 件も削除されます。</item>
+        <item quantity="other">このチャットのアーカイブ済みメッセージ %1$d 件も削除されます。</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">ゴミ箱にあるこのチャットのメッセージ %1$d 件も削除されます。</item>
+        <item quantity="other">ゴミ箱にあるこのチャットのメッセージ %1$d 件も削除されます。</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">チャットから削除したメッセージです。送信者を開いて復元または削除します。</string>
+    <string name="folder_archive_hint">アーカイブしたメッセージ、または自動クリーンアップで移動されたメッセージです。送信者を開いて復元または削除します。</string>
+    <string name="folder_archive_empty">アーカイブ済みのメッセージはありません</string>
+    <string name="folder_delete_all_confirm">%1$s からのこれらのメッセージをすべて完全に削除しますか？復元できません。</string>
+</resources>

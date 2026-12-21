@@ -24,6 +24,9 @@ object SelectionToolbar {
     /** Trash is offered for every selection and moves those messages to Trash. */
     fun showTrash(count: Int): Boolean = count >= 1
 
+    /** Archive single messages out of the chat (#25), next to Delete. */
+    fun showArchive(count: Int): Boolean = count >= 1
+
     /** Lock/Unlock toggles to "Unlock" only when every selected message is locked. */
     fun lockLabelRes(allLocked: Boolean): Int =
         if (allLocked) R.string.chat_unlock_dialog else R.string.chat_lock_dialog

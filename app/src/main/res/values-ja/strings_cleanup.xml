@@ -30,10 +30,6 @@
     <string name="cleanup_unit_days">%1$d日</string>
     <string name="cleanup_unit_minutes">%1$d分</string>
     <string name="archive_tab_chats">チャット</string>
-    <string name="archive_tab_cleaned">整理済みのメッセージ</string>
-    <string name="archive_cleaned_intro">自動クリーンアップでここに移動されました。送信者を開いてメッセージを復元または削除します。</string>
-    <string name="archive_cleaned_empty">整理済みのメッセージはありません</string>
     <string name="archive_restore_all">すべて復元</string>
     <string name="archive_delete_all">すべて削除</string>
-    <string name="archive_delete_all_confirm">%1$s のクリーンアップ済みメッセージをすべて完全に削除しますか？復元できません。</string>
 </resources>

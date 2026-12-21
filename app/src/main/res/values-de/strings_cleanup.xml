@@ -30,10 +30,6 @@
     <string name="cleanup_unit_days">%1$d T</string>
     <string name="cleanup_unit_minutes">%1$d Min</string>
     <string name="archive_tab_chats">Chats</string>
-    <string name="archive_tab_cleaned">Bereinigte Nachrichten</string>
-    <string name="archive_cleaned_intro">Von der automatischen Bereinigung hierher verschoben. Öffne einen Absender, um Nachrichten wiederherzustellen oder zu löschen.</string>
-    <string name="archive_cleaned_empty">Keine bereinigten Nachrichten</string>
     <string name="archive_restore_all">Alle wiederherstellen</string>
     <string name="archive_delete_all">Alle löschen</string>
-    <string name="archive_delete_all_confirm">Alle bereinigten Nachrichten von %1$s endgültig löschen? Sie können nicht wiederhergestellt werden.</string>
 </resources>

@@ -30,10 +30,6 @@
     <string name="cleanup_unit_days">%1$d д</string>
     <string name="cleanup_unit_minutes">%1$d мин</string>
     <string name="archive_tab_chats">Чаты</string>
-    <string name="archive_tab_cleaned">Очищенные сообщения</string>
-    <string name="archive_cleaned_intro">Перемещены сюда автоочисткой. Откройте отправителя, чтобы вернуть или удалить сообщения.</string>
-    <string name="archive_cleaned_empty">Нет очищенных сообщений</string>
     <string name="archive_restore_all">Вернуть все</string>
     <string name="archive_delete_all">Удалить все</string>
-    <string name="archive_delete_all_confirm">Удалить навсегда все очищенные сообщения от %1$s? Их нельзя будет восстановить.</string>
 </resources>

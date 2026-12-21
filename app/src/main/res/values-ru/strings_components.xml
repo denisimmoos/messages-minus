@@ -17,7 +17,6 @@
     <string name="access_delete_forever">Удалить безвозвратно</string>
     <string name="access_archive">Архив</string>
     <string name="access_pinned">Закреплено</string>
-    <string name="access_blocked">Спам</string>
     <string name="access_start_chat">Начать чат</string>
     <string name="access_loading_messages">Загрузка сообщений</string>
     <string name="access_photo">Фото</string>

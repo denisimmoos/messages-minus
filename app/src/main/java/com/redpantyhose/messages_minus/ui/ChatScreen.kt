@@ -81,6 +81,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.rounded.Archive
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.rounded.AddCircleOutline
@@ -1341,6 +1342,22 @@ fun ChatScreen(
         }
     }
 
+    fun archiveSelection() {
+        val ids = selectedMessageIds.toList()
+        vm.archiveMessages(ids)
+        clearSelection()
+        scope.launch {
+            val result = snackbarHostState.showSnackbar(
+                message = context.resources.getQuantityString(R.plurals.chat_messages_archived, ids.size, ids.size),
+                actionLabel = context.getString(R.string.action_undo),
+                duration = SnackbarDuration.Long
+            )
+            if (result == SnackbarResult.ActionPerformed) {
+                ids.forEach { vm.restoreMessage(it) }
+            }
+        }
+    }
+
     fun lockUnlockSelection() {
         val targets = messages.filter { it.id in selectedMessageIds }
         if (targets.isEmpty()) return
@@ -1688,6 +1705,7 @@ fun ChatScreen(
                         clearSelection()
                     },
                     onDelete = { deleteSelection() },
+                    onArchive = { archiveSelection() },
                     onLockUnlock = { lockUnlockSelection() }
                 )
             }
@@ -2490,7 +2508,8 @@ internal fun MessageSelectionToolbar(
     onShare: () -> Unit,
     onViewDetails: () -> Unit,
     onDelete: () -> Unit,
-    onLockUnlock: () -> Unit
+    onLockUnlock: () -> Unit,
+    onArchive: () -> Unit = {}
 ) {
     var overflow by remember { mutableStateOf(false) }
     TopAppBar(
@@ -2521,6 +2540,11 @@ internal fun MessageSelectionToolbar(
                         stringResource(R.string.chat_forward),
                         tint = MaterialTheme.colorScheme.primary
                     )
+                }
+            }
+            if (SelectionToolbar.showArchive(count)) {
+                IconButton(onClick = onArchive) {
+                    Icon(Icons.Rounded.Archive, stringResource(R.string.access_archive), tint = MaterialTheme.colorScheme.primary)
                 }
             }
             if (SelectionToolbar.showTrash(count)) {

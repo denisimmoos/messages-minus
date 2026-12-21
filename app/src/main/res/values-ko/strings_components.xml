@@ -17,7 +17,6 @@
     <string name="access_delete_forever">영구 삭제</string>
     <string name="access_archive">보관</string>
     <string name="access_pinned">고정됨</string>
-    <string name="access_blocked">스팸</string>
     <string name="access_start_chat">채팅 시작</string>
     <string name="access_loading_messages">메시지 로딩 중</string>
     <string name="access_photo">사진</string>

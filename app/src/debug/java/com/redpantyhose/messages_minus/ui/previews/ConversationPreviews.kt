@@ -20,8 +20,6 @@ import com.redpantyhose.messages_minus.data.SwipeAction
 import com.redpantyhose.messages_minus.ui.ChangeAffordance
 import com.redpantyhose.messages_minus.ui.ConversationRow
 import com.redpantyhose.messages_minus.ui.ConversationSelectionBar
-import com.redpantyhose.messages_minus.ui.ExpressiveTab
-import com.redpantyhose.messages_minus.ui.ExpressiveTabs
 import com.redpantyhose.messages_minus.ui.SearchScope
 import com.redpantyhose.messages_minus.ui.SearchScopeChips
 import com.redpantyhose.messages_minus.ui.SheetActionRow
@@ -183,23 +181,6 @@ private fun ChangeAffordancePreview() {
     // The section heading above the swipe action pickers.
     Stage { ChangeAffordance() }
 }
-
-@PreviewLightDark
-@Preview(name = "Connected tabs", showBackground = true, widthDp = 380)
-@Composable
-private fun ExpressiveTabsPreview() {
-    Stage {
-        ExpressiveTabs(
-            tabs = listOf(
-                ExpressiveTab(R.string.trash_tab_conversations, Icons.Rounded.ChatBubble),
-                ExpressiveTab(R.string.trash_tab_messages, Icons.AutoMirrored.Rounded.Chat)
-            ),
-            selected = 0,
-            onSelect = {}
-        )
-    }
-}
-
 
 @PreviewLightDark
 @Preview(name = "Search scopes", showBackground = true, widthDp = 380)

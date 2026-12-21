@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.redpantyhose.messages_minus.data.SwipeAction
-import com.redpantyhose.messages_minus.ui.ConversationsTab
 import com.redpantyhose.messages_minus.ui.EmptyTrash
 import com.redpantyhose.messages_minus.ui.GroupedRowList
 import com.redpantyhose.messages_minus.ui.ImageBubble
@@ -76,19 +75,19 @@ private fun ImageBubblePreview() {
 }
 
 @PreviewLightDark
-@Preview(name = "Spam: conversations tab", showBackground = true, widthDp = 380, heightDp = 560)
+@Preview(name = "Spam: chats", showBackground = true, widthDp = 380, heightDp = 560)
 @Composable
 private fun SpamConversationsTabPreview() {
     Stage {
-        ConversationsTab(
-            blocked = listOf(
+        com.redpantyhose.messages_minus.ui.FolderChatList(
+            conversations = listOf(
                 sampleConversation(1, "WINNER", "You have won a prize", blocked = true, unreadCount = 4),
                 sampleConversation(2, "Offers", "50% off today only", blocked = true)
             ),
+            selected = emptySet(),
             listState = androidx.compose.foundation.lazy.rememberLazyListState(),
-            onOpenConversation = {},
-            onUnblock = {},
-            onDelete = {}
+            onOpen = {},
+            onToggle = {}
         )
     }
 }

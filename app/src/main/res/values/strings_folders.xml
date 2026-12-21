@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">%1$d message archived</item>
+        <item quantity="other">%1$d messages archived</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">Restore the chat first</string>
+    <string name="folder_restore_blocked_archived">This chat is currently archived. Please restore the entire chat first before restoring individual messages.</string>
+    <string name="folder_restore_blocked_trash">This chat is currently in Trash. Please restore the entire chat first before restoring individual messages.</string>
+    <string name="folder_restore_chat">Restore chat</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">This also deletes %1$d archived message from this chat.</item>
+        <item quantity="other">This also deletes %1$d archived messages from this chat.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">This also deletes %1$d message of this chat that is in Trash.</item>
+        <item quantity="other">This also deletes %1$d messages of this chat that are in Trash.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">Messages you deleted from a chat. Open a sender to restore or delete them.</string>
+    <string name="folder_archive_hint">Messages you archived, or that Auto-cleanup moved here. Open a sender to restore or delete them.</string>
+    <string name="folder_archive_empty">No archived messages</string>
+    <string name="folder_delete_all_confirm">Delete all these messages from %1$s for good? They can\'t be restored.</string>
+</resources>

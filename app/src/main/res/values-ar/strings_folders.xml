@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="zero">عدد الرسائل المؤرشفة: %1$d</item>
+        <item quantity="one">عدد الرسائل المؤرشفة: %1$d</item>
+        <item quantity="two">عدد الرسائل المؤرشفة: %1$d</item>
+        <item quantity="few">عدد الرسائل المؤرشفة: %1$d</item>
+        <item quantity="many">عدد الرسائل المؤرشفة: %1$d</item>
+        <item quantity="other">عدد الرسائل المؤرشفة: %1$d</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">استعد المحادثة أولاً</string>
+    <string name="folder_restore_blocked_archived">هذه المحادثة مؤرشفة حالياً. يرجى استعادة المحادثة كاملة أولاً قبل استعادة رسائل منفردة.</string>
+    <string name="folder_restore_blocked_trash">هذه المحادثة في سلة المحذوفات حالياً. يرجى استعادة المحادثة كاملة أولاً قبل استعادة رسائل منفردة.</string>
+    <string name="folder_restore_chat">استعادة المحادثة</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="zero">سيُحذف أيضاً من هذه المحادثة عدد الرسائل المؤرشفة: %1$d.</item>
+        <item quantity="one">سيُحذف أيضاً من هذه المحادثة عدد الرسائل المؤرشفة: %1$d.</item>
+        <item quantity="two">سيُحذف أيضاً من هذه المحادثة عدد الرسائل المؤرشفة: %1$d.</item>
+        <item quantity="few">سيُحذف أيضاً من هذه المحادثة عدد الرسائل المؤرشفة: %1$d.</item>
+        <item quantity="many">سيُحذف أيضاً من هذه المحادثة عدد الرسائل المؤرشفة: %1$d.</item>
+        <item quantity="other">سيُحذف أيضاً من هذه المحادثة عدد الرسائل المؤرشفة: %1$d.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="zero">سيُحذف أيضاً من هذه المحادثة عدد الرسائل الموجودة في سلة المحذوفات: %1$d.</item>
+        <item quantity="one">سيُحذف أيضاً من هذه المحادثة عدد الرسائل الموجودة في سلة المحذوفات: %1$d.</item>
+        <item quantity="two">سيُحذف أيضاً من هذه المحادثة عدد الرسائل الموجودة في سلة المحذوفات: %1$d.</item>
+        <item quantity="few">سيُحذف أيضاً من هذه المحادثة عدد الرسائل الموجودة في سلة المحذوفات: %1$d.</item>
+        <item quantity="many">سيُحذف أيضاً من هذه المحادثة عدد الرسائل الموجودة في سلة المحذوفات: %1$d.</item>
+        <item quantity="other">سيُحذف أيضاً من هذه المحادثة عدد الرسائل الموجودة في سلة المحذوفات: %1$d.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">رسائل حذفتها من محادثة. افتح مرسلاً لاستعادتها أو حذفها.</string>
+    <string name="folder_archive_hint">رسائل أرشفتها أو نقلها التنظيف التلقائي إلى هنا. افتح مرسلاً لاستعادتها أو حذفها.</string>
+    <string name="folder_archive_empty">لا توجد رسائل مؤرشفة</string>
+    <string name="folder_delete_all_confirm">حذف كل هذه الرسائل من %1$s نهائياً؟ لا يمكن استعادتها.</string>
+</resources>

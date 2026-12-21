@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">已封存 %1$d 則訊息</item>
+        <item quantity="other">已封存 %1$d 則訊息</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">請先還原對話</string>
+    <string name="folder_restore_blocked_archived">此對話目前已封存。請先還原整個對話，再還原個別訊息。</string>
+    <string name="folder_restore_blocked_trash">此對話目前在垃圾桶中。請先還原整個對話，再還原個別訊息。</string>
+    <string name="folder_restore_chat">還原對話</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">此對話中已封存的 %1$d 則訊息也會一併刪除。</item>
+        <item quantity="other">此對話中已封存的 %1$d 則訊息也會一併刪除。</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">此對話中位於垃圾桶的 %1$d 則訊息也會一併刪除。</item>
+        <item quantity="other">此對話中位於垃圾桶的 %1$d 則訊息也會一併刪除。</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">你從對話中刪除的訊息。開啟寄件者即可還原或刪除。</string>
+    <string name="folder_archive_hint">你封存的訊息，或由自動清理移至此處的訊息。開啟寄件者即可還原或刪除。</string>
+    <string name="folder_archive_empty">沒有已封存的訊息</string>
+    <string name="folder_delete_all_confirm">要永久刪除來自 %1$s 的所有這些訊息嗎？刪除後無法還原。</string>
+</resources>

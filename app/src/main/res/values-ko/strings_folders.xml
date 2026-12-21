@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">메시지 %1$d개를 보관했습니다</item>
+        <item quantity="other">메시지 %1$d개를 보관했습니다</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">먼저 채팅을 복원하세요</string>
+    <string name="folder_restore_blocked_archived">이 채팅은 현재 보관되어 있습니다. 개별 메시지를 복원하기 전에 먼저 채팅 전체를 복원하세요.</string>
+    <string name="folder_restore_blocked_trash">이 채팅은 현재 휴지통에 있습니다. 개별 메시지를 복원하기 전에 먼저 채팅 전체를 복원하세요.</string>
+    <string name="folder_restore_chat">채팅 복원</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">이 채팅의 보관된 메시지 %1$d개도 삭제됩니다.</item>
+        <item quantity="other">이 채팅의 보관된 메시지 %1$d개도 삭제됩니다.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">휴지통에 있는 이 채팅의 메시지 %1$d개도 삭제됩니다.</item>
+        <item quantity="other">휴지통에 있는 이 채팅의 메시지 %1$d개도 삭제됩니다.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">채팅에서 삭제한 메시지입니다. 보낸 사람을 열어 복원하거나 삭제하세요.</string>
+    <string name="folder_archive_hint">직접 보관했거나 자동 정리로 옮겨진 메시지입니다. 보낸 사람을 열어 복원하거나 삭제하세요.</string>
+    <string name="folder_archive_empty">보관된 메시지가 없습니다</string>
+    <string name="folder_delete_all_confirm">%1$s의 이 메시지를 모두 영구 삭제할까요? 복원할 수 없습니다.</string>
+</resources>

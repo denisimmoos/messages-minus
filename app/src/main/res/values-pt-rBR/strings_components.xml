@@ -17,7 +17,6 @@
     <string name="access_delete_forever">Excluir para sempre</string>
     <string name="access_archive">Arquivar</string>
     <string name="access_pinned">Fixada</string>
-    <string name="access_blocked">Spam</string>
     <string name="access_start_chat">Iniciar conversa</string>
     <string name="access_loading_messages">Carregando mensagens</string>
     <string name="access_photo">Foto</string>

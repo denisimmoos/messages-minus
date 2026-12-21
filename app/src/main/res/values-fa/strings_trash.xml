@@ -6,10 +6,8 @@
     <string name="toast_trash_deleted">حذف شد</string>
     <string name="trash_delete_conversation">حذف گفتگو</string>
     <string name="trash_delete_message">حذف پیام</string>
-    <string name="trash_tab_conversations">گفتگوها</string>
     <string name="trash_tab_messages">پیام‌ها</string>
     <string name="trash_messages_empty">هیچ پیام حذف‌شده‌ای نیست</string>
-    <string name="trash_messages_empty_message">پیام‌هایی که حذف می‌کنید تا وقتی پاکشان نکنید اینجا می‌مانند</string>
     <string name="trash_empty_is_empty">سطل زباله خالی است</string>
     <string name="trash_empty_message">گفتگوهای حذف‌شده پس از 30 روز برای همیشه پاک می‌شوند</string>
     <plurals name="trash_empty_confirm">
@@ -17,5 +15,4 @@
         <item quantity="other">همه %1$d مورد سطل زباله برای همیشه حذف شوند؟ قابل بازگشت نیست.</item>
     </plurals>
     <string name="trash_delete_forever_confirm">%s برای همیشه حذف شود؟ قابل بازگشت نیست.</string>
-    <string name="trash_deleted_on">حذف‌شده در %s</string>
 </resources>

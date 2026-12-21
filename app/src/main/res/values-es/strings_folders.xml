@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">%1$d mensaje archivado</item>
+        <item quantity="other">%1$d mensajes archivados</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">Restaura primero el chat</string>
+    <string name="folder_restore_blocked_archived">Este chat está archivado. Restaura primero el chat completo antes de restaurar mensajes sueltos.</string>
+    <string name="folder_restore_blocked_trash">Este chat está en la papelera. Restaura primero el chat completo antes de restaurar mensajes sueltos.</string>
+    <string name="folder_restore_chat">Restaurar chat</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">También se eliminará %1$d mensaje archivado de este chat.</item>
+        <item quantity="other">También se eliminarán %1$d mensajes archivados de este chat.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">También se eliminará %1$d mensaje de este chat que está en la papelera.</item>
+        <item quantity="other">También se eliminarán %1$d mensajes de este chat que están en la papelera.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">Mensajes que eliminaste de un chat. Abre un remitente para restaurarlos o eliminarlos.</string>
+    <string name="folder_archive_hint">Mensajes que archivaste o que la limpieza automática movió aquí. Abre un remitente para restaurarlos o eliminarlos.</string>
+    <string name="folder_archive_empty">No hay mensajes archivados</string>
+    <string name="folder_delete_all_confirm">¿Eliminar para siempre todos estos mensajes de %1$s? No se podrán restaurar.</string>
+</resources>

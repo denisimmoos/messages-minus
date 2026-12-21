@@ -64,6 +64,7 @@ import androidx.compose.ui.res.stringResource
 import com.redpantyhose.messages_minus.data.DownloadsStore
 import com.redpantyhose.messages_minus.data.MmsSupport
 import com.redpantyhose.messages_minus.data.TrashedMessage
+import com.redpantyhose.messages_minus.data.HiddenMessageCounts
 import com.redpantyhose.messages_minus.data.Message
 import com.redpantyhose.messages_minus.data.Repository
 import com.redpantyhose.messages_minus.sms.NotificationHelper
@@ -406,6 +407,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun restoreMessage(messageId: Long) =
         scope.launch { repo.restoreMessageSuspend(messageId) }
+
+    fun archiveMessages(messageIds: Collection<Long>) =
+        scope.launch { repo.archiveMessagesSuspend(messageIds) }
+
+    suspend fun hiddenMessageCounts(conversationId: Long): HiddenMessageCounts =
+        repo.hiddenMessageCounts(conversationId)
 
     /** Marks the chats read and takes their notifications out of the shade,
      *  which otherwise stayed up for messages already read (#345 follow-up). */
@@ -2065,7 +2072,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
                                     "spam" -> SpamBlockedScreen(
                                         vm = vm,
                                         onBack = { navRoute = "settings" },
-                                        onOpenConversation = { navRoute = "chat"; chatId = it; chatSearchQuery = null },
                                         conversationListState = spamConversationList
                                     )
                                     "details" -> ContactDetailsScreen(

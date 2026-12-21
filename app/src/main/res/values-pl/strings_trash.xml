@@ -6,10 +6,8 @@
     <string name="toast_trash_deleted">Rozmowa usunięta</string>
     <string name="trash_delete_conversation">Usuń rozmowę</string>
     <string name="trash_delete_message">Usuń wiadomość</string>
-    <string name="trash_tab_conversations">Rozmowy</string>
     <string name="trash_tab_messages">Wiadomości</string>
     <string name="trash_messages_empty">Brak usuniętych wiadomości</string>
-    <string name="trash_messages_empty_message">Usunięte wiadomości są tu przechowywane, dopóki ich nie usuniesz</string>
     <string name="trash_empty_is_empty">Kosz jest pusty</string>
     <string name="trash_empty_message">Usunięte rozmowy są trwale usuwane po 30 dniach</string>
     <plurals name="trash_empty_confirm">
@@ -19,5 +17,4 @@
         <item quantity="other">Usunąć wszystkie %1$d rozmów z kosza? Tej operacji nie można cofnąć.</item>
     </plurals>
     <string name="trash_delete_forever_confirm">Trwale usunąć %s? Tej operacji nie można cofnąć.</string>
-    <string name="trash_deleted_on">Usunięto %s</string>
 </resources>

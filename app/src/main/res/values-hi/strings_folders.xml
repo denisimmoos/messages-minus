@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">%1$d संदेश संग्रहित किया गया</item>
+        <item quantity="other">%1$d संदेश संग्रहित किए गए</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">पहले चैट वापस लाएँ</string>
+    <string name="folder_restore_blocked_archived">यह चैट अभी संग्रहित है। अलग-अलग संदेश वापस लाने से पहले पूरी चैट वापस लाएँ।</string>
+    <string name="folder_restore_blocked_trash">यह चैट अभी कूड़े में है। अलग-अलग संदेश वापस लाने से पहले पूरी चैट वापस लाएँ।</string>
+    <string name="folder_restore_chat">चैट वापस लाएँ</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">इस चैट का %1$d संग्रहित संदेश भी हट जाएगा।</item>
+        <item quantity="other">इस चैट के %1$d संग्रहित संदेश भी हट जाएँगे।</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">इस चैट का कूड़े में पड़ा %1$d संदेश भी हट जाएगा।</item>
+        <item quantity="other">इस चैट के कूड़े में पड़े %1$d संदेश भी हट जाएँगे।</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">वे संदेश जिन्हें आपने किसी चैट से हटाया। उन्हें वापस लाने या हटाने के लिए कोई भेजने वाला खोलें।</string>
+    <string name="folder_archive_hint">वे संदेश जिन्हें आपने संग्रहित किया या जिन्हें अपने-आप सफ़ाई ने यहाँ भेजा। उन्हें वापस लाने या हटाने के लिए कोई भेजने वाला खोलें।</string>
+    <string name="folder_archive_empty">कोई संग्रहित संदेश नहीं</string>
+    <string name="folder_delete_all_confirm">%1$s के ये सभी संदेश हमेशा के लिए हटाएँ? इन्हें वापस नहीं लाया जा सकेगा।</string>
+</resources>

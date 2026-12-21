@@ -17,7 +17,6 @@
     <string name="access_delete_forever">حذف برای همیشه</string>
     <string name="access_archive">بایگانی</string>
     <string name="access_pinned">سنجاق‌شده</string>
-    <string name="access_blocked">هرزنامه</string>
     <string name="access_start_chat">شروع گفتگو</string>
     <string name="access_loading_messages">در حال بارگذاری پیام‌ها</string>
     <string name="access_photo">عکس</string>

@@ -1442,7 +1442,9 @@ class Repository(private val context: Context) {
                         body = c.getString(FolderRows.COL_BODY),
                         timestamp = c.getLong(FolderRows.COL_TIMESTAMP),
                         deletedAt = c.getLong(FolderRows.COL_DELETED_AT),
-                        isMe = c.getInt(FolderRows.COL_IS_ME) == 1
+                        isMe = c.getInt(FolderRows.COL_IS_ME) == 1,
+                        chatArchived = c.getInt(FolderRows.COL_CHAT_ARCHIVED) == 1,
+                        chatDeletedAt = c.getLong(FolderRows.COL_CHAT_DELETED_AT)
                     )
                 )
             }
@@ -1570,10 +1572,19 @@ class Repository(private val context: Context) {
             arrayOf(messageId.toString())
         ).use { c -> if (c.moveToFirst()) convoId = c.getLong(0) }
         if (convoId == -1L) return
-        db.writableDatabase.execSQL(
-            "UPDATE messages SET deleted_at=?,cleanup_archived=0 WHERE id=?",
-            arrayOf(if (deleted) System.currentTimeMillis() else 0L, messageId)
-        )
+        if (deleted) {
+            db.writableDatabase.execSQL(
+                "UPDATE messages SET deleted_at=?,cleanup_archived=0 WHERE id=?",
+                arrayOf(System.currentTimeMillis(), messageId)
+            )
+        } else {
+            // A message only goes back into a chat that is itself in the Inbox (#25).
+            db.writableDatabase.execSQL(
+                "UPDATE messages SET deleted_at=0,cleanup_archived=0 WHERE id=? AND " +
+                    MessageRestoreGuard.CHAT_ACTIVE_SQL,
+                arrayOf(messageId)
+            )
+        }
         refreshConversationSnippetFor(convoId)
         notifyChanged()
     }
@@ -1581,6 +1592,37 @@ class Repository(private val context: Context) {
     fun deleteMessageSuspend(messageId: Long) = runOnIo { setMessageDeleted(messageId, true) }
 
     fun restoreMessageSuspend(messageId: Long) = runOnIo { setMessageDeleted(messageId, false) }
+
+    /** Moves single messages out of their chat into Archive → Messages (#25). */
+    fun archiveMessagesSuspend(messageIds: Collection<Long>) = runOnIo {
+        if (messageIds.isEmpty()) return@runOnIo
+        val conversations = mutableSetOf<Long>()
+        messageIds.chunked(500).forEach { chunk ->
+            val ph = chunk.joinToString(",") { "?" }
+            db.readableDatabase.rawQuery(
+                "SELECT DISTINCT conversation_id FROM messages WHERE id IN ($ph)",
+                chunk.map { it.toString() }.toTypedArray()
+            ).use { c -> while (c.moveToNext()) conversations += c.getLong(0) }
+        }
+        trashMessagesBlocking(messageIds.toList(), System.currentTimeMillis(), archived = true)
+        conversations.forEach { refreshConversationSnippetFor(it) }
+        notifyChanged()
+    }
+
+    /** How many of a chat's messages sit in Archive and in Trash on their own:
+     *  deleting the chat for good takes them too, and the dialog says so. */
+    suspend fun hiddenMessageCounts(conversationId: Long): HiddenMessageCounts = runOnIoAsync {
+        db.readableDatabase.rawQuery(
+            "SELECT " +
+                "COALESCE(SUM(cleanup_archived=1),0)," +
+                "COALESCE(SUM(cleanup_archived=0 AND blocked_reason=''),0) " +
+                "FROM messages WHERE conversation_id=? AND deleted_at>0",
+            arrayOf(conversationId.toString())
+        ).use { c ->
+            if (c.moveToFirst()) HiddenMessageCounts(c.getInt(0), c.getInt(1))
+            else HiddenMessageCounts(0, 0)
+        }
+    }
 
     /** If [messageId] is the newest message in its conversation, rewrite that
      *  row's snippet so a locked latest message doesn't leak on the home list
@@ -1642,7 +1684,8 @@ class Repository(private val context: Context) {
             val recipients: Int
         )
         val liveness = db.readableDatabase.rawQuery(
-            """SELECT (SELECT COUNT(*) FROM messages WHERE conversation_id=? AND deleted_at=0),
+            """SELECT (SELECT COUNT(*) FROM messages WHERE conversation_id=?
+                         AND (deleted_at=0 OR cleanup_archived=1)),
                       (SELECT COUNT(*) FROM scheduled_messages WHERE conversation_id=?),
                       draft,
                       (SELECT COUNT(*) FROM conversation_recipients WHERE conversation_id=?)
@@ -1655,6 +1698,8 @@ class Repository(private val context: Context) {
             if (!c.moveToFirst()) return
             Liveness(c.getInt(0), c.getInt(1), c.getString(2) ?: "", c.getInt(3))
         }
+        // Archived messages count as content: trashing their chat would take
+        // them out of Archive and, 30 days on, delete them with it (#25).
         // A draft only keeps the chat around while drafts are actually surfaced;
         // a leftover column value from when the feature was on must not.
         // A queued message is content the user is waiting on. It lives in its own

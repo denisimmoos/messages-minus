@@ -30,10 +30,6 @@
     <string name="cleanup_unit_days">%1$d روز</string>
     <string name="cleanup_unit_minutes">%1$d دقیقه</string>
     <string name="archive_tab_chats">گفتگوها</string>
-    <string name="archive_tab_cleaned">پیام‌های پاک‌شده</string>
-    <string name="archive_cleaned_intro">با پاک‌سازی خودکار به اینجا منتقل شده‌اند. یک فرستنده را باز کنید تا پیام‌ها را برگردانید یا حذف کنید.</string>
-    <string name="archive_cleaned_empty">پیام پاک‌شده‌ای نیست</string>
     <string name="archive_restore_all">برگرداندن همه</string>
     <string name="archive_delete_all">حذف همه</string>
-    <string name="archive_delete_all_confirm">همه پیام‌های پاک‌شده از %1$s برای همیشه حذف شوند؟ قابل بازگردانی نیستند.</string>
 </resources>

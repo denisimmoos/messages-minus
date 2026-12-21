@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">%1$d mensagem arquivada</item>
+        <item quantity="other">%1$d mensagens arquivadas</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">Restaure a conversa primeiro</string>
+    <string name="folder_restore_blocked_archived">Esta conversa está arquivada. Restaure a conversa inteira antes de restaurar mensagens individuais.</string>
+    <string name="folder_restore_blocked_trash">Esta conversa está na lixeira. Restaure a conversa inteira antes de restaurar mensagens individuais.</string>
+    <string name="folder_restore_chat">Restaurar conversa</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">Isso também exclui %1$d mensagem arquivada desta conversa.</item>
+        <item quantity="other">Isso também exclui %1$d mensagens arquivadas desta conversa.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">Isso também exclui %1$d mensagem desta conversa que está na lixeira.</item>
+        <item quantity="other">Isso também exclui %1$d mensagens desta conversa que estão na lixeira.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">Mensagens que você excluiu de uma conversa. Abra um remetente para restaurá-las ou excluí-las.</string>
+    <string name="folder_archive_hint">Mensagens que você arquivou ou que a limpeza automática moveu para cá. Abra um remetente para restaurá-las ou excluí-las.</string>
+    <string name="folder_archive_empty">Nenhuma mensagem arquivada</string>
+    <string name="folder_delete_all_confirm">Excluir para sempre todas estas mensagens de %1$s? Elas não poderão ser restauradas.</string>
+</resources>

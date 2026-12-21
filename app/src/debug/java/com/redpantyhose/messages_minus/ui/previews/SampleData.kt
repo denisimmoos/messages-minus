@@ -6,7 +6,6 @@ import com.redpantyhose.messages_minus.data.ScheduledMessage
 import com.redpantyhose.messages_minus.data.SimCard
 import com.redpantyhose.messages_minus.data.TrashedMessage
 import com.redpantyhose.messages_minus.ui.Contact
-import com.redpantyhose.messages_minus.ui.ExpressiveTab
 import com.redpantyhose.messages_minus.ui.RowSettings
 
 /**
@@ -145,6 +144,3 @@ internal val minimalRowSettings = RowSettings(
     blockingEnabled = false,
     swipeEnabled = false
 )
-
-internal fun sampleTabs(vararg labels: Pair<Int, androidx.compose.ui.graphics.vector.ImageVector?>) =
-    labels.map { ExpressiveTab(labelRes = it.first, icon = it.second) }

@@ -17,7 +17,6 @@
     <string name="access_delete_forever">स्थायी रूप से हटाएं</string>
     <string name="access_archive">संग्रहित करें</string>
     <string name="access_pinned">पिन किया गया</string>
-    <string name="access_blocked">स्पैम</string>
     <string name="access_start_chat">चैट शुरू करें</string>
     <string name="access_loading_messages">संदेश लोड हो रहे हैं</string>
     <string name="access_photo">फ़ोटो</string>

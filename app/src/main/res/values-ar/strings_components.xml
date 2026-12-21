@@ -17,7 +17,6 @@
     <string name="access_delete_forever">حذف نهائيًا</string>
     <string name="access_archive">أرشفة</string>
     <string name="access_pinned">مثبّت</string>
-    <string name="access_blocked">الرسائل المزعجة</string>
     <string name="access_start_chat">بدء محادثة</string>
     <string name="access_loading_messages">جارٍ تحميل الرسائل</string>
     <string name="access_photo">صورة</string>

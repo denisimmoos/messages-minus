@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">Архивировано сообщений: %1$d</item>
+        <item quantity="few">Архивировано сообщений: %1$d</item>
+        <item quantity="many">Архивировано сообщений: %1$d</item>
+        <item quantity="other">Архивировано сообщений: %1$d</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">Сначала верните чат</string>
+    <string name="folder_restore_blocked_archived">Этот чат в архиве. Сначала верните весь чат, а затем отдельные сообщения.</string>
+    <string name="folder_restore_blocked_trash">Этот чат в корзине. Сначала верните весь чат, а затем отдельные сообщения.</string>
+    <string name="folder_restore_chat">Вернуть чат</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">Также будут удалены архивные сообщения этого чата: %1$d.</item>
+        <item quantity="few">Также будут удалены архивные сообщения этого чата: %1$d.</item>
+        <item quantity="many">Также будут удалены архивные сообщения этого чата: %1$d.</item>
+        <item quantity="other">Также будут удалены архивные сообщения этого чата: %1$d.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">Также будут удалены сообщения этого чата из корзины: %1$d.</item>
+        <item quantity="few">Также будут удалены сообщения этого чата из корзины: %1$d.</item>
+        <item quantity="many">Также будут удалены сообщения этого чата из корзины: %1$d.</item>
+        <item quantity="other">Также будут удалены сообщения этого чата из корзины: %1$d.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">Сообщения, которые вы удалили из чата. Откройте отправителя, чтобы вернуть или удалить их.</string>
+    <string name="folder_archive_hint">Сообщения, которые вы архивировали или которые сюда переместила автоочистка. Откройте отправителя, чтобы вернуть или удалить их.</string>
+    <string name="folder_archive_empty">Нет архивных сообщений</string>
+    <string name="folder_delete_all_confirm">Удалить навсегда все эти сообщения от %1$s? Их нельзя будет вернуть.</string>
+</resources>

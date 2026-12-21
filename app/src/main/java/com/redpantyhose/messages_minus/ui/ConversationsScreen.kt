@@ -586,7 +586,7 @@ fun ConversationsScreen(
             }
 
             if (showArchived && !searching && archivedMessages.isNotEmpty()) {
-                ArchiveTabs(archivedMessages.size, archiveShowCleaned) { archiveShowCleaned = it }
+                FolderTabs(null, archivedMessages.size, archiveShowCleaned) { archiveShowCleaned = it }
             }
 
             syncProgress?.let { progress ->
@@ -606,8 +606,11 @@ fun ConversationsScreen(
             if (showArchived && !searching && archiveShowCleaned && archivedMessages.isNotEmpty()) {
                 CleanedUpMessagesList(
                     messages = archivedMessages,
+                    hint = stringResource(R.string.folder_archive_hint),
+                    emptyText = stringResource(R.string.folder_archive_empty),
                     onRestore = { vm.restoreMessage(it) },
                     onDeleteForever = { vm.deleteMessageForever(it) },
+                    onRestoreChat = { vm.restoreFromTrash(it) },
                     modifier = Modifier.weight(1f)
                 )
             } else if (!loaded) {

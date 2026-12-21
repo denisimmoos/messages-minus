@@ -6,10 +6,8 @@
     <string name="toast_trash_deleted">Unterhaltung gelöscht</string>
     <string name="trash_delete_conversation">Unterhaltung löschen</string>
     <string name="trash_delete_message">Nachricht löschen</string>
-    <string name="trash_tab_conversations">Unterhaltungen</string>
     <string name="trash_tab_messages">Nachrichten</string>
     <string name="trash_messages_empty">Keine gelöschten Nachrichten</string>
-    <string name="trash_messages_empty_message">Gelöschte Nachrichten bleiben hier, bis du sie entfernst</string>
     <string name="trash_empty_is_empty">Papierkorb ist leer</string>
     <string name="trash_empty_message">Gelöschte Unterhaltungen werden nach 30 Tagen endgültig entfernt</string>
     <plurals name="trash_empty_confirm">
@@ -17,5 +15,4 @@
         <item quantity="other">%1$d Unterhaltungen endgültig aus dem Papierkorb löschen? Dies kann nicht rückgängig gemacht werden.</item>
     </plurals>
     <string name="trash_delete_forever_confirm">%s endgültig löschen? Dies kann nicht rückgängig gemacht werden.</string>
-    <string name="trash_deleted_on">Gelöscht %s</string>
 </resources>

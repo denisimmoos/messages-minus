@@ -58,7 +58,7 @@ class CleanedThreadsTest {
         assertTrue(ui.contains("CleanedThreads.group(messages)"))
         assertTrue(ui.contains("CleanedThreads.messagesOf(messages, open)"))
         assertTrue(ui.contains("R.string.archive_restore_all"))
-        assertTrue(ui.contains("R.string.archive_delete_all_confirm"))
+        assertTrue(ui.contains("R.string.folder_delete_all_confirm"))
         assertTrue(ui.contains("BackHandler"))
         assertFalse(ui.contains("TrashMessageRow("))
     }

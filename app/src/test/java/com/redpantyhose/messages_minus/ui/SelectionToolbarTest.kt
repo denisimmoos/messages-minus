@@ -39,6 +39,13 @@ class SelectionToolbarTest {
     }
 
     @Test
+    fun archiveIsOfferedForEverySelection() {
+        assertFalse(SelectionToolbar.showArchive(0))
+        assertTrue(SelectionToolbar.showArchive(1))
+        assertTrue(SelectionToolbar.showArchive(4))
+    }
+
+    @Test
     fun lockLabelTogglesOnAllLocked() {
         assertEquals(R.string.chat_lock_dialog, SelectionToolbar.lockLabelRes(allLocked = false))
         assertEquals(R.string.chat_unlock_dialog, SelectionToolbar.lockLabelRes(allLocked = true))

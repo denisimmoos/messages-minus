@@ -30,10 +30,6 @@
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
     <string name="archive_tab_chats">Chats</string>
-    <string name="archive_tab_cleaned">Cleaned-up messages</string>
-    <string name="archive_cleaned_intro">Moved here by Auto-cleanup. Open a sender to restore or delete messages.</string>
-    <string name="archive_cleaned_empty">No cleaned-up messages</string>
     <string name="archive_restore_all">Restore all</string>
     <string name="archive_delete_all">Delete all</string>
-    <string name="archive_delete_all_confirm">Delete all cleaned-up messages from %1$s for good? They can\'t be restored.</string>
 </resources>

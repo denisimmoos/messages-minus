@@ -78,7 +78,10 @@ data class TrashedMessage(
     val timestamp: Long,
     val deletedAt: Long,
     /** Sent by the user; the cleaned-up thread view draws it on the right. */
-    val isMe: Boolean = false
+    val isMe: Boolean = false,
+    /** The message's chat is archived or in Trash itself: it can't be restored alone (#25). */
+    val chatArchived: Boolean = false,
+    val chatTrashed: Boolean = false
 )
 
 data class ScheduledMessage(

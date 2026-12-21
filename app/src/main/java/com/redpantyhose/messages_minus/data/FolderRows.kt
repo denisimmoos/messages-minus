@@ -17,21 +17,23 @@ internal object FolderRows {
     const val COL_TIMESTAMP = 5
     const val COL_DELETED_AT = 6
     const val COL_IS_ME = 7
+    const val COL_CHAT_ARCHIVED = 8
+    const val COL_CHAT_DELETED_AT = 9
 
     /** Single messages in Trash: not blocked, not archived by Auto-cleanup. */
     const val TRASHED_WHERE = "deleted_at>0 AND blocked_reason='' AND cleanup_archived=0"
 
     private const val FOLDER_SELECT =
-        "SELECT m.id,m.conversation_id,c.address,c.name,m.body,m.timestamp,m.deleted_at,m.is_me " +
+        "SELECT m.id,m.conversation_id,c.address,c.name,m.body,m.timestamp,m.deleted_at,m.is_me,c.archived,c.deleted_at " +
             "FROM messages m JOIN conversations c ON c.id=m.conversation_id "
 
     const val TRASHED_SELECT = FOLDER_SELECT +
-        "WHERE m.deleted_at>0 AND m.blocked_reason='' AND m.cleanup_archived=0 ORDER BY m.deleted_at DESC"
+        "WHERE m.deleted_at>0 AND m.blocked_reason='' AND m.cleanup_archived=0 ORDER BY m.timestamp DESC"
 
-    /** Archive → Cleaned-up messages, newest cleanup first. A chat in Trash
-     *  takes its archived messages with it. */
+    /** Archive → Messages, newest message first. A chat in Trash takes its
+     *  archived messages with it. */
     const val ARCHIVED_SELECT = FOLDER_SELECT +
-        "WHERE m.deleted_at>0 AND m.cleanup_archived=1 AND c.deleted_at=0 ORDER BY m.deleted_at DESC"
+        "WHERE m.deleted_at>0 AND m.cleanup_archived=1 AND c.deleted_at=0 ORDER BY m.timestamp DESC"
 
     fun trashedMessage(
         id: Long,
@@ -41,6 +43,12 @@ internal object FolderRows {
         body: String,
         timestamp: Long,
         deletedAt: Long,
-        isMe: Boolean = false
-    ): TrashedMessage = TrashedMessage(id, conversationId, address, name, body, timestamp, deletedAt, isMe)
+        isMe: Boolean = false,
+        chatArchived: Boolean = false,
+        chatDeletedAt: Long = 0L
+    ): TrashedMessage = TrashedMessage(
+        id, conversationId, address, name, body, timestamp, deletedAt, isMe,
+        chatArchived = chatArchived,
+        chatTrashed = chatDeletedAt > 0
+    )
 }

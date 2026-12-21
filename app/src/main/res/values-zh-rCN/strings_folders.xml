@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">已归档 %1$d 条消息</item>
+        <item quantity="other">已归档 %1$d 条消息</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">请先恢复对话</string>
+    <string name="folder_restore_blocked_archived">此对话目前已归档。请先恢复整个对话，再恢复单条消息。</string>
+    <string name="folder_restore_blocked_trash">此对话目前在回收站中。请先恢复整个对话，再恢复单条消息。</string>
+    <string name="folder_restore_chat">恢复对话</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">此对话中已归档的 %1$d 条消息也会被删除。</item>
+        <item quantity="other">此对话中已归档的 %1$d 条消息也会被删除。</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">此对话中位于回收站的 %1$d 条消息也会被删除。</item>
+        <item quantity="other">此对话中位于回收站的 %1$d 条消息也会被删除。</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">你从对话中删除的消息。打开发件人即可恢复或删除。</string>
+    <string name="folder_archive_hint">你归档的消息，或由自动清理移至此处的消息。打开发件人即可恢复或删除。</string>
+    <string name="folder_archive_empty">没有已归档的消息</string>
+    <string name="folder_delete_all_confirm">要永久删除来自 %1$s 的所有这些消息吗？删除后无法恢复。</string>
+</resources>

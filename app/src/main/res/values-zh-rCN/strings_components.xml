@@ -17,7 +17,6 @@
     <string name="access_delete_forever">彻底删除</string>
     <string name="access_archive">封存</string>
     <string name="access_pinned">已置顶</string>
-    <string name="access_blocked">垃圾信息</string>
     <string name="access_start_chat">开始对话</string>
     <string name="access_loading_messages">正在加载消息</string>
     <string name="access_photo">照片</string>

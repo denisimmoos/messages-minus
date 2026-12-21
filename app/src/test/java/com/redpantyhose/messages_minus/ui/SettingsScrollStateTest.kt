@@ -39,14 +39,17 @@ class SettingsScrollStateTest {
     fun trashTakesAListStateForEachTab() {
         val src = source("TrashScreen")
         assertEquals(2, Regex("ListState: LazyListState").findAll(src).count())
-        assertEquals(2, Regex("state = \\w+ListState").findAll(src).count())
+        assertEquals(1, Regex("listState = conversationListState").findAll(src).count())
+        assertEquals(1, Regex("listState = messageListState").findAll(src).count())
+        assertTrue(source("FolderParts").contains("state = listState"))
+        assertTrue(source("ArchivedMessages").contains("state = listState"))
     }
 
     @Test
     fun theBlockedFolderTakesItsOneListState() {
         val src = source("SpamBlockedScreen")
         assertEquals(1, Regex("ListState: LazyListState").findAll(src).count())
-        assertEquals(1, Regex("state = listState").findAll(src).count())
+        assertEquals(1, Regex("listState = conversationListState").findAll(src).count())
     }
 
     @Test

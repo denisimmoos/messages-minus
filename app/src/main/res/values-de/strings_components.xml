@@ -17,7 +17,6 @@
     <string name="access_delete_forever">Immer löschen</string>
     <string name="access_archive">Archivieren</string>
     <string name="access_pinned">Angeheftet</string>
-    <string name="access_blocked">Spam</string>
     <string name="access_start_chat">Chat starten</string>
     <string name="access_loading_messages">Nachrichten werden geladen</string>
     <string name="access_photo">Foto</string>

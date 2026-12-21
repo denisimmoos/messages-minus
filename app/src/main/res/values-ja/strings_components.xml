@@ -17,7 +17,6 @@
     <string name="access_delete_forever">永久に削除</string>
     <string name="access_archive">アーカイブ</string>
     <string name="access_pinned">ピン留め済み</string>
-    <string name="access_blocked">迷惑メッセージ</string>
     <string name="access_start_chat">チャットを開始</string>
     <string name="access_loading_messages">メッセージを読み込み中</string>
     <string name="access_photo">写真</string>

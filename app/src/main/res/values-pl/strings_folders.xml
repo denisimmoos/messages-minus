@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">Zarchiwizowano wiadomości: %1$d</item>
+        <item quantity="few">Zarchiwizowano wiadomości: %1$d</item>
+        <item quantity="many">Zarchiwizowano wiadomości: %1$d</item>
+        <item quantity="other">Zarchiwizowano wiadomości: %1$d</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">Najpierw przywróć czat</string>
+    <string name="folder_restore_blocked_archived">Ten czat jest zarchiwizowany. Najpierw przywróć cały czat, zanim przywrócisz pojedyncze wiadomości.</string>
+    <string name="folder_restore_blocked_trash">Ten czat jest w koszu. Najpierw przywróć cały czat, zanim przywrócisz pojedyncze wiadomości.</string>
+    <string name="folder_restore_chat">Przywróć czat</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">Usunięte zostaną też zarchiwizowane wiadomości z tego czatu: %1$d.</item>
+        <item quantity="few">Usunięte zostaną też zarchiwizowane wiadomości z tego czatu: %1$d.</item>
+        <item quantity="many">Usunięte zostaną też zarchiwizowane wiadomości z tego czatu: %1$d.</item>
+        <item quantity="other">Usunięte zostaną też zarchiwizowane wiadomości z tego czatu: %1$d.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">Usunięte zostaną też wiadomości z tego czatu, które są w koszu: %1$d.</item>
+        <item quantity="few">Usunięte zostaną też wiadomości z tego czatu, które są w koszu: %1$d.</item>
+        <item quantity="many">Usunięte zostaną też wiadomości z tego czatu, które są w koszu: %1$d.</item>
+        <item quantity="other">Usunięte zostaną też wiadomości z tego czatu, które są w koszu: %1$d.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">Wiadomości usunięte przez Ciebie z czatu. Otwórz nadawcę, aby je przywrócić lub usunąć.</string>
+    <string name="folder_archive_hint">Wiadomości zarchiwizowane przez Ciebie lub przeniesione tutaj przez automatyczne czyszczenie. Otwórz nadawcę, aby je przywrócić lub usunąć.</string>
+    <string name="folder_archive_empty">Brak zarchiwizowanych wiadomości</string>
+    <string name="folder_delete_all_confirm">Usunąć na zawsze wszystkie te wiadomości od %1$s? Nie da się ich przywrócić.</string>
+</resources>

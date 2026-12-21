@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">%1$d message archivé</item>
+        <item quantity="other">%1$d messages archivés</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">Restaurez d’abord la conversation</string>
+    <string name="folder_restore_blocked_archived">Cette conversation est archivée. Restaurez d’abord toute la conversation avant de restaurer des messages isolés.</string>
+    <string name="folder_restore_blocked_trash">Cette conversation est dans la corbeille. Restaurez d’abord toute la conversation avant de restaurer des messages isolés.</string>
+    <string name="folder_restore_chat">Restaurer la conversation</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">Cela supprime aussi %1$d message archivé de cette conversation.</item>
+        <item quantity="other">Cela supprime aussi %1$d messages archivés de cette conversation.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">Cela supprime aussi %1$d message de cette conversation qui est dans la corbeille.</item>
+        <item quantity="other">Cela supprime aussi %1$d messages de cette conversation qui sont dans la corbeille.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">Messages que vous avez supprimés d’une conversation. Ouvrez un expéditeur pour les restaurer ou les supprimer.</string>
+    <string name="folder_archive_hint">Messages que vous avez archivés ou que le nettoyage automatique a déplacés ici. Ouvrez un expéditeur pour les restaurer ou les supprimer.</string>
+    <string name="folder_archive_empty">Aucun message archivé</string>
+    <string name="folder_delete_all_confirm">Supprimer définitivement tous ces messages de %1$s ? Ils ne pourront pas être restaurés.</string>
+</resources>

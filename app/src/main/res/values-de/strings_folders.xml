@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">%1$d Nachricht archiviert</item>
+        <item quantity="other">%1$d Nachrichten archiviert</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">Zuerst den Chat wiederherstellen</string>
+    <string name="folder_restore_blocked_archived">Dieser Chat ist archiviert. Stelle zuerst den ganzen Chat wieder her, bevor du einzelne Nachrichten wiederherstellst.</string>
+    <string name="folder_restore_blocked_trash">Dieser Chat ist im Papierkorb. Stelle zuerst den ganzen Chat wieder her, bevor du einzelne Nachrichten wiederherstellst.</string>
+    <string name="folder_restore_chat">Chat wiederherstellen</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">Dabei wird auch %1$d archivierte Nachricht dieses Chats gelöscht.</item>
+        <item quantity="other">Dabei werden auch %1$d archivierte Nachrichten dieses Chats gelöscht.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">Dabei wird auch %1$d Nachricht dieses Chats im Papierkorb gelöscht.</item>
+        <item quantity="other">Dabei werden auch %1$d Nachrichten dieses Chats im Papierkorb gelöscht.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">Nachrichten, die du aus einem Chat gelöscht hast. Öffne einen Absender, um sie wiederherzustellen oder zu löschen.</string>
+    <string name="folder_archive_hint">Nachrichten, die du archiviert hast oder die die automatische Bereinigung hierher verschoben hat. Öffne einen Absender, um sie wiederherzustellen oder zu löschen.</string>
+    <string name="folder_archive_empty">Keine archivierten Nachrichten</string>
+    <string name="folder_delete_all_confirm">Alle diese Nachrichten von %1$s endgültig löschen? Sie können nicht wiederhergestellt werden.</string>
+</resources>

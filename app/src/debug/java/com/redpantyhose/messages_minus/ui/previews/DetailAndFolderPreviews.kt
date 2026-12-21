@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.rounded.DeleteForever
@@ -36,8 +37,6 @@ import com.redpantyhose.messages_minus.ui.ReschedulePicker
 import com.redpantyhose.messages_minus.ui.RowPosition
 import com.redpantyhose.messages_minus.ui.SettingsFooter
 import com.redpantyhose.messages_minus.ui.SettingsScaffold
-import com.redpantyhose.messages_minus.ui.TrashMessageRow
-import com.redpantyhose.messages_minus.ui.TrashRow
 
 @PreviewLightDark
 @Preview(name = "Contact details loading", showBackground = true, widthDp = 380)
@@ -243,33 +242,18 @@ private fun AutoDeleteDurationPreview() {
 }
 
 @PreviewLightDark
-@Preview(name = "Trash rows", showBackground = true, widthDp = 380)
-@Composable
-private fun TrashRowsPreview() {
-    Stage {
-        TrashRow(
-            convo = sampleConversation(1, "Priya Raman", "deleted conversation"),
-            onRestore = {},
-            onDeleteForever = {}
-        )
-        TrashMessageRow(
-            msg = sampleTrashedMessage(1, "Priya Raman", "deleted message"),
-            onRestore = {},
-            onDeleteForever = {}
-        )
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Archive: cleaned-up messages", showBackground = true, widthDp = 380, heightDp = 420)
+@Preview(name = "Folder: messages per sender", showBackground = true, widthDp = 380, heightDp = 420)
 @Composable
 private fun CleanedUpMessagesPreview() {
     Stage {
-        com.redpantyhose.messages_minus.ui.ArchiveTabs(cleanedCount = 2, showCleaned = true, onShowCleaned = {})
+        com.redpantyhose.messages_minus.ui.FolderTabs(chatCount = 3, messageCount = 4, showMessages = true, onShowMessages = {})
         com.redpantyhose.messages_minus.ui.CleanedUpMessagesList(
             messages = sampleCleanedMessages,
+            hint = "Messages you archived, or that Auto-cleanup moved here.",
+            emptyText = "No archived messages",
             onRestore = {},
-            onDeleteForever = {}
+            onDeleteForever = {},
+            onRestoreChat = {}
         )
     }
 }
@@ -282,7 +266,7 @@ private val sampleCleanedMessages = listOf(
 )
 
 @PreviewLightDark
-@Preview(name = "Archive: cleaned-up sender row", showBackground = true, widthDp = 380)
+@Preview(name = "Folder: sender row", showBackground = true, widthDp = 380)
 @Composable
 private fun CleanedSenderRowPreview() {
     Stage {
@@ -294,7 +278,7 @@ private fun CleanedSenderRowPreview() {
 }
 
 @PreviewLightDark
-@Preview(name = "Archive: one sender's cleaned-up messages", showBackground = true, widthDp = 380, heightDp = 520)
+@Preview(name = "Folder: one sender's messages", showBackground = true, widthDp = 380, heightDp = 520)
 @Composable
 private fun CleanedThreadViewPreview() {
     Stage {
@@ -302,17 +286,82 @@ private fun CleanedThreadViewPreview() {
             messages = com.redpantyhose.messages_minus.data.CleanedThreads.messagesOf(sampleCleanedMessages, 10),
             onBack = {},
             onRestore = {},
-            onDeleteForever = {}
+            onDeleteForever = {},
+            onRestoreChat = {}
         )
     }
 }
 
 @PreviewLightDark
-@Preview(name = "Archive: no cleaned-up messages", showBackground = true, widthDp = 380, heightDp = 200)
+@Preview(name = "Folder: a chat in Spam", showBackground = true, widthDp = 380, heightDp = 520)
+@Composable
+private fun FolderThreadViewPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.FolderThreadView(
+            messages = com.redpantyhose.messages_minus.data.CleanedThreads.messagesOf(sampleCleanedMessages, 20),
+            onBack = {},
+            deleteLabel = "Delete all",
+            onDelete = {},
+            primaryLabel = "Not spam",
+            onPrimary = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Folder: chats with one selected", showBackground = true, widthDp = 380, heightDp = 360)
+@Composable
+private fun FolderChatListPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.FolderSelectionBar(
+            count = 1,
+            primaryIcon = Icons.AutoMirrored.Rounded.Undo,
+            primaryLabel = "Restore",
+            onPrimary = {},
+            onDelete = {},
+            onSelectAll = {},
+            onClear = {}
+        )
+        com.redpantyhose.messages_minus.ui.FolderHint("Deleted conversations are permanently removed after 30 days")
+        com.redpantyhose.messages_minus.ui.FolderChatList(
+            conversations = listOf(
+                sampleConversation(1, "Priya Raman", "See you at the station at 7"),
+                sampleConversation(2, "Marco", "Thanks, got it!")
+            ),
+            selected = setOf(1L),
+            listState = androidx.compose.foundation.lazy.rememberLazyListState(),
+            onOpen = {},
+            onToggle = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Folder: restore blocked", showBackground = true, widthDp = 380, heightDp = 400)
+@Composable
+private fun RestoreBlockedDialogPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.RestoreBlockedDialog(
+            block = com.redpantyhose.messages_minus.data.MessageRestoreGuard.Block.CHAT_ARCHIVED,
+            onRestoreChat = {},
+            onDismiss = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(name = "Folder: no messages", showBackground = true, widthDp = 380, heightDp = 200)
 @Composable
 private fun CleanedUpMessagesEmptyPreview() {
     Stage {
-        com.redpantyhose.messages_minus.ui.CleanedUpMessagesList(messages = emptyList(), onRestore = {}, onDeleteForever = {})
+        com.redpantyhose.messages_minus.ui.CleanedUpMessagesList(
+            messages = emptyList(),
+            hint = "",
+            emptyText = "No archived messages",
+            onRestore = {},
+            onDeleteForever = {},
+            onRestoreChat = {}
+        )
     }
 }
 

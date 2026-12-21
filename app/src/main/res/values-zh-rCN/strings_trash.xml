@@ -6,10 +6,8 @@
     <string name="toast_trash_deleted">对话已删除</string>
     <string name="trash_delete_conversation">删除对话</string>
     <string name="trash_delete_message">删除消息</string>
-    <string name="trash_tab_conversations">对话</string>
     <string name="trash_tab_messages">消息</string>
     <string name="trash_messages_empty">没有已删除的消息</string>
-    <string name="trash_messages_empty_message">您删除的消息会保留在此处，直到您将其移除</string>
     <string name="trash_empty_is_empty">回收站是空的</string>
     <string name="trash_empty_message">已删除的对话会在 30 天后永久移除</string>
     <plurals name="trash_empty_confirm">
@@ -17,5 +15,4 @@
         <item quantity="other">确定要从回收站删除所有 %1$d 条对话吗？此操作无法恢复。</item>
     </plurals>
     <string name="trash_delete_forever_confirm">确定要永久删除「%s」吗？此操作无法恢复。</string>
-    <string name="trash_deleted_on">于 %s 删除</string>
 </resources>

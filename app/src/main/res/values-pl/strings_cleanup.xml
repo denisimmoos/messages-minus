@@ -30,10 +30,6 @@
     <string name="cleanup_unit_days">%1$d d</string>
     <string name="cleanup_unit_minutes">%1$d min</string>
     <string name="archive_tab_chats">Czaty</string>
-    <string name="archive_tab_cleaned">Wyczyszczone wiadomości</string>
-    <string name="archive_cleaned_intro">Przeniesione tutaj przez automatyczne czyszczenie. Otwórz nadawcę, aby przywrócić lub usunąć wiadomości.</string>
-    <string name="archive_cleaned_empty">Brak wyczyszczonych wiadomości</string>
     <string name="archive_restore_all">Przywróć wszystko</string>
     <string name="archive_delete_all">Usuń wszystko</string>
-    <string name="archive_delete_all_confirm">Usunąć na zawsze wszystkie wyczyszczone wiadomości od %1$s? Nie można ich przywrócić.</string>
 </resources>

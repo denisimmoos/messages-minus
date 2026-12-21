@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="chat_messages_archived">
+        <item quantity="one">%1$d پیام بایگانی شد</item>
+        <item quantity="other">%1$d پیام بایگانی شد</item>
+    </plurals>
+    <string name="folder_restore_blocked_title">اول گفتگو را برگردانید</string>
+    <string name="folder_restore_blocked_archived">این گفتگو اکنون بایگانی شده است. لطفاً پیش از برگرداندن پیام‌های جداگانه، اول کل گفتگو را برگردانید.</string>
+    <string name="folder_restore_blocked_trash">این گفتگو اکنون در سطل زباله است. لطفاً پیش از برگرداندن پیام‌های جداگانه، اول کل گفتگو را برگردانید.</string>
+    <string name="folder_restore_chat">برگرداندن گفتگو</string>
+    <plurals name="folder_delete_cascade_archived">
+        <item quantity="one">%1$d پیام بایگانی‌شده از این گفتگو هم حذف می‌شود.</item>
+        <item quantity="other">%1$d پیام بایگانی‌شده از این گفتگو هم حذف می‌شود.</item>
+    </plurals>
+    <plurals name="folder_delete_cascade_trashed">
+        <item quantity="one">%1$d پیام از این گفتگو که در سطل زباله است هم حذف می‌شود.</item>
+        <item quantity="other">%1$d پیام از این گفتگو که در سطل زباله است هم حذف می‌شود.</item>
+    </plurals>
+    <string name="folder_trash_messages_hint">پیام‌هایی که از یک گفتگو حذف کرده‌اید. یک فرستنده را باز کنید تا آن‌ها را برگردانید یا حذف کنید.</string>
+    <string name="folder_archive_hint">پیام‌هایی که بایگانی کرده‌اید یا پاک‌سازی خودکار به اینجا منتقل کرده است. یک فرستنده را باز کنید تا آن‌ها را برگردانید یا حذف کنید.</string>
+    <string name="folder_archive_empty">پیام بایگانی‌شده‌ای نیست</string>
+    <string name="folder_delete_all_confirm">همه این پیام‌ها از %1$s برای همیشه حذف شوند؟ دیگر برنمی‌گردند.</string>
+</resources>
