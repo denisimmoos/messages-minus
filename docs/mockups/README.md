@@ -2,8 +2,6 @@
 
 Every UI change is shown as a mockup before it is built (`.agents/skills/new-features`). This folder keeps them all, one folder per feature, with what each shows, the issue it belongs to and what Denis decided. Issues embed these images with `raw.githubusercontent.com` URLs pinned to the commit they were added in, so those links keep working after a rename.
 
-An `.html` file next to a PNG is the source the PNG was rendered from.
-
 | Folder | Feature | Issues |
 |---|---|---|
 | [trash-archive-spam](#trash-archive-spam) | One look for Trash, Archive and Spam; message lifecycle | #7, #9, #14, #25 |
