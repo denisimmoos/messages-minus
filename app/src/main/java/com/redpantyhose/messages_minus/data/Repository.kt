@@ -56,7 +56,7 @@ private const val IMPORT_PROGRESS_EVERY = 250
 /** Tag for the MMS provider-import trace; see com.redpantyhose.messages_minus.sms.MmsTrace. */
 private const val TRACE = "MmsImport"
 
-internal const val DB_VERSION = 39
+internal const val DB_VERSION = 40
 
 class Repository(private val context: Context) {
 
@@ -137,6 +137,85 @@ class Repository(private val context: Context) {
      * Runs after the listeners whenever the data changed. The app sets this to
      * refresh the home-screen widgets, which cannot hold a flow of their own.
      */
+    // ── Tap to copy: own patterns and switched-off OTP rules (#3) ──
+
+    @Volatile
+    private var copyConfigLoaded = false
+
+    /**
+     * The current [CopyConfig]; loads it on first use and after a restore, so
+     * a text that wakes the app is checked with the user's patterns.
+     */
+    fun copyConfig(): CopyConfig {
+        if (!copyConfigLoaded) refreshCopySettings()
+        return CopySettings.current
+    }
+
+    /** Reads the own patterns and the OTP rule switches and publishes them to the chat and the notifications. */
+    fun refreshCopySettings() {
+        val own = runOnIo { readCopyPatterns() }
+        val off = settings.otpRulesOff.mapNotNull { OtpRule.fromKey(it) }.toSet()
+        CopySettings.publish(CopyConfig(otpOff = off, own = own))
+        copyConfigLoaded = true
+    }
+
+    fun setOtpRuleEnabled(rule: OtpRule, enabled: Boolean) {
+        val off = settings.otpRulesOff.toMutableSet()
+        if (enabled) off -= rule.key else off += rule.key
+        settings.otpRulesOff = off
+        refreshCopySettings()
+    }
+
+    private fun readCopyPatterns(): List<OwnPattern> {
+        val out = mutableListOf<OwnPattern>()
+        db.readableDatabase.rawQuery(
+            "SELECT id,name,regex,enabled FROM copy_patterns ORDER BY position,id", null
+        ).use { c ->
+            while (c.moveToNext()) out += OwnPattern(c.getLong(0), c.getString(1), c.getString(2), c.getInt(3) != 0)
+        }
+        return out
+    }
+
+    /** Adds an own pattern; false when the limit is reached or the regex is not usable. */
+    fun addCopyPattern(name: String, regex: String): Boolean {
+        val added = runOnIo {
+            val count = readCopyPatterns().size
+            if (!CopyPatterns.canAdd(count) || CopyPatterns.problemOf(regex) != null) return@runOnIo false
+            db.writableDatabase.execSQL(
+                "INSERT INTO copy_patterns(name,regex,enabled,position) VALUES(?,?,1,?)",
+                arrayOf<Any?>(name.trim(), regex, count)
+            )
+            true
+        }
+        if (added) refreshCopySettings()
+        return added
+    }
+
+    fun updateCopyPattern(id: Long, name: String, regex: String): Boolean {
+        if (CopyPatterns.problemOf(regex) != null) return false
+        runOnIo {
+            db.writableDatabase.execSQL(
+                "UPDATE copy_patterns SET name=?, regex=? WHERE id=?", arrayOf<Any?>(name.trim(), regex, id)
+            )
+        }
+        refreshCopySettings()
+        return true
+    }
+
+    fun setCopyPatternEnabled(id: Long, enabled: Boolean) {
+        runOnIo {
+            db.writableDatabase.execSQL(
+                "UPDATE copy_patterns SET enabled=? WHERE id=?", arrayOf<Any?>(if (enabled) 1 else 0, id)
+            )
+        }
+        refreshCopySettings()
+    }
+
+    fun deleteCopyPattern(id: Long) {
+        runOnIo { db.writableDatabase.execSQL("DELETE FROM copy_patterns WHERE id=?", arrayOf<Any?>(id)) }
+        refreshCopySettings()
+    }
+
     @Volatile
     var onChanged: (() -> Unit)? = null
 
@@ -3029,8 +3108,9 @@ class Repository(private val context: Context) {
                     return ImportResult.Error("Failed to replace database file", attempts)
                 }
                 db = Db(context)
-                // The swapped file carries its own blocklist.
+                // The swapped file carries its own blocklist and copy patterns.
                 blockedCache.clear()
+                copyConfigLoaded = false
                 // A restored backup should be fully visible: lift any
                 // conversations that were in the trash when the backup was made,
                 // and keep them out of the Archive for the same reason (#405).
@@ -3460,6 +3540,24 @@ class Repository(private val context: Context) {
                     Log.i(TAG_IMPORT, "backup predates conversation_notifications; using defaults")
                 }
 
+                // Own copy patterns arrived with v40; an older backup has none.
+                if (backupHasTable(backup, "copy_patterns")) {
+                    val known = mutableSetOf<String>()
+                    target.rawQuery("SELECT regex FROM copy_patterns", null).use { c ->
+                        while (c.moveToNext()) known += c.getString(0)
+                    }
+                    backup.rawQuery("SELECT name,regex,enabled FROM copy_patterns ORDER BY position,id", null).use { c ->
+                        while (c.moveToNext() && known.size < CopyPatterns.MAX_OWN) {
+                            val regex = c.getString(1)
+                            if (!known.add(regex)) continue
+                            target.execSQL(
+                                "INSERT INTO copy_patterns(name,regex,enabled,position) VALUES(?,?,?,?)",
+                                arrayOf<Any?>(c.getString(0), regex, c.getInt(2), known.size)
+                            )
+                        }
+                    }
+                }
+
                 target.setTransactionSuccessful()
             } finally {
                 target.endTransaction()
@@ -3468,6 +3566,7 @@ class Repository(private val context: Context) {
         // Blocked numbers can arrive from the backup; a cached "not blocked"
         // would let the next message from one of them through.
         blockedCache.clear()
+        copyConfigLoaded = false
         return MergeReport(added, conflicts)
     }
 

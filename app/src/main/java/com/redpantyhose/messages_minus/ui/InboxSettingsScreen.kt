@@ -49,6 +49,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -97,6 +98,7 @@ fun InboxSettingsScreen(
     var leftAction by remember(revision) { mutableStateOf(vm.settings.swipeLeftAction) }
     var rightAction by remember(revision) { mutableStateOf(vm.settings.swipeRightAction) }
     var showSwipeActions by remember { mutableStateOf(false) }
+    var showTapToCopy by rememberSaveable { mutableStateOf(false) }
     var deliveryReports by remember(revision) { mutableStateOf(vm.settings.deliveryReportsEnabled) }
     var simIndicator by remember(revision) { mutableStateOf(vm.settings.showSimIndicator) }
     var unreadAtTop by remember(revision) { mutableStateOf(vm.settings.unreadAtTopEnabled) }
@@ -122,6 +124,11 @@ fun InboxSettingsScreen(
             },
             onBack = { showSwipeActions = false }
         )
+        return
+    }
+
+    if (showTapToCopy) {
+        TapToCopyRoute(vm = vm, onBack = { showTapToCopy = false })
         return
     }
 
@@ -164,6 +171,13 @@ fun InboxSettingsScreen(
                     title = stringResource(R.string.settings_swipe_actions_title),
                     trailing = { ChangeAffordance() },
                     onClick = { showSwipeActions = true }
+                )
+                SettingsRow(
+                    position = RowPosition.MIDDLE,
+                    title = stringResource(R.string.copy_title),
+                    subtitle = stringResource(R.string.copy_subtitle),
+                    trailing = { ChangeAffordance() },
+                    onClick = { showTapToCopy = true }
                 )
                 SettingsRow(
                     position = RowPosition.MIDDLE,

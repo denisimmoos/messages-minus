@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.sms
 
+import com.redpantyhose.messages_minus.data.CopyConfig
 import com.redpantyhose.messages_minus.ui.OtpDetector
 
 /**
@@ -18,8 +19,8 @@ import com.redpantyhose.messages_minus.ui.OtpDetector
 object OtpNotificationPolicy {
 
     /** True when [body] contains something the app would offer to copy as a code. */
-    fun carriesCode(body: String, region: String? = null): Boolean =
-        codeOf(body, region) != null
+    fun carriesCode(body: String, region: String? = null, config: CopyConfig = CopyConfig()): Boolean =
+        codeOf(body, region, config) != null
 
     /**
      * The code the OTP button on the notification puts on the clipboard, or
@@ -27,8 +28,8 @@ object OtpNotificationPolicy {
      * a keyword), so it is always one the chat underlines (#6). The space or
      * dash that groups a code is dropped ("482 913" copies as "482913").
      */
-    fun codeOf(body: String, region: String? = null): String? =
-        OtpDetector.findRanges(body, region).firstOrNull()?.let { range ->
+    fun codeOf(body: String, region: String? = null, config: CopyConfig = CopyConfig()): String? =
+        OtpDetector.findRanges(body, region, config).firstOrNull()?.let { range ->
             body.substring(range).filter { it.isLetterOrDigit() }.takeIf { it.isNotEmpty() }
         }
 

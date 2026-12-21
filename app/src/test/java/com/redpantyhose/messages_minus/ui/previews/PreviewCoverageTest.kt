@@ -36,7 +36,7 @@ class PreviewCoverageTest {
         "AutoDeleteSettingsScreen", "ChatScreen", "ContactDetailsScreen",
         "ConversationsScreen", "InboxSettingsScreen", "LinkSettingsScreen",
         "NewChatScreen", "NotificationSettingsScreen", "ScheduledMessagesScreen",
-        "SettingsScreen", "SpamBlockedScreen", "TrashScreen"
+        "SettingsScreen", "SpamBlockedScreen", "TrashScreen", "TapToCopyRoute"
     )
 
     /** Composables that render no UI of their own. */

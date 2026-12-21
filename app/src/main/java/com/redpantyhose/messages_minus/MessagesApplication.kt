@@ -108,6 +108,7 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
             startupSettings.periodicBackupInterval
         )
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            repository.copyConfig()
             repository.migrateParticipants()
             val s = repository.settings
             if (BackupHealth.isRetryDue(s.periodicBackupEnabled, s.lastBackupAt, s.lastBackupOk)) {

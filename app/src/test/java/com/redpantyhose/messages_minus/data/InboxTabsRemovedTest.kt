@@ -17,7 +17,7 @@ class InboxTabsRemovedTest {
 
     @Test
     fun theVersionIsRaised() {
-        assertEquals(39, DB_VERSION)
+        assertTrue(DB_VERSION >= 39)
         assertTrue(db.contains("if (oldVersion < 39) dropInboxCategories(db)"))
     }
 

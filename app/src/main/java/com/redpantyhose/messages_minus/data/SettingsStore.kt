@@ -39,6 +39,7 @@ class SettingsStore(context: Context) {
         const val KEY_DELIVERY_REPORTS = "delivery_reports_enabled"
         const val KEY_SIM_SUBSCRIPTION_ID = "sim_subscription_id"
         const val KEY_PINNED_ENABLED = "pinned_enabled"
+        const val KEY_OTP_RULES_OFF = "otp_rules_off"
         const val KEY_ARCHIVE_INBOUND_CHOICE_ASKED = "archive_inbound_choice_asked"
         const val KEY_KEEP_ARCHIVED_ON_INBOUND = "keep_archived_on_inbound"
         const val KEY_SWIPE_ACTIONS_ENABLED = "swipe_actions_enabled"
@@ -228,6 +229,11 @@ class SettingsStore(context: Context) {
     var phoneRegion: String
         get() = prefs.getString(KEY_PHONE_REGION, "") ?: ""
         set(v) { prefs.edit().putString(KEY_PHONE_REGION, v).apply() }
+
+    /** The built-in one-time code rules the user switched off ([OtpRule.key]s, #3). */
+    var otpRulesOff: Set<String>
+        get() = prefs.getStringSet(KEY_OTP_RULES_OFF, emptySet())?.toSet() ?: emptySet()
+        set(v) { prefs.edit().putStringSet(KEY_OTP_RULES_OFF, v.toSet()).apply(); _revision.value++ }
 
     var pinnedEnabled: Boolean
         get() = prefs.getBoolean(KEY_PINNED_ENABLED, true)

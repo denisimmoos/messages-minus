@@ -17,6 +17,7 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -1002,7 +1003,8 @@ fun SettingsRow(
     position: RowPosition = RowPosition.SINGLE,
     trailing: (@Composable () -> Unit)? = null,
     preview: (@Composable () -> Unit)? = null,
-    emphasized: Boolean = false
+    emphasized: Boolean = false,
+    onLongClick: (() -> Unit)? = null
 ) {
     val contentAlpha = if (enabled) 1f else 0.38f
     val corners = rowCorners(position)
@@ -1051,7 +1053,10 @@ fun SettingsRow(
                 // height instead of jumping, which is what made the list feel
                 // like it re-laid-out under the finger.
                 .animateContentSize(animationSpec = motionSpring<IntSize>(LocalReduceMotion.current))
-                .clickable(enabled = enabled && (onClick != null || checked != null)) {
+                .combinedClickable(
+                    enabled = enabled && (onClick != null || checked != null || onLongClick != null),
+                    onLongClick = onLongClick
+                ) {
                     if (checked != null && onChecked != null) onChecked(!checked) else onClick?.invoke()
                 }
         ) {

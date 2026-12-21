@@ -124,6 +124,19 @@ class Db(context: Context) :
         createConversationRecipients(db)
         createMessageProviderIds(db)
         createSenderCleanup(db)
+        createCopyPatterns(db)
+    }
+
+    /** The user's own tap-to-copy patterns (#3), in the backup with everything else. */
+    private fun createCopyPatterns(db: SQLiteDatabase) {
+        db.execSQL(
+            """CREATE TABLE IF NOT EXISTS copy_patterns(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                regex TEXT NOT NULL,
+                enabled INTEGER NOT NULL DEFAULT 1,
+                position INTEGER NOT NULL DEFAULT 0)"""
+        )
     }
 
     /** One cleanup rule per conversation; no row means the rule is off. */
@@ -383,6 +396,7 @@ class Db(context: Context) :
         if (oldVersion < 37) migrateToMarkAsSpam(db)
         if (oldVersion < 38) migrateToCleanupDestination(db)
         if (oldVersion < 39) dropInboxCategories(db)
+        if (oldVersion < 40) createCopyPatterns(db)
     }
 
     /**

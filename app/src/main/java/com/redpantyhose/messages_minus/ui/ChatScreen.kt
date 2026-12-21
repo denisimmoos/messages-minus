@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.ui
 
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.Manifest
@@ -3044,6 +3045,7 @@ private fun rememberLinkedText(
         Toast.makeText(otpContext, otpContext.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
     }
     val linkColor = if (highlight) textColor.copy(alpha = 0.8f) else MaterialTheme.colorScheme.primary
+    val copyConfig by com.redpantyhose.messages_minus.data.CopySettings.state.collectAsState()
     val searchBackground = MaterialTheme.colorScheme.tertiaryContainer.copy(
         alpha = 0.6f * searchHighlightAlpha.coerceIn(0f, 1f)
     )
@@ -3053,11 +3055,11 @@ private fun rememberLinkedText(
     // turned on. Hiding removes content, so resolve it before the first paint;
     // hideUrls memoizes, so this is a cache hit on recomposition.
     val base = if (hide) {
-        remember(body) {
-            styledBody(hideUrls(body), linkColor, emptyMap(), null, null)
+        remember(body, copyConfig) {
+            styledBody(hideUrls(body), linkColor, emptyMap(), null, null, copyConfig)
         }
     } else {
-        produceState(AnnotatedString(body), body, highlight, textColor, linkColor) {
+        produceState(AnnotatedString(body), body, highlight, textColor, linkColor, copyConfig) {
             value = withContext(Dispatchers.Default) {
                 val urls = if (highlight) {
                     val spanned = SpannableStringBuilder(body)
@@ -3067,7 +3069,7 @@ private fun rememberLinkedText(
                             (spanned.getSpanStart(it)..spanned.getSpanEnd(it) - 1) to it.url
                         }
                 } else emptyMap()
-                styledBody(body, linkColor, urls, onLinkClick, effectiveOtpClick)
+                styledBody(body, linkColor, urls, onLinkClick, effectiveOtpClick, copyConfig)
             }
         }.value
     }
@@ -3090,7 +3092,8 @@ private fun styledBody(
     linkColor: Color,
     urls: Map<IntRange, String>,
     onLinkClick: ((String) -> Unit)?,
-    onOtpClick: ((String) -> Unit)? = null
+    onOtpClick: ((String) -> Unit)? = null,
+    copyConfig: com.redpantyhose.messages_minus.data.CopyConfig = com.redpantyhose.messages_minus.data.CopyConfig()
 ): AnnotatedString {
     val iso = BidiText.isolateNumberRuns(body, urls.keys.toList())
     android.util.Log.d(
@@ -3112,7 +3115,7 @@ private fun styledBody(
         out.addStyle(SpanStyle(color = linkColor), range.first, range.last + 1)
         out.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), range.first, range.last + 1)
     }
-    OtpDetector.findRanges(body, com.redpantyhose.messages_minus.data.PhoneNumberUtils.region())
+    OtpDetector.findRanges(body, com.redpantyhose.messages_minus.data.PhoneNumberUtils.region(), copyConfig)
         .filter { r -> urls.keys.none { s -> r.first >= s.first && r.last <= s.last } }
         .forEach { r ->
             val range = iso.remap(r)

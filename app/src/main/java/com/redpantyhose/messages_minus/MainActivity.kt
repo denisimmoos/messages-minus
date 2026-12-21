@@ -1060,6 +1060,31 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         scope.launch(Dispatchers.IO) { repo.unblockNumber(number) }
     }
 
+    // ── Tap to copy (#3) ──
+    val copyConfig get() = com.redpantyhose.messages_minus.data.CopySettings.state
+
+    fun loadCopySettings() {
+        scope.launch(Dispatchers.IO) { repo.refreshCopySettings() }
+    }
+
+    fun setOtpRuleEnabled(rule: com.redpantyhose.messages_minus.data.OtpRule, enabled: Boolean) {
+        scope.launch(Dispatchers.IO) { repo.setOtpRuleEnabled(rule, enabled) }
+    }
+
+    fun saveCopyPattern(id: Long?, name: String, regex: String) {
+        scope.launch(Dispatchers.IO) {
+            if (id == null) repo.addCopyPattern(name, regex) else repo.updateCopyPattern(id, name, regex)
+        }
+    }
+
+    fun setCopyPatternEnabled(id: Long, enabled: Boolean) {
+        scope.launch(Dispatchers.IO) { repo.setCopyPatternEnabled(id, enabled) }
+    }
+
+    fun deleteCopyPattern(id: Long) {
+        scope.launch(Dispatchers.IO) { repo.deleteCopyPattern(id) }
+    }
+
     fun isNumberBlocked(number: String): Boolean = repo.isNumberBlocked(number)
 
     fun blockedNumbers() = repo.blockedNumbers()

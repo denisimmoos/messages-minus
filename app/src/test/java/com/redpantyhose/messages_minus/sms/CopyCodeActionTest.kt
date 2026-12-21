@@ -49,7 +49,7 @@ class CopyCodeActionTest {
     @Test
     fun notificationAddsCopyFirstAndNeedsUnlock() {
         val src = read("src/main/java/com/redpantyhose/messages_minus/sms/SmsSupport.kt")
-        assertTrue(src.contains("OtpNotificationPolicy.codeOf(text, PhoneNumberUtils.region())"))
+        assertTrue(src.contains("OtpNotificationPolicy.codeOf(text, PhoneNumberUtils.region(), app.repository.copyConfig())"))
         assertTrue(src.contains("R.string.notif_action_copy_code, code"))
         assertTrue(src.contains(".setAuthenticationRequired(true)"))
         assertTrue(

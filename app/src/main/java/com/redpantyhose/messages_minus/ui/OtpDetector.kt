@@ -1,6 +1,9 @@
 package com.redpantyhose.messages_minus.ui
 
 import com.google.i18n.phonenumbers.PhoneNumberUtil
+import com.redpantyhose.messages_minus.data.CopyConfig
+import com.redpantyhose.messages_minus.data.CopyPatterns
+import com.redpantyhose.messages_minus.data.OtpRule
 
 /**
  * Finds the one-time codes in a message. The chat underlines exactly these and
@@ -11,6 +14,9 @@ import com.google.i18n.phonenumbers.PhoneNumberUtil
  * none matched does a bare 4 to 8 digit number count, and only when it is the
  * single one in the text: with two numbers there is no telling which is the
  * code. Phone numbers (found by libphonenumber for [region]) are never codes.
+ *
+ * Each rule is an [OtpRule] the user can switch off, and the user's own
+ * patterns (#3) come before all of them.
  */
 object OtpDetector {
 
@@ -63,6 +69,15 @@ object OtpDetector {
     /** "1122 is your PIN", "1122: your code". Without the connector it would fire on "2024 code review". */
     private val WEAK_AFTER = Regex("""(?<!\d)(\d{4,8})\s*(?:is|:)\s+(?:(?:your|the|my)\s+){0,2}$WEAK""", CI)
 
+    /** Google's "G-123456": only the digits are copied. */
+    private val GOOGLE = Regex("""(?<![\p{L}\p{N}])G-(\d{6})(?!\d)""")
+
+    /** A bank mTAN with a check suffix, "4821-55" (copied as "482155"). */
+    private val MTAN = Regex("""(?<![\d-])(\d{4,6}-\d{2})(?![\d-])""")
+
+    /** Letter-and-digit codes split by a dash: "X7K-9P2", "ABC-123". */
+    private val LETTER_DASH = Regex("""(?<![A-Za-z0-9-])([A-Za-z0-9]{3,4}-[A-Za-z0-9]{3,4})(?![A-Za-z0-9-])""")
+
     private val ALPHA_NUM = Regex("""(?<![a-zA-Z\d])([a-zA-Z]\d[a-zA-Z0-9]{2,6}[a-zA-Z0-9]?)(?![a-zA-Z\d])""")
     private val GROUPED_6 = Regex("""(?<![\d-])(\d{3})[ -](\d{3})(?![\d-])""")
     private val GROUPED_8 = Regex("""(?<![\d-])(\d{4})[ -](\d{4})(?![\d-])""")
@@ -77,27 +92,41 @@ object OtpDetector {
     private data class Candidate(val range: IntRange, val distance: Int)
 
     /**
-     * The ranges of [body] that hold a code, closest to a keyword first.
-     * [region] is the ISO country used to recognise national phone numbers
-     * ("079 123 45 67" in CH); null skips the phone number check.
+     * The ranges of [body] that hold a code, best first: own patterns, then
+     * the number nearest a keyword. [region] is the ISO country used to
+     * recognise national phone numbers ("079 123 45 67" in CH); null skips the
+     * phone number check. [config] says which rules are off and holds the
+     * user's own patterns.
      */
-    fun findRanges(body: String, region: String? = null): List<IntRange> {
+    fun findRanges(body: String, region: String? = null, config: CopyConfig = CopyConfig()): List<IntRange> {
         if (body.isBlank()) return emptyList()
+        val own = config.ownRegexes.flatMap { CopyPatterns.ranges(body, it) }.distinct()
+        val builtIn = builtInRanges(body, region, config.otpOff).filter { !overlaps(it, own) }
+        return own + builtIn
+    }
+
+    private fun builtInRanges(body: String, region: String?, off: Set<OtpRule>): List<IntRange> {
+        fun on(rule: OtpRule) = rule !in off
         val phones = phoneRanges(body, region)
         val strong = STRONG_KEYWORD.containsMatchIn(body)
         val out = mutableListOf<Candidate>()
 
-        for (m in STRONG_BEFORE.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, it.first - m.range.first) }
-        for (m in STRONG_AFTER.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, m.range.last - it.last) }
-        if (strong) for (re in listOf(GROUPED_6, GROUPED_8)) for (m in re.findAll(body)) out += Candidate(m.range, 999)
+        if (on(OtpRule.GOOGLE)) for (m in GOOGLE.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, 0) }
+        if (on(OtpRule.KEYWORD_BEFORE)) for (m in STRONG_BEFORE.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, it.first - m.range.first) }
+        if (on(OtpRule.KEYWORD_AFTER)) for (m in STRONG_AFTER.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, m.range.last - it.last) }
+        if (strong && on(OtpRule.MTAN)) for (m in MTAN.findAll(body)) out += Candidate(m.range, 1)
+        if (strong && on(OtpRule.GROUPED)) for (re in listOf(GROUPED_6, GROUPED_8)) for (m in re.findAll(body)) out += Candidate(m.range, 999)
         if (WEAK_KEYWORD.containsMatchIn(body)) {
-            for (m in WEAK_BEFORE.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, it.first - m.range.first) }
-            for (m in WEAK_AFTER.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, m.range.last - it.last) }
+            if (on(OtpRule.WEAK_BEFORE)) for (m in WEAK_BEFORE.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, it.first - m.range.first) }
+            if (on(OtpRule.WEAK_AFTER)) for (m in WEAK_AFTER.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, m.range.last - it.last) }
+        }
+        if (strong && on(OtpRule.LETTER_DASH)) for (m in LETTER_DASH.findAll(body)) {
+            if (m.value.any { it.isLetter() } && m.value.any { it.isDigit() }) out += Candidate(m.range, 500)
         }
         var found = resolve(body, out, phones)
-        if (found.isEmpty() && strong) found = resolve(body, BARE_6.findAll(body).map { Candidate(it.range, 999) }.toList(), phones)
-        if (found.isEmpty() && strong) found = resolve(body, ALPHA_NUM.findAll(body).map { Candidate(it.range, 999) }.toList(), phones)
-        if (found.isEmpty()) found = loneNumber(body, phones)
+        if (found.isEmpty() && strong && on(OtpRule.SIX_DIGITS)) found = resolve(body, BARE_6.findAll(body).map { Candidate(it.range, 999) }.toList(), phones)
+        if (found.isEmpty() && strong && on(OtpRule.LETTERS_AND_DIGITS)) found = resolve(body, ALPHA_NUM.findAll(body).map { Candidate(it.range, 999) }.toList(), phones)
+        if (found.isEmpty() && on(OtpRule.LONE_NUMBER)) found = loneNumber(body, phoneRanges(body, region, europe = true))
         return found
     }
 
@@ -136,14 +165,65 @@ object OtpDetector {
 
     private val phoneUtil by lazy { PhoneNumberUtil.getInstance() }
 
-    /** Phone numbers in [body] that are valid for [region] or written with a country code. */
-    internal fun phoneRanges(body: String, region: String?): List<IntRange> {
+    /** The regexes behind [rule], as the app runs them. */
+    fun patternsOf(rule: OtpRule): List<String> = when (rule) {
+        OtpRule.KEYWORD_BEFORE -> listOf(STRONG_BEFORE.pattern)
+        OtpRule.KEYWORD_AFTER -> listOf(STRONG_AFTER.pattern)
+        OtpRule.WEAK_BEFORE -> listOf(WEAK_BEFORE.pattern)
+        OtpRule.WEAK_AFTER -> listOf(WEAK_AFTER.pattern)
+        OtpRule.GROUPED -> listOf(GROUPED_6.pattern, GROUPED_8.pattern)
+        OtpRule.GOOGLE -> listOf(GOOGLE.pattern)
+        OtpRule.MTAN -> listOf(MTAN.pattern)
+        OtpRule.LETTER_DASH -> listOf(LETTER_DASH.pattern)
+        OtpRule.SIX_DIGITS -> listOf(BARE_6.pattern)
+        OtpRule.LETTERS_AND_DIGITS -> listOf(ALPHA_NUM.pattern)
+        OtpRule.LONE_NUMBER -> listOf(LOOSE_NUMBER.pattern)
+    }
+
+    /**
+     * [patternsOf] shortened for the screen: the long keyword lists read as
+     * STRONG and WEAK, which the page lists once below the rules.
+     */
+    fun shortPatternsOf(rule: OtpRule): List<String> = patternsOf(rule).map {
+        it.replace(STRONG, "(STRONG)").replace(WEAK, "(WEAK)")
+    }
+
+    /** European regions whose national formats also count as phone numbers (Denis, #29). */
+    internal val EUROPE = listOf(
+        "AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FO",
+        "FR", "GB", "GI", "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME",
+        "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "RU", "SE", "SI", "SK", "SM", "UA", "VA",
+    )
+
+    /** A foreign national number needs this many digits, so short codes are not mistaken for one. */
+    internal const val FOREIGN_MIN_DIGITS = 8
+
+    private val LONG_DIGIT_RUN = Regex("""(?:\d[\s./-]?){$FOREIGN_MIN_DIGITS,}""")
+
+    /**
+     * Phone numbers in [body]: valid for [region] or written with a country
+     * code, and with [europe] also national numbers of any European country
+     * that have at least [FOREIGN_MIN_DIGITS] digits.
+     */
+    internal fun phoneRanges(body: String, region: String?, europe: Boolean = false): List<IntRange> {
         if (region.isNullOrBlank() || body.count { it.isDigit() } < 7) return emptyList()
-        return try {
-            phoneUtil.findNumbers(body, region.uppercase(), PhoneNumberUtil.Leniency.VALID, Long.MAX_VALUE)
-                .map { it.start() until it.end() }
-        } catch (_: Exception) {
-            emptyList()
+        val home = region.uppercase()
+        val found = find(body, home).toMutableList()
+        if (europe && LONG_DIGIT_RUN.containsMatchIn(body)) {
+            for (r in EUROPE) {
+                if (r == home) continue
+                found += find(body, r).filter { range ->
+                    body.substring(range).count { it.isDigit() } >= FOREIGN_MIN_DIGITS && found.none { it == range }
+                }
+            }
         }
+        return found.distinct().sortedBy { it.first }
+    }
+
+    private fun find(body: String, region: String): List<IntRange> = try {
+        phoneUtil.findNumbers(body, region, PhoneNumberUtil.Leniency.VALID, Long.MAX_VALUE)
+            .map { it.start() until it.end() }
+    } catch (_: Exception) {
+        emptyList()
     }
 }
