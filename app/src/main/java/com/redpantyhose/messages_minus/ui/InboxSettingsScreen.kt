@@ -100,7 +100,6 @@ fun InboxSettingsScreen(
     var simIndicator by remember(revision) { mutableStateOf(vm.settings.showSimIndicator) }
     var unreadAtTop by remember(revision) { mutableStateOf(vm.settings.unreadAtTopEnabled) }
     var emojiButton by remember(revision) { mutableStateOf(vm.settings.emojiButtonEnabled) }
-    var forwarding by remember(revision) { mutableStateOf(vm.settings.forwardingEnabled) }
     var delayed by remember(revision) { mutableStateOf(vm.settings.delayedSendingEnabled) }
     var delaySeconds by remember(revision) { mutableIntStateOf(vm.settings.delaySeconds) }
     var delayDialog by remember { mutableStateOf(false) }
@@ -187,12 +186,6 @@ fun InboxSettingsScreen(
                     title = stringResource(R.string.settings_pinch_zoom_title),
                     checked = vm.settings.pinchZoomEnabled,
                     onChecked = { vm.settings.pinchZoomEnabled = it }
-                )
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_forwarding_title),
-                    checked = forwarding,
-                    onChecked = { forwarding = it; vm.settings.forwardingEnabled = it }
                 )
                 SettingsRow(
                     position = RowPosition.MIDDLE,

@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">Przypięte rozmowy</string>
     <string name="settings_swipe_actions_title">Akcje przesunięcia</string>
     <string name="settings_unread_top_title">Nieprzeczytane na górze</string>
-    <string name="settings_forwarding_title">Przekazywanie</string>
-    <string name="settings_forwarding_subtitle">Włącz przekazywanie wiadomości</string>
     <string name="settings_drafts_title">Wersje robocze</string>
     <string name="settings_drafts_subtitle">Automatycznie zapisuj niewysłane teksty jako wersje robocze</string>
     <string name="settings_scheduled_title">Wiadomości zaplanowane</string>

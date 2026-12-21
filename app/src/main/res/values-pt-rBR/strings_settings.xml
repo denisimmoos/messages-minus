@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">Conversas fixadas</string>
     <string name="settings_swipe_actions_title">Ações ao deslizar</string>
     <string name="settings_unread_top_title">Não lidas no topo</string>
-    <string name="settings_forwarding_title">Encaminhamento</string>
-    <string name="settings_forwarding_subtitle">Ativar encaminhamento de mensagens</string>
     <string name="settings_drafts_title">Rascunhos</string>
     <string name="settings_drafts_subtitle">Salvar automaticamente texto não enviado como rascunho</string>
     <string name="settings_scheduled_title">Mensagens agendadas</string>

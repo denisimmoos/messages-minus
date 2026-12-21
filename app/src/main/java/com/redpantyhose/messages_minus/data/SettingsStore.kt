@@ -48,7 +48,6 @@ class SettingsStore(context: Context) {
         const val KEY_RETENTION_ENABLED = "retention_enabled"
         const val KEY_RETENTION_TRASH = "retention_trash"
         const val KEY_RETENTION_BLOCKED = "retention_blocked_senders"
-        const val KEY_FORWARDING_ENABLED = "forwarding_enabled"
         const val KEY_UNREAD_AT_TOP_ENABLED = "unread_at_top_enabled"
         const val KEY_PINCH_ZOOM = "pinch_zoom_enabled"
         const val KEY_NOTIF_CLEARED_PREFIX = "notif_cleared_"
@@ -92,7 +91,7 @@ class SettingsStore(context: Context) {
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
             "retention_keyword_messages", "use_new_ui", "archiving_enabled",
             "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system",
-            "default_sms_prompt_seen", "bubble_back_closes"
+            "default_sms_prompt_seen", "bubble_back_closes", "forwarding_enabled"
         )
 
         /** Per-conversation preferences of removed features: one key per chat. */
@@ -270,10 +269,6 @@ class SettingsStore(context: Context) {
     var retentionBlockedSenders: Boolean
         get() = prefs.getBoolean(KEY_RETENTION_BLOCKED, true)
         set(v) { prefs.edit().putBoolean(KEY_RETENTION_BLOCKED, v).apply(); _revision.value++ }
-
-    var forwardingEnabled: Boolean
-        get() = prefs.getBoolean(KEY_FORWARDING_ENABLED, true)
-        set(v) { prefs.edit().putBoolean(KEY_FORWARDING_ENABLED, v).apply(); _revision.value++ }
 
     /** Whether unsent text is kept as a draft and shown in the list. */
     var draftsEnabled: Boolean

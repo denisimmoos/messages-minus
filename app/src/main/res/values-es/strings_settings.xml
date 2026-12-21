@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">Conversaciones fijas</string>
     <string name="settings_swipe_actions_title">Acciones al deslizar</string>
     <string name="settings_unread_top_title">No leídas arriba</string>
-    <string name="settings_forwarding_title">Reenvío</string>
-    <string name="settings_forwarding_subtitle">Habilitar reenvío de mensajes</string>
     <string name="settings_drafts_title">Borradores</string>
     <string name="settings_drafts_subtitle">Guardar automáticamente el texto no enviado como borrador</string>
     <string name="settings_scheduled_title">Mensajes programados</string>

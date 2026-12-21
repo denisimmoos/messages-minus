@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">置頂對話</string>
     <string name="settings_swipe_actions_title">滑動手勢</string>
     <string name="settings_unread_top_title">未讀訊息置頂</string>
-    <string name="settings_forwarding_title">轉寄</string>
-    <string name="settings_forwarding_subtitle">允許轉寄訊息</string>
     <string name="settings_drafts_title">草稿</string>
     <string name="settings_drafts_subtitle">自動儲存未傳送的文字為草稿</string>
     <string name="settings_scheduled_title">排定訊息</string>

@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">Закреплённые переписки</string>
     <string name="settings_swipe_actions_title">Жесты свайпа</string>
     <string name="settings_unread_top_title">Непрочитанные вверху</string>
-    <string name="settings_forwarding_title">Пересылка</string>
-    <string name="settings_forwarding_subtitle">Включить пересылку сообщений</string>
     <string name="settings_drafts_title">Черновики</string>
     <string name="settings_drafts_subtitle">Автосохранение неотправленного текста как черновиков</string>
     <string name="settings_scheduled_title">Запланированные сообщения</string>

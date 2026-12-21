@@ -59,8 +59,6 @@
     <string name="settings_pinned_title">المحادثات المثبّتة</string>
     <string name="settings_swipe_actions_title">إجراءات التمرير</string>
     <string name="settings_unread_top_title">غير المقروء في الأعلى</string>
-    <string name="settings_forwarding_title">إعادة التوجيه</string>
-    <string name="settings_forwarding_subtitle">تمكين إعادة توجيه الرسائل</string>
     <string name="settings_drafts_title">المسودات</string>
     <string name="settings_drafts_subtitle">حفظ تلقائي للرسائل غير المرسَلة كمسودات</string>
     <string name="settings_scheduled_title">الرسائل المجدولة</string>

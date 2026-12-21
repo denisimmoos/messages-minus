@@ -1314,13 +1314,6 @@ fun ChatScreen(
     fun forwardSelection() {
         val ids = messages.filter { it.id in selectedMessageIds }.map { it.id }
         if (ids.isEmpty()) return
-        if (!vm.settings.forwardingEnabled) {
-            // The toolbar offers Forward whatever the setting says, so a policy
-            // that turns forwarding off has to say so. Swallowing the tap here is
-            // what made the button look broken.
-            Toast.makeText(context, context.getString(R.string.settings_forwarding_subtitle), Toast.LENGTH_SHORT).show()
-            return
-        }
         forwardingMessageIds = ids
         showForwardPicker = true
     }

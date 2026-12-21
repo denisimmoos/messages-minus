@@ -39,15 +39,15 @@ class PinchZoomToggleTest {
     }
 
     @Test
-    fun itSitsDirectlyAboveForwarding() {
-        val titles = Regex("""title = stringResource\(R\.string\.([a-z_]+)\)""")
+    fun itSitsDirectlyBelowDeliveryReports() {
+        val titles = Regex("""\btitle = stringResource\(R\.string\.([a-z_]+)\)""")
             .findAll(inbox).map { it.groupValues[1] }.toList()
         val zoom = titles.indexOf("settings_pinch_zoom_title")
-        assertTrue("the pinch row must be in the list", zoom >= 0)
+        assertTrue("the pinch row must be in the list", zoom >= 1)
         assertEquals(
-            "pinch to zoom must come immediately before forwarding",
-            "settings_forwarding_title",
-            titles.getOrNull(zoom + 1)
+            "pinch to zoom must come immediately after delivery reports",
+            "settings_delivery_reports_title",
+            titles.getOrNull(zoom - 1)
         )
     }
 
