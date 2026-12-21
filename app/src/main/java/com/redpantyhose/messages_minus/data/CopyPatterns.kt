@@ -23,13 +23,23 @@ enum class OtpRule(val key: String) {
     }
 }
 
-/** A pattern the user wrote: whatever it matches is underlined and copied (#3). */
+/**
+ * A pattern the user wrote: whatever it matches is underlined and copied (#3),
+ * or, with a [link], opened in the browser (#32).
+ */
 data class OwnPattern(
     val id: Long,
     val name: String,
     val regex: String,
     val enabled: Boolean = true,
+    val link: String? = null,
 )
+
+/** An own pattern ready to run; [link] is null when it copies or its link is unusable. */
+class CompiledOwn(val regex: Regex, val link: String?)
+
+/** What one own pattern found: the underlined [range], and the address a tap opens, if any. */
+data class OwnMatch(val range: IntRange, val url: String?)
 
 /** What the chat and the notification may offer to copy, as the user set it up. */
 data class CopyConfig(
@@ -44,8 +54,12 @@ data class CopyConfig(
      * The enabled own patterns, compiled. A pattern that no longer compiles,
      * or one that could hang (saved before that check, or restored), is left out.
      */
-    val ownRegexes: List<Regex> by lazy {
-        own.filter { it.enabled && !CopyPatterns.hasNestedRepeat(it.regex) }.mapNotNull { CopyPatterns.compile(it.regex) }
+    val ownCompiled: List<CompiledOwn> by lazy {
+        own.filter { it.enabled && !CopyPatterns.hasNestedRepeat(it.regex) }.mapNotNull { p ->
+            CopyPatterns.compile(p.regex)?.let { re ->
+                CompiledOwn(re, p.link?.takeIf { OwnLinks.problemOf(it, p.regex) == null })
+            }
+        }
     }
 }
 
@@ -154,15 +168,42 @@ object CopyPatterns {
      * one ("code:\s*(\d{4,8})" copies "4821" from "code: 4821"), the whole
      * match otherwise. A pattern that takes too long on this text is skipped.
      */
-    fun ranges(body: String, regex: Regex): List<IntRange> = try {
-        regex.findAll(Budgeted(body.take(MAX_TEXT), STEP_BUDGET)).mapNotNull { m ->
-            val r = m.groups.drop(1).firstOrNull { it != null }?.range ?: m.range
-            r.takeUnless { it.isEmpty() }
-        }.toList()
+    fun ranges(body: String, regex: Regex): List<IntRange> = found(body, regex).mapNotNull { copyRange(it) }
+
+    private fun copyRange(m: MatchResult): IntRange? =
+        (m.groups.drop(1).firstOrNull { it != null }?.range ?: m.range).takeUnless { it.isEmpty() }
+
+    internal fun found(body: String, regex: Regex): List<MatchResult> = try {
+        regex.findAll(Budgeted(body.take(MAX_TEXT), STEP_BUDGET)).toList()
     } catch (_: TooSlow) {
         emptyList()
     } catch (_: StackOverflowError) {
         emptyList()
+    }
+
+    /**
+     * Everything the own patterns underline in [body], best first: by
+     * pattern order, then by place in the text. A pattern with a link
+     * underlines its whole match. Where two matches overlap, the longer one
+     * stays, then the one higher in the list (#32).
+     */
+    fun ownMatches(body: String, own: List<CompiledOwn>): List<OwnMatch> {
+        val all = own.flatMapIndexed { i, p ->
+            found(body, p.regex).mapNotNull { m ->
+                if (p.link != null) {
+                    m.range.takeUnless { it.isEmpty() }?.let { i to OwnMatch(it, OwnLinks.fill(p.link, m)) }
+                } else {
+                    copyRange(m)?.let { i to OwnMatch(it, null) }
+                }
+            }
+        }
+        val kept = mutableListOf<Pair<Int, OwnMatch>>()
+        all.sortedWith(compareByDescending<Pair<Int, OwnMatch>> { it.second.range.count() }.thenBy { it.first })
+            .forEach { c ->
+                val r = c.second.range
+                if (kept.none { (_, k) -> k.range.first <= r.last && r.first <= k.range.last }) kept += c
+            }
+        return kept.sortedWith(compareBy({ it.first }, { it.second.range.first })).map { it.second }
     }
 
     /** What the test field shows: the copied text, or null when nothing matches. */

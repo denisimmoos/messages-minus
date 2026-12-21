@@ -3092,6 +3092,11 @@ private fun rememberLinkedText(
         Toast.makeText(otpContext, otpContext.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
     }
     var phoneActions by remember { mutableStateOf<com.redpantyhose.messages_minus.data.Copyable?>(null) }
+    val ownLinkClick: (String) -> Unit = { url ->
+        if (!openUrl(otpContext, url)) {
+            Toast.makeText(otpContext, otpContext.getString(R.string.about_open_failed), Toast.LENGTH_SHORT).show()
+        }
+    }
     val copyableClick: (com.redpantyhose.messages_minus.data.Copyable) -> Unit = { found ->
         if (found.type == com.redpantyhose.messages_minus.data.CopyType.PHONE) phoneActions = found
         else {
@@ -3104,6 +3109,8 @@ private fun rememberLinkedText(
     phoneActions?.let { found -> PhoneNumberActionsDialog(found.value, onDismiss = { phoneActions = null }) }
     val linkColor = if (highlight) textColor.copy(alpha = 0.8f) else MaterialTheme.colorScheme.primary
     val copyConfig by com.redpantyhose.messages_minus.data.CopySettings.state.collectAsState()
+    // Own patterns that open a link (#32) look different from the ones that copy.
+    val ownLinkColor = MaterialTheme.colorScheme.error
     val searchBackground = MaterialTheme.colorScheme.tertiaryContainer.copy(
         alpha = 0.6f * searchHighlightAlpha.coerceIn(0f, 1f)
     )
@@ -3115,13 +3122,13 @@ private fun rememberLinkedText(
     // styling, with tappable codes and numbers, follows off the main thread.
     val base = if (hide) {
         val hidden = remember(body) { hideUrls(body) }
-        produceState(AnnotatedString(hidden), hidden, textColor, linkColor, copyConfig) {
+        produceState(AnnotatedString(hidden), hidden, textColor, linkColor, ownLinkColor, copyConfig) {
             value = withContext(Dispatchers.Default) {
-                styledBody(hidden, linkColor, emptyMap(), null, effectiveOtpClick, copyConfig, copyableClick)
+                styledBody(hidden, linkColor, emptyMap(), null, effectiveOtpClick, copyConfig, copyableClick, ownLinkClick, ownLinkColor)
             }
         }.value
     } else {
-        produceState(AnnotatedString(body), body, highlight, textColor, linkColor, copyConfig) {
+        produceState(AnnotatedString(body), body, highlight, textColor, linkColor, ownLinkColor, copyConfig) {
             value = withContext(Dispatchers.Default) {
                 val urls = if (highlight) {
                     val spanned = SpannableStringBuilder(body)
@@ -3131,7 +3138,7 @@ private fun rememberLinkedText(
                             (spanned.getSpanStart(it)..spanned.getSpanEnd(it) - 1) to it.url
                         }
                 } else emptyMap()
-                styledBody(body, linkColor, urls, onLinkClick, effectiveOtpClick, copyConfig, copyableClick)
+                styledBody(body, linkColor, urls, onLinkClick, effectiveOtpClick, copyConfig, copyableClick, ownLinkClick, ownLinkColor)
             }
         }.value
     }
@@ -3156,7 +3163,9 @@ private fun styledBody(
     onLinkClick: ((String) -> Unit)?,
     onOtpClick: ((String) -> Unit)? = null,
     copyConfig: com.redpantyhose.messages_minus.data.CopyConfig = com.redpantyhose.messages_minus.data.CopyConfig(),
-    onCopyableClick: ((com.redpantyhose.messages_minus.data.Copyable) -> Unit)? = null
+    onCopyableClick: ((com.redpantyhose.messages_minus.data.Copyable) -> Unit)? = null,
+    onOwnLinkClick: ((String) -> Unit)? = null,
+    ownLinkColor: Color = linkColor
 ): AnnotatedString {
     val iso = BidiText.isolateNumberRuns(body, urls.keys.toList())
     android.util.Log.d(
@@ -3181,11 +3190,26 @@ private fun styledBody(
     val region = com.redpantyhose.messages_minus.data.PhoneNumberUtils.region()
     val codeRanges = OtpDetector.findRanges(body, region, copyConfig)
         .filter { r -> urls.keys.none { s -> r.first >= s.first && r.last <= s.last } }
+    // Own patterns with "Open as link" (#32): a tap opens the filled-in address.
+    val ownLinks = com.redpantyhose.messages_minus.data.CopyPatterns.ownMatches(body, copyConfig.ownCompiled)
+        .filter { m -> m.url != null && urls.keys.none { s -> m.range.first <= s.last && s.first <= m.range.last } }
+    ownLinks.forEach { m ->
+        val range = iso.remap(m.range)
+        out.addStyle(SpanStyle(color = ownLinkColor), range.first, range.last + 1)
+        out.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), range.first, range.last + 1)
+        onOwnLinkClick?.let { onClick ->
+            out.addLink(
+                LinkAnnotation.Clickable(tag = "own-link", linkInteractionListener = { onClick(m.url!!) }),
+                range.first, range.last + 1
+            )
+        }
+    }
     // Phone numbers, IBANs, tracking and flight numbers (#29): tap to copy.
     com.redpantyhose.messages_minus.data.CopyableDetector.find(body, region, copyConfig.types)
         .filter { c ->
             urls.keys.none { s -> c.range.first <= s.last && s.first <= c.range.last } &&
-                codeRanges.none { r -> c.range.first <= r.last && r.first <= c.range.last }
+                codeRanges.none { r -> c.range.first <= r.last && r.first <= c.range.last } &&
+                ownLinks.none { m -> c.range.first <= m.range.last && m.range.first <= c.range.last }
         }
         .forEach { c ->
             val range = iso.remap(c.range)

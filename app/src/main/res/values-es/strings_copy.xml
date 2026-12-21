@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">Escribe un patrón.</string>
     <string name="copy_own_help_title">Cómo escribir un patrón</string>
     <string name="copy_own_help">\\d{6} encuentra seis dígitos: \"123456\".\nPon el código entre paréntesis para copiar solo esa parte: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignora mayúsculas y minúsculas.\n[A-Z0-9]{6} encuentra códigos de letras y dígitos como \"A1B2C3\".\nPruébalo en el campo de prueba antes de guardar.</string>
+    <string name="copy_own_link">Abrir como enlace (opcional)</string>
+    <string name="copy_own_link_hint">{match} es la coincidencia completa; {1}, {2}… la parte de ese paréntesis. Déjalo vacío para copiar.</string>
+    <string name="copy_own_opens">Abre: %1$s</string>
+    <string name="copy_own_link_help_title">Cómo escribir un enlace</string>
+    <string name="copy_own_link_help">Escribe una dirección web. Al tocar el texto subrayado en un chat, se abrirá en el navegador en lugar de copiarse.\n{match} se sustituye por todo lo que encontró el patrón: TICKET-\\d+ con https://tickets.example.com/{match} abre …/TICKET-4821.\n{1}, {2}… se sustituyen por la parte del primer, segundo… paréntesis: TICKET-(\\d+) con …/{1} abre …/4821.\nLa dirección empieza por https:// o http://, y el nombre del sitio web no puede venir del mensaje.\nSi dejas el campo vacío, tocar copia como antes.</string>
+    <string name="copy_own_link_err_web">Escribe una dirección web que empiece por https:// o http://, sin espacios.</string>
+    <string name="copy_own_link_err_host">El nombre del sitio web no puede venir del mensaje: pon {match} o {1} después de la primera /.</string>
+    <string name="copy_own_link_err_group">{%1$d} nombra un paréntesis que el patrón no tiene.</string>
     <string name="copy_save">Guardar</string>
     <string name="copy_sheet_builtin">Integrado, solo lectura.</string>
     <string name="copy_sheet_builtin_note">Integrado, solo lectura. %1$s</string>

@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">请输入规则。</string>
     <string name="copy_own_help_title">如何编写规则</string>
     <string name="copy_own_help">\\d{6} 匹配六位数字： \"123456\".\n把验证码放在括号里即可只复制这一部分: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) 忽略大小写。\n[A-Z0-9]{6} 匹配字母和数字组成的代码，例如 \"A1B2C3\".\n保存前请在测试框中试一试。</string>
+    <string name="copy_own_link">作为链接打开（可选）</string>
+    <string name="copy_own_link_hint">{match} 是整个匹配，{1}、{2}… 是对应括号中的部分。留空则复制。</string>
+    <string name="copy_own_opens">将打开：%1$s</string>
+    <string name="copy_own_link_help_title">如何编写链接</string>
+    <string name="copy_own_link_help">输入一个网址。之后在聊天中点按带下划线的文字，会在浏览器中打开，而不是复制。\n{match} 会替换为模式找到的全部内容：TICKET-\\d+ 配合 https://tickets.example.com/{match} 会打开 …/TICKET-4821。\n{1}、{2}… 会替换为第一个、第二个… 括号中的部分：TICKET-(\\d+) 配合 …/{1} 会打开 …/4821。\n网址以 https:// 或 http:// 开头，网站名称不能来自短信。\n留空时，点按仍和以前一样复制。</string>
+    <string name="copy_own_link_err_web">请输入以 https:// 或 http:// 开头且不含空格的网址。</string>
+    <string name="copy_own_link_err_host">网站名称不能来自短信：请把 {match} 或 {1} 放在第一个 / 之后。</string>
+    <string name="copy_own_link_err_group">{%1$d} 指向模式中不存在的括号。</string>
     <string name="copy_save">保存</string>
     <string name="copy_sheet_builtin">内置，只读。</string>
     <string name="copy_sheet_builtin_note">内置，只读。%1$s</string>

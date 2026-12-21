@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">Digite um padrão.</string>
     <string name="copy_own_help_title">Como escrever um padrão</string>
     <string name="copy_own_help">\\d{6} encontra seis dígitos: \"123456\".\nColoque o código entre parênteses para copiar só essa parte: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignora maiúsculas e minúsculas.\n[A-Z0-9]{6} encontra códigos de letras e dígitos como \"A1B2C3\".\nTeste no campo de teste antes de salvar.</string>
+    <string name="copy_own_link">Abrir como link (opcional)</string>
+    <string name="copy_own_link_hint">{match} é a correspondência inteira; {1}, {2}… a parte naquele parêntese. Deixe vazio para copiar.</string>
+    <string name="copy_own_opens">Abre: %1$s</string>
+    <string name="copy_own_link_help_title">Como escrever um link</string>
+    <string name="copy_own_link_help">Digite um endereço da web. Tocar no texto sublinhado em uma conversa abre o endereço no navegador em vez de copiar.\n{match} é substituído por tudo o que o padrão encontrou: TICKET-\\d+ com https://tickets.example.com/{match} abre …/TICKET-4821.\n{1}, {2}… são substituídos pela parte no primeiro, segundo… parêntese: TICKET-(\\d+) com …/{1} abre …/4821.\nO endereço começa com https:// ou http://, e o nome do site não pode vir da mensagem.\nDeixe o campo vazio e um toque copia, como antes.</string>
+    <string name="copy_own_link_err_web">Digite um endereço da web que comece com https:// ou http://, sem espaços.</string>
+    <string name="copy_own_link_err_host">O nome do site não pode vir da mensagem: coloque {match} ou {1} depois da primeira /.</string>
+    <string name="copy_own_link_err_group">{%1$d} indica um parêntese que o padrão não tem.</string>
     <string name="copy_save">Salvar</string>
     <string name="copy_sheet_builtin">Integrado, somente leitura.</string>
     <string name="copy_sheet_builtin_note">Integrado, somente leitura. %1$s</string>

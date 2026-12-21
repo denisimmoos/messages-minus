@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">패턴을 입력하세요.</string>
     <string name="copy_own_help_title">패턴 작성 방법</string>
     <string name="copy_own_help">\\d{6} 는 숫자 6자리와 일치: \"123456\".\n그 부분만 복사하려면 코드를 괄호로 묶으세요: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i)는 대소문자를 무시합니다.\n[A-Z0-9]{6} 는 영문자와 숫자 코드와 일치: \"A1B2C3\".\n저장하기 전에 테스트 칸에서 확인해 보세요.</string>
+    <string name="copy_own_link">링크로 열기(선택 사항)</string>
+    <string name="copy_own_link_hint">{match}는 일치한 전체, {1}, {2}…는 해당 괄호 안의 부분입니다. 비워 두면 복사합니다.</string>
+    <string name="copy_own_opens">열기: %1$s</string>
+    <string name="copy_own_link_help_title">링크 작성 방법</string>
+    <string name="copy_own_link_help">웹 주소를 입력하세요. 채팅에서 밑줄 친 텍스트를 탭하면 복사하는 대신 브라우저에서 열립니다.\n{match}는 패턴이 찾은 전체로 바뀝니다: TICKET-\\d+와 https://tickets.example.com/{match}는 …/TICKET-4821을 엽니다.\n{1}, {2}…는 첫 번째, 두 번째… 괄호 안의 부분으로 바뀝니다: TICKET-(\\d+)와 …/{1}은 …/4821을 엽니다.\n주소는 https:// 또는 http://로 시작하며, 웹사이트 이름은 메시지에서 가져올 수 없습니다.\n칸을 비워 두면 탭은 이전처럼 복사합니다.</string>
+    <string name="copy_own_link_err_web">https:// 또는 http://로 시작하는 웹 주소를 공백 없이 입력하세요.</string>
+    <string name="copy_own_link_err_host">웹사이트 이름은 메시지에서 가져올 수 없습니다. {match}나 {1}은 첫 번째 / 뒤에 넣으세요.</string>
+    <string name="copy_own_link_err_group">{%1$d}는 패턴에 없는 괄호를 가리킵니다.</string>
     <string name="copy_save">저장</string>
     <string name="copy_sheet_builtin">기본 제공, 읽기 전용.</string>
     <string name="copy_sheet_builtin_note">기본 제공, 읽기 전용. %1$s</string>

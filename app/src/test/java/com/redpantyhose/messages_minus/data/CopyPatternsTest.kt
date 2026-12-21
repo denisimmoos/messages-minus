@@ -56,7 +56,7 @@ class CopyPatternsTest {
     @Test
     fun aRestoredOrOldNestedRepeatIsNotUsed() {
         val config = CopyConfig(own = listOf(OwnPattern(1, "old", "(a+)+b"), OwnPattern(2, "fine", "TAN:(\\d{6})")))
-        assertEquals(listOf("TAN:(\\d{6})"), config.ownRegexes.map { it.pattern })
+        assertEquals(listOf("TAN:(\\d{6})"), config.ownCompiled.map { it.regex.pattern })
     }
 
     @Test
@@ -86,7 +86,7 @@ class CopyPatternsTest {
                 OwnPattern(3, "broken", "(\\d"),
             )
         )
-        assertEquals(listOf("TAN:(\\d{6})"), config.ownRegexes.map { it.pattern })
+        assertEquals(listOf("TAN:(\\d{6})"), config.ownCompiled.map { it.regex.pattern })
     }
 
     @Test
