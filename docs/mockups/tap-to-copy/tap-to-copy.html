@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tap to copy mockup</title><link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#F8F9FF,#111318);--sf:light-dark(#FFFFFF,#1D2024);--sf2:light-dark(#ECEEF4,#282A2F);--ink:light-dark(#191C20,#E2E2E9);--mut:light-dark(#44474E,#C4C6D0);--line:light-dark(#C4C6D0,#44474E);--pri:light-dark(#0B57D0,#A8C7FA);--onp:light-dark(#FFFFFF,#062E6F);--pc:light-dark(#D3E3FD,#0842A0);--onpc:light-dark(#041E49,#D3E3FD);--tc:light-dark(#D3E4FF,#1F4875);--ontc:light-dark(#001C38,#D3E4FF);--err:light-dark(#BA1A1A,#FFB4AB);--ec:light-dark(#FFDAD6,#93000A);--onec:light-dark(#410002,#FFDAD6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Roboto Flex",Roboto,system-ui,sans-serif;overflow-x:clip}
+code,.mono{font-family:"Roboto Mono",ui-monospace,monospace;font-size:13px}
+code{overflow-wrap:anywhere}
+header{background:var(--pri);color:var(--onp);padding:28px 16px 32px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700}
+header p{margin:0;max-width:70ch;font-size:17px}
+main{padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.phone{background:var(--sf);border:10px solid light-dark(#1b1b1f,#3a3c42);border-radius:36px;overflow:hidden;box-shadow:0 10px 30px #0003}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 16px 10px;font-size:22px}
+.bar span{font-size:22px}
+.sec{padding:14px 16px 4px;color:var(--pri);font-size:14px;font-weight:500}
+.row{display:flex;gap:12px;padding:12px 16px;align-items:flex-start;border-bottom:1px solid var(--sf2)}
+.row .t{flex:1}
+.row b{display:block;font-weight:500}
+.row small{display:block;color:var(--mut);font-size:13px;line-height:1.4}
+.row code{display:block;margin-top:4px;color:var(--mut);font-size:12px}
+.sw{flex:none;width:52px;height:32px;border-radius:16px;background:var(--pri);position:relative;margin-top:2px;border:0;cursor:pointer}
+.sw::after{content:"";position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--onp);transition:right .15s}
+.sw[aria-checked=false]{background:var(--sf2);outline:2px solid var(--line);outline-offset:-2px}
+.sw[aria-checked=false]::after{right:26px;background:var(--mut);width:16px;height:16px;top:8px}
+.only{display:inline-block;font-size:11px;padding:1px 8px;border-radius:8px;background:var(--tc);color:var(--ontc);margin-left:6px;vertical-align:1px}
+.add{margin:14px 16px 6px;display:flex;align-items:center;justify-content:center;height:44px;border-radius:22px;border:1px solid var(--line);color:var(--line);font-weight:500}
+.note{padding:4px 16px 18px;color:var(--mut);font-size:13px}
+section{background:var(--sf);border-radius:20px;padding:20px;margin-bottom:22px}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}
+section>p{margin:0 0 14px;color:var(--mut);max-width:70ch}
+label{font-weight:500;font-size:14px}
+textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 12px;resize:vertical}
+textarea:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.box{background:var(--sf2);border-radius:14px;padding:14px}
+.box h3{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--mut)}
+.box .v{font-size:17px;overflow-wrap:anywhere}
+mark{background:var(--pc);color:var(--onpc);text-decoration:underline;border-radius:3px;padding:0 2px}
+.big{font-size:28px;font-weight:700;font-family:"Roboto Mono",monospace;color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{font:14px inherit;font-family:inherit;min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button:hover{background:var(--sf2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--sf2);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}
+.no{color:var(--mut)}
+.bad td{background:color-mix(in srgb,var(--ec) 45%,transparent)}
+.flag{color:var(--err);font-weight:500}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>body{padding:24px}.wrap{display:flex;flex-direction:column;gap:28px}.pair{display:grid;grid-template-columns:360px 360px;gap:28px;padding:24px;border-radius:24px;background:var(--bg)}
+.pair[data-t=dark]{color-scheme:dark;color:var(--ink)}.pair[data-t=light]{color-scheme:light}
+.chev{font-size:26px;color:var(--mut);align-self:center}.sw{cursor:default}.row{align-items:center}.hl{background:var(--pc);color:var(--onpc);padding:0 4px;border-radius:4px}
+h2{margin:0 0 4px}</style></head><body><div class="wrap"><h2>Tap to copy (#3, #29)</h2><div class="pair" data-t="light"><div class="phone"><div class="bar"><span aria-hidden="true">←</span> Settings</div><div class="sec">Chats</div><div class="row"><div class="t"><b>Inbox settings</b></div></div><div class="row"><div class="t"><b>Scheduled messages</b></div></div><div class="row"><div class="t"><b><span class="hl">Tap to copy</span></b><small>Underline codes, phone numbers, IBANs and tracking numbers in messages, so one tap copies them</small></div><span class="chev" aria-hidden="true">›</span></div><div class="row"><div class="t"><b>SIM card</b><small>Default</small></div></div><div class="row"><div class="t"><b>Notifications</b><small>Sound and alerts</small></div></div><div style="height:40px"></div></div><div class="phone"><div class="bar"><span aria-hidden="true">←</span> Tap to copy</div><div class="note" style="padding-top:2px">Tap a highlighted item in a chat to copy it. Each type can be switched off here.</div><div class="sec">What can be copied</div><div class="row"><div class="t"><b>One-time codes</b><small>Copies the code from login and verification texts, also from the notification. Choose which patterns count.</small></div><span class="chev" aria-hidden="true">›</span></div><div class="row"><div class="t"><b>Phone numbers</b><small>Tap a number to copy it, call it or send it a message. Never taken for a code.</small></div><span class="sw" aria-hidden="true"></span></div><div class="row"><div class="t"><b>IBANs</b><small>Copies a bank account number without spaces. Only valid IBANs are underlined.</small></div><span class="sw" aria-hidden="true"></span></div><div class="row"><div class="t"><b>Tracking numbers</b><small>Copies parcel numbers from Swiss Post, DHL, UPS and other carriers.</small></div><span class="sw" aria-hidden="true"></span></div><div style="height:40px"></div></div></div><div class="pair" data-t="dark"><div class="phone"><div class="bar"><span aria-hidden="true">←</span> Settings</div><div class="sec">Chats</div><div class="row"><div class="t"><b>Inbox settings</b></div></div><div class="row"><div class="t"><b>Scheduled messages</b></div></div><div class="row"><div class="t"><b><span class="hl">Tap to copy</span></b><small>Underline codes, phone numbers, IBANs and tracking numbers in messages, so one tap copies them</small></div><span class="chev" aria-hidden="true">›</span></div><div class="row"><div class="t"><b>SIM card</b><small>Default</small></div></div><div class="row"><div class="t"><b>Notifications</b><small>Sound and alerts</small></div></div><div style="height:40px"></div></div><div class="phone"><div class="bar"><span aria-hidden="true">←</span> Tap to copy</div><div class="note" style="padding-top:2px">Tap a highlighted item in a chat to copy it. Each type can be switched off here.</div><div class="sec">What can be copied</div><div class="row"><div class="t"><b>One-time codes</b><small>Copies the code from login and verification texts, also from the notification. Choose which patterns count.</small></div><span class="chev" aria-hidden="true">›</span></div><div class="row"><div class="t"><b>Phone numbers</b><small>Tap a number to copy it, call it or send it a message. Never taken for a code.</small></div><span class="sw" aria-hidden="true"></span></div><div class="row"><div class="t"><b>IBANs</b><small>Copies a bank account number without spaces. Only valid IBANs are underlined.</small></div><span class="sw" aria-hidden="true"></span></div><div class="row"><div class="t"><b>Tracking numbers</b><small>Copies parcel numbers from Swiss Post, DHL, UPS and other carriers.</small></div><span class="sw" aria-hidden="true"></span></div><div style="height:40px"></div></div></div></div></body></html>

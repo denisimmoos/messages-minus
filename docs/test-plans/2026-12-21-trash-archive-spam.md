@@ -1,4 +1,4 @@
-# Step 4: Trash, Archive and Spam (#7, #9, #14, #25)
+# Trash, Archive and Spam (#7, #9, #14, #25)
 
 APK: `messages-minus-debug-<commit>.apk` ("Messages⁻ Debug"). It installs over the last debug build and keeps its data. Messages⁻ Debug must be the default SMS app to receive texts.
 
