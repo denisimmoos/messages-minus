@@ -246,12 +246,13 @@ internal val DarkHighContrastColors = darkColorScheme(
 )
 
 /**
- * The launcher mark's own blue (ic_launcher_background). The one colour that
- * must not follow the theme: About draws the same mark, so a wallpaper palette
- * cannot repaint the app's own icon. Kept here so the drawable and the screen
- * cannot drift apart.
+ * The launcher mark's own violet (ic_launcher_background) and lavender bubble
+ * (ic_launcher_foreground). The colours that must not follow the theme: About
+ * draws the same mark, so a wallpaper palette cannot repaint the app's own icon.
+ * Kept here so the drawables and the screen cannot drift apart.
  */
-val AppMarkBlue = Color(0xFF0B57D0)
+val AppMarkViolet = Color(0xFF3D1E8F)
+val AppMarkLavender = Color(0xFFEEE6FF)
 
 // Semantic aliases so screens express intent, not raw colors.
 val ColorScheme.outgoingBubble: Color get() = primaryContainer          // GM blue bubble

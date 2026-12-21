@@ -45,7 +45,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -54,7 +53,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.mms.spi.MmsReportText
-import com.redpantyhose.messages_minus.ui.theme.AppMarkBlue
+import com.redpantyhose.messages_minus.ui.theme.AppMarkLavender
+import com.redpantyhose.messages_minus.ui.theme.AppMarkViolet
 
 /**
  * Every destination the About screen can reach, in one place.
@@ -458,13 +458,13 @@ internal fun Identity(
             modifier = Modifier
                 .size(ICON_PLATE)
                 .clip(RoundedCornerShape(38.dp))
-                .background(AppMarkBlue),
+                .background(AppMarkViolet),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_about_app),
                 contentDescription = null,
-                tint = Color.White,
+                tint = AppMarkLavender,
                 modifier = Modifier.size(ICON_GLYPH)
             )
         }
