@@ -983,6 +983,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun currentTotals(onResult: (chats: Int, messages: Int) -> Unit) {
+        scope.launch {
+            val (chats, messages) = withContext(Dispatchers.IO) {
+                repo.totalConversationCount() to repo.totalMessageCount()
+            }
+            onResult(chats, messages)
+        }
+    }
+
     fun peekBackupFormat(uri: Uri, onResult: (com.redpantyhose.messages_minus.data.BackupFormat) -> Unit) {        scope.launch {
             val format = withContext(Dispatchers.IO) {
                 repo.peekBackupFormat(getApplication(), uri)

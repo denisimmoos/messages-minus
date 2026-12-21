@@ -31,7 +31,7 @@ import com.redpantyhose.messages_minus.ui.DetailsLoading
 import com.redpantyhose.messages_minus.ui.DetailsTopBar
 import com.redpantyhose.messages_minus.ui.EmptyFolder
 import com.redpantyhose.messages_minus.ui.GroupedRowCard
-import com.redpantyhose.messages_minus.ui.ImportRadioGroup
+import com.redpantyhose.messages_minus.ui.ImportChoiceCard
 import com.redpantyhose.messages_minus.ui.PermanentDeleteConfirmDialog
 import com.redpantyhose.messages_minus.ui.ReschedulePicker
 import com.redpantyhose.messages_minus.ui.RowPosition
@@ -127,15 +127,23 @@ private fun GroupedRowCardPreview() {
 }
 
 @PreviewLightDark
-@Preview(name = "Import radio group", showBackground = true, widthDp = 380)
+@Preview(name = "Import choices", showBackground = true, widthDp = 380)
 @Composable
-private fun ImportRadioGroupPreview() {
+private fun ImportChoiceCardPreview() {
     Stage {
-        ImportRadioGroup(
-            options = listOf("Keep a backup" to "Save messages to a local file"),
-            selectedIndex = 0,
-            onSelect = {}
-        )
+        Column {
+            ImportChoiceCard(
+                title = "Add to my messages",
+                subtitle = "Keeps what you have and adds the chats and messages from the backup",
+                onClick = {}
+            )
+            ImportChoiceCard(
+                title = "Replace all",
+                subtitle = "Deletes your current messages and restores the backup",
+                destructive = true,
+                onClick = {}
+            )
+        }
     }
 }
 

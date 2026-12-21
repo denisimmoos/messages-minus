@@ -15,6 +15,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,8 +30,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -82,6 +81,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.data.SettingsStore
+import com.redpantyhose.messages_minus.data.ImportChoice
 import com.redpantyhose.messages_minus.data.PeriodicBackupScheduler
 import com.redpantyhose.messages_minus.data.SimCards
 import com.redpantyhose.messages_minus.data.SimSelection
@@ -142,6 +142,7 @@ fun SettingsScreen(
         mutableStateOf(com.redpantyhose.messages_minus.data.BackupFormat.LEGACY)
     }
     var importModeDialog by remember { mutableStateOf(false) }
+    var replaceTotals by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     var pinInput by remember { mutableStateOf("") }
     var pinConfirm by remember { mutableStateOf("") }
     var pinError by remember { mutableStateOf<String?>(null) }
@@ -535,22 +536,19 @@ fun SettingsScreen(
         )
     }
 
+    fun startImport(choice: ImportChoice) {
+        val target = pendingImportUri ?: return
+        pendingImportMode = choice.mode
+        if (pendingImportFormat == com.redpantyhose.messages_minus.data.BackupFormat.PIN) {
+            pinInput = ""
+            pinError = null
+            pinMode = PinDialogMode.ENTER
+        } else {
+            vm.importDatabase(target, null, choice.mode, showImportResult)
+        }
+    }
+
     if (importModeDialog) {
-        val uri = pendingImportUri
-        var mode by remember {
-            mutableStateOf(com.redpantyhose.messages_minus.data.ImportMode.MERGE)
-        }
-        fun applyImport() {
-            val target = uri ?: return
-            when {
-                pendingImportFormat == com.redpantyhose.messages_minus.data.BackupFormat.PIN -> {
-                    pinInput = ""
-                    pinError = null
-                    pinMode = PinDialogMode.ENTER
-                }
-                else -> vm.importDatabase(target, null, mode, showImportResult)
-            }
-        }
         AlertDialog(
             onDismissRequest = {
                 importModeDialog = false
@@ -558,41 +556,68 @@ fun SettingsScreen(
             },
             title = { Text(stringResource(R.string.settings_import_backup)) },
             text = {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     DialogText(
                         stringResource(R.string.settings_backup_apply),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 8.dp)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    ImportRadioGroup(
-                        options = listOf(
-                            stringResource(R.string.settings_merge_title) to
-                                stringResource(R.string.settings_merge_subtitle),
-                            stringResource(R.string.settings_restore_title) to
-                                stringResource(R.string.settings_restore_subtitle)
-                        ),
-                        selectedIndex = if (mode == com.redpantyhose.messages_minus.data.ImportMode.MERGE) 0 else 1,
-                        onSelect = {
-                            mode = if (it == 0) {
-                                com.redpantyhose.messages_minus.data.ImportMode.MERGE
-                            } else {
-                                com.redpantyhose.messages_minus.data.ImportMode.REPLACE
-                            }
+                    ImportChoiceCard(
+                        title = stringResource(R.string.settings_merge_title),
+                        subtitle = stringResource(R.string.settings_merge_subtitle),
+                        onClick = {
+                            importModeDialog = false
+                            startImport(ImportChoice.ADD)
+                        }
+                    )
+                    ImportChoiceCard(
+                        title = stringResource(R.string.settings_restore_title),
+                        subtitle = stringResource(R.string.settings_restore_subtitle),
+                        destructive = true,
+                        onClick = {
+                            importModeDialog = false
+                            vm.currentTotals { chats, messages -> replaceTotals = chats to messages }
                         }
                     )
                 }
             },
-            confirmButton = {
-                TextButton(onClick = {
-                    importModeDialog = false
-                    pendingImportMode = mode
-                    applyImport()
-                }) { Text(stringResource(R.string.settings_import)) }
-            },
+            confirmButton = {},
             dismissButton = {
                 TextButton(onClick = {
                     importModeDialog = false
+                    pendingImportUri = null
+                }) { Text(stringResource(R.string.common_cancel)) }
+            }
+        )
+    }
+
+    replaceTotals?.let { (chats, messages) ->
+        AlertDialog(
+            onDismissRequest = {
+                replaceTotals = null
+                pendingImportUri = null
+            },
+            title = { Text(stringResource(R.string.settings_replace_confirm_title)) },
+            text = {
+                DialogText(
+                    stringResource(R.string.settings_replace_confirm_text, chats, messages),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    replaceTotals = null
+                    startImport(ImportChoice.REPLACE_ALL)
+                }) {
+                    Text(
+                        stringResource(R.string.settings_restore_title),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    replaceTotals = null
                     pendingImportUri = null
                 }) { Text(stringResource(R.string.common_cancel)) }
             }
@@ -927,37 +952,36 @@ private fun themeLabel(mode: String, context: android.content.Context) = when (m
 
 
 /**
- * A single-choice group of [options] (label to optional supporting text),
- * following the Material 3 radio button guidelines: stacked vertically, one
- * option always selected, and the whole row is the tap target so either the
- * radio or its label selects. Selection does not act on its own - the dialog's
- * confirm button does.
+ * One way to apply a backup, as a tappable card: the tap acts at once, so a
+ * dialog of these needs no confirm button. [destructive] paints the title in
+ * the error colour.
  */
 @Composable
-internal fun ImportRadioGroup(
-    options: List<Pair<String, String>>,
-    selectedIndex: Int,
-    onSelect: (Int) -> Unit
+internal fun ImportChoiceCard(
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    destructive: Boolean = false
 ) {
-    Column(Modifier.selectableGroup()) {
-        options.forEachIndexed { index, (label, _) ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .selectable(
-                        selected = selectedIndex == index,
-                        onClick = { onSelect(index) },
-                        role = Role.RadioButton
-                    )
-                    .padding(horizontal = 12.dp, vertical = 10.dp)
-            ) {
-                RadioButton(selected = selectedIndex == index, onClick = null)
-                Spacer(Modifier.width(12.dp))
-                Text(label, style = MaterialTheme.typography.bodyLarge)
-            }
-        }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = A11y.MIN_TOUCH_DP.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+    ) {
+        Text(
+            title,
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+        )
+        Text(
+            subtitle,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
