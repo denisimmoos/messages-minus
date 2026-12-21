@@ -30,6 +30,8 @@ sms() { # number type(1 in, 2 sent) ago_ms body
     echo "::warning::could not insert: $4"
 }
 
+# The shell may only write texts once the WRITE_SMS app-op allows it.
+adb shell appops set com.android.shell WRITE_SMS allow
 contact "Dad" "+15550101"
 contact "Alex" "+15550102"
 contact "Mom" "+15550103"
@@ -54,6 +56,8 @@ sms +15550101 1 $((3*HOUR)) "Yes! Leaving after lunch, back by six."
 sms +15550101 2 $((2*HOUR)) "Perfect. I will grab milk on the way."
 sms +15550101 1 $((35*MIN)) "Good plan. See you soon."
 
+echo "texts in the provider: $(adb shell content query --uri content://sms --projection _id | grep -c Row)"
+echo "contacts: $(adb shell content query --uri content://com.android.contacts/contacts --projection display_name | tr -d '\r' | tr '\n' ' ')"
 # A tidy status bar.
 adb shell settings put global sysui_demo_allowed 1
 demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
