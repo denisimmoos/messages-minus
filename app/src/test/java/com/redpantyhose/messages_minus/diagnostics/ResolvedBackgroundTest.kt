@@ -2,25 +2,16 @@ package com.redpantyhose.messages_minus.diagnostics
 
 import com.redpantyhose.messages_minus.data.SettingsStore
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 /**
  * The colour Diagnostics reports must be the colour that actually renders.
  *
- * The sheet is what the AMOLED regression script reads, so if this drifts from
+ * The sheet is what the theme regression script reads, so if this drifts from
  * the scheme the script would assert against a value the app never paints. The
  * theme resolves in Theme.kt; these cases pin the same branch order here.
  */
 class ResolvedBackgroundTest {
-
-    @Test
-    fun amoledIsPureBlackRegardlessOfTheSystemSetting() {
-        // Not following the system is the point: choosing AMOLED under a light
-        // system must still give a black page.
-        assertEquals("#000000", resolvedBackgroundHex(SettingsStore.THEME_AMOLED, systemIsDark = true))
-        assertEquals("#000000", resolvedBackgroundHex(SettingsStore.THEME_AMOLED, systemIsDark = false))
-    }
 
     @Test
     fun darkIsDarkGreyInEitherSystemSetting() {
@@ -41,17 +32,6 @@ class ResolvedBackgroundTest {
     }
 
     @Test
-    fun amoledAndDarkAreDistinguishable() {
-        // The whole regression: if these were equal, picking AMOLED would do
-        // nothing and the script's colour assertion would be meaningless.
-        assertNotEquals(
-            "AMOLED must not resolve to the dark scheme's page colour",
-            resolvedBackgroundHex(SettingsStore.THEME_DARK, systemIsDark = true),
-            resolvedBackgroundHex(SettingsStore.THEME_AMOLED, systemIsDark = true)
-        )
-    }
-
-    @Test
     fun anUnknownModeFallsBackToFollowingTheSystem() {
         assertEquals("#131314", resolvedBackgroundHex("nonsense", systemIsDark = true))
         assertEquals("#F8F9FC", resolvedBackgroundHex("nonsense", systemIsDark = false))
@@ -61,7 +41,7 @@ class ResolvedBackgroundTest {
     fun theHexIsSixUppercaseDigits() {
         // The report is grepped by the regression script, so the format is part
         // of the contract rather than incidental.
-        listOf("system", "light", "dark", "amoled").forEach { mode ->
+        listOf("system", "light", "dark").forEach { mode ->
             val hex = resolvedBackgroundHex(mode, true)
             assertEquals("$mode -> $hex is not #RRGGBB", 7, hex.length)
             assert(hex.startsWith("#")) { "$mode -> $hex has no leading #" }

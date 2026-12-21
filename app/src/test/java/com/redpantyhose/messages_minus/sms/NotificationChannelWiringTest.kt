@@ -183,9 +183,10 @@ class NotificationChannelWiringTest {
 
     @Test
     fun theLaunchSyncAndSettingsReconciliationAreWired() {
+        // #36: no in-app sound switch is left to reconcile channels from; the
+        // first import still does.
         assertTrue(
-            "changing a category sound does not reconcile existing channels",
-            read("java/com/redpantyhose/messages_minus/ui/AdvancedSubScreens.kt").contains("reconcileAsync(")
+            read("java/com/redpantyhose/messages_minus/MainActivity.kt").contains("NotificationHelper.reconcileAsync(this)")
         )
         assertTrue(
             "a permanently deleted conversation keeps its channel",

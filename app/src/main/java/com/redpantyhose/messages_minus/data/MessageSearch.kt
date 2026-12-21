@@ -1,6 +1,5 @@
 package com.redpantyhose.messages_minus.data
 
-import com.redpantyhose.messages_minus.hideUrls
 
 /**
  * Matching rules for handing a home-list search query to the chat screen, so
@@ -16,17 +15,13 @@ object MessageSearch {
         query.isNotBlank() && body.contains(query, ignoreCase = true)
 
     /** A query may only match what the user can see. A locked message's body
-     *  is masked everywhere and must never surface as a hit, and with Hide
-     *  links on the redacted body is the visible one — the same redaction the
-     *  list and the chat paint, so a search cannot reveal hidden content.
+     *  is masked everywhere and must never surface as a hit.
      *  SQL callers keep a LIKE prefilter only; this is the rule. */
     fun matchesVisible(
         body: String,
         query: String,
-        locked: Boolean,
-        hideLinks: Boolean,
-        redactor: (String) -> String = ::hideUrls
-    ): Boolean = !locked && matches(if (hideLinks) redactor(body) else body, query)
+        locked: Boolean
+    ): Boolean = !locked && matches(body, query)
 
     /**
      * Every occurrence of [query] in [body], case-insensitively, as inclusive

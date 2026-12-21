@@ -44,13 +44,5 @@ class StartChatSurfaceColorTest {
     fun theFieldKeepsAnOutlineInDarkOnly() {
         assertEquals(null, LightColors.startChatFieldBorder)
         assertEquals(DarkColors.outlineVariant, DarkColors.startChatFieldBorder)
-        assertEquals(AmoledColors.outlineVariant, AmoledColors.startChatFieldBorder)
-    }
-
-    @Test
-    fun amoledKeepsItsOwnSteps() {
-        assertEquals("#111111", hex(AmoledColors.startChatField))
-        assertEquals("#111111", hex(AmoledColors.startChatListRow))
-        assertEquals("#232323", hex(AmoledColors.groupNameField))
     }
 }

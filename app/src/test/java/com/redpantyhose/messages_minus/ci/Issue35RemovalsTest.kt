@@ -97,7 +97,7 @@ class Issue35RemovalsTest {
 
     @Test
     fun deadFlagKeysAreDroppedOnUpgrade() {
-        val stored = deadFlagKeys.toSet() + setOf("send_sound_enabled", "receive_sound_enabled", "theme_mode")
+        val stored = deadFlagKeys.toSet() + setOf("suggested_replies_enabled", "theme_mode")
         assertEquals(deadFlagKeys.sorted(), SettingsStore.staleKeys(stored).sorted())
     }
 
@@ -107,10 +107,9 @@ class Issue35RemovalsTest {
         for (gone in listOf("soundsEnabled", "notificationsEnabled", "blockingEnabled", "KEY_SOUNDS", "KEY_NOTIFICATIONS", "KEY_BLOCKING_ENABLED")) {
             assertFalse("$gone is still in app/src/main", Regex("""\b$gone\b""").containsMatchIn(code))
         }
-        // Blocking is always offered, and the per-direction sound switches stay.
+        // Blocking is always offered. (#36 later removed the per-direction
+        // sound switches too.)
         assertTrue(src("ui/ConversationsScreen.kt").contains("stringResource(R.string.spam_mark)"))
-        assertTrue(src("data/SettingsStore.kt").contains("var sendSoundEnabled"))
-        assertTrue(src("data/SettingsStore.kt").contains("var receiveSoundEnabled"))
     }
 
     // 4. Settings search. It stored nothing, so no key needs retiring.

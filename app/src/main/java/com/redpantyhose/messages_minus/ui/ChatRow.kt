@@ -200,6 +200,7 @@ fun rememberSentIndexAt(rows: List<ChatRow>): List<Int> = remember(rows) {
 @Composable
 fun ScheduledBubble(
     scheduled: ScheduledMessage,
+    /** True with two or more active SIMs (SimSwitcher.showsSimLabel). */
     showSimIndicator: Boolean,
     onCancel: () -> Unit,
     simCard: SimCard? = null

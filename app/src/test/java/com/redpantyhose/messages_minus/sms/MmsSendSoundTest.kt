@@ -28,15 +28,16 @@ class MmsSendSoundTest {
     }
 
     @Test
-    fun theSentToneKeepsItsSwitchAndReportsItsSource() {
+    fun theSentToneAlwaysPlaysAndReportsItsSource() {
         val support = src("java/com/redpantyhose/messages_minus/sms/SmsSupport.kt")
         assertTrue(
             "playSentSound no longer takes a source",
             support.contains("fun playSentSound(context: Context, source: String = \"sms\")")
         )
+        // #36: the send sound has no switch any more.
         assertTrue(
-            "the send-sound switch no longer gates playback",
-            support.contains("if (!app.repository.settings.sendSoundEnabled) return")
+            "a send-sound switch still gates playback",
+            !support.contains("sendSoundEnabled")
         )
         assertTrue(
             "the played path is not reported as text for the device test",

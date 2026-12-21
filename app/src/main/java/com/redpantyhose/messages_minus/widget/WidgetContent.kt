@@ -51,13 +51,10 @@ internal suspend fun loadWidgetSnapshot(context: Context): WidgetSnapshot =
         if (WidgetData.isLocked(settings.appLockEnabled, settings.privacyModeEnabled)) {
             return@withContext WidgetSnapshot.Locked
         }
-        val inbox = WidgetData.inbox(
-            repository.conversations().first(),
-            settings.unreadAtTopEnabled
-        )
+        val inbox = WidgetData.inbox(repository.conversations().first())
         val now = System.currentTimeMillis()
         fun row(convo: Conversation) =
-            convo.toWidgetConversation(context, now, settings.hideLinks)
+            convo.toWidgetConversation(context, now)
         WidgetSnapshot(
             locked = false,
             list = WidgetData.listRows(inbox, WidgetData.MAX_LIST_ROWS).map(::row),
@@ -68,8 +65,7 @@ internal suspend fun loadWidgetSnapshot(context: Context): WidgetSnapshot =
 
 private fun Conversation.toWidgetConversation(
     context: Context,
-    now: Long,
-    hideLinks: Boolean
+    now: Long
 ): WidgetConversation {
     val key = WidgetData.avatarKey(groupTitle, address)
     return WidgetConversation(
@@ -78,7 +74,6 @@ private fun Conversation.toWidgetConversation(
         title = ContactDetails.listLabel(groupTitle, name, address, BidiText.ltr(display)),
         preview = ConversationPreview.text(
             conversation = this,
-            hideLinks = hideLinks,
             scheduled = null,
             draftPrefix = context.getString(R.string.chat_draft_prefix),
             scheduledPrefix = context.getString(R.string.chat_scheduled_prefix),

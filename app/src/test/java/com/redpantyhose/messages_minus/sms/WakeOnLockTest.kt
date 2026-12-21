@@ -4,45 +4,16 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/** #36: the receive-sound switch is gone, so only the lock screen decides. */
 class WakeOnLockTest {
 
     @Test
-    fun wakesWhenLockedAndConfiguredToAlert() {
-        assertTrue(
-            NotificationHelper.shouldWake(
-                keyguardLocked = true,
-                receiveSoundEnabled = true
-            )
-        )
+    fun wakesWhenLocked() {
+        assertTrue(NotificationHelper.shouldWake(keyguardLocked = true))
     }
 
     @Test
     fun neverWakesOnAnUnlockedScreen() {
-        assertFalse(
-            NotificationHelper.shouldWake(
-                keyguardLocked = false,
-                receiveSoundEnabled = true
-            )
-        )
-    }
-
-    @Test
-    fun neverWakesWithReceiveSoundOff() {
-        assertFalse(
-            NotificationHelper.shouldWake(
-                keyguardLocked = true,
-                receiveSoundEnabled = false
-            )
-        )
-    }
-
-    @Test
-    fun wakesInPrivacyMode() {
-        assertTrue(
-            NotificationHelper.shouldWake(
-                keyguardLocked = true,
-                receiveSoundEnabled = true
-            )
-        )
+        assertFalse(NotificationHelper.shouldWake(keyguardLocked = false))
     }
 }

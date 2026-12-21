@@ -1,16 +1,11 @@
 package com.redpantyhose.messages_minus.ui.theme
 
 import android.app.Activity
-import android.content.Context
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -113,55 +108,6 @@ internal val DarkColors = darkColorScheme(
     surfaceContainer = Color(0xFF1E1F20),
     surfaceContainerHigh = Color(0xFF28292C),
     surfaceContainerHighest = Color(0xFF333537)
-)
-
-// ─────────────── AMOLED scheme (seed #A8C7FA) ───────────────
-// True black on the page, for OLED panels where a lit pixel costs power. The
-// point of the theme is that background and surface *and* the page behind
-// everything are all #000000, so an unlit conversation list draws no light at
-// all.
-//
-// The container roles still step up off black. Cards, the composer and the
-// incoming bubble all sit on surfaceContainer*; left at #000000 they would be
-// invisible, and their separation is what makes the layout readable. The steps
-// are kept tighter than the dark scheme's because every step off black is
-// itself a lit pixel, which is what the theme is trying to avoid.
-internal val AmoledColors = darkColorScheme(
-    primary = Color(0xFFA8C7FA),
-    onPrimary = Color(0xFF062E6F),
-    primaryContainer = Color(0xFF0A3D8F),
-    onPrimaryContainer = Color(0xFFD3E3FD),
-    inversePrimary = Color(0xFF0B57D0),
-    secondary = Color(0xFFBFC6DC),
-    onSecondary = Color(0xFF293041),
-    secondaryContainer = Color(0xFF333A49),
-    onSecondaryContainer = Color(0xFFDAE2F9),
-    tertiary = Color(0xFFA2CAFF),
-    onTertiary = Color(0xFF00315B),
-    tertiaryContainer = Color(0xFF14395C),
-    onTertiaryContainer = Color(0xFFD2E4FF),
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF7A0509),
-    onErrorContainer = Color(0xFFFFDAD6),
-    background = Color(0xFF000000),
-    onBackground = Color(0xFFE3E3E3),
-    surface = Color(0xFF000000),
-    onSurface = Color(0xFFE3E3E3),
-    surfaceVariant = Color(0xFF3A3D45),
-    onSurfaceVariant = Color(0xFFC4C7C5),
-    outline = Color(0xFF8E9099),
-    outlineVariant = Color(0xFF3A3D44),
-    scrim = Color(0xFF000000),
-    inverseSurface = Color(0xFFE3E2E6),
-    inverseOnSurface = Color(0xFF2E3036),
-    surfaceDim = Color(0xFF000000),
-    surfaceBright = Color(0xFF2E2E2E),
-    surfaceContainerLowest = Color(0xFF000000),
-    surfaceContainerLow = Color(0xFF0B0B0B),
-    surfaceContainer = Color(0xFF111111),
-    surfaceContainerHigh = Color(0xFF191919),
-    surfaceContainerHighest = Color(0xFF232323)
 )
 
 /**
@@ -269,54 +215,13 @@ val ChatMetaWeight: FontWeight = FontWeight.Medium
 val ColorScheme.composerAttachDot: Color get() = primary
 
 
-/**
- * Wallpaper colours on a true-black page. A distinct mode string (not a
- * second boolean in SettingsStore) so the single-choice theme picker and
- * the set_theme intent allowlists stay one-of-N; the integrator mirrors
- * this constant into SettingsStore and both settings pickers.
- */
-internal const val THEME_DYNAMIC_AMOLED = SettingsStore.THEME_DYNAMIC_AMOLED
-
-/**
- * [AmoledColors]' page colours on an otherwise untouched scheme: background,
- * surface, surfaceDim and the lowest container go black — the roles the
- * seeded AMOLED scheme pins to #000000 — and every other role, including
- * the wallpaper accent containers that step up off the page, is kept.
- */
-internal fun ColorScheme.amoledBlackened(): ColorScheme = copy(
-    background = Color.Black,
-    surface = Color.Black,
-    surfaceDim = Color.Black,
-    surfaceContainerLowest = Color.Black
-)
-
-/** Whether a theme mode renders as a dark scheme. AMOLED and Dynamic-AMOLED
- *  count as dark regardless of the system, so picking them under a light
- *  system still gives a black page. */
+/** Whether a theme mode renders as a dark scheme: Dark always, Light never,
+ *  System follows the device's night setting. */
 internal fun themeIsDark(mode: String, systemIsDark: Boolean): Boolean = when (mode) {
-    SettingsStore.THEME_DARK, SettingsStore.THEME_AMOLED, THEME_DYNAMIC_AMOLED -> true
+    SettingsStore.THEME_DARK -> true
     SettingsStore.THEME_LIGHT -> false
-    // "dynamic" and "system" both follow the device's night setting.
     else -> systemIsDark
 }
-
-/**
- * The wallpaper-derived scheme Android 12+ can supply, or null where it does not
- * exist (API < 31) or the user has not asked for it.
- */
-internal fun dynamicSchemeOrNull(
-    context: Context,
-    mode: String,
-    darkTheme: Boolean
-): ColorScheme? {
-    if (mode != SettingsStore.THEME_DYNAMIC && mode != THEME_DYNAMIC_AMOLED) return null
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
-    return dynamicSchemeApi31(context, darkTheme)
-}
-
-@RequiresApi(Build.VERSION_CODES.S)
-private fun dynamicSchemeApi31(context: Context, darkTheme: Boolean): ColorScheme =
-    if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
 
 /**
  * The scheme a mode resolves to. The single source of truth for theme
@@ -324,26 +229,12 @@ private fun dynamicSchemeApi31(context: Context, darkTheme: Boolean): ColorSchem
  * so the colour it prints is the colour that was painted. Keeping a second copy
  * of this branch is how a theme ends up reported as black while rendering grey.
  */
-internal fun schemeFor(
-    mode: String,
-    darkTheme: Boolean,
-    dynamic: ColorScheme? = null
-): ColorScheme = when {
-    // Wallpaper accents on the AMOLED page. Without a wallpaper scheme
-    // (API < 31) the seeded AMOLED palette keeps the page black.
-    mode == THEME_DYNAMIC_AMOLED && dynamic != null -> dynamic.amoledBlackened()
-    mode == THEME_DYNAMIC_AMOLED -> AmoledColors
-    mode == SettingsStore.THEME_AMOLED -> AmoledColors
-    // A wallpaper scheme only replaces the seeded palettes; it never overrides
-    // the AMOLED branches above.
-    mode == SettingsStore.THEME_DYNAMIC && dynamic != null -> dynamic
-    darkTheme -> DarkColors
-    else -> LightColors
-}
+internal fun schemeFor(darkTheme: Boolean): ColorScheme =
+    if (darkTheme) DarkColors else LightColors
 
 @Composable
 fun MessagesTheme(
-    mode: String = "system",   // system | light | dark | amoled | dynamic
+    mode: String = "system",   // system | light | dark (#36)
     content: @Composable () -> Unit
 ) {
     val darkTheme = themeIsDark(mode, isSystemInDarkTheme())
@@ -362,11 +253,7 @@ fun MessagesTheme(
     // The system font, like every other part of the phone.
     val typography = remember { messagesTypography() }
 
-    val colorScheme = schemeFor(
-        mode,
-        darkTheme,
-        dynamicSchemeOrNull(LocalContext.current, mode, darkTheme)
-    )
+    val colorScheme = schemeFor(darkTheme)
 
     // Text size follows Android's font size alone; motion follows Android's
     // "Remove animations" switch.

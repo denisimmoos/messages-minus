@@ -2,8 +2,9 @@ package com.redpantyhose.messages_minus.sms
 
 /**
  * Which buttons a message notification carries, in order (#11). Android shows
- * at most three, so a switched-on button that does not fit is left out here
- * instead of being dropped silently by the system.
+ * at most three, so a button that does not fit is left out here instead of
+ * being dropped silently by the system. Reply and Mark read have no switch
+ * (#36): they always show when there is room.
  */
 object NotificationActionPlan {
 
@@ -15,13 +16,11 @@ object NotificationActionPlan {
     fun actions(
         hasCode: Boolean,
         canCopy: Boolean,
-        canReply: Boolean,
-        replyOn: Boolean,
-        markReadOn: Boolean
+        canReply: Boolean
     ): List<Action> = listOfNotNull(
         Action.COPY_CODE.takeIf { hasCode },
         Action.COPY.takeIf { canCopy },
-        Action.REPLY.takeIf { canReply && replyOn },
-        Action.MARK_READ.takeIf { markReadOn }
+        Action.REPLY.takeIf { canReply },
+        Action.MARK_READ
     ).take(MAX_ACTIONS)
 }

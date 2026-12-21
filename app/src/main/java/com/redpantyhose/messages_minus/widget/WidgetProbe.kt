@@ -11,12 +11,11 @@ object WidgetProbe {
 
     fun line(
         conversations: List<Conversation>,
-        unreadAtTop: Boolean,
         appLock: Boolean,
         privacy: Boolean
     ): String {
         val locked = WidgetData.isLocked(appLock, privacy)
-        val inbox = if (locked) emptyList() else WidgetData.inbox(conversations, unreadAtTop)
+        val inbox = if (locked) emptyList() else WidgetData.inbox(conversations)
         val list = if (locked) emptyList() else WidgetData.listRows(inbox, WidgetData.MAX_LIST_ROWS)
         val unread = if (locked) emptyList() else WidgetData.unreadRows(inbox, WidgetData.MAX_UNREAD_ROWS)
         val total = if (locked) 0 else WidgetData.unreadTotal(inbox)

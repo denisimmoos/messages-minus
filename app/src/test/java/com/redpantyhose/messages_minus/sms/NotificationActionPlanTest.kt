@@ -12,19 +12,17 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * #11: Android draws at most three notification buttons, so switched-on
- * buttons past the third never appeared. The order is fixed and always fits:
- * OTP, Copy, Reply, then Mark as read.
+ * #11: Android draws at most three notification buttons, so buttons past the
+ * third never appeared. The order is fixed and always fits: OTP, Copy, Reply,
+ * then Mark as read. #36: Reply and Mark read have no switch any more.
  */
 class NotificationActionPlanTest {
 
     private fun plan(
         hasCode: Boolean = false,
         canCopy: Boolean = true,
-        canReply: Boolean = true,
-        replyOn: Boolean = true,
-        markReadOn: Boolean = true
-    ) = NotificationActionPlan.actions(hasCode, canCopy, canReply, replyOn, markReadOn)
+        canReply: Boolean = true
+    ) = NotificationActionPlan.actions(hasCode, canCopy, canReply)
 
     @Test
     fun aCodeTextShowsOtpCopyReply() {
@@ -39,16 +37,22 @@ class NotificationActionPlanTest {
     @Test
     fun neverMoreThanAndroidDraws() {
         for (code in listOf(true, false)) for (copy in listOf(true, false))
-            for (reply in listOf(true, false)) for (mark in listOf(true, false)) {
-                val actions = plan(hasCode = code, canCopy = copy, replyOn = reply, markReadOn = mark)
+            for (reply in listOf(true, false)) {
+                val actions = plan(hasCode = code, canCopy = copy, canReply = reply)
                 assertTrue(actions.size <= NotificationActionPlan.MAX_ACTIONS)
             }
     }
 
     @Test
-    fun aSwitchedOffButtonFreesItsPlace() {
-        assertEquals(listOf(COPY_CODE, COPY, MARK_READ), plan(hasCode = true, replyOn = false))
+    fun aChatThatCannotBeAnsweredFreesReplysPlace() {
+        assertEquals(listOf(COPY_CODE, COPY, MARK_READ), plan(hasCode = true, canReply = false))
         assertEquals(listOf(COPY, MARK_READ), plan(canReply = false))
+    }
+
+    @Test
+    fun markReadAlwaysShowsWhenThereIsRoom() {
+        // #36: no switch can take Mark read away.
+        assertEquals(listOf(MARK_READ), plan(canCopy = false, canReply = false))
     }
 
     @Test

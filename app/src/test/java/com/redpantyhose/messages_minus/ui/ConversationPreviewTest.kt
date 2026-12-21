@@ -17,12 +17,8 @@ class ConversationPreviewTest {
 
     private fun text(
         c: Conversation,
-        hideLinks: Boolean = false,
         scheduled: String? = null
-    ) = ConversationPreview.text(
-        c, hideLinks, scheduled, "D: ", "S: ", "You: ",
-        redact = { it.replace(Regex("https?://\\S+"), "[link]").trim() }
-    )
+    ) = ConversationPreview.text(c, scheduled, "D: ", "S: ", "You: ")
 
     @Test
     fun draftWinsOverSnippet() {
@@ -51,15 +47,10 @@ class ConversationPreviewTest {
     }
 
     @Test
-    fun hideLinksStripsUrlsFromSnippetAndDraft() {
-        assertEquals(
-            "check [link]",
-            text(convo(snippet = "check https://example.com"), hideLinks = true)
-        )
-        assertEquals(
-            "D: go [link]",
-            text(convo(draft = "go https://example.com"), hideLinks = true)
-        )
+    fun linksAreNeverStripped() {
+        // #36: Hide links is gone; the preview shows the text as sent.
+        assertEquals("check https://example.com", text(convo(snippet = "check https://example.com")))
+        assertEquals("D: go https://example.com", text(convo(draft = "go https://example.com")))
     }
 
     @Test

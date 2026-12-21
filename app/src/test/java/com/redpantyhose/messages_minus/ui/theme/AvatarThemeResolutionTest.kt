@@ -45,7 +45,6 @@ class AvatarThemeResolutionTest {
     fun theInkFlipsWithTheScheme() {
         assertEquals("#FFFFFF", hex(avatarGlyphInk(LightColors)))
         assertEquals("#202124", hex(avatarGlyphInk(DarkColors)))
-        assertEquals("#202124", hex(avatarGlyphInk(AmoledColors)))
     }
 
     @Test
@@ -127,6 +126,6 @@ class AvatarThemeResolutionTest {
         val theme = read("src/main/java/com/redpantyhose/messages_minus/ui/theme/Theme.kt")
         assertFalse(theme.contains("avatarsFollowTheme"))
         assertFalse(theme.contains("LocalThemedAvatars"))
-        assertTrue(SettingsStore.THEME_DYNAMIC.isNotEmpty())
+        assertTrue(SettingsStore.THEME_SYSTEM.isNotEmpty())
     }
 }

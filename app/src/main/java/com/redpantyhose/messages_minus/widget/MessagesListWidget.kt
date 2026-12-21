@@ -23,7 +23,7 @@ class MessagesListWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val app = context.applicationContext as MessagesApplication
-        val colors = widgetColors(context, app.repository.settings)
+        val colors = widgetColors(app.repository.settings)
         val snapshot = loadWidgetSnapshot(context)
         provideContent {
             GlanceTheme(colors.providers) {

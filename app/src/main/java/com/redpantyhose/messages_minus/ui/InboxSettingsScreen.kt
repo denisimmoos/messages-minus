@@ -86,7 +86,6 @@ internal fun ChangeAffordance() {
 fun InboxSettingsScreen(
     vm: AppViewModel,
     onBack: () -> Unit,
-    onOpenLinks: () -> Unit = {},
     scrollState: ScrollState = rememberScrollState()
 ) {
     BackHandler(onBack = onBack)
@@ -94,7 +93,6 @@ fun InboxSettingsScreen(
     val context = LocalContext.current
     val revision by vm.settings.revision.collectAsStateWithLifecycle()
 
-    var pinned by remember(revision) { mutableStateOf(vm.settings.pinnedEnabled) }
     var leftAction by remember(revision) { mutableStateOf(vm.settings.swipeLeftAction) }
     var rightAction by remember(revision) { mutableStateOf(vm.settings.swipeRightAction) }
     var showSwipeActions by remember { mutableStateOf(false) }
@@ -104,8 +102,6 @@ fun InboxSettingsScreen(
     var gestureDoubleTap by remember(revision) { mutableStateOf(vm.settings.messageDoubleTap) }
     var showTapToCopy by rememberSaveable { mutableStateOf(false) }
     var deliveryReports by remember(revision) { mutableStateOf(vm.settings.deliveryReportsEnabled) }
-    var simIndicator by remember(revision) { mutableStateOf(vm.settings.showSimIndicator) }
-    var unreadAtTop by remember(revision) { mutableStateOf(vm.settings.unreadAtTopEnabled) }
     var delayChoice by remember(revision) {
         mutableIntStateOf(DelayedSending.choice(vm.settings.delayedSendingEnabled, vm.settings.delaySeconds))
     }
@@ -181,21 +177,9 @@ fun InboxSettingsScreen(
                 SettingsSectionHeader(stringResource(R.string.settings_chats_section_inbox))
                 SettingsRow(
                     position = RowPosition.FIRST,
-                    title = stringResource(R.string.settings_pinned_title),
-                    checked = pinned,
-                    onChecked = { pinned = it; vm.settings.pinnedEnabled = it; if (!it) vm.unpinAll() }
-                )
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
                     title = stringResource(R.string.settings_swipe_actions_title),
                     trailing = { ChangeAffordance() },
                     onClick = { showSwipeActions = true }
-                )
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_unread_top_title),
-                    checked = unreadAtTop,
-                    onChecked = { unreadAtTop = it; vm.settings.unreadAtTopEnabled = it }
                 )
                 SettingsRow(
                     position = RowPosition.LAST,
@@ -214,7 +198,7 @@ fun InboxSettingsScreen(
                     onClick = { showTapToCopy = true }
                 )
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
+                    position = RowPosition.LAST,
                     title = stringResource(R.string.message_gestures_title),
                     subtitle = stringResource(
                         R.string.message_gestures_summary,
@@ -224,19 +208,6 @@ fun InboxSettingsScreen(
                     ),
                     trailing = { ChangeAffordance() },
                     onClick = { showMessageGestures = true }
-                )
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_link_behaviour_title),
-                    subtitle = stringResource(R.string.settings_link_behaviour_subtitle),
-                    onClick = onOpenLinks
-                )
-                SettingsRow(
-                    position = RowPosition.LAST,
-                    title = stringResource(R.string.settings_sim_indicator),
-                    subtitle = stringResource(R.string.settings_sim_indicator_desc),
-                    checked = simIndicator,
-                    onChecked = { simIndicator = it; vm.settings.showSimIndicator = it }
                 )
                 SettingsSectionHeader(stringResource(R.string.settings_chats_section_sending))
                 SettingsRow(

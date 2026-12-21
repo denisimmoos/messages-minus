@@ -17,6 +17,11 @@ object SimSwitcher {
      *  keyboard hides the control exactly when that choice is made. */
     fun shouldShowSwitch(simCount: Int): Boolean = simCount > 1
 
+    /** Whether a message's meta line names the SIM it went out on (#36). There
+     *  is no setting: with one active SIM the label says nothing, so it shows
+     *  only when the phone has two or more. */
+    fun showsSimLabel(activeSimCount: Int): Boolean = activeSimCount >= 2
+
     /** Position of [currentSubId] in [sims], falling back to 0 the same way
      *  [next] does. A saved id that no longer matches any SIM would otherwise
      *  yield -1 and render as slot "0". */

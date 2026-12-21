@@ -37,14 +37,10 @@ object WidgetData {
         (heightDp - HEADER_HEIGHT_DP - 2 * VERTICAL_PADDING_DP - reserveDp) / rowDp
         ).coerceIn(1, max)
 
-    /** The conversations a widget may show: blocked and archived dropped, then ordered. */
-    fun inbox(conversations: List<Conversation>, unreadAtTop: Boolean): List<Conversation> =
-        ConversationList.sort(
-            ConversationList.filter(
-                conversations, showArchived = false, query = "", snippetFor = { it.snippet }
-            ),
-            unreadAtTop,
-            showArchived = false
+    /** The conversations a widget may show: blocked and archived dropped, in the inbox's order. */
+    fun inbox(conversations: List<Conversation>): List<Conversation> =
+        ConversationList.filter(
+            conversations, showArchived = false, query = "", snippetFor = { it.snippet }
         )
 
     fun listRows(inbox: List<Conversation>, limit: Int): List<Conversation> =

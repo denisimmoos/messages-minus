@@ -6,7 +6,6 @@ import androidx.core.content.FileProvider
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.ChatTranscript
 import com.redpantyhose.messages_minus.data.Message
-import com.redpantyhose.messages_minus.hideUrls
 import java.io.File
 import java.text.DateFormat
 import java.time.Instant
@@ -19,14 +18,12 @@ import kotlinx.coroutines.withContext
 internal object TranscriptShare {
 
     /**
-     * Hidden locked messages are left out; links follow the Hide links setting,
-     * like Copy. [numberOf] gives a received message's sender address.
+     * Hidden locked messages are left out. [numberOf] gives a received message's sender address.
      */
     fun text(
         context: Context,
         messages: List<Message>,
         unlockedIds: Set<Long>,
-        hideLinks: Boolean,
         numberOf: (Message) -> String,
         senderOf: (Message) -> String
     ): String {
@@ -37,7 +34,7 @@ internal object TranscriptShare {
                 ChatTranscript.Entry(
                     sender = if (m.isMe) me else senderOf(m),
                     timestamp = m.timestamp,
-                    body = if (hideLinks) hideUrls(m.body) else m.body,
+                    body = m.body,
                     number = if (m.isMe) null else numberOf(m)
                 )
             }

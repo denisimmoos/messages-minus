@@ -106,24 +106,4 @@ object ConversationList {
         val before = previous[convo.id] ?: return@firstOrNull false
         convo.unreadCount > before
     }
-
-    /**
-     * Unread-at-top: stable reorder — pinned stays on top, then unread
-     * conversations above read ones, timestamp order preserved within a tier.
-     * On by default, so anything unread is visible without scrolling; archived
-     * views keep the repository's own order, since "unread" is not what you are
-     * looking for there.
-     */
-    fun sort(
-        conversations: List<Conversation>,
-        unreadAtTop: Boolean,
-        showArchived: Boolean
-    ): List<Conversation> =
-        if (unreadAtTop && !showArchived) {
-            conversations.sortedWith(
-                compareBy({ !it.pinned }, { if (it.unreadCount > 0) 0 else 1 }, { -it.timestamp })
-            )
-        } else {
-            conversations
-        }
 }

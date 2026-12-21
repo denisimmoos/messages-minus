@@ -26,17 +26,14 @@ class WidgetDataTest {
     @Test
     fun inboxDropsArchivedAndBlocked() {
         val list = listOf(convo(1), convo(2, archived = true), convo(3, blocked = true))
-        assertEquals(listOf(1L), ids(WidgetData.inbox(list, unreadAtTop = false)))
+        assertEquals(listOf(1L), ids(WidgetData.inbox(list)))
     }
 
     @Test
-    fun unreadAtTopKeepsPinnedFirst() {
+    fun inboxKeepsTheInboxOrder() {
+        // #36: no unread-at-top, so an older unread chat stays below a newer read one.
         val list = listOf(convo(1, unread = 0, timestamp = 30), convo(2, unread = 2, timestamp = 10))
-        assertEquals(
-            listOf(2L, 1L),
-            ids(WidgetData.inbox(list, unreadAtTop = true))
-        )
-        assertEquals(listOf(1L, 2L), ids(WidgetData.inbox(list, unreadAtTop = false)))
+        assertEquals(listOf(1L, 2L), ids(WidgetData.inbox(list)))
     }
 
     @Test

@@ -20,8 +20,7 @@ class StartChatPillColorTest {
 
     private val schemes = mapOf(
         "light" to LightColors,
-        "dark" to DarkColors,
-        "amoled" to AmoledColors
+        "dark" to DarkColors
     )
 
     private fun hex(c: Color) = "#%02X%02X%02X".format(
@@ -53,12 +52,6 @@ class StartChatPillColorTest {
         // Measured off Google Messages: a #0842A0 pill with #D3E3FD content.
         assertEquals("#0842A0", hex(DarkColors.startChatContainer))
         assertEquals("#D3E3FD", hex(DarkColors.startChatContent))
-    }
-
-    @Test
-    fun amoledStaysDarkLikeTheDarkScheme() {
-        assertEquals("#0A3D8F", hex(AmoledColors.startChatContainer))
-        assertEquals("#D3E3FD", hex(AmoledColors.startChatContent))
     }
 
     @Test

@@ -10,7 +10,6 @@ import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.data.AddressIdentity
 import com.redpantyhose.messages_minus.data.ConversationList
-import com.redpantyhose.messages_minus.hideUrls
 import kotlinx.coroutines.delay
 
 /**
@@ -97,10 +96,7 @@ class HeldMessageMatches {
 fun rememberMessageMatchIds(vm: AppViewModel, query: String): Set<Long> {
     val held = remember { HeldMessageMatches() }
     var ids by remember { mutableStateOf(emptySet<Long>()) }
-    // Keyed on the setting too: a toggle has to re-answer the same query, and
-    // the visibility rule reads it on the repository side.
-    val hideLinks = vm.settings.hideLinks
-    LaunchedEffect(query, hideLinks) {
+    LaunchedEffect(query) {
         // A number query has no message hits by definition — ConversationList.filter
         // matches it on address alone — so don't pay for the LIKE scan over every
         // message body. Clearing the held set too stops a previous text query's ids
@@ -116,7 +112,7 @@ fun rememberMessageMatchIds(vm: AppViewModel, query: String): Set<Long> {
             return@LaunchedEffect
         }
         delay(SEARCH_DEBOUNCE_MS)
-        vm.conversationIdsMatchingMessage(query, hideLinks)
+        vm.conversationIdsMatchingMessage(query)
             .collect {
                 held.onResultArrived(query, it)
                 ids = held.current()
@@ -134,21 +130,15 @@ fun rememberSearchResults(
     conversations: List<Conversation>,
     showArchived: Boolean,
     query: String,
-    unreadAtTop: Boolean,
-    hideLinks: Boolean,
     messageMatchIds: Set<Long>
 ): List<Conversation> = remember(
-    conversations, showArchived, query, unreadAtTop, hideLinks, messageMatchIds
+    conversations, showArchived, query, messageMatchIds
 ) {
-    // Ranked after the sort, not before: unread-at-top re-sorts the whole list,
-    // so a contact put first beforehand would be moved back down by it.
+    // The repository's order is the list's order: pinned first, then newest
+    // (#36 removed the unread-at-top re-sort).
     ConversationList.nameMatchesFirst(
-        ConversationList.sort(
-            ConversationList.filter(
-                conversations, showArchived, query, messageMatchIds,
-                { if (hideLinks) hideUrls(it.snippet) else it.snippet }
-            ),
-            unreadAtTop, showArchived
+        ConversationList.filter(
+            conversations, showArchived, query, messageMatchIds, { it.snippet }
         ),
         query
     )

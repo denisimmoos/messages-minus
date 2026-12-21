@@ -42,7 +42,6 @@ import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.MmsVerdict
 import com.redpantyhose.messages_minus.data.RetentionPolicy
 import com.redpantyhose.messages_minus.data.SimMmsCheck
-import com.redpantyhose.messages_minus.sms.NotificationHelper
 import com.redpantyhose.messages_minus.sms.SimMmsProbe
 
 private const val DAYS_TRASH = "trash"
@@ -60,10 +59,6 @@ fun NotificationSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     val revision by vm.settings.revision.collectAsStateWithLifecycle()
 
-    var sendSound by remember(revision) { mutableStateOf(vm.settings.sendSoundEnabled) }
-    var receiveSound by remember(revision) { mutableStateOf(vm.settings.receiveSoundEnabled) }
-    var actionReply by remember(revision) { mutableStateOf(vm.settings.notifActionReply) }
-    var actionMarkRead by remember(revision) { mutableStateOf(vm.settings.notifActionMarkRead) }
     var suggestedReplies by remember(revision) { mutableStateOf(vm.settings.suggestedRepliesEnabled) }
 
     SettingsScaffold(
@@ -73,40 +68,9 @@ fun NotificationSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
         SettingsGroup {
             SettingsRow(
                 position = RowPosition.FIRST,
-                title = stringResource(R.string.settings_send_sound_title),
-                checked = sendSound,
-                onChecked = { sendSound = it; vm.settings.sendSoundEnabled = it }
-            )
-            SettingsRow(
-                position = RowPosition.MIDDLE,
-                title = stringResource(R.string.settings_receive_sound_title),
-                checked = receiveSound,
-                onChecked = {
-                    receiveSound = it
-                    vm.settings.receiveSoundEnabled = it
-                    NotificationHelper.ensureChannels(context)
-                    NotificationHelper.reconcileAsync(context)
-                }
-            )
-            SettingsRow(
-                position = RowPosition.MIDDLE,
                 title = stringResource(R.string.settings_notif_manage_channels),
                 subtitle = stringResource(R.string.settings_notif_manage_channels_subtitle),
                 onClick = { openSystemChannelSettings(context) }
-            )
-            SettingsRow(
-                position = RowPosition.MIDDLE,
-                title = stringResource(R.string.settings_notif_action_reply_title),
-                subtitle = stringResource(R.string.settings_notif_action_reply_subtitle),
-                checked = actionReply,
-                onChecked = { actionReply = it; vm.settings.notifActionReply = it }
-            )
-            SettingsRow(
-                position = RowPosition.MIDDLE,
-                title = stringResource(R.string.settings_notif_action_mark_read_title),
-                subtitle = stringResource(R.string.settings_notif_action_mark_read_subtitle),
-                checked = actionMarkRead,
-                onChecked = { actionMarkRead = it; vm.settings.notifActionMarkRead = it }
             )
             SettingsRow(
                 position = RowPosition.LAST,
@@ -246,84 +210,14 @@ fun AutoDeleteSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     }
 }
 
-/** How links behave when tapped, and whether delete is reversible. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun LinkSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
-    BackHandler(onBack = onBack)
-    val context = LocalContext.current
-    val revision by vm.settings.revision.collectAsStateWithLifecycle()
-
-    var hideLinks by remember(revision) { mutableStateOf(vm.settings.hideLinks) }
-    var highlightLinks by remember(revision) { mutableStateOf(vm.settings.highlightLinks) }
-    var linkWarning by remember(revision) { mutableStateOf(vm.settings.linkOpenWarningEnabled) }
-    var confirmDialog by remember { mutableStateOf(false) }
-
-    SettingsScaffold(
-        title = stringResource(R.string.settings_link_behaviour_title),
-        onBack = onBack
-    ) {
-        SettingsGroup {
-            SettingsRow(
-                position = RowPosition.FIRST,
-                title = stringResource(R.string.settings_advanced_hide_links),
-                checked = hideLinks,
-                onChecked = { hideLinks = it; vm.settings.hideLinks = it }
-            )
-            SettingsRow(
-                position = RowPosition.MIDDLE,
-                title = stringResource(R.string.settings_advanced_highlight_links),
-                subtitle = if (hideLinks) {
-                    context.getString(
-                        R.string.settings_turn_off_first,
-                        context.getString(R.string.settings_advanced_hide_links)
-                    )
-                } else {
-                    context.getString(R.string.settings_link_tap_info)
-                },
-                checked = highlightLinks,
-                enabled = !hideLinks,
-                onChecked = { highlightLinks = it; vm.settings.highlightLinks = it }
-            )
-            SettingsRow(
-                position = RowPosition.LAST,
-                title = stringResource(R.string.settings_advanced_link_warning),
-                subtitle = when {
-                    hideLinks -> context.getString(
-                        R.string.settings_turn_off_first,
-                        context.getString(R.string.settings_advanced_hide_links)
-                    )
-                    !highlightLinks -> context.getString(R.string.settings_link_needs_highlight)
-                    else -> context.getString(R.string.link_warning_confirm)
-                },
-                checked = linkWarning,
-                enabled = !hideLinks && highlightLinks,
-                onChecked = { linkWarning = it; vm.settings.linkOpenWarningEnabled = it }
-            )
-        }
-
-        SettingsFooter(stringResource(R.string.settings_link_behaviour_footer))
-    }
-
-    if (confirmDialog) {
-        PermanentDeleteConfirmDialog(
-            onConfirm = { vm.settings.permanentDeleteEnabled = it; confirmDialog = false },
-            onDismiss = { confirmDialog = false }
-        )
-    }
-}
-
 /**
- * Per-SIM MMS capability. The switch and the verdicts are ordinary settings
- * rows, so their padding and corners match the Advanced settings page.
+ * Per-SIM MMS capability. MMS itself has no switch (#36); the verdicts are
+ * ordinary settings rows, so their padding and corners match the Advanced
+ * settings page.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MmsSupportScreen(
-    onBack: () -> Unit,
-    mmsEnabled: Boolean,
-    onMmsEnabledChange: (Boolean) -> Unit
-) {
+fun MmsSupportScreen(onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
     val checks = remember { SimMmsProbe.run(context) }
@@ -332,28 +226,20 @@ fun MmsSupportScreen(
         title = stringResource(R.string.mms_check_title),
         onBack = onBack
     ) {
-        // One card, not a run of them: the switch and the per-SIM verdicts
-        // answer the same question, and two cards read as two unrelated things.
         SettingsGroup {
-            SettingsRow(
-                position = RowPosition.FIRST,
-                title = stringResource(R.string.settings_mms_enabled),
-                subtitle = stringResource(R.string.settings_mms_enabled_summary),
-                checked = mmsEnabled,
-                onChecked = onMmsEnabledChange
-            )
             if (checks.isEmpty()) {
                 SettingsRow(
-                    position = RowPosition.LAST,
+                    position = RowPosition.SINGLE,
                     title = stringResource(R.string.mms_check_no_sims)
                 )
             } else {
                 checks.forEachIndexed { index, check ->
                     SettingsRow(
-                        position = if (index == checks.lastIndex) {
-                            RowPosition.LAST
-                        } else {
-                            RowPosition.MIDDLE
+                        position = when {
+                            checks.size == 1 -> RowPosition.SINGLE
+                            index == 0 -> RowPosition.FIRST
+                            index == checks.lastIndex -> RowPosition.LAST
+                            else -> RowPosition.MIDDLE
                         },
                         title = check.carrierName?.takeIf { it.isNotBlank() }
                             ?: stringResource(R.string.settings_sim_unknown),

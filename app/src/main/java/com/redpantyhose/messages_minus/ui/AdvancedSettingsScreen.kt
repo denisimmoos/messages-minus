@@ -61,11 +61,6 @@ fun AdvancedSettingsScreen(
     val context = LocalContext.current
     val devTools = remember(context) { DevTools.shown(context) }
     val revision by vm.settings.revision.collectAsStateWithLifecycle()
-    var hideLinks by remember(revision) { mutableStateOf(vm.settings.hideLinks) }
-    var highlightLinks by remember(revision) { mutableStateOf(vm.settings.highlightLinks) }
-    var linkWarning by remember(revision) { mutableStateOf(vm.settings.linkOpenWarningEnabled) }
-    var sendSound by remember(revision) { mutableStateOf(vm.settings.sendSoundEnabled) }
-    var receiveSound by remember(revision) { mutableStateOf(vm.settings.receiveSoundEnabled) }
     var retentionDaysDialog by remember { mutableStateOf(false) }
     var daysTarget by remember { mutableStateOf("") }
     var retentionOn by remember(revision) { mutableStateOf(vm.settings.retentionEnabled) }

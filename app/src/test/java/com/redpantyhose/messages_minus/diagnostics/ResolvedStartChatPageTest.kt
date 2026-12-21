@@ -15,7 +15,7 @@ class ResolvedStartChatPageTest {
 
     @Test
     fun theFlowOpensOnThePageTheListPaints() {
-        listOf(SettingsStore.THEME_LIGHT, SettingsStore.THEME_DARK, SettingsStore.THEME_AMOLED)
+        listOf(SettingsStore.THEME_LIGHT, SettingsStore.THEME_DARK)
             .forEach { mode ->
                 assertEquals(
                     "$mode: the start-chat page must be the list's page",
@@ -29,12 +29,11 @@ class ResolvedStartChatPageTest {
     fun everyModeHasItsOwnPage() {
         assertEquals("#F8F9FC", resolvedStartChatPageHex(SettingsStore.THEME_LIGHT, false))
         assertEquals("#131314", resolvedStartChatPageHex(SettingsStore.THEME_DARK, false))
-        assertEquals("#000000", resolvedStartChatPageHex(SettingsStore.THEME_AMOLED, false))
     }
 
     @Test
     fun theHexIsTheReportedShape() {
-        listOf("system", "light", "dark", "amoled").forEach { mode ->
+        listOf("system", "light", "dark").forEach { mode ->
             val hex = resolvedStartChatPageHex(mode, true)
             assertTrue(
                 "$mode -> $hex is not #RRGGBB",

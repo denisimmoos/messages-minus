@@ -456,12 +456,11 @@ class Repository(private val context: Context) {
      * word buried in an old message still surfaces its thread. Returns an empty
      * set for a blank query.
      */
-    fun conversationIdsMatchingMessage(query: String, hideLinks: Boolean): Flow<Set<Long>> = observe {
+    fun conversationIdsMatchingMessage(query: String): Flow<Set<Long>> = observe {
         val out = mutableSetOf<Long>()
         if (query.isNotBlank()) {
             // The LIKE is only a cheap prefilter: the visibility rule (a locked
-            // body never surfaces, hidden links match only redacted text) lives
-            // in MessageSearch, so SQL cannot quietly disagree with it.
+            // body never surfaces) lives in MessageSearch, so SQL cannot quietly disagree with it.
             val like = "%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
             db.readableDatabase.rawQuery(
                 "SELECT DISTINCT conversation_id, body, locked FROM messages " +
@@ -470,7 +469,7 @@ class Repository(private val context: Context) {
             ).use { c ->
                 while (c.moveToNext()) {
                     if (MessageSearch.matchesVisible(
-                            c.getString(1).orEmpty(), query, c.getInt(2) == 1, hideLinks
+                            c.getString(1).orEmpty(), query, c.getInt(2) == 1
                         )
                     ) out += c.getLong(0)
                 }
@@ -483,7 +482,7 @@ class Repository(private val context: Context) {
      *  first. An in-chat search has to reach a hit older than the loaded
      *  window — the home list surfaces the thread, so the chat must be able to
      *  reach the message. Blank query matches nothing. */
-    fun messageIdsMatching(conversationId: Long, query: String, hideLinks: Boolean): Flow<List<Long>> = observe {
+    fun messageIdsMatching(conversationId: Long, query: String): Flow<List<Long>> = observe {
         val out = mutableListOf<Long>()
         if (query.isNotBlank()) {
             val like = "%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
@@ -494,7 +493,7 @@ class Repository(private val context: Context) {
             ).use { c ->
                 while (c.moveToNext()) {
                     if (MessageSearch.matchesVisible(
-                            c.getString(1).orEmpty(), query, c.getInt(2) == 1, hideLinks
+                            c.getString(1).orEmpty(), query, c.getInt(2) == 1
                         )
                     ) out += c.getLong(0)
                 }

@@ -194,7 +194,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.redpantyhose.messages_minus.AppViewModel
 import kotlin.math.abs
 import com.redpantyhose.messages_minus.R
-import com.redpantyhose.messages_minus.hideUrls
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.Message
 import com.redpantyhose.messages_minus.data.MessageGestureAction
@@ -328,9 +327,6 @@ internal fun ChatBubble(
     onVideoTap: (Message) -> Unit = {},
     onContactTap: (Message) -> Unit = {},
     deliveryReports: Boolean,
-    highlightLinks: Boolean,
-    linkWarningEnabled: Boolean,
-    hideLinks: Boolean,
     isUnlocked: Boolean,
     showSimIndicator: Boolean,
     /** The SIM the message went out on, when it can still be resolved. */
@@ -374,8 +370,7 @@ internal fun ChatBubble(
     }
     val bodyText = rememberLinkedText(
         displayBody,
-        highlightLinks && !isLockedAndHidden,
-        hideLinks && !isLockedAndHidden,
+        !isLockedAndHidden,
         onLinkClick = { pendingUrl = it },
         textColor = if (isSelected) cs.onSelectedBubble else if (msg.isMe) cs.onPrimaryContainer else cs.onSurface,
         searchQuery = if (isLockedAndHidden) null else searchQuery,
@@ -428,17 +423,13 @@ internal fun ChatBubble(
         )
     }
 
+    // #36: opening a link always asks first.
     pendingUrl?.let { url ->
-        if (linkWarningEnabled) {
-            LinkWarningDialog(
-                url = url,
-                onDismiss = { pendingUrl = null },
-                onOpen = { pendingUrl = null; openUrl(context, url) }
-            )
-        } else {
-            pendingUrl = null
-            openUrl(context, url)
-        }
+        LinkWarningDialog(
+            url = url,
+            onDismiss = { pendingUrl = null },
+            onOpen = { pendingUrl = null; openUrl(context, url) }
+        )
     }
 
     Row(
@@ -829,10 +820,9 @@ fun ChatScreen(
     }
     // The matches come from the whole thread, which the chat loads in full, so a
     // hit buried deep in its history is reachable from the home list too.
-    val hideLinks = vm.settings.hideLinks
-    val searchMatches by remember(conversationId, activeSearch, hideLinks) {
+    val searchMatches by remember(conversationId, activeSearch) {
         if (activeSearch == null) flowOf(emptyList())
-        else vm.messageIdsMatching(conversationId, activeSearch, hideLinks)
+        else vm.messageIdsMatching(conversationId, activeSearch)
     }.collectAsStateWithLifecycle(emptyList())
     // Which match is in focus: the newest one by default, moved by the
     // previous/next buttons. Stored as an id override rather than an index,
@@ -922,6 +912,8 @@ fun ChatScreen(
 
     var currentSimId by remember { mutableIntStateOf(vm.settings.simSubscriptionId) }
     var sims by remember { mutableStateOf(emptyList<SimCard>()) }
+    // #36: no switch; the SIM label shows only on a phone with 2+ active SIMs.
+    val showSimLabel = com.redpantyhose.messages_minus.data.SimSwitcher.showsSimLabel(sims.size)
     val carrierCapBytes = remember(currentSimId) { vm.carrierMaxMessageSize() }
     // A SIM whose carrier has switched MMS off cannot send a picture at all, so
     // those tiles explain instead of staging something that will only fail.
@@ -1231,11 +1223,7 @@ fun ChatScreen(
             .mapNotNull { byId[it] }
             .joinToString("\n") { m ->
                 val hidden = MessageLockState.isHidden(m.locked, m.id, unlockedIds)
-                when {
-                    hidden -> "@Lock"
-                    vm.settings.hideLinks -> hideUrls(m.body)
-                    else -> m.body
-                }
+                if (hidden) "@Lock" else m.body
             }
     }
 
@@ -1270,11 +1258,10 @@ fun ChatScreen(
         // message has no transcript and falls back to the "@Lock" placeholder.
         // Read everything now: the caller clears the selection right after.
         val unlocked = unlockedIds.toSet()
-        val hideLinks = vm.settings.hideLinks
         val fallback = selectedText()
         scope.launch {
             TranscriptShare.share(context, convo?.name ?: "") {
-                TranscriptShare.text(context, picked, unlocked, hideLinks, ::senderAddress, ::senderName)
+                TranscriptShare.text(context, picked, unlocked, ::senderAddress, ::senderName)
                     .ifBlank { fallback }
             }
         }
@@ -1377,10 +1364,9 @@ fun ChatScreen(
     fun shareWholeChat() {
         val all = messages
         val unlocked = unlockedIds.toSet()
-        val hideLinks = vm.settings.hideLinks
         scope.launch {
             TranscriptShare.share(context, convo?.name ?: "") {
-                TranscriptShare.text(context, all, unlocked, hideLinks, ::senderAddress, ::senderName)
+                TranscriptShare.text(context, all, unlocked, ::senderAddress, ::senderName)
             }
         }
     }
@@ -1954,7 +1940,6 @@ fun ChatScreen(
                                 selectedSim?.mccMnc,
                                 selectedSim?.countryIso
                             ),
-                        attachEnabled = vm.settings.mmsEnabled,
                         // Chips only while the field is empty and the thread is
                         // waiting on us: a suggestion must never replace a
                         // draft that is already being typed.
@@ -2090,7 +2075,7 @@ fun ChatScreen(
                         ScheduledBubble(
                             scheduled = row.scheduled,
                             onCancel = { vm.cancelScheduledMessage(row.scheduled.id) },
-                            showSimIndicator = vm.settings.showSimIndicator,
+                            showSimIndicator = showSimLabel,
                             simCard = sims.firstOrNull {
                                 it.subscriptionId == row.scheduled.subId
                             }
@@ -2182,11 +2167,8 @@ fun ChatScreen(
                                     else contactCard = card
                                 },
                                 deliveryReports = deliveryReports,
-                                highlightLinks = vm.settings.highlightLinks,
-                                linkWarningEnabled = vm.settings.linkOpenWarningEnabled,
-                                hideLinks = vm.settings.hideLinks,
                                 isUnlocked = rowIds.any { it in unlockedIds },
-                                showSimIndicator = vm.settings.showSimIndicator,
+                                showSimIndicator = showSimLabel,
                                 simCard = sims.firstOrNull { it.subscriptionId == msg.subId },
                                 isSelected = rowIds.all { it in selectedMessageIds },
                                 searchQuery = if (msg.id == focusedSearchId) activeSearch else null,
@@ -3046,7 +3028,6 @@ internal fun BidiText.Direction.toTextDirection(): TextDirection =
 private fun rememberLinkedText(
     body: String,
     highlight: Boolean,
-    hide: Boolean = false,
     onLinkClick: (String) -> Unit = {},
     textColor: Color = MaterialTheme.colorScheme.onSurface,
     searchQuery: String? = null,
@@ -3085,20 +3066,7 @@ private fun rememberLinkedText(
     val searchBackground = MaterialTheme.colorScheme.tertiaryContainer.copy(
         alpha = 0.6f * searchHighlightAlpha.coerceIn(0f, 1f)
     )
-    // produceState remembers its value WITHOUT keys, so an async redaction would
-    // keep painting the previous (unredacted) text and only swap it once the
-    // coroutine lands — every link bubble flashes its URL when the option is
-    // turned on. Hiding removes content, so the redacted text is the first
-    // value (hideUrls memoizes, so this is a cache hit on recomposition); the
-    // styling, with tappable codes and numbers, follows off the main thread.
-    val base = if (hide) {
-        val hidden = remember(body) { hideUrls(body) }
-        produceState(AnnotatedString(hidden), hidden, textColor, linkColor, ownLinkColor, copyConfig) {
-            value = withContext(Dispatchers.Default) {
-                styledBody(hidden, linkColor, emptyMap(), null, effectiveOtpClick, copyConfig, copyableClick, ownLinkClick, ownLinkColor)
-            }
-        }.value
-    } else {
+    val base = run {
         produceState(AnnotatedString(body), body, highlight, textColor, linkColor, ownLinkColor, copyConfig) {
             value = withContext(Dispatchers.Default) {
                 val urls = if (highlight) {
@@ -3639,8 +3607,6 @@ internal fun InputBar(
     onSend: () -> Unit,
     onSchedule: () -> Unit = {},
     onAttach: () -> Unit,
-    /** False when the app does not send MMS: no plus, and no tray behind it. */
-    attachEnabled: Boolean = true,
     /** The tray is open under the bar, so the attach button offers to close it. */
     attachOpen: Boolean = false,
     /** Lets the caller hand focus back when the tray closes. */
@@ -3670,7 +3636,6 @@ internal fun InputBar(
         } else {
             null
         }
-    val hasLeadingButton = attachEnabled
     val hasTrailingButton = SimSwitcher.shouldShowSwitch(sims.size)
     Column(
         modifier = Modifier
@@ -3742,7 +3707,6 @@ internal fun InputBar(
                         Modifier.fillMaxWidth().heightIn(min = 56.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (hasLeadingButton) {
                         Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                             IconButton(onClick = onAttach) {
                                 // One ring, one animation: the plus turns 45° into the
@@ -3793,13 +3757,6 @@ internal fun InputBar(
                                     )
                                 }
                             }
-                        }
-                        } else {
-                            // Neither button is drawn, so the draft takes the
-                            // slot: it starts past the pill's round edge
-                            // (the 28dp corner radius) instead of a reserved
-                            // 48dp empty slot (#651).
-                            Spacer(Modifier.width(28.dp))
                         }
                         Box(Modifier.weight(1f)) {
                             if (draft.isEmpty()) {

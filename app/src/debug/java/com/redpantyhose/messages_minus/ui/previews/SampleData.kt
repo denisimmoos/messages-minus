@@ -132,13 +132,13 @@ internal fun sampleContact(
 
 /** All the row-level features on, so a row renders every badge and affordance. */
 internal val fullRowSettings = RowSettings(
-    pinnedEnabled = true,
+    showPins = true,
     reverseSwipe = false,
     swipeEnabled = true
 )
 
 /** Everything off, which is the minimal row a user can configure. */
 internal val minimalRowSettings = RowSettings(
-    pinnedEnabled = false,
+    showPins = false,
     swipeEnabled = false
 )

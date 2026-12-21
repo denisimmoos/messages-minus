@@ -35,56 +35,22 @@ class ConversationListTest {
         )
     )
 
-    private fun sort(
-        list: List<Conversation>,
-        unreadAtTop: Boolean,
-        showArchived: Boolean = false
-    ) = ids(ConversationList.sort(list, unreadAtTop, showArchived))
-
-    // --- default ---------------------------------------------------------
+    // --- order (#36: no unread-at-top; the repository's newest-first order stands)
 
     @Test
-    fun unreadAtTopDefaultsToOff() {
-        // Matching QUIK, the inbox is newest-first by default. Unread-at-top is
-        // still available, but opted into: with it on, an older unread thread can
-        // sit above a newer read one, which hides the actual latest message.
-        assertEquals("unread_at_top_enabled", SettingsStore.KEY_UNREAD_AT_TOP_ENABLED)
-        assertEquals(false, SettingsStore.DEFAULTS_UNREAD_AT_TOP)
+    fun theUnreadAtTopSortIsGone() {
+        val src = java.io.File(
+            com.redpantyhose.messages_minus.i18n.LocaleCatalog.repoRoot(),
+            "app/src/main/java/com/redpantyhose/messages_minus/data/ConversationList.kt"
+        ).readText()
+        assertFalse(src.contains("fun sort("))
+        assertTrue("unread_at_top_enabled" in SettingsStore.RETIRED_KEYS)
     }
 
     @Test
-    fun sortIsANoOpWithUnreadAtTopOff() {
-        val list = listOf(convo(1, timestamp = 10), convo(2, unread = 3, timestamp = 20))
-        assertEquals(listOf(1L, 2L), sort(list, unreadAtTop = false))
-    }
-
-    // --- sort ------------------------------------------------------------
-
-    @Test
-    fun unreadSortPutsUnreadAboveRead() {
+    fun filteringKeepsTheGivenOrder() {
         val list = listOf(convo(1, unread = 0, timestamp = 30), convo(2, unread = 2, timestamp = 10))
-        assertEquals(listOf(2L, 1L), sort(list, unreadAtTop = true))
-    }
-
-    @Test
-    fun pinnedStaysAboveUnread() {
-        val list = listOf(
-            convo(1, unread = 5, timestamp = 30),
-            convo(2, pinned = true, timestamp = 10)
-        )
-        assertEquals(listOf(2L, 1L), sort(list, unreadAtTop = true))
-    }
-
-    @Test
-    fun timestampOrderIsNewestFirstWithinATier() {
-        val list = listOf(convo(1, unread = 1, timestamp = 10), convo(2, unread = 1, timestamp = 30))
-        assertEquals(listOf(2L, 1L), sort(list, unreadAtTop = true))
-    }
-
-    @Test
-    fun archivedViewIsNeverReordered() {
-        val list = listOf(convo(1, unread = 0), convo(2, unread = 9))
-        assertEquals(listOf(1L, 2L), sort(list, unreadAtTop = true, showArchived = true))
+        assertEquals(listOf(1L, 2L), filter(list))
     }
 
     // --- filter ----------------------------------------------------------

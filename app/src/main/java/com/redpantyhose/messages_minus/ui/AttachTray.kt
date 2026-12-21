@@ -37,7 +37,7 @@ import com.redpantyhose.messages_minus.ui.theme.motionSpring
  * The tint for the tile at [index].
  *
  * Only the scheme's two chromatic accents are used. The cycle used to include
- * `secondary`, which is the *muted* role — `#BFC6DC` in dark and AMOLED,
+ * `secondary`, which is the *muted* role — `#BFC6DC` in dark,
  * `#575E71` in light — so the third and sixth tiles (Video and Contact) came
  * out looking uncoloured beside the rest.
  */

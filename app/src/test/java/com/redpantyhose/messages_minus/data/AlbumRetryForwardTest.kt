@@ -59,8 +59,8 @@ class AlbumRetryForwardTest {
             unit.contains("handOff(stored.map { it.id }"),
         )
         assertTrue(
-            "the hidden-links setting applies to the album's caption too",
-            unit.contains("val caption = if (settings.hideLinks) hideUrls(rawCaption) else rawCaption"),
+            "the album's caption travels as written (#36: no Hide links)",
+            unit.contains("val caption = rows.firstOrNull { it.body.isNotBlank() }?.body ?: plan.caption"),
         )
     }
 

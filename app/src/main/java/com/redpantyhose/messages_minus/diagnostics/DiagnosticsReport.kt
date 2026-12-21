@@ -117,8 +117,8 @@ data class AppDetails(
      * The page colour the theme mode actually resolves to, as #RRGGBB.
      *
      * The stored mode string on its own does not say what is on screen: a
-     * theme that was wired up to fall through to the dark scheme would still
-     * report "amoled" here while painting #131314. Reporting the resolved
+     * theme that was wired up to fall through to the wrong scheme would still
+     * report its own name here while painting another page. Reporting the resolved
      * colour makes that visible without a screenshot.
      */
     val resolvedBackground: String = "",
@@ -133,8 +133,6 @@ data class AppDetails(
     val resolvedAvatarInk: String = "",
     /** The edge the back-to-top shortcut animates in from, as the button declares it. */
     val backToTopEntry: String = "",
-    val sendSound: Boolean = false,
-    val receiveSound: Boolean = false,
     val privacyMode: Boolean = false,
     val appLock: Boolean = false,
     val drafts: Boolean = false,
@@ -344,8 +342,6 @@ object DiagnosticsReport {
             } else if (!data.appDetails.wakeEligible) {
                 appendLine("  Waking is also gated by the channel importance and Do Not Disturb above.")
             }
-            appendLine("Send sound: ${data.appDetails.sendSound}")
-            appendLine("Receive sound: ${data.appDetails.receiveSound}")
             appendLine("Privacy mode: ${data.appDetails.privacyMode}")
             appendLine("App lock: ${data.appDetails.appLock}")
             appendLine("Drafts: ${data.appDetails.drafts}")
@@ -691,37 +687,21 @@ object DiagnosticsReport {
             ),
             resolvedBackground = resolvedBackgroundHex(
                 settings.themeMode,
-                systemIsDark(),
-                // The same wallpaper scheme the app renders through, so a
-                // dynamic build reports the colour it actually paints.
-                com.redpantyhose.messages_minus.ui.theme.dynamicSchemeOrNull(
-                    context, settings.themeMode, themeIsDark(settings.themeMode, systemIsDark())
-                )
+                systemIsDark()
             ),
             resolvedStartChat = resolvedStartChatHex(
                 settings.themeMode,
-                systemIsDark(),
-                com.redpantyhose.messages_minus.ui.theme.dynamicSchemeOrNull(
-                    context, settings.themeMode, themeIsDark(settings.themeMode, systemIsDark())
-                )
+                systemIsDark()
             ),
             resolvedStartChatPage = resolvedStartChatPageHex(
                 settings.themeMode,
-                systemIsDark(),
-                com.redpantyhose.messages_minus.ui.theme.dynamicSchemeOrNull(
-                    context, settings.themeMode, themeIsDark(settings.themeMode, systemIsDark())
-                )
+                systemIsDark()
             ),
             resolvedAvatarInk = resolvedAvatarInkHex(
                 settings.themeMode,
-                systemIsDark(),
-                com.redpantyhose.messages_minus.ui.theme.dynamicSchemeOrNull(
-                    context, settings.themeMode, themeIsDark(settings.themeMode, systemIsDark())
-                )
+                systemIsDark()
             ),
             backToTopEntry = BackToTop.ENTRY_DESCRIPTION,
-            sendSound = settings.sendSoundEnabled,
-            receiveSound = settings.receiveSoundEnabled,
             privacyMode = settings.privacyModeEnabled,
             appLock = settings.appLockEnabled,
             drafts = true,
@@ -737,7 +717,6 @@ object DiagnosticsReport {
             keyguardLocked = context.getSystemService(KeyguardManager::class.java)
                 ?.isKeyguardLocked == true,
             wakeEligible = NotificationHelper.shouldWake(
-                settings,
                 context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
             )
         )
@@ -753,7 +732,7 @@ internal fun phoneCountForSdk(sdkInt: Int, activeModemCount: Int?, maxSubscripti
  * which is composable-only and cannot be called from here.
  *
  * Kept in step with Theme.kt deliberately: a theme wired up to fall through to
- * the dark scheme would still store "amoled", and this is what would show it.
+ * the wrong scheme would still store its own name, and this is what would show it.
  */
 /**
  * The page colour a theme mode resolves to, as #RRGGBB.
@@ -765,9 +744,8 @@ internal fun phoneCountForSdk(sdkInt: Int, activeModemCount: Int?, maxSubscripti
  */
 internal fun resolvedBackgroundHex(
     mode: String,
-    systemIsDark: Boolean,
-    dynamic: androidx.compose.material3.ColorScheme? = null
-): String = resolvedRoleHex(mode, systemIsDark, dynamic) { it.background }
+    systemIsDark: Boolean
+): String = resolvedRoleHex(mode, systemIsDark) { it.background }
 
 /**
  * The page the start-chat flow (New conversation, New group, Name this group)
@@ -777,19 +755,17 @@ internal fun resolvedBackgroundHex(
  */
 internal fun resolvedStartChatPageHex(
     mode: String,
-    systemIsDark: Boolean,
-    dynamic: androidx.compose.material3.ColorScheme? = null
-): String = resolvedRoleHex(mode, systemIsDark, dynamic) { it.startChatPage }
+    systemIsDark: Boolean
+): String = resolvedRoleHex(mode, systemIsDark) { it.startChatPage }
 
 /** One scheme role as #RRGGBB, so the report cannot format colours two ways. */
 private fun resolvedRoleHex(
     mode: String,
     systemIsDark: Boolean,
-    dynamic: androidx.compose.material3.ColorScheme?,
     role: (androidx.compose.material3.ColorScheme) -> androidx.compose.ui.graphics.Color
 ): String {
     val color = role(
-        schemeFor(mode, themeIsDark(mode, systemIsDark), dynamic)
+        schemeFor(themeIsDark(mode, systemIsDark))
     )
     // Compose's Color channels are Floats in 0..1, not the packed ARGB Int, so
     // each has to be scaled and rounded before it can be formatted as hex.
@@ -806,12 +782,9 @@ private fun resolvedRoleHex(
  */
 internal fun resolvedStartChatHex(
     mode: String,
-    systemIsDark: Boolean,
-    dynamic: androidx.compose.material3.ColorScheme? = null
+    systemIsDark: Boolean
 ): String {
-    val scheme = schemeFor(
-        mode, themeIsDark(mode, systemIsDark), dynamic
-    )
+    val scheme = schemeFor(themeIsDark(mode, systemIsDark))
     fun channel(v: Float) = (v * 255f + 0.5f).toInt().coerceIn(0, 255)
     fun hex(c: androidx.compose.ui.graphics.Color) =
         "#%02X%02X%02X".format(channel(c.red), channel(c.green), channel(c.blue))
@@ -826,12 +799,9 @@ internal fun resolvedStartChatHex(
  */
 internal fun resolvedAvatarInkHex(
     mode: String,
-    systemIsDark: Boolean,
-    dynamic: androidx.compose.material3.ColorScheme? = null
+    systemIsDark: Boolean
 ): String {
-    val scheme = schemeFor(
-        mode, themeIsDark(mode, systemIsDark), dynamic
-    )
+    val scheme = schemeFor(themeIsDark(mode, systemIsDark))
     val ink = com.redpantyhose.messages_minus.ui.avatarGlyphInk(scheme)
     fun channel(v: Float) = (v * 255f + 0.5f).toInt().coerceIn(0, 255)
     return "#%02X%02X%02X".format(channel(ink.red), channel(ink.green), channel(ink.blue))

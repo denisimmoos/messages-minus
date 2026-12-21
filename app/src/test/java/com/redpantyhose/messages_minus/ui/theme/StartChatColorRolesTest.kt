@@ -76,7 +76,7 @@ class StartChatColorRolesTest {
     fun theFlowOpensOnTheConversationListsPage() {
         // One role: the list paints background, and every start-chat screen does
         // too, so a wallpaper palette cannot split them.
-        listOf(LightColors, DarkColors, AmoledColors).forEach { scheme ->
+        listOf(LightColors, DarkColors).forEach { scheme ->
             assertEquals(scheme.background, scheme.startChatPage)
         }
     }
@@ -85,8 +85,7 @@ class StartChatColorRolesTest {
     fun everyRolePairMeetsBodyTextContrast() {
         val schemes = mapOf(
             "light" to LightColors,
-            "dark" to DarkColors,
-            "amoled" to AmoledColors
+            "dark" to DarkColors
         )
         schemes.forEach { (name, scheme) ->
             val pairs = pairs(scheme)

@@ -30,28 +30,27 @@ class ChatsPageTest {
         assertEquals(
             listOf(
                 "header:settings_chats_section_inbox",
-                "row:settings_pinned_title", "row:settings_swipe_actions_title",
-                "row:settings_unread_top_title", "row:settings_blocking_title",
+                "row:settings_swipe_actions_title",
+                "row:settings_blocking_title",
                 "header:settings_chats_section_in_chat",
                 "row:copy_title",
                 "row:message_gestures_title",
-                "row:settings_link_behaviour_title",
-                "row:settings_sim_indicator",
                 "header:settings_chats_section_sending",
                 "row:settings_delayed_title",
                 "row:settings_delivery_reports_title",
                 "row:settings_map_links_title",
             ),
-            layout(chats).take(14)
+            layout(chats).take(10)
         )
     }
 
     @Test
-    fun linkBehaviourMovedFromAdvancedToChats() {
+    fun theLinkBehaviourPageIsGone() {
+        // #36: links are always highlighted and always warn, so no page is left.
         assertFalse(advanced.contains("R.string.settings_link_behaviour_title"))
-        assertTrue(chats.contains("onClick = onOpenLinks"))
+        assertFalse(chats.contains("onOpenLinks"))
         val main = source("MainActivity.kt")
-        assertTrue(""""links" -> navRoute = "inbox"""" in main)
+        assertFalse(""""links" ->""" in main)
     }
 
     @Test

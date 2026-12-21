@@ -16,7 +16,7 @@ class WidgetProbeTest {
 
     @Test
     fun unlockedLineCarriesRowsAndTotal() {
-        val line = WidgetProbe.line(list, unreadAtTop = false, appLock = false, privacy = false)
+        val line = WidgetProbe.line(list, appLock = false, privacy = false)
         assertTrue(line.contains("locked=false"))
         assertTrue(line.contains("1|+15550001|Name 1|2"))
         assertTrue(line.contains("total=2"))
@@ -24,7 +24,7 @@ class WidgetProbeTest {
 
     @Test
     fun lockedLineCarriesNothing() {
-        val line = WidgetProbe.line(list, unreadAtTop = false, appLock = true, privacy = false)
+        val line = WidgetProbe.line(list, appLock = true, privacy = false)
         assertTrue(line.contains("locked=true"))
         assertTrue(line.endsWith("list=[] unread=[] total=0"))
         assertFalse(line.contains("+15550001"))
@@ -33,7 +33,7 @@ class WidgetProbeTest {
 
     @Test
     fun privacyAloneLocksTheLine() {
-        val line = WidgetProbe.line(list, unreadAtTop = false, appLock = false, privacy = true)
+        val line = WidgetProbe.line(list, appLock = false, privacy = true)
         assertTrue(line.contains("locked=true"))
         assertFalse(line.contains("+1555000"))
     }
@@ -41,7 +41,7 @@ class WidgetProbeTest {
     /** The probe also reports the avatar key so the script can assert it matches the inbox's. */
     @Test
     fun rowsCarryTheInboxAvatarKey() {
-        val line = WidgetProbe.line(list, unreadAtTop = false, appLock = false, privacy = false)
+        val line = WidgetProbe.line(list, appLock = false, privacy = false)
         assertTrue(
             "a widget row must name the key the inbox draws its avatar for",
             line.contains("1|+15550001|Name 1|2|+15550001")

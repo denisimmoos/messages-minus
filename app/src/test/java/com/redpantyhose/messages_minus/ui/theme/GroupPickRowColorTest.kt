@@ -25,6 +25,5 @@ class GroupPickRowColorTest {
     @Test
     fun theDarkBandMatchesGoogleMessages() {
         assertEquals("#3E4759", hex(DarkColors.groupPickSelected))
-        assertEquals("#333A49", hex(AmoledColors.groupPickSelected)) // AMOLED secondaryContainer step
     }
 }

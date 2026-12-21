@@ -77,7 +77,6 @@ import com.redpantyhose.messages_minus.ui.AddPeopleScreen
 import com.redpantyhose.messages_minus.ui.ContactDetailsScreen
 import com.redpantyhose.messages_minus.ui.NotificationSettingsScreen
 import com.redpantyhose.messages_minus.ui.AutoDeleteSettingsScreen
-import com.redpantyhose.messages_minus.ui.LinkSettingsScreen
 import com.redpantyhose.messages_minus.ui.InboxSettingsScreen
 import com.redpantyhose.messages_minus.ui.ScheduledMessagesScreen
 import com.redpantyhose.messages_minus.ui.NewChatScreen
@@ -113,9 +112,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val repo: Repository = (app as MessagesApplication).repository
     val settings = repo.settings
 
-    fun setMmsEnabled(enabled: Boolean) {
-        settings.mmsEnabled = enabled
-    }
     // A throw escaping a fire-and-forget launch on a bare SupervisorJob reaches
     // the default uncaught handler and kills the process. Record it as a crash
     // report instead, so a failed background write never closes the app. (#281)
@@ -291,12 +287,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun messageCountFlow(conversationId: Long): Flow<Int> = repo.messageCountFlow(conversationId)
 
     /** Conversations with a hit anywhere in their history, for the home search. */
-    fun conversationIdsMatchingMessage(query: String, hideLinks: Boolean): Flow<Set<Long>> =
-        repo.conversationIdsMatchingMessage(query, hideLinks)
+    fun conversationIdsMatchingMessage(query: String): Flow<Set<Long>> =
+        repo.conversationIdsMatchingMessage(query)
 
     /** Ids of this conversation's messages a chat search can reach, oldest first. */
-    fun messageIdsMatching(conversationId: Long, query: String, hideLinks: Boolean): Flow<List<Long>> =
-        repo.messageIdsMatching(conversationId, query, hideLinks)
+    fun messageIdsMatching(conversationId: Long, query: String): Flow<List<Long>> =
+        repo.messageIdsMatching(conversationId, query)
 
     fun syncFromSystem() = repo.syncFromSystem()
 
@@ -531,7 +527,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // recipients never see a group and their replies come back private
         // (#448); this is the same rule AOSP, QKSMS and Fossify follow. Where the
         // carrier forbids a group MMS, the per-person SMS below is the fallback.
-        if (recipients.size > 1 && settings.mmsEnabled &&
+        if (recipients.size > 1 &&
             SmsSender.groupMmsEnabled(getApplication(), subId)
         ) {
             val stored = repo.sendTextAsMms(conversationId, body, subId) ?: return
@@ -596,16 +592,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         onStored: (Int) -> Unit = {}
     ) {
         if (uris.isEmpty()) {
-            onStored(0)
-            return
-        }
-        // Every attachment — picture, clip, voice note, contact card — travels as
-        // an MMS part, so the setting stops the path rather than the picker: the
-        // share sheet and a retry reach this function directly.
-        if (!settings.mmsEnabled) {
-            Toast.makeText(
-                getApplication(), R.string.chat_mms_disabled, Toast.LENGTH_SHORT
-            ).show()
             onStored(0)
             return
         }
@@ -732,14 +718,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val msg = repo.messageByIdSuspend(messageId) ?: return@launch
             val convo = repo.conversationByIdSuspend(msg.conversationId) ?: return@launch
             if (!isPhoneNumber(convo.address)) return@launch
-            if (!settings.mmsEnabled && msg.mediaUri.isNotBlank()) {
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(
-                        getApplication(), R.string.chat_mms_disabled, Toast.LENGTH_SHORT
-                    ).show()
-                }
-                return@launch
-            }
             repo.markMessageStatusSuspend(messageId, "sending")
             val recipients = repo.conversationRecipients(msg.conversationId)
                 .filter { isPhoneNumber(it) }
@@ -1081,8 +1059,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val target = repo.conversationChannelTargetBlocking(conversationId) ?: return@launch
             helper.ensureConversationChannel(
                 getApplication(),
-                target,
-                repo.settings.receiveSoundEnabled
+                target
             )
         }
     }
@@ -1094,8 +1071,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val target = repo.conversationChannelTargetBlocking(conversationId) ?: return@launch
             val id = helper.ensureConversationChannel(
                 getApplication(),
-                target,
-                repo.settings.receiveSoundEnabled
+                target
             )
             withContext(Dispatchers.Main) {
                 val intent = Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
@@ -1145,8 +1121,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         targetConversationId: Long,
         subId: Int
     ) {
-        val text = if (settings.hideLinks) hideUrls(msg.body) else msg.body
-        when (val plan = ForwardPlan.of(msg, text)) {
+        when (val plan = ForwardPlan.of(msg, msg.body)) {
             is ForwardPlan.Sms -> {
                 // An attachment with no caption has no text to forward, but
                 // it now travels as MMS below. Anything else blank would put
@@ -1168,8 +1143,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     .ifEmpty { listOf(msg) }
                 val types = rows.map { it.mediaType }
                 val uris = rows.map { it.mediaUri }
-                val rawCaption = rows.firstOrNull { it.body.isNotBlank() }?.body ?: plan.caption
-                val caption = if (settings.hideLinks) hideUrls(rawCaption) else rawCaption
+                val caption = rows.firstOrNull { it.body.isNotBlank() }?.body ?: plan.caption
                 val stored = repo.sendMediaAlbum(targetConversationId, types, uris, caption)
                 if (stored.isEmpty()) return
                 handOff(stored.map { it.id }, target.address) {
@@ -1476,16 +1450,15 @@ class MainActivity : FragmentActivity() {
         }
 
         applyAppLockProbe(intent, bootVm)
-        applyMmsProbe(intent, bootVm)
         appLockEnabled = bootVm.settings.appLockEnabled
 
-        // Script hooks: --es set_theme dark|light|system|amoled|dynamic, --ez open_settings true, --ez privacy_mode true|false
+        // Script hooks: --es set_theme dark|light|system, --ez open_settings true, --ez privacy_mode true|false
         // Debug builds only, like every other probe: these extras persistently
         // write settings, and both activities are exported, so without the
         // gate any installed app could flip the user's theme/privacy mode.
         if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             when (intent.getStringExtra("set_theme")) {
-                "dark", "light", "system", "amoled", "dynamic", "dynamic_amoled" -> bootVm.themeMode = intent.getStringExtra("set_theme")!!
+                "dark", "light", "system" -> bootVm.themeMode = intent.getStringExtra("set_theme")!!
             }
         }
         applyPrivacyModeProbe(intent, bootVm)
@@ -1827,7 +1800,6 @@ class MainActivity : FragmentActivity() {
                         "notif-settings" -> navRoute = "settings"
                         "permissions" -> navRoute = "settings"
                         "auto-delete" -> navRoute = "advanced"
-                        "links" -> navRoute = "inbox"
                         "advanced" -> navRoute = "settings"
                         "about" -> navRoute = "settings"
                         "spam" -> navRoute = "settings"
@@ -1839,7 +1811,7 @@ class MainActivity : FragmentActivity() {
                         "advanced" to 2, "about" to 2,
                         "new-group" to 2,
                         "group-name" to 2,
-                        "notif-settings" to 2, "permissions" to 2, "setup" to 0, "auto-delete" to 3, "links" to 3,
+                        "notif-settings" to 2, "permissions" to 2, "setup" to 0, "auto-delete" to 3,
                         "transfer-log" to 3,
                         "add-people" to 3, "mms-check" to 3, "scheduled" to 2)
                 val reduceMotion = com.redpantyhose.messages_minus.ui.theme.LocalReduceMotion.current
@@ -1990,7 +1962,6 @@ class MainActivity : FragmentActivity() {
                                     "inbox" -> InboxSettingsScreen(
                                         vm = vm,
                                         onBack = { navRoute = "settings" },
-                                        onOpenLinks = { navRoute = "links" },
                                         scrollState = inboxScroll
                                     )
                                     "advanced" -> AdvancedSettingsScreen(
@@ -2022,9 +1993,7 @@ class MainActivity : FragmentActivity() {
                                         }
                                     )
                                     "mms-check" -> MmsSupportScreen(
-                                        onBack = { navRoute = "advanced" },
-                                        mmsEnabled = vm.settings.mmsEnabled,
-                                        onMmsEnabledChange = { on -> vm.setMmsEnabled(on) }
+                                        onBack = { navRoute = "advanced" }
                                     )
                                     "permissions" -> com.redpantyhose.messages_minus.ui.PermissionsSettingsScreen(
                                         vm = vm,
@@ -2041,10 +2010,6 @@ class MainActivity : FragmentActivity() {
                                     "auto-delete" -> AutoDeleteSettingsScreen(
                                         vm = vm,
                                         onBack = { navRoute = "advanced" }
-                                    )
-                                    "links" -> LinkSettingsScreen(
-                                        vm = vm,
-                                        onBack = { navRoute = "inbox" }
                                     )
                                     "trash" -> TrashScreen(
                                         vm = vm,
@@ -2450,22 +2415,6 @@ class MainActivity : FragmentActivity() {
      * app-lock session, so a script can assert its lifetime without a real
      * biometric prompt (an emulator has no enrolled fingerprint).
      */
-    /**
-     * Debug builds only: `--es mms_probe off|on` flips the MMS switch, so a
-     * regression script can drive the composer without walking the settings
-     * tree. It writes the same setting the switch writes.
-     */
-    private fun applyMmsProbe(intent: Intent, vm: AppViewModel) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
-        // if/else rather than a `when`: the navigation test reads string-keyed
-        // branches as screens, and a probe is not one.
-        val probe = intent.getStringExtra("mms_probe")
-        if (probe == "off") vm.setMmsEnabled(false)
-        if (probe == "on") vm.setMmsEnabled(true)
-    }
-
     private fun applyLockSessionProbe(intent: Intent) {
         val debuggable =
             (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
@@ -2512,7 +2461,6 @@ class MainActivity : FragmentActivity() {
         if (!debuggable) return
         if (!intent.getBooleanExtra("widget_probe", false)) return
         val repository = (application as MessagesApplication).repository
-        val unreadAtTop = vm.settings.unreadAtTopEnabled
         val appLock = vm.settings.appLockEnabled
         val privacy = vm.settings.privacyModeEnabled
         // The snapshot query is a blocking DB read, so keep it off the main thread.
@@ -2523,7 +2471,7 @@ class MainActivity : FragmentActivity() {
             android.util.Log.d(
                 "WidgetProbe",
                 com.redpantyhose.messages_minus.widget.WidgetProbe.line(
-                    conversations, unreadAtTop, appLock, privacy
+                    conversations, appLock, privacy
                 )
             )
         }.start()
@@ -2555,7 +2503,7 @@ class MainActivity : FragmentActivity() {
         val vm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class.java]
         if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             when (intent.getStringExtra("set_theme")) {
-                "dark", "light", "system", "amoled", "dynamic", "dynamic_amoled" -> vm.themeMode = intent.getStringExtra("set_theme")!!
+                "dark", "light", "system" -> vm.themeMode = intent.getStringExtra("set_theme")!!
             }
         }
         applyPrivacyModeProbe(intent, vm)

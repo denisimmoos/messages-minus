@@ -31,6 +31,7 @@ internal fun simSettingsLabel(context: Context, card: SimCard): String {
  * The suffix a message's meta line carries for the SIM that sent it. A
  * user-named SIM shows its name; otherwise the old " · SIM n" slot label is
  * kept, so a device whose SIMs were never renamed renders exactly as before.
+ * [showIndicator] comes from [com.redpantyhose.messages_minus.data.SimSwitcher.showsSimLabel].
  */
 internal fun simMessageSuffix(
     context: Context,

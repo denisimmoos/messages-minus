@@ -60,7 +60,7 @@ object NotificationChannels {
     const val MMS_DOWNLOAD = "mms_download"
     const val MMS_DOWNLOAD_FAILED = "mms_download_failed"
 
-    /** "default" is the audible channel; "silent" is the receive-sound-off case. */
+    /** "default" is the live suffix; "silent" was the removed receive-sound-off case (#36). */
     const val SUFFIX_DEFAULT = "default"
     const val SUFFIX_SILENT = "silent"
 
@@ -74,8 +74,8 @@ object NotificationChannels {
     }
 
     /** The live channel for a category. */
-    fun forCategory(category: NotificationCategory, soundOn: Boolean): String =
-        "${categoryPrefix(category)}_${if (soundOn) SUFFIX_DEFAULT else SUFFIX_SILENT}"
+    fun forCategory(category: NotificationCategory): String =
+        "${categoryPrefix(category)}_$SUFFIX_DEFAULT"
 
     /** Every id a category could own, so the stale ones can be cleaned up. */
     fun categoryVariants(category: NotificationCategory): List<String> =
@@ -89,14 +89,13 @@ object NotificationChannels {
      */
     fun forMessage(
         category: NotificationCategory,
-        soundOn: Boolean,
         conversationId: Long?,
         customChannelOn: Boolean
     ): String =
         if (conversationId != null && customChannelOn) {
             forConversation(conversationId)
         } else {
-            forCategory(category, soundOn)
+            forCategory(category)
         }
 
     fun conversationPrefix(conversationId: Long): String = "${PREFIX}_convo_$conversationId"

@@ -121,11 +121,12 @@ class PreReleaseCleanupFixesTest {
     // ── Hidden links keep tappable codes, styled off the main thread ──
 
     @Test
-    fun hiddenLinkBubblesAreStyledOffTheMainThread() {
+    fun bubblesAreStyledOffTheMainThread() {
+        // #36 removed Hide links; the one remaining path styles off the main thread.
         val chat = main("ui/ChatScreen.kt")
-        assertTrue(chat.contains("val hidden = remember(body) { hideUrls(body) }"))
-        assertTrue(chat.contains("styledBody(hidden, linkColor, emptyMap(), null, effectiveOtpClick, copyConfig, copyableClick, ownLinkClick, ownLinkColor)"))
-        assertFalse(chat.contains("styledBody(hideUrls(body), linkColor, emptyMap(), null, null, copyConfig)"))
+        assertFalse(chat.contains("hideUrls("))
+        assertTrue(chat.contains("value = withContext(Dispatchers.Default) {"))
+        assertTrue(chat.contains("styledBody(body, linkColor, urls, onLinkClick, effectiveOtpClick, copyConfig, copyableClick, ownLinkClick, ownLinkColor)"))
     }
 
     // ── Spam delete is a delete, with the same cascade lines as Trash ──

@@ -449,17 +449,12 @@ fun SettingsScreen(
             title = { Text(stringResource(R.string.settings_choose_theme)) },
             text = {
                 Column {
-                    val options = buildList {
-                        // Wallpaper colours only exist on Android 12+.
-                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-                            add(SettingsStore.THEME_DYNAMIC to stringResource(R.string.settings_theme_dynamic))
-                            add(SettingsStore.THEME_DYNAMIC_AMOLED to stringResource(R.string.settings_theme_dynamic_amoled))
-                        }
-                        add("light" to stringResource(R.string.settings_theme_light))
-                        add("dark" to stringResource(R.string.settings_theme_dark))
-                        add("amoled" to stringResource(R.string.settings_theme_amoled))
-                        add("system" to stringResource(R.string.settings_theme_system))
-                    }
+                    // #36: only System, Light and Dark.
+                    val options = listOf(
+                        SettingsStore.THEME_SYSTEM to stringResource(R.string.settings_theme_system),
+                        SettingsStore.THEME_LIGHT to stringResource(R.string.settings_theme_light),
+                        SettingsStore.THEME_DARK to stringResource(R.string.settings_theme_dark)
+                    )
                     options.forEach { (value, label) ->
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -937,11 +932,8 @@ private fun permissionsSubtitle(rows: List<com.redpantyhose.messages_minus.data.
 }
 
 private fun themeLabel(mode: String, context: android.content.Context) = when (mode) {
-    "light" -> context.getString(R.string.settings_theme_light)
-    "dark" -> context.getString(R.string.settings_theme_dark)
-    "amoled" -> context.getString(R.string.settings_theme_amoled)
-    "dynamic" -> context.getString(R.string.settings_theme_dynamic)
-    "dynamic_amoled" -> context.getString(R.string.settings_theme_dynamic_amoled)
+    SettingsStore.THEME_LIGHT -> context.getString(R.string.settings_theme_light)
+    SettingsStore.THEME_DARK -> context.getString(R.string.settings_theme_dark)
     else -> context.getString(R.string.settings_theme_system)
 }
 

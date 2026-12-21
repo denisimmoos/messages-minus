@@ -18,6 +18,11 @@ class SettingsStore(context: Context) {
         // user first saw instead of falling back with the package's age.
         val stale = staleKeys(prefs.all.keys)
         if (stale.isNotEmpty()) prefs.edit().apply { stale.forEach(::remove) }.apply()
+        // #36: Amoled and Dynamic are gone; a stored one is rewritten once.
+        val storedTheme = prefs.getString(KEY_THEME, null)
+        if (storedTheme != null && themeFromStorage(storedTheme) != storedTheme) {
+            prefs.edit().putString(KEY_THEME, themeFromStorage(storedTheme)).apply()
+        }
     }
 
     private val _revision = MutableStateFlow(0)
@@ -29,14 +34,21 @@ class SettingsStore(context: Context) {
         const val THEME_SYSTEM = "system"
         const val THEME_LIGHT = "light"
         const val THEME_DARK = "dark"
-        const val THEME_AMOLED = "amoled"
-        const val THEME_DYNAMIC = "dynamic"
-        const val THEME_DYNAMIC_AMOLED = "dynamic_amoled"
+
+        /**
+         * The theme a stored value stands for. Only System, Light and Dark
+         * remain (#36): a stored Amoled becomes Dark, Dynamic and
+         * Dynamic-Amoled become System, and anything unknown is System.
+         */
+        fun themeFromStorage(raw: String?): String = when (raw) {
+            THEME_LIGHT -> THEME_LIGHT
+            THEME_DARK, "amoled" -> THEME_DARK
+            else -> THEME_SYSTEM
+        }
 
         const val KEY_THEME = "theme_mode"
         const val KEY_DELIVERY_REPORTS = "delivery_reports_enabled"
         const val KEY_SIM_SUBSCRIPTION_ID = "sim_subscription_id"
-        const val KEY_PINNED_ENABLED = "pinned_enabled"
         const val KEY_OTP_RULES_OFF = "otp_rules_off"
         const val KEY_COPY_TYPES_OFF = "copy_types_off"
         const val KEY_COPY_AUTO = "copy_auto"
@@ -48,14 +60,11 @@ class SettingsStore(context: Context) {
         const val KEY_RETENTION_ENABLED = "retention_enabled"
         const val KEY_RETENTION_TRASH = "retention_trash"
         const val KEY_RETENTION_BLOCKED = "retention_blocked_senders"
-        const val KEY_UNREAD_AT_TOP_ENABLED = "unread_at_top_enabled"
         const val KEY_NOTIF_CLEARED_PREFIX = "notif_cleared_"
         const val KEY_DELAYED_SENDING_ENABLED = "delayed_sending_enabled"
         const val KEY_DELAY_SECONDS = "delay_seconds"
         const val KEY_MAP_PROVIDER = "map_provider"
         const val KEY_MAP_TEMPLATE = "map_template"
-        const val KEY_HIGHLIGHT_LINKS = "highlight_links"
-        const val KEY_HIDE_LINKS = "hide_links"
         const val KEY_PRIVACY_MODE = "privacy_mode"
         const val KEY_APP_LOCK = "app_lock_enabled"
         const val KEY_FIRST_IMPORT_DONE = "first_import_done"
@@ -70,13 +79,7 @@ class SettingsStore(context: Context) {
         const val KEY_CJK_REPAIR_DONE = "cjk_repair_done"
         const val KEY_CP1252_REPAIR_DONE = "cp1252_repair_done"
         const val KEY_PHONE_REGION = "phone_region"
-        const val KEY_SEND_SOUND = "send_sound_enabled"
-        const val KEY_RECEIVE_SOUND = "receive_sound_enabled"
-        const val KEY_NOTIF_ACTION_REPLY = "notif_action_reply"
-        const val KEY_NOTIF_ACTION_MARK_READ = "notif_action_mark_read"
         const val KEY_SUGGESTED_REPLIES = "suggested_replies_enabled"
-        const val KEY_SHOW_SIM_INDICATOR = "show_sim_indicator"
-        const val KEY_MMS_ENABLED = "mms_enabled"
         const val KEY_PERMANENT_DELETE = "permanent_delete_enabled"
         const val KEY_PERMANENT_DELETE_WARN = "permanent_delete_warn"
         const val KEY_REVERSE_SWIPE = "reverse_swipe_enabled"
@@ -85,7 +88,6 @@ class SettingsStore(context: Context) {
         const val KEY_MESSAGE_SWIPE_LEFT = "message_swipe_left"
         const val KEY_MESSAGE_SWIPE_RIGHT = "message_swipe_right"
         const val KEY_MESSAGE_DOUBLE_TAP = "message_double_tap"
-        const val KEY_LINK_WARNING = "link_open_warning_enabled"
         const val KEY_PERMISSIONS_SETUP_SEEN = "permissions_setup_seen"
         /** Set once the leftovers of the removed reply nudges were cleared. */
         const val KEY_NUDGE_CLEANUP_DONE = "nudge_cleanup_done"
@@ -103,7 +105,12 @@ class SettingsStore(context: Context) {
             "a11y_enabled", "a11y_font_scale", "a11y_bold", "a11y_high_contrast",
             "a11y_reduce_motion", "a11y_large_touch",
             // #35: master switches nothing in the app could turn off.
-            "notifications_enabled", "message_sounds_enabled", "blocking_enabled"
+            "notifications_enabled", "message_sounds_enabled", "blocking_enabled",
+            // #36: small switches hard-wired to their default.
+            "send_sound_enabled", "receive_sound_enabled",
+            "notif_action_reply", "notif_action_mark_read",
+            "highlight_links", "hide_links", "link_open_warning_enabled",
+            "pinned_enabled", "unread_at_top_enabled", "mms_enabled", "show_sim_indicator"
         )
 
         /** Per-conversation preferences of removed features: one key per chat. */
@@ -120,10 +127,8 @@ class SettingsStore(context: Context) {
         const val KEY_LAST_BACKUP_AT = "last_backup_at"
         const val KEY_LAST_BACKUP_OK = "last_backup_ok"
         const val KEY_LAST_BACKUP_DETAIL = "last_backup_detail"
-        const val DEFAULTS_SOUNDS = true
         const val DEFAULTS_DELIVERY = false
         const val DEFAULTS_SIM_SUBSCRIPTION_ID = -1
-        const val DEFAULTS_UNREAD_AT_TOP = false
 
         /**
          * The calendar dates render in. There is no setting: it follows the
@@ -136,8 +141,8 @@ class SettingsStore(context: Context) {
     }
 
     var themeMode: String
-        get() = prefs.getString(KEY_THEME, THEME_SYSTEM) ?: THEME_SYSTEM
-        set(v) { prefs.edit().putString(KEY_THEME, v).apply(); _revision.value++ }
+        get() = themeFromStorage(prefs.getString(KEY_THEME, THEME_SYSTEM))
+        set(v) { prefs.edit().putString(KEY_THEME, themeFromStorage(v)).apply(); _revision.value++ }
 
     /** The calendar dates render in, from the phone's language; never [CalendarSystem.AUTO]. */
     val calendarSystem: CalendarSystem
@@ -240,10 +245,6 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_COPY_AUTO, false)
         set(v) { prefs.edit().putBoolean(KEY_COPY_AUTO, v).apply(); _revision.value++ }
 
-    var pinnedEnabled: Boolean
-        get() = prefs.getBoolean(KEY_PINNED_ENABLED, true)
-        set(v) { prefs.edit().putBoolean(KEY_PINNED_ENABLED, v).apply(); _revision.value++ }
-
     var retentionTrashDays: Int
         get() = RetentionPolicy.normalizedDays(
             prefs.getInt(KEY_RETENTION_TRASH_DAYS, RetentionPolicy.DEFAULT_DAYS)
@@ -274,10 +275,6 @@ class SettingsStore(context: Context) {
     var retentionBlockedSenders: Boolean
         get() = prefs.getBoolean(KEY_RETENTION_BLOCKED, true)
         set(v) { prefs.edit().putBoolean(KEY_RETENTION_BLOCKED, v).apply(); _revision.value++ }
-
-    var unreadAtTopEnabled: Boolean
-        get() = prefs.getBoolean(KEY_UNREAD_AT_TOP_ENABLED, DEFAULTS_UNREAD_AT_TOP)
-        set(v) { prefs.edit().putBoolean(KEY_UNREAD_AT_TOP_ENABLED, v).apply(); _revision.value++ }
 
     /**
      * The newest message timestamp the user has already dealt with for this
@@ -329,27 +326,6 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_DELAYED_SENDING_ENABLED, false)
         set(v) { prefs.edit().putBoolean(KEY_DELAYED_SENDING_ENABLED, v).apply(); _revision.value++ }
 
-    var highlightLinks: Boolean
-        get() = prefs.getBoolean(KEY_HIGHLIGHT_LINKS, true)
-        set(v) {
-            val editor = prefs.edit().putBoolean(KEY_HIGHLIGHT_LINKS, v)
-            if (!v) editor.putBoolean(KEY_LINK_WARNING, false)
-            editor.apply()
-            _revision.value++
-        }
-
-    var hideLinks: Boolean
-        get() = prefs.getBoolean(KEY_HIDE_LINKS, false)
-        set(v) {
-            val editor = prefs.edit().putBoolean(KEY_HIDE_LINKS, v)
-            if (v) {
-                editor.putBoolean(KEY_HIGHLIGHT_LINKS, false)
-                editor.putBoolean(KEY_LINK_WARNING, false)
-            }
-            editor.apply()
-            _revision.value++
-        }
-
     var privacyModeEnabled: Boolean
         get() = prefs.getBoolean(KEY_PRIVACY_MODE, false)
         set(v) { prefs.edit().putBoolean(KEY_PRIVACY_MODE, v).apply(); _revision.value++ }
@@ -372,23 +348,6 @@ class SettingsStore(context: Context) {
         get() = prefs.getString(KEY_MAP_TEMPLATE, "") ?: ""
         set(v) { prefs.edit().putString(KEY_MAP_TEMPLATE, v.trim()).apply(); _revision.value++ }
 
-    var sendSoundEnabled: Boolean
-        get() = prefs.getBoolean(KEY_SEND_SOUND, DEFAULTS_SOUNDS)
-        set(v) { prefs.edit().putBoolean(KEY_SEND_SOUND, v).apply(); _revision.value++ }
-
-    var receiveSoundEnabled: Boolean
-        get() = prefs.getBoolean(KEY_RECEIVE_SOUND, DEFAULTS_SOUNDS)
-        set(v) { prefs.edit().putBoolean(KEY_RECEIVE_SOUND, v).apply(); _revision.value++ }
-
-    /** Which actions an incoming-message notification offers. All on by default. */
-    var notifActionReply: Boolean
-        get() = prefs.getBoolean(KEY_NOTIF_ACTION_REPLY, true)
-        set(v) { prefs.edit().putBoolean(KEY_NOTIF_ACTION_REPLY, v).apply(); _revision.value++ }
-
-    var notifActionMarkRead: Boolean
-        get() = prefs.getBoolean(KEY_NOTIF_ACTION_MARK_READ, true)
-        set(v) { prefs.edit().putBoolean(KEY_NOTIF_ACTION_MARK_READ, v).apply(); _revision.value++ }
-
     /**
      * One-tap replies above the composer and on the notification (#483). Off by
      * default: a wrong suggestion is worse than none, so the chips are opt-in
@@ -397,21 +356,6 @@ class SettingsStore(context: Context) {
     var suggestedRepliesEnabled: Boolean
         get() = prefs.getBoolean(KEY_SUGGESTED_REPLIES, false)
         set(v) { prefs.edit().putBoolean(KEY_SUGGESTED_REPLIES, v).apply(); _revision.value++ }
-
-    var showSimIndicator: Boolean
-        get() = prefs.getBoolean(KEY_SHOW_SIM_INDICATOR, true)
-        set(v) { prefs.edit().putBoolean(KEY_SHOW_SIM_INDICATOR, v).apply(); _revision.value++ }
-
-    /**
-     * Whether the app will send MMS at all.
-     *
-     * Turning it off leaves text messaging untouched: the composer loses its
-     * attach button and its tray. Incoming MMS is still received — a
-     * picture someone sends is not something the setting should throw away.
-     */
-    var mmsEnabled: Boolean
-        get() = prefs.getBoolean(KEY_MMS_ENABLED, true)
-        set(v) { prefs.edit().putBoolean(KEY_MMS_ENABLED, v).apply(); _revision.value++ }
 
     var permanentDeleteEnabled: Boolean
         get() = prefs.getBoolean(KEY_PERMANENT_DELETE, false)
@@ -462,14 +406,6 @@ class SettingsStore(context: Context) {
             .apply()
         return left to right
     }
-
-    var linkOpenWarningEnabled: Boolean
-        get() = prefs.getBoolean(KEY_LINK_WARNING, true)
-        set(v) {
-            val enabled = v && highlightLinks && !hideLinks
-            prefs.edit().putBoolean(KEY_LINK_WARNING, enabled).apply()
-            _revision.value++
-        }
 
     /** Persisted SAF tree URI for backups; empty means the default Documents/Messages. */
     var backupTreeUri: String

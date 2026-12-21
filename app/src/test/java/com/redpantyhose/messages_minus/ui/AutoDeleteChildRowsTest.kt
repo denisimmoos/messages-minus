@@ -30,9 +30,10 @@ class AutoDeleteChildRowsTest {
         val src = File(main, "java/com/redpantyhose/messages_minus/ui/AdvancedSubScreens.kt").readText()
         val start = Regex("fun AutoDeleteSettingsScreen\\(").find(src)?.range?.first
             ?: error("AutoDeleteSettingsScreen not found")
-        val end = Regex("fun LinkSettingsScreen\\(").find(src)?.range?.first
-            ?: error("LinkSettingsScreen not found")
-        assertTrue("AutoDeleteSettingsScreen must come before LinkSettingsScreen", start < end)
+        // #36 removed the Links screen that used to follow it.
+        val end = Regex("fun MmsSupportScreen\\(").find(src)?.range?.first
+            ?: error("MmsSupportScreen not found")
+        assertTrue("AutoDeleteSettingsScreen must come before MmsSupportScreen", start < end)
         src.substring(start, end)
     }
 

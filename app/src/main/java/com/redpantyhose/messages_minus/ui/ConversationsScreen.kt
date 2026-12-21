@@ -276,11 +276,10 @@ fun ConversationsScreen(
     val rightSwipe = vm.settings.swipeRightAction != SwipeAction.OFF
     val rowSettings = remember(settingsRevision) {
         RowSettings(
-            pinnedEnabled = vm.settings.pinnedEnabled,
+            showPins = true,
             swipeEnabled = leftSwipe || rightSwipe,
             swipeLeftAction = vm.settings.swipeLeftAction,
-            swipeRightAction = vm.settings.swipeRightAction,
-            hideLinks = vm.settings.hideLinks
+            swipeRightAction = vm.settings.swipeRightAction
         )
     }
 
@@ -397,14 +396,12 @@ fun ConversationsScreen(
         ) { vm.setPinned(convo.id, !wasPinned) }
     }
 
-    val unreadAtTop = vm.settings.unreadAtTopEnabled
-
     val searchText = query.trim()
 
     val messageMatchIds = rememberMessageMatchIds(vm, searchText)
 
     val displayed = rememberSearchResults(
-        conversations, showArchived, searchText, unreadAtTop, rowSettings.hideLinks, messageMatchIds
+        conversations, showArchived, searchText, messageMatchIds
     )
 
     // One Contacts pass for every row, so no avatar runs its own lookup while
@@ -854,7 +851,7 @@ fun ConversationsScreen(
                         sheetConvoId = -1L; vm.unarchiveConversation(sheetConvo.id)
                     }
                 } else {
-                    if (rowSettings.pinnedEnabled) {
+                    if (rowSettings.showPins) {
                         SheetActionRow(
                             Icons.Rounded.PushPin,
                             if (sheetConvo.pinned) stringResource(R.string.sheet_unpin) else stringResource(R.string.sheet_pin),
@@ -1245,12 +1242,12 @@ fun SwipeAction.a11yLabelRes(unread: Boolean): Int = when (this) {
 }
 
 internal data class RowSettings(
-    val pinnedEnabled: Boolean,
+    /** Inbox rows show and offer pins; folder rows (Trash, Spam) do not. */
+    val showPins: Boolean,
     val reverseSwipe: Boolean = false,
     val swipeEnabled: Boolean,
     val swipeLeftAction: SwipeAction = SwipeAction.ARCHIVE,
-    val swipeRightAction: SwipeAction = SwipeAction.DELETE,
-    val hideLinks: Boolean = false
+    val swipeRightAction: SwipeAction = SwipeAction.DELETE
 )
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -1277,7 +1274,6 @@ internal fun ConversationRow(
     val scheduledLabel = LocalScheduledPreview.current[convo.id]
     val previewLabel = ConversationPreview.text(
         convo,
-        settings.hideLinks,
         scheduledLabel,
         context.getString(R.string.chat_draft_prefix),
         context.getString(R.string.chat_scheduled_prefix),
@@ -1290,14 +1286,14 @@ internal fun ConversationRow(
         previewLabel,
         formatListTime(convo.timestamp, now, context),
         if (convo.unreadCount > 0) context.resources.getQuantityString(R.plurals.access_unread, convo.unreadCount, convo.unreadCount) else null,
-        if (convo.pinned && settings.pinnedEnabled) context.getString(R.string.access_pinned) else null,
+        if (convo.pinned && settings.showPins) context.getString(R.string.access_pinned) else null,
         if (muted) context.getString(R.string.access_muted) else null,
         if (selectionMode && selected) context.getString(R.string.contact_selected) else null
     )
     Box(modifier = modifier.fillMaxWidth()) {
         val pinnedTint = when {
             selected && selectionMode -> MaterialTheme.colorScheme.surfaceContainerHighest
-            convo.pinned && settings.pinnedEnabled ->
+            convo.pinned && settings.showPins ->
                 MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.6f)
             else -> MaterialTheme.colorScheme.background
         }
@@ -1346,7 +1342,7 @@ internal fun ConversationRow(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
-                    if (convo.pinned && settings.pinnedEnabled) {
+                    if (convo.pinned && settings.showPins) {
                         Spacer(Modifier.width(4.dp))
                         Icon(
                             Icons.Rounded.PushPin,
@@ -1554,10 +1550,9 @@ internal fun SearchScopeChips(selected: SearchScope, onSelect: (SearchScope) -> 
 /** Double-tap on a chat in the list: the whole chat as text with sender and time (#33). */
 private suspend fun shareConversation(context: android.content.Context, vm: AppViewModel, convo: Conversation) {
     val messages = vm.messages(convo.id).first()
-    val hideLinks = vm.settings.hideLinks
     TranscriptShare.share(context, convo.name) {
         TranscriptShare.text(
-            context, messages, emptySet(), hideLinks,
+            context, messages, emptySet(),
             numberOf = { m -> m.address.ifBlank { convo.address } }
         ) { m ->
             val address = m.address.ifBlank { convo.address }

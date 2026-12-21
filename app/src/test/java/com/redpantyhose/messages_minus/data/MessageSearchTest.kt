@@ -55,29 +55,12 @@ class MessageSearchTest {
     }
 
     @Test
-    fun visibleMatchesNeverSeeLockedBodiesOrHiddenLinks() {
-        val redactor: (String) -> String = { body -> body.replace(Regex("https?://\\S+"), "") }
+    fun visibleMatchesNeverSeeLockedBodies() {
         val body = "pay https://secret.example/now please"
-        assertTrue(
-            MessageSearch.matchesVisible(
-                body, "please", locked = false, hideLinks = true, redactor = redactor
-            )
-        )
-        assertTrue(
-            MessageSearch.matchesVisible(
-                body, "secret.example", locked = false, hideLinks = false, redactor = redactor
-            )
-        )
-        assertFalse(
-            MessageSearch.matchesVisible(
-                body, "secret.example", locked = false, hideLinks = true, redactor = redactor
-            )
-        )
-        assertFalse(
-            MessageSearch.matchesVisible(
-                body, "please", locked = true, hideLinks = false, redactor = redactor
-            )
-        )
+        assertTrue(MessageSearch.matchesVisible(body, "please", locked = false))
+        // #36: links are always shown, so a link's text is searchable.
+        assertTrue(MessageSearch.matchesVisible(body, "secret.example", locked = false))
+        assertFalse(MessageSearch.matchesVisible(body, "please", locked = true))
     }
 
     @Test

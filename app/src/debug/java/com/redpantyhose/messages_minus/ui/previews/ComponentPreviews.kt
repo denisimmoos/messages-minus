@@ -220,9 +220,6 @@ private fun FontScaleSmallestPreview() {
             showTime = true,
             onTap = {},
             deliveryReports = true,
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
             isUnlocked = true,
             showSimIndicator = false
         )
@@ -284,9 +281,6 @@ private fun ChatBubblesPreview() {
             showTime = true,
             onTap = {},
             deliveryReports = true,
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
             isUnlocked = true,
             showSimIndicator = false
         )
@@ -295,9 +289,6 @@ private fun ChatBubblesPreview() {
             showTime = true,
             onTap = {},
             deliveryReports = true,
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
             isUnlocked = true,
             showSimIndicator = false
         )
@@ -306,9 +297,6 @@ private fun ChatBubblesPreview() {
             showTime = true,
             onTap = {},
             deliveryReports = true,
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
             isUnlocked = true,
             showSimIndicator = false
         )
@@ -330,9 +318,6 @@ private fun BubbleStatusesPreview() {
                 showTime = true,
                 onTap = {},
                 deliveryReports = true,
-                highlightLinks = true,
-                linkWarningEnabled = false,
-                hideLinks = false,
                 isUnlocked = true,
                 showSimIndicator = true,
                 position = BubblePosition.MIDDLE
@@ -343,9 +328,6 @@ private fun BubbleStatusesPreview() {
             showTime = true,
             onTap = {},
             deliveryReports = true,
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
             isUnlocked = true,
             showSimIndicator = false,
             position = BubblePosition.LAST,
@@ -374,9 +356,6 @@ private fun BubbleGroupingPreview() {
                 showTime = position == BubblePosition.LAST,
                 onTap = {},
                 deliveryReports = true,
-                highlightLinks = true,
-                linkWarningEnabled = false,
-                hideLinks = false,
                 isUnlocked = true,
                 showSimIndicator = false,
                 position = position
@@ -388,9 +367,6 @@ private fun BubbleGroupingPreview() {
             senderName = "Priya",
             onTap = {},
             deliveryReports = true,
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
             isUnlocked = true,
             showSimIndicator = false
         )
@@ -399,9 +375,6 @@ private fun BubbleGroupingPreview() {
             showTime = false,
             onTap = {},
             deliveryReports = true,
-            highlightLinks = true,
-            linkWarningEnabled = false,
-            hideLinks = false,
             isUnlocked = false,
             showSimIndicator = false
         )
@@ -420,9 +393,6 @@ private fun ReactionsPreview() {
             showTime = true,
             onTap = {},
             deliveryReports = true,
-            highlightLinks = false,
-            linkWarningEnabled = false,
-            hideLinks = false,
             isUnlocked = true,
             showSimIndicator = false
         )
@@ -517,28 +487,6 @@ private fun InputBarNearLimitPreview() {
                 onDraftChange = {},
                 onSend = {},
                 onAttach = {},
-            )
-        }
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Compose input bar, text only", showBackground = true, widthDp = 380)
-@Composable
-private fun InputBarTextOnlyPreview() {
-    MessagesTheme(mode = "system") {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background)
-        ) {
-            InputBar(
-                draft = "Running ten minutes late",
-                placeholder = "Text message",
-                onDraftChange = {},
-                onSend = {},
-                onAttach = {},
-                attachEnabled = false,
             )
         }
     }

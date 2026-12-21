@@ -41,30 +41,18 @@ class NotificationCategoryTest {
     }
 
     @Test
-    fun aCategoryHasExactlyTwoIdsAndNeitherCarriesATone() {
+    fun aCategoryHasExactlyOneIdAndItCarriesNoTone() {
         // The id used to carry the tone, so the app could change a category's
         // sound by minting a new channel — at the cost of everything the user
-        // had set on the old one. The tone now belongs to the channel's owner,
-        // and only the receive-sound switch still needs a second id.
-        assertEquals(
-            "messages_direct_default",
-            NotificationChannels.forCategory(NotificationCategory.DIRECT, true)
+        // had set on the old one. #36 removed the receive-sound switch, the
+        // last reason for a second ("silent") id.
+        assertEquals("messages_direct_default", NotificationChannels.forCategory(NotificationCategory.DIRECT))
+        assertEquals("messages_group_default", NotificationChannels.forCategory(NotificationCategory.GROUP))
+        assertEquals("messages_unknown_default", NotificationChannels.forCategory(NotificationCategory.UNKNOWN))
+        // The old silent ids are still swept away on upgrade.
+        assertTrue(
+            "messages_direct_silent" in NotificationChannels.categoryVariants(NotificationCategory.DIRECT)
         )
-        assertEquals(
-            "messages_group_default",
-            NotificationChannels.forCategory(NotificationCategory.GROUP, true)
-        )
-        assertEquals(
-            "messages_unknown_default",
-            NotificationChannels.forCategory(NotificationCategory.UNKNOWN, true)
-        )
-        assertEquals(
-            "messages_direct_silent",
-            NotificationChannels.forCategory(NotificationCategory.DIRECT, false)
-        )
-        val live = NotificationCategory.entries
-            .flatMap { listOf(NotificationChannels.forCategory(it, true), NotificationChannels.forCategory(it, false)) }
-        assertEquals("a category owns a tone-specific id again", 6, live.toSet().size)
     }
 
     @Test
@@ -83,16 +71,16 @@ class NotificationCategoryTest {
     fun onlyAnOptedInChatPostsOnItsOwnChannel() {
         assertEquals(
             "messages_convo_7",
-            NotificationChannels.forMessage(NotificationCategory.GROUP, true, 7, true)
+            NotificationChannels.forMessage(NotificationCategory.GROUP, 7, true)
         )
         // No channel of its own: the chat posts on its category channel.
         assertEquals(
             "messages_group_default",
-            NotificationChannels.forMessage(NotificationCategory.GROUP, true, 7, false)
+            NotificationChannels.forMessage(NotificationCategory.GROUP, 7, false)
         )
         assertEquals(
             "messages_group_default",
-            NotificationChannels.forMessage(NotificationCategory.GROUP, true, null, false)
+            NotificationChannels.forMessage(NotificationCategory.GROUP, null, false)
         )
     }
 

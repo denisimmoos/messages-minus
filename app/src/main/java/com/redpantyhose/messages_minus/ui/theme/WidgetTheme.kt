@@ -1,10 +1,6 @@
 package com.redpantyhose.messages_minus.ui.theme
 
-import android.content.Context
-import android.os.Build
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.glance.color.ColorProvider as dayNightColorProvider
 import androidx.glance.color.ColorProviders
 import androidx.glance.material3.ColorProviders as material3ColorProviders
@@ -16,15 +12,11 @@ import com.redpantyhose.messages_minus.ui.avatarGlyphInk
 /**
  * The (day, night) schemes a widget paints with. A fixed theme mode resolves to
  * the same scheme on both sides, so the launcher's night setting cannot change
- * a widget the app has pinned to light, dark or AMOLED.
+ * a widget the app has pinned to light or dark.
  */
-internal fun widgetSchemes(
-    mode: String,
-    dynamicLight: ColorScheme? = null,
-    dynamicDark: ColorScheme? = null
-): Pair<ColorScheme, ColorScheme> =
-    schemeFor(mode, darkTheme = themeIsDark(mode, false), dynamic = dynamicLight) to
-        schemeFor(mode, darkTheme = themeIsDark(mode, true), dynamic = dynamicDark)
+internal fun widgetSchemes(mode: String): Pair<ColorScheme, ColorScheme> =
+    schemeFor(darkTheme = themeIsDark(mode, false)) to
+        schemeFor(darkTheme = themeIsDark(mode, true))
 
 internal data class WidgetColors(
     val providers: ColorProviders,
@@ -40,14 +32,7 @@ internal data class WidgetColors(
     }
 }
 
-internal fun widgetColors(context: Context, settings: SettingsStore): WidgetColors {
-    val mode = settings.themeMode
-    val dynamic = mode == SettingsStore.THEME_DYNAMIC &&
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val (day, night) = widgetSchemes(
-        mode = mode,
-        dynamicLight = if (dynamic) dynamicLightColorScheme(context) else null,
-        dynamicDark = if (dynamic) dynamicDarkColorScheme(context) else null
-    )
+internal fun widgetColors(settings: SettingsStore): WidgetColors {
+    val (day, night) = widgetSchemes(settings.themeMode)
     return WidgetColors(material3ColorProviders(day, night), day, night)
 }

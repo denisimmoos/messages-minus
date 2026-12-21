@@ -18,8 +18,6 @@ import com.redpantyhose.messages_minus.data.PhoneNumberUtils
 import com.redpantyhose.messages_minus.MainActivity
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.ConversationChannelTarget
-import com.redpantyhose.messages_minus.data.SettingsStore
-import com.redpantyhose.messages_minus.hideUrls
 import kotlinx.coroutines.launch
 
 object NotificationHelper {
@@ -30,11 +28,10 @@ object NotificationHelper {
      */
     internal fun channelIdFor(
         category: NotificationCategory,
-        soundOn: Boolean,
         conversationId: Long?,
         customChannelOn: Boolean
     ): String =
-        NotificationChannels.forMessage(category, soundOn, conversationId, customChannelOn)
+        NotificationChannels.forMessage(category, conversationId, customChannelOn)
 
     /** Whether this chat has opted-in channel of its own. */
     fun conversationChannelExists(context: Context, conversationId: Long): Boolean =
@@ -63,7 +60,6 @@ object NotificationHelper {
             )
         return channelIdFor(
             category,
-            app.repository.settings.receiveSoundEnabled,
             convoId,
             convoId != null && conversationChannelExists(context, convoId)
         )
@@ -75,29 +71,25 @@ object NotificationHelper {
             ?: resourceUri(context, R.raw.notification_sound)
 
     /**
-     * The tone a channel is seeded with. When receive sound is off a bundled
-     * silent clip is used rather than null: Android demotes sound-less channels
-     * below IMPORTANCE_HIGH and never heads-up them, while a silent tone keeps
-     * the popup working. Which tone plays afterwards is the user's choice in
-     * system settings — the app seeds it once and never edits the channel again.
+     * The tone a channel is seeded with: the phone's notification sound. Which
+     * tone plays afterwards, or none, is the user's choice in Android's
+     * notification settings (#36) — the app seeds it once and never edits the
+     * channel again.
      *
      * The seed must be the actual sound URI. getDefaultUri() returns a symbolic
      * content://settings/system/... pointer shared by every channel seeded with
      * it; on HyperOS changing one conversation then rewrites the global SMS tone
      * for all of them (#535).
      */
-    private fun channelSoundUri(context: Context, soundOn: Boolean): Uri? =
-        if (!soundOn) resourceUri(context, R.raw.silent) else defaultSoundUri(context)
+    private fun channelSoundUri(context: Context): Uri? = defaultSoundUri(context)
 
     private fun resourceUri(context: Context, resId: Int): Uri =
         Uri.parse("android.resource://${context.packageName}/$resId")
 
     /**
      * (Re)creates the notification channel using the system default notification
-     * sound unless the user picked a bundled tone. When the "Receive sound"
-     * setting is off the channel plays a bundled silent clip instead of null:
-     * Android demotes sound-less channels to low importance and never heads-up
-     * them, while a silent tone keeps IMPORTANCE_HIGH so the popup still appears.
+     * sound unless the user picked a bundled tone. Muting it is done in
+     * Android's notification settings (#36).
      * createNotificationChannel() upserts in place, so this is safe to call on
      * every post and reflects live setting changes (the sound must be set
      * EXPLICITLY, or an update leaves a legacy custom tone in place).
@@ -117,7 +109,6 @@ object NotificationHelper {
         audio: Boolean = false,
         contact: Boolean = false
     ): NotificationCompat.Style {
-        val hideLinks = app.repository.settings.hideLinks
         // Privacy/app-lock: the expanded shade must not re-show history bodies
         // or the real sender name under a generic collapsed title.
         val effectiveName = if (privacyMode) context.getString(R.string.notif_title_private) else senderName
@@ -149,7 +140,7 @@ object NotificationHelper {
                 )
             } else history.map {
                 NotificationLine(
-                    if (hideLinks) hideUrls(it.text) else it.text,
+                    it.text,
                     it.timestamp,
                     fromMe = false,
                     isImage = it.isImage,
@@ -195,14 +186,11 @@ object NotificationHelper {
      */
     fun ensureChannels(context: Context, recoverDemoted: Boolean = true) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
-        val settings = app.repository.settings
-        val soundOn = settings.receiveSoundEnabled
         // One read of the existing ids: deleting ids that are long gone cost
         // a call into the system per id, on every notification posted.
         val existing = nm.notificationChannels.mapTo(HashSet()) { it.id }
         NotificationCategory.entries.forEach { category ->
-            val id = NotificationChannels.forCategory(category, soundOn)
+            val id = NotificationChannels.forCategory(category)
             // Only a post rebuilds a channel the user quieted: at launch the
             // absent channel is created and an existing one is left as it is.
             if (recoverDemoted) recoverDemotedChannel(nm, id)
@@ -220,7 +208,7 @@ object NotificationHelper {
                 ).apply {
                     description = context.getString(R.string.notification_channel_desc)
                     setSound(
-                        channelSoundUri(context, soundOn),
+                        channelSoundUri(context),
                         android.app.Notification.AUDIO_ATTRIBUTES_DEFAULT
                     )
                 }
@@ -278,8 +266,7 @@ object NotificationHelper {
      */
     internal fun ensureConversationChannel(
         context: Context,
-        target: ConversationChannelTarget,
-        soundOn: Boolean
+        target: ConversationChannelTarget
     ): String {
         val id = NotificationChannels.forConversation(target.conversationId)
         val nm = context.getSystemService(NotificationManager::class.java) ?: return id
@@ -302,7 +289,7 @@ object NotificationHelper {
                 // not overwrite it.
                 if (existing == null) {
                     setSound(
-                        channelSoundUri(context, soundOn),
+                        channelSoundUri(context),
                         android.app.Notification.AUDIO_ATTRIBUTES_DEFAULT
                     )
                 }
@@ -362,7 +349,6 @@ object NotificationHelper {
     fun syncNotificationChannels(context: Context) {
         val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
         val repo = app.repository
-        val soundOn = repo.settings.receiveSoundEnabled
         context.getSystemService(NotificationManager::class.java)
             ?.notificationChannels
             ?.map { it.id }
@@ -377,11 +363,11 @@ object NotificationHelper {
                 if (target == null) deleteConversationChannels(context, conversationId)
                 // The channel exists, so the tone is already the user's; only a
                 // rename is repaired here.
-                else ensureConversationChannel(context, target, soundOn)
+                else ensureConversationChannel(context, target)
             }
     }
 
-    /** Runs [syncNotificationChannels] off the main thread, for launch and settings rows. */
+    /** Runs [syncNotificationChannels] off the main thread, after the first import. */
     fun reconcileAsync(context: Context) {
         val app = context.applicationContext
         kotlinx.coroutines.CoroutineScope(
@@ -412,11 +398,7 @@ object NotificationHelper {
 
     /** The direct channel's importance, the representative for wake eligibility. */
     internal fun channelImportance(context: Context): Int {
-        val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
-        val settings = app.repository.settings
-        val id = NotificationChannels.forCategory(
-            NotificationCategory.DIRECT, settings.receiveSoundEnabled
-        )
+        val id = NotificationChannels.forCategory(NotificationCategory.DIRECT)
         return channelImportanceFor(context, id)
     }
 
@@ -593,7 +575,6 @@ object NotificationHelper {
             // made the whole notification blank.
             body.isBlank() && imageUri != null -> context.getString(R.string.notif_photo)
             body.isBlank() && audio -> context.getString(R.string.notif_voice)
-            app.repository.settings.hideLinks -> hideUrls(body)
             else -> body
         }
 
@@ -666,7 +647,7 @@ object NotificationHelper {
         // is what turns the screen on. Privacy mode suppresses it because the
         // trampoline would otherwise surface content over the keyguard. A boot
         // re-post wakes nobody — the message is old news by then.
-        if (!silentRepost && !channelMuted && !chatMuted && shouldWake(app.repository.settings, keyguardLocked(context))) {
+        if (!silentRepost && !channelMuted && !chatMuted && shouldWake(keyguardLocked(context))) {
             builder.setFullScreenIntent(fullScreenIntent(context, reqCode), true)
         }
 
@@ -716,13 +697,10 @@ object NotificationHelper {
         val copyMessageAction = if (privacyMode || body.isBlank()) null else
             copyAction(body, whole = true, label = context.getString(R.string.notif_action_copy), offset = 4000)
 
-        val actionSettings = app.repository.settings
         NotificationActionPlan.actions(
             hasCode = copyCodeAction != null,
             canCopy = copyMessageAction != null,
-            canReply = replyAction != null,
-            replyOn = actionSettings.notifActionReply,
-            markReadOn = actionSettings.notifActionMarkRead
+            canReply = replyAction != null
         ).forEach { action ->
             when (action) {
                 NotificationActionPlan.Action.COPY_CODE -> copyCodeAction?.let(builder::addAction)
@@ -827,18 +805,7 @@ object NotificationHelper {
      * Whether an incoming message should carry a full-screen intent and wake
      * the device. Pure so it can be unit-tested without a device.
      */
-    internal fun shouldWake(
-        keyguardLocked: Boolean,
-        receiveSoundEnabled: Boolean
-    ): Boolean =
-        keyguardLocked && receiveSoundEnabled
-
-    /** Same policy, reading the sound switch off the settings store. */
-    internal fun shouldWake(settings: SettingsStore, keyguardLocked: Boolean): Boolean =
-        shouldWake(
-            keyguardLocked = keyguardLocked,
-            receiveSoundEnabled = settings.receiveSoundEnabled
-        )
+    internal fun shouldWake(keyguardLocked: Boolean): Boolean = keyguardLocked
 
     private fun keyguardLocked(context: Context): Boolean =
         context.getSystemService(android.app.KeyguardManager::class.java)
@@ -864,7 +831,6 @@ object NotificationHelper {
 
         val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
         val convoId = app.repository.conversationIdForAddress(to)
-        val settings = app.repository.settings
         // A failure follows the same rule as the chat's messages: its own
         // channel when the user enabled one, else the category channel.
         val target = convoId?.let { app.repository.conversationChannelTargetBlocking(it) }
@@ -876,7 +842,6 @@ object NotificationHelper {
             )
         val channelId = channelIdFor(
             category,
-            settings.receiveSoundEnabled,
             convoId,
             convoId != null && conversationChannelExists(context, convoId)
         )
@@ -953,8 +918,6 @@ object NotificationHelper {
     fun playSentSound(context: Context, source: String = "sms") = playSound(context, source)
 
     private fun playSound(context: Context, source: String) {
-        val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
-        if (!app.repository.settings.sendSoundEnabled) return
         Log.i("SentSound", "played source=$source")
         try {
             val uri = Uri.parse("android.resource://${context.packageName}/${R.raw.notification_sound}")
