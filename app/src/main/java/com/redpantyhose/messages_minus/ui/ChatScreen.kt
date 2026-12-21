@@ -175,6 +175,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
@@ -3199,7 +3200,12 @@ private fun styledBody(
         out.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), range.first, range.last + 1)
         onOwnLinkClick?.let { onClick ->
             out.addLink(
-                LinkAnnotation.Clickable(tag = "own-link", linkInteractionListener = { onClick(m.url!!) }),
+                LinkAnnotation.Clickable(
+                    tag = "own-link",
+                    // Without its own style a link is painted in the theme's link colour, over the span style.
+                    styles = TextLinkStyles(SpanStyle(color = ownLinkColor, textDecoration = TextDecoration.Underline)),
+                    linkInteractionListener = { onClick(m.url!!) }
+                ),
                 range.first, range.last + 1
             )
         }

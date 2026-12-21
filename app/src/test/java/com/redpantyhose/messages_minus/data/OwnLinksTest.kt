@@ -117,4 +117,20 @@ class OwnLinksTest {
         assertTrue(repo.contains("backupHasColumn(backup, \"copy_patterns\", \"link\")"))
         assertTrue(repo.contains("OwnLinks.problemOf(it, regex) == null"))
     }
+
+    @Test
+    fun spacesAtTheEndsOfALinkMatchAreNotUnderlined() {
+        val config = own(OwnPattern(1, "inc", "INC\\d+\\s", link = "https://x.ch/{match}"))
+        assertEquals(
+            listOf(OwnMatch(0..9, "https://x.ch/INC4151865%20")),
+            CopyPatterns.ownMatches("INC4151865 3CLogic", config.ownCompiled)
+        )
+    }
+
+    @Test
+    fun aLinkMatchIsPaintedInItsOwnColour() {
+        val chat = source("ui/ChatScreen.kt")
+        assertTrue(chat.contains("styles = TextLinkStyles(SpanStyle(color = ownLinkColor, textDecoration = TextDecoration.Underline))"))
+        assertTrue(chat.contains("val ownLinkColor = MaterialTheme.colorScheme.error"))
+    }
 }

@@ -181,6 +181,15 @@ object CopyPatterns {
         emptyList()
     }
 
+    /** [range] without the spaces at its ends, or null when nothing else is left. */
+    private fun trimmed(body: String, range: IntRange): IntRange? {
+        var first = range.first
+        var last = range.last
+        while (first <= last && body[first].isWhitespace()) first++
+        while (last >= first && body[last].isWhitespace()) last--
+        return if (first <= last) first..last else null
+    }
+
     /**
      * Everything the own patterns underline in [body], best first: by
      * pattern order, then by place in the text. A pattern with a link
@@ -191,7 +200,7 @@ object CopyPatterns {
         val all = own.flatMapIndexed { i, p ->
             found(body, p.regex).mapNotNull { m ->
                 if (p.link != null) {
-                    m.range.takeUnless { it.isEmpty() }?.let { i to OwnMatch(it, OwnLinks.fill(p.link, m)) }
+                    trimmed(body, m.range)?.let { i to OwnMatch(it, OwnLinks.fill(p.link, m)) }
                 } else {
                     copyRange(m)?.let { i to OwnMatch(it, null) }
                 }
