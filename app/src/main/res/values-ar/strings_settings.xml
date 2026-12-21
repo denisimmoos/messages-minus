@@ -27,7 +27,6 @@
     <string name="settings_choose_theme">اختر السمة</string>
     <string name="settings_pin_enter">رقم سري مكون من 6-16 خانة</string>
     <string name="settings_pin_repeat">أعد إدخال الرقم السري</string>
-    <string name="settings_pin_delay">التأخير قبل الإرسال</string>
     <string name="settings_notif_manage_channels">الإدارة في إعدادات النظام</string>
     <string name="settings_notif_manage_channels_subtitle">الصوت والاهتزاز والأولوية لكل فئة</string>
     <string name="settings_pin_sim_card">شريحة SIM</string>
@@ -59,7 +58,7 @@
     <string name="settings_unread_top_title">غير المقروء في الأعلى</string>
     <string name="settings_scheduled_title">الرسائل المجدولة</string>
     <string name="settings_delayed_title">الإرسال المتأخر</string>
-    <string name="settings_delay_secs_title">ثواني التأخير</string>
+    <string name="settings_delay_off">إيقاف</string>
     <string name="settings_inbox_title">المحادثات</string>
     <string name="settings_inbox_subtitle">الوارد، الروابط، الإرسال</string>
     <string name="settings_chats_section_inbox">صندوق الوارد</string>

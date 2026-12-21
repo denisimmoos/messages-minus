@@ -91,17 +91,13 @@ onOpenAccessibility: () -> Unit = {},
     var retentionSpamDays by remember(revision) { mutableStateOf(vm.settings.retentionSpamDays) }
     var diagReport by remember { mutableStateOf<String?>(null) }
 
-    val searchResults = remember(query, revision, vm.a11y.enabled,
-        vm.settings.delayedSendingEnabled) {
+    val searchResults = remember(query, revision, vm.a11y.enabled) {
         if (query.isBlank()) emptyList() else {
             SettingsSearch.NEW_OPTIONS.filter { option ->
                 val visible = when {
                     option.route == SettingsSearch.Route.ADVANCED &&
                         option.rowRes == R.string.accessibility_options_title ->
                         vm.a11y.enabled
-                    option.route == SettingsSearch.Route.INBOX &&
-                        option.rowRes == R.string.settings_delay_secs_title ->
-                        vm.settings.delayedSendingEnabled
                     option.route == SettingsSearch.Route.ADVANCED &&
                         option.rowRes in DevTools.ROWS -> devTools
                     else -> true

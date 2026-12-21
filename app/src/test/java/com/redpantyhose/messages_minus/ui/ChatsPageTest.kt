@@ -37,10 +37,10 @@ class ChatsPageTest {
                 "row:settings_link_behaviour_title", "row:settings_pinch_zoom_title",
                 "row:settings_sim_indicator",
                 "header:settings_chats_section_sending",
-                "row:settings_delayed_title", "row:settings_delay_secs_title",
+                "row:settings_delayed_title",
                 "row:settings_delivery_reports_title",
             ),
-            layout(chats).take(13)
+            layout(chats).take(12)
         )
     }
 

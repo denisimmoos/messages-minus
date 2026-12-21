@@ -48,8 +48,8 @@ class DelayDialogOptionsTest {
     @Test
     fun everyDelayOptionIsOffered() {
         assertTrue(
-            "the 1/3/5/10/30 s choices must all be listed",
-            delayDialog.contains("listOf(1, 3, 5, 10, 30)")
+            "the Off/3/5/10 s choices must all be listed",
+            delayDialog.contains("DelayedSending.CHOICES.forEach")
         )
         assertTrue(
             "each choice must render its seconds label",

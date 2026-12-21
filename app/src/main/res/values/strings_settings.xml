@@ -27,7 +27,6 @@
     <string name="settings_choose_theme">Choose theme</string>
     <string name="settings_pin_enter">6-16 digit PIN</string>
     <string name="settings_pin_repeat">Repeat PIN</string>
-    <string name="settings_pin_delay">Delay before sending</string>
     <string name="settings_notif_manage_channels">Manage in system settings</string>
     <string name="settings_notif_manage_channels_subtitle">Sound, vibration and priority per category</string>
     <string name="settings_pin_sim_card">SIM card</string>
@@ -59,7 +58,7 @@
     <string name="settings_unread_top_title">Unread at top</string>
     <string name="settings_scheduled_title">Scheduled messages</string>
     <string name="settings_delayed_title">Delayed sending</string>
-    <string name="settings_delay_secs_title">Delay seconds</string>
+    <string name="settings_delay_off">Off</string>
     <string name="settings_inbox_title">Chats</string>
     <string name="settings_inbox_subtitle">Inbox, links, sending</string>
     <string name="settings_chats_section_inbox">Inbox</string>

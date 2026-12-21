@@ -27,7 +27,6 @@
     <string name="settings_choose_theme">テーマを選択</string>
     <string name="settings_pin_enter">6〜16桁のPIN</string>
     <string name="settings_pin_repeat">PINを再入力</string>
-    <string name="settings_pin_delay">送信前の遅延</string>
     <string name="settings_notif_manage_channels">システム設定で管理</string>
     <string name="settings_notif_manage_channels_subtitle">カテゴリごとの通知音、振動、優先度</string>
     <string name="settings_pin_sim_card">SIMカード</string>
@@ -59,7 +58,7 @@
     <string name="settings_unread_top_title">未読を上部に</string>
     <string name="settings_scheduled_title">スケジュールメッセージ</string>
     <string name="settings_delayed_title">送信遅延</string>
-    <string name="settings_delay_secs_title">遅延秒数</string>
+    <string name="settings_delay_off">オフ</string>
     <string name="settings_inbox_title">チャット</string>
     <string name="settings_inbox_subtitle">受信トレイ、リンク、送信</string>
     <string name="settings_chats_section_inbox">受信トレイ</string>

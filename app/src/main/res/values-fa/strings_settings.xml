@@ -27,7 +27,6 @@
     <string name="settings_choose_theme">انتخاب پوسته</string>
     <string name="settings_pin_enter">پین 6 تا 16 رقمی</string>
     <string name="settings_pin_repeat">تکرار پین</string>
-    <string name="settings_pin_delay">تأخیر پیش از ارسال</string>
     <string name="settings_notif_manage_channels">مدیریت در تنظیمات سیستم</string>
     <string name="settings_notif_manage_channels_subtitle">صدا، لرزش و اولویت برای هر دسته</string>
     <string name="settings_pin_sim_card">سیم‌کارت</string>
@@ -59,7 +58,7 @@
     <string name="settings_unread_top_title">خوانده‌نشده‌ها در بالا</string>
     <string name="settings_scheduled_title">پیام‌های زمان‌بندی‌شده</string>
     <string name="settings_delayed_title">ارسال با تأخیر</string>
-    <string name="settings_delay_secs_title">ثانیه‌های تأخیر</string>
+    <string name="settings_delay_off">خاموش</string>
     <string name="settings_inbox_title">گفتگوها</string>
     <string name="settings_inbox_subtitle">صندوق ورودی، پیوندها، ارسال</string>
     <string name="settings_chats_section_inbox">صندوق ورودی</string>

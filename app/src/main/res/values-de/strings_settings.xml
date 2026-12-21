@@ -27,7 +27,6 @@
     <string name="settings_choose_theme">Design wählen</string>
     <string name="settings_pin_enter">6-16-stellige PIN</string>
     <string name="settings_pin_repeat">PIN wiederholen</string>
-    <string name="settings_pin_delay">Verzögerung vor dem Senden</string>
     <string name="settings_notif_manage_channels">In den Systemeinstellungen verwalten</string>
     <string name="settings_notif_manage_channels_subtitle">Ton, Vibration und Priorität pro Kategorie</string>
     <string name="settings_pin_sim_card">SIM-Karte</string>
@@ -59,7 +58,7 @@
     <string name="settings_unread_top_title">Ungelesen oben</string>
     <string name="settings_scheduled_title">Geplante Nachrichten</string>
     <string name="settings_delayed_title">Verzögertes Senden</string>
-    <string name="settings_delay_secs_title">Verzögerung in Sekunden</string>
+    <string name="settings_delay_off">Aus</string>
     <string name="settings_inbox_title">Unterhaltungen</string>
     <string name="settings_inbox_subtitle">Posteingang, Links, Senden</string>
     <string name="settings_chats_section_inbox">Posteingang</string>

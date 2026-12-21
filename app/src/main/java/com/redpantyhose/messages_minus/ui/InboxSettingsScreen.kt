@@ -56,6 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.DelayedSending
 import com.redpantyhose.messages_minus.data.SwipeAction
 
 
@@ -99,8 +100,9 @@ fun InboxSettingsScreen(
     var deliveryReports by remember(revision) { mutableStateOf(vm.settings.deliveryReportsEnabled) }
     var simIndicator by remember(revision) { mutableStateOf(vm.settings.showSimIndicator) }
     var unreadAtTop by remember(revision) { mutableStateOf(vm.settings.unreadAtTopEnabled) }
-    var delayed by remember(revision) { mutableStateOf(vm.settings.delayedSendingEnabled) }
-    var delaySeconds by remember(revision) { mutableIntStateOf(vm.settings.delaySeconds) }
+    var delayChoice by remember(revision) {
+        mutableIntStateOf(DelayedSending.choice(vm.settings.delayedSendingEnabled, vm.settings.delaySeconds))
+    }
     var delayDialog by remember { mutableStateOf(false) }
     var showBlocked by remember { mutableStateOf(false) }
     val blockedNumbers by vm.blockedNumbers().collectAsStateWithLifecycle(emptyList())
@@ -201,22 +203,13 @@ fun InboxSettingsScreen(
                 SettingsRow(
                     position = RowPosition.FIRST,
                     title = stringResource(R.string.settings_delayed_title),
-                    checked = delayed,
-                    onChecked = {
-                        delayed = it; vm.settings.delayedSendingEnabled = it
-                        if (it) delayDialog = true
-                    }
+                    subtitle = if (delayChoice == DelayedSending.OFF) {
+                        stringResource(R.string.settings_delay_off)
+                    } else {
+                        String.format(context.getString(R.string.settings_delay_with_value), delayChoice)
+                    },
+                    onClick = { delayDialog = true }
                 )
-                if (delayed) {
-                    SettingsRow(
-                        position = RowPosition.MIDDLE,
-                        title = stringResource(R.string.settings_delay_secs_title),
-                        subtitle = String.format(
-                            context.getString(R.string.settings_delay_with_value), delaySeconds
-                        ),
-                        onClick = { delayDialog = true }
-                    )
-                }
                 SettingsRow(
                     position = RowPosition.LAST,
                     title = stringResource(R.string.settings_delivery_reports_title),
@@ -249,10 +242,15 @@ fun InboxSettingsScreen(
     }
 
     if (delayDialog) {
-        val options = listOf(1, 3, 5, 10, 30)
+        fun pick(secs: Int) {
+            delayChoice = secs
+            vm.settings.delayedSendingEnabled = secs != DelayedSending.OFF
+            if (secs != DelayedSending.OFF) vm.settings.delaySeconds = secs
+            delayDialog = false
+        }
         AlertDialog(
             onDismissRequest = { delayDialog = false },
-            title = { Text(stringResource(R.string.settings_pin_delay)) },
+            title = { Text(stringResource(R.string.settings_delayed_title)) },
             text = {
                 Column {
                     DialogText(
@@ -260,29 +258,22 @@ fun InboxSettingsScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
-                    options.forEach { secs ->
+                    DelayedSending.CHOICES.forEach { secs ->
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable {
-                                    delaySeconds = secs
-                                    vm.settings.delaySeconds = secs
-                                    delayDialog = false
-                                }
+                                .clickable { pick(secs) }
                                 .heightIn(min = A11y.MIN_TOUCH_DP.dp)
                         ) {
-                            RadioButton(
-                                selected = delaySeconds == secs,
-                                onClick = {
-                                    delaySeconds = secs
-                                    vm.settings.delaySeconds = secs
-                                    delayDialog = false
-                                }
-                            )
+                            RadioButton(selected = delayChoice == secs, onClick = { pick(secs) })
                             Spacer(Modifier.width(8.dp))
                             Text(
-                                text = context.getString(R.string.settings_countdown_placeholder, secs)
+                                text = if (secs == DelayedSending.OFF) {
+                                    stringResource(R.string.settings_delay_off)
+                                } else {
+                                    context.getString(R.string.settings_countdown_placeholder, secs)
+                                }
                             )
                         }
                     }

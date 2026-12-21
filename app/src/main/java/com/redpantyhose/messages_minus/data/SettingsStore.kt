@@ -356,7 +356,7 @@ class SettingsStore(context: Context) {
         set(v) { prefs.edit().putBoolean(KEY_APP_LOCK, v).apply(); _revision.value++ }
 
     var delaySeconds: Int
-        get() = prefs.getInt(KEY_DELAY_SECONDS, 3)
+        get() = DelayedSending.seconds(prefs.getInt(KEY_DELAY_SECONDS, 3))
         set(v) { prefs.edit().putInt(KEY_DELAY_SECONDS, v).apply(); _revision.value++ }
 
     var sendSoundEnabled: Boolean

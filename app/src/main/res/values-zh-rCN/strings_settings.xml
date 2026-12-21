@@ -27,7 +27,6 @@
     <string name="settings_choose_theme">选择主题</string>
     <string name="settings_pin_enter">6-16 位数字密码</string>
     <string name="settings_pin_repeat">再次输入密码</string>
-    <string name="settings_pin_delay">发送前延迟</string>
     <string name="settings_notif_manage_channels">在系统设置中管理</string>
     <string name="settings_notif_manage_channels_subtitle">每个类别的声音、振动和优先级</string>
     <string name="settings_pin_sim_card">SIM 卡</string>
@@ -59,7 +58,7 @@
     <string name="settings_unread_top_title">未读消息置顶</string>
     <string name="settings_scheduled_title">计划消息</string>
     <string name="settings_delayed_title">延迟发送</string>
-    <string name="settings_delay_secs_title">延迟秒数</string>
+    <string name="settings_delay_off">关闭</string>
     <string name="settings_inbox_title">聊天</string>
     <string name="settings_inbox_subtitle">收件箱、链接、发送</string>
     <string name="settings_chats_section_inbox">收件箱</string>

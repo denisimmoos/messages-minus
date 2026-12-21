@@ -27,7 +27,6 @@
     <string name="settings_choose_theme">테마 선택</string>
     <string name="settings_pin_enter">6-16자리 PIN</string>
     <string name="settings_pin_repeat">PIN 다시 입력</string>
-    <string name="settings_pin_delay">보내기 전 지연 시간</string>
     <string name="settings_notif_manage_channels">시스템 설정에서 관리</string>
     <string name="settings_notif_manage_channels_subtitle">카테고리별 소리, 진동 및 우선순위</string>
     <string name="settings_pin_sim_card">SIM 카드</string>
@@ -59,7 +58,7 @@
     <string name="settings_unread_top_title">안 읽은 것을 상단에</string>
     <string name="settings_scheduled_title">예약 메시지</string>
     <string name="settings_delayed_title">지연 전송</string>
-    <string name="settings_delay_secs_title">지연 초</string>
+    <string name="settings_delay_off">사용 안함</string>
     <string name="settings_inbox_title">채팅</string>
     <string name="settings_inbox_subtitle">받은편지함, 링크, 보내기</string>
     <string name="settings_chats_section_inbox">받은편지함</string>
