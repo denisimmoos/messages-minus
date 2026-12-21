@@ -170,7 +170,6 @@ fun InboxSettingsScreen(
             )
         }
     ) { padding ->
-        ProvideSettingsSearchJump(scrollState) {
         Column(
             Modifier
                 .padding(padding)
@@ -178,7 +177,7 @@ fun InboxSettingsScreen(
                 .verticalScroll(scrollState)
                 .padding(horizontal = SettingsLayout.SCREEN_PADDING)
         ) {
-            SearchableSettingsCard(0) {
+            SettingsGroup {
                 SettingsSectionHeader(stringResource(R.string.settings_chats_section_inbox))
                 SettingsRow(
                     position = RowPosition.FIRST,
@@ -268,7 +267,6 @@ fun InboxSettingsScreen(
                 )
             }
             Spacer(Modifier.height(SettingsLayout.BOTTOM_GAP))
-        }
         }
     }
 

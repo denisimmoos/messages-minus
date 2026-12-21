@@ -154,8 +154,6 @@
     <string name="settings_notif_footer">Elige los sonidos, los botones de una notificación y las respuestas sugeridas. Qué chats te avisan, y cómo, se ajusta en la configuración de notificaciones de Android.</string>
     <string name="settings_auto_delete_footer">Los chats y mensajes de la papelera, y el spam, se borran tras los días que elijas. Mientras el borrado automático esté desactivado, no se borra nada.</string>
     <string name="settings_inbox_footer">Desliza un chat de la bandeja de entrada a la izquierda o a la derecha para hacer la acción que elijas aquí.</string>
-    <string name="settings_search_hint">Buscar en ajustes</string>
-    <string name="settings_search_none">Ningún ajuste coincide</string>
     <string name="settings_theme_dynamic">Dinámico</string>
     <string name="settings_theme_dynamic_amoled">AMOLED dinámico</string>
     <string name="settings_periodic_backup_pin_note">Las copias automáticas se cifran con este PIN. Guárdalo bien: sin él no se pueden restaurar.</string>

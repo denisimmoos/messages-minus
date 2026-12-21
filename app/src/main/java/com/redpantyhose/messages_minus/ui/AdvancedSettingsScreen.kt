@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.ScrollState
@@ -20,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
@@ -32,19 +30,13 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -62,16 +54,9 @@ fun AdvancedSettingsScreen(
     onOpenAutoDelete: () -> Unit = {},
     onOpenMmsCheck: () -> Unit = {},
     onOpenTransferLog: () -> Unit = {},
-    onSearchNavigate: (String, Int) -> Unit = { _, _ -> },
     scrollState: ScrollState = rememberScrollState()
 ) {
-    var searching by remember { mutableStateOf(false) }
-    var query by remember { mutableStateOf("") }
-    val searchScroll = rememberScrollState()
-    val searchFocus = remember { FocusRequester() }
-    LaunchedEffect(searching) { if (searching) searchFocus.requestFocus() }
-    BackHandler(enabled = searching) { searching = false; query = "" }
-    BackHandler(enabled = !searching, onBack = onBack)
+    BackHandler(onBack = onBack)
 
     val context = LocalContext.current
     val devTools = remember(context) { DevTools.shown(context) }
@@ -90,23 +75,6 @@ fun AdvancedSettingsScreen(
     var retentionSpamDays by remember(revision) { mutableStateOf(vm.settings.retentionSpamDays) }
     var diagReport by remember { mutableStateOf<String?>(null) }
 
-    val searchResults = remember(query, revision) {
-        if (query.isBlank()) emptyList() else {
-            SettingsSearch.NEW_OPTIONS.filter { option ->
-                val visible = when {
-                    option.route == SettingsSearch.Route.ADVANCED &&
-                        option.rowRes in DevTools.ROWS -> devTools
-                    else -> true
-                }
-                visible && SettingsSearch.matches(
-                    query,
-                    context.getString(option.rowRes),
-                    context.getString(option.screenRes)
-                )
-            }
-        }
-    }
-
     Scaffold(
         // Same sheet as General settings: page and app bar are surfaceContainer,
         // rows are inset at the page background.
@@ -116,93 +84,15 @@ fun AdvancedSettingsScreen(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainer
                 ),
-                title = {
-                    if (searching) {
-                        TextField(
-                            value = query,
-                            onValueChange = { query = it },
-                            placeholder = { Text(stringResource(R.string.settings_search_hint)) },
-                            singleLine = true,
-                            colors = TextFieldDefaults.colors(
-                                focusedContainerColor = Color.Transparent,
-                                unfocusedContainerColor = Color.Transparent,
-                                focusedIndicatorColor = Color.Transparent,
-                                unfocusedIndicatorColor = Color.Transparent
-                            ),
-                            modifier = Modifier.fillMaxWidth().focusRequester(searchFocus)
-                        )
-                    } else {
-                        Text(stringResource(R.string.settings_advanced_title))
-                    }
-                },
+                title = { Text(stringResource(R.string.settings_advanced_title)) },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        if (searching) { searching = false; query = "" } else onBack()
-                    }) {
-                        Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
-                            stringResource(
-                                if (searching) R.string.icon_close_search else R.string.icon_back
-                            )
-                        )
-                    }
-                },
-                actions = {
-                    if (!searching) {
-                        IconButton(onClick = { searching = true }) {
-                            Icon(Icons.Outlined.Search, stringResource(R.string.icon_search))
-                        }
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
                     }
                 }
             )
         }
     ) { padding ->
-        if (searching) {
-            Column(
-                Modifier
-                    .padding(padding)
-                    .fillMaxSize()
-                    .verticalScroll(searchScroll)
-                    .padding(horizontal = SettingsLayout.SCREEN_PADDING)
-            ) {
-                Spacer(Modifier.height(SettingsLayout.TOP_GAP))
-                if (searchResults.isEmpty()) {
-                    Text(
-                        stringResource(R.string.settings_search_none),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(16.dp)
-                    )
-                } else {
-                    searchResults.forEach { option ->
-                        val label = context.getString(option.rowRes)
-                        val screen = context.getString(option.screenRes)
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    onSearchNavigate(option.route, option.rowRes)
-                                    searching = false
-                                    query = ""
-                                }
-                                .heightIn(min = 64.dp)
-                                .padding(horizontal = 16.dp, vertical = 12.dp)
-                        ) {
-                            Column {
-                                Text(label, style = MaterialTheme.typography.bodyLarge)
-                                Text(
-                                    screen,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            ProvideSettingsSearchJump(scrollState) {
         Column(
             Modifier
                 .padding(padding)
@@ -212,7 +102,7 @@ fun AdvancedSettingsScreen(
         ) {
             Spacer(Modifier.height(SettingsLayout.TOP_GAP))
 
-            SearchableSettingsCard(0) {
+            SettingsGroup {
                 SettingsRow(
                 position = RowPosition.FIRST,
                 title = stringResource(R.string.settings_retention_title),
@@ -243,8 +133,8 @@ fun AdvancedSettingsScreen(
             }
             Spacer(Modifier.height(SettingsLayout.GROUP_GAP))
         }
-            }
-        }
+            
+
     }
 
     if (retentionDaysDialog) {

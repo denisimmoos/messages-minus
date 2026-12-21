@@ -271,7 +271,6 @@ internal fun AboutScreen(
             )
         }
     ) { padding ->
-        ProvideSettingsSearchJump(scrollState) {
         Column(
             modifier = Modifier
                 .padding(padding)
@@ -287,7 +286,7 @@ internal fun AboutScreen(
 
             Spacer(Modifier.height(8.dp))
 
-            SearchableSettingsCard(0) {
+            SettingsGroup {
                 SettingsRow(
                     position = RowPosition.FIRST,
                     title = stringResource(R.string.about_readme_title),
@@ -315,7 +314,6 @@ internal fun AboutScreen(
             }
 
             Spacer(Modifier.height(SettingsLayout.BOTTOM_GAP))
-        }
         }
     }
 

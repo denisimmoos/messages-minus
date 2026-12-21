@@ -46,15 +46,4 @@ class InboxSettingsOptionsTest {
             chat.contains("vm.settings.showSimIndicator")
         )
     }
-
-    @Test
-    fun theSearchPointsAtTheScreenThatDrawsThem() {
-        val inboxRows = SettingsSearch.NEW_OPTIONS
-            .filter { it.route == SettingsSearch.Route.INBOX }
-            .map { it.rowRes }
-        assertTrue(
-            "searching SIM indicator does not lead to the inbox screen",
-            inboxRows.contains(R.string.settings_sim_indicator)
-        )
-    }
 }

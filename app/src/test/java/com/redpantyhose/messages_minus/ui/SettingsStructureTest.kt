@@ -1,11 +1,10 @@
 package com.redpantyhose.messages_minus.ui
 
-import com.redpantyhose.messages_minus.R
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.File
 
-/** Settings is About, six headed groups, then Advanced, and search lists it in that order. */
+/** Settings is About, six headed groups, then Advanced. */
 class SettingsStructureTest {
 
     private val settings = generateSequence(File("").absoluteFile) { it.parentFile }
@@ -15,7 +14,7 @@ class SettingsStructureTest {
         ?: error("SettingsScreen.kt not found")
 
     private val screen = settings.substring(
-        settings.indexOf("SearchableSettingsCard(0) {"),
+        settings.indexOf("SettingsGroup {"),
         settings.indexOf("if (themeDialog)")
     )
 
@@ -56,14 +55,5 @@ class SettingsStructureTest {
             "SINGLE | FIRST MIDDLE LAST | SINGLE | SINGLE | FIRST MIDDLE LAST | FIRST LAST | FIRST LAST SINGLE",
             positions
         )
-    }
-
-    @Test
-    fun searchListsTheRowsInScreenOrder() {
-        val names = R.string::class.java.fields.associate { it.getInt(null) to it.name }
-        val searched = SettingsSearch.NEW_OPTIONS
-            .filter { it.route == SettingsSearch.Route.SETTINGS }
-            .map { "row:" + names.getValue(it.rowRes) }
-        assertEquals(expected.filter { it.startsWith("row:") }, searched)
     }
 }

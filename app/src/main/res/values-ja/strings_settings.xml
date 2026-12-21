@@ -154,8 +154,6 @@
     <string name="settings_notif_footer">通知音、通知のボタン、返信の候補を選びます。どのチャットがどう通知するかは、Android の通知設定で決めます。</string>
     <string name="settings_auto_delete_footer">ゴミ箱のチャットとメッセージ、迷惑メッセージは、選んだ日数が過ぎると消去されます。自動削除がオフの間は何も消去されません。</string>
     <string name="settings_inbox_footer">受信トレイのチャットを左右にスワイプすると、ここで選んだ操作を実行します。</string>
-    <string name="settings_search_hint">設定を検索</string>
-    <string name="settings_search_none">一致する設定がありません</string>
     <string name="settings_theme_dynamic">ダイナミック</string>
     <string name="settings_theme_dynamic_amoled">ダイナミック AMOLED</string>
     <string name="settings_periodic_backup_pin_note">自動バックアップはこの PIN で暗号化されます。大切に保管してください。PIN がないと復元できません。</string>

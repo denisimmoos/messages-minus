@@ -156,8 +156,6 @@ Download: %1$s</string>
     <string name="settings_notif_footer">Wählen Sie die Töne, die Schaltflächen einer Benachrichtigung und die Antwortvorschläge. Welche Chats benachrichtigen und wie, legen Sie in den Benachrichtigungseinstellungen von Android fest.</string>
     <string name="settings_auto_delete_footer">Chats und Nachrichten im Papierkorb sowie Spam werden nach den gewählten Tagen gelöscht. Solange das automatische Löschen aus ist, wird nichts gelöscht.</string>
     <string name="settings_inbox_footer">Wischen Sie einen Chat im Posteingang nach links oder rechts, um die hier gewählte Aktion auszuführen.</string>
-    <string name="settings_search_hint">Einstellungen durchsuchen</string>
-    <string name="settings_search_none">Keine Einstellung passt</string>
     <string name="settings_theme_dynamic">Dynamisch</string>
     <string name="settings_theme_dynamic_amoled">Dynamisch AMOLED</string>
     <string name="settings_periodic_backup_pin_note">Automatische Backups werden mit dieser PIN verschlüsselt. Bewahre sie gut auf: ohne sie lassen sie sich nicht wiederherstellen.</string>

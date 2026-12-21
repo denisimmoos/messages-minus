@@ -154,8 +154,6 @@
     <string name="settings_notif_footer">صداها، دکمه‌های اعلان و پاسخ‌های پیشنهادی را انتخاب کنید. اینکه کدام گفتگوها و چگونه اعلان بدهند، در تنظیمات اعلان Android تعیین می‌شود.</string>
     <string name="settings_auto_delete_footer">گفتگوها و پیام‌های سطل زباله و هرزنامه‌ها پس از روزهایی که انتخاب می‌کنید پاک می‌شوند. تا وقتی حذف خودکار خاموش است، چیزی پاک نمی‌شود.</string>
     <string name="settings_inbox_footer">یک گفتگو را در صندوق ورودی به چپ یا راست بکشید تا کاری که اینجا انتخاب می‌کنید انجام شود.</string>
-    <string name="settings_search_hint">جستجوی تنظیمات</string>
-    <string name="settings_search_none">هیچ تنظیمی مطابقت ندارد</string>
     <string name="settings_theme_dynamic">پویا</string>
     <string name="settings_theme_dynamic_amoled">AMOLED پویا</string>
     <string name="settings_periodic_backup_pin_note">پشتیبان‌های خودکار با این پین رمزگذاری می‌شوند. آن را نگه دارید: بدون آن قابل بازیابی نیستند.</string>

@@ -32,7 +32,6 @@ class ForwardingAlwaysOnTest {
     @Test
     fun theSwitchAndItsSettingAreGone() {
         assertFalse(src("ui/InboxSettingsScreen.kt").contains("settings_forwarding_title"))
-        assertFalse(src("ui/SettingsSearch.kt").contains("settings_forwarding_title"))
         assertFalse(src("data/SettingsStore.kt").contains("forwardingEnabled"))
         val res = File(main, "res")
         val leftovers = res.listFiles { f -> f.isDirectory && f.name.startsWith("values") }.orEmpty()

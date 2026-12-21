@@ -79,8 +79,6 @@ import com.redpantyhose.messages_minus.ui.NotificationSettingsScreen
 import com.redpantyhose.messages_minus.ui.AutoDeleteSettingsScreen
 import com.redpantyhose.messages_minus.ui.LinkSettingsScreen
 import com.redpantyhose.messages_minus.ui.InboxSettingsScreen
-import com.redpantyhose.messages_minus.ui.LocalSettingsJump
-import com.redpantyhose.messages_minus.ui.SettingsJump
 import com.redpantyhose.messages_minus.ui.ScheduledMessagesScreen
 import com.redpantyhose.messages_minus.ui.NewChatScreen
 import com.redpantyhose.messages_minus.ui.GroupNameScreen
@@ -1658,8 +1656,6 @@ class MainActivity : FragmentActivity() {
                 // its scroll position when navigating into a nested screen and
                 // back; inline remember* state would be rebuilt at 0 on re-entry.
                 val settingsScroll = rememberScrollState()
-                // Row a search result asked a sub-screen to scroll to and flash.
-                var settingsJumpTarget by remember { mutableStateOf<Int?>(null) }
                 val advancedScroll = rememberScrollState()
                 val aboutScroll = rememberScrollState()
                 val contactDetailsScroll = rememberScrollState()
@@ -1873,12 +1869,6 @@ class MainActivity : FragmentActivity() {
                 }
 
                 val routePane: @Composable (Modifier) -> Unit = { paneModifier ->
-                    val jumpRequest = remember(settingsJumpTarget) {
-                        settingsJumpTarget?.let { row ->
-                            SettingsJump(row) { settingsJumpTarget = null }
-                        }
-                    }
-                    CompositionLocalProvider(LocalSettingsJump provides jumpRequest) {
                     AnimatedContent(
                         targetState = navRoute,
                         transitionSpec = {
@@ -2009,10 +1999,6 @@ class MainActivity : FragmentActivity() {
                                         onOpenAutoDelete = { navRoute = "auto-delete" },
                                         onOpenMmsCheck = { navRoute = "mms-check" },
                                         onOpenTransferLog = { navRoute = "transfer-log" },
-                                        onSearchNavigate = { route, row ->
-                                            settingsJumpTarget = row
-                                            navRoute = route
-                                        },
                                         scrollState = advancedScroll
                                     )
                                     "transfer-log" -> TransferLogScreen(
@@ -2133,7 +2119,6 @@ class MainActivity : FragmentActivity() {
                                 }
                             }
                         }
-                    }
                     }
                 }
 

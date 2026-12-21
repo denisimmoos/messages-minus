@@ -174,8 +174,6 @@
     <string name="settings_notif_footer">اختر الأصوات والأزرار في الإشعار والردود المقترحة. تُضبط المحادثات التي تُرسل إشعارات وطريقة ذلك في إعدادات الإشعارات في Android.</string>
     <string name="settings_auto_delete_footer">تُمحى المحادثات والرسائل في المهملات والرسائل غير المرغوب فيها بعد الأيام التي تختارها. لا يُمحى شيء ما دام الحذف التلقائي متوقفًا.</string>
     <string name="settings_inbox_footer">اسحب محادثة في البريد الوارد إلى اليسار أو اليمين لتنفيذ الإجراء الذي تختاره هنا.</string>
-    <string name="settings_search_hint">البحث في الإعدادات</string>
-    <string name="settings_search_none">لا توجد إعدادات مطابقة</string>
     <string name="settings_theme_dynamic">ديناميكي</string>
     <string name="settings_theme_dynamic_amoled">AMOLED ديناميكي</string>
     <string name="settings_periodic_backup_pin_note">تُشفَّر النسخ الاحتياطية التلقائية بهذا الرمز. احتفظ به جيدًا: بدونه لا يمكن استعادتها.</string>

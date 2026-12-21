@@ -40,7 +40,6 @@ class ReplyNudgeRemovalTest {
             "src/main/java/com/redpantyhose/messages_minus/data/SettingsStore.kt",
             "src/main/java/com/redpantyhose/messages_minus/data/Repository.kt",
             "src/main/java/com/redpantyhose/messages_minus/ui/AdvancedSubScreens.kt",
-            "src/main/java/com/redpantyhose/messages_minus/ui/SettingsSearch.kt"
         )) {
             val source = src(path)
             assertFalse("$path still mentions replyNudge", "replyNudge" in source)

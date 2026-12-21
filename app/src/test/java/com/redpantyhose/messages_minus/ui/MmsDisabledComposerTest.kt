@@ -103,7 +103,7 @@ class MmsDisabledComposerTest {
             .substringBefore("@Composable\nprivate fun mmsCheckSubtitle")
         assertTrue(
             "rows use the same group as Advanced settings",
-            page.contains("SettingsGroup {") || page.contains("SearchableSettingsCard(0) {")
+            page.contains("SettingsGroup {")
         )
         assertTrue("the switch is a SettingsRow", page.contains("SettingsRow("))
         assertTrue("the switch opens the group", page.contains("RowPosition.FIRST"))

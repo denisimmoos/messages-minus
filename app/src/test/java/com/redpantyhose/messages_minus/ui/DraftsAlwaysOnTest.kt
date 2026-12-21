@@ -30,7 +30,7 @@ class DraftsAlwaysOnTest {
     fun noScreenAsksASwitch() {
         listOf(
             "ui/ConversationsScreen.kt", "ui/ConversationPreview.kt", "widget/WidgetContent.kt",
-            "ui/InboxSettingsScreen.kt", "ui/SettingsSearch.kt", "data/SettingsStore.kt",
+            "ui/InboxSettingsScreen.kt", "data/SettingsStore.kt",
         ).forEach { file ->
             val text = src(file)
             assertFalse("$file still reads the drafts switch", text.contains("draftsEnabled") || text.contains("draftsShown"))

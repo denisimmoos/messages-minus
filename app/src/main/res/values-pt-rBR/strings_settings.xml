@@ -154,8 +154,6 @@
     <string name="settings_notif_footer">Escolha os sons, os botões da notificação e as respostas sugeridas. Quais conversas notificam, e como, é definido nas configurações de notificação do Android.</string>
     <string name="settings_auto_delete_footer">Conversas e mensagens na lixeira, e spam, são apagadas após os dias escolhidos. Nada é apagado enquanto a exclusão automática estiver desativada.</string>
     <string name="settings_inbox_footer">Deslize uma conversa da caixa de entrada para a esquerda ou a direita para fazer a ação escolhida aqui.</string>
-    <string name="settings_search_hint">Buscar nas configurações</string>
-    <string name="settings_search_none">Nenhuma configuração corresponde</string>
     <string name="settings_theme_dynamic">Dinâmico</string>
     <string name="settings_theme_dynamic_amoled">AMOLED dinâmico</string>
     <string name="settings_periodic_backup_pin_note">Os backups automáticos são criptografados com este PIN. Guarde-o bem: sem ele não é possível restaurá-los.</string>

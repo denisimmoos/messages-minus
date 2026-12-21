@@ -10,7 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * #35 removed four things for good. These tests keep them from coming back.
+ * #35 removed four things for good: the LEGACY backup, the Accessibility screen, three dead switches and settings search. These tests keep them from coming back.
  */
 class Issue35RemovalsTest {
 
@@ -111,5 +111,32 @@ class Issue35RemovalsTest {
         assertTrue(src("ui/ConversationsScreen.kt").contains("stringResource(R.string.spam_mark)"))
         assertTrue(src("data/SettingsStore.kt").contains("var sendSoundEnabled"))
         assertTrue(src("data/SettingsStore.kt").contains("var receiveSoundEnabled"))
+    }
+
+    // 4. Settings search. It stored nothing, so no key needs retiring.
+
+    @Test
+    fun settingsSearchIsGone() {
+        assertFalse(File(main, "ui/SettingsSearch.kt").exists())
+        assertFalse(File(main, "ui/SettingsSearchJump.kt").exists())
+        val code = allMain()
+        for (gone in listOf(
+            "SettingsSearch", "SearchableSettingsCard", "ProvideSettingsSearchJump",
+            "LocalSettingsJump", "LocalSearchedSetting", "LocalSearchCardOffsets",
+            "SettingsJump", "settingsJumpTarget", "onSearchNavigate"
+        )) assertFalse("$gone is still in app/src/main", code.contains(gone))
+        assertTrue(src("ui/AdvancedSettingsScreen.kt").contains("Text(stringResource(R.string.settings_advanced_title))"))
+    }
+
+    @Test
+    fun settingsSearchStringsAreGoneFromEveryLocale() {
+        val res = File(root, "app/src/main/res")
+        val dirs = res.listFiles { f: File -> f.isDirectory && f.name.startsWith("values") }.orEmpty()
+        for (dir in dirs) for (file in dir.listFiles().orEmpty()) {
+            val xml = file.readText()
+            for (name in listOf("settings_search_hint", "settings_search_none")) {
+                assertFalse("${dir.name}/${file.name} still has $name", xml.contains("name=\"$name\""))
+            }
+        }
     }
 }

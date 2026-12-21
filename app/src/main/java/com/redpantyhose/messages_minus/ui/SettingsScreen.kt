@@ -13,8 +13,6 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -289,7 +287,6 @@ fun SettingsScreen(
             )
         }
 
-        ProvideSettingsSearchJump(scrollState) {
         Column(
             Modifier
                 .padding(padding)
@@ -299,7 +296,7 @@ fun SettingsScreen(
         ) {
             Spacer(Modifier.height(SettingsLayout.TOP_GAP))
 
-            SearchableSettingsCard(0) {
+            SettingsGroup {
                 SettingsRow(
                     position = RowPosition.SINGLE,
                     title = stringResource(R.string.settings_about_title),
@@ -443,7 +440,6 @@ fun SettingsScreen(
             // What the removed footer left behind: the list ends on a card, and
             // without this the card sits flush against the bottom inset.
             Spacer(Modifier.height(SettingsLayout.BOTTOM_GAP))
-        }
         }
     }
 
@@ -1007,13 +1003,8 @@ fun SettingsRow(
 ) {
     val contentAlpha = if (enabled) 1f else 0.38f
     val corners = rowCorners(position)
-    val flashed = LocalSearchedSetting.current == title
-    // A search result can sit below the fold: bring the flashed row on screen.
-    val bringIntoView = remember { BringIntoViewRequester() }
-    LaunchedEffect(flashed) { if (flashed) bringIntoView.bringIntoView() }
     val containerColor by animateColorAsState(
         when {
-            flashed -> MaterialTheme.colorScheme.secondaryContainer
             emphasized -> MaterialTheme.colorScheme.primaryContainer
             else -> MaterialTheme.colorScheme.background
         },
@@ -1043,7 +1034,7 @@ fun SettingsRow(
             contentColor = if (emphasized) MaterialTheme.colorScheme.onPrimaryContainer
             else MaterialTheme.colorScheme.onSurface
         ),
-        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(bringIntoView)
+        modifier = Modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier

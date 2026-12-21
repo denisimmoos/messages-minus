@@ -70,7 +70,7 @@ fun NotificationSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
         title = stringResource(R.string.settings_notif_title),
         onBack = onBack
     ) {
-        SearchableSettingsCard(0) {
+        SettingsGroup {
             SettingsRow(
                 position = RowPosition.FIRST,
                 title = stringResource(R.string.settings_send_sound_title),
@@ -142,7 +142,7 @@ fun AutoDeleteSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
         title = stringResource(R.string.settings_retention_title),
         onBack = onBack
     ) {
-        SearchableSettingsCard(0) {
+        SettingsGroup {
             SettingsRow(
                 position = RowPosition.FIRST,
                 title = stringResource(R.string.settings_retention_title),
@@ -263,7 +263,7 @@ fun LinkSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
         title = stringResource(R.string.settings_link_behaviour_title),
         onBack = onBack
     ) {
-        SearchableSettingsCard(0) {
+        SettingsGroup {
             SettingsRow(
                 position = RowPosition.FIRST,
                 title = stringResource(R.string.settings_advanced_hide_links),
@@ -334,7 +334,7 @@ fun MmsSupportScreen(
     ) {
         // One card, not a run of them: the switch and the per-SIM verdicts
         // answer the same question, and two cards read as two unrelated things.
-        SearchableSettingsCard(0) {
+        SettingsGroup {
             SettingsRow(
                 position = RowPosition.FIRST,
                 title = stringResource(R.string.settings_mms_enabled),
@@ -414,7 +414,6 @@ internal fun SettingsScaffold(
             )
         }
     ) { padding ->
-        ProvideSettingsSearchJump(scrollState) {
         Column(
             Modifier
                 .padding(padding)
@@ -425,7 +424,6 @@ internal fun SettingsScaffold(
             Spacer(Modifier.height(SettingsLayout.TOP_GAP))
             content()
             Spacer(Modifier.height(SettingsLayout.GROUP_GAP))
-        }
         }
     }
 }

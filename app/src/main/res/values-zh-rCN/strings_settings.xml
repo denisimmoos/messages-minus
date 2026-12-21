@@ -154,8 +154,6 @@
     <string name="settings_notif_footer">选择提示音、通知上的按钮和建议回复。哪些对话通知你以及如何通知，在 Android 的通知设置中设定。</string>
     <string name="settings_auto_delete_footer">回收站中的对话和消息以及垃圾信息，会在你选择的天数后清除。自动删除关闭时不会清除任何内容。</string>
     <string name="settings_inbox_footer">在收件箱中向左或向右滑动对话，即可执行此处选择的操作。</string>
-    <string name="settings_search_hint">搜索设置</string>
-    <string name="settings_search_none">没有匹配的设置</string>
     <string name="settings_theme_dynamic">动态</string>
     <string name="settings_theme_dynamic_amoled">动态 AMOLED</string>
     <string name="settings_periodic_backup_pin_note">自动备份使用此 PIN 加密。请妥善保管：没有它将无法恢复备份。</string>

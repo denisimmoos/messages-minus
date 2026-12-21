@@ -106,10 +106,9 @@ class AvatarThemeResolutionTest {
     }
 
     @Test
-    fun theSwitchIsGoneFromBothUisAndFromSearch() {
+    fun theSwitchIsGoneFromTheUi() {
         listOf(
             "src/main/java/com/redpantyhose/messages_minus/ui/SettingsScreen.kt",
-            "src/main/java/com/redpantyhose/messages_minus/ui/SettingsSearch.kt"
         ).forEach { path ->
             assertFalse(
                 "$path still references the removed avatar colour switch",

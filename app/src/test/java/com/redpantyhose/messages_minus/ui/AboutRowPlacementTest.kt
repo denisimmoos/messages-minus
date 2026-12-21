@@ -25,7 +25,6 @@ class AboutRowPlacementTest {
 
     private val settings = source("ui/SettingsScreen.kt")
     private val mainActivity = source("MainActivity.kt")
-    private val search = source("ui/SettingsSearch.kt")
 
     @Test
     fun aboutIsTheFirstRowOnItsOwnCard() {

@@ -155,8 +155,6 @@
     <string name="settings_notif_footer">Choose the sounds, the buttons on a notification and suggested replies. Which chats notify you, and how, is set in Android\'s notification settings.</string>
     <string name="settings_auto_delete_footer">Chats and messages in Trash, and spam, are erased after the days you choose. Nothing is erased while Auto-delete is off.</string>
     <string name="settings_inbox_footer">Swipe a chat in the inbox to the left or right to run the action you pick here.</string>
-    <string name="settings_search_hint">Search settings</string>
-    <string name="settings_search_none">No settings match</string>
     <string name="settings_theme_dynamic">Dynamic</string>
     <string name="settings_theme_dynamic_amoled">Dynamic AMOLED</string>
     <string name="settings_periodic_backup_pin_note">Automatic backups are encrypted with this PIN. Keep it safe: without it they cannot be restored.</string>

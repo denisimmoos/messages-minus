@@ -1,6 +1,5 @@
 package com.redpantyhose.messages_minus.ui
 
-import com.redpantyhose.messages_minus.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -22,7 +21,7 @@ class ChatsPageTest {
 
     private fun layout(screen: String) = Regex(
         """SettingsSectionHeader\(stringResource\(R\.string\.(\w+)\)\)|(?<![a-z])title = stringResource\(R\.string\.(\w+)\)"""
-    ).findAll(screen.substring(screen.indexOf("SearchableSettingsCard(0) {"))).map { m ->
+    ).findAll(screen.substring(screen.indexOf("SettingsGroup {"))).map { m ->
         if (m.groupValues[1].isNotEmpty()) "header:${m.groupValues[1]}" else "row:${m.groupValues[2]}"
     }.toList()
 
@@ -53,10 +52,6 @@ class ChatsPageTest {
         assertTrue(chats.contains("onClick = onOpenLinks"))
         val main = source("MainActivity.kt")
         assertTrue(""""links" -> navRoute = "inbox"""" in main)
-        val routes = SettingsSearch.NEW_OPTIONS
-            .filter { it.rowRes == R.string.settings_link_behaviour_title && it.route != SettingsSearch.Route.LINKS }
-            .map { it.route }
-        assertEquals(listOf(SettingsSearch.Route.INBOX), routes)
     }
 
     @Test
@@ -69,19 +64,5 @@ class ChatsPageTest {
             ),
             rows.take(4)
         )
-    }
-
-    @Test
-    fun searchFindsEveryChatsRowOnTheChatsPage() {
-        val searched = SettingsSearch.NEW_OPTIONS
-            .filter { it.route == SettingsSearch.Route.INBOX }
-            .map { it.rowRes }
-        for (row in listOf(
-            R.string.settings_pinned_title, R.string.settings_unread_top_title,
-            R.string.settings_blocking_title, R.string.settings_link_behaviour_title,
-            R.string.settings_sim_indicator,
-            R.string.settings_delayed_title, R.string.settings_delivery_reports_title,
-            R.string.copy_title, R.string.message_gestures_title,
-        )) assertTrue("row $row is not searchable on the Chats page", row in searched)
     }
 }

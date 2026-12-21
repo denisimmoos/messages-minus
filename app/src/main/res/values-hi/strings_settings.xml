@@ -154,8 +154,6 @@
     <string name="settings_notif_footer">ध्वनियाँ, सूचना के बटन और सुझाए गए जवाब चुनें। कौन-सी चैट सूचना दे और कैसे, यह Android की सूचना सेटिंग में तय होता है।</string>
     <string name="settings_auto_delete_footer">ट्रैश में चैट और संदेश, और स्पैम, आपके चुने गए दिनों के बाद मिटा दिए जाते हैं। स्वतः हटाना बंद रहने पर कुछ नहीं मिटता।</string>
     <string name="settings_inbox_footer">इनबॉक्स में किसी चैट को बाएँ या दाएँ स्वाइप करें, ताकि यहाँ चुनी गई कार्रवाई हो।</string>
-    <string name="settings_search_hint">सेटिंग खोजें</string>
-    <string name="settings_search_none">कोई सेटिंग मेल नहीं खाती</string>
     <string name="settings_theme_dynamic">डायनामिक</string>
     <string name="settings_theme_dynamic_amoled">डायनामिक AMOLED</string>
     <string name="settings_periodic_backup_pin_note">अपने-आप बनने वाले बैकअप इस पिन से एन्क्रिप्ट होते हैं। इसे संभालकर रखें: इसके बिना उन्हें वापस नहीं लाया जा सकता।</string>

@@ -41,9 +41,7 @@ class PreviewCoverageTest {
 
     /** Composables that render no UI of their own. */
     private val notVisual = setOf(
-        "MessagesTheme", "ProvideShimmer", "ClampToItemCount", "SettingsJumpEffect",
-        "ProvideSettingsSearchJump", "SearchableSettingsCard",
-        "SettingsSearchJumpEffect",
+        "MessagesTheme", "ProvideShimmer", "ClampToItemCount",
         "rememberChatRows", "rememberSentIndexAt", "rememberLinkedText",
         "fontScaleLabel", "fontLabel", "mmsCheckSubtitle"
     )
