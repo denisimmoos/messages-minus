@@ -1683,6 +1683,32 @@ class Repository(private val context: Context) {
 
     fun restoreMessageSuspend(messageId: Long) = runOnIo { setMessageDeleted(messageId, false) }
 
+    /**
+     * Undo of a Delete or Archive just done in an open chat. Unlike a restore
+     * from Trash or Archive it skips [MessageRestoreGuard]: the messages go
+     * back where they were a moment ago, also in a chat that is archived.
+     */
+    fun undoHideMessagesSuspend(messageIds: Collection<Long>) = runOnIo {
+        if (messageIds.isEmpty()) return@runOnIo
+        val conversations = mutableSetOf<Long>()
+        val database = db.writableDatabase
+        database.beginTransaction()
+        try {
+            messageIds.chunked(500).forEach { chunk ->
+                val ph = chunk.joinToString(",") { "?" }
+                val args = chunk.map { it.toString() }.toTypedArray()
+                database.rawQuery("SELECT DISTINCT conversation_id FROM messages WHERE id IN ($ph)", args)
+                    .use { c -> while (c.moveToNext()) conversations += c.getLong(0) }
+                database.execSQL("UPDATE messages SET deleted_at=0,cleanup_archived=0 WHERE id IN ($ph)", args)
+            }
+            database.setTransactionSuccessful()
+        } finally {
+            database.endTransaction()
+        }
+        conversations.forEach { refreshConversationSnippetFor(it) }
+        notifyChanged()
+    }
+
     /** Moves single messages out of their chat into Archive → Messages (#25). */
     fun archiveMessagesSuspend(messageIds: Collection<Long>) = runOnIo {
         if (messageIds.isEmpty()) return@runOnIo

@@ -1350,7 +1350,7 @@ fun ChatScreen(
                 duration = SnackbarDuration.Long
             )
             if (result == SnackbarResult.ActionPerformed) {
-                ids.forEach { vm.restoreMessage(it) }
+                vm.undoHideMessages(ids)
             }
         }
     }
@@ -1366,7 +1366,7 @@ fun ChatScreen(
                 duration = SnackbarDuration.Long
             )
             if (result == SnackbarResult.ActionPerformed) {
-                ids.forEach { vm.restoreMessage(it) }
+                vm.undoHideMessages(ids)
             }
         }
     }

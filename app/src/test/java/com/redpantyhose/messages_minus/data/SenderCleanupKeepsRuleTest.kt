@@ -23,6 +23,10 @@ class SenderCleanupKeepsRuleTest {
         assertTrue(sql.contains("c.timestamp=0"))
         assertTrue("a draft keeps the chat visible", sql.contains("COALESCE(c.draft,'')=''"))
         assertTrue(sql.contains("c.id IN (SELECT conversation_id FROM sender_cleanup)"))
+        assertTrue(
+            "a chat whose every message was archived or deleted one by one is no empty Inbox row",
+            sql.contains("OR c.id IN (SELECT conversation_id FROM messages WHERE deleted_at>0)")
+        )
         assertTrue("a queued message keeps it visible", sql.contains("NOT IN (SELECT conversation_id FROM scheduled_messages)"))
     }
 

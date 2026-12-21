@@ -408,6 +408,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun restoreMessage(messageId: Long) =
         scope.launch { repo.restoreMessageSuspend(messageId) }
 
+    fun undoHideMessages(messageIds: Collection<Long>) =
+        scope.launch { repo.undoHideMessagesSuspend(messageIds) }
+
     fun archiveMessages(messageIds: Collection<Long>) =
         scope.launch { repo.archiveMessagesSuspend(messageIds) }
 
