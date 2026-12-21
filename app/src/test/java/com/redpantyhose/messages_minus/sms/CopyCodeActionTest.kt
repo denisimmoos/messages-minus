@@ -20,8 +20,10 @@ class CopyCodeActionTest {
     }
 
     @Test
-    fun anyFourToEightDigitNumberCountsWithoutKeywords() {
-        assertEquals("1234", OtpNotificationPolicy.codeOf("1234 and 123456"))
+    fun aLoneFourToEightDigitNumberCountsWithoutKeywords() {
+        // #6: with two bare numbers there is no telling which is the code.
+        assertNull(OtpNotificationPolicy.codeOf("1234 and 123456"))
+        assertEquals("1234", OtpNotificationPolicy.codeOf("1234"))
         assertEquals("123456", OtpNotificationPolicy.codeOf("here: 123456"))
         assertEquals("482913", OtpNotificationPolicy.codeOf("try 482-913 please"))
     }
@@ -47,7 +49,7 @@ class CopyCodeActionTest {
     @Test
     fun notificationAddsCopyFirstAndNeedsUnlock() {
         val src = read("src/main/java/com/redpantyhose/messages_minus/sms/SmsSupport.kt")
-        assertTrue(src.contains("OtpNotificationPolicy.codeOf(text)"))
+        assertTrue(src.contains("OtpNotificationPolicy.codeOf(text, PhoneNumberUtils.region())"))
         assertTrue(src.contains("R.string.notif_action_copy_code, code"))
         assertTrue(src.contains(".setAuthenticationRequired(true)"))
         assertTrue(

@@ -26,9 +26,10 @@ class Lane9OtpDetectorTest {
     }
 
     @Test
-    fun digitsWithoutKeywordReturnNoRanges() {
-        assertEquals(emptyList<String>(), picked("Order 482913 shipped today"))
-        assertEquals(emptyList<String>(), picked("Call me on 5550100 tomorrow"))
+    fun digitsWithoutKeywordOnlyWhenTheNumberIsAlone() {
+        // #6: the chat offers a lone number like the pop-up; two numbers offer none.
+        assertEquals(listOf("482913"), picked("Order 482913 shipped today"))
+        assertEquals(emptyList<String>(), picked("Order 482913 shipped, 2 of 3 parcels, ref 77881"))
     }
 
     @Test

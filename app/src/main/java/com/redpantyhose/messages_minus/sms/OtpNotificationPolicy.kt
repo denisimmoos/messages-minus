@@ -18,39 +18,19 @@ import com.redpantyhose.messages_minus.ui.OtpDetector
 object OtpNotificationPolicy {
 
     /** True when [body] contains something the app would offer to copy as a code. */
-    fun carriesCode(body: String): Boolean =
-        body.isNotBlank() && OtpDetector.findRanges(body).isNotEmpty()
+    fun carriesCode(body: String, region: String? = null): Boolean =
+        codeOf(body, region) != null
 
     /**
      * The code the OTP button on the notification puts on the clipboard, or
-     * null when the text has none. [OtpDetector]'s code wins when it finds one;
-     * otherwise any 4 to 8 digit number counts (issue #2: a test text "1234
-     * and 123456" offered nothing). The space or dash that groups a code is
-     * dropped ("482 913" copies as "482913").
+     * null when the text has none: the one [OtpDetector] ranks first (nearest
+     * a keyword), so it is always one the chat underlines (#6). The space or
+     * dash that groups a code is dropped ("482 913" copies as "482913").
      */
-    fun codeOf(body: String): String? {
-        if (body.isBlank()) return null
-        OtpDetector.findRanges(body).minByOrNull { it.first }?.let { range ->
-            body.substring(range).filter { it.isLetterOrDigit() }.takeIf { it.isNotEmpty() }?.let { return it }
+    fun codeOf(body: String, region: String? = null): String? =
+        OtpDetector.findRanges(body, region).firstOrNull()?.let { range ->
+            body.substring(range).filter { it.isLetterOrDigit() }.takeIf { it.isNotEmpty() }
         }
-        return LOOSE_NUMBER.findAll(body).firstOrNull { m -> isCodeLike(body, m) }
-            ?.value?.filter { it.isDigit() }
-    }
-
-    /** A standalone number of 4 to 8 digits, or 3+3 / 4+4 grouped by a space or dash. */
-    private val LOOSE_NUMBER = Regex("""(?<![\d.,+/:])(\d{3}[ -]\d{3}|\d{4}[ -]\d{4}|\d{4,8})(?![\d.,/:]\d|\d)""")
-    private val YEAR = Regex("""(19|20)\d{2}""")
-    private val CURRENCY_BEFORE = Regex("""(?i)(chf|fr\.|eur|usd|inr|rs\.?|[€$£₹])\s*$""")
-    private val CURRENCY_AFTER = Regex("""(?i)^\s*(chf|fr\.|eur|usd|[€$£₹])""")
-
-    /** Not a year, and not an amount with a currency on either side. */
-    private fun isCodeLike(body: String, m: MatchResult): Boolean {
-        val digits = m.value.filter { it.isDigit() }
-        if (digits.length == 4 && YEAR.matches(digits)) return false
-        val before = body.substring(maxOf(0, m.range.first - 5), m.range.first)
-        val after = body.substring(m.range.last + 1, minOf(body.length, m.range.last + 6))
-        return !CURRENCY_BEFORE.containsMatchIn(before) && !CURRENCY_AFTER.containsMatchIn(after)
-    }
 
     /**
      * The body with every digit replaced, for the public (lock-screen) version.

@@ -14,6 +14,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
 import androidx.core.app.RemoteInput
 import androidx.core.graphics.drawable.IconCompat
+import com.redpantyhose.messages_minus.data.PhoneNumberUtils
 import com.redpantyhose.messages_minus.MainActivity
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.ConversationChannelTarget
@@ -651,7 +652,7 @@ object NotificationHelper {
         // protection expects: sensitive, so notification listeners cannot read
         // it, with a public version whose digits are redacted rather than the
         // whole notification hidden. The app still shows the code.
-        if (OtpNotificationPolicy.carriesCode(text)) {
+        if (OtpNotificationPolicy.carriesCode(text, PhoneNumberUtils.region())) {
             // NotificationCompat has no setSensitive(); VISIBILITY_PRIVATE plus a
             // redacted public version is the equivalent: the lock screen and any
             // listener get the public one, the app gets the code.
@@ -687,7 +688,7 @@ object NotificationHelper {
             return NotificationCompat.Action.Builder(0, label, copyIntent)
                 .setAuthenticationRequired(true).build()
         }
-        val copyCodeAction = if (privacyMode) null else OtpNotificationPolicy.codeOf(text)?.let { code ->
+        val copyCodeAction = if (privacyMode) null else OtpNotificationPolicy.codeOf(text, PhoneNumberUtils.region())?.let { code ->
             copyAction(code, whole = false, label = context.getString(R.string.notif_action_copy_code, code), offset = 3000)
         }
         val copyMessageAction = if (privacyMode || body.isBlank()) null else

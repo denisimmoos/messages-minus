@@ -3112,7 +3112,7 @@ private fun styledBody(
         out.addStyle(SpanStyle(color = linkColor), range.first, range.last + 1)
         out.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), range.first, range.last + 1)
     }
-    OtpDetector.findRanges(body)
+    OtpDetector.findRanges(body, com.redpantyhose.messages_minus.data.PhoneNumberUtils.region())
         .filter { r -> urls.keys.none { s -> r.first >= s.first && r.last <= s.last } }
         .forEach { r ->
             val range = iso.remap(r)

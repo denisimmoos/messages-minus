@@ -30,9 +30,9 @@ class OtpDetectorTest {
     }
 
     @Test
-    fun ordinaryNumbersNearWordsAreNotCodes() {
-        assertEquals(emptyList<String>(), picked("Your order 482913 has shipped"))
-        assertEquals(emptyList<String>(), picked("Call me on 5550100 tomorrow"))
+    fun phoneNumbersAreNotCodes() {
+        val body = "Call me at 079 123 45 67 tomorrow"
+        assertEquals(emptyList<String>(), OtpDetector.findRanges(body, "CH").map { body.substring(it) })
     }
 
     @Test
@@ -50,10 +50,9 @@ class OtpDetectorTest {
     @Test
     fun nonOtpNumbersIgnored() {
         assertEquals(emptyList<String>(), picked("Paid ₹12500 to merchant"))
-        assertEquals(emptyList<String>(), picked("Order 48291 shipped"))
-        assertEquals(emptyList<String>(), picked("Meeting at 1430 hrs"))
-        assertEquals(emptyList<String>(), picked("Balance 2500 due Friday"))
+        assertEquals(emptyList<String>(), picked("Paid 1500 CHF for the room"))
         assertEquals(emptyList<String>(), picked("Copyright 2024 code review"))
+        assertEquals(emptyList<String>(), picked("See you in 2026"))
     }
 
     @Test

@@ -1,186 +1,149 @@
 package com.redpantyhose.messages_minus.ui
 
+import com.google.i18n.phonenumbers.PhoneNumberUtil
+
+/**
+ * Finds the one-time codes in a message. The chat underlines exactly these and
+ * the notification's OTP button copies the first of them (#6), so the two can
+ * never disagree.
+ *
+ * Rules with a keyword run first and pick the number closest to it. Only when
+ * none matched does a bare 4 to 8 digit number count, and only when it is the
+ * single one in the text: with two numbers there is no telling which is the
+ * code. Phone numbers (found by libphonenumber for [region]) are never codes.
+ */
 object OtpDetector {
 
-    // ── Tier 1: STRONG keywords (high precision, low false-positives) ──
-    private val STRONG_KEYWORD = Regex(
-        """(?i)\b(otp|one[\s-]?time|verification|verify|passcode|2fa|security[\s-]?code)\b"""
+    /** Keywords that on their own say the text carries a code. */
+    internal val STRONG_WORDS = listOf(
+        "otp", "one-time", "one time", "onetime", "security-code", "verification", "verify", "passcode", "2fa", "security code",
+        "bestätigungscode", "verifizierungscode", "sicherheitscode", "einmalcode", "einmalpasswort",
+        "aktivierungscode", "freigabecode", "mtan", "smstan", "tan",
+        "code de vérification", "code de confirmation", "code de sécurité", "code d'accès",
+        "código de verificación", "código de seguridad", "código de confirmación",
+        "código de verificação", "código de segurança", "código de confirmação",
+        "codice di verifica", "codice di sicurezza", "codice di conferma",
+        "kod weryfikacyjny", "kod potwierdzający", "kod jednorazowy", "kod sms",
+        "код подтверждения", "проверочный код", "одноразовый код", "код безопасности",
+        "رمز التحقق", "رمز التأكيد", "كلمة المرور لمرة واحدة",
+        "کد تأیید", "کد تایید", "رمز یکبار مصرف",
+        "सत्यापन कोड", "ओटीपी",
     )
 
-    // ── Tier 2: WEAK keywords (need tighter context before trusting) ──
-    private val WEAK_KEYWORD = Regex(
-        """(?i)\b(code|pin|token|password)\b"""
+    /** Script without spaces between words: matched anywhere, no word boundary. */
+    internal val STRONG_NO_SPACE = listOf(
+        "認証コード", "確認コード", "ワンタイム", "인증번호", "인증 번호", "인증코드", "인증 코드",
+        "验证码", "驗證碼", "校验码", "動態碼", "动态码",
     )
 
-    // ── Alphanumeric OTP: mix of upper/lower digits, 4-8 chars ──
-    private val ALPHA_NUM_OTP = Regex(
-        """(?<![a-zA-Z\d])([a-zA-Z]\d[a-zA-Z0-9]{2,6}[a-zA-Z0-9]?)(?![a-zA-Z\d])"""
+    /** Words that mean a code only right next to a number. */
+    internal val WEAK_WORDS = listOf(
+        "code", "pin", "token", "password", "passwort", "kennwort", "codice", "código", "kod", "код",
+        "پین", "کد", "رمز", "कोड", "コード", "코드", "密码", "密碼",
     )
 
-    // ── Digit patterns ──
+    private val B = """(?<![\p{L}\p{N}])"""
+    private val E = """(?![\p{L}\p{N}])"""
+    private val STRONG = "(?:$B(?:${STRONG_WORDS.joinToString("|")})$E|(?:${STRONG_NO_SPACE.joinToString("|")}))"
+    private val WEAK = "(?:$B(?:${WEAK_WORDS.joinToString("|")})$E)"
+    private val CI = setOf(RegexOption.IGNORE_CASE)
+
+    private val STRONG_KEYWORD = Regex(STRONG, CI)
+    private val WEAK_KEYWORD = Regex(WEAK, CI)
+
+    /** "Your OTP is 482913", "Ihr Bestätigungscode lautet 482913", "验证码是123456": keyword, up to three words, code. */
+    private val STRONG_BEFORE = Regex("""$STRONG(?:[^\p{L}\d]{0,3}\p{L}{1,12}){0,3}[^\p{L}\d]{0,4}(\d{4,8})(?!\d)""", CI)
+
+    /** "482913 is your verification code", "Use 4821 to verify": code, up to two words, keyword. */
+    private val STRONG_AFTER = Regex("""(?<!\d)(\d{4,8})(?!\d)[^\p{L}\d]{0,3}(?:\p{L}{1,12}[^\p{L}\d]{0,3}){0,2}$STRONG""", CI)
+
+    /** "Your code: 7788", "Ihr Code lautet 4821": weak keyword, at most one word, code. */
+    private val WEAK_BEFORE = Regex("""$WEAK(?:[^\p{L}\d]{1,3}\p{L}{1,8})?[^\p{L}\d]{1,3}(\d{4,8})(?!\d)""", CI)
+
+    /** "1122 is your PIN", "1122: your code". Without the connector it would fire on "2024 code review". */
+    private val WEAK_AFTER = Regex("""(?<!\d)(\d{4,8})\s*(?:is|:)\s+(?:(?:your|the|my)\s+){0,2}$WEAK""", CI)
+
+    private val ALPHA_NUM = Regex("""(?<![a-zA-Z\d])([a-zA-Z]\d[a-zA-Z0-9]{2,6}[a-zA-Z0-9]?)(?![a-zA-Z\d])""")
     private val GROUPED_6 = Regex("""(?<![\d-])(\d{3})[ -](\d{3})(?![\d-])""")
     private val GROUPED_8 = Regex("""(?<![\d-])(\d{4})[ -](\d{4})(?![\d-])""")
     private val BARE_6 = Regex("""(?<!\d)(\d{6})(?!\d)""")
+    /** A standalone number of 4 to 8 digits, or 3+3 / 4+4 grouped by a space or dash. */
+    private val LOOSE_NUMBER = Regex("""(?<![\d.,+/:])(\d{3}[ -]\d{3}|\d{4}[ -]\d{4}|\d{4,8})(?![\d.,/:]\d|\d)""")
     private val YEAR = Regex("""(19|20)\d{2}""")
+    private val YEAR_KEYWORD = Regex("""(?i)(otp|code|pin|verification|passcode|2fa|tan)""")
+    private val CURRENCY_BEFORE = Regex("""(?i)(chf|fr\.|eur|usd|inr|rs\.?|[€$£₹])\P{L}{0,2}$""")
+    private val CURRENCY_AFTER = Regex("""(?i)^\s?(chf|fr\.|eur|usd|[€$£₹])""")
 
-    // ── Filter: exclude money prefixes ──
-    private val MONEY_PREFIX = Regex("""(?:₹|€|£|\$|Rs\.?|INR)\P{L}*""", RegexOption.IGNORE_CASE)
-
-    // ── Key: keyword → distance to nearby digit group ──
     private data class Candidate(val range: IntRange, val distance: Int)
 
-    fun findRanges(body: String): List<IntRange> {
-        val candidates = mutableListOf<Candidate>()
+    /**
+     * The ranges of [body] that hold a code, closest to a keyword first.
+     * [region] is the ISO country used to recognise national phone numbers
+     * ("079 123 45 67" in CH); null skips the phone number check.
+     */
+    fun findRanges(body: String, region: String? = null): List<IntRange> {
+        if (body.isBlank()) return emptyList()
+        val phones = phoneRanges(body, region)
+        val strong = STRONG_KEYWORD.containsMatchIn(body)
+        val out = mutableListOf<Candidate>()
 
-        // ── 1. STRONG keyword + digit window (tight) ──
-        _strongKeywordBefore(body, candidates)
-        _strongKeywordAfter(body, candidates)
-        _strongKeywordNearby(body, candidates)
-        _strongKeywordGrouped(body, candidates)
-
-        // ── 2. WEAK keyword requires co-occurrence with STRONG or tighter window ──
-        _weakKeywordTight(body, candidates)
-        _weakKeywordAfter(body, candidates)
-
-        // ── 3. Fallback: strong keyword + bare 6-digit ──
-        _strongFallbackBare6(body, candidates)
-
-        // ── 4. Fallback: alphanumeric OTP (only with strong keyword) ──
-        _alphanumericFallback(body, candidates)
-
-        // ── Deduplicate + pick closest to any keyword ──
-        return _resolveCandidates(body, candidates)
+        for (m in STRONG_BEFORE.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, it.first - m.range.first) }
+        for (m in STRONG_AFTER.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, m.range.last - it.last) }
+        if (strong) for (re in listOf(GROUPED_6, GROUPED_8)) for (m in re.findAll(body)) out += Candidate(m.range, 999)
+        if (WEAK_KEYWORD.containsMatchIn(body)) {
+            for (m in WEAK_BEFORE.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, it.first - m.range.first) }
+            for (m in WEAK_AFTER.findAll(body)) m.groups[1]?.range?.let { out += Candidate(it, m.range.last - it.last) }
+        }
+        var found = resolve(body, out, phones)
+        if (found.isEmpty() && strong) found = resolve(body, BARE_6.findAll(body).map { Candidate(it.range, 999) }.toList(), phones)
+        if (found.isEmpty() && strong) found = resolve(body, ALPHA_NUM.findAll(body).map { Candidate(it.range, 999) }.toList(), phones)
+        if (found.isEmpty()) found = loneNumber(body, phones)
+        return found
     }
 
-    // ── Strong: "Your otp 1234" ──
-    private fun _strongKeywordBefore(body: String, out: MutableList<Candidate>) {
-        val pat = Regex("""(?i)\b(otp|one[\s-]?time|verification|verify|passcode|2fa|security[\s-]?code)\b\D{1,8}(\d{4,8})(?!\d)""")
-        for (m in pat.findAll(body)) {
-            val range = m.groups[2]?.range ?: continue
-            val dist = range.first - m.range.first
-            out += Candidate(range, dist)
-        }
+    /** The only code-like number in [body], or nothing when there are none or several. */
+    private fun loneNumber(body: String, phones: List<IntRange>): List<IntRange> {
+        val numbers = LOOSE_NUMBER.findAll(body).map { it.range }.filter { r ->
+            !overlaps(r, phones) && !isYear(body.substring(r)) && !isAmount(body, r)
+        }.toList()
+        return if (numbers.size == 1) numbers else emptyList()
     }
 
-    // ── Strong: "1234 is your verification code" ──
-    private fun _strongKeywordAfter(body: String, out: MutableList<Candidate>) {
-        val pat = Regex(
-            """(?<!\d)(\d{4,8})(?:\s*(?:is|:))?\s+(?:(?:your|the|my|google|app|login|bank)\s+){0,3}(?:verification[\s-]?code|one[\s-]?time[\s-]?code|otp|passcode|2fa|security[\s-]?code|verify)\b"""
-        )
-        for (m in pat.findAll(body)) {
-            val range = m.groups[1]?.range ?: continue
-            val dist = m.range.last - range.last
-            out += Candidate(range, dist)
-        }
-    }
-
-    // ── Strong: "Use 1234 to verify your number" ──
-    //    The code comes first and the keyword a word or two later, which the
-    //    "is/:" forms above do not cover: a bank that writes "Use 1234 to
-    //    verify your mobile number" left the code undetected.
-    private fun _strongKeywordNearby(body: String, out: MutableList<Candidate>) {
-        val pat = Regex(
-            """(?i)(?<!\d)(\d{4,8})(?!\d)[^\p{L}\d]{0,3}(?:\p{L}{2,10}\s+){0,2}(?:otp|one[\s-]?time|verification|verify|passcode|2fa|security[\s-]?code)\b"""
-        )
-        for (m in pat.findAll(body)) {
-            val range = m.groups[1]?.range ?: continue
-            val dist = m.range.last - range.last
-            out += Candidate(range, dist)
-        }
-    }
-
-    // ── Strong: any keyword present → also scan grouped digits ──
-    private fun _strongKeywordGrouped(body: String, out: MutableList<Candidate>) {
-        if (!STRONG_KEYWORD.containsMatchIn(body)) return
-        for (regex in listOf(GROUPED_6, GROUPED_8)) {
-            for (m in regex.findAll(body)) {
-                out += Candidate(m.range, 999) // grouped = loose proximity
-            }
-        }
-    }
-
-    // ── Weak keyword: require STRONG keyword co-occurrence OR tight window (3 chars) ──
-    private fun _weakKeywordTight(body: String, out: MutableList<Candidate>) {
-        if (!WEAK_KEYWORD.containsMatchIn(body)) return
-        val hasStrong = STRONG_KEYWORD.containsMatchIn(body)
-        // Tight window: keyword within 3 chars of digits
-        val tightPat = Regex("""(?i)\b(code|pin|token|password)\b\D{1,3}(\d{4,8})(?!\d)""")
-        val tightMatches = tightPat.findAll(body).toList()
-        for (m in tightMatches) {
-            val range = m.groups[2]?.range ?: continue
-            val dist = range.first - m.range.first
-            out += Candidate(range, dist)
-        }
-        // If no tight match found but strong keyword exists, also accept weak matches with 5-char window
-        if (hasStrong && tightMatches.isEmpty()) {
-            val loosePat = Regex("""(?i)\b(code|pin|token|password)\b\D{1,5}(\d{4,8})(?!\d)""")
-            for (m in loosePat.findAll(body)) {
-                val range = m.groups[2]?.range ?: continue
-                out += Candidate(range, 5)
-            }
-        }
-    }
-
-    // ── Weak keyword AFTER digits, but only with an explicit connector
-    //    ("1122 is your PIN", "1122: your code"). Without the connector this
-    //    would fire on ordinary prose like "Copyright 2024 code review". ──
-    private fun _weakKeywordAfter(body: String, out: MutableList<Candidate>) {
-        if (!WEAK_KEYWORD.containsMatchIn(body)) return
-        val pat = Regex(
-            """(?i)(?<!\d)(\d{4,8})\s*(?:is|:)\s+(?:(?:your|the|my)\s+){0,2}(?:code|pin|token|password)\b"""
-        )
-        for (m in pat.findAll(body)) {
-            val range = m.groups[1]?.range ?: continue
-            val dist = m.range.last - range.last
-            out += Candidate(range, dist)
-        }
-    }
-
-    // ── Fallback: strong keyword + bare 6 digits ──
-    private fun _strongFallbackBare6(body: String, out: MutableList<Candidate>) {
-        if (out.isNotEmpty()) return
-        if (!STRONG_KEYWORD.containsMatchIn(body)) return
-        for (m in BARE_6.findAll(body)) {
-            out += Candidate(m.range, 999)
-        }
-    }
-
-    // ── Fallback: alphanumeric OTP with strong keyword ──
-    private fun _alphanumericFallback(body: String, out: MutableList<Candidate>) {
-        if (out.isNotEmpty()) return
-        if (!STRONG_KEYWORD.containsMatchIn(body)) return
-        for (m in ALPHA_NUM_OTP.findAll(body)) {
-            out += Candidate(m.range, 999)
-        }
-    }
-
-    // ── Resolve: deduplicate, filter false-positives, pick closest to keyword ──
-    private fun _resolveCandidates(body: String, raw: List<Candidate>): List<IntRange> {
+    private fun resolve(body: String, raw: List<Candidate>, phones: List<IntRange>): List<IntRange> {
         if (raw.isEmpty()) return emptyList()
-
-        // Sort by distance (closest to keyword first), then by position
         val sorted = raw.sortedBy { it.distance }.distinctBy { it.range }
-
-        // Drop candidates fully contained in a larger one (e.g. the bare "4433"
-        // inside the grouped "4433-2211") so only the fullest match survives.
+        // Drop candidates inside a larger one (the "4433" in "4433-2211").
         val ranges = sorted.map { it.range }
-        val nonOverlapping = sorted.filter { c ->
+        return sorted.filter { c ->
             ranges.none { o -> o != c.range && o.first <= c.range.first && o.last >= c.range.last }
-        }
-
-        return nonOverlapping.filter { c ->
-            val digits = body.substring(c.range)
-            // Exclude years (19xx/20xx) unless keyword nearby
-            if (digits.length == 4 && YEAR.matches(digits)) {
-                val nearbyKeyword = body.substring(0, c.range.first).takeLast(20).let {
-                    it.contains(Regex("""(?i)(otp|code|pin|verification|passcode|2fa)"""))
-                }
-                if (!nearbyKeyword) return@filter false
-            }
-            // Exclude money patterns
-            val beforeRange = maxOf(0, c.range.first - 6)
-            if (MONEY_PREFIX.containsMatchIn(body.substring(beforeRange, c.range.first))) return@filter false
-            true
+        }.filter { c ->
+            val text = body.substring(c.range)
+            if (overlaps(c.range, phones)) return@filter false
+            if (isYear(text) && !YEAR_KEYWORD.containsMatchIn(body.substring(0, c.range.first).takeLast(20))) return@filter false
+            !isAmount(body, c.range)
         }.map { it.range }
+    }
+
+    private fun isYear(text: String) = text.length == 4 && YEAR.matches(text)
+
+    private fun isAmount(body: String, r: IntRange): Boolean {
+        val before = body.substring(maxOf(0, r.first - 6), r.first)
+        val after = body.substring(r.last + 1, minOf(body.length, r.last + 6))
+        return CURRENCY_BEFORE.containsMatchIn(before) || CURRENCY_AFTER.containsMatchIn(after)
+    }
+
+    private fun overlaps(r: IntRange, others: List<IntRange>) = others.any { it.first <= r.last && r.first <= it.last }
+
+    private val phoneUtil by lazy { PhoneNumberUtil.getInstance() }
+
+    /** Phone numbers in [body] that are valid for [region] or written with a country code. */
+    internal fun phoneRanges(body: String, region: String?): List<IntRange> {
+        if (region.isNullOrBlank() || body.count { it.isDigit() } < 7) return emptyList()
+        return try {
+            phoneUtil.findNumbers(body, region.uppercase(), PhoneNumberUtil.Leniency.VALID, Long.MAX_VALUE)
+                .map { it.start() until it.end() }
+        } catch (_: Exception) {
+            emptyList()
+        }
     }
 }
