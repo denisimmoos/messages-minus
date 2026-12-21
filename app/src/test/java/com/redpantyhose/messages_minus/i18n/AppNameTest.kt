@@ -36,7 +36,8 @@ class AppNameTest {
     @Test
     fun theReadmeSaysItIsAForkAndCreditsTheOriginal() {
         val readme = File(root, "README.md").readText()
-        assertTrue(readme.startsWith("<!--suppress CheckImageSize -->\n# M\u207B\n\n**SMS, MMS, and it cleans up after itself.**\n"))
+        assertTrue(readme.startsWith("<!--suppress CheckImageSize -->\n<p align=\"center\"><img src=\"docs/icon.png\" width=\"128\" alt=\"M\u207B app icon\" /></p>\n\n# M\u207B\n\n**SMS, MMS, and it cleans up after itself.**\n"))
+        assertTrue("the README icon exists", File(root, "docs/icon.png").isFile)
         assertTrue(readme.contains("It is a fork of [Messages](https://github.com/an1ndra/Messages)"))
         assertFalse(readme.contains("Messages Minus"))
         assertFalse("the old name Messages\u207B is gone", readme.contains("Messages\u207B"))

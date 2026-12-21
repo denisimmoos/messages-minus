@@ -1,4 +1,6 @@
 <!--suppress CheckImageSize -->
+<p align="center"><img src="docs/icon.png" width="128" alt="M⁻ app icon" /></p>
+
 # M⁻
 
 **SMS, MMS, and it cleans up after itself.**
