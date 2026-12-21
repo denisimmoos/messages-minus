@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">パターンを入力してください。</string>
     <string name="copy_own_help_title">パターンの書き方</string>
     <string name="copy_own_help">\\d{6} は6桁の数字に一致: \"123456\".\nその部分だけコピーするにはコードを括弧で囲みます: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) は大文字と小文字を区別しません。\n[A-Z0-9]{6} は英数字のコードに一致: \"A1B2C3\".\n保存する前にテスト欄で試してください。</string>
+    <string name="copy_own_link">リンクとして開く（任意）</string>
+    <string name="copy_own_link_hint">{match} は一致全体、{1}、{2}… はその括弧の部分です。空欄ならコピーします。</string>
+    <string name="copy_own_opens">開く: %1$s</string>
+    <string name="copy_own_link_help_title">リンクの書き方</string>
+    <string name="copy_own_link_help">ウェブアドレスを入力します。チャットで下線付きのテキストをタップすると、コピーではなくブラウザで開きます。\n{match} はパターンが見つけた全体に置き換わります: TICKET-\\d+ と https://tickets.example.com/{match} で …/TICKET-4821 が開きます。\n{1}、{2}… は 1 番目、2 番目… の括弧の部分に置き換わります: TICKET-(\\d+) と …/{1} で …/4821 が開きます。\nアドレスは https:// または http:// で始まり、サイト名をメッセージから取ることはできません。\n空欄のままなら、タップは今までどおりコピーします。</string>
+    <string name="copy_own_link_err_web">https:// または http:// で始まるウェブアドレスを、スペースなしで入力してください。</string>
+    <string name="copy_own_link_err_host">サイト名はメッセージから取れません。{match} や {1} は最初の / の後に置いてください。</string>
+    <string name="copy_own_link_err_group">{%1$d} はパターンにない括弧を指しています。</string>
     <string name="copy_save">保存</string>
     <string name="copy_sheet_builtin">組み込み、読み取り専用。</string>
     <string name="copy_sheet_builtin_note">組み込み、読み取り専用。%1$s</string>

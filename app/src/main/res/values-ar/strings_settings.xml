@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">معرفة متى يتم تسليم رسالة SMS</string>
     <string name="settings_theme_title">اختيار المظهر</string>
     <string name="settings_pinned_title">المحادثات المثبّتة</string>
-    <string name="settings_swipe_actions_title">إجراءات التمرير</string>
+    <string name="settings_swipe_actions_title">سحب محادثة</string>
     <string name="settings_unread_top_title">غير المقروء في الأعلى</string>
     <string name="settings_scheduled_title">الرسائل المجدولة</string>
     <string name="settings_delayed_title">الإرسال المتأخر</string>

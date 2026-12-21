@@ -11,11 +11,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.AlertDialog
@@ -53,6 +56,7 @@ import com.redpantyhose.messages_minus.data.CopyPatterns
 import com.redpantyhose.messages_minus.data.CopyType
 import com.redpantyhose.messages_minus.data.CopyableDetector
 import com.redpantyhose.messages_minus.data.OtpRule
+import com.redpantyhose.messages_minus.data.OwnLinks
 import com.redpantyhose.messages_minus.data.OwnPattern
 import com.redpantyhose.messages_minus.data.SensitiveClipboard
 
@@ -175,8 +179,8 @@ fun TapToCopyRoute(vm: AppViewModel, onBack: () -> Unit) {
     if (adding || editing != null) {
         OwnPatternDialog(
             initial = editing,
-            onSave = { name, regex ->
-                vm.saveCopyPattern(editing?.id, name, regex)
+            onSave = { name, regex, link ->
+                vm.saveCopyPattern(editing?.id, name, regex, link)
                 adding = false; editing = null
             },
             onDismiss = { adding = false; editing = null }
@@ -276,7 +280,12 @@ internal fun OwnPatternsSection(
             position = rowPosition(i, own.size),
             onClick = { onEdit(pattern) },
             onLongClick = onLongPress,
-            preview = { PatternText(pattern.regex) },
+            preview = {
+                Column {
+                    PatternText(pattern.regex)
+                    pattern.link?.let { PatternLink(it) }
+                }
+            },
             trailing = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Switch(checked = pattern.enabled, onCheckedChange = { onToggle(pattern.id, it) })
@@ -305,6 +314,35 @@ internal fun rowPosition(index: Int, size: Int): RowPosition = when {
     index == 0 -> RowPosition.FIRST
     index == size - 1 -> RowPosition.LAST
     else -> RowPosition.MIDDLE
+}
+
+@Composable
+private fun linkProblemText(link: String?, regex: String, problem: OwnLinks.Problem?): String? = when (problem) {
+    null -> null
+    OwnLinks.Problem.NOT_WEB -> stringResource(R.string.copy_own_link_err_web)
+    OwnLinks.Problem.HOST_FROM_TEXT -> stringResource(R.string.copy_own_link_err_host)
+    OwnLinks.Problem.MISSING_GROUP ->
+        stringResource(R.string.copy_own_link_err_group, OwnLinks.missingGroup(link.orEmpty(), regex) ?: 0)
+}
+
+/** The "Open as link" address under an own pattern (#32). */
+@Composable
+internal fun PatternLink(link: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+        Icon(
+            Icons.AutoMirrored.Rounded.OpenInNew,
+            contentDescription = stringResource(R.string.copy_own_link),
+            tint = MaterialTheme.colorScheme.error,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(Modifier.width(6.dp))
+        Text(
+            OwnLinks.shown(link),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+            maxLines = 2
+        )
+    }
 }
 
 @Composable
@@ -361,15 +399,24 @@ internal fun OtpPatternsScreen(
 @Composable
 internal fun OwnPatternDialog(
     initial: OwnPattern?,
-    onSave: (String, String) -> Unit,
+    onSave: (String, String, String?) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf(initial?.name ?: "") }
     var regex by rememberSaveable { mutableStateOf(initial?.regex ?: "") }
+    var link by rememberSaveable { mutableStateOf(initial?.link ?: "") }
     var sample by rememberSaveable { mutableStateOf("") }
     var showHelp by rememberSaveable { mutableStateOf(false) }
-    val problem = CopyPatterns.problemOf(regex)
-    val copied = if (problem == null && sample.isNotEmpty()) CopyPatterns.sample(sample, regex) else null
+    var showLinkHelp by rememberSaveable { mutableStateOf(false) }
+    val cleaned = CopyPatterns.clean(regex)
+    val problem = CopyPatterns.problemOf(cleaned)
+    val url = OwnLinks.normalize(link)
+    val linkProblem = url?.let { OwnLinks.problemOf(it, cleaned) }
+    val copied = when {
+        problem != null || sample.isEmpty() -> null
+        url != null -> if (linkProblem == null) OwnLinks.sample(sample, cleaned, url) else null
+        else -> CopyPatterns.sample(sample, cleaned)
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -395,14 +442,29 @@ internal fun OwnPatternDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
+                    value = link, onValueChange = { link = it.take(OwnLinks.MAX_LENGTH) },
+                    label = { Text(stringResource(R.string.copy_own_link)) },
+                    isError = linkProblem != null,
+                    supportingText = {
+                        Text(linkProblemText(url, cleaned, linkProblem) ?: stringResource(R.string.copy_own_link_hint))
+                    },
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedTextField(
                     value = sample, onValueChange = { sample = it.take(500) },
                     label = { Text(stringResource(R.string.copy_own_sample)) },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
                 )
-                if (problem == null && sample.isNotEmpty()) {
+                if (problem == null && linkProblem == null && sample.isNotEmpty()) {
                     Text(
-                        if (copied != null) stringResource(R.string.copy_own_result, copied)
-                        else stringResource(R.string.copy_own_no_match),
+                        when {
+                            copied == null -> stringResource(R.string.copy_own_no_match)
+                            url != null -> stringResource(R.string.copy_own_opens, copied)
+                            else -> stringResource(R.string.copy_own_result, copied)
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (copied != null) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.onSurfaceVariant
@@ -416,10 +478,20 @@ internal fun OwnPatternDialog(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                TextButton(onClick = { showLinkHelp = !showLinkHelp }) {
+                    Text(stringResource(R.string.copy_own_link_help_title))
+                }
+                if (showLinkHelp) {
+                    Text(
+                        stringResource(R.string.copy_own_link_help),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         },
         confirmButton = {
-            Button(onClick = { onSave(name.ifBlank { regex }, regex) }, enabled = problem == null) {
+            Button(onClick = { onSave(name.ifBlank { cleaned }, cleaned, url) }, enabled = problem == null && linkProblem == null) {
                 Text(stringResource(R.string.copy_save))
             }
         },

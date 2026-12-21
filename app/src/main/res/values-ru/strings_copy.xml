@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">Введите шаблон.</string>
     <string name="copy_own_help_title">Как написать шаблон</string>
     <string name="copy_own_help">\\d{6} находит шесть цифр: \"123456\".\nЗаключите код в скобки, чтобы копировать только эту часть: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) не различает регистр.\n[A-Z0-9]{6} находит коды из букв и цифр, например \"A1B2C3\".\nПроверьте его в проверочном поле перед сохранением.</string>
+    <string name="copy_own_link">Открывать как ссылку (необязательно)</string>
+    <string name="copy_own_link_hint">{match} — всё совпадение, {1}, {2}… — часть в этих скобках. Оставьте пустым, чтобы копировать.</string>
+    <string name="copy_own_opens">Откроется: %1$s</string>
+    <string name="copy_own_link_help_title">Как написать ссылку</string>
+    <string name="copy_own_link_help">Введите веб-адрес. Нажатие на подчёркнутый текст в чате откроет его в браузере вместо копирования.\n{match} заменяется всем, что нашёл шаблон: TICKET-\\d+ с https://tickets.example.com/{match} открывает …/TICKET-4821.\n{1}, {2}… заменяются частью в первых, вторых… скобках: TICKET-(\\d+) с …/{1} открывает …/4821.\nАдрес начинается с https:// или http://, а имя сайта не может браться из сообщения.\nЕсли оставить поле пустым, нажатие копирует, как раньше.</string>
+    <string name="copy_own_link_err_web">Введите веб-адрес, начинающийся с https:// или http://, без пробелов.</string>
+    <string name="copy_own_link_err_host">Имя сайта не может браться из сообщения: поставьте {match} или {1} после первой /.</string>
+    <string name="copy_own_link_err_group">{%1$d} указывает на скобки, которых нет в шаблоне.</string>
     <string name="copy_save">Сохранить</string>
     <string name="copy_sheet_builtin">Встроенный, только чтение.</string>
     <string name="copy_sheet_builtin_note">Встроенный, только чтение. %1$s</string>

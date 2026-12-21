@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">Gesty wiadomości</string>
+    <string name="message_gestures_summary">W lewo: %1$s · W prawo: %2$s · Dwukrotne dotknięcie: %3$s</string>
+    <string name="message_gesture_double_tap">Dwukrotne dotknięcie</string>
+    <string name="message_gestures_footer">Przesuń wiadomość w lewo lub w prawo albo dotknij jej dwukrotnie, aby wykonać wybraną tutaj akcję. Zablokowanych wiadomości nie można przenieść do kosza ani zarchiwizować.</string>
+    <string name="message_gesture_trash">Kosz</string>
+    <string name="message_gesture_lock_unlock">Zablokuj / odblokuj</string>
+    <string name="message_gesture_details">Szczegóły</string>
+    <string name="message_gesture_locked">Ta wiadomość jest zablokowana. Najpierw ją odblokuj.</string>
+    <string name="message_gesture_empty">Ta wiadomość nie ma tekstu do skopiowania ani udostępnienia.</string>
+    <string name="share_chat">Udostępnij czat</string>
+</resources>

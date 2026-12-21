@@ -30,7 +30,7 @@ Tap a feature to open it.
 | [Mark as spam](#mark-as-spam) | Stop a sender for good. |
 | [Archive and Trash](#archive-and-trash) | Where chats and cleaned-up messages go. |
 | [Chats](#chats) | Pin, swipe, select, mute, schedule. |
-| [Tap to copy](#tap-to-copy) | Copy codes, numbers and IBANs with one tap. |
+| [Tap to copy](#tap-to-copy) | Copy codes, numbers and IBANs with one tap, or open your own links. |
 | [Notifications](#notifications) | Copy a code, reply or mark read from the notification. |
 | [Privacy](#privacy) | App lock, locked messages, no screenshots. |
 | [Backup and import](#backup-and-import) | Keep your messages safe. Bring them from another app. |
@@ -122,7 +122,9 @@ In **Settings > Chats > Sending**. **Delayed sending** gives you a few seconds t
 </details>
 
 ### Tap to copy
-Codes, numbers and IBANs are underlined. One tap copies them.
+Codes, numbers and IBANs are underlined. One tap copies them. Your own patterns can open a link instead, like a ticket number in your ticket system.
+
+<img src="docs/screenshots/tap-to-copy.jpg" width="240" alt="A one-time code underlined in a text" />
 
 <img src="docs/screenshots/tap-to-copy.jpg" width="240" alt="A one-time code underlined in a text" />
 
@@ -134,6 +136,16 @@ One-time codes, phone numbers, IBANs and tracking numbers are on by default; fli
 
 **Your own patterns**\
 Add a regex to copy anything else. The part in brackets is what gets copied.
+
+**Open as link**\
+Give an own pattern a web address, and a tap opens the match in your browser instead of copying it. These matches are red, so you can tell they leave the app. `{match}` is the whole match, `{1}`, `{2}`… the part in that bracket:
+
+| Pattern | Link | "INC123456" opens |
+|---|---|---|
+| `INC\d+` | `https://itsm.example.com/{match}` | `https://itsm.example.com/INC123456` |
+| `INC(\d+)` | `https://itsm.example.com/ticket?id={1}` | `https://itsm.example.com/ticket?id=123456` |
+
+Only `https://` and `http://` addresses, and the website's name is always yours: `{…}` only works after the first `/`. The match is URL-encoded. Your own patterns win over the built-in ones, so "123456" inside "INC123456" is never taken for a code; when two of your patterns overlap, the longer match wins. Works in every chat, old messages included.
 
 **Copy automatically**\
 Off by default. When on, the code or number of a new text goes straight to the clipboard, marked sensitive.

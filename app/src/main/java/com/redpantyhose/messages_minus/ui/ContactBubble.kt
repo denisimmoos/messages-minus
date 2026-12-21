@@ -49,6 +49,7 @@ internal fun ContactBubble(
     isMe: Boolean,
     isSelected: Boolean = false,
     onLongPress: () -> Unit = {},
+    onDoubleTap: (() -> Unit)? = null,
     onClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -59,6 +60,7 @@ internal fun ContactBubble(
         isMe = isMe,
         isSelected = isSelected,
         onLongPress = onLongPress,
+        onDoubleTap = onDoubleTap,
         onClick = onClick
     )
 }
@@ -72,6 +74,7 @@ internal fun ContactCardBubble(
     isMe: Boolean,
     isSelected: Boolean = false,
     onLongPress: () -> Unit = {},
+    onDoubleTap: (() -> Unit)? = null,
     onClick: () -> Unit = {}
 ) {
     val cs = MaterialTheme.colorScheme
@@ -82,7 +85,7 @@ internal fun ContactCardBubble(
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .widthIn(max = 260.dp)
-            .combinedClickable(onClick = onClick, onLongClick = onLongPress)
+            .combinedClickable(onClick = onClick, onLongClick = onLongPress, onDoubleClick = onDoubleTap)
     ) {
         Row(
             Modifier.padding(horizontal = 12.dp, vertical = 10.dp),

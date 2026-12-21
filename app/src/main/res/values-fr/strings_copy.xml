@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">Saisissez un motif.</string>
     <string name="copy_own_help_title">Comment écrire un motif</string>
     <string name="copy_own_help">\\d{6} trouve six chiffres : \"123456\".\nMettez le code entre parenthèses pour ne copier que cette partie: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignore majuscules et minuscules.\n[A-Z0-9]{6} trouve les codes en lettres et chiffres comme \"A1B2C3\".\nEssayez-le dans le champ de test avant d\'enregistrer.</string>
+    <string name="copy_own_link">Ouvrir comme lien (facultatif)</string>
+    <string name="copy_own_link_hint">{match} est la correspondance entière ; {1}, {2}… la partie entre ces parenthèses. Laissez vide pour copier.</string>
+    <string name="copy_own_opens">Ouvre : %1$s</string>
+    <string name="copy_own_link_help_title">Comment écrire un lien</string>
+    <string name="copy_own_link_help">Saisissez une adresse web. Toucher le texte souligné dans une discussion l\'ouvre alors dans le navigateur au lieu de le copier.\n{match} est remplacé par tout ce que le motif a trouvé : TICKET-\\d+ avec https://tickets.example.com/{match} ouvre …/TICKET-4821.\n{1}, {2}… sont remplacés par la partie entre les premières, deuxièmes… parenthèses : TICKET-(\\d+) avec …/{1} ouvre …/4821.\nL\'adresse commence par https:// ou http://, et le nom du site ne peut pas venir du message.\nSi le champ reste vide, toucher copie comme avant.</string>
+    <string name="copy_own_link_err_web">Saisissez une adresse web commençant par https:// ou http://, sans espaces.</string>
+    <string name="copy_own_link_err_host">Le nom du site ne peut pas venir du message : placez {match} ou {1} après le premier /.</string>
+    <string name="copy_own_link_err_group">{%1$d} désigne des parenthèses que le motif n\'a pas.</string>
     <string name="copy_save">Enregistrer</string>
     <string name="copy_sheet_builtin">Intégré, lecture seule.</string>
     <string name="copy_sheet_builtin_note">Intégré, lecture seule. %1$s</string>

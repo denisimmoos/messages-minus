@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">एक पैटर्न लिखें।</string>
     <string name="copy_own_help_title">पैटर्न कैसे लिखें</string>
     <string name="copy_own_help">\\d{6} छह अंक ढूँढता है: \"123456\".\nकेवल वही हिस्सा कॉपी करने के लिए कोड को कोष्ठक में रखें: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) बड़े-छोटे अक्षरों को अनदेखा करता है।\n[A-Z0-9]{6} अक्षर-और-अंक वाले कोड ढूँढता है, जैसे \"A1B2C3\".\nसहेजने से पहले परीक्षण फ़ील्ड में आज़माएँ।</string>
+    <string name="copy_own_link">लिंक के रूप में खोलें (वैकल्पिक)</string>
+    <string name="copy_own_link_hint">{match} पूरा मिलान है, {1}, {2}… उस कोष्ठक वाला हिस्सा। कॉपी करने के लिए खाली छोड़ें।</string>
+    <string name="copy_own_opens">खोलेगा: %1$s</string>
+    <string name="copy_own_link_help_title">लिंक कैसे लिखें</string>
+    <string name="copy_own_link_help">एक वेब पता डालें। फिर चैट में रेखांकित टेक्स्ट पर टैप करने से वह कॉपी होने के बजाय ब्राउज़र में खुलेगा।\n{match} की जगह पैटर्न को मिला पूरा टेक्स्ट आता है: TICKET-\\d+ के साथ https://tickets.example.com/{match} …/TICKET-4821 खोलता है।\n{1}, {2}… की जगह पहले, दूसरे… कोष्ठक वाला हिस्सा आता है: TICKET-(\\d+) के साथ …/{1} …/4821 खोलता है।\nपता https:// या http:// से शुरू होता है, और वेबसाइट का नाम संदेश से नहीं आ सकता।\nफ़ील्ड खाली छोड़ें तो टैप पहले की तरह कॉपी करता है।</string>
+    <string name="copy_own_link_err_web">https:// या http:// से शुरू होने वाला वेब पता डालें, बिना स्पेस के।</string>
+    <string name="copy_own_link_err_host">वेबसाइट का नाम संदेश से नहीं आ सकता: {match} या {1} को पहले / के बाद रखें।</string>
+    <string name="copy_own_link_err_group">{%1$d} ऐसे कोष्ठक को दर्शाता है जो पैटर्न में नहीं है।</string>
     <string name="copy_save">सहेजें</string>
     <string name="copy_sheet_builtin">अंतर्निहित, केवल पढ़ने के लिए।</string>
     <string name="copy_sheet_builtin_note">अंतर्निहित, केवल पढ़ने के लिए। %1$s</string>

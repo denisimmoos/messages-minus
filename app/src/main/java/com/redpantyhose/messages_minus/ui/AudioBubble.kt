@@ -34,13 +34,14 @@ internal fun AudioBubble(
     isMe: Boolean,
     isSelected: Boolean,
     onClick: () -> Unit,
-    onLongPress: () -> Unit = {}
+    onLongPress: () -> Unit = {},
+    onDoubleTap: (() -> Unit)? = null
 ) {
     val cs = MaterialTheme.colorScheme
     Surface(
         color = if (isSelected) cs.selectedBubble else if (isMe) cs.outgoingBubble else cs.incomingBubble,
         shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.combinedClickable(onClick = onClick, onLongClick = onLongPress)
+        modifier = Modifier.combinedClickable(onClick = onClick, onLongClick = onLongPress, onDoubleClick = onDoubleTap)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

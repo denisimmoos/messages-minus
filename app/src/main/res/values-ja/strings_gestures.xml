@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">メッセージのジェスチャー</string>
+    <string name="message_gestures_summary">左: %1$s · 右: %2$s · ダブルタップ: %3$s</string>
+    <string name="message_gesture_double_tap">ダブルタップ</string>
+    <string name="message_gestures_footer">メッセージを左右にスワイプするかダブルタップすると、ここで選んだ操作を実行します。ロックされたメッセージはゴミ箱に移動したりアーカイブしたりできません。</string>
+    <string name="message_gesture_trash">ゴミ箱</string>
+    <string name="message_gesture_lock_unlock">ロック / ロック解除</string>
+    <string name="message_gesture_details">詳細</string>
+    <string name="message_gesture_locked">このメッセージはロックされています。先にロックを解除してください。</string>
+    <string name="message_gesture_empty">このメッセージにはコピーまたは共有できるテキストがありません。</string>
+    <string name="share_chat">チャットを共有</string>
+</resources>

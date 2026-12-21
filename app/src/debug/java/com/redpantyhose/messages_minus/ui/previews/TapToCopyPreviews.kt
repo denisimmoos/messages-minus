@@ -11,6 +11,7 @@ import com.redpantyhose.messages_minus.ui.OwnPatternsSection
 import com.redpantyhose.messages_minus.ui.PatternSheet
 import com.redpantyhose.messages_minus.ui.PatternSheetBody
 import com.redpantyhose.messages_minus.ui.PatternSheetContent
+import com.redpantyhose.messages_minus.ui.PatternLink
 import com.redpantyhose.messages_minus.ui.PatternText
 import com.redpantyhose.messages_minus.ui.TapToCopyScreen
 import com.redpantyhose.messages_minus.ui.theme.MessagesTheme
@@ -18,6 +19,7 @@ import com.redpantyhose.messages_minus.ui.theme.MessagesTheme
 private val sampleOwn = listOf(
     OwnPattern(1, "Bank TAN", """(?i)TAN:\s*(\d{6})"""),
     OwnPattern(2, "Parking code", """(?i)parkcode\s+([A-Z0-9]{5})""", enabled = false),
+    OwnPattern(3, "Ticket", """TICKET-\d+""", link = "https://tickets.example.com/{match}"),
 )
 
 @PreviewLightDark
@@ -50,7 +52,13 @@ private fun OtpPatternsScreenPreview() {
 @PreviewLightDark
 @Composable
 private fun OwnPatternDialogPreview() {
-    MessagesTheme(mode = "system") { OwnPatternDialog(initial = sampleOwn[0], onSave = { _, _ -> }, onDismiss = {}) }
+    MessagesTheme(mode = "system") { OwnPatternDialog(initial = sampleOwn[0], onSave = { _, _, _ -> }, onDismiss = {}) }
+}
+
+@PreviewLightDark
+@Composable
+private fun OwnPatternLinkDialogPreview() {
+    MessagesTheme(mode = "system") { OwnPatternDialog(initial = sampleOwn[2], onSave = { _, _, _ -> }, onDismiss = {}) }
 }
 
 @PreviewLightDark
@@ -82,4 +90,10 @@ private fun PatternSheetPreview() {
 @Composable
 private fun PhoneNumberActionsDialogPreview() {
     MessagesTheme(mode = "system") { com.redpantyhose.messages_minus.ui.PhoneNumberActionsDialog("0791234567", onDismiss = {}) }
+}
+
+@PreviewLightDark
+@Composable
+private fun PatternLinkPreview() {
+    MessagesTheme(mode = "system") { PatternLink("https://tickets.example.com/{match}") }
 }

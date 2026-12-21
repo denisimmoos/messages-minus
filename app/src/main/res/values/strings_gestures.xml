@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">Message gestures</string>
+    <string name="message_gestures_summary">Swipe left: %1$s · Swipe right: %2$s · Double-tap: %3$s</string>
+    <string name="message_gesture_double_tap">Double-tap</string>
+    <string name="message_gestures_footer">Swipe a message left or right, or double-tap it, to run the action you pick here. Locked messages can\'t be trashed or archived.</string>
+    <string name="message_gesture_trash">Trash</string>
+    <string name="message_gesture_lock_unlock">Lock / unlock</string>
+    <string name="message_gesture_details">Details</string>
+    <string name="message_gesture_locked">This message is locked. Unlock it first.</string>
+    <string name="message_gesture_empty">This message has no text to copy or share.</string>
+    <string name="share_chat">Share chat</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">Gestes sur les messages</string>
+    <string name="message_gestures_summary">Vers la gauche : %1$s · Vers la droite : %2$s · Double appui : %3$s</string>
+    <string name="message_gesture_double_tap">Double appui</string>
+    <string name="message_gestures_footer">Balayez un message vers la gauche ou la droite, ou appuyez deux fois dessus, pour lancer l\'action choisie ici. Les messages verrouillés ne peuvent pas être mis à la corbeille ni archivés.</string>
+    <string name="message_gesture_trash">Corbeille</string>
+    <string name="message_gesture_lock_unlock">Verrouiller / déverrouiller</string>
+    <string name="message_gesture_details">Détails</string>
+    <string name="message_gesture_locked">Ce message est verrouillé. Déverrouillez-le d\'abord.</string>
+    <string name="message_gesture_empty">Ce message n\'a pas de texte à copier ou à partager.</string>
+    <string name="share_chat">Partager la conversation</string>
+</resources>

@@ -175,6 +175,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
@@ -196,6 +197,8 @@ import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.hideUrls
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.Message
+import com.redpantyhose.messages_minus.data.MessageGestureAction
+import com.redpantyhose.messages_minus.data.MessageGestures
 import com.redpantyhose.messages_minus.data.MessageSearch
 import com.redpantyhose.messages_minus.data.ReplySuggestion
 import com.redpantyhose.messages_minus.data.MmsSupport
@@ -341,6 +344,8 @@ internal fun ChatBubble(
     position: BubblePosition = BubblePosition.SINGLE,
     onEntranceStart: () -> Unit = {},
     onLongPress: () -> Unit = {},
+    /** Null when double-tap is set to None, so a single tap isn't held back. */
+    onDoubleTap: (() -> Unit)? = null,
     onRetry: () -> Unit = {},
     onReact: (String) -> Unit = {},
     showReactionBar: Boolean = false,
@@ -466,7 +471,8 @@ internal fun ChatBubble(
                         uri = msg.mediaUri,
                         isMe = msg.isMe,
                         onClick = { onVideoTap(msg) },
-                        onLongPress = onLongPress
+                        onLongPress = onLongPress,
+                        onDoubleTap = onDoubleTap
                     )
                 } else if (msg.mediaType == "image" && msg.mediaUri.isNotBlank()) {
                     Column(
@@ -476,7 +482,8 @@ internal fun ChatBubble(
                             // `onTap` alone only toggled link reveal, which an
                             // image has none of, so the tap did nothing visible.
                             onClick = { onImageTap(msg) },
-                            onLongClick = { onLongPress() }
+                            onLongClick = { onLongPress() },
+                            onDoubleClick = onDoubleTap
                         )
                     ) {
                         if (albumMessages.size > 1) {
@@ -484,7 +491,8 @@ internal fun ChatBubble(
                                 messages = albumMessages,
                                 isMe = msg.isMe,
                                 onImageTap = onImageTap,
-                                onLongPress = onLongPress
+                                onLongPress = onLongPress,
+                                onDoubleTap = onDoubleTap
                             )
                         } else {
                             ImageBubble(uri = msg.mediaUri, isMe = msg.isMe)
@@ -497,7 +505,8 @@ internal fun ChatBubble(
                                 modifier = Modifier.widthIn(max = 260.dp).padding(top = 2.dp)
                                     .combinedClickable(
                                         onClick = { onTap() },
-                                        onLongClick = { onLongPress() }
+                                        onLongClick = { onLongPress() },
+                                        onDoubleClick = onDoubleTap
                                     )
                             ) {
                                 Text(
@@ -519,6 +528,7 @@ internal fun ChatBubble(
                         isMe = msg.isMe,
                         isSelected = isSelected,
                         onLongPress = onLongPress,
+                        onDoubleTap = onDoubleTap,
                         onClick = { onContactTap(msg) }
                     )
                 } else if (msg.mediaType == "audio" && msg.mediaUri.isNotBlank()) {
@@ -528,7 +538,8 @@ internal fun ChatBubble(
                         isMe = msg.isMe,
                         isSelected = isSelected,
                         onClick = { onVideoTap(msg) },
-                        onLongPress = onLongPress
+                        onLongPress = onLongPress,
+                        onDoubleTap = onDoubleTap
                     )
                 } else {
                     Surface(
@@ -537,7 +548,8 @@ internal fun ChatBubble(
                         border = if (isSearchFocus) BorderStroke(2.dp, cs.primary.copy(alpha = searchHighlightAlpha)) else null,
                         modifier = Modifier.widthIn(max = 300.dp).combinedClickable(
                             onClick = { onTap() },
-                            onLongClick = { onLongPress() }
+                            onLongClick = { onLongPress() },
+                            onDoubleClick = onDoubleTap
                         )
                     ) {
                         Text(
@@ -990,6 +1002,9 @@ fun ChatScreen(
     val selectedMessageIds = remember { mutableStateListOf<Long>() }
     var textCopyMessage by remember { mutableStateOf<Message?>(null) }
     val selectionActive = selectedMessageIds.isNotEmpty()
+    val messageSwipeLeft = vm.settings.messageSwipeLeft
+    val messageSwipeRight = vm.settings.messageSwipeRight
+    val messageDoubleTap = vm.settings.messageDoubleTap
 
     var cameraFileUri by remember { mutableStateOf<Uri?>(null) }
 
@@ -1328,7 +1343,26 @@ fun ChatScreen(
         showForwardPicker = true
     }
 
+    fun senderAddress(m: Message): String = m.address.ifBlank { convo?.address ?: "" }
+
+    fun senderName(m: Message): String {
+        val address = senderAddress(m)
+        return vm.contactNameFor(address)
+            ?: convo?.name?.takeIf { address == convo?.address && it.isNotBlank() }
+            ?: formatPhoneNumber(address)
+    }
+
     fun shareSelection() {
+        val picked = messages.filter { it.id in selectedMessageIds }
+        // Shared messages carry sender, number and time (#33). A hidden locked
+        // message has no transcript and falls back to the "@Lock" placeholder.
+        val transcript = TranscriptShare.text(
+            context, picked, unlockedIds, vm.settings.hideLinks, ::senderAddress, ::senderName
+        )
+        if (transcript.isNotBlank()) {
+            TranscriptShare.share(context, convo?.name ?: "", transcript)
+            return
+        }
         val text = selectedText()
         if (text.isNotBlank()) {
             val send = Intent(Intent.ACTION_SEND).apply {
@@ -1429,6 +1463,59 @@ fun ChatScreen(
                 Toast.makeText(context, context.getString(R.string.lock_setup_needed), Toast.LENGTH_SHORT).show()
             }
             clearSelection()
+        }
+    }
+
+    /** The whole chat as text with sender and time, from the chat's ⋮ menu (#33). */
+    fun shareWholeChat() {
+        val text = TranscriptShare.text(
+            context, messages, unlockedIds, vm.settings.hideLinks, ::senderAddress, ::senderName
+        )
+        TranscriptShare.share(context, convo?.name ?: "", text)
+    }
+
+    /** Runs a swipe's or double-tap's action on one bubble's message(s) (#33). */
+    fun runMessageGesture(action: MessageGestureAction, rowIds: List<Long>) {
+        val rows = messages.filter { it.id in rowIds }
+        val first = rows.firstOrNull() ?: return
+        val outcome = MessageGestures.outcome(
+            action = action,
+            selecting = selectionActive,
+            locked = rows.any { it.locked },
+            hidden = rows.any { MessageLockState.isHidden(it.locked, it.id, unlockedIds) },
+            hasText = rows.any { it.body.isNotBlank() },
+            hasMedia = rows.any { it.mediaUri.isNotBlank() }
+        )
+        when (outcome) {
+            MessageGestures.Outcome.IGNORE -> return
+            MessageGestures.Outcome.LOCKED -> {
+                Toast.makeText(context, context.getString(R.string.message_gesture_locked), Toast.LENGTH_SHORT).show()
+                return
+            }
+            MessageGestures.Outcome.EMPTY -> {
+                Toast.makeText(context, context.getString(R.string.message_gesture_empty), Toast.LENGTH_SHORT).show()
+                return
+            }
+            MessageGestures.Outcome.RUN -> Unit
+        }
+        when (action) {
+            MessageGestureAction.DETAILS -> detailsMessage = first
+            MessageGestureAction.FORWARD -> {
+                forwardingMessageIds = rows.map { it.id }
+                showForwardPicker = true
+            }
+            else -> {
+                selectedMessageIds.clear()
+                selectedMessageIds.addAll(rowIds)
+                when (action) {
+                    MessageGestureAction.COPY -> { copySelection(); clearSelection() }
+                    MessageGestureAction.SHARE -> { shareSelection(); clearSelection() }
+                    MessageGestureAction.ARCHIVE -> archiveSelection()
+                    MessageGestureAction.TRASH -> deleteSelection()
+                    MessageGestureAction.LOCK_UNLOCK -> lockUnlockSelection()
+                    else -> clearSelection()
+                }
+            }
         }
     }
 
@@ -1785,7 +1872,8 @@ fun ChatScreen(
                     }
                 },
                 onAddPeople = onAddPeople,
-                onSearch = { searchOpen = true; chatQuery = "" }
+                onSearch = { searchOpen = true; chatQuery = "" },
+                onShareChat = { shareWholeChat() }
             )
             }
             }
@@ -2152,68 +2240,77 @@ fun ChatScreen(
                                 )
                             }
                         }
-                        ChatBubble(
-                            msg = msg,
-                            albumMessages = albumMessages,
-                            showTime = isLastMessage || isRevealed,
-                            // Only a group needs a sender: in a 1:1 chat there is
-                            // only one other person and the header names them.
-                            senderName = if (isGroupConversation && !msg.isMe) {
-                                val sender = msg.address.ifBlank { convo?.address ?: "" }
-                                vm.contactNameFor(sender) ?: formatPhoneNumber(sender)
-                            } else {
-                                null
-                            },
-                            onTap = {
-                                if (selectionActive) toggleRowSelection(rowIds)
-                                else {
-                                    lastRevealAt = android.os.SystemClock.uptimeMillis()
-                                    android.util.Log.d(
-                                        "ChatScroll",
-                                        "reveal toggled; bottom follow held back"
-                                    )
-                                    if (isRevealed) revealed.removeAll(rowIds.toSet())
-                                    else revealed.addAll(rowIds)
-                                }
-                            },
-                            // Selection still wins over the preview, otherwise a
-                            // tap while selecting would open a full-screen view
-                            // instead of marking the message.
-                            onImageTap = { picture ->
-                                if (selectionActive) toggleRowSelection(rowIds)
-                                else previewImage = picture
-                            },
-                            onVideoTap = { clip ->
-                                if (selectionActive) toggleRowSelection(rowIds)
-                                else playingVideo = clip
-                            },
-                            onContactTap = { card ->
-                                if (selectionActive) toggleRowSelection(rowIds)
-                                else contactCard = card
-                            },
-                            deliveryReports = deliveryReports,
-                            highlightLinks = vm.settings.highlightLinks,
-                            linkWarningEnabled = vm.settings.linkOpenWarningEnabled,
-                            hideLinks = vm.settings.hideLinks,
-                            isUnlocked = rowIds.any { it in unlockedIds },
-                            showSimIndicator = vm.settings.showSimIndicator,
-                            simCard = sims.firstOrNull { it.subscriptionId == msg.subId },
-                            isSelected = rowIds.all { it in selectedMessageIds },
-                            searchQuery = if (msg.id == focusedSearchId) activeSearch else null,
-                            isSearchFocus = msg.id == focusedSearchId,
-                            searchHighlightAlpha = if (msg.id == focusedSearchId) searchFlashAlpha else 0f,
-                            position = bubblePosition(messages, sentIndexAt[idx]),
-                            animateIn = BubbleEntrance.shouldAnimate(
-                                msg.id, entranceBaseline, msg.id in animatedIds,
-                                reduceMotion = LocalReduceMotion.current
-                            ),
-                            onEntranceStart = { if (msg.id !in animatedIds) animatedIds.add(msg.id) },
-                            onLongPress = { toggleRowSelection(rowIds) },
-                            onReact = { emoji -> applyReaction(msg, emoji) },
-                            showReactionBar = canReact &&
-                                bubbleIsTheWholeSelection(rowIds, selectedMessageIds),
-                            onRetry = { vm.retryMessage(msg.id) }
-                        )
+                        MessageSwipeBox(
+                            swipeLeft = messageSwipeLeft,
+                            swipeRight = messageSwipeRight,
+                            enabled = !selectionActive,
+                            onSwipe = { action -> runMessageGesture(action, rowIds) }
+                        ) {
+                            ChatBubble(
+                                msg = msg,
+                                albumMessages = albumMessages,
+                                showTime = isLastMessage || isRevealed,
+                                // Only a group needs a sender: in a 1:1 chat there is
+                                // only one other person and the header names them.
+                                senderName = if (isGroupConversation && !msg.isMe) {
+                                    val sender = msg.address.ifBlank { convo?.address ?: "" }
+                                    vm.contactNameFor(sender) ?: formatPhoneNumber(sender)
+                                } else {
+                                    null
+                                },
+                                onTap = {
+                                    if (selectionActive) toggleRowSelection(rowIds)
+                                    else {
+                                        lastRevealAt = android.os.SystemClock.uptimeMillis()
+                                        android.util.Log.d(
+                                            "ChatScroll",
+                                            "reveal toggled; bottom follow held back"
+                                        )
+                                        if (isRevealed) revealed.removeAll(rowIds.toSet())
+                                        else revealed.addAll(rowIds)
+                                    }
+                                },
+                                // Selection still wins over the preview, otherwise a
+                                // tap while selecting would open a full-screen view
+                                // instead of marking the message.
+                                onImageTap = { picture ->
+                                    if (selectionActive) toggleRowSelection(rowIds)
+                                    else previewImage = picture
+                                },
+                                onVideoTap = { clip ->
+                                    if (selectionActive) toggleRowSelection(rowIds)
+                                    else playingVideo = clip
+                                },
+                                onContactTap = { card ->
+                                    if (selectionActive) toggleRowSelection(rowIds)
+                                    else contactCard = card
+                                },
+                                deliveryReports = deliveryReports,
+                                highlightLinks = vm.settings.highlightLinks,
+                                linkWarningEnabled = vm.settings.linkOpenWarningEnabled,
+                                hideLinks = vm.settings.hideLinks,
+                                isUnlocked = rowIds.any { it in unlockedIds },
+                                showSimIndicator = vm.settings.showSimIndicator,
+                                simCard = sims.firstOrNull { it.subscriptionId == msg.subId },
+                                isSelected = rowIds.all { it in selectedMessageIds },
+                                searchQuery = if (msg.id == focusedSearchId) activeSearch else null,
+                                isSearchFocus = msg.id == focusedSearchId,
+                                searchHighlightAlpha = if (msg.id == focusedSearchId) searchFlashAlpha else 0f,
+                                position = bubblePosition(messages, sentIndexAt[idx]),
+                                animateIn = BubbleEntrance.shouldAnimate(
+                                    msg.id, entranceBaseline, msg.id in animatedIds,
+                                    reduceMotion = LocalReduceMotion.current
+                                ),
+                                onEntranceStart = { if (msg.id !in animatedIds) animatedIds.add(msg.id) },
+                                onLongPress = { toggleRowSelection(rowIds) },
+                                onReact = { emoji -> applyReaction(msg, emoji) },
+                                showReactionBar = canReact &&
+                                    bubbleIsTheWholeSelection(rowIds, selectedMessageIds),
+                                onDoubleTap = if (messageDoubleTap == MessageGestureAction.OFF || selectionActive) null
+                                    else ({ runMessageGesture(messageDoubleTap, rowIds) }),
+                                onRetry = { vm.retryMessage(msg.id) }
+                            )
+                        }
                     }
                 }
             }
@@ -2626,12 +2723,14 @@ internal fun MessageSelectionToolbar(
                                 onClick = { overflow = false; onSaveMedia() }
                             )
                         }
-                        if (SelectionToolbar.showSingleMessageActions(count)) {
-                            HorizontalDivider()
+                        if (SelectionToolbar.showShare(count)) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.chat_share)) },
                                 onClick = { overflow = false; onShare() }
                             )
+                        }
+                        if (SelectionToolbar.showSingleMessageActions(count)) {
+                            HorizontalDivider()
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.chat_view_details)) },
                                 onClick = { overflow = false; onViewDetails() }
@@ -2748,7 +2847,8 @@ internal fun ChatTopBar(
     onBlock: () -> Unit,
     onUnblock: () -> Unit,
     onAddPeople: () -> Unit,
-    onSearch: () -> Unit
+    onSearch: () -> Unit,
+    onShareChat: () -> Unit = {}
 ) {
     val context = LocalContext.current
     TopAppBar(
@@ -2832,6 +2932,10 @@ internal fun ChatTopBar(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.chat_details)) },
                         onClick = { onMenuDismiss(); onOpenDetails() }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.share_chat)) },
+                        onClick = { onMenuDismiss(); onShareChat() }
                     )
                     if (SimSwitcher.shouldShowSwitch(sims.size)) {
                         sims.sortedBy { it.slotIndex }.forEach { sub ->
@@ -3092,6 +3196,11 @@ private fun rememberLinkedText(
         Toast.makeText(otpContext, otpContext.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
     }
     var phoneActions by remember { mutableStateOf<com.redpantyhose.messages_minus.data.Copyable?>(null) }
+    val ownLinkClick: (String) -> Unit = { url ->
+        if (!openUrl(otpContext, url)) {
+            Toast.makeText(otpContext, otpContext.getString(R.string.about_open_failed), Toast.LENGTH_SHORT).show()
+        }
+    }
     val copyableClick: (com.redpantyhose.messages_minus.data.Copyable) -> Unit = { found ->
         if (found.type == com.redpantyhose.messages_minus.data.CopyType.PHONE) phoneActions = found
         else {
@@ -3104,6 +3213,8 @@ private fun rememberLinkedText(
     phoneActions?.let { found -> PhoneNumberActionsDialog(found.value, onDismiss = { phoneActions = null }) }
     val linkColor = if (highlight) textColor.copy(alpha = 0.8f) else MaterialTheme.colorScheme.primary
     val copyConfig by com.redpantyhose.messages_minus.data.CopySettings.state.collectAsState()
+    // Own patterns that open a link (#32) look different from the ones that copy.
+    val ownLinkColor = MaterialTheme.colorScheme.error
     val searchBackground = MaterialTheme.colorScheme.tertiaryContainer.copy(
         alpha = 0.6f * searchHighlightAlpha.coerceIn(0f, 1f)
     )
@@ -3115,13 +3226,13 @@ private fun rememberLinkedText(
     // styling, with tappable codes and numbers, follows off the main thread.
     val base = if (hide) {
         val hidden = remember(body) { hideUrls(body) }
-        produceState(AnnotatedString(hidden), hidden, textColor, linkColor, copyConfig) {
+        produceState(AnnotatedString(hidden), hidden, textColor, linkColor, ownLinkColor, copyConfig) {
             value = withContext(Dispatchers.Default) {
-                styledBody(hidden, linkColor, emptyMap(), null, effectiveOtpClick, copyConfig, copyableClick)
+                styledBody(hidden, linkColor, emptyMap(), null, effectiveOtpClick, copyConfig, copyableClick, ownLinkClick, ownLinkColor)
             }
         }.value
     } else {
-        produceState(AnnotatedString(body), body, highlight, textColor, linkColor, copyConfig) {
+        produceState(AnnotatedString(body), body, highlight, textColor, linkColor, ownLinkColor, copyConfig) {
             value = withContext(Dispatchers.Default) {
                 val urls = if (highlight) {
                     val spanned = SpannableStringBuilder(body)
@@ -3131,7 +3242,7 @@ private fun rememberLinkedText(
                             (spanned.getSpanStart(it)..spanned.getSpanEnd(it) - 1) to it.url
                         }
                 } else emptyMap()
-                styledBody(body, linkColor, urls, onLinkClick, effectiveOtpClick, copyConfig, copyableClick)
+                styledBody(body, linkColor, urls, onLinkClick, effectiveOtpClick, copyConfig, copyableClick, ownLinkClick, ownLinkColor)
             }
         }.value
     }
@@ -3156,7 +3267,9 @@ private fun styledBody(
     onLinkClick: ((String) -> Unit)?,
     onOtpClick: ((String) -> Unit)? = null,
     copyConfig: com.redpantyhose.messages_minus.data.CopyConfig = com.redpantyhose.messages_minus.data.CopyConfig(),
-    onCopyableClick: ((com.redpantyhose.messages_minus.data.Copyable) -> Unit)? = null
+    onCopyableClick: ((com.redpantyhose.messages_minus.data.Copyable) -> Unit)? = null,
+    onOwnLinkClick: ((String) -> Unit)? = null,
+    ownLinkColor: Color = linkColor
 ): AnnotatedString {
     val iso = BidiText.isolateNumberRuns(body, urls.keys.toList())
     android.util.Log.d(
@@ -3181,11 +3294,31 @@ private fun styledBody(
     val region = com.redpantyhose.messages_minus.data.PhoneNumberUtils.region()
     val codeRanges = OtpDetector.findRanges(body, region, copyConfig)
         .filter { r -> urls.keys.none { s -> r.first >= s.first && r.last <= s.last } }
+    // Own patterns with "Open as link" (#32): a tap opens the filled-in address.
+    val ownLinks = com.redpantyhose.messages_minus.data.CopyPatterns.ownMatches(body, copyConfig.ownCompiled)
+        .filter { m -> m.url != null && urls.keys.none { s -> m.range.first <= s.last && s.first <= m.range.last } }
+    ownLinks.forEach { m ->
+        val range = iso.remap(m.range)
+        out.addStyle(SpanStyle(color = ownLinkColor), range.first, range.last + 1)
+        out.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), range.first, range.last + 1)
+        onOwnLinkClick?.let { onClick ->
+            out.addLink(
+                LinkAnnotation.Clickable(
+                    tag = "own-link",
+                    // Without its own style a link is painted in the theme's link colour, over the span style.
+                    styles = TextLinkStyles(SpanStyle(color = ownLinkColor, textDecoration = TextDecoration.Underline)),
+                    linkInteractionListener = { onClick(m.url!!) }
+                ),
+                range.first, range.last + 1
+            )
+        }
+    }
     // Phone numbers, IBANs, tracking and flight numbers (#29): tap to copy.
     com.redpantyhose.messages_minus.data.CopyableDetector.find(body, region, copyConfig.types)
         .filter { c ->
             urls.keys.none { s -> c.range.first <= s.last && s.first <= c.range.last } &&
-                codeRanges.none { r -> c.range.first <= r.last && r.first <= c.range.last }
+                codeRanges.none { r -> c.range.first <= r.last && r.first <= c.range.last } &&
+                ownLinks.none { m -> c.range.first <= m.range.last && m.range.first <= c.range.last }
         }
         .forEach { c ->
             val range = iso.remap(c.range)
@@ -3488,7 +3621,8 @@ internal fun VideoBubble(
     uri: String,
     isMe: Boolean,
     onClick: () -> Unit,
-    onLongPress: () -> Unit = {}
+    onLongPress: () -> Unit = {},
+    onDoubleTap: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val cs = MaterialTheme.colorScheme
@@ -3501,7 +3635,7 @@ internal fun VideoBubble(
             .heightIn(max = 300.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(cs.surfaceVariant)
-            .combinedClickable(onClick = onClick, onLongClick = onLongPress),
+            .combinedClickable(onClick = onClick, onLongClick = onLongPress, onDoubleClick = onDoubleTap),
         contentAlignment = Alignment.Center
     ) {
         still?.let {

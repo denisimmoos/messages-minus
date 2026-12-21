@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">Dowiedz się, kiedy wiadomość SMS została dostarczona</string>
     <string name="settings_theme_title">Wybierz motyw</string>
     <string name="settings_pinned_title">Przypięte rozmowy</string>
-    <string name="settings_swipe_actions_title">Akcje przesunięcia</string>
+    <string name="settings_swipe_actions_title">Przesuń czat</string>
     <string name="settings_unread_top_title">Nieprzeczytane na górze</string>
     <string name="settings_scheduled_title">Wiadomości zaplanowane</string>
     <string name="settings_delayed_title">Opóźnione wysyłanie</string>

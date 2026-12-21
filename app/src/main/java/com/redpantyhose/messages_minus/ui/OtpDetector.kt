@@ -100,10 +100,11 @@ object OtpDetector {
      */
     fun findRanges(body: String, region: String? = null, config: CopyConfig = CopyConfig()): List<IntRange> {
         if (body.isBlank()) return emptyList()
-        val own = config.ownRegexes.flatMap { CopyPatterns.ranges(body, it) }.distinct()
+        val own = CopyPatterns.ownMatches(body, config.ownCompiled)
+        val ownRanges = own.map { it.range }
         val structured = com.redpantyhose.messages_minus.data.CopyableDetector.structuredRanges(body)
-        val builtIn = builtInRanges(body, region, config.otpOff).filter { !overlaps(it, own) && !overlaps(it, structured) }
-        return own + builtIn
+        val builtIn = builtInRanges(body, region, config.otpOff).filter { !overlaps(it, ownRanges) && !overlaps(it, structured) }
+        return own.filter { it.url == null }.map { it.range } + builtIn
     }
 
     private fun builtInRanges(body: String, region: String?, off: Set<OtpRule>): List<IntRange> {

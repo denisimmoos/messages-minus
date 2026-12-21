@@ -1081,9 +1081,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         scope.launch(Dispatchers.IO) { repo.setOtpRuleEnabled(rule, enabled) }
     }
 
-    fun saveCopyPattern(id: Long?, name: String, regex: String) {
+    fun saveCopyPattern(id: Long?, name: String, regex: String, link: String?) {
         scope.launch(Dispatchers.IO) {
-            if (id == null) repo.addCopyPattern(name, regex) else repo.updateCopyPattern(id, name, regex)
+            if (id == null) repo.addCopyPattern(name, regex, link) else repo.updateCopyPattern(id, name, regex, link)
         }
     }
 

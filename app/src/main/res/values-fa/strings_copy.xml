@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">یک الگو وارد کنید.</string>
     <string name="copy_own_help_title">نوشتن الگو</string>
     <string name="copy_own_help">الگوی ‏\\d{6}‏ شش رقم پیدا می‌کند: ۱۲۳۴۵۶.\nکد را در پرانتز بگذارید تا فقط همان بخش کپی شود.\nعلامت ‏(?i)‏ بزرگی و کوچکی حروف را نادیده می‌گیرد.\nالگوی ‏[A-Z0-9]{6}‏ کدهای حرف و رقم را پیدا می‌کند.\nپیش از ذخیره در فیلد آزمایشی امتحانش کنید.</string>
+    <string name="copy_own_link">باز کردن به‌صورت پیوند (اختیاری)</string>
+    <string name="copy_own_link_hint">‏{match}‏ کل تطابق است و ‏{1}‏، ‏{2}‏… بخشِ داخل همان پرانتز. برای کپی خالی بگذارید.</string>
+    <string name="copy_own_opens">باز می‌کند: %1$s</string>
+    <string name="copy_own_link_help_title">چطور پیوند بنویسیم</string>
+    <string name="copy_own_link_help">یک نشانی وب وارد کنید. با زدن روی متن زیرخط‌دار در گفتگو، به جای کپی، در مرورگر باز می‌شود.\n‏{match}‏ با هر چه الگو پیدا کرده جایگزین می‌شود: ‏TICKET-\\d+‏ با ‏https://tickets.example.com/{match}‏ نشانی ‏…/TICKET-4821‏ را باز می‌کند.\n‏{1}‏، ‏{2}‏… با بخشِ داخل پرانتز اول، دوم… جایگزین می‌شوند: ‏TICKET-(\\d+)‏ با ‏…/{1}‏ نشانی ‏…/4821‏ را باز می‌کند.\nنشانی با ‏https://‏ یا ‏http://‏ شروع می‌شود و نام وب‌سایت نمی‌تواند از پیام بیاید.\nاگر فیلد را خالی بگذارید، زدن مثل قبل کپی می‌کند.</string>
+    <string name="copy_own_link_err_web">نشانی وبی وارد کنید که با ‏https://‏ یا ‏http://‏ شروع شود، بدون فاصله.</string>
+    <string name="copy_own_link_err_host">نام وب‌سایت نمی‌تواند از پیام بیاید: ‏{match}‏ یا ‏{1}‏ را بعد از اولین ‏/‏ بگذارید.</string>
+    <string name="copy_own_link_err_group">‏{%1$d}‏ به پرانتزی اشاره دارد که الگو ندارد.</string>
     <string name="copy_save">ذخیره</string>
     <string name="copy_sheet_builtin">داخلی، فقط خواندنی.</string>
     <string name="copy_sheet_builtin_note">داخلی، فقط خواندنی. %1$s</string>

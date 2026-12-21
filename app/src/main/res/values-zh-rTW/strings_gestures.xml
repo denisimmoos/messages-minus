@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">訊息手勢</string>
+    <string name="message_gestures_summary">左滑：%1$s · 右滑：%2$s · 輕觸兩下：%3$s</string>
+    <string name="message_gesture_double_tap">輕觸兩下</string>
+    <string name="message_gestures_footer">向左或向右滑動訊息，或輕觸訊息兩下，即可執行你在這裡選擇的動作。已鎖定的訊息無法移到垃圾桶或封存。</string>
+    <string name="message_gesture_trash">垃圾桶</string>
+    <string name="message_gesture_lock_unlock">鎖定 / 解鎖</string>
+    <string name="message_gesture_details">詳細資料</string>
+    <string name="message_gesture_locked">這則訊息已鎖定，請先解鎖。</string>
+    <string name="message_gesture_empty">這則訊息沒有可複製或分享的文字。</string>
+    <string name="share_chat">分享對話</string>
+</resources>

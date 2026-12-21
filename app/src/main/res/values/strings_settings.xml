@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">Find out when an SMS message is delivered</string>
     <string name="settings_theme_title">Choose theme</string>
     <string name="settings_pinned_title">Pinned conversations</string>
-    <string name="settings_swipe_actions_title">Swipe actions</string>
+    <string name="settings_swipe_actions_title">Swipe a chat</string>
     <string name="settings_unread_top_title">Unread at top</string>
     <string name="settings_scheduled_title">Scheduled messages</string>
     <string name="settings_delayed_title">Delayed sending</string>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">Gestos nas mensagens</string>
+    <string name="message_gestures_summary">Esquerda: %1$s · Direita: %2$s · Toque duplo: %3$s</string>
+    <string name="message_gesture_double_tap">Toque duplo</string>
+    <string name="message_gestures_footer">Deslize uma mensagem para a esquerda ou para a direita, ou toque duas vezes nela, para executar a ação escolhida aqui. Mensagens bloqueadas não podem ir para a lixeira nem ser arquivadas.</string>
+    <string name="message_gesture_trash">Lixeira</string>
+    <string name="message_gesture_lock_unlock">Bloquear / desbloquear</string>
+    <string name="message_gesture_details">Detalhes</string>
+    <string name="message_gesture_locked">Esta mensagem está bloqueada. Desbloqueie-a primeiro.</string>
+    <string name="message_gesture_empty">Esta mensagem não tem texto para copiar ou compartilhar.</string>
+    <string name="share_chat">Compartilhar conversa</string>
+</resources>

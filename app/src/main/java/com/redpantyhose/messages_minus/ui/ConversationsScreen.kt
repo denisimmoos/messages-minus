@@ -150,6 +150,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.first
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -731,7 +732,10 @@ fun ConversationsScreen(
             } else {
                 CompositionLocalProvider(
                     LocalNowTick provides nowTick,
-                    LocalScheduledPreview provides scheduledPreview
+                    LocalScheduledPreview provides scheduledPreview,
+                    LocalConversationDoubleTap provides { convo ->
+                        scope.launch { shareConversation(context, vm, convo) }
+                    }
                 ) {
                     if (searching && scoped.isEmpty()) {
                         Column(
@@ -1282,6 +1286,7 @@ internal fun ConversationRow(
         context.getString(R.string.convo_your_prefix)
     )
     val muted = ChatMute.isMuted(convo.mutedUntil, now)
+    val doubleTap = LocalConversationDoubleTap.current
     val a11yLabel = A11y.describe(
         senderLabel,
         previewLabel,
@@ -1317,7 +1322,9 @@ internal fun ConversationRow(
                 .combinedClickable(
                     onClickLabel = context.getString(R.string.access_open_conversation),
                     onClick = onClick,
-                    onLongClick = onLongClick
+                    onLongClick = onLongClick,
+                    onDoubleClick = if (selectionMode) null
+                        else doubleTap?.let { share -> { share(convo) } }
                 )
                 .background(pinnedTint)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -1544,4 +1551,19 @@ internal fun SearchScopeChips(selected: SearchScope, onSelect: (SearchScope) -> 
             )
         }
     }
+}
+
+/** Double-tap on a chat in the list: the whole chat as text with sender and time (#33). */
+private suspend fun shareConversation(context: android.content.Context, vm: AppViewModel, convo: Conversation) {
+    val messages = vm.messages(convo.id).first()
+    val text = TranscriptShare.text(
+        context, messages, emptySet(), vm.settings.hideLinks,
+        numberOf = { m -> m.address.ifBlank { convo.address } }
+    ) { m ->
+        val address = m.address.ifBlank { convo.address }
+        vm.contactNameFor(address)
+            ?: convo.name.takeIf { address == convo.address && it.isNotBlank() }
+            ?: formatPhoneNumber(address)
+    }
+    TranscriptShare.share(context, convo.name, text)
 }

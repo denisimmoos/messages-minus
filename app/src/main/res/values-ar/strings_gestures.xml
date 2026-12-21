@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">إيماءات الرسائل</string>
+    <string name="message_gestures_summary">يسار: %1$s · يمين: %2$s · نقر مزدوج: %3$s</string>
+    <string name="message_gesture_double_tap">نقر مزدوج</string>
+    <string name="message_gestures_footer">اسحب رسالة لليسار أو لليمين، أو انقر عليها مرتين، لتنفيذ الإجراء الذي تختاره هنا. لا يمكن نقل الرسائل المقفلة إلى المهملات أو أرشفتها.</string>
+    <string name="message_gesture_trash">المهملات</string>
+    <string name="message_gesture_lock_unlock">قفل / إلغاء القفل</string>
+    <string name="message_gesture_details">التفاصيل</string>
+    <string name="message_gesture_locked">هذه الرسالة مقفلة. ألغِ قفلها أولاً.</string>
+    <string name="message_gesture_empty">لا تحتوي هذه الرسالة على نص لنسخه أو مشاركته.</string>
+    <string name="share_chat">مشاركة المحادثة</string>
+</resources>

@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">Узнавать, когда SMS-сообщение доставлено</string>
     <string name="settings_theme_title">Выбрать тему</string>
     <string name="settings_pinned_title">Закреплённые переписки</string>
-    <string name="settings_swipe_actions_title">Жесты свайпа</string>
+    <string name="settings_swipe_actions_title">Свайп по чату</string>
     <string name="settings_unread_top_title">Непрочитанные вверху</string>
     <string name="settings_scheduled_title">Запланированные сообщения</string>
     <string name="settings_delayed_title">Отложенная отправка</string>

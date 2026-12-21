@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">消息手势</string>
+    <string name="message_gestures_summary">左滑：%1$s · 右滑：%2$s · 双击：%3$s</string>
+    <string name="message_gesture_double_tap">双击</string>
+    <string name="message_gestures_footer">向左或向右滑动消息，或双击消息，即可执行你在这里选择的操作。已锁定的消息无法移到回收站或归档。</string>
+    <string name="message_gesture_trash">回收站</string>
+    <string name="message_gesture_lock_unlock">锁定 / 解锁</string>
+    <string name="message_gesture_details">详情</string>
+    <string name="message_gesture_locked">这条消息已锁定。请先解锁。</string>
+    <string name="message_gesture_empty">这条消息没有可复制或分享的文字。</string>
+    <string name="share_chat">分享对话</string>
+</resources>

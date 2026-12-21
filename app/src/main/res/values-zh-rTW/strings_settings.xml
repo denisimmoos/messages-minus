@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">追蹤 SMS 訊息是否已成功送達</string>
     <string name="settings_theme_title">選擇主題</string>
     <string name="settings_pinned_title">置頂對話</string>
-    <string name="settings_swipe_actions_title">滑動手勢</string>
+    <string name="settings_swipe_actions_title">滑動對話</string>
     <string name="settings_unread_top_title">未讀訊息置頂</string>
     <string name="settings_scheduled_title">排定訊息</string>
     <string name="settings_delayed_title">延遲傳送</string>

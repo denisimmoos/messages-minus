@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">Nachrichtengesten</string>
+    <string name="message_gestures_summary">Nach links: %1$s · Nach rechts: %2$s · Doppeltippen: %3$s</string>
+    <string name="message_gesture_double_tap">Doppeltippen</string>
+    <string name="message_gestures_footer">Wische eine Nachricht nach links oder rechts oder tippe doppelt darauf, um die hier gewählte Aktion auszuführen. Gesperrte Nachrichten lassen sich nicht in den Papierkorb verschieben oder archivieren.</string>
+    <string name="message_gesture_trash">Papierkorb</string>
+    <string name="message_gesture_lock_unlock">Sperren / entsperren</string>
+    <string name="message_gesture_details">Details</string>
+    <string name="message_gesture_locked">Diese Nachricht ist gesperrt. Entsperre sie zuerst.</string>
+    <string name="message_gesture_empty">Diese Nachricht hat keinen Text zum Kopieren oder Teilen.</string>
+    <string name="share_chat">Chat teilen</string>
+</resources>
