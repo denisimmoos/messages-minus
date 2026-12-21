@@ -60,7 +60,11 @@
     <string name="settings_scheduled_title">スケジュールメッセージ</string>
     <string name="settings_delayed_title">送信遅延</string>
     <string name="settings_delay_secs_title">遅延秒数</string>
-    <string name="settings_inbox_title">受信トレイ設定</string>
+    <string name="settings_inbox_title">チャット</string>
+    <string name="settings_inbox_subtitle">受信トレイ、リンク、送信</string>
+    <string name="settings_chats_section_inbox">受信トレイ</string>
+    <string name="settings_chats_section_in_chat">チャット内</string>
+    <string name="settings_chats_section_sending">送信</string>
     <string name="settings_advanced_title">詳細設定</string>
     <string name="settings_scheduled_none">予約されたメッセージはありません</string>
     <string name="settings_scheduled_search">連絡先で検索</string>
@@ -78,7 +82,7 @@
     <string name="swipe_action_mark_read">既読/未読にする</string>
     <string name="swipe_left_title">左にスワイプ</string>
     <string name="swipe_right_title">右にスワイプ</string>
-    <string name="settings_advanced_subtitle">その他のオプション</string>
+    <string name="settings_advanced_subtitle">ユーザー補助、自動削除、MMS</string>
     <string name="settings_blocking_title">迷惑送信者</string>
     <string name="settings_blocked_numbers_title">迷惑送信者</string>
     <string name="settings_blocked_numbers_none">迷惑メッセージとして報告した番号はありません</string>

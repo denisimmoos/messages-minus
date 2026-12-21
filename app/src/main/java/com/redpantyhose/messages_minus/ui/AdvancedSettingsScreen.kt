@@ -61,7 +61,6 @@ fun AdvancedSettingsScreen(
     onBack: () -> Unit,
 onOpenAccessibility: () -> Unit = {},
     onOpenAutoDelete: () -> Unit = {},
-    onOpenLinks: () -> Unit = {},
     onOpenMmsCheck: () -> Unit = {},
     onOpenTransferLog: () -> Unit = {},
     onSearchNavigate: (String, Int) -> Unit = { _, _ -> },
@@ -224,12 +223,6 @@ onOpenAccessibility: () -> Unit = {},
             SearchableSettingsCard(0) {
                 SettingsRow(
                 position = RowPosition.FIRST,
-                title = stringResource(R.string.settings_link_behaviour_title),
-                subtitle = stringResource(R.string.settings_link_behaviour_subtitle),
-                onClick = onOpenLinks
-                )
-                SettingsRow(
-                position = RowPosition.MIDDLE,
                 title = stringResource(R.string.settings_accessibility_title),
                 checked = vm.a11y.enabled,
                 onChecked = { vm.a11yEnabled = it }

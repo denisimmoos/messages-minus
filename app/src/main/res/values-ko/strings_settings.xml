@@ -60,7 +60,11 @@
     <string name="settings_scheduled_title">예약 메시지</string>
     <string name="settings_delayed_title">지연 전송</string>
     <string name="settings_delay_secs_title">지연 초</string>
-    <string name="settings_inbox_title">받은편지함 설정</string>
+    <string name="settings_inbox_title">채팅</string>
+    <string name="settings_inbox_subtitle">받은편지함, 링크, 보내기</string>
+    <string name="settings_chats_section_inbox">받은편지함</string>
+    <string name="settings_chats_section_in_chat">채팅 안</string>
+    <string name="settings_chats_section_sending">보내기</string>
     <string name="settings_advanced_title">고급 설정</string>
     <string name="settings_scheduled_none">예약된 메시지가 없습니다</string>
     <string name="settings_scheduled_search">연락처로 검색</string>
@@ -78,7 +82,7 @@
     <string name="swipe_action_mark_read">읽음/안 읽음으로 표시</string>
     <string name="swipe_left_title">왼쪽으로 스위프</string>
     <string name="swipe_right_title">오른쪽으로 스위프</string>
-    <string name="settings_advanced_subtitle">기타 옵션</string>
+    <string name="settings_advanced_subtitle">접근성, 자동 삭제, MMS</string>
     <string name="settings_blocking_title">스패머</string>
     <string name="settings_blocked_numbers_title">스패머</string>
     <string name="settings_blocked_numbers_none">스팸으로 표시된 번호가 없습니다</string>

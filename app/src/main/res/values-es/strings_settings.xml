@@ -60,7 +60,11 @@
     <string name="settings_scheduled_title">Mensajes programados</string>
     <string name="settings_delayed_title">Envío diferido</string>
     <string name="settings_delay_secs_title">Segundos de retraso</string>
-    <string name="settings_inbox_title">Configuración de la bandeja de entrada</string>
+    <string name="settings_inbox_title">Conversaciones</string>
+    <string name="settings_inbox_subtitle">Bandeja de entrada, enlaces, envío</string>
+    <string name="settings_chats_section_inbox">Bandeja de entrada</string>
+    <string name="settings_chats_section_in_chat">En un chat</string>
+    <string name="settings_chats_section_sending">Envío</string>
     <string name="settings_advanced_title">Configuración avanzada</string>
     <string name="settings_scheduled_none">No hay mensajes programados</string>
     <string name="settings_scheduled_search">Buscar por contacto</string>
@@ -78,7 +82,7 @@
     <string name="swipe_action_mark_read">Marcar como leído/no leído</string>
     <string name="swipe_left_title">Deslizar a la izquierda</string>
     <string name="swipe_right_title">Deslizar a la derecha</string>
-    <string name="settings_advanced_subtitle">Más opciones</string>
+    <string name="settings_advanced_subtitle">Accesibilidad, borrado automático, MMS</string>
     <string name="settings_blocking_title">Remitentes de spam</string>
     <string name="settings_blocked_numbers_title">Remitentes de spam</string>
     <string name="settings_blocked_numbers_none">Ningún número marcado como spam</string>

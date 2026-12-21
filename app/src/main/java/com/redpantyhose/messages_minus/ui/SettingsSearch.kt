@@ -67,10 +67,10 @@ object SettingsSearch {
             R.string.settings_sim_indicator,
             R.string.settings_pinch_zoom_title,
             R.string.settings_blocking_title,
+            R.string.settings_link_behaviour_title,
             R.string.settings_delayed_title,
             R.string.settings_delay_secs_title)
         screen(Route.ADVANCED, R.string.settings_advanced_title,
-            R.string.settings_link_behaviour_title,
             R.string.settings_accessibility_title,
             R.string.accessibility_options_title,
             R.string.settings_retention_title,

@@ -60,7 +60,11 @@
     <string name="settings_scheduled_title">Scheduled messages</string>
     <string name="settings_delayed_title">Delayed sending</string>
     <string name="settings_delay_secs_title">Delay seconds</string>
-    <string name="settings_inbox_title">Inbox settings</string>
+    <string name="settings_inbox_title">Chats</string>
+    <string name="settings_inbox_subtitle">Inbox, links, sending</string>
+    <string name="settings_chats_section_inbox">Inbox</string>
+    <string name="settings_chats_section_in_chat">In a chat</string>
+    <string name="settings_chats_section_sending">Sending</string>
     <string name="settings_advanced_title">Advanced settings</string>
     <string name="settings_scheduled_none">No scheduled messages</string>
     <string name="settings_scheduled_search">Search by contact</string>
@@ -78,7 +82,7 @@
     <string name="swipe_action_mark_read">Mark read/unread</string>
     <string name="swipe_left_title">Swipe left</string>
     <string name="swipe_right_title">Swipe right</string>
-    <string name="settings_advanced_subtitle">More options</string>
+    <string name="settings_advanced_subtitle">Accessibility, auto-delete, MMS</string>
     <string name="settings_blocking_title">Spammers</string>
     <string name="settings_blocked_numbers_title">Spammers</string>
     <string name="settings_blocked_numbers_none">No numbers marked as spam</string>

@@ -315,6 +315,7 @@ fun SettingsScreen(
                 SettingsRow(
                     position = RowPosition.FIRST,
                     title = stringResource(R.string.settings_inbox_title),
+                    subtitle = stringResource(R.string.settings_inbox_subtitle),
                     onClick = onOpenInbox
                 )
                 SettingsRow(

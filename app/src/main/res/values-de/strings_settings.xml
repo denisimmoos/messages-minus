@@ -60,7 +60,11 @@
     <string name="settings_scheduled_title">Geplante Nachrichten</string>
     <string name="settings_delayed_title">Verzögertes Senden</string>
     <string name="settings_delay_secs_title">Verzögerung in Sekunden</string>
-    <string name="settings_inbox_title">Posteingangseinstellungen</string>
+    <string name="settings_inbox_title">Unterhaltungen</string>
+    <string name="settings_inbox_subtitle">Posteingang, Links, Senden</string>
+    <string name="settings_chats_section_inbox">Posteingang</string>
+    <string name="settings_chats_section_in_chat">Im Chat</string>
+    <string name="settings_chats_section_sending">Senden</string>
     <string name="settings_advanced_title">Erweiterte Einstellungen</string>
     <string name="settings_scheduled_none">Keine geplanten Nachrichten</string>
     <string name="settings_scheduled_search">Nach Kontakt suchen</string>
@@ -78,7 +82,7 @@
     <string name="swipe_action_mark_read">Als gelesen markieren</string>
     <string name="swipe_left_title">Nach links wischen</string>
     <string name="swipe_right_title">Nach rechts wischen</string>
-    <string name="settings_advanced_subtitle">Weitere Optionen</string>
+    <string name="settings_advanced_subtitle">Bedienungshilfen, automatisch löschen, MMS</string>
     <string name="settings_blocking_title">Spammer</string>
     <string name="settings_blocked_numbers_title">Spammer</string>
     <string name="settings_blocked_numbers_none">Keine Nummern als Spam markiert</string>

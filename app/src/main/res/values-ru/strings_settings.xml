@@ -60,7 +60,11 @@
     <string name="settings_scheduled_title">Запланированные сообщения</string>
     <string name="settings_delayed_title">Отложенная отправка</string>
     <string name="settings_delay_secs_title">Задержка в секундах</string>
-    <string name="settings_inbox_title">Настройки входящих</string>
+    <string name="settings_inbox_title">Чаты</string>
+    <string name="settings_inbox_subtitle">Входящие, ссылки, отправка</string>
+    <string name="settings_chats_section_inbox">Входящие</string>
+    <string name="settings_chats_section_in_chat">В чате</string>
+    <string name="settings_chats_section_sending">Отправка</string>
     <string name="settings_advanced_title">Дополнительные настройки</string>
     <string name="settings_scheduled_none">Нет запланированных сообщений</string>
     <string name="settings_scheduled_search">Поиск по контакту</string>
@@ -80,7 +84,7 @@
     <string name="swipe_action_mark_read">Отметить прочитанным/непрочитанным</string>
     <string name="swipe_left_title">Свайп влево</string>
     <string name="swipe_right_title">Свайп вправо</string>
-    <string name="settings_advanced_subtitle">Другие настройки</string>
+    <string name="settings_advanced_subtitle">Спец. возможности, автоудаление, MMS</string>
     <string name="settings_blocking_title">Спамеры</string>
     <string name="settings_blocked_numbers_title">Спамеры</string>
     <string name="settings_blocked_numbers_none">Нет номеров, помеченных как спам</string>

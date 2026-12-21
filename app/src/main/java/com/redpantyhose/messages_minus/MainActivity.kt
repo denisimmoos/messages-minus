@@ -1827,7 +1827,7 @@ class MainActivity : FragmentActivity() {
                         "notif-settings" -> navRoute = "settings"
                         "permissions" -> navRoute = "settings"
                         "auto-delete" -> navRoute = "advanced"
-                        "links" -> navRoute = "advanced"
+                        "links" -> navRoute = "inbox"
                         "advanced" -> navRoute = "settings"
                         "about" -> navRoute = "settings"
                         "accessibility" -> navRoute = "advanced"
@@ -1997,6 +1997,7 @@ class MainActivity : FragmentActivity() {
                                     "inbox" -> InboxSettingsScreen(
                                         vm = vm,
                                         onBack = { navRoute = "settings" },
+                                        onOpenLinks = { navRoute = "links" },
                                         scrollState = inboxScroll
                                     )
                                     "advanced" -> AdvancedSettingsScreen(
@@ -2004,7 +2005,6 @@ class MainActivity : FragmentActivity() {
                                         onBack = { navRoute = "settings" },
 onOpenAccessibility = { navRoute = "accessibility" },
                                         onOpenAutoDelete = { navRoute = "auto-delete" },
-                                        onOpenLinks = { navRoute = "links" },
                                         onOpenMmsCheck = { navRoute = "mms-check" },
                                         onOpenTransferLog = { navRoute = "transfer-log" },
                                         onSearchNavigate = { route, row ->
@@ -2056,7 +2056,7 @@ onOpenAccessibility = { navRoute = "accessibility" },
                                     )
                                     "links" -> LinkSettingsScreen(
                                         vm = vm,
-                                        onBack = { navRoute = "advanced" }
+                                        onBack = { navRoute = "inbox" }
                                     )
                                     "accessibility" -> AccessibilityScreen(
                                         vm = vm,

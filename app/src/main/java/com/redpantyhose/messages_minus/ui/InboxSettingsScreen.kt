@@ -84,6 +84,7 @@ internal fun ChangeAffordance() {
 fun InboxSettingsScreen(
     vm: AppViewModel,
     onBack: () -> Unit,
+    onOpenLinks: () -> Unit = {},
     scrollState: ScrollState = rememberScrollState()
 ) {
     BackHandler(onBack = onBack)
@@ -148,9 +149,8 @@ fun InboxSettingsScreen(
                 .verticalScroll(scrollState)
                 .padding(horizontal = SettingsLayout.SCREEN_PADDING)
         ) {
-            Spacer(Modifier.height(SettingsLayout.TOP_GAP))
-
             SearchableSettingsCard(0) {
+                SettingsSectionHeader(stringResource(R.string.settings_chats_section_inbox))
                 SettingsRow(
                     position = RowPosition.FIRST,
                     title = stringResource(R.string.settings_pinned_title),
@@ -170,14 +170,19 @@ fun InboxSettingsScreen(
                     onChecked = { unreadAtTop = it; vm.settings.unreadAtTopEnabled = it }
                 )
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_delivery_reports_title),
-                    subtitle = stringResource(R.string.settings_delivery_reports_subtitle),
-                    checked = deliveryReports,
-                    onChecked = {
-                        deliveryReports = it
-                        vm.settings.deliveryReportsEnabled = it
-                    }
+                    position = RowPosition.LAST,
+                    title = stringResource(R.string.settings_blocking_title),
+                    subtitle = context.resources.getQuantityString(
+                        R.plurals.settings_blocked_numbers_count, blockedNumbers.size, blockedNumbers.size
+                    ),
+                    onClick = { showBlocked = true }
+                )
+                SettingsSectionHeader(stringResource(R.string.settings_chats_section_in_chat))
+                SettingsRow(
+                    position = RowPosition.FIRST,
+                    title = stringResource(R.string.settings_link_behaviour_title),
+                    subtitle = stringResource(R.string.settings_link_behaviour_subtitle),
+                    onClick = onOpenLinks
                 )
                 SettingsRow(
                     position = RowPosition.MIDDLE,
@@ -186,22 +191,15 @@ fun InboxSettingsScreen(
                     onChecked = { vm.settings.pinchZoomEnabled = it }
                 )
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_blocking_title),
-                    subtitle = context.resources.getQuantityString(
-                        R.plurals.settings_blocked_numbers_count, blockedNumbers.size, blockedNumbers.size
-                    ),
-                    onClick = { showBlocked = true }
-                )
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
+                    position = RowPosition.LAST,
                     title = stringResource(R.string.settings_sim_indicator),
                     subtitle = stringResource(R.string.settings_sim_indicator_desc),
                     checked = simIndicator,
                     onChecked = { simIndicator = it; vm.settings.showSimIndicator = it }
                 )
+                SettingsSectionHeader(stringResource(R.string.settings_chats_section_sending))
                 SettingsRow(
-                    position = if (delayed) RowPosition.MIDDLE else RowPosition.LAST,
+                    position = RowPosition.FIRST,
                     title = stringResource(R.string.settings_delayed_title),
                     checked = delayed,
                     onChecked = {
@@ -211,7 +209,7 @@ fun InboxSettingsScreen(
                 )
                 if (delayed) {
                     SettingsRow(
-                        position = RowPosition.LAST,
+                        position = RowPosition.MIDDLE,
                         title = stringResource(R.string.settings_delay_secs_title),
                         subtitle = String.format(
                             context.getString(R.string.settings_delay_with_value), delaySeconds
@@ -219,9 +217,18 @@ fun InboxSettingsScreen(
                         onClick = { delayDialog = true }
                     )
                 }
+                SettingsRow(
+                    position = RowPosition.LAST,
+                    title = stringResource(R.string.settings_delivery_reports_title),
+                    subtitle = stringResource(R.string.settings_delivery_reports_subtitle),
+                    checked = deliveryReports,
+                    onChecked = {
+                        deliveryReports = it
+                        vm.settings.deliveryReportsEnabled = it
+                    }
+                )
             }
-
-            SettingsFooter(stringResource(R.string.settings_inbox_footer))
+            Spacer(Modifier.height(SettingsLayout.BOTTOM_GAP))
         }
         }
     }

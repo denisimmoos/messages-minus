@@ -60,7 +60,11 @@
     <string name="settings_scheduled_title">الرسائل المجدولة</string>
     <string name="settings_delayed_title">الإرسال المتأخر</string>
     <string name="settings_delay_secs_title">ثواني التأخير</string>
-    <string name="settings_inbox_title">إعدادات صندوق الوارد</string>
+    <string name="settings_inbox_title">المحادثات</string>
+    <string name="settings_inbox_subtitle">الوارد، الروابط، الإرسال</string>
+    <string name="settings_chats_section_inbox">صندوق الوارد</string>
+    <string name="settings_chats_section_in_chat">داخل المحادثة</string>
+    <string name="settings_chats_section_sending">الإرسال</string>
     <string name="settings_advanced_title">إعدادات متقدمة</string>
     <string name="settings_scheduled_none">لا توجد رسائل مجدولة</string>
     <string name="settings_scheduled_search">البحث حسب جهة الاتصال</string>
@@ -82,7 +86,7 @@
     <string name="swipe_action_mark_read">تعليم كمقروء/غير مقروء</string>
     <string name="swipe_left_title">اسحب لليسار</string>
     <string name="swipe_right_title">اسحب لليمين</string>
-    <string name="settings_advanced_subtitle">خيارات أخرى</string>
+    <string name="settings_advanced_subtitle">تسهيلات الاستخدام، الحذف التلقائي، MMS</string>
     <string name="settings_blocking_title">المرسلون المزعجون</string>
     <string name="settings_blocked_numbers_title">المرسلون المزعجون</string>
     <string name="settings_blocked_numbers_none">لا توجد أرقام عليها علامة مزعج</string>

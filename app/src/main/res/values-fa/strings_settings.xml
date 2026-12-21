@@ -60,7 +60,11 @@
     <string name="settings_scheduled_title">پیام‌های زمان‌بندی‌شده</string>
     <string name="settings_delayed_title">ارسال با تأخیر</string>
     <string name="settings_delay_secs_title">ثانیه‌های تأخیر</string>
-    <string name="settings_inbox_title">تنظیمات صندوق ورودی</string>
+    <string name="settings_inbox_title">گفتگوها</string>
+    <string name="settings_inbox_subtitle">صندوق ورودی، پیوندها، ارسال</string>
+    <string name="settings_chats_section_inbox">صندوق ورودی</string>
+    <string name="settings_chats_section_in_chat">درون گفتگو</string>
+    <string name="settings_chats_section_sending">ارسال</string>
     <string name="settings_advanced_title">تنظیمات پیشرفته</string>
     <string name="settings_scheduled_none">هیچ پیام زمان‌بندی‌شده‌ای نیست</string>
     <string name="settings_scheduled_search">جستجو بر اساس مخاطب</string>
@@ -78,7 +82,7 @@
     <string name="swipe_action_mark_read">خوانده یا خوانده‌نشده</string>
     <string name="swipe_left_title">کشیدن به چپ</string>
     <string name="swipe_right_title">کشیدن به راست</string>
-    <string name="settings_advanced_subtitle">گزینه‌های بیشتر</string>
+    <string name="settings_advanced_subtitle">دسترس‌پذیری، حذف خودکار، MMS</string>
     <string name="settings_blocking_title">هرزنامه‌فرستان</string>
     <string name="settings_blocked_numbers_title">هرزنامه‌فرستان</string>
     <string name="settings_blocked_numbers_none">هیچ شماره‌ای به‌عنوان هرزنامه علامت‌گذاری نشده</string>

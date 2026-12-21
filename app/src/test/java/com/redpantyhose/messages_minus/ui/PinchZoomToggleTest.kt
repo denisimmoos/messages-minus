@@ -39,14 +39,14 @@ class PinchZoomToggleTest {
     }
 
     @Test
-    fun itSitsDirectlyBelowDeliveryReports() {
+    fun itSitsDirectlyBelowLinkBehaviourInAChat() {
         val titles = Regex("""\btitle = stringResource\(R\.string\.([a-z_]+)\)""")
             .findAll(inbox).map { it.groupValues[1] }.toList()
         val zoom = titles.indexOf("settings_pinch_zoom_title")
         assertTrue("the pinch row must be in the list", zoom >= 1)
         assertEquals(
-            "pinch to zoom must come immediately after delivery reports",
-            "settings_delivery_reports_title",
+            "pinch to zoom must come right after Link behaviour, under In a chat (#15)",
+            "settings_link_behaviour_title",
             titles.getOrNull(zoom - 1)
         )
     }
