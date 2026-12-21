@@ -63,8 +63,8 @@ android {
         applicationId = "com.redpantyhose.messages_minus"
         minSdk = 29
         targetSdk = 37
-        versionCode = 90030
-        versionName = "0.9.0-beta"
+        versionCode = 90130
+        versionName = "0.9.1-beta"
     }
 
     val name = defaultConfig.versionName!!
