@@ -33,10 +33,6 @@
     <string name="setup_later">Später</string>
     <string name="setup_continue">Weiter</string>
     <string name="schedule_late_title">Sie kommt vielleicht zu spät</string>
-<<<<<<< HEAD
-    <string name="schedule_late_message">Messages⁻ darf keine Wecker stellen. Android kann eine geplante Nachricht dann viele Minuten zurückhalten, während das Telefon ruht. Erlauben Sie „Wecker &amp; Erinnerungen“, damit sie auf die Minute rausgeht.</string>
-=======
-    <string name="schedule_late_message">M⁻ darf keine Wecker stellen. Android kann eine geplante Nachricht dann viele Minuten zurückhalten, während das Telefon ruht. Erlaube „Wecker &amp; Erinnerungen“, damit sie auf die Minute rausgeht.</string>
->>>>>>> origin/claude/project-thread-rfz1jq
+    <string name="schedule_late_message">M⁻ darf keine Wecker stellen. Android kann eine geplante Nachricht dann viele Minuten zurückhalten, während das Telefon ruht. Erlauben Sie „Wecker &amp; Erinnerungen“, damit sie auf die Minute rausgeht.</string>
     <string name="schedule_late_anyway">Trotzdem planen</string>
 </resources>
