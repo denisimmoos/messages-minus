@@ -39,12 +39,11 @@ private const val EXPORT_MODE = "none"
 /**
  * How a backup file is encoded.
  *
- * [RAW] is a plain SQLite database, which is what an unencrypted backup is, and
- * what most of them are. It has to be told apart from [LEGACY] before any
- * decryption is attempted, because feeding a plaintext database to the keystore
- * cipher produces garbage rather than a clean failure.
+ * [PIN] is the container every export writes, [RAW] a plain SQLite database.
+ * Anything else is [UNKNOWN] and is refused before the live database is
+ * touched.
  */
-enum class BackupFormat { PIN, LEGACY, RAW }
+enum class BackupFormat { PIN, RAW, UNKNOWN }
 enum class ImportMode { REPLACE, MERGE }
 
 /** Log tag for backup imports. */
@@ -2720,11 +2719,11 @@ class Repository(private val context: Context) {
                     // decrypt it.
                     read == 16 && String(magic).startsWith("SQLite format 3") ->
                         BackupFormat.RAW
-                    else -> BackupFormat.LEGACY
+                    else -> BackupFormat.UNKNOWN
                 }
-            } ?: BackupFormat.LEGACY
+            } ?: BackupFormat.UNKNOWN
         } catch (_: Exception) {
-            BackupFormat.LEGACY
+            BackupFormat.UNKNOWN
         }
     }
 
@@ -3090,7 +3089,7 @@ class Repository(private val context: Context) {
                 tempFile.delete()
                 val reason =
                     if (format == BackupFormat.PIN) "Wrong PIN or corrupted file"
-                    else "Cannot decrypt this backup on this device"
+                    else "This file is not a backup"
                 recordTransfer(
                     TransferOperation.IMPORT, format.name, mode.name, false, reason,
                     attempts = attempts
@@ -3255,10 +3254,8 @@ class Repository(private val context: Context) {
                         inp.copyTo(out)
                         decrypted = true
                     }
-                    // Legacy keystore-bound. A wrong or absent key fails the
-                    // GCM tag, which is the correct outcome rather than
-                    // silently importing an empty database.
-                    BackupFormat.LEGACY -> decrypted = BackupCrypto.decrypt(inp, out)
+                    // Not a backup: refused, the live database stays untouched.
+                    BackupFormat.UNKNOWN -> decrypted = false
                 }
             }
             true

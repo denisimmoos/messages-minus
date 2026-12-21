@@ -1,13 +1,9 @@
 package com.redpantyhose.messages_minus.data
 
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
 import java.io.InputStream
 import java.io.OutputStream
-import java.security.KeyStore
 import java.security.SecureRandom
 import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
@@ -15,13 +11,11 @@ import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * Three formats, one file shape:
+ * Two PIN formats, one file shape:
  *  - PIN-protected v2 (new): `"MSP\x02" | iterations(4, BE) | salt | iv | AES-256-GCM`
  *    Key = PBKDF2(pin, salt, iterations). Portable — survives reinstall / new device.
  *  - PIN-protected v1 (legacy, decrypt only): `"MSP\x01" | salt | iv | AES-256-GCM`
  *    Fixed [V1_ITERATIONS]; a 4-digit PIN from an old backup still imports.
- *  - Legacy device-bound: `iv | AES-256-GCM ciphertext`, key = Android Keystore.
- *    Kept so backups made before the PIN feature still import.
  *
  * New backups require a 6-digit PIN ([isValidPin]); decrypt accepts any PIN
  * string, because the GCM tag, not a length check, decides correctness — that
@@ -29,8 +23,6 @@ import javax.crypto.spec.SecretKeySpec
  */
 object BackupCrypto {
 
-    private const val ANDROID_KEYSTORE = "AndroidKeyStore"
-    private const val KEY_ALIAS = "messages_backup_key"
     private const val GCM_IV_LENGTH = 12
     private const val GCM_TAG_LENGTH = 128
     private const val PIN_MAGIC_LENGTH = 4
@@ -158,46 +150,5 @@ object BackupCrypto {
         val spec = PBEKeySpec(pin.toCharArray(), salt, iterations, 256)
         val secret = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec)
         return SecretKeySpec(secret.encoded, "AES")
-    }
-
-    private fun getOrCreateKey(): SecretKey {
-        val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
-        keyStore.getEntry(KEY_ALIAS, null)?.let {
-            return (it as KeyStore.SecretKeyEntry).secretKey
-        }
-        val kg = KeyGenerator.getInstance(
-            KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE
-        )
-        kg.init(
-            KeyGenParameterSpec.Builder(
-                KEY_ALIAS,
-                KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
-            )
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .setKeySize(256)
-                .build()
-        )
-        return kg.generateKey()
-    }
-
-    /** Legacy Keystore-bound decrypt for pre-PIN backups. */
-    fun decrypt(input: InputStream, output: OutputStream): Boolean {
-        return try {
-            val iv = ByteArray(GCM_IV_LENGTH)
-            if (input.read(iv) != GCM_IV_LENGTH) return false
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            val spec = GCMParameterSpec(GCM_TAG_LENGTH, iv)
-            cipher.init(Cipher.DECRYPT_MODE, getOrCreateKey(), spec)
-            val buf = ByteArray(8192 + GCM_TAG_LENGTH)
-            var read: Int
-            while (input.read(buf).also { read = it } != -1) {
-                cipher.update(buf, 0, read)?.let { output.write(it) }
-            }
-            cipher.doFinal()?.let { output.write(it) }
-            true
-        } catch (_: Exception) {
-            false
-        }
     }
 }

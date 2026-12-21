@@ -140,7 +140,7 @@ fun SettingsScreen(
         mutableStateOf(com.redpantyhose.messages_minus.data.ImportMode.MERGE)
     }
     var pendingImportFormat by remember {
-        mutableStateOf(com.redpantyhose.messages_minus.data.BackupFormat.LEGACY)
+        mutableStateOf(com.redpantyhose.messages_minus.data.BackupFormat.UNKNOWN)
     }
     var importModeDialog by remember { mutableStateOf(false) }
     var replaceTotals by remember { mutableStateOf<Pair<Int, Int>?>(null) }

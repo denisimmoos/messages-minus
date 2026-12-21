@@ -10,23 +10,9 @@ import java.io.File
 import java.io.RandomAccessFile
 
 /**
- * Reproduces the "Invalid or corrupted backup file" report on a perfectly
- * valid PIN-protected backup.
- *
- * The shape of the failure: `importDatabase` sniffs the format with
- * `peekBackupFormat`, which reads 4 bytes and asks `isPinMagic`. Anything that
- * is not exactly `MSP\x01` is routed to the LEGACY branch, which assumes a
- * Keystore-encrypted file and calls `BackupCrypto.decrypt`. That function
- * unconditionally eats the first 12 bytes as a GCM IV, so on a PIN file it
- * consumes the magic *and* 8 bytes of salt, the tag check fails, and the
- * function returns false.
- *
- * `decrypt` returning false is not itself the bug -- the legacy branch is
- * designed to fall through to a raw copy for genuinely unencrypted files. The
- * bug is that a PIN file silently takes that same route, and the raw copy then
- * fails the SQLite header check.
- *
- * These tests pin the two halves of that so the routing cannot silently change.
+ * `importDatabase` sniffs the format with `peekBackupFormat`: 4 bytes of PIN
+ * magic route to PIN, a SQLite header to RAW, anything else is UNKNOWN and is
+ * refused. These tests pin that routing so it cannot silently change.
  */
 class BackupFormatSniffTest {
 
@@ -57,24 +43,6 @@ class BackupFormatSniffTest {
         val onDisk = pinMagic + salt + iv + body
 
         assertTrue(BackupCrypto.isPinMagic(onDisk.copyOfRange(0, 4)))
-    }
-
-    @Test
-    fun legacyDecryptMisreadsAPinFileAsIvPlusCiphertext() {
-        // This is the defect, isolated. `decrypt` is the LEGACY entry point and
-        // it has no magic check -- it reads 12 bytes as the IV unconditionally.
-        // On a PIN file those 12 bytes are `MSP\x01` plus 8 bytes of salt.
-        val salt = ByteArray(16) { 0x11 }
-        val iv = ByteArray(12) { 0x22 }
-        val onDisk = pinMagic + salt + iv + ByteArray(32) { 0x33 }
-
-        val whatDecryptTreatsAsIv = onDisk.copyOfRange(0, 12)
-        assertFalse(
-            "the first 12 bytes of a PIN file are magic+salt, not an IV",
-            whatDecryptTreatsAsIv.contentEquals(iv)
-        )
-        // And the raw copy that follows writes the magic back out verbatim.
-        assertEquals('M'.code.toByte(), onDisk[0])
     }
 
     @Test
