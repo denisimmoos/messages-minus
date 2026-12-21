@@ -36,4 +36,4 @@ This repository is a fork of `an1ndra/Messages`.
 
 ## A release
 
-`main` fast-forwards to the release commit of `development` (`git push origin <sha>:main`). If `main` is not an ancestor, stop and ask. The release itself follows `.agents/skills/release`.
+`main` fast-forwards to the release commit of `development` (`git push origin <sha>:main`); the first time this creates `main`. A new branch's push may not start Tests (its path filter sees no change): then start Tests by hand on `main` (`workflow_dispatch`), and release.yml follows. Links in a main release point to `main`, in a pre-release to `development` (`.agents/skills/release`). If `main` is not an ancestor, stop and ask. The release itself follows `.agents/skills/release`.
