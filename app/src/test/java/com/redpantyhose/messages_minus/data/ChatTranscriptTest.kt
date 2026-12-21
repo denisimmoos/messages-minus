@@ -1,0 +1,45 @@
+package com.redpantyhose.messages_minus.data
+
+import com.redpantyhose.messages_minus.data.ChatTranscript.Entry
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ChatTranscriptTest {
+
+    private val time: (Long) -> String = { "t$it" }
+
+    @Test
+    fun everyMessageShowsSenderAndTimeOldestFirst() {
+        val text = ChatTranscript.format(
+            listOf(
+                Entry("You", 20, "Yes, 19:30"),
+                Entry("Priya Raman", 10, "Dinner on Friday?\n")
+            ),
+            time
+        )
+        assertEquals("Priya Raman · t10\nDinner on Friday?\n\nYou · t20\nYes, 19:30", text)
+    }
+
+    @Test
+    fun messagesWithoutTextAreLeftOut() {
+        val text = ChatTranscript.format(listOf(Entry("A", 1, " "), Entry("B", 2, "hi")), time)
+        assertEquals("B · t2\nhi", text)
+        assertEquals("", ChatTranscript.format(emptyList(), time))
+    }
+
+    @Test
+    fun longChatsGoOutAsAFile() {
+        assertTrue(ChatTranscript.fitsAsText("x".repeat(ChatTranscript.MAX_TEXT_CHARS)))
+        assertFalse(ChatTranscript.fitsAsText("x".repeat(ChatTranscript.MAX_TEXT_CHARS + 1)))
+    }
+
+    @Test
+    fun fileNameDropsCharactersFileSystemsRefuse() {
+        assertEquals("Priya Raman.txt", ChatTranscript.fileName("Priya Raman"))
+        assertEquals("ab.txt", ChatTranscript.fileName("a/b:"))
+        assertEquals("chat.txt", ChatTranscript.fileName("  "))
+        assertEquals(64, ChatTranscript.fileName("x".repeat(200)).length)
+    }
+}

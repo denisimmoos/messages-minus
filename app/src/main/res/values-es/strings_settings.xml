@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">Conoce cuándo se entrega un mensaje SMS</string>
     <string name="settings_theme_title">Elegir tema</string>
     <string name="settings_pinned_title">Conversaciones fijas</string>
-    <string name="settings_swipe_actions_title">Acciones al deslizar</string>
+    <string name="settings_swipe_actions_title">Deslizar un chat</string>
     <string name="settings_unread_top_title">No leídas arriba</string>
     <string name="settings_scheduled_title">Mensajes programados</string>
     <string name="settings_delayed_title">Envío diferido</string>

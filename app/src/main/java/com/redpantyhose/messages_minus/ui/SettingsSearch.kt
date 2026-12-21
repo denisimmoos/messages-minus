@@ -68,6 +68,7 @@ object SettingsSearch {
             R.string.settings_pinch_zoom_title,
             R.string.settings_blocking_title,
             R.string.copy_title,
+            R.string.message_gestures_title,
             R.string.settings_link_behaviour_title,
             R.string.settings_delayed_title,
             R.string.settings_map_links_title)

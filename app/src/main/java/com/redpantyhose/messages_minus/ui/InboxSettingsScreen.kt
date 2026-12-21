@@ -98,6 +98,10 @@ fun InboxSettingsScreen(
     var leftAction by remember(revision) { mutableStateOf(vm.settings.swipeLeftAction) }
     var rightAction by remember(revision) { mutableStateOf(vm.settings.swipeRightAction) }
     var showSwipeActions by remember { mutableStateOf(false) }
+    var showMessageGestures by rememberSaveable { mutableStateOf(false) }
+    var gestureLeft by remember(revision) { mutableStateOf(vm.settings.messageSwipeLeft) }
+    var gestureRight by remember(revision) { mutableStateOf(vm.settings.messageSwipeRight) }
+    var gestureDoubleTap by remember(revision) { mutableStateOf(vm.settings.messageDoubleTap) }
     var showTapToCopy by rememberSaveable { mutableStateOf(false) }
     var deliveryReports by remember(revision) { mutableStateOf(vm.settings.deliveryReportsEnabled) }
     var simIndicator by remember(revision) { mutableStateOf(vm.settings.showSimIndicator) }
@@ -126,6 +130,19 @@ fun InboxSettingsScreen(
                 vm.settings.swipeRightAction = picked
             },
             onBack = { showSwipeActions = false }
+        )
+        return
+    }
+
+    if (showMessageGestures) {
+        MessageGesturesScreen(
+            swipeLeft = gestureLeft,
+            swipeRight = gestureRight,
+            doubleTap = gestureDoubleTap,
+            onSwipeLeftChange = { gestureLeft = it; vm.settings.messageSwipeLeft = it },
+            onSwipeRightChange = { gestureRight = it; vm.settings.messageSwipeRight = it },
+            onDoubleTapChange = { gestureDoubleTap = it; vm.settings.messageDoubleTap = it },
+            onBack = { showMessageGestures = false }
         )
         return
     }
@@ -196,6 +213,18 @@ fun InboxSettingsScreen(
                     subtitle = stringResource(R.string.copy_subtitle),
                     trailing = { ChangeAffordance() },
                     onClick = { showTapToCopy = true }
+                )
+                SettingsRow(
+                    position = RowPosition.MIDDLE,
+                    title = stringResource(R.string.message_gestures_title),
+                    subtitle = stringResource(
+                        R.string.message_gestures_summary,
+                        stringResource(gestureLeft.labelRes()),
+                        stringResource(gestureRight.labelRes()),
+                        stringResource(gestureDoubleTap.labelRes())
+                    ),
+                    trailing = { ChangeAffordance() },
+                    onClick = { showMessageGestures = true }
                 )
                 SettingsRow(
                     position = RowPosition.MIDDLE,

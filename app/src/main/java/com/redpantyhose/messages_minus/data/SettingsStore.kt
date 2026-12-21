@@ -86,6 +86,9 @@ class SettingsStore(context: Context) {
         const val KEY_REVERSE_SWIPE = "reverse_swipe_enabled"
         const val KEY_SWIPE_LEFT_ACTION = "swipe_left_action"
         const val KEY_SWIPE_RIGHT_ACTION = "swipe_right_action"
+        const val KEY_MESSAGE_SWIPE_LEFT = "message_swipe_left"
+        const val KEY_MESSAGE_SWIPE_RIGHT = "message_swipe_right"
+        const val KEY_MESSAGE_DOUBLE_TAP = "message_double_tap"
         const val KEY_LINK_WARNING = "link_open_warning_enabled"
         const val KEY_PERMISSIONS_SETUP_SEEN = "permissions_setup_seen"
         /** Set once the leftovers of the removed reply nudges were cleared. */
@@ -333,6 +336,26 @@ class SettingsStore(context: Context) {
     var pinchZoomEnabled: Boolean
         get() = prefs.getBoolean(KEY_PINCH_ZOOM, true)
         set(v) { prefs.edit().putBoolean(KEY_PINCH_ZOOM, v).apply(); _revision.value++ }
+
+    /** Swipes and double-tap on a message bubble (#33). */
+    var messageSwipeLeft: MessageGestureAction
+        get() = readGesture(KEY_MESSAGE_SWIPE_LEFT, MessageGestures.DEFAULT_SWIPE_LEFT)
+        set(v) { writeGesture(KEY_MESSAGE_SWIPE_LEFT, v) }
+
+    var messageSwipeRight: MessageGestureAction
+        get() = readGesture(KEY_MESSAGE_SWIPE_RIGHT, MessageGestures.DEFAULT_SWIPE_RIGHT)
+        set(v) { writeGesture(KEY_MESSAGE_SWIPE_RIGHT, v) }
+
+    var messageDoubleTap: MessageGestureAction
+        get() = readGesture(KEY_MESSAGE_DOUBLE_TAP, MessageGestures.DEFAULT_DOUBLE_TAP)
+        set(v) { writeGesture(KEY_MESSAGE_DOUBLE_TAP, v) }
+
+    private fun readGesture(key: String, default: MessageGestureAction): MessageGestureAction =
+        MessageGestureAction.fromStorage(prefs.getInt(key, default.storageValue), default)
+
+    private fun writeGesture(key: String, v: MessageGestureAction) {
+        prefs.edit().putInt(key, v.storageValue).apply(); _revision.value++
+    }
 
     var delayedSendingEnabled: Boolean
         get() = prefs.getBoolean(KEY_DELAYED_SENDING_ENABLED, false)

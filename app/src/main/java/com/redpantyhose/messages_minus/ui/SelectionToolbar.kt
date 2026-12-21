@@ -13,6 +13,10 @@ object SelectionToolbar {
      *  meaningful for a single message. */
     fun showSingleMessageActions(count: Int): Boolean = count == 1
 
+    /** Share is offered for every selection; several messages are shared as one
+     *  text with sender and time (#33). */
+    fun showShare(count: Int): Boolean = count >= 1
+
     /** Forward is offered for every selection; multiple messages are forwarded
      *  together. */
     fun showForward(count: Int): Boolean = count >= 1

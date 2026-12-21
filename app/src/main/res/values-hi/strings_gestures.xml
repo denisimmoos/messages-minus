@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">संदेश जेस्चर</string>
+    <string name="message_gestures_summary">बाएँ: %1$s · दाएँ: %2$s · डबल-टैप: %3$s</string>
+    <string name="message_gesture_double_tap">डबल-टैप</string>
+    <string name="message_gestures_footer">यहाँ चुनी गई क्रिया चलाने के लिए किसी संदेश को बाएँ या दाएँ स्वाइप करें, या उस पर डबल-टैप करें। लॉक किए गए संदेश ट्रैश या संग्रहित नहीं किए जा सकते।</string>
+    <string name="message_gesture_trash">ट्रैश</string>
+    <string name="message_gesture_lock_unlock">लॉक / अनलॉक</string>
+    <string name="message_gesture_details">विवरण</string>
+    <string name="message_gesture_locked">यह संदेश लॉक है। पहले इसे अनलॉक करें।</string>
+    <string name="message_gesture_empty">इस संदेश में कॉपी या शेयर करने के लिए कोई टेक्स्ट नहीं है।</string>
+    <string name="share_chat">चैट शेयर करें</string>
+</resources>

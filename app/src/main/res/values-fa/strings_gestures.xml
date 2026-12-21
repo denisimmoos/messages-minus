@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">حرکات روی پیام</string>
+    <string name="message_gestures_summary">چپ: %1$s · راست: %2$s · دو ضربه: %3$s</string>
+    <string name="message_gesture_double_tap">دو ضربه</string>
+    <string name="message_gestures_footer">پیامی را به چپ یا راست بکشید، یا دو بار روی آن بزنید، تا کنشی که اینجا انتخاب می‌کنید اجرا شود. پیام‌های قفل‌شده را نمی‌توان به سطل زباله برد یا بایگانی کرد.</string>
+    <string name="message_gesture_trash">سطل زباله</string>
+    <string name="message_gesture_lock_unlock">قفل / باز کردن قفل</string>
+    <string name="message_gesture_details">جزئیات</string>
+    <string name="message_gesture_locked">این پیام قفل است. اول قفل آن را باز کنید.</string>
+    <string name="message_gesture_empty">این پیام متنی برای کپی یا اشتراک‌گذاری ندارد.</string>
+    <string name="share_chat">اشتراک‌گذاری گفتگو</string>
+</resources>

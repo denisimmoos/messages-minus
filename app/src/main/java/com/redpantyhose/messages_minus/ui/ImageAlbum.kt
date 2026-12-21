@@ -86,7 +86,8 @@ internal fun AlbumGrid(
     messages: List<Message>,
     isMe: Boolean,
     onImageTap: (Message) -> Unit,
-    onLongPress: () -> Unit = {}
+    onLongPress: () -> Unit = {},
+    onDoubleTap: (() -> Unit)? = null
 ) {
     val uris = messages.map { it.mediaUri }
     var page by remember(uris) { mutableIntStateOf(0) }
@@ -119,7 +120,8 @@ internal fun AlbumGrid(
                                 .fillMaxSize()
                                 .combinedClickable(
                                     onClick = { onImageTap(messages[index]) },
-                                    onLongClick = onLongPress
+                                    onLongClick = onLongPress,
+                                    onDoubleClick = onDoubleTap
                                 )
                         )
                         if (current > 0 && index == start) {

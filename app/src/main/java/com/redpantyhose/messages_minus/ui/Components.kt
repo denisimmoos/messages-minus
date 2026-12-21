@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.redpantyhose.messages_minus.ui.theme.Motion
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.CalendarSystem
 import com.redpantyhose.messages_minus.data.SettingsStore
 import com.redpantyhose.messages_minus.ui.theme.LocalReduceMotion
@@ -411,6 +412,9 @@ val LocalNowTick = compositionLocalOf { System.currentTimeMillis() }
 /** conversationId -> body of its earliest pending scheduled message, for the
  *  "Scheduled: …" conversation-list preview. Empty when nothing is queued. */
 val LocalScheduledPreview = compositionLocalOf<Map<Long, String>> { emptyMap() }
+
+/** What a double-tap on a chat in the list does: share the whole chat (#33). Null: no double-tap. */
+val LocalConversationDoubleTap = compositionLocalOf<((Conversation) -> Unit)?> { null }
 
 fun formatListTime(
     ts: Long,

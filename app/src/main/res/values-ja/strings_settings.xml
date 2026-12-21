@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">SMSメッセージが配信されたかどうかを確認</string>
     <string name="settings_theme_title">テーマを選択</string>
     <string name="settings_pinned_title">ピン留めされた会話</string>
-    <string name="settings_swipe_actions_title">スワイプアクション</string>
+    <string name="settings_swipe_actions_title">チャットをスワイプ</string>
     <string name="settings_unread_top_title">未読を上部に</string>
     <string name="settings_scheduled_title">スケジュールメッセージ</string>
     <string name="settings_delayed_title">送信遅延</string>

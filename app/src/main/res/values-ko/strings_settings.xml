@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">SMS 메시지가 전달된 시기를 확인하세요</string>
     <string name="settings_theme_title">테마 선택</string>
     <string name="settings_pinned_title">고정된 대화</string>
-    <string name="settings_swipe_actions_title">스와이프 작업</string>
+    <string name="settings_swipe_actions_title">채팅 스와이프</string>
     <string name="settings_unread_top_title">안 읽은 것을 상단에</string>
     <string name="settings_scheduled_title">예약 메시지</string>
     <string name="settings_delayed_title">지연 전송</string>

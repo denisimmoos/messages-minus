@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">Жесты для сообщений</string>
+    <string name="message_gestures_summary">Влево: %1$s · Вправо: %2$s · Двойное касание: %3$s</string>
+    <string name="message_gesture_double_tap">Двойное касание</string>
+    <string name="message_gestures_footer">Проведите по сообщению влево или вправо или коснитесь его дважды, чтобы выполнить выбранное здесь действие. Заблокированные сообщения нельзя переместить в корзину или в архив.</string>
+    <string name="message_gesture_trash">Корзина</string>
+    <string name="message_gesture_lock_unlock">Заблокировать / разблокировать</string>
+    <string name="message_gesture_details">Подробности</string>
+    <string name="message_gesture_locked">Это сообщение заблокировано. Сначала разблокируйте его.</string>
+    <string name="message_gesture_empty">В этом сообщении нет текста для копирования или отправки.</string>
+    <string name="share_chat">Поделиться чатом</string>
+</resources>

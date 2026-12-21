@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_gestures_title">메시지 제스처</string>
+    <string name="message_gestures_summary">왼쪽: %1$s · 오른쪽: %2$s · 두 번 탭: %3$s</string>
+    <string name="message_gesture_double_tap">두 번 탭</string>
+    <string name="message_gestures_footer">메시지를 왼쪽이나 오른쪽으로 스와이프하거나 두 번 탭하면 여기서 고른 작업이 실행됩니다. 잠긴 메시지는 휴지통으로 옮기거나 보관할 수 없습니다.</string>
+    <string name="message_gesture_trash">휴지통</string>
+    <string name="message_gesture_lock_unlock">잠금 / 잠금 해제</string>
+    <string name="message_gesture_details">세부정보</string>
+    <string name="message_gesture_locked">이 메시지는 잠겨 있습니다. 먼저 잠금을 해제하세요.</string>
+    <string name="message_gesture_empty">이 메시지에는 복사하거나 공유할 텍스트가 없습니다.</string>
+    <string name="share_chat">채팅 공유</string>
+</resources>

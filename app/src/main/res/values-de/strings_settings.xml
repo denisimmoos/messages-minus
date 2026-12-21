@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">Erfahren, wann eine SMS-Nachricht zugestellt wurde</string>
     <string name="settings_theme_title">Design wählen</string>
     <string name="settings_pinned_title">Angeheftete Unterhaltungen</string>
-    <string name="settings_swipe_actions_title">Wischaktionen</string>
+    <string name="settings_swipe_actions_title">Chat wischen</string>
     <string name="settings_unread_top_title">Ungelesen oben</string>
     <string name="settings_scheduled_title">Geplante Nachrichten</string>
     <string name="settings_delayed_title">Verzögertes Senden</string>

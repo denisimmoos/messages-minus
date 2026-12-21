@@ -54,7 +54,7 @@
     <string name="settings_delivery_reports_subtitle">Savoir quand un message SMS est livré</string>
     <string name="settings_theme_title">Thème</string>
     <string name="settings_pinned_title">Conversations épinglées</string>
-    <string name="settings_swipe_actions_title">Gestes de balayage</string>
+    <string name="settings_swipe_actions_title">Balayer une conversation</string>
     <string name="settings_unread_top_title">Non lus en haut</string>
     <string name="settings_scheduled_title">Messages planifiés</string>
     <string name="settings_delayed_title">Envoi différé</string>
