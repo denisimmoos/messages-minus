@@ -20,4 +20,5 @@
     <string name="folder_archive_hint">직접 보관했거나 자동 정리로 옮겨진 메시지입니다. 보낸 사람을 열어 복원하거나 삭제하세요.</string>
     <string name="folder_archive_empty">보관된 메시지가 없습니다</string>
     <string name="folder_delete_all_confirm">%1$s의 이 메시지를 모두 영구 삭제할까요? 복원할 수 없습니다.</string>
+    <string name="folder_chip_count">%1$s · %2$d</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="copy_own_help">\\d{6} 比對六位數字： \"123456\".\n把驗證碼放在括號裡即可只複製這一部分: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) 忽略大小寫。\n[A-Z0-9]{6} 比對英文字母和數字組成的代碼，例如 \"A1B2C3\".\n儲存前請在測試欄位中試試看。</string>
     <string name="copy_save">儲存</string>
     <string name="copy_sheet_builtin">內建，唯讀。</string>
+    <string name="copy_sheet_builtin_note">內建，唯讀。%1$s</string>
     <string name="copy_sheet_copy">複製規則</string>
     <string name="copy_patterns_copied">已複製規則</string>
     <string name="otp_patterns_title">一次性驗證碼規則</string>

@@ -28,6 +28,7 @@
     <string name="copy_own_help">\\d{6} 는 숫자 6자리와 일치: \"123456\".\n그 부분만 복사하려면 코드를 괄호로 묶으세요: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i)는 대소문자를 무시합니다.\n[A-Z0-9]{6} 는 영문자와 숫자 코드와 일치: \"A1B2C3\".\n저장하기 전에 테스트 칸에서 확인해 보세요.</string>
     <string name="copy_save">저장</string>
     <string name="copy_sheet_builtin">기본 제공, 읽기 전용.</string>
+    <string name="copy_sheet_builtin_note">기본 제공, 읽기 전용. %1$s</string>
     <string name="copy_sheet_copy">패턴 복사</string>
     <string name="copy_patterns_copied">패턴을 복사했습니다</string>
     <string name="otp_patterns_title">일회용 코드 패턴</string>

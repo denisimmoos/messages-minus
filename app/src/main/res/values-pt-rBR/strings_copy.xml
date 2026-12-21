@@ -28,6 +28,7 @@
     <string name="copy_own_help">\\d{6} encontra seis dígitos: \"123456\".\nColoque o código entre parênteses para copiar só essa parte: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignora maiúsculas e minúsculas.\n[A-Z0-9]{6} encontra códigos de letras e dígitos como \"A1B2C3\".\nTeste no campo de teste antes de salvar.</string>
     <string name="copy_save">Salvar</string>
     <string name="copy_sheet_builtin">Integrado, somente leitura.</string>
+    <string name="copy_sheet_builtin_note">Integrado, somente leitura. %1$s</string>
     <string name="copy_sheet_copy">Copiar padrões</string>
     <string name="copy_patterns_copied">Padrões copiados</string>
     <string name="otp_patterns_title">Padrões de códigos de uso único</string>

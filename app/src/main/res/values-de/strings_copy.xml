@@ -28,6 +28,7 @@
     <string name="copy_own_help">\\d{6} findet sechs Ziffern: \"123456\".\nSetze den Code in Klammern, um nur diesen Teil zu kopieren: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignoriert Gross- und Kleinschreibung.\n[A-Z0-9]{6} findet Codes aus Buchstaben und Ziffern wie \"A1B2C3\".\nProbiere es vor dem Speichern im Testfeld aus.</string>
     <string name="copy_save">Speichern</string>
     <string name="copy_sheet_builtin">Eingebaut, nur lesen.</string>
+    <string name="copy_sheet_builtin_note">Eingebaut, nur lesen. %1$s</string>
     <string name="copy_sheet_copy">Muster kopieren</string>
     <string name="copy_patterns_copied">Muster kopiert</string>
     <string name="otp_patterns_title">Muster für Einmalcodes</string>

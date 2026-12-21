@@ -137,7 +137,7 @@ fun TapToCopyRoute(vm: AppViewModel, onBack: () -> Unit) {
     val typeSheets = CopyType.entries.associateWith { type ->
         PatternSheetContent(
             title = stringResource(CopyTypeLabels.title(type)),
-            note = stringResource(R.string.copy_sheet_builtin) + " " + stringResource(CopyTypeLabels.note(type)),
+            note = stringResource(R.string.copy_sheet_builtin_note, stringResource(CopyTypeLabels.note(type))),
             patterns = CopyableDetector.patternsOf(type)
         )
     }

@@ -28,6 +28,7 @@
     <string name="copy_own_help">الگوی ‏\\d{6}‏ شش رقم پیدا می‌کند: ۱۲۳۴۵۶.\nکد را در پرانتز بگذارید تا فقط همان بخش کپی شود.\nعلامت ‏(?i)‏ بزرگی و کوچکی حروف را نادیده می‌گیرد.\nالگوی ‏[A-Z0-9]{6}‏ کدهای حرف و رقم را پیدا می‌کند.\nپیش از ذخیره در فیلد آزمایشی امتحانش کنید.</string>
     <string name="copy_save">ذخیره</string>
     <string name="copy_sheet_builtin">داخلی، فقط خواندنی.</string>
+    <string name="copy_sheet_builtin_note">داخلی، فقط خواندنی. %1$s</string>
     <string name="copy_sheet_copy">کپی الگوها</string>
     <string name="copy_patterns_copied">الگوها کپی شد</string>
     <string name="otp_patterns_title">الگوهای کد یک‌بارمصرف</string>

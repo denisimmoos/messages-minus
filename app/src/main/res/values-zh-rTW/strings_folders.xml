@@ -20,4 +20,5 @@
     <string name="folder_archive_hint">你封存的訊息，或由自動清理移至此處的訊息。開啟寄件者即可還原或刪除。</string>
     <string name="folder_archive_empty">沒有已封存的訊息</string>
     <string name="folder_delete_all_confirm">要永久刪除來自 %1$s 的所有這些訊息嗎？刪除後無法還原。</string>
+    <string name="folder_chip_count">%1$s · %2$d</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="copy_own_help">\\d{6} находит шесть цифр: \"123456\".\nЗаключите код в скобки, чтобы копировать только эту часть: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) не различает регистр.\n[A-Z0-9]{6} находит коды из букв и цифр, например \"A1B2C3\".\nПроверьте его в проверочном поле перед сохранением.</string>
     <string name="copy_save">Сохранить</string>
     <string name="copy_sheet_builtin">Встроенный, только чтение.</string>
+    <string name="copy_sheet_builtin_note">Встроенный, только чтение. %1$s</string>
     <string name="copy_sheet_copy">Копировать шаблоны</string>
     <string name="copy_patterns_copied">Шаблоны скопированы</string>
     <string name="otp_patterns_title">Шаблоны одноразовых кодов</string>
