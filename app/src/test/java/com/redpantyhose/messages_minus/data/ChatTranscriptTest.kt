@@ -23,6 +23,31 @@ class ChatTranscriptTest {
     }
 
     @Test
+    fun receivedMessagesCarryTheSendersNumber() {
+        val text = ChatTranscript.format(
+            listOf(
+                Entry("Priya Raman", 10, "Dinner?", number = "+1 555 0101"),
+                Entry("You", 20, "Yes")
+            ),
+            time
+        )
+        assertEquals("Priya Raman (+1 555 0101) · t10\nDinner?\n\nYou · t20\nYes", text)
+    }
+
+    @Test
+    fun anUnknownSenderIsNamedByTheNumberOnce() {
+        assertEquals("+1 555 0101", ChatTranscript.senderLabel("+1 555 0101", "+1 555 0101"))
+        assertEquals("+1 555 0101", ChatTranscript.senderLabel("+15550101", "+1 555 0101"))
+        assertEquals("HDFCBK", ChatTranscript.senderLabel("HDFCBK", "HDFCBK"))
+        assertEquals("+1 555 0101", ChatTranscript.senderLabel("", "+1 555 0101"))
+        assertEquals("You", ChatTranscript.senderLabel("You", null))
+        assertEquals(
+            "Priya Raman (+15550101)",
+            ChatTranscript.senderLabel("\u2068Priya Raman\u2069", "\u200E+15550101")
+        )
+    }
+
+    @Test
     fun messagesWithoutTextAreLeftOut() {
         val text = ChatTranscript.format(listOf(Entry("A", 1, " "), Entry("B", 2, "hi")), time)
         assertEquals("B · t2\nhi", text)

@@ -1343,8 +1343,10 @@ fun ChatScreen(
         showForwardPicker = true
     }
 
+    fun senderAddress(m: Message): String = m.address.ifBlank { convo?.address ?: "" }
+
     fun senderName(m: Message): String {
-        val address = m.address.ifBlank { convo?.address ?: "" }
+        val address = senderAddress(m)
         return vm.contactNameFor(address)
             ?: convo?.name?.takeIf { address == convo?.address && it.isNotBlank() }
             ?: formatPhoneNumber(address)
@@ -1352,12 +1354,12 @@ fun ChatScreen(
 
     fun shareSelection() {
         val picked = messages.filter { it.id in selectedMessageIds }
-        // Several messages go out as a transcript with sender and time (#33);
-        // one message stays its plain text, as before.
-        if (picked.distinctBy { if (it.sysId != 0L) it.sysId else -it.id }.size > 1) {
-            val transcript = TranscriptShare.text(
-                context, picked, unlockedIds, vm.settings.hideLinks, ::senderName
-            )
+        // Shared messages carry sender, number and time (#33). A hidden locked
+        // message has no transcript and falls back to the "@Lock" placeholder.
+        val transcript = TranscriptShare.text(
+            context, picked, unlockedIds, vm.settings.hideLinks, ::senderAddress, ::senderName
+        )
+        if (transcript.isNotBlank()) {
             TranscriptShare.share(context, convo?.name ?: "", transcript)
             return
         }
@@ -1467,7 +1469,7 @@ fun ChatScreen(
     /** The whole chat as text with sender and time, from the chat's ⋮ menu (#33). */
     fun shareWholeChat() {
         val text = TranscriptShare.text(
-            context, messages, unlockedIds, vm.settings.hideLinks, ::senderName
+            context, messages, unlockedIds, vm.settings.hideLinks, ::senderAddress, ::senderName
         )
         TranscriptShare.share(context, convo?.name ?: "", text)
     }

@@ -14,12 +14,16 @@ import java.util.Date
 /** Shares several messages or a whole chat with sender and time (#33). */
 internal object TranscriptShare {
 
-    /** Hidden locked messages are left out; links follow the Hide links setting, like Copy. */
+    /**
+     * Hidden locked messages are left out; links follow the Hide links setting,
+     * like Copy. [numberOf] gives a received message's sender address.
+     */
     fun text(
         context: Context,
         messages: List<Message>,
         unlockedIds: Set<Long>,
         hideLinks: Boolean,
+        numberOf: (Message) -> String,
         senderOf: (Message) -> String
     ): String {
         val me = context.getString(R.string.notif_you)
@@ -29,7 +33,8 @@ internal object TranscriptShare {
                 ChatTranscript.Entry(
                     sender = if (m.isMe) me else senderOf(m),
                     timestamp = m.timestamp,
-                    body = if (hideLinks) hideUrls(m.body) else m.body
+                    body = if (hideLinks) hideUrls(m.body) else m.body,
+                    number = if (m.isMe) null else numberOf(m)
                 )
             }
         val format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)

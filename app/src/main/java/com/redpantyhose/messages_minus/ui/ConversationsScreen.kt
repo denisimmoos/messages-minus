@@ -1556,7 +1556,10 @@ internal fun SearchScopeChips(selected: SearchScope, onSelect: (SearchScope) -> 
 /** Double-tap on a chat in the list: the whole chat as text with sender and time (#33). */
 private suspend fun shareConversation(context: android.content.Context, vm: AppViewModel, convo: Conversation) {
     val messages = vm.messages(convo.id).first()
-    val text = TranscriptShare.text(context, messages, emptySet(), vm.settings.hideLinks) { m ->
+    val text = TranscriptShare.text(
+        context, messages, emptySet(), vm.settings.hideLinks,
+        numberOf = { m -> m.address.ifBlank { convo.address } }
+    ) { m ->
         val address = m.address.ifBlank { convo.address }
         vm.contactNameFor(address)
             ?: convo.name.takeIf { address == convo.address && it.isNotBlank() }
