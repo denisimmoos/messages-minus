@@ -26,6 +26,6 @@ description: >
 
 - Write real translations, not English copies. A word that is the same in English (for example "Spammers" in Spanish) still needs a native wording when the key is tracked.
 - Escape apostrophes (`l\'arrivée`).
-- Brand and technical names stay as they are: "M⁻", "SMS", "MMS", "PIN", "Amoled".
+- Brand and technical names stay as they are: "M⁻", "SMS", "MMS", "PIN".
 - Removing a feature removes its strings from all 14 locales and from the tests' key lists.
 - This fork edits the translation files directly (upstream's Crowdin setup was removed).

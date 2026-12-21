@@ -51,7 +51,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 - **Removing "unused" imports can break Kotlin delegates.** `by remember { mutableStateOf(…) }` needs `getValue`/`setValue` imports, which never appear by name.
 - Compose's `Color.red/green/blue` are `Float` 0..1, not packed ARGB: scale and round before formatting.
 - A new `when` key in `MainActivity`'s `AnimatedContent` looks like a route to `NavTransitionDepthTest`: add it to `NON_ROUTE_WHEN_KEYS` if it is not a screen.
-- "Amoled", "SMS", "PIN" and the app name stay untranslated.
+- "SMS", "PIN" and the app name stay untranslated.
 - **Every Block is Mark as spam.** The chat menu, the contact page, the swipe action and the long-press sheet all open `MarkAsSpamDialog`; there is no silent block.
 - **A removed setting's key goes into `SettingsStore.RETIRED_KEYS`**, so upgraded installs drop it (`SpamModeTest` pins the list).
 - **Auto-cleanup is for 1:1 chats only:** `SenderCleanupPolicy.offeredFor(members)` is `members.size <= 1`.

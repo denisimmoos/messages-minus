@@ -106,7 +106,13 @@ The things you do every day.
 <summary><code>List, swipe, share and schedule</code></summary>
 
 **Pin**\
-Long press a chat, then **Pin**. Pinned chats stay at the top.
+Long press a chat, then **Pin**. Pinned chats stay at the top. The rest are newest first.
+
+**Links**\
+Links in a message are underlined. Tapping one asks before it opens.
+
+**Two SIMs**\
+With two SIMs in the phone, each message shows which SIM it went through. With one SIM it shows nothing.
 
 **Swipe a chat**\
 Swipe a chat left or right to archive, delete, mark read or mark as spam. Choose the actions in **Settings > Chats > Swipe a chat**.
@@ -167,7 +173,10 @@ Most messages need no app at all.
 <summary><code>Actions and sounds</code></summary>
 
 **OTP, Copy, Reply, Mark as read**\
-Buttons on the notification, at most three, in that order. **OTP** copies the code. Switch Reply and Mark as read on or off in **Settings > Notifications**.
+Buttons on the notification, at most three, in that order. **OTP** copies the code. Reply and Mark as read always show when there is room.
+
+**Sounds**\
+A sent message plays a short sound. The sound of a new message, or none, is set in Android: **Settings > Notifications > Manage in system settings**.
 
 **Suggested replies**\
 One-tap answers above the message box and on the notification.
