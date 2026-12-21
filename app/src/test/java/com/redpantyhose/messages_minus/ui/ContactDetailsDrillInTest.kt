@@ -2,7 +2,6 @@ package com.redpantyhose.messages_minus.ui
 
 import java.io.File
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -11,7 +10,7 @@ import org.junit.Test
  *
  * The "Notification profile" row is a switch and, while the chat has a channel,
  * a way into Android's page for it. Nothing on screen said that: the row looked
- * exactly like the Bubbles switch beside it, which only toggles. The reporter
+ * exactly like a switch that only toggles. The reporter
  * pointed at Android Settings, which marks the difference with a chevron and a
  * hairline before the switch.
  *
@@ -23,8 +22,8 @@ class ContactDetailsDrillInTest {
 
     @Test
     fun theRowTakesADrillInFlagThatDefaultsOff() {
-        // Default-off keeps the switch-only rows (Bubbles, and any future one)
-        // from advertising a page they do not have.
+        // Default-off keeps switch-only rows from advertising a page they do
+        // not have.
         assertTrue(
             "DetailCardRow must accept a drillIn flag",
             Regex("""(?:private|internal|public)?\s*fun DetailCardRow\([\s\S]{0,400}?drillIn: Boolean = false""")
@@ -57,7 +56,7 @@ class ContactDetailsDrillInTest {
     @Test
     fun theNotificationRowShowsItOnlyWhileTheChannelExists() {
         val row = screen.substringAfter("R.string.contact_notification_profile")
-            .substringBefore("contact_bubble_conversation")
+            .substringBefore("R.string.spam_mark")
         assertTrue(
             "the flag must follow the channel state, the same boolean that gates onClick",
             row.contains("drillIn = channelOn"),
@@ -69,18 +68,11 @@ class ContactDetailsDrillInTest {
     }
 
     @Test
-    fun theBubblesRowDoesNotAdvertiseADrillIn() {
-        // It is a plain switch: a chevron there would open nothing.
+    fun onlyTheNotificationRowAdvertisesADrillIn() {
         assertEquals(
             "only the notification row may claim to open a page",
             1,
             Regex("""drillIn = """).findAll(screen).count(),
-        )
-        val bubbles = screen.substringAfter("R.string.contact_bubble_conversation")
-            .substringBefore("R.string.spam_mark")
-        assertFalse(
-            "the bubbles row must stay a plain switch",
-            bubbles.contains("drillIn"),
         )
     }
 

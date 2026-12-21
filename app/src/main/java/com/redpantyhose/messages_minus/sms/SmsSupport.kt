@@ -398,18 +398,6 @@ object NotificationHelper {
         nm.deleteNotificationChannel(id)
     }
 
-    /** Whether the user has allowed bubbles for the app, read from the platform. */
-    internal fun bubblesAllowed(context: Context): Boolean =
-        context.getSystemService(NotificationManager::class.java)?.areBubblesAllowed() == true
-
-    /** Channel ids whose live settings allow bubbles, for Diagnostics. */
-    internal fun bubbleChannels(context: Context): List<String> =
-        context.getSystemService(NotificationManager::class.java)
-            ?.notificationChannels
-            ?.filter { it.canBubble() }
-            ?.map { it.id }
-            ?.sorted()
-            .orEmpty()
 
     /** Live importance of a specific channel, or IMPORTANCE_NONE when absent. */
     internal fun channelImportanceFor(context: Context, channelId: String): Int =
@@ -587,7 +575,7 @@ object NotificationHelper {
         ).build()
 
         val senderName = app.repository.contactNameFor(from) ?: from
-        // The person's own picture in the panel and in the bubble (#354
+        // The person's own picture in the panel and in the shortcut (#354
         // follow-up); privacy mode keeps the identity out of the shade's
         // large-icon slot as well.
         val avatar = if (privacyMode) null else ConversationAvatar.forAddress(context, from)
@@ -602,17 +590,14 @@ object NotificationHelper {
             else -> body
         }
 
-        // A conversation bubble needs a published long-lived shortcut; when one
-        // cannot be published (shortcut updates are rate limited) the same
-        // notification still posts, just without a bubble.
-        val bubbleConversationId = convoId?.takeIf {
-            // The platform's own bubbles page is the app-wide switch; this is
-            // the per-conversation one, set from the chat's details screen.
-            app.repository.settings.bubblesFor(it) &&
-                NotificationBubble.shouldAttach(it, replyable)
+        // A conversation notification needs a published long-lived shortcut;
+        // when one cannot be published (shortcut updates are rate limited) the
+        // same notification still posts, just as an ordinary one.
+        val shortcutConversationId = convoId?.takeIf {
+            ConversationShortcut.shouldAttach(it, replyable)
         }
-        val bubbleReady = !privacyMode && bubbleConversationId != null &&
-            NotificationBubble.ensureShortcut(context, bubbleConversationId, from, senderName)
+        val shortcutReady = !privacyMode && shortcutConversationId != null &&
+            ConversationShortcut.ensureShortcut(context, shortcutConversationId, from, senderName)
 
         // The channel carries the selected tone; the platform plays the channel
         // sound. The per-notification sound is kept in sync so status dumps and
@@ -640,19 +625,16 @@ object NotificationHelper {
                 )
             )
         avatar?.let { builder.setLargeIcon(it.bitmap) }
-        if (bubbleConversationId != null && bubbleReady) {
+        if (shortcutConversationId != null && shortcutReady) {
             try {
-                builder.setShortcutId(NotificationBubble.shortcutId(bubbleConversationId))
+                builder.setShortcutId(ConversationShortcut.shortcutId(shortcutConversationId))
                 builder.addPerson(
                     Person.Builder().setName(senderName).setKey(from).setImportant(true)
                         .setIcon(avatar?.icon)
                         .build()
                 )
-                builder.setBubbleMetadata(
-                    NotificationBubble.metadata(context, from, bubbleConversationId, reqCode + 4000)
-                )
             } catch (e: Exception) {
-                android.util.Log.w("NotificationBubble", "attach conversation $bubbleConversationId: $e")
+                android.util.Log.w("ConversationShortcut", "attach conversation $shortcutConversationId: $e")
             }
         }
         if (convoId != null) {
@@ -687,7 +669,7 @@ object NotificationHelper {
         if (OtpNotificationPolicy.carriesCode(text)) {
             // NotificationCompat has no setSensitive(); VISIBILITY_PRIVATE plus a
             // redacted public version is the equivalent: the lock screen and any
-            // listener get the public one, the app and its bubbles get the code.
+            // listener get the public one, the app gets the code.
             builder.setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             builder.setPublicVersion(
                 NotificationCompat.Builder(context, channelId)
@@ -775,21 +757,21 @@ object NotificationHelper {
     /**
      * A contact edit — a new picture or a new name — has to reach the things
      * the app already drew: the avatar cache holds a built icon for ten
-     * minutes, a published bubble shortcut keeps the icon it was first
+     * minutes, a published conversation shortcut keeps the icon it was first
      * published with, and the shade's notification keeps the large icon it was
-     * posted with. Redrawing all three is what makes a bubble follow the
-     * contact instead of showing the previous image (#441).
+     * posted with. Redrawing all three is what makes the notification follow
+     * the contact instead of showing the previous image (#441).
      */
     fun refreshContactAvatars(context: Context) {
         ConversationAvatar.invalidate()
         val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
-        val ids = NotificationBubble.publishedShortcutIds(context)
+        val ids = ConversationShortcut.publishedShortcutIds(context)
             .mapNotNull { it.removePrefix("conversation_").toLongOrNull() }
         Thread({
             for (id in ids) {
                 val address = app.repository.addressForConversationBlocking(id) ?: continue
                 val name = app.repository.contactNameFor(address) ?: address
-                NotificationBubble.ensureShortcut(context, id, address, name)
+                ConversationShortcut.ensureShortcut(context, id, address, name)
             }
             // Silent: the pictures change, the messages they announce do not.
             repostUnread(context)
@@ -894,15 +876,7 @@ object NotificationHelper {
      * shade kept claiming unread messages that no longer existed.
      */
     fun cancelAll(context: Context) {
-        val nm = context.getSystemService(android.app.NotificationManager::class.java) ?: return
-        // Cancelling a notification collapses its bubble. A live bubble is a
-        // conversation the user has open in front of them, so "mark all as read"
-        // must read everything else and leave that one alone — the same rule
-        // clearConversationNotification applies to a single thread.
-        nm.activeNotifications.forEach { posted ->
-            if (BubbleHost.holds(posted.id.toLong())) return@forEach
-            nm.cancel(posted.tag, posted.id)
-        }
+        NotificationManagerCompat.from(context).cancelAll()
     }
 
     fun clearConversationNotification(
@@ -910,28 +884,7 @@ object NotificationHelper {
         conversationId: Long?,
         address: String? = null
     ) {
-        // Cancelling a notification cancels its bubble, and reading the thread
-        // is exactly what opens a bubble. A live bubble host owns the
-        // notification and dismisses it when the bubble closes.
-        if (BubbleHost.holds(conversationId)) return
         val ids = BadgePolicy.idsToDismiss(conversationId, address?.hashCode()) ?: return
-        val nm = NotificationManagerCompat.from(context)
-        nm.cancel(ids.first)
-        nm.cancel("failed", ids.second)
-    }
-
-    /**
-     * Opening a thread full-screen must retire its floating bubble (#354):
-     * the live bubble still floats over the chat screen it now duplicates.
-     * Cancelling the notification is what collapses the bubble. Without a
-     * live bubble this is a no-op — [clearConversationNotification] covers
-     * the ordinary dismissal.
-     */
-    fun retireBubbleForFullChat(context: Context, conversationId: Long?) {
-        if (conversationId == null) return
-        if (!BubbleHost.holds(conversationId)) return
-        BubbleHost.leave(conversationId)
-        val ids = BadgePolicy.idsToDismiss(conversationId, null) ?: return
         val nm = NotificationManagerCompat.from(context)
         nm.cancel(ids.first)
         nm.cancel("failed", ids.second)
@@ -941,20 +894,14 @@ object NotificationHelper {
      *  the badge sums the numbers of the app's live notifications, and this
      *  sender's notification keeps its unread number until it is cancelled —
      *  the messages it covered stay unread in the blocked folder, and the
-     *  ones that follow a block are never posted to replace it (#345). A
-     *  notification a live bubble host owns is left alone, like above. */
+     *  ones that follow a block are never posted to replace it (#345). */
     fun clearBlockedConversationNotifications(
         context: Context,
         conversationIds: List<Long>,
         address: String
     ) {
-        // One of the entries can be the address-hash id show() posts when the
-        // sender had no conversation row; a held bubble is always identified
-        // by its conversation id.
-        val held = conversationIds.filter { BubbleHost.holds(it) }.map { it.toInt() }.toSet()
         val nm = NotificationManagerCompat.from(context)
         for (id in BadgePolicy.idsToDismissOnBlock(conversationIds, address)) {
-            if (id in held) continue
             nm.cancel(id)
             nm.cancel("failed", id)
         }

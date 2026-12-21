@@ -86,7 +86,7 @@ class AttachTrayWiringTest {
             "Back must close the tray instead of leaving the conversation",
             chat.contains("BackHandler(enabled = attachOpen) { attachOpen = false }")
         )
-        val leaveChat = chat.indexOf("BackHandler(enabled = backHandled, onBack = ::leaveChat)")
+        val leaveChat = chat.indexOf("BackHandler(onBack = ::leaveChat)")
         val trayBack = chat.indexOf("BackHandler(enabled = attachOpen)")
         assertTrue(
             "the tray's handler is registered after leave-chat, so it wins",

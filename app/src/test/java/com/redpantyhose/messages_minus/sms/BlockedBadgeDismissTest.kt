@@ -49,15 +49,6 @@ class BlockedBadgeDismissTest {
     }
 
     @Test
-    fun aHeldBubbleIsLeftToItsHost() {
-        assertTrue(
-            "cancel skips a live bubble host, mirroring clearConversationNotification",
-            Regex("""clearBlockedConversationNotifications\([\s\S]*?BubbleHost\.holds\(it\)""")
-                .containsMatchIn(sms)
-        )
-    }
-
-    @Test
     fun theConversationRowsQueueMatchesTheBlockedFlag() {
         // Numbers blocked flag both address spellings; cancelling must query
         // the same rows so notification and flag never disagree.

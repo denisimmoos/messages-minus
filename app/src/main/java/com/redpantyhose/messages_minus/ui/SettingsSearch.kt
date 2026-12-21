@@ -49,7 +49,6 @@ object SettingsSearch {
             R.string.settings_scheduled_title,
             R.string.settings_pin_sim_card,
             R.string.settings_notif_title,
-            R.string.settings_bubbles_title,
             R.string.settings_theme_title,
             R.string.settings_applock_title,
             R.string.settings_privacy_title,
@@ -86,7 +85,6 @@ object SettingsSearch {
             R.string.settings_notif_action_reply_title,
             R.string.settings_notif_action_mark_read_title,
             R.string.settings_notif_action_delete_title,
-            R.string.settings_bubble_back_closes_title,
             R.string.settings_suggested_replies_title,
             R.string.settings_notif_manage_channels)
         screen(Route.AUTO_DELETE, R.string.settings_retention_title,

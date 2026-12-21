@@ -80,21 +80,6 @@ class NotificationDismissTest {
     }
 
     @Test
-    fun markAllReadLeavesALiveBubbleAlone() {
-        // Cancelling a notification collapses its bubble, so the sweep must skip
-        // the conversation the user has open in a bubble.
-        assertTrue(
-            "the sweep must not call the blanket cancelAll()",
-            !support.contains("NotificationManagerCompat.from(context).cancelAll()")
-        )
-        assertTrue(
-            "it must walk the active notifications and skip held bubbles",
-            support.contains("nm.activeNotifications.forEach") &&
-                support.contains("if (BubbleHost.holds(posted.id.toLong())) return@forEach")
-        )
-    }
-
-    @Test
     fun theMarkerIsMonotonic() {
         assertTrue(
             "a later dismissal must not lower an earlier marker",

@@ -63,12 +63,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Messages">
 
-        <!-- allowEmbedded + resizeableActivity are what let a conversation
-             notification float as a bubble (#354); without both the platform
-             falls back to a plain notification. -->
         <activity
             android:name=".MainActivity"
-            android:allowEmbedded="true"
             android:exported="true"
             android:launchMode="singleTop"
             android:resizeableActivity="true"
@@ -141,25 +137,6 @@
                 <data android:mimeType="image/*" />
             </intent-filter>
         </activity>
-
-        <!-- The bubble's own window. A plain subclass of MainActivity so it can
-             carry a launch mode and task affinity MainActivity cannot: a
-             bubble tapped while the app is on screen must get a task of its own
-             instead of being folded into the resumed singleTop one (#354).
-             Lane6 patch-note (integrator, device-verify first): exported=true
-             lets any app launch this chat window directly. The bubble is
-             started by this app's own PendingIntent, so exported=false should
-             still work — but flip it only after verifying on a device that
-             bubbles still open, expand and answer Back. Not flipped here. -->
-        <activity
-            android:name=".BubbleChatActivity"
-            android:allowEmbedded="true"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:launchMode="standard"
-            android:resizeableActivity="true"
-            android:taskAffinity="com.redpantyhose.messages_minus.bubble"
-            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".sms.FullScreenSmsActivity"

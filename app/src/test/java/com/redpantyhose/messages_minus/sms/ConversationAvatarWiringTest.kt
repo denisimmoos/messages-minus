@@ -7,12 +7,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * #354 follow-up: every conversation's bubble and notification showed the app's
- * launcher icon, because the bubble object drew `R.mipmap.ic_launcher` once and
- * reused it, and the poster built every `Person` on `R.drawable.ic_stat_message`.
+ * #354 follow-up: every conversation's notification showed the app's launcher
+ * icon, because the shortcut object drew `R.mipmap.ic_launcher` once and reused
+ * it, and the poster built every `Person` on `R.drawable.ic_stat_message`.
  *
- * The picture now comes from one place — [ConversationAvatar] — so the bubble,
- * the shortcut, the panel avatar and the in-app list cannot drift apart.
+ * The picture now comes from one place — [ConversationAvatar] — so the
+ * shortcut, the panel avatar and the in-app list cannot drift apart.
  */
 class ConversationAvatarWiringTest {
 
@@ -23,23 +23,20 @@ class ConversationAvatarWiringTest {
     private fun src(relative: String): String = File(app, "java/com/redpantyhose/messages_minus/$relative").readText()
 
     @Test
-    fun theBubbleAndTheShortcutUseTheChataOwnPicture() {
-        val bubble = src("sms/NotificationBubble.kt")
+    fun theShortcutUsesTheChatsOwnPicture() {
+        val shortcut = src("sms/ConversationShortcut.kt")
         assertFalse(
-            "the bubble still paints the launcher icon for every conversation",
-            bubble.contains("ic_launcher")
+            "the shortcut still paints the launcher icon for every conversation",
+            shortcut.contains("ic_launcher")
         )
         assertTrue(
             "the shortcut icon is not the conversation's own picture",
-            bubble.contains("ConversationAvatar.forAddress(context, address).icon")
-        )
-        assertTrue(
-            "the bubble metadata still uses a shared icon",
-            bubble.contains("BubbleMetadata.Builder(") && bubble.contains("ConversationAvatar.forAddress")
+            shortcut.contains("ConversationAvatar.forAddress(context, address)") &&
+                shortcut.contains(".setIcon(icon.icon)")
         )
         assertFalse(
             "a process-wide icon cache is back, so every chat shares one picture",
-            bubble.contains("cachedIcon")
+            shortcut.contains("cachedIcon")
         )
     }
 

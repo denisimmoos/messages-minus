@@ -35,7 +35,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Block
-import androidx.compose.material.icons.rounded.ChatBubble
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Edit
@@ -177,10 +176,6 @@ onBack: () -> Unit,
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     var showBlockDialog by remember { mutableStateOf(false) }
-    val bubbleRevision by vm.settings.revision.collectAsStateWithLifecycle()
-    var bubbleEnabled by remember(bubbleRevision) {
-        mutableStateOf(vm.settings.bubblesFor(conversationId))
-    }
     var numberIsBlocked by remember { mutableStateOf(false) }
     LaunchedEffect(address) { numberIsBlocked = vm.isNumberBlocked(address) }
 
@@ -496,19 +491,6 @@ onBack: () -> Unit,
                         { vm.openConversationChannelSettings(conversationId) }
                     } else {
                         null
-                    }
-                )
-                DetailCardRow(
-                    icon = Icons.Rounded.ChatBubble,
-                    title = stringResource(R.string.contact_bubble_conversation),
-                    trailing = {
-                        Switch(
-                            checked = bubbleEnabled,
-                            onCheckedChange = {
-                                bubbleEnabled = it
-                                vm.settings.setBubblesFor(conversationId, it)
-                            },
-                        )
                     }
                 )
                 // Blocking one member would block the whole thread, so a group has

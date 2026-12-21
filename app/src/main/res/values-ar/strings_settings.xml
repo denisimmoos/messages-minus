@@ -53,12 +53,8 @@
     <string name="settings_notif_action_delete_subtitle">إظهار زر الحذف في الإشعار</string>
     <string name="settings_suggested_replies_title">الردود المقترحة</string>
     <string name="settings_suggested_replies_subtitle">اقترح ردودًا بلمسة واحدة فوق مربع الرسالة وعلى الإشعار</string>
-    <string name="settings_bubble_back_closes_title">إغلاق الفقاعة بزر الرجوع</string>
-    <string name="settings_bubble_back_closes_subtitle">عند الإيقاف: يُبقي زر الرجوع الفقاعة مفتوحة</string>
     <string name="settings_delivery_reports_title">تقارير التسليم</string>
     <string name="settings_delivery_reports_subtitle">معرفة متى يتم تسليم رسالة SMS</string>
-    <string name="settings_bubbles_title">الفقاعات</string>
-    <string name="contact_bubble_conversation">إظهار في فقاعة</string>
     <string name="settings_theme_title">اختيار المظهر</string>
     <string name="settings_pinned_title">المحادثات المثبّتة</string>
     <string name="settings_swipe_actions_title">إجراءات التمرير</string>

@@ -16,7 +16,7 @@ class SettingsStore(context: Context) {
     init {
         // Written once, on a fresh install, so a later update keeps the look the
         // user first saw instead of falling back with the package's age.
-        val stale = RETIRED_KEYS.filter(prefs::contains)
+        val stale = staleKeys(prefs.all.keys)
         if (stale.isNotEmpty()) prefs.edit().apply { stale.forEach(::remove) }.apply()
     }
 
@@ -52,7 +52,6 @@ class SettingsStore(context: Context) {
         const val KEY_UNREAD_AT_TOP_ENABLED = "unread_at_top_enabled"
         const val KEY_PINCH_ZOOM = "pinch_zoom_enabled"
         const val KEY_NOTIF_CLEARED_PREFIX = "notif_cleared_"
-        const val KEY_BUBBLE_OFF_PREFIX = "bubble_off_"
         const val KEY_DELAYED_SENDING_ENABLED = "delayed_sending_enabled"
         const val KEY_DELAY_SECONDS = "delay_seconds"
         const val KEY_HIGHLIGHT_LINKS = "highlight_links"
@@ -76,7 +75,6 @@ class SettingsStore(context: Context) {
         const val KEY_NOTIF_ACTION_REPLY = "notif_action_reply"
         const val KEY_NOTIF_ACTION_MARK_READ = "notif_action_mark_read"
         const val KEY_NOTIF_ACTION_DELETE = "notif_action_delete"
-        const val KEY_BUBBLE_BACK_CLOSES = "bubble_back_closes"
         const val KEY_SUGGESTED_REPLIES = "suggested_replies_enabled"
         const val KEY_SHOW_SIM_INDICATOR = "show_sim_indicator"
         const val KEY_EMOJI_BUTTON = "emoji_button_enabled"
@@ -94,8 +92,17 @@ class SettingsStore(context: Context) {
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
             "retention_keyword_messages", "use_new_ui", "archiving_enabled",
             "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system",
-            "default_sms_prompt_seen"
+            "default_sms_prompt_seen", "bubble_back_closes"
         )
+
+        /** Per-conversation preferences of removed features: one key per chat. */
+        val RETIRED_KEY_PREFIXES = setOf("bubble_off_")
+
+        /** The stored keys an upgraded install drops. */
+        fun staleKeys(stored: Set<String>): List<String> =
+            stored.filter { key ->
+                key in RETIRED_KEYS || RETIRED_KEY_PREFIXES.any(key::startsWith)
+            }
         const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
         const val KEY_PERIODIC_BACKUP = "periodic_backup_enabled"
@@ -318,15 +325,6 @@ class SettingsStore(context: Context) {
         prefs.edit().putLong(KEY_NOTIF_CLEARED_PREFIX + conversationId, upTo).apply()
     }
 
-    /** Whether this conversation's notifications may float as a bubble. */
-    fun bubblesFor(conversationId: Long): Boolean =
-        !prefs.getBoolean(KEY_BUBBLE_OFF_PREFIX + conversationId, false)
-
-    fun setBubblesFor(conversationId: Long, enabled: Boolean) {
-        prefs.edit().putBoolean(KEY_BUBBLE_OFF_PREFIX + conversationId, !enabled).apply()
-        _revision.value++
-    }
-
     var pinchZoomEnabled: Boolean
         get() = prefs.getBoolean(KEY_PINCH_ZOOM, true)
         set(v) { prefs.edit().putBoolean(KEY_PINCH_ZOOM, v).apply(); _revision.value++ }
@@ -388,16 +386,6 @@ class SettingsStore(context: Context) {
     var notifActionDelete: Boolean
         get() = prefs.getBoolean(KEY_NOTIF_ACTION_DELETE, true)
         set(v) { prefs.edit().putBoolean(KEY_NOTIF_ACTION_DELETE, v).apply(); _revision.value++ }
-
-    /**
-     * Whether Back closes a conversation bubble (#354 follow-up). Off by
-     * default: Back inside a bubble returns to the conversation list and leaves
-     * the bubble on screen, because closing the chat is what the bubble exists
-     * to avoid. Turning it on restores the plain "Back dismisses it" behaviour.
-     */
-    var bubbleBackCloses: Boolean
-        get() = prefs.getBoolean(KEY_BUBBLE_BACK_CLOSES, false)
-        set(v) { prefs.edit().putBoolean(KEY_BUBBLE_BACK_CLOSES, v).apply(); _revision.value++ }
 
     /**
      * One-tap replies above the composer and on the notification (#483). Off by

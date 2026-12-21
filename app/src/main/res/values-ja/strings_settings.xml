@@ -53,12 +53,8 @@
     <string name="settings_notif_action_delete_subtitle">通知に削除ボタンを表示</string>
     <string name="settings_suggested_replies_title">返信の候補</string>
     <string name="settings_suggested_replies_subtitle">メッセージ欄の上と通知にワンタップの返信を表示します</string>
-    <string name="settings_bubble_back_closes_title">戻るでバブルを閉じる</string>
-    <string name="settings_bubble_back_closes_subtitle">オフ: 戻るを押してもバブルは開いたままになります</string>
     <string name="settings_delivery_reports_title">配信レポート</string>
     <string name="settings_delivery_reports_subtitle">SMSメッセージが配信されたかどうかを確認</string>
-    <string name="settings_bubbles_title">バブル</string>
-    <string name="contact_bubble_conversation">バブルで表示</string>
     <string name="settings_theme_title">テーマを選択</string>
     <string name="settings_pinned_title">ピン留めされた会話</string>
     <string name="settings_swipe_actions_title">スワイプアクション</string>

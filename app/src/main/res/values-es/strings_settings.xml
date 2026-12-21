@@ -53,12 +53,8 @@
     <string name="settings_notif_action_delete_subtitle">Mostrar un botón de eliminar en la notificación</string>
     <string name="settings_suggested_replies_title">Respuestas sugeridas</string>
     <string name="settings_suggested_replies_subtitle">Ofrecer respuestas de un toque sobre el cuadro de mensaje y en la notificación</string>
-    <string name="settings_bubble_back_closes_title">Cerrar la burbuja con Atrás</string>
-    <string name="settings_bubble_back_closes_subtitle">Desactivado: Atrás deja la burbuja abierta</string>
     <string name="settings_delivery_reports_title">Informes de entrega</string>
     <string name="settings_delivery_reports_subtitle">Conoce cuándo se entrega un mensaje SMS</string>
-    <string name="settings_bubbles_title">Burbujas</string>
-    <string name="contact_bubble_conversation">Mostrar en una burbuja</string>
     <string name="settings_theme_title">Elegir tema</string>
     <string name="settings_pinned_title">Conversaciones fijas</string>
     <string name="settings_swipe_actions_title">Acciones al deslizar</string>

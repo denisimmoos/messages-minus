@@ -7,11 +7,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * #354 follow-up, second round: "the bubble of a conversation, when it opens
- * once, won't get locked on screen lock".
+ * #354 follow-up, second round: an open chat window "won't get locked on
+ * screen lock".
  *
  * `LockSession` already ended on `ACTION_SCREEN_OFF`, but a window only read it
- * once, when it was built. An open bubble was therefore never rebuilt by the
+ * once, when it was built. An open window was therefore never rebuilt by the
  * lock and kept showing its chat. The gate now re-reads the same session on
  * resume; these cases pin the rule itself and the wiring that applies it.
  */
@@ -51,15 +51,6 @@ class AppLockGateTest {
         assertTrue(
             "the resumed window does not fall back into the locked state",
             Regex("appUnlocked\\s*=\\s*false").containsMatchIn(activity)
-        )
-    }
-
-    @Test
-    fun theBubbleWindowInheritsTheGate() {
-        val bubble = src("java/com/redpantyhose/messages_minus/BubbleChatActivity.kt")
-        assertTrue(
-            "BubbleChatActivity stopped extending MainActivity, so bubbles would skip the re-check",
-            bubble.contains(": MainActivity()")
         )
     }
 

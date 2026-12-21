@@ -53,12 +53,8 @@
     <string name="settings_notif_action_delete_subtitle">在通知上顯示刪除按鈕</string>
     <string name="settings_suggested_replies_title">建議回覆</string>
     <string name="settings_suggested_replies_subtitle">在訊息框上方和通知中提供一鍵回覆</string>
-    <string name="settings_bubble_back_closes_title">按返回鍵關閉氣泡</string>
-    <string name="settings_bubble_back_closes_subtitle">關閉：返回鍵維持氣泡開啟</string>
     <string name="settings_delivery_reports_title">送達報告</string>
     <string name="settings_delivery_reports_subtitle">追蹤 SMS 訊息是否已成功送達</string>
-    <string name="settings_bubbles_title">氣泡</string>
-    <string name="contact_bubble_conversation">以氣泡形式顯示</string>
     <string name="settings_theme_title">選擇主題</string>
     <string name="settings_pinned_title">置頂對話</string>
     <string name="settings_swipe_actions_title">滑動手勢</string>

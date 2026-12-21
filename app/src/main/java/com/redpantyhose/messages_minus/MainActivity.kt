@@ -1340,36 +1340,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 /** logcat tag the transfer-log dump is written under; see applyTransferLogProbe. */
 private const val TRANSFER_LOG_TAG = "TransferLog"
 
-/** What Back does when a bubble is hosting the chat (#354 follow-up). */
-internal enum class BubbleBack {
-    /** Close the bubble, i.e. the behaviour before the setting existed. */
-    FINISH,
-
-    /** Leave the chat for the app's conversation list. */
-    SHOW_LIST,
-
-    /** Stay on the chat: a bubble hosts one conversation, so it has no list. */
-    STAY
-}
-
-internal fun bubbleBackAction(bubbleMode: Boolean, backClosesBubble: Boolean): BubbleBack = when {
-    !bubbleMode -> BubbleBack.SHOW_LIST
-    backClosesBubble -> BubbleBack.FINISH
-    else -> BubbleBack.STAY
-}
-
-/**
- * Whether this window answers Back itself. From Android 12 the platform hosts
- * a bubble's chat in a task of its own and collapses the expanded bubble when
- * Back reaches the task root, so consuming Back there is what made the gesture
- * do nothing (#441). Below 12 there is no such interception, and an unhandled
- * Back would finish the chat and take the bubble down with it, so the app keeps
- * the no-op behaviour on those releases.
- */
-internal fun bubbleBackHandled(bubbleMode: Boolean, backClosesBubble: Boolean, sdk: Int): Boolean =
-    !bubbleMode || backClosesBubble || sdk < Build.VERSION_CODES.S
-
-open class MainActivity : FragmentActivity() {
+class MainActivity : FragmentActivity() {
 
     private val permissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
@@ -1434,16 +1405,6 @@ open class MainActivity : FragmentActivity() {
      */
     private var chatId by androidx.compose.runtime.mutableStateOf(-1L)
 
-    /** The conversation this activity is showing inside a notification bubble, if any. */
-    private var bubbleConversationId by androidx.compose.runtime.mutableStateOf<Long?>(null)
-
-    /**
-     * The address the bubble was launched for. The conversation id is resolved
-     * off the main thread, so a bubble that is closed before that finishes
-     * would otherwise leave its notification — and therefore its bubble — up.
-     */
-    private var bubbleLaunchAddress: String? = null
-
     /**
      * Whether this window is behind App lock, held in Compose state rather than
      * in a local: the gate turns the setting off when the device has no
@@ -1452,11 +1413,6 @@ open class MainActivity : FragmentActivity() {
      * the gate deciding on a setting that no longer exists.
      */
     private var appLockEnabled by androidx.compose.runtime.mutableStateOf(false)
-
-    private fun isBubbleLaunch(intent: Intent?): Boolean =
-        intent?.getBooleanExtra(
-            com.redpantyhose.messages_minus.sms.NotificationBubble.EXTRA_OPEN_IN_BUBBLE, false
-        ) == true
 
     private var lastResumeTime = 0L
     /** The ask to become the default SMS app, raised from [onResume]. */
@@ -1531,7 +1487,6 @@ open class MainActivity : FragmentActivity() {
             intent.getBooleanExtra(com.redpantyhose.messages_minus.widget.WidgetIntents.EXTRA_OPEN_NEW_MESSAGE, false)
         )?.let { navRoute = it }
         applyConversationRoute(intent)
-        if (isBubbleLaunch(intent)) navRoute = "opening"
         applyShareIntent(intent)
 
         setContent {
@@ -1547,8 +1502,8 @@ open class MainActivity : FragmentActivity() {
                 )
             }
             // One prompt per unlocked session, not one per activity (#354
-            // follow-up): opening a bubble, sharing a text or rotating the
-            // screen used to ask for a fingerprint again.
+            // follow-up): sharing a text or rotating the screen used to ask
+            // for a fingerprint again.
             var appUnlocked by remember {
                 mutableStateOf(
                     com.redpantyhose.messages_minus.data.AppLockGate.allowsContent(
@@ -1564,7 +1519,7 @@ open class MainActivity : FragmentActivity() {
             // rebuilt by it. Re-reading the session on resume re-arms the gate.
             // Resume, not the screen-off broadcast itself: flipping this while the
             // window is stopped would put a BiometricPrompt on a paused activity,
-            // whose error path finishes — it would take the bubble down with it.
+            // whose error path finishes the activity.
             val lockLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current
             DisposableEffect(lockLifecycle) {
                 val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
@@ -1740,19 +1695,6 @@ open class MainActivity : FragmentActivity() {
                     chatSearchQuery = null
                     navRoute = if (id > 0) "chat" else "list"
                     pendingOpenAddress = null
-                    // Keep the bubble's notification alive while this window
-                    // hosts it; the chat's own dismissal is deferred.
-                    if (id > 0 && isBubbleLaunch(intent)) {
-                        bubbleConversationId = id
-                        com.redpantyhose.messages_minus.sms.BubbleHost.enter(id)
-                    } else {
-                        // A full-screen open by address must retire that
-                        // conversation's floating bubble too: cancelling by
-                        // address hash never reaches the bubble's
-                        // conversation-id notification.
-                        com.redpantyhose.messages_minus.sms.NotificationHelper
-                            .retireBubbleForFullChat(this@MainActivity, id)
-                    }
                 }
 
                 androidx.compose.runtime.LaunchedEffect(pendingOpenConversationId) {
@@ -1761,8 +1703,6 @@ open class MainActivity : FragmentActivity() {
                     chatSearchQuery = null
                     navRoute = if (id > 0) "chat" else "list"
                     pendingOpenConversationId = null
-                    com.redpantyhose.messages_minus.sms.NotificationHelper
-                        .retireBubbleForFullChat(this@MainActivity, id)
                 }
 
                 if (showNotificationsOffDialog) {
@@ -1868,43 +1808,10 @@ open class MainActivity : FragmentActivity() {
                 }
 
                 // Single back dispatcher for all routes; child screen BackHandlers win.
-                // A bubble hosts only the chat: while the chat is still opening
-                // it has no handler of its own yet, so this one answers for it
-                // through the same rule, or Back looked like it did nothing.
-                val bubbleMode = isBubbleLaunch(intent)
-                val bubbleBackHandled = bubbleBackHandled(
-                    bubbleMode, vm.settings.bubbleBackCloses, Build.VERSION.SDK_INT
-                )
-                // A bubble whose Back belongs to the platform has no system
-                // route to the list, so its toolbar arrow opens it in place.
-                val bubbleArrowOpensList: (() -> Unit)? =
-                    if (bubbleMode && !vm.settings.bubbleBackCloses) {
-                        { navRoute = "list" }
-                    } else {
-                        null
-                    }
-                // A full-screen open retires a conversation's floating bubble,
-                // but opening from the list inside the bubble is not that: the
-                // bubble hosts this window, and cancelling its notification
-                // removes it under the app (the bubble "crashes").
-                val retireFullChatBubble: (Long) -> Unit = { id ->
-                    if (!bubbleMode) com.redpantyhose.messages_minus.sms.NotificationHelper
-                        .retireBubbleForFullChat(this@MainActivity, id)
-                }
-                androidx.activity.compose.BackHandler(
-                    enabled = if (bubbleMode) {
-                        bubbleBackHandled && navRoute != "chat"
-                    } else {
-                        navRoute != "list"
-                    }
-                ) {
+                androidx.activity.compose.BackHandler(enabled = navRoute != "list") {
                     when (navRoute) {
                         "list" -> navRoute = "chat"
-                        "opening" -> when (bubbleBackAction(bubbleMode, vm.settings.bubbleBackCloses)) {
-                            BubbleBack.FINISH -> finish()
-                            BubbleBack.STAY -> Unit
-                            BubbleBack.SHOW_LIST -> navRoute = "list"
-                        }
+                        "opening" -> navRoute = "list"
                         "details" -> navRoute = "chat"
                         "add-people" -> navRoute = "details"
                         "transfer-log" -> navRoute = "advanced"
@@ -1947,14 +1854,12 @@ open class MainActivity : FragmentActivity() {
                         onOpenConversation = { id, query ->
                             com.redpantyhose.messages_minus.sms.NotificationHelper
                                 .clearConversationNotification(this@MainActivity, id)
-                            retireFullChatBubble(id)
                             chatId = id
                             chatSearchQuery = handoffSearchQuery(query)
                             navRoute = "chat"
                         },
                         onNewChat = { navRoute = "new" },
                         onOpenSettings = { navRoute = "settings" },
-                        backHandled = bubbleBackHandled,
                     )
                 }
 
@@ -2187,22 +2092,11 @@ onOpenAccessibility = { navRoute = "accessibility" },
                                         initialDraft = pendingShareBody,
                                         initialMedia = pendingShareMedia,
                                         initialStagedMedia = stagedMediaProbe,
-                                        backHandled = bubbleBackHandled,
-                                        onOpenConversationList = bubbleArrowOpensList,
                                         onBack = {
                                             pendingShareBody = ""
                                             pendingShareMedia = emptyList()
                                             stagedMediaProbe = emptyList()
-                                            // A bubble hosts one conversation, so
-                                            // Back stays on the chat unless the
-                                            // user asked for the plain "Back
-                                            // dismisses it" behaviour (#354
-                                            // follow-up).
-                                            when (bubbleBackAction(bubbleMode, vm.settings.bubbleBackCloses)) {
-                                                BubbleBack.FINISH -> finish()
-                                                BubbleBack.SHOW_LIST -> navRoute = "list"
-                                                BubbleBack.STAY -> Unit
-                                            }
+                                            navRoute = "list"
                                         },
                                         // Leaving for contact details consumes the
                                         // search handoff. ChatScreen lives inside
@@ -2368,31 +2262,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
     override fun onPause() {
         com.redpantyhose.messages_minus.sms.ForegroundTracker.setAppForeground(false)
         super.onPause()
-    }
-
-    /**
-     * A bubble's notification outlives its host while the bubble is open, so the
-     * deferred dismissal happens here: closing the bubble dismisses the
-     * notification the chat had already tried to cancel. A configuration change
-     * destroys without finishing and the recreated activity registers again,
-     * which is why only a real finish releases it.
-     */
-    override fun onDestroy() {
-        if (isFinishing) {
-            // Back can land while the conversation id is still being resolved.
-            // The bubble is the notification, so finishing without releasing
-            // it left the bubble floating on its own (#441).
-            val bubbleId = bubbleConversationId ?: bubbleLaunchAddress?.let { address ->
-                (application as com.redpantyhose.messages_minus.MessagesApplication).repository
-                    .conversationForInboundBlocking(address)
-            }
-            if (bubbleId != null) {
-                com.redpantyhose.messages_minus.sms.BubbleHost.leave(bubbleId)
-                com.redpantyhose.messages_minus.sms.NotificationHelper
-                    .clearConversationNotification(this, bubbleId)
-            }
-        }
-        super.onDestroy()
     }
 
     /** Debug builds only: `--ez fake_dual_sim true` makes the app see two fake
@@ -2692,7 +2561,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
             intent.getBooleanExtra(com.redpantyhose.messages_minus.widget.WidgetIntents.EXTRA_OPEN_NEW_MESSAGE, false)
         )?.let { navRoute = it }
         applyConversationRoute(intent)
-        if (isBubbleLaunch(intent)) navRoute = "opening"
         applyShareIntent(intent)
     }
 
@@ -2712,17 +2580,9 @@ onOpenAccessibility = { navRoute = "accessibility" },
         }
         intent.getStringExtra("open_conversation_address")?.let {
             pendingOpenAddress = it
-            // The bubble's own notification is the bubble: dismissing it here
-            // would close the window this activity was launched into.
-            if (!isBubbleLaunch(intent)) {
-                com.redpantyhose.messages_minus.sms.NotificationHelper.clearConversationNotification(
-                    this@MainActivity, null, it
-                )
-            }
-        }
-        if (isBubbleLaunch(intent)) {
-            navRoute = "opening"
-            bubbleLaunchAddress = intent.getStringExtra("open_conversation_address")
+            com.redpantyhose.messages_minus.sms.NotificationHelper.clearConversationNotification(
+                this@MainActivity, null, it
+            )
         }
     }
 

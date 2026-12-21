@@ -53,12 +53,8 @@
     <string name="settings_notif_action_delete_subtitle">Mostrar um botão Excluir na notificação</string>
     <string name="settings_suggested_replies_title">Respostas sugeridas</string>
     <string name="settings_suggested_replies_subtitle">Oferecer respostas com um toque acima da caixa de mensagem e na notificação</string>
-    <string name="settings_bubble_back_closes_title">Fechar a bolha com Voltar</string>
-    <string name="settings_bubble_back_closes_subtitle">Desativado: Voltar mantém a bolha aberta</string>
     <string name="settings_delivery_reports_title">Relatórios de entrega</string>
     <string name="settings_delivery_reports_subtitle">Saiba quando uma mensagem SMS é entregue</string>
-    <string name="settings_bubbles_title">Balões</string>
-    <string name="contact_bubble_conversation">Mostrar em um balão</string>
     <string name="settings_theme_title">Escolher tema</string>
     <string name="settings_pinned_title">Conversas fixadas</string>
     <string name="settings_swipe_actions_title">Ações ao deslizar</string>

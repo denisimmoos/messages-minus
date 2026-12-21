@@ -115,18 +115,6 @@ class Lane6SecurityAuditTest {
         }
     }
 
-    @Test
-    fun bubbleActivityStaysExportedUntilDeviceVerified() {
-        // Patch-note guard: flipping to exported=false needs on-device bubble
-        // verification first (see manifest comment). If this fails because
-        // someone flipped it, the flip must come with that verification.
-        val activities = manifest().getElementsByTagName("activity")
-        val bubble = (0 until activities.length)
-            .map { activities.item(it) as Element }
-            .first { it.getAttributeNS(ANDROID_NS, "name") == ".BubbleChatActivity" }
-        assertEquals("true", bubble.getAttributeNS(ANDROID_NS, "exported"))
-    }
-
     // ---- FileProvider paths ------------------------------------------------
 
     @Test

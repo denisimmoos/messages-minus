@@ -53,12 +53,8 @@
     <string name="settings_notif_action_delete_subtitle">Löschen-Schaltfläche in der Benachrichtigung anzeigen</string>
     <string name="settings_suggested_replies_title">Vorgeschlagene Antworten</string>
     <string name="settings_suggested_replies_subtitle">Zeige Antworten mit einem Tippen oberhalb des Nachrichtenfensters und der Benachrichtigung</string>
-    <string name="settings_bubble_back_closes_title">Blase mit Zurück schließen</string>
-    <string name="settings_bubble_back_closes_subtitle">Aus: Zurück lässt die Blase geöffnet</string>
     <string name="settings_delivery_reports_title">Zustellungsberichte</string>
     <string name="settings_delivery_reports_subtitle">Erfahren, wann eine SMS-Nachricht zugestellt wurde</string>
-    <string name="settings_bubbles_title">Blasen</string>
-    <string name="contact_bubble_conversation">Als Blase anzeigen</string>
     <string name="settings_theme_title">Design wählen</string>
     <string name="settings_pinned_title">Angeheftete Unterhaltungen</string>
     <string name="settings_swipe_actions_title">Wischaktionen</string>

@@ -120,16 +120,13 @@ One-time passwords are highlighted, so you find them at a glance.
 Most messages need no app at all.
 
 <details>
-<summary><code>Actions, bubbles and sounds</code></summary>
+<summary><code>Actions and sounds</code></summary>
 
 **Reply, Mark as read, Delete**\
 Buttons on the notification. Switch each one on or off in **Settings > Advanced settings > Notifications**.
 
 **Suggested replies**\
 One-tap answers above the message box and on the notification.
-
-**Bubbles**\
-A chat can float as a bubble over other apps. Switch it on per chat on the contact page.
 </details>
 
 ### Privacy

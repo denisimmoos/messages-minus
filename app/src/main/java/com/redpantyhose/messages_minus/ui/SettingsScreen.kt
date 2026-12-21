@@ -342,17 +342,10 @@ fun SettingsScreen(
 
                 SettingsSectionHeader(stringResource(R.string.settings_notif_title))
                 SettingsRow(
-                    position = RowPosition.FIRST,
+                    position = RowPosition.SINGLE,
                     title = stringResource(R.string.settings_notif_title),
                     subtitle = stringResource(R.string.settings_notif_subtitle),
                     onClick = onOpenNotifications
-                )
-                // Android owns this one: its per-app Bubbles page already carries
-                // the same All / Selected / Nothing choice.
-                SettingsRow(
-                    position = RowPosition.LAST,
-                    title = stringResource(R.string.settings_bubbles_title),
-                    onClick = { openSystemBubbleSettings(context) }
                 )
 
                 SettingsSectionHeader(stringResource(R.string.settings_section_look))
@@ -904,18 +897,6 @@ fun GroupedRowList(
         modifier = modifier.fillMaxWidth()
     ) {
         Column { content() }
-    }
-}
-
-/** Android's own notification prefs for this app, which is where the OS-level
- *  toggles (per-conversation, channels, badges) actually live. */
-private fun openSystemBubbleSettings(context: android.content.Context) {
-    runCatching {
-        context.startActivity(
-            android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_BUBBLE_SETTINGS)
-                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
-                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
     }
 }
 
