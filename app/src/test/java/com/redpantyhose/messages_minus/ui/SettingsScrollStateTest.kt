@@ -55,7 +55,7 @@ class SettingsScrollStateTest {
     @Test
     fun mainActivityHoistsEverySettingsScrollStateAboveTheNavAnimation() {
         val hoisted = listOf(
-            "settingsScroll", "advancedScroll", "accessibilityScroll", "aboutScroll",
+            "settingsScroll", "advancedScroll", "aboutScroll",
             "contactDetailsScroll", "trashConversationList",
             "trashMessageList", "spamConversationList"
         )
@@ -69,7 +69,7 @@ class SettingsScrollStateTest {
     fun everyHoistedStateIsWiredIntoItsScreen() {
         val wired = listOf(
             "scrollState = settingsScroll", "scrollState = advancedScroll",
-            "scrollState = accessibilityScroll", "scrollState = aboutScroll",
+            "scrollState = aboutScroll",
             "scrollState = contactDetailsScroll",
             "conversationListState = trashConversationList",
             "messageListState = trashMessageList",

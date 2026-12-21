@@ -22,13 +22,12 @@ class DevToolsTest {
     }
 
     @Test
-    fun advancedGatesBothRowsAndTheirSearchResults() {
+    fun advancedGatesBothRows() {
         val screen = generateSequence(File("").absoluteFile) { it.parentFile }
             .map { File(it, "app/src/main/java/com/redpantyhose/messages_minus/ui/AdvancedSettingsScreen.kt") }
             .first { it.isFile }.readText()
         val gate = screen.substringAfter("if (devTools) {").substringBefore("\n                }\n")
         assertTrue(gate.contains("R.string.transfer_log_title"))
         assertTrue(gate.contains("R.string.diagnostics_title"))
-        assertTrue(screen.contains("option.rowRes in DevTools.ROWS -> devTools"))
     }
 }

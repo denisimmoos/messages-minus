@@ -59,7 +59,7 @@ class NavTransitionDepthTest {
     @Test
     fun settingsSubScreensAreDeeperThanTheirParent() {
         val children = mapOf(
-            "advanced" to listOf("accessibility", "auto-delete", "mms-check"),
+            "advanced" to listOf("auto-delete", "mms-check"),
             "inbox" to listOf("links"),
             "settings" to listOf("notif-settings", "advanced", "inbox", "about"),
             "details" to listOf("add-people"),
