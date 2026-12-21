@@ -124,7 +124,7 @@ class PreReleaseCleanupFixesTest {
     fun hiddenLinkBubblesAreStyledOffTheMainThread() {
         val chat = main("ui/ChatScreen.kt")
         assertTrue(chat.contains("val hidden = remember(body) { hideUrls(body) }"))
-        assertTrue(chat.contains("styledBody(hidden, linkColor, emptyMap(), null, effectiveOtpClick, copyConfig, copyableClick)"))
+        assertTrue(chat.contains("styledBody(hidden, linkColor, emptyMap(), null, effectiveOtpClick, copyConfig, copyableClick, ownLinkClick, ownLinkColor)"))
         assertFalse(chat.contains("styledBody(hideUrls(body), linkColor, emptyMap(), null, null, copyConfig)"))
     }
 

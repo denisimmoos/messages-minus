@@ -26,6 +26,14 @@
     <string name="copy_own_err_empty">Enter a pattern.</string>
     <string name="copy_own_help_title">How to write a pattern</string>
     <string name="copy_own_help">\\d{6} matches six digits: \"123456\".\nPut the code in brackets to copy only that part: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignores upper and lower case.\n[A-Z0-9]{6} matches letter-and-digit codes like \"A1B2C3\".\nTry it in the test field before saving.</string>
+    <string name="copy_own_link">Open as link (optional)</string>
+    <string name="copy_own_link_hint">{match} is the whole match, {1}, {2}… the part in that bracket. Leave empty to copy instead.</string>
+    <string name="copy_own_opens">Opens: %1$s</string>
+    <string name="copy_own_link_help_title">How to write a link</string>
+    <string name="copy_own_link_help">Enter a web address. Tapping the underlined text in a chat then opens it in your browser instead of copying it.\n{match} is replaced by everything the pattern found: TICKET-\\d+ with https://tickets.example.com/{match} opens …/TICKET-4821.\n{1}, {2}… are replaced by the part in the first, second… bracket: TICKET-(\\d+) with …/{1} opens …/4821.\nThe address starts with https:// or http://, and the website\'s name can\'t come from the message.\nLeave the field empty and a tap copies, as before.</string>
+    <string name="copy_own_link_err_web">Enter a web address that starts with https:// or http://, without spaces.</string>
+    <string name="copy_own_link_err_host">The website\'s name can\'t come from the message: put {match} or {1} after the first /.</string>
+    <string name="copy_own_link_err_group">{%1$d} names a bracket the pattern doesn\'t have.</string>
     <string name="copy_save">Save</string>
     <string name="copy_sheet_builtin">Built-in, read-only.</string>
     <string name="copy_sheet_builtin_note">Built-in, read-only. %1$s</string>

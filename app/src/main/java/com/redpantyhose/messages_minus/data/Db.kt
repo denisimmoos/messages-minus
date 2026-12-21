@@ -121,7 +121,8 @@ class Db(context: Context) :
                 name TEXT NOT NULL,
                 regex TEXT NOT NULL,
                 enabled INTEGER NOT NULL DEFAULT 1,
-                position INTEGER NOT NULL DEFAULT 0)"""
+                position INTEGER NOT NULL DEFAULT 0,
+                link TEXT)"""
         )
     }
 
@@ -431,6 +432,10 @@ class Db(context: Context) :
             db.execSQL("ALTER TABLE conversations ADD COLUMN muted_until INTEGER NOT NULL DEFAULT 0")
         }
         if (oldVersion < 42) dropUnusedSchema(db)
+        // "Open as link" for own patterns (#32).
+        if (oldVersion < 43 && !hasColumn(db, "copy_patterns", "link")) {
+            db.execSQL("ALTER TABLE copy_patterns ADD COLUMN link TEXT")
+        }
     }
 
     /**

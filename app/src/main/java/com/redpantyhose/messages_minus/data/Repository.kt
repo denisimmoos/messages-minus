@@ -53,7 +53,7 @@ private const val TAG_IMPORT = "BackupImport"
 /** Tag for the MMS provider-import trace; see com.redpantyhose.messages_minus.sms.MmsTrace. */
 private const val TRACE = "MmsImport"
 
-internal const val DB_VERSION = 42
+internal const val DB_VERSION = 43
 
 class Repository(private val context: Context) {
 
@@ -194,21 +194,25 @@ class Repository(private val context: Context) {
     private fun readCopyPatterns(): List<OwnPattern> {
         val out = mutableListOf<OwnPattern>()
         db.readableDatabase.rawQuery(
-            "SELECT id,name,regex,enabled FROM copy_patterns ORDER BY position,id", null
+            "SELECT id,name,regex,enabled,link FROM copy_patterns ORDER BY position,id", null
         ).use { c ->
-            while (c.moveToNext()) out += OwnPattern(c.getLong(0), c.getString(1), c.getString(2), c.getInt(3) != 0)
+            while (c.moveToNext()) {
+                out += OwnPattern(c.getLong(0), c.getString(1), c.getString(2), c.getInt(3) != 0, c.getString(4))
+            }
         }
         return out
     }
 
-    /** Adds an own pattern; false when the limit is reached or the regex is not usable. */
-    fun addCopyPattern(name: String, regex: String): Boolean {
+    /** Adds an own pattern; false when the limit is reached or the regex or link is not usable. */
+    fun addCopyPattern(name: String, typed: String, link: String? = null): Boolean {
+        val regex = CopyPatterns.clean(typed)
+        val url = OwnLinks.normalize(link)
         val added = runOnIo {
             val count = readCopyPatterns().size
-            if (!CopyPatterns.canAdd(count) || CopyPatterns.problemOf(regex) != null) return@runOnIo false
+            if (!CopyPatterns.canAdd(count) || !usablePattern(regex, url)) return@runOnIo false
             db.writableDatabase.execSQL(
-                "INSERT INTO copy_patterns(name,regex,enabled,position) VALUES(?,?,1,?)",
-                arrayOf<Any?>(name.trim(), regex, count)
+                "INSERT INTO copy_patterns(name,regex,enabled,position,link) VALUES(?,?,1,?,?)",
+                arrayOf<Any?>(name.trim(), regex, count, url)
             )
             true
         }
@@ -216,11 +220,16 @@ class Repository(private val context: Context) {
         return added
     }
 
-    fun updateCopyPattern(id: Long, name: String, regex: String): Boolean {
-        if (CopyPatterns.problemOf(regex) != null) return false
+    private fun usablePattern(regex: String, link: String?): Boolean =
+        CopyPatterns.problemOf(regex) == null && (link == null || OwnLinks.problemOf(link, regex) == null)
+
+    fun updateCopyPattern(id: Long, name: String, typed: String, link: String? = null): Boolean {
+        val regex = CopyPatterns.clean(typed)
+        val url = OwnLinks.normalize(link)
+        if (!usablePattern(regex, url)) return false
         runOnIo {
             db.writableDatabase.execSQL(
-                "UPDATE copy_patterns SET name=?, regex=? WHERE id=?", arrayOf<Any?>(name.trim(), regex, id)
+                "UPDATE copy_patterns SET name=?, regex=?, link=? WHERE id=?", arrayOf<Any?>(name.trim(), regex, url, id)
             )
         }
         refreshCopySettings()
@@ -3606,14 +3615,17 @@ class Repository(private val context: Context) {
                     target.rawQuery("SELECT regex FROM copy_patterns", null).use { c ->
                         while (c.moveToNext()) known += c.getString(0)
                     }
-                    backup.rawQuery("SELECT name,regex,enabled FROM copy_patterns ORDER BY position,id", null).use { c ->
+                    // The link arrived with v43 (#32).
+                    val linkColumn = if (backupHasColumn(backup, "copy_patterns", "link")) "link" else "NULL"
+                    backup.rawQuery("SELECT name,regex,enabled,$linkColumn FROM copy_patterns ORDER BY position,id", null).use { c ->
                         while (c.moveToNext() && known.size < CopyPatterns.MAX_OWN) {
                             val regex = c.getString(1)
                             // A backup is a file anyone can hand over: check it like typed input.
                             if (CopyPatterns.problemOf(regex) != null || !known.add(regex)) continue
+                            val link = OwnLinks.normalize(c.getString(3))?.takeIf { OwnLinks.problemOf(it, regex) == null }
                             target.execSQL(
-                                "INSERT INTO copy_patterns(name,regex,enabled,position) VALUES(?,?,?,?)",
-                                arrayOf<Any?>(c.getString(0), regex, c.getInt(2), known.size)
+                                "INSERT INTO copy_patterns(name,regex,enabled,position,link) VALUES(?,?,?,?,?)",
+                                arrayOf<Any?>(c.getString(0), regex, c.getInt(2), known.size, link)
                             )
                         }
                     }

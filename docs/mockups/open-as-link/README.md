@@ -13,5 +13,6 @@
 Decided:
 - Optional per own pattern. Without a link, a tap copies as today.
 - Only https:// and http:// links; the inserted text is URL-encoded.
-
-Open: whether a tap opens the browser straight away (as drawn) or shows a sheet with Open link and Copy, like phone numbers.
+- A tap opens the browser straight away (Denis, 2026-12-21).
+- Changed after the mockup: link matches are red (the theme's error colour) so they read as "goes somewhere else" (Denis, 2026-12-21). The link line on the settings page is red too.
+- A pattern with a link underlines its whole match; own patterns beat built-in ones; overlapping own patterns keep the longer match, then the higher one.

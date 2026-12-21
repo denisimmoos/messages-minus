@@ -39,8 +39,8 @@ class UnusedSchemaDropTest {
     }
 
     @Test
-    fun theVersionIs42AndTheUpgradeRunsTheDrop() {
-        assertTrue(repository.contains("DB_VERSION = 42"))
+    fun theUpgradeTo42RunsTheDrop() {
+        assertTrue(DB_VERSION >= 42)
         assertTrue(body("override fun onUpgrade(").contains("if (oldVersion < 42) dropUnusedSchema(db)"))
     }
 
