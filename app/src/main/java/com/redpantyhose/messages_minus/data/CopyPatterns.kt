@@ -85,6 +85,13 @@ object CopyPatterns {
 
     fun canAdd(count: Int): Boolean = count < MAX_OWN
 
+    /**
+     * The regex as saved: without spaces at its ends, which a keyboard adds
+     * after a word and which would make "(INC\d+) " miss "INC4151865;" (#32).
+     * A wanted space at the end is written as \s or [ ].
+     */
+    fun clean(regex: String): String = regex.trim()
+
     fun problemOf(regex: String): Problem? {
         if (regex.isBlank()) return Problem.EMPTY
         val compiled = compile(regex) ?: return Problem.INVALID

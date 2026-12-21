@@ -204,7 +204,8 @@ class Repository(private val context: Context) {
     }
 
     /** Adds an own pattern; false when the limit is reached or the regex or link is not usable. */
-    fun addCopyPattern(name: String, regex: String, link: String? = null): Boolean {
+    fun addCopyPattern(name: String, typed: String, link: String? = null): Boolean {
+        val regex = CopyPatterns.clean(typed)
         val url = OwnLinks.normalize(link)
         val added = runOnIo {
             val count = readCopyPatterns().size
@@ -222,7 +223,8 @@ class Repository(private val context: Context) {
     private fun usablePattern(regex: String, link: String?): Boolean =
         CopyPatterns.problemOf(regex) == null && (link == null || OwnLinks.problemOf(link, regex) == null)
 
-    fun updateCopyPattern(id: Long, name: String, regex: String, link: String? = null): Boolean {
+    fun updateCopyPattern(id: Long, name: String, typed: String, link: String? = null): Boolean {
+        val regex = CopyPatterns.clean(typed)
         val url = OwnLinks.normalize(link)
         if (!usablePattern(regex, url)) return false
         runOnIo {
