@@ -98,7 +98,10 @@ shot() { unAnr; sleep 1; adb exec-out screencap -p > "$OUT/$1.png"; echo "took $
 open() { adb shell am force-stop "$PKG"; adb shell am start -W -n "$PKG/com.redpantyhose.messages_minus.MainActivity" >/dev/null; sleep 6; unAnr; }
 back() { adb shell input keyevent 4; sleep 2; }
 
-# Let the slow software-rendered system settle before the first screen.
+# On the slow software-rendered emulator a tap can take long enough to
+# count as a long press.
+adb shell settings put secure long_press_timeout 2000
+# Let the system settle before the first screen.
 sleep 45; unAnr
 adb shell cmd uimode night yes
 open
@@ -110,44 +113,44 @@ adb shell cmd uimode night no
 open
 shot chats-light
 
-# Reply screen.
-tapText "Dad"; sleep 3
-tapText "Message" || true
-sleep 2
+# Reply screen: Dad's chat with a reply being typed.
+tapText "Dad"; sleep 4
+texts
+adb shell input tap 400 2250; sleep 2
 adb shell input text "On%smy%sway,%swill%spick%sup%smilk"
 sleep 3
 shot replying-light
-back; back
 
-# Tap to copy: the code in a text is underlined and copies on a tap.
-tapText "Bank"; sleep 3
+# Tap to copy: the code in the bank's text is underlined and copies on a tap.
+open
+tapText "Bank"; sleep 4
 shot tap-to-copy-light
-back
 
-# Long-press: the actions bar with Auto-cleanup.
-pressText "Jake"; sleep 2
-shot select-light
+# Long-press a chat: its sheet with Auto-cleanup.
+open
+pressText "Jake"; sleep 3
+shot sheet-light
 tapText "Auto-cleanup"; sleep 3
+tapText "Keep the last messages, archive the rest"; sleep 2
 shot auto-cleanup-light
-back; back
 
 # Mute a chat from its details.
-tapText "Mom"; sleep 3
-tapText "Mom"; sleep 3
+open
+tapText "Mom"; sleep 4
+tapText "Mom"; sleep 4
 shot details-light
-tapText "Mute"; sleep 2
+tapText "Mute"; sleep 3
 shot mute-light
-back; back; back
 
 # Archive and Settings.
-tapText "Archived"; sleep 3
+open
+tapText "Archived"; sleep 4
 shot archive-light
-back
-tapText "Settings"; sleep 3
+open
+tapText "Settings"; sleep 4
 shot settings-light
-tapText "Chats"; sleep 3
+tapText "Chats"; sleep 4
 shot settings-chats-light
-back; back
 
 ls -la "$OUT"
 # The artifact store is out of reach from some machines: print the images too.
