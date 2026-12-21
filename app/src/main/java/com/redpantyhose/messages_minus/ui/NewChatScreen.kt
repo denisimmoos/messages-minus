@@ -1,5 +1,7 @@
 package com.redpantyhose.messages_minus.ui
 
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.activity.compose.BackHandler
@@ -36,7 +38,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -127,7 +128,8 @@ fun NewChatScreen(
     onPick: (String, String?) -> Unit,
     onNewGroup: () -> Unit = {}
 ) {
-    var query by remember { mutableStateOf("") }
+    val queryState = remember { TextFieldState() }
+    val query by queryState
     val context = androidx.compose.ui.platform.LocalContext.current
     BackHandler(onBack = onBack)
     val contacts by vm.contacts.collectAsStateWithLifecycle()
@@ -185,14 +187,13 @@ fun NewChatScreen(
                     )
                     Spacer(Modifier.width(18.dp))
                     BasicTextField(
-                        value = query,
-                        onValueChange = { query = it },
-                        singleLine = true,
+                        state = queryState,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(
                             color = MaterialTheme.colorScheme.onSurface
                         ),
                         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                        decorationBox = { inner ->
+                        decorator = { inner ->
                             // The hint sits behind the input so the caret is
                             // still painted while the field is empty.
                             Box {

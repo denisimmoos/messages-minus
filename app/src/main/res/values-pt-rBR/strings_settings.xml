@@ -132,7 +132,7 @@
         <item quantity="other">%1$d mensagens restauradas. Conversas existentes mantidas.</item>
     </plurals>
     <string name="settings_sim_default">Padrão (Sistema)</string>
-    <string name="settings_sim_label_format">%s (SIM %s)</string>
+    <string name="settings_sim_label_format">%1$s (SIM %2$s)</string>
     <string name="settings_save">Salvar</string>
     <string name="settings_import">Importar</string>
     <string name="settings_swipe_actions_change">ALTERAR</string>

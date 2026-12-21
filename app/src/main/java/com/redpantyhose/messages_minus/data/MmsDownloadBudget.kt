@@ -171,7 +171,7 @@ class MmsDownloadBudget(
         fun decode(raw: String?): MutableMap<String, MmsDownloadSpend> {
             val rows = mutableMapOf<String, MmsDownloadSpend>()
             if (raw.isNullOrBlank()) return rows
-            runCatching {
+            val _ = runCatching {
                 val array = JSONObject(raw).optJSONArray(FIELD_ROWS) ?: JSONArray()
                 for (i in 0 until array.length()) {
                     val row = array.optJSONObject(i) ?: continue

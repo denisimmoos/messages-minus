@@ -118,7 +118,7 @@ class ImageAttachmentFitter(
                 val candidate = if (decoded.width == width && decoded.height == height) {
                     decoded
                 } else if (currentWidth == width && currentHeight == height && current != null) {
-                    current!!
+                    current
                 } else {
                     current?.recycle()
                     Bitmap.createScaledBitmap(decoded, width, height, true).also {

@@ -82,7 +82,7 @@ class TelephonyMmsStore(
                 // non-null result, so a partial MMS would be acknowledged as
                 // complete. The parts already written are cleaned up; the
                 // message row was never inserted.
-                runCatching { resolver.delete(partsUri(placeholderId), null, null) }
+                val _ = runCatching { resolver.delete(partsUri(placeholderId), null, null) }
                 return@guarded null
             }
             if (pdu.headers.longOrNull(HeaderField.MESSAGE_SIZE) == null) {

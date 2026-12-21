@@ -111,7 +111,7 @@ object VideoFitProbe {
                 height = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
                     ?.toIntOrNull()?.coerceAtLeast(0) ?: 0
             } finally {
-                runCatching { retriever.release() }
+                val _ = runCatching { retriever.release() }
             }
         }.onFailure { throwable ->
             MmsTrace.w(TAG, "could not probe $uri: ${throwable.message}")
@@ -129,7 +129,7 @@ object VideoFitProbe {
             return runCatching { uri.path?.let { File(it).length() } ?: 0L }.getOrDefault(0L)
         }
         var size = 0L
-        runCatching {
+        val _ = runCatching {
             context.contentResolver.query(
                 uri, arrayOf(OpenableColumns.SIZE), null, null, null,
             )?.use { cursor ->

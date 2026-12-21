@@ -1,5 +1,8 @@
 package com.redpantyhose.messages_minus.ui
 
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.Manifest
@@ -44,7 +47,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -76,7 +78,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.data.SettingsStore
@@ -141,8 +142,10 @@ fun SettingsScreen(
     }
     var importModeDialog by remember { mutableStateOf(false) }
     var replaceTotals by remember { mutableStateOf<Pair<Int, Int>?>(null) }
-    var pinInput by remember { mutableStateOf("") }
-    var pinConfirm by remember { mutableStateOf("") }
+    val pinInputState = remember { TextFieldState() }
+    var pinInput by pinInputState
+    val pinConfirmState = remember { TextFieldState() }
+    var pinConfirm by pinConfirmState
     var pinError by remember { mutableStateOf<String?>(null) }
     var periodicBackup by remember(revision) { mutableStateOf(vm.settings.periodicBackupEnabled) }
 
@@ -687,28 +690,22 @@ fun SettingsScreen(
                         }
                         Spacer(Modifier.height(8.dp))
                     }
-                    OutlinedTextField(
-                        value = pinInput,
-                        onValueChange = { new ->
-                            if (new.length <= 16 && new.all { it.isDigit() }) pinInput = new
-                        },
+                    OutlinedSecureTextField(
+                        state = pinInputState,
+                        inputTransformation = PinInput.digitsOnly,
                         label = { Text(stringResource(R.string.settings_pin_enter)) },
-                        singleLine = true,
+                        textObfuscationMode = TextObfuscationMode.Hidden,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier.fillMaxWidth()
                     )
                     if (mode == PinDialogMode.SET) {
                         Spacer(Modifier.height(8.dp))
-                        OutlinedTextField(
-                            value = pinConfirm,
-                            onValueChange = { new ->
-                                if (new.length <= 16 && new.all { it.isDigit() }) pinConfirm = new
-                            },
+                        OutlinedSecureTextField(
+                            state = pinConfirmState,
+                            inputTransformation = PinInput.digitsOnly,
                             label = { Text(stringResource(R.string.settings_pin_repeat)) },
-                            singleLine = true,
+                            textObfuscationMode = TextObfuscationMode.Hidden,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                            visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth()
                         )
                     }

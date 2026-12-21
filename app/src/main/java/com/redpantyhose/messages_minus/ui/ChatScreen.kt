@@ -1,5 +1,7 @@
 package com.redpantyhose.messages_minus.ui
 
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -400,7 +402,7 @@ internal fun ChatBubble(
             modifier = Modifier.padding(start = 4.dp, bottom = 2.dp)
         ) {
             PersonAvatar(
-                msg.address.ifBlank { senderName ?: "" },
+                msg.address.ifBlank { senderName },
                 size = 18.dp
             )
             Spacer(Modifier.width(6.dp))
@@ -855,7 +857,8 @@ fun ChatScreen(
     // keeps saying "SMS" for messages that really were delivered.
     val settingsRevision by vm.settings.revision.collectAsStateWithLifecycle()
     val deliveryReports = remember(settingsRevision) { vm.deliveryReportsEnabled() }
-    var draft by remember { mutableStateOf("") }
+    val draftState = remember { TextFieldState() }
+    var draft by draftState
     var draftLoaded by remember { mutableStateOf(false) }
     var lastSavedDraft by remember { mutableStateOf<String?>(null) }
     var lastDraftSaveAt by remember { mutableLongStateOf(0L) }
@@ -1853,12 +1856,11 @@ fun ChatScreen(
                     val selectedSim =
                         sims.firstOrNull { it.subscriptionId == currentSimId } ?: sims.firstOrNull()
                     InputBar(
-                        draft = draft,
+                        draftState = draftState,
                         placeholder = stringResource(R.string.text_placeholder),
                         sims = sims,
                         currentSimId = currentSimId,
                         onCycleSim = { cycleSim() },
-                        onDraftChange = { draft = it },
                         hasAttachments = pendingMedia.isNotEmpty(),
                         onSend = {
                             if (pendingMedia.isNotEmpty()) {
@@ -3601,9 +3603,8 @@ internal fun AlphanumericNotice(address: String) {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun InputBar(
-    draft: String,
+    draftState: TextFieldState,
     placeholder: String,
-    onDraftChange: (String) -> Unit,
     onSend: () -> Unit,
     onSchedule: () -> Unit = {},
     onAttach: () -> Unit,
@@ -3626,6 +3627,7 @@ internal fun InputBar(
     suggestions: List<ReplySuggestion> = emptyList(),
     onSuggestion: (ReplySuggestion) -> Unit = {}
 ) {
+    val draft by draftState
     val context = LocalContext.current
     val reduceMotion = LocalReduceMotion.current
     // The count is a billing question, so it stays out of an MMS draft and
@@ -3769,15 +3771,14 @@ internal fun InputBar(
                                 )
                             }
                             BasicTextField(
-                                value = draft,
-                                onValueChange = onDraftChange,
+                                state = draftState,
                                 textStyle = draftStyle,
                                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                                 keyboardOptions = KeyboardOptions(
                                     imeAction = androidx.compose.ui.text.input.ImeAction.Default,
                                     capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences
                                 ),
-                                maxLines = 4,
+                                lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 4),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     // Handed back when the tray closes, so the

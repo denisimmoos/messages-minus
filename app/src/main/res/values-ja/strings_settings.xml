@@ -132,7 +132,7 @@
         <item quantity="other">%1$d件のメッセージを復元しました。既存の会話を保持。</item>
     </plurals>
     <string name="settings_sim_default">既定（システム）</string>
-    <string name="settings_sim_label_format">%s (SIM %s)</string>
+    <string name="settings_sim_label_format">%1$s (SIM %2$s)</string>
     <string name="settings_save">保存</string>
     <string name="settings_import">インポート</string>
     <string name="settings_swipe_actions_change">変更</string>

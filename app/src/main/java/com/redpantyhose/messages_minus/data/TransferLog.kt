@@ -116,7 +116,7 @@ object TransferLogStore {
     private fun file(context: Context) = File(context.filesDir, FILE_NAME)
 
     fun append(context: Context, entry: TransferEntry) {
-        runCatching {
+        val _ = runCatching {
             val file = file(context)
             val existing = if (file.exists()) {
                 TransferLog.decode(file.readText())
@@ -133,6 +133,6 @@ object TransferLogStore {
     }.getOrDefault(emptyList())
 
     fun clear(context: Context) {
-        runCatching { file(context).delete() }
+        val _ = runCatching { file(context).delete() }
     }
 }

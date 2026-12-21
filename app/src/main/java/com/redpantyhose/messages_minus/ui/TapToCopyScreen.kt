@@ -30,10 +30,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -514,7 +515,10 @@ private fun problemText(regex: String, problem: CopyPatterns.Problem?): String? 
 internal fun PatternSheet(content: PatternSheetContent, onCopy: () -> Unit, onDismiss: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+        ),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     ) {
@@ -561,13 +565,13 @@ internal fun PhoneNumberActionsDialog(number: String, onDismiss: () -> Unit) {
                     onDismiss()
                 }) { Text(stringResource(R.string.copy_phone_copy)) }
                 TextButton(onClick = {
-                    runCatching {
+                    val _ = runCatching {
                         context.startActivity(android.content.Intent(android.content.Intent.ACTION_DIAL, android.net.Uri.parse("tel:$number")))
                     }
                     onDismiss()
                 }) { Text(stringResource(R.string.copy_phone_call)) }
                 TextButton(onClick = {
-                    runCatching {
+                    val _ = runCatching {
                         context.startActivity(android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("smsto:$number")))
                     }
                     onDismiss()

@@ -73,18 +73,18 @@ import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxState
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -822,7 +822,10 @@ fun ConversationsScreen(
     }
 
     if (sheetConvo != null) {
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val sheetState = rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+        )
         ModalBottomSheet(
             onDismissRequest = { sheetConvoId = -1L },
             sheetState = sheetState,
@@ -978,15 +981,9 @@ internal fun SwipeConversationItem(
     selected: Boolean = false,
     selectionMode: Boolean = false
 ) {
-    var dismissStateRef: SwipeToDismissBoxState? = null
     val dismissState = rememberSwipeToDismissBoxState(
-        positionalThreshold = { total -> total * SettingsLayout.SWIPE_COMMIT_FRACTION },
-        confirmValueChange = { value ->
-            value == SwipeToDismissBoxValue.Settled ||
-                    (dismissStateRef?.progress ?: 0f) >= SettingsLayout.SWIPE_COMMIT_FRACTION
-        }
+        positionalThreshold = { total -> total * SettingsLayout.SWIPE_COMMIT_FRACTION }
     )
-    dismissStateRef = dismissState
     // Compose's settle values follow the layout's start/end edges, so in RTL
     // StartToEnd is a leftward drag. The configured actions are physical.
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl

@@ -1,5 +1,7 @@
 package com.redpantyhose.messages_minus.ui
 
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.activity.compose.BackHandler
@@ -83,7 +85,8 @@ fun NewGroupScreen(
 ) {
     BackHandler(onBack = onBack)
     val contacts by vm.contacts.collectAsStateWithLifecycle()
-    var query by remember { mutableStateOf("") }
+    val queryState = remember { TextFieldState() }
+    var query by queryState
     // Back from the naming step returns here with the picks still made.
     var chosen by remember(initialChosen) { mutableStateOf(initialChosen) }
     val fieldFocus = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -95,7 +98,7 @@ fun NewGroupScreen(
         // node to be attached or requestFocus() is a no-op and the keyboard
         // (and the typed query) goes nowhere.
         androidx.compose.runtime.withFrameNanos { }
-        runCatching { fieldFocus.requestFocus() }
+        val _ = runCatching { fieldFocus.requestFocus() }
     }
 
     fun nameOf(address: String): String =
@@ -157,14 +160,13 @@ fun NewGroupScreen(
                             )
                             Spacer(Modifier.width(18.dp))
                             BasicTextField(
-                                value = query,
-                                onValueChange = { query = it },
-                                singleLine = true,
+                                state = queryState,
+                                lineLimits = TextFieldLineLimits.SingleLine,
                                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                                     color = MaterialTheme.colorScheme.onSurface
                                 ),
                                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                                decorationBox = { inner ->
+                                decorator = { inner ->
                                     Box {
                                         if (query.isEmpty()) {
                                             Text(
@@ -223,14 +225,13 @@ fun NewGroupScreen(
                                 }
                             }
                             BasicTextField(
-                                value = query,
-                                onValueChange = { query = it },
-                                singleLine = true,
+                                state = queryState,
+                                lineLimits = TextFieldLineLimits.SingleLine,
                                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                                     color = MaterialTheme.colorScheme.onSurface
                                 ),
                                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                                decorationBox = { inner ->
+                                decorator = { inner ->
                                     Box {
                                         if (query.isEmpty() && chosen.isNotEmpty()) {
                                             Text(

@@ -1,5 +1,7 @@
 package com.redpantyhose.messages_minus.ui
 
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.activity.compose.BackHandler
@@ -66,7 +68,8 @@ fun GroupNameScreen(
     onBack: () -> Unit
 ) {
     BackHandler(onBack = onBack)
-    var name by remember { mutableStateOf("") }
+    val nameState = remember { TextFieldState() }
+    var name by nameState
     var names by remember { mutableStateOf(emptyMap<String, String>()) }
     val nameFocus = remember { FocusRequester() }
     val context = LocalContext.current
@@ -155,14 +158,14 @@ fun GroupNameScreen(
                             .padding(start = 32.dp, end = 24.dp)
                     ) {
                         BasicTextField(
-                            value = name,
-                            onValueChange = { name = it.take(GROUP_NAME_MAX) },
-                            singleLine = true,
+                            state = nameState,
+                            inputTransformation = truncateTo(GROUP_NAME_MAX),
+                            lineLimits = TextFieldLineLimits.SingleLine,
                             textStyle = MaterialTheme.typography.bodyLarge.copy(
                                 color = MaterialTheme.colorScheme.onSurface
                             ),
                             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                            decorationBox = { inner ->
+                            decorator = { inner ->
                                 Box {
                                     if (name.isEmpty()) {
                                         Text(

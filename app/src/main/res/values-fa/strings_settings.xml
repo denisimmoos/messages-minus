@@ -132,7 +132,7 @@
         <item quantity="other">%1$d پیام بازیابی شد. گفتگوهای موجود حفظ شدند.</item>
     </plurals>
     <string name="settings_sim_default">پیش‌فرض (سیستم)</string>
-    <string name="settings_sim_label_format">%s (سیم‌کارت %s)</string>
+    <string name="settings_sim_label_format">%1$s (سیم‌کارت %2$s)</string>
     <string name="settings_save">ذخیره</string>
     <string name="settings_import">وارد کردن</string>
     <string name="settings_swipe_actions_change">تغییر</string>

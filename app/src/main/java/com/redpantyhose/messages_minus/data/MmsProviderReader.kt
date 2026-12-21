@@ -224,7 +224,7 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
      */
     fun newestMultiPart(scan: Int = 20): MultiPart? {
         val ids = mutableListOf<Long>()
-        runCatching {
+        val _ = runCatching {
             resolver.query(
                 Telephony.Mms.CONTENT_URI,
                 arrayOf(Telephony.Mms._ID),

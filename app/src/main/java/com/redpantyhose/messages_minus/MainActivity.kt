@@ -118,7 +118,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val scope = CoroutineScope(
         SupervisorJob() +
             CoroutineExceptionHandler { _, throwable ->
-                runCatching {
+                val _ = runCatching {
                     CrashReportStore.save(
                         getApplication(),
                         CrashReportFormatter.format(
@@ -137,7 +137,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     override fun onCleared() {
         ui.removeCallbacks(contactsReload)
         contactsObserver?.let {
-            runCatching { getApplication<Application>().contentResolver.unregisterContentObserver(it) }
+            val _ = runCatching { getApplication<Application>().contentResolver.unregisterContentObserver(it) }
         }
         contactsObserver = null
         super.onCleared()
@@ -1079,7 +1079,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 intent.putExtra(Settings.EXTRA_APP_PACKAGE, app.packageName)
                 intent.putExtra(Settings.EXTRA_CHANNEL_ID, id)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                runCatching { app.startActivity(intent) }
+                val _ = runCatching { app.startActivity(intent) }
             }
         }
     }
@@ -1214,7 +1214,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      *  refresh the countdown card (the alarm caches address/body per id). */
     fun editScheduledMessageBody(id: Long, body: String) {
         scope.launch(Dispatchers.IO) {
-            runCatching {
+            val _ = runCatching {
                 val row = repo.scheduledMessageById(id) ?: error("no scheduled message $id")
                 repo.updateScheduledMessage(id, row.timestamp, body)
                 com.redpantyhose.messages_minus.sms.ScheduledMessageSender.cancel(getApplication(), id)
@@ -2228,7 +2228,7 @@ class MainActivity : FragmentActivity() {
         // Off the main thread: it reads the provider and prunes staging files.
         val app = applicationContext
         lifecycleScope.launch(Dispatchers.IO) {
-            runCatching { com.redpantyhose.messages_minus.sms.MmsDownloader.requestPending(app) }
+            val _ = runCatching { com.redpantyhose.messages_minus.sms.MmsDownloader.requestPending(app) }
         }
     }
 

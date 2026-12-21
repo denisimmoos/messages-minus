@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Audiotrack
 import androidx.compose.material.icons.rounded.CameraAlt
@@ -427,9 +428,8 @@ private fun InputBarPreview() {
                 .background(MaterialTheme.colorScheme.background)
         ) {
             InputBar(
-                draft = "Running ten minutes late",
+                draftState = TextFieldState("Running ten minutes late"),
                 placeholder = "Text message",
-                onDraftChange = {},
                 onSend = {},
                 onAttach = {},
                 sims = listOf(
@@ -460,9 +460,8 @@ private fun InputBarEmptyPreview() {
                 .background(MaterialTheme.colorScheme.background)
         ) {
             InputBar(
-                draft = "",
+                draftState = TextFieldState(""),
                 placeholder = "Text message",
-                onDraftChange = {},
                 onSend = {},
                 onSchedule = {},
                 onAttach = {},
@@ -482,9 +481,8 @@ private fun InputBarNearLimitPreview() {
                 .background(MaterialTheme.colorScheme.background)
         ) {
             InputBar(
-                draft = "a".repeat(155),
+                draftState = TextFieldState("a".repeat(155)),
                 placeholder = "Text message",
-                onDraftChange = {},
                 onSend = {},
                 onAttach = {},
             )
@@ -548,9 +546,8 @@ private fun InputBarSuggestionsPreview() {
                 .background(MaterialTheme.colorScheme.background)
         ) {
             InputBar(
-                draft = "",
+                draftState = TextFieldState(""),
                 placeholder = "Text message",
-                onDraftChange = {},
                 onSend = {},
                 onAttach = {},
                 suggestions = listOf(ReplySuggestion.YES, ReplySuggestion.NO)

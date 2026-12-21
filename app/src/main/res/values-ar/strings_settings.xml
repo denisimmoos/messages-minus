@@ -152,7 +152,7 @@
         <item quantity="other">تم استعادة %1$d رسائل. تم الحفاظ على المحادثات الحالية.</item>
     </plurals>
     <string name="settings_sim_default">الافتراضي (النظام)</string>
-    <string name="settings_sim_label_format">%s (شريحة %s)</string>
+    <string name="settings_sim_label_format">%1$s (شريحة %2$s)</string>
     <string name="settings_save">حفظ</string>
     <string name="settings_import">استيراد</string>
     <string name="settings_swipe_actions_change">تغيير</string>

@@ -43,7 +43,7 @@ object GroupAvatarStore {
         files.sortedByDescending { it.lastModified() }
             .drop(maxFiles)
             .filter { it != keep }
-            .forEach { runCatching { it.delete() } }
+            .forEach { val _ = runCatching { it.delete() } }
     }
 
     /** [bitmap] scaled so its longest side is at most [maxPx]; the original is
@@ -90,6 +90,6 @@ object GroupAvatarStore {
     /** Drops a copy that has been replaced or cleared. */
     fun delete(path: String) {
         if (path.isBlank()) return
-        runCatching { File(path).takeIf { it.isFile }?.delete() }
+        val _ = runCatching { File(path).takeIf { it.isFile }?.delete() }
     }
 }

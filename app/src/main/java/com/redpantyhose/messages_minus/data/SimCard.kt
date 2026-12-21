@@ -61,7 +61,9 @@ object SimCards {
 
     /** A SIM's own number needs READ_PHONE_NUMBERS (API 30+), which this app
      *  deliberately does not request, so a denial here is the normal case
-     *  rather than an error. */
+     *  rather than an error. The replacement, SubscriptionManager.getPhoneNumber,
+     *  is Android 13+ and always needs that permission. */
+    @Suppress("DEPRECATION")
     private fun ownNumber(info: SubscriptionInfo): String? = try {
         info.number?.takeIf { it.isNotBlank() }
     } catch (_: SecurityException) {

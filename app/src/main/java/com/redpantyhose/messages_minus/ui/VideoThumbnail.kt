@@ -30,7 +30,7 @@ internal object VideoThumbnail {
             retriever.getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
                 ?.asImageBitmap()
         } finally {
-            runCatching { retriever.release() }
+            val _ = runCatching { retriever.release() }
         }
     }.getOrNull()
 }

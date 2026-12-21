@@ -15,7 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Chat
+import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Info
@@ -75,7 +75,7 @@ internal object PermissionLabels {
     }
 
     fun icon(permission: Permission): ImageVector = when (permission) {
-        Permission.DEFAULT_SMS -> Icons.Rounded.Chat
+        Permission.DEFAULT_SMS -> Icons.AutoMirrored.Rounded.Chat
         Permission.NOTIFICATIONS -> Icons.Rounded.Notifications
         Permission.EXACT_ALARMS -> Icons.Rounded.Schedule
         Permission.FULL_SCREEN -> Icons.Rounded.Info

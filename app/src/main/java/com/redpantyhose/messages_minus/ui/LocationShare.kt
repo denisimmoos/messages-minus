@@ -146,12 +146,13 @@ object LocationShare {
 
         override fun onProviderDisabled(provider: String) = Unit
 
+        @Deprecated("Deprecated in Java")
         override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
 
         private fun finish(state: LocationFixState?) {
             if (done) return
             done = true
-            runCatching { manager.removeUpdates(this) }
+            val _ = runCatching { manager.removeUpdates(this) }
             handler.removeCallbacksAndMessages(null)
             state?.let(onState)
         }

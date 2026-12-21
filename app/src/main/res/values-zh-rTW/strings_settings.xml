@@ -132,7 +132,7 @@
         <item quantity="other">已還原 %1$d 則訊息。現有對話已保留。</item>
     </plurals>
     <string name="settings_sim_default">預設（系統）</string>
-    <string name="settings_sim_label_format">%s（SIM %s）</string>
+    <string name="settings_sim_label_format">%1$s（SIM %2$s）</string>
     <string name="settings_save">儲存</string>
     <string name="settings_import">匯入</string>
     <string name="settings_swipe_actions_change">更改</string>

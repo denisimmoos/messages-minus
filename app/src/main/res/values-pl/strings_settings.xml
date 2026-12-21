@@ -142,7 +142,7 @@
         <item quantity="other">Przywrócono %1$d wiadomości. Istniejące rozmowy zachowane.</item>
     </plurals>
     <string name="settings_sim_default">Domyślne (systemowe)</string>
-    <string name="settings_sim_label_format">%s (SIM %s)</string>
+    <string name="settings_sim_label_format">%1$s (SIM %2$s)</string>
     <string name="settings_save">Zapisz</string>
     <string name="settings_import">Importuj</string>
     <string name="settings_swipe_actions_change">ZMIEŃ</string>

@@ -123,8 +123,10 @@ class FakeCursor(
 
     override fun unregisterDataSetObserver(observer: DataSetObserver?) = Unit
 
+    @Deprecated("Deprecated in Java")
     override fun deactivate() = Unit
 
+    @Deprecated("Deprecated in Java")
     override fun requery(): Boolean = false
 
     override fun getWantsAllOnMoveCalls(): Boolean = false

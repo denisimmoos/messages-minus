@@ -122,10 +122,8 @@ object SettingsLayout {
     /**
      * Fraction of the row's width a swipe must travel before its action commits.
      *
-     * material3's `SwipeToDismissBox` ignores its own `positionalThreshold` here
-     * (issuetracker 471021165: it settles at ~50% + 125dp/s velocity), so the
-     * commit is gated on the drag progress instead. 0.30 matches Google
-     * Messages' shorter swipe; the old 0.65 needed most of the row's width.
+     * It is the box's `positionalThreshold`; a flick over 125dp/s commits
+     * earlier. 0.30 matches Google Messages' shorter swipe.
      */
     const val SWIPE_COMMIT_FRACTION = 0.30f
 

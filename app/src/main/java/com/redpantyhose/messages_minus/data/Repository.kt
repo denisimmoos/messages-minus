@@ -2395,7 +2395,7 @@ class Repository(private val context: Context) {
 
     /** Removes rows from the system provider; failures are left for later. */
     private fun deleteProviderRows(transport: String, ids: List<Long>) {
-        runCatching {
+        val _ = runCatching {
             val uri = MmsSupport.providerUri(transport)?.let(android.net.Uri::parse) ?: return
             ids.chunked(200).forEach { chunk ->
                 context.contentResolver.delete(
@@ -2783,7 +2783,7 @@ class Repository(private val context: Context) {
      * destination only means the next run tries again.
      */
     private fun prunePeriodicBackups(context: Context) {
-        runCatching {
+        val _ = runCatching {
             val resolver = context.contentResolver
             val custom = settings.backupTreeUri.takeIf { it.isNotEmpty() }
             if (custom != null) {
@@ -2803,7 +2803,7 @@ class Repository(private val context: Context) {
                     }
                 }
                 PeriodicBackupRotation.filesToPrune(byName.keys).forEach { name ->
-                    byName[name]?.let { runCatching { android.provider.DocumentsContract.deleteDocument(resolver, it) } }
+                    byName[name]?.let { val _ = runCatching { android.provider.DocumentsContract.deleteDocument(resolver, it) } }
                 }
             } else {
                 val byName = mutableMapOf<String, android.net.Uri>()
@@ -2822,7 +2822,7 @@ class Repository(private val context: Context) {
                     }
                 }
                 PeriodicBackupRotation.filesToPrune(byName.keys).forEach { name ->
-                    byName[name]?.let { runCatching { resolver.delete(it, null, null) } }
+                    byName[name]?.let { val _ = runCatching { resolver.delete(it, null, null) } }
                 }
             }
         }
@@ -2912,7 +2912,7 @@ class Repository(private val context: Context) {
             // Sweep only snapshots old enough to be a previous crash's leftovers.
             val staleBefore = System.currentTimeMillis() - SNAPSHOT_TTL_MS
             dir.listFiles()?.forEach { if (it != target && it.lastModified() < staleBefore) it.delete() }
-            runCatching { db.writableDatabase.rawQuery("PRAGMA wal_checkpoint(FULL)", null).close() }
+            val _ = runCatching { db.writableDatabase.rawQuery("PRAGMA wal_checkpoint(FULL)", null).close() }
             dbFile.copyTo(target, overwrite = true)
             target
         } catch (_: Exception) {
@@ -3345,14 +3345,14 @@ class Repository(private val context: Context) {
             // Ids this device's provider actually holds. A backup carries ids from
             // wherever it was made, and those mean nothing here.
             val liveProviderIds = HashSet<Long>()
-            runCatching {
+            val _ = runCatching {
                 context.contentResolver.query(
                     android.provider.Telephony.Sms.CONTENT_URI,
                     arrayOf(android.provider.Telephony.Sms._ID), null, null, null
                 )?.use { c -> while (c.moveToNext()) liveProviderIds.add(c.getLong(0)) }
             }
             val carriedIds = ArrayList<Long>()
-            runCatching {
+            val _ = runCatching {
                 backup.rawQuery(
                     "SELECT sys_id FROM messages WHERE sys_id>0", null
                 ).use { c -> while (c.moveToNext()) carriedIds.add(c.getLong(0)) }
@@ -3574,7 +3574,7 @@ class Repository(private val context: Context) {
                         while (c.moveToNext()) {
                             target.execSQL(
                                 "INSERT OR IGNORE INTO blocked_numbers(number,timestamp,mode) VALUES(?,?,?)",
-                                arrayOf(c.getString(0), c.getLong(1), SpamMode.fromKey(c.getString(2)).key)
+                                arrayOf<Any>(c.getString(0), c.getLong(1), SpamMode.fromKey(c.getString(2)).key)
                             )
                         }
                     }
@@ -4055,7 +4055,7 @@ class Repository(private val context: Context) {
             if (!dbFile.isFile) return
             // Fold the write-ahead log in first, or the copy is missing whatever
             // has not been checkpointed yet.
-            runCatching { db.writableDatabase.rawQuery("PRAGMA wal_checkpoint(FULL)", null).close() }
+            val _ = runCatching { db.writableDatabase.rawQuery("PRAGMA wal_checkpoint(FULL)", null).close() }
             val dir = File(context.filesDir, "prune-backups").apply { mkdirs() }
             val stamp = java.text.SimpleDateFormat(
                 "yyyyMMdd-HHmmss", java.util.Locale.US
@@ -4067,7 +4067,7 @@ class Repository(private val context: Context) {
                 ?.filter { it.name.startsWith("before-prune-") }
                 ?.sortedByDescending { it.name }
                 ?.drop(3)
-                ?.forEach { runCatching { it.delete() } }
+                ?.forEach { val _ = runCatching { it.delete() } }
             Log.i("RepoSync", "database copied to ${target.name} before pruning $doomed row(s)")
         }.onFailure {
             // Not fatal: the prune is still correct. But say so, because this is
