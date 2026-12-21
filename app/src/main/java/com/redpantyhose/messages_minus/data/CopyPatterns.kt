@@ -168,7 +168,34 @@ object CopyPatterns {
      * one ("code:\s*(\d{4,8})" copies "4821" from "code: 4821"), the whole
      * match otherwise. A pattern that takes too long on this text is skipped.
      */
-    fun ranges(body: String, regex: Regex): List<IntRange> = found(body, regex).mapNotNull { copyRange(it) }
+    fun ranges(body: String, regex: Regex): List<IntRange> {
+        val v = Visible.of(body)
+        return found(v.text, regex).mapNotNull { copyRange(it)?.let(v::original) }
+    }
+
+    /**
+     * [body] without invisible format characters (zero-width space, soft
+     * hyphen, direction marks), which some senders put inside a number. A
+     * pattern sees the text a reader sees; [original] maps its ranges back.
+     */
+    private class Visible(val text: String, private val offsets: IntArray) {
+        fun original(r: IntRange): IntRange = offsets[r.first]..offsets[r.last]
+
+        companion object {
+            fun of(body: String): Visible {
+                val head = body.take(MAX_TEXT)
+                val out = StringBuilder(head.length)
+                val offsets = IntArray(head.length)
+                head.forEachIndexed { i, c ->
+                    if (Character.getType(c) != Character.FORMAT.toInt()) {
+                        offsets[out.length] = i
+                        out.append(c)
+                    }
+                }
+                return Visible(out.toString(), offsets)
+            }
+        }
+    }
 
     private fun copyRange(m: MatchResult): IntRange? =
         (m.groups.drop(1).firstOrNull { it != null }?.range ?: m.range).takeUnless { it.isEmpty() }
@@ -197,12 +224,13 @@ object CopyPatterns {
      * stays, then the one higher in the list (#32).
      */
     fun ownMatches(body: String, own: List<CompiledOwn>): List<OwnMatch> {
+        val v = Visible.of(body)
         val all = own.flatMapIndexed { i, p ->
-            found(body, p.regex).mapNotNull { m ->
+            found(v.text, p.regex).mapNotNull { m ->
                 if (p.link != null) {
-                    trimmed(body, m.range)?.let { i to OwnMatch(it, OwnLinks.fill(p.link, m)) }
+                    trimmed(v.text, m.range)?.let { i to OwnMatch(v.original(it), OwnLinks.fill(p.link, m)) }
                 } else {
-                    copyRange(m)?.let { i to OwnMatch(it, null) }
+                    copyRange(m)?.let { i to OwnMatch(v.original(it), null) }
                 }
             }
         }

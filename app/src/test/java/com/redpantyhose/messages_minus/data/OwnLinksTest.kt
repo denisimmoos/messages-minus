@@ -147,4 +147,16 @@ class OwnLinksTest {
             assertEquals(body, emptyList<IntRange>(), OtpDetector.findRanges(body, "CH", config))
         }
     }
+
+    @Test
+    fun invisibleCharactersInsideAMatchAreSkipped() {
+        val config = own(OwnPattern(1, "inc", "(INC\\d+)", link = "https://test.ch/{1}"))
+        val body = "beeinträchtigt; INC\u200B4151\u00AD865"
+        assertEquals(
+            listOf(OwnMatch(16..27, "https://test.ch/INC4151865")),
+            CopyPatterns.ownMatches(body, config.ownCompiled)
+        )
+        assertEquals(emptyList<IntRange>(), OtpDetector.findRanges(body, "CH", config))
+        assertEquals(listOf(16..27), CopyPatterns.ranges(body, Regex("INC\\d+")))
+    }
 }
