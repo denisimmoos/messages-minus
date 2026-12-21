@@ -21,8 +21,12 @@ adb install -r -g "$APK" >/dev/null || fail "install failed"
 # Right after boot, older images still hand out their default roles and
 # refuse the request, and Android 12 grants it a moment after the command
 # returns. So ask again every few seconds, for up to a minute.
-# Older versions print the holders as a list ("[pkg]"), so match a word.
-isDefault() { adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r' | grep -qE "(^|[^.a-z0-9_])$PKG([^.a-z0-9_]|$)"; }
+# Android keeps the secure setting in step with the role; some versions
+# print the role holders in another shape, so either answer counts.
+isDefault() {
+  adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r' | grep -qF "$PKG" ||
+    [ "$(adb shell settings get secure sms_default_application | tr -d '\r')" = "$PKG" ]
+}
 for _ in $(seq 1 20); do
   adb shell cmd role add-role-holder android.app.role.SMS "$PKG" 0 ||
     adb shell cmd role add-role-holder android.app.role.SMS "$PKG" || true
@@ -30,7 +34,9 @@ for _ in $(seq 1 20); do
   isDefault && break
 done
 if ! isDefault; then
-  adb logcat -d | grep -iE "role|$PKG" | tail -40 || true
+  echo "Role holders: $(adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r')"
+  echo "Default SMS setting: $(adb shell settings get secure sms_default_application | tr -d '\r')"
+  adb logcat -d | grep -iE "role|$PKG" | grep -v "default holder" | tail -40 || true
   fail "could not become the default SMS app"
 fi
 
