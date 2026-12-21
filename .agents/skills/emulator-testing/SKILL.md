@@ -1,7 +1,7 @@
 ---
 name: emulator-testing
 description: >
-  Verify a change of Messages⁻: JUnit tests, then the CI emulator job
+  Verify a change of M⁻: JUnit tests, then the CI emulator job
   on Android 10, 12, 14 and 17 (or a local emulator with hardware
   acceleration), then the user's phone test. Diagnostics as an assertion surface instead of
   screenshots. Use when testing a fix.

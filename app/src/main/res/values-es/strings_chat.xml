@@ -20,7 +20,7 @@
     <string name="location_waiting">Esperando una señal precisa</string>
     <string name="location_accuracy">Precisión de %1$s</string>
     <string name="location_imprecise">Todavía no es muy precisa</string>
-    <string name="location_approximate_warning">La ubicación precisa está desactivada, así que puede desviarse hasta unos 2 km. Activa Precisa para Messages⁻ en Ubicación.</string>
+    <string name="location_approximate_warning">La ubicación precisa está desactivada, así que puede desviarse hasta unos 2 km. Activa Precisa para M⁻ en Ubicación.</string>
     <string name="location_turn_on_precise">Activar</string>
     <string name="chat_mms_unavailable_title">MMS no está disponible</string>
     <string name="chat_mms_unavailable_body">Esta SIM no puede enviar fotos, videos ni audio por MMS. Las ubicaciones y los contactos se siguen enviando como texto.</string>
@@ -43,7 +43,7 @@
     <string name="chat_contact_unavailable">Ese contacto no tiene ningún número para enviar.</string>
     <string name="chat_camera_unavailable">No hay ninguna app de cámara en este dispositivo para hacer una foto.</string>
     <string name="db_newer_title">Esta versión es anterior a tus mensajes</string>
-    <string name="db_newer_body">Una versión más reciente de Messages⁻ abrió tus mensajes por última vez (datos v%2$d, esta versión v%1$d). Esta versión no puede leerlos, así que se apartaron como %3$s y Messages⁻ empieza vacío. Instala la versión más reciente para recuperarlos.</string>
+    <string name="db_newer_body">Una versión más reciente de M⁻ abrió tus mensajes por última vez (datos v%2$d, esta versión v%1$d). Esta versión no puede leerlos, así que se apartaron como %3$s y M⁻ empieza vacío. Instala la versión más reciente para recuperarlos.</string>
     <string name="db_newer_ok">Entendido</string>
     <string name="chat_gallery_unavailable">Ninguna app de este dispositivo puede elegir una foto.</string>
     <string name="chat_select_all">Seleccionar todo</string>

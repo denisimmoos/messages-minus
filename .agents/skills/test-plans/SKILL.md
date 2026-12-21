@@ -20,8 +20,8 @@ Every time an APK goes to the user.
 - Title: what the build contains and the APK name.
 - At most 6 numbered steps, in the order the user can do them. Each step: the exact actions (screen, menu, button names as the app shows them) and what the user should see.
 - Cover each change at least once; group small ones. Name anything that needs a second phone or waiting time ("send an SMS from another phone", "wait 15 minutes").
-- Say whether the APK installs over the last one and keeps the data, and that Messages⁻ must be the default SMS app to receive messages.
-- Name the app to test: "Messages⁻", never the original Messages app.
+- Say whether the APK installs over the last one and keeps the data, and that M⁻ must be the default SMS app to receive messages.
+- Name the app to test: "M⁻", never the original Messages app.
 
 ## Delivery
 

@@ -1,7 +1,7 @@
 ---
 name: branches
 description: >
-  Which branch work goes to in Messages⁻ (development, Develop, main),
+  Which branch work goes to in M⁻ (development, Develop, main),
   how it reaches main without force, and which branches must never be
   deleted. Read it before any merge, push, release or branch deletion.
 ---

@@ -28,11 +28,11 @@
     <string name="permission_allow">允許</string>
     <string name="permission_off">關閉</string>
     <string name="permission_approximate">大概</string>
-    <string name="setup_title">設定 Messages⁻</string>
+    <string name="setup_title">設定 M⁻</string>
     <string name="setup_message">請允許應用程式需要的權限。之後可在 設定 › 權限 中隨時變更。</string>
     <string name="setup_later">稍後</string>
     <string name="setup_continue">繼續</string>
     <string name="schedule_late_title">可能會延遲傳送</string>
-    <string name="schedule_late_message">Messages⁻ 無權設定鬧鐘。手機閒置時，Android 可能會將排定的訊息延後許多分鐘。允許「鬧鐘與提醒」即可準時傳送。</string>
+    <string name="schedule_late_message">M⁻ 無權設定鬧鐘。手機閒置時，Android 可能會將排定的訊息延後許多分鐘。允許「鬧鐘與提醒」即可準時傳送。</string>
     <string name="schedule_late_anyway">仍要排定</string>
 </resources>

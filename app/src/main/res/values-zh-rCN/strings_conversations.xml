@@ -26,7 +26,7 @@
     <string name="conversations_back_to_top">回到顶部</string>
     <string name="conversations_spam_blocked_empty">没有垃圾信息</string>
     <string name="conversations_allow_sms_access">允许短信访问</string>
-    <string name="conversations_sms_permission">Messages⁻ 需要读取 SMS 的权限，才能在此显示你的对话。</string>
+    <string name="conversations_sms_permission">M⁻ 需要读取 SMS 的权限，才能在此显示你的对话。</string>
 
     <string name="spam_empty">清空</string>
     <plurals name="spam_empty_confirm">

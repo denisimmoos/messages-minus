@@ -1,7 +1,7 @@
 ---
 name: battery
 description: >
-  Find and fix battery and performance hogs in Messages⁻ without losing
+  Find and fix battery and performance hogs in M⁻ without losing
   any function: the patterns that waste work in an SMS app, and how to prove
   a fix. Use for a battery review and for changes to receivers, sync, the
   widget, alarms or background work.

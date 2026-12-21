@@ -1,7 +1,7 @@
 ---
 name: widgets
 description: >
-  Home-screen widgets of Messages⁻ (unread count, messages list): Glance,
+  Home-screen widgets of M⁻ (unread count, messages list): Glance,
   refresh paths, taps and testing. Read it before changing a widget.
 ---
 

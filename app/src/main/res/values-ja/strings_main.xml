@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">認証してメッセージにアクセス</string>
-    <string name="lock_unlock_title">Messages⁻ のロックを解除</string>
+    <string name="lock_unlock_title">M⁻ のロックを解除</string>
     <string name="lock_auth_subtitle">認証してメッセージを表示</string>
     <string name="lock_change_app_lock_title">アプリロックの変更を確認</string>
     <string name="lock_change_app_lock_subtitle">指紋・顔・PIN で本人確認を行います</string>
@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">デフォルトのSMSアプリに設定しますか？</string>
-    <string name="default_sms_message">Messages⁻ はデフォルトの SMS アプリではないため、新しいメッセージは別のアプリに届きます。ここでメッセージを送受信するにはデフォルトに設定してください。</string>
+    <string name="default_sms_message">M⁻ はデフォルトの SMS アプリではないため、新しいメッセージは別のアプリに届きます。ここでメッセージを送受信するにはデフォルトに設定してください。</string>
     <string name="default_sms_set">デフォルトに設定</string>
 
     <!-- Notifications -->
@@ -105,6 +105,6 @@
     <string name="notif_action_copy">コピー</string>
     <string name="notif_message_copied">メッセージをコピーしました</string>
     <string name="notifications_off_title">通知がオフです</string>
-    <string name="notifications_off_message">新しいメッセージがポップアップや音なしで届きます。Android の設定で Messages⁻ の通知をオンにしてください。</string>
+    <string name="notifications_off_message">新しいメッセージがポップアップや音なしで届きます。Android の設定で M⁻ の通知をオンにしてください。</string>
     <string name="notifications_off_open">設定を開く</string>
 </resources>

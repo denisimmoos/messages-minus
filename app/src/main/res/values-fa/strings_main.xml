@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
     <!-- App lock & permissions -->
     <string name="lock_title">برای دسترسی به پیام‌هایتان احراز هویت کنید</string>
-    <string name="lock_unlock_title">باز کردن قفل Messages⁻</string>
+    <string name="lock_unlock_title">باز کردن قفل M⁻</string>
     <string name="lock_auth_subtitle">برای نمایش این پیام‌ها احراز هویت کنید</string>
     <string name="lock_change_app_lock_title">تأیید تغییر قفل برنامه</string>
     <string name="lock_change_app_lock_subtitle">اثر انگشت، چهره یا پین شما تأیید می‌کند که خودتان هستید</string>
@@ -14,7 +14,7 @@
     <string name="lock_turn_on">تنظیم قفل صفحه</string>
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">به‌عنوان برنامه پیش‌فرض پیامک تنظیم شود؟</string>
-    <string name="default_sms_message">Messages⁻ برنامه پیش‌فرض پیامک شما نیست، پس پیام‌های تازه به برنامه دیگری می‌روند. آن را پیش‌فرض کنید تا پیام‌ها را اینجا بفرستید و دریافت کنید.</string>
+    <string name="default_sms_message">M⁻ برنامه پیش‌فرض پیامک شما نیست، پس پیام‌های تازه به برنامه دیگری می‌روند. آن را پیش‌فرض کنید تا پیام‌ها را اینجا بفرستید و دریافت کنید.</string>
     <string name="default_sms_set">تنظیم به‌عنوان پیش‌فرض</string>
     <!-- Notifications -->
     <string name="notifications_disabled">اعلان‌ها خاموش است — برای پیام‌های جدید هشدار دریافت نمی‌کنید</string>
@@ -100,6 +100,6 @@
     <string name="notif_action_copy">کپی</string>
     <string name="notif_message_copied">پیام کپی شد</string>
     <string name="notifications_off_title">اعلان‌ها خاموش است</string>
-    <string name="notifications_off_message">پیام‌های تازه بدون پنجره بازشو و صدا می‌رسند. اعلان‌های Messages⁻ را در تنظیمات اندروید روشن کنید.</string>
+    <string name="notifications_off_message">پیام‌های تازه بدون پنجره بازشو و صدا می‌رسند. اعلان‌های M⁻ را در تنظیمات اندروید روشن کنید.</string>
     <string name="notifications_off_open">باز کردن تنظیمات</string>
 </resources>

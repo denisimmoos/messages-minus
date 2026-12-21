@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">Autenticar para acceder a tus mensajes</string>
-    <string name="lock_unlock_title">Desbloquear Messages⁻</string>
+    <string name="lock_unlock_title">Desbloquear M⁻</string>
     <string name="lock_auth_subtitle">Autenticar para revelar estos mensajes</string>
     <string name="lock_change_app_lock_title">Confirma para cambiar el bloqueo de la app</string>
     <string name="lock_change_app_lock_subtitle">Tu huella, rostro o PIN confirman que eres tú</string>
@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">¿Establecer como app SMS predeterminada?</string>
-    <string name="default_sms_message">Messages⁻ no es tu app SMS predeterminada, así que los mensajes nuevos llegan a otra app. Hazla predeterminada para enviar y recibir mensajes aquí.</string>
+    <string name="default_sms_message">M⁻ no es tu app SMS predeterminada, así que los mensajes nuevos llegan a otra app. Hazla predeterminada para enviar y recibir mensajes aquí.</string>
     <string name="default_sms_set">Establecer como predeterminada</string>
 
     <!-- Notifications -->
@@ -105,6 +105,6 @@
     <string name="notif_action_copy">Copiar</string>
     <string name="notif_message_copied">Mensaje copiado</string>
     <string name="notifications_off_title">Las notificaciones están desactivadas</string>
-    <string name="notifications_off_message">Los mensajes nuevos llegan sin ventana emergente ni sonido. Activa las notificaciones de Messages⁻ en los ajustes de Android.</string>
+    <string name="notifications_off_message">Los mensajes nuevos llegan sin ventana emergente ni sonido. Activa las notificaciones de M⁻ en los ajustes de Android.</string>
     <string name="notifications_off_open">Abrir ajustes</string>
 </resources>

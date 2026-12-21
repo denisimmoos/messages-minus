@@ -52,7 +52,7 @@ android {
     }
 
     defaultConfig {
-        // The launcher name; the debug build swaps it for "Messages⁻ Debug".
+        // The launcher name; the debug build swaps it for "M⁻ Debug".
         manifestPlaceholders["appLabel"] = "@string/app_name"
         // Only the app's own languages: libraries bring ~97, which only
         // grow resources.arsc. Keep in step with the values-<lang> folders.
@@ -126,7 +126,7 @@ android {
             }
         }
         // A debug build installs next to the real app (own app id, orange
-        // icon, "Messages⁻ Debug") like mighty-calendar-alarms' debug builds.
+        // icon, "M⁻ Debug") like mighty-calendar-alarms' debug builds.
         // It is signed with the committed app/debug.keystore (standard
         // android/androiddebugkey passwords, not secret), so every debug
         // build from any machine installs over the last one.

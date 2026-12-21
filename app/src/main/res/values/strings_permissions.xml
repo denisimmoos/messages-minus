@@ -28,11 +28,11 @@
     <string name="permission_allow">Allow</string>
     <string name="permission_off">Off</string>
     <string name="permission_approximate">Approximate</string>
-    <string name="setup_title">Set up Messages⁻</string>
+    <string name="setup_title">Set up M⁻</string>
     <string name="setup_message">Allow what the app needs. You can change each one later in Settings › Permissions.</string>
     <string name="setup_later">Later</string>
     <string name="setup_continue">Continue</string>
     <string name="schedule_late_title">It may be sent late</string>
-    <string name="schedule_late_message">Messages⁻ isn’t allowed to set alarms. Android can then hold a scheduled message back for many minutes while the phone is idle. Allow “Alarms &amp; reminders” to send it on the minute.</string>
+    <string name="schedule_late_message">M⁻ isn’t allowed to set alarms. Android can then hold a scheduled message back for many minutes while the phone is idle. Allow “Alarms &amp; reminders” to send it on the minute.</string>
     <string name="schedule_late_anyway">Schedule anyway</string>
 </resources>

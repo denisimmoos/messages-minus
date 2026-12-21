@@ -1,7 +1,7 @@
 ---
 name: new-features
 description: >
-  How a new feature or any new UI comes to Messages⁻: ask first, a
+  How a new feature or any new UI comes to M⁻: ask first, a
   mockup before any UI code, then build, test and hand over. Use whenever a
   request or a bug report implies a new button, screen, setting or gesture.
 ---

@@ -20,7 +20,7 @@
     <string name="location_waiting">정확한 신호를 기다리는 중</string>
     <string name="location_accuracy">정확도 %1$s</string>
     <string name="location_imprecise">아직 정확하지 않음</string>
-    <string name="location_approximate_warning">정확한 위치가 꺼져 있어 최대 약 2km까지 차이 날 수 있습니다. 위치에서 Messages⁻의 정확한 위치를 켜세요.</string>
+    <string name="location_approximate_warning">정확한 위치가 꺼져 있어 최대 약 2km까지 차이 날 수 있습니다. 위치에서 M⁻의 정확한 위치를 켜세요.</string>
     <string name="location_turn_on_precise">켜기</string>
     <string name="chat_mms_unavailable_title">MMS를 사용할 수 없음</string>
     <string name="chat_mms_unavailable_body">이 SIM은 MMS로 사진, 동영상, 오디오를 보낼 수 없습니다. 위치와 연락처는 텍스트로 계속 보낼 수 있습니다.</string>
@@ -43,7 +43,7 @@
     <string name="chat_contact_unavailable">이 연락처에는 보낼 번호가 없습니다.</string>
     <string name="chat_camera_unavailable">이 기기에는 사진을 찍을 카메라 앱이 없습니다.</string>
     <string name="db_newer_title">이 빌드는 메시지보다 오래되었습니다</string>
-    <string name="db_newer_body">메시지는 더 새로운 버전의 Messages⁻에서 마지막으로 열렸습니다(데이터 v%2$d, 이 빌드 v%1$d). 이 빌드에서는 읽을 수 없어 %3$s(으)로 옮겨 두었으며 Messages⁻는 빈 상태로 시작합니다. 되돌리려면 새로운 빌드를 설치하세요.</string>
+    <string name="db_newer_body">메시지는 더 새로운 버전의 M⁻에서 마지막으로 열렸습니다(데이터 v%2$d, 이 빌드 v%1$d). 이 빌드에서는 읽을 수 없어 %3$s(으)로 옮겨 두었으며 M⁻는 빈 상태로 시작합니다. 되돌리려면 새로운 빌드를 설치하세요.</string>
     <string name="db_newer_ok">확인</string>
     <string name="chat_gallery_unavailable">이 기기에는 사진을 선택할 앱이 없습니다.</string>
     <string name="chat_select_all">모두 선택</string>

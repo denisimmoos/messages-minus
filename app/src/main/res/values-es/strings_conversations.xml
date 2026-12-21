@@ -27,7 +27,7 @@
     <string name="conversations_back_to_top">Volver arriba</string>
     <string name="conversations_spam_blocked_empty">No hay spam</string>
     <string name="conversations_allow_sms_access">Permitir acceso a SMS</string>
-    <string name="conversations_sms_permission">Messages⁻ necesita permiso para leer tus SMS para que tus conversaciones aparezcan aquí.</string>
+    <string name="conversations_sms_permission">M⁻ necesita permiso para leer tus SMS para que tus conversaciones aparezcan aquí.</string>
 
     <string name="spam_empty">Vaciar</string>
     <plurals name="spam_empty_confirm">

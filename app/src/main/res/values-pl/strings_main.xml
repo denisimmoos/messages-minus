@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
 
     <!-- App lock & permissions -->
     <string name="lock_title">Uwierzytelnij, aby uzyskać dostęp do wiadomości</string>
-    <string name="lock_unlock_title">Odblokuj Messages⁻</string>
+    <string name="lock_unlock_title">Odblokuj M⁻</string>
     <string name="lock_auth_subtitle">Uwierzytelnij, aby wyświetlić te wiadomości</string>
     <string name="lock_change_app_lock_title">Potwierdź zmianę blokady aplikacji</string>
     <string name="lock_change_app_lock_subtitle">Odcisk palca, twarz lub PIN potwierdzają, że to Ty</string>
@@ -16,7 +16,7 @@
 
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Ustawić jako domyślną aplikację SMS?</string>
-    <string name="default_sms_message">Messages⁻ nie jest Twoją domyślną aplikacją SMS, więc nowe wiadomości trafiają do innej aplikacji. Ustaw ją jako domyślną, aby wysyłać i odbierać wiadomości tutaj.</string>
+    <string name="default_sms_message">M⁻ nie jest Twoją domyślną aplikacją SMS, więc nowe wiadomości trafiają do innej aplikacji. Ustaw ją jako domyślną, aby wysyłać i odbierać wiadomości tutaj.</string>
     <string name="default_sms_set">Ustaw jako domyślną</string>
 
     <!-- Notifications -->
@@ -105,6 +105,6 @@
     <string name="notif_action_copy">Kopiuj</string>
     <string name="notif_message_copied">Wiadomość skopiowana</string>
     <string name="notifications_off_title">Powiadomienia są wyłączone</string>
-    <string name="notifications_off_message">Nowe wiadomości przychodzą bez okienka i dźwięku. Włącz powiadomienia Messages⁻ w ustawieniach Androida.</string>
+    <string name="notifications_off_message">Nowe wiadomości przychodzą bez okienka i dźwięku. Włącz powiadomienia M⁻ w ustawieniach Androida.</string>
     <string name="notifications_off_open">Otwórz ustawienia</string>
 </resources>

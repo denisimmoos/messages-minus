@@ -6,7 +6,7 @@ import java.io.File
 
 /**
  * The debug build installs next to the real app and is marked as debug, like
- * mighty-calendar-alarms': own app id, "Messages⁻ Debug", orange icon, the
+ * mighty-calendar-alarms': own app id, "M⁻ Debug", orange icon, the
  * commit in its version, and one committed key so each build updates the last.
  */
 class DebugBuildTest {
@@ -28,7 +28,7 @@ class DebugBuildTest {
         assertTrue(debug.contains("signingConfigs.getByName(\"sharedDebug\")"))
         assertTrue(File(app, "debug.keystore").isFile)
         assertTrue(File(app, "src/main/AndroidManifest.xml").readText().contains("android:label=\"\${appLabel}\""))
-        assertTrue(File(app, "src/debug/res/values/donottranslate.xml").readText().contains("Messages⁻ Debug"))
+        assertTrue(File(app, "src/debug/res/values/donottranslate.xml").readText().contains("M⁻ Debug"))
         assertTrue(File(app, "src/debug/res/drawable/ic_launcher_background.xml").readText().contains("#FFE53935"))
     }
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Messages⁻</string>
+    <string name="app_name">M⁻</string>
     <!-- App lock & permissions -->
     <string name="lock_title">Authentifiez-vous pour accéder à vos messages</string>
-    <string name="lock_unlock_title">Déverrouiller Messages⁻</string>
+    <string name="lock_unlock_title">Déverrouiller M⁻</string>
     <string name="lock_auth_subtitle">Authentifiez-vous pour révéler ces messages</string>
     <string name="lock_change_app_lock_title">Confirmez pour modifier le verrouillage de l\'application</string>
     <string name="lock_change_app_lock_subtitle">Votre empreinte, votre visage ou votre code confirme votre identité</string>
@@ -14,7 +14,7 @@
     <string name="lock_turn_on">Configurer le verrouillage d\'écran</string>
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Définir comme application SMS par défaut ?</string>
-    <string name="default_sms_message">Messages⁻ n\'est pas votre application SMS par défaut : les nouveaux messages arrivent dans une autre application. Définissez-la par défaut pour envoyer et recevoir vos messages ici.</string>
+    <string name="default_sms_message">M⁻ n\'est pas votre application SMS par défaut : les nouveaux messages arrivent dans une autre application. Définissez-la par défaut pour envoyer et recevoir vos messages ici.</string>
     <string name="default_sms_set">Définir par défaut</string>
     <!-- Notifications -->
     <string name="notifications_disabled">Notifications désactivées — vous ne serez pas alerté des nouveaux messages</string>
@@ -101,6 +101,6 @@
     <string name="notif_action_copy">Copier</string>
     <string name="notif_message_copied">Message copié</string>
     <string name="notifications_off_title">Les notifications sont désactivées</string>
-    <string name="notifications_off_message">Les nouveaux messages arrivent sans fenêtre ni son. Activez les notifications de Messages⁻ dans les paramètres Android.</string>
+    <string name="notifications_off_message">Les nouveaux messages arrivent sans fenêtre ni son. Activez les notifications de M⁻ dans les paramètres Android.</string>
     <string name="notifications_off_open">Ouvrir les paramètres</string>
 </resources>

@@ -1,7 +1,7 @@
 ---
 name: database
 description: >
-  The local SQLite database of Messages⁻: where the version lives, how
+  The local SQLite database of M⁻: where the version lives, how
   to add a migration, what must survive an update, backup and restore. Read
   before changing a table, a column or the backup.
 ---

@@ -1,7 +1,7 @@
 ---
 name: compose-previews
 description: >
-  Where Compose previews live in Messages⁻ and the rules PreviewCoverageTest
+  Where Compose previews live in M⁻ and the rules PreviewCoverageTest
   and PreviewPlacementTest enforce. Read before adding or renaming a visual
   composable.
 ---

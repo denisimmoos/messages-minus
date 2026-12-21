@@ -20,7 +20,7 @@
     <string name="location_waiting">Warte auf ein genaues Signal</string>
     <string name="location_accuracy">Auf %1$s genau</string>
     <string name="location_imprecise">Noch nicht sehr genau</string>
-    <string name="location_approximate_warning">Der genaue Standort ist aus, daher kann dieser Standort bis zu etwa 2 km abweichen. Schalten Sie unter Standort „Genau“ für Messages⁻ ein.</string>
+    <string name="location_approximate_warning">Der genaue Standort ist aus, daher kann dieser Standort bis zu etwa 2 km abweichen. Schalten Sie unter Standort „Genau“ für M⁻ ein.</string>
     <string name="location_turn_on_precise">Einschalten</string>
     <string name="chat_mms_unavailable_title">MMS ist nicht verfügbar</string>
     <string name="chat_mms_unavailable_body">Diese SIM kann keine Bilder, Videos oder Audio per MMS senden. Standorte und Kontakte gehen weiterhin als Text raus.</string>
@@ -43,7 +43,7 @@
     <string name="chat_contact_unavailable">Dieser Kontakt hat keine Nummer zum Senden.</string>
     <string name="chat_camera_unavailable">Keine Kamera-App auf diesem Gerät um ein Foto zu machen.</string>
     <string name="db_newer_title">Dieser Build ist älter als Ihre Nachrichten</string>
-    <string name="db_newer_body">Ihre Nachrichten wurden zuletzt von einer neueren Version von Messages⁻ geöffnet (Daten v%2$d, dieser Build v%1$d). Dieser Build kann sie nicht lesen, deshalb wurden sie als %3$s beiseitegelegt, und Messages⁻ startet leer. Installieren Sie den neueren Build, um sie zurückzubekommen.</string>
+    <string name="db_newer_body">Ihre Nachrichten wurden zuletzt von einer neueren Version von M⁻ geöffnet (Daten v%2$d, dieser Build v%1$d). Dieser Build kann sie nicht lesen, deshalb wurden sie als %3$s beiseitegelegt, und M⁻ startet leer. Installieren Sie den neueren Build, um sie zurückzubekommen.</string>
     <string name="db_newer_ok">Verstanden</string>
     <string name="chat_gallery_unavailable">Keine App auf diesem Gerät kann ein Foto auswählen.</string>
     <string name="chat_select_all">Alle auswählen</string>

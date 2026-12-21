@@ -1,7 +1,7 @@
 ---
 name: github-issues
 description: >
-  Work through the open GitHub issues of Messages⁻ when the user asks:
+  Work through the open GitHub issues of M⁻ when the user asks:
   read, group, fix in a sensible order with one commit per issue, push after
   ok, close only when told. Also the rules for writing issues (only when
   asked) and where RTL reports go.
