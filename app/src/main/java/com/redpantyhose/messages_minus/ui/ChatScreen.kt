@@ -1356,20 +1356,15 @@ fun ChatScreen(
         val picked = messages.filter { it.id in selectedMessageIds }
         // Shared messages carry sender, number and time (#33). A hidden locked
         // message has no transcript and falls back to the "@Lock" placeholder.
-        val transcript = TranscriptShare.text(
-            context, picked, unlockedIds, vm.settings.hideLinks, ::senderAddress, ::senderName
-        )
-        if (transcript.isNotBlank()) {
-            TranscriptShare.share(context, convo?.name ?: "", transcript)
-            return
-        }
-        val text = selectedText()
-        if (text.isNotBlank()) {
-            val send = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, text)
+        // Read everything now: the caller clears the selection right after.
+        val unlocked = unlockedIds.toSet()
+        val hideLinks = vm.settings.hideLinks
+        val fallback = selectedText()
+        scope.launch {
+            TranscriptShare.share(context, convo?.name ?: "") {
+                TranscriptShare.text(context, picked, unlocked, hideLinks, ::senderAddress, ::senderName)
+                    .ifBlank { fallback }
             }
-            context.startActivity(Intent.createChooser(send, context.getString(R.string.chat_share)))
         }
     }
 
@@ -1468,10 +1463,14 @@ fun ChatScreen(
 
     /** The whole chat as text with sender and time, from the chat's ⋮ menu (#33). */
     fun shareWholeChat() {
-        val text = TranscriptShare.text(
-            context, messages, unlockedIds, vm.settings.hideLinks, ::senderAddress, ::senderName
-        )
-        TranscriptShare.share(context, convo?.name ?: "", text)
+        val all = messages
+        val unlocked = unlockedIds.toSet()
+        val hideLinks = vm.settings.hideLinks
+        scope.launch {
+            TranscriptShare.share(context, convo?.name ?: "") {
+                TranscriptShare.text(context, all, unlocked, hideLinks, ::senderAddress, ::senderName)
+            }
+        }
     }
 
     /** Runs a swipe's or double-tap's action on one bubble's message(s) (#33). */

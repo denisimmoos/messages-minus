@@ -730,12 +730,14 @@ fun ConversationsScreen(
                     }
                 }
             } else {
+                // Remembered: a new lambda each time would recompose every row.
+                val shareOnDoubleTap: (Conversation) -> Unit = remember(vm, context, scope) {
+                    { convo -> scope.launch { shareConversation(context, vm, convo) } }
+                }
                 CompositionLocalProvider(
                     LocalNowTick provides nowTick,
                     LocalScheduledPreview provides scheduledPreview,
-                    LocalConversationDoubleTap provides { convo ->
-                        scope.launch { shareConversation(context, vm, convo) }
-                    }
+                    LocalConversationDoubleTap provides shareOnDoubleTap
                 ) {
                     if (searching && scoped.isEmpty()) {
                         Column(
@@ -1556,14 +1558,16 @@ internal fun SearchScopeChips(selected: SearchScope, onSelect: (SearchScope) -> 
 /** Double-tap on a chat in the list: the whole chat as text with sender and time (#33). */
 private suspend fun shareConversation(context: android.content.Context, vm: AppViewModel, convo: Conversation) {
     val messages = vm.messages(convo.id).first()
-    val text = TranscriptShare.text(
-        context, messages, emptySet(), vm.settings.hideLinks,
-        numberOf = { m -> m.address.ifBlank { convo.address } }
-    ) { m ->
-        val address = m.address.ifBlank { convo.address }
-        vm.contactNameFor(address)
-            ?: convo.name.takeIf { address == convo.address && it.isNotBlank() }
-            ?: formatPhoneNumber(address)
+    val hideLinks = vm.settings.hideLinks
+    TranscriptShare.share(context, convo.name) {
+        TranscriptShare.text(
+            context, messages, emptySet(), hideLinks,
+            numberOf = { m -> m.address.ifBlank { convo.address } }
+        ) { m ->
+            val address = m.address.ifBlank { convo.address }
+            vm.contactNameFor(address)
+                ?: convo.name.takeIf { address == convo.address && it.isNotBlank() }
+                ?: formatPhoneNumber(address)
+        }
     }
-    TranscriptShare.share(context, convo.name, text)
 }

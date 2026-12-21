@@ -5,8 +5,13 @@ package com.redpantyhose.messages_minus.data
  * sent it, their phone number and when.
  */
 object ChatTranscript {
-    /** Above this, a share goes out as a .txt file: Android caps the text one share can carry. */
-    const val MAX_TEXT_CHARS = 100_000
+    /**
+     * Above this, a share goes out as a .txt file. One Binder transaction
+     * carries about 1 MB, shared by the whole startActivity call, and the
+     * chooser holds the text twice (extra and ClipData) at two bytes a char:
+     * 40,000 chars stay well below it, 100,000 could crash the share.
+     */
+    const val MAX_TEXT_CHARS = 40_000
 
     /** [number] is the sender's address; null for your own messages. */
     data class Entry(val sender: String, val timestamp: Long, val body: String, val number: String? = null)
@@ -16,8 +21,20 @@ object ChatTranscript {
         val name = plain(sender)
         val n = plain(number.orEmpty())
         if (n.isEmpty()) return name
-        if (name.isEmpty() || digits(n) == digits(name)) return n
+        if (name.isEmpty() || sameNumber(name, n)) return n
         return "$name ($n)"
+    }
+
+    /**
+     * An unknown sender's display name is its number, often in national form
+     * ("555-0101" for "+15550101"): the same number, so it is named once.
+     */
+    private fun sameNumber(name: String, number: String): Boolean {
+        if (name.any { it.isLetter() }) return name == number
+        // A national trunk prefix ("079…" for "+4179…") is not part of the number.
+        val a = digits(name).trimStart('0')
+        val b = digits(number).trimStart('0')
+        return a == b || (minOf(a.length, b.length) >= 6 && (a.endsWith(b) || b.endsWith(a)))
     }
 
     /** Drops the direction marks the app wraps names and numbers in for display. */
