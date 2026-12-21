@@ -27,6 +27,7 @@
     <string name="permission_allowed">已允许</string>
     <string name="permission_allow">允许</string>
     <string name="permission_off">关闭</string>
+    <string name="permission_approximate">大致</string>
     <string name="setup_title">设置 Messages⁻</string>
     <string name="setup_message">请允许应用所需的权限。之后可在 设置 › 权限 中随时更改。</string>
     <string name="setup_later">稍后</string>

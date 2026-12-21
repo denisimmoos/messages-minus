@@ -27,6 +27,7 @@
     <string name="permission_allowed">अनुमति है</string>
     <string name="permission_allow">अनुमति दें</string>
     <string name="permission_off">बंद</string>
+    <string name="permission_approximate">अनुमानित</string>
     <string name="setup_title">Messages⁻ सेट अप करें</string>
     <string name="setup_message">ऐप को जो चाहिए उसकी अनुमति दें। हर चीज़ बाद में सेटिंग › अनुमतियाँ में बदल सकते हैं।</string>
     <string name="setup_later">बाद में</string>

@@ -27,6 +27,7 @@
     <string name="permission_allowed">Permitido</string>
     <string name="permission_allow">Permitir</string>
     <string name="permission_off">Desactivado</string>
+    <string name="permission_approximate">Aproximada</string>
     <string name="setup_title">Configurar Messages⁻</string>
     <string name="setup_message">Permite lo que la app necesita. Puedes cambiar cada cosa luego en Ajustes › Permisos.</string>
     <string name="setup_later">Más tarde</string>

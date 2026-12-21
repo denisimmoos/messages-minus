@@ -12,6 +12,7 @@
     <!-- Attaching a location sends a maps link to where the phone is. Coarse
          only: fine location is never requested by any call site. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <!-- Scheduled sends arm with setAlarmClock, which on API 31+ DOES

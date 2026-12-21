@@ -30,7 +30,19 @@ object PermissionProbe {
     }
 
     fun rows(context: Context): List<PermissionStatus.Row> =
-        PermissionStatus.rows { allowed(context, it) }
+        PermissionStatus.rows(
+            allowed = { allowed(context, it) },
+            partial = {
+                it == Permission.LOCATION &&
+                    locationAccess(context) == PermissionStatus.LocationAccess.APPROXIMATE
+            }
+        )
+
+    fun locationAccess(context: Context): PermissionStatus.LocationAccess =
+        PermissionStatus.locationAccess(
+            coarse = granted(context, Manifest.permission.ACCESS_COARSE_LOCATION),
+            fine = granted(context, Manifest.permission.ACCESS_FINE_LOCATION)
+        )
 
     fun exactAlarmsAllowed(context: Context): Boolean =
         PermissionStatus.exactAlarmsAllowed(Build.VERSION.SDK_INT) {

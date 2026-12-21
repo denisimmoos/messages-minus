@@ -84,4 +84,20 @@ class PermissionStatusTest {
         assertTrue(Regex("\"setup\" -> [\\w.]*PermissionSetupRoute\\(").containsMatchIn(main))
         assertTrue(Regex("PermissionStatus\\s*\\.showSetup\\(").containsMatchIn(main))
     }
+
+    @Test
+    fun locationIsPreciseOnlyWithFineLocation() {
+        assertEquals(PermissionStatus.LocationAccess.NONE, PermissionStatus.locationAccess(coarse = false, fine = false))
+        assertEquals(PermissionStatus.LocationAccess.APPROXIMATE, PermissionStatus.locationAccess(coarse = true, fine = false))
+        assertEquals(PermissionStatus.LocationAccess.PRECISE, PermissionStatus.locationAccess(coarse = true, fine = true))
+    }
+
+    @Test
+    fun approximateLocationIsAPartialGrant() {
+        val rows = PermissionStatus.rows(partial = { it == Permission.LOCATION }) { true }
+        assertTrue(rows.single { it.permission == Permission.LOCATION }.partial)
+        assertTrue(rows.filter { it.permission != Permission.LOCATION }.none { it.partial })
+        val off = PermissionStatus.rows(partial = { true }) { false }
+        assertTrue("an ungranted row is never partial", off.none { it.partial })
+    }
 }

@@ -183,6 +183,11 @@ internal fun PermissionRow(
 @Composable
 internal fun PermissionState(row: PermissionStatus.Row, onAllow: () -> Unit) {
     when {
+        row.allowed && row.partial -> Text(
+            stringResource(R.string.permission_approximate),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.error
+        )
         row.allowed -> Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)

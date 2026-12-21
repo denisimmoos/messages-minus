@@ -20,6 +20,8 @@
     <string name="location_waiting">في انتظار إشارة دقيقة</string>
     <string name="location_accuracy">دقيق حتى %1$s</string>
     <string name="location_imprecise">ليس دقيقًا بعد</string>
+    <string name="location_approximate_warning">الموقع الدقيق متوقف، لذا قد يبعد هذا الموقع حتى 2 كم تقريبًا. فعّل «دقيق» لتطبيق Messages⁻ ضمن الموقع.</string>
+    <string name="location_turn_on_precise">تفعيل</string>
     <string name="attach_wrong_image">هذا الملف ليس صورة</string>
     <string name="attach_wrong_video">هذا الملف ليس فيديو</string>
     <string name="attach_wrong_audio">هذا الملف ليس ملف صوت</string>

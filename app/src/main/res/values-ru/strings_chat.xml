@@ -20,6 +20,8 @@
     <string name="location_waiting">Ждём точный сигнал</string>
     <string name="location_accuracy">Точность %1$s</string>
     <string name="location_imprecise">Пока неточное</string>
+    <string name="location_approximate_warning">Точное местоположение выключено, поэтому ошибка может достигать примерно 2 км. Включите «Точное» для Messages⁻ в разделе «Местоположение».</string>
+    <string name="location_turn_on_precise">Включить</string>
     <string name="attach_wrong_image">Этот файл не изображение</string>
     <string name="attach_wrong_video">Этот файл не видео</string>
     <string name="attach_wrong_audio">Этот файл не аудиофайл</string>

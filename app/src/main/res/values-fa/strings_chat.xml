@@ -20,6 +20,8 @@
     <string name="location_waiting">در انتظار نشانه دقیق</string>
     <string name="location_accuracy">دقت تا %1$s</string>
     <string name="location_imprecise">هنوز دقیق نیست</string>
+    <string name="location_approximate_warning">مکان دقیق خاموش است، پس این مکان ممکن است تا حدود ۲ کیلومتر دورتر باشد. در بخش مکان، «دقیق» را برای Messages⁻ روشن کنید.</string>
+    <string name="location_turn_on_precise">روشن کردن</string>
     <string name="attach_wrong_image">این فایل تصویر نیست</string>
     <string name="attach_wrong_video">این فایل ویدیو نیست</string>
     <string name="attach_wrong_audio">این فایل فایل صوتی نیست</string>

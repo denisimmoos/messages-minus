@@ -8,6 +8,7 @@ import com.redpantyhose.messages_minus.ui.LocationDialogContent
 import com.redpantyhose.messages_minus.ui.LocationFix
 import com.redpantyhose.messages_minus.ui.LocationFixState
 import com.redpantyhose.messages_minus.ui.LocationStatusCard
+import com.redpantyhose.messages_minus.ui.PreciseLocationWarning
 
 /**
  * The location dialog in each state it can be in: waiting for a signal, holding
@@ -75,5 +76,30 @@ private fun LocationStatusCardImprecisePreview() {
 private fun LocationDialogPreview() {
     Stage {
         LocationDialog(onDismiss = {}, onSend = {})
+    }
+}
+
+@PreviewLightDark
+@Preview(widthDp = 393)
+@Composable
+private fun LocationDialogApproximatePreview() {
+    Stage {
+        LocationDialogContent(
+            state = LocationFixState.Locating(previous = null),
+            onReload = {},
+            onSend = {},
+            onDismiss = {},
+            mapName = "OpenStreetMap",
+            approximate = true
+        )
+    }
+}
+
+@PreviewLightDark
+@Preview(widthDp = 393)
+@Composable
+private fun PreciseLocationWarningPreview() {
+    Stage {
+        PreciseLocationWarning(onTurnOn = {})
     }
 }

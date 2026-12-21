@@ -19,6 +19,8 @@
     <string name="location_waiting">等待精确信号</string>
     <string name="location_accuracy">精度 %1$s</string>
     <string name="location_imprecise">还不够精确</string>
+    <string name="location_approximate_warning">精确位置已关闭，因此误差可能达到约 2 公里。请在“位置信息”中为 Messages⁻ 开启“精确位置”。</string>
+    <string name="location_turn_on_precise">开启</string>
     <string name="attach_wrong_image">该文件不是图片</string>
     <string name="attach_wrong_video">该文件不是视频</string>
     <string name="attach_wrong_audio">该文件不是音频文件</string>

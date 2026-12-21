@@ -20,6 +20,8 @@
     <string name="location_waiting">精度の高い信号を待っています</string>
     <string name="location_accuracy">精度 %1$s</string>
     <string name="location_imprecise">まだあまり正確ではありません</string>
+    <string name="location_approximate_warning">正確な位置情報がオフのため、最大で約 2 km ずれることがあります。位置情報で Messages⁻ の「正確な位置情報」をオンにしてください。</string>
+    <string name="location_turn_on_precise">オンにする</string>
     <string name="attach_wrong_image">このファイルは画像ではありません</string>
     <string name="attach_wrong_video">このファイルは動画ではありません</string>
     <string name="attach_wrong_audio">このファイルは音声ファイルではありません</string>

@@ -59,6 +59,17 @@ private fun PermissionStatePreview() {
 
 @PreviewLightDark
 @Composable
+private fun PermissionStateApproximatePreview() {
+    MessagesTheme(mode = "system") {
+        PermissionState(
+            row = PermissionStatus.Row(Permission.LOCATION, allowed = true, partial = true),
+            onAllow = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
 private fun PermissionSetupScreenPreview() {
     MessagesTheme(mode = "system") {
         PermissionSetupScreen(rows = sampleRows, onOpen = {}, onLater = {}, onContinue = {})

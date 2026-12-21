@@ -27,6 +27,7 @@
     <string name="permission_allowed">مجاز</string>
     <string name="permission_allow">اجازه دادن</string>
     <string name="permission_off">خاموش</string>
+    <string name="permission_approximate">تقریبی</string>
     <string name="setup_title">راه‌اندازی Messages⁻</string>
     <string name="setup_message">آنچه برنامه لازم دارد را مجاز کنید. بعداً می‌توانید هر کدام را در تنظیمات › مجوزها تغییر دهید.</string>
     <string name="setup_later">بعداً</string>

@@ -20,6 +20,8 @@
     <string name="location_waiting">Aguardando um sinal preciso</string>
     <string name="location_accuracy">Precisão de %1$s</string>
     <string name="location_imprecise">Ainda não muito precisa</string>
+    <string name="location_approximate_warning">A localização precisa está desativada, então pode haver um erro de até cerca de 2 km. Ative Precisa para o Messages⁻ em Localização.</string>
+    <string name="location_turn_on_precise">Ativar</string>
     <string name="attach_wrong_image">Esse arquivo não é uma imagem</string>
     <string name="attach_wrong_video">Esse arquivo não é um vídeo</string>
     <string name="attach_wrong_audio">Esse arquivo não é um áudio</string>

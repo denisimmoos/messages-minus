@@ -17,11 +17,27 @@ object PermissionStatus {
         LOCATION(false)
     }
 
-    data class Row(val permission: Permission, val allowed: Boolean)
+    /** [partial]: allowed, but only in part (location without Precise). */
+    data class Row(val permission: Permission, val allowed: Boolean, val partial: Boolean = false)
 
     /** Every permission in page order: needed first, then optional. */
-    fun rows(allowed: (Permission) -> Boolean): List<Row> =
-        Permission.entries.map { Row(it, allowed(it)) }
+    fun rows(
+        partial: (Permission) -> Boolean = { false },
+        allowed: (Permission) -> Boolean
+    ): List<Row> =
+        Permission.entries.map { Row(it, allowed(it), allowed(it) && partial(it)) }
+
+    enum class LocationAccess { NONE, APPROXIMATE, PRECISE }
+
+    /**
+     * Android grants location as Approximate (about 2 km) or Precise. Only
+     * Precise is good enough for a location someone should find.
+     */
+    fun locationAccess(coarse: Boolean, fine: Boolean): LocationAccess = when {
+        fine -> LocationAccess.PRECISE
+        coarse -> LocationAccess.APPROXIMATE
+        else -> LocationAccess.NONE
+    }
 
     fun missingNeeded(rows: List<Row>): List<Permission> =
         rows.filter { it.permission.needed && !it.allowed }.map { it.permission }

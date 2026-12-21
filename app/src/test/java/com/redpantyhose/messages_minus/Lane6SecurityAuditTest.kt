@@ -68,7 +68,6 @@ class Lane6SecurityAuditTest {
     fun unnecessaryPermissionsAreGone() {
         val perms = declaredPermissions(manifest())
         listOf(
-            "android.permission.ACCESS_FINE_LOCATION",
             "android.permission.USE_EXACT_ALARM",
             "android.permission.WRITE_EXTERNAL_STORAGE",
         ).forEach { p ->

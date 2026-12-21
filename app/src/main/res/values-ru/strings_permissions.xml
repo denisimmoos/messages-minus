@@ -29,6 +29,7 @@
     <string name="permission_allowed">Разрешено</string>
     <string name="permission_allow">Разрешить</string>
     <string name="permission_off">Выкл.</string>
+    <string name="permission_approximate">Приблизительно</string>
     <string name="setup_title">Настройка Messages⁻</string>
     <string name="setup_message">Разрешите то, что нужно приложению. Всё можно изменить позже в Настройки › Разрешения.</string>
     <string name="setup_later">Позже</string>

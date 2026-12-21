@@ -65,6 +65,17 @@ class LocationDialogWiringTest {
     }
 
     @Test
+    fun precisePermissionIsAskedAndItsAbsenceWarned() {
+        val manifest = generateSequence(java.io.File("").absoluteFile) { it.parentFile }
+            .map { java.io.File(it, "app/src/main/AndroidManifest.xml") }
+            .first { it.isFile }.readText()
+        assertTrue(manifest.contains("android.permission.ACCESS_FINE_LOCATION"))
+        assertTrue(dialog.contains("Manifest.permission.ACCESS_FINE_LOCATION"))
+        assertTrue(dialog.contains("approximate = access == PermissionStatus.LocationAccess.APPROXIMATE"))
+        assertTrue(dialog.contains("PreciseLocationWarning(onTurnOn = onTurnOnPrecise)"))
+    }
+
+    @Test
     fun closingStopsTheRequest() {
         assertTrue(dialog.contains("DisposableEffect(Unit)"))
         assertTrue(dialog.contains("cancel?.invoke()"))

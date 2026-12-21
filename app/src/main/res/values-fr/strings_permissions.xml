@@ -27,6 +27,7 @@
     <string name="permission_allowed">Autorisée</string>
     <string name="permission_allow">Autoriser</string>
     <string name="permission_off">Désactivée</string>
+    <string name="permission_approximate">Approximative</string>
     <string name="setup_title">Configurer Messages⁻</string>
     <string name="setup_message">Autorisez ce dont l\'appli a besoin. Vous pourrez tout modifier plus tard dans Paramètres › Autorisations.</string>
     <string name="setup_later">Plus tard</string>

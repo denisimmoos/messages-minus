@@ -25,16 +25,17 @@ It goes nowhere else.
 | SMS/MMS content (senders, recipients, bodies, attachments, timestamps, delivery state) | To provide the messaging service: list, read, send, and receive messages | On-device database / system SMS provider. Sent to the recipient only via your carrier when you send |
 | Contacts (display name and phone number) | To label conversations, offer pickers, and address new messages | Read live from the Android contacts provider; not copied into a developer service. |
 | SIM / subscription info (slot, carrier/display name) | To let you choose and label the SIM a message is sent from | On-device; read only when you open a SIM picker or label a send |
-| Coarse location (last known fix) | Only when you tap "Use my location" in the location-share dialog | Put into an editable `geo:` link in the dialog; sent only if you press Send, as message text. Coordinates are rounded to 5 decimal places (~1.1 m) and the dialog warns that the recipient can see it — edit the field first if you want only a rough area |
+| Location (precise if you allow it, else approximate) | Only while the Location dialog from the + button is open | Shown in the dialog; sent only if you press Send, as a map link in the message text (OpenStreetMap by default, or the provider or own link picked in Settings › Chats › Location links). Coordinates are rounded to 5 decimal places (~1.1 m) and the dialog warns that the recipient can see it. The app itself opens no connection to the map provider |
 | Photos, videos, files you attach | MMS attachments you pick yourself | Sent via your carrier as part of the message you compose |
 | Photos, videos, audio, files you explicitly save | "Save" actions write to `Pictures/Messages`, `Movies/Messages`, `Music/Messages`, or `Downloads/Messages` via MediaStore | Only the item you tapped Save on |
 | Drafts, settings, spam numbers, scheduled messages | App behaviour you configure | App-private storage on this device (`allowBackup="false"` — Android never cloud-backs this up) |
 | Backup files | Only when you export a backup yourself, to a file you choose (PIN encryption is offered) | That file only; never uploaded |
 
-Location sharing details: the app requests **coarse** location only, only
-on demand, and only reads the last known fix already held by the device —
-it does not start GPS tracking, poll location in the background, or keep a
-location history. The editable dialog is the safeguard: nothing is sent
+Location sharing details: the app asks for precise location (Android lets
+you grant approximate instead, and the dialog then warns that the fix can be
+about 2 km off). It reads location only while the Location dialog is open,
+stops listening as soon as a precise fix arrives or the dialog closes, and
+does not poll location in the background or keep a location history. The editable dialog is the safeguard: nothing is sent
 that you did not see and confirm.
 
 ## Permissions and their purposes
@@ -47,7 +48,7 @@ that you did not see and confirm.
 | `WRITE_SMS` | Persist delivered SMS to the system provider as the default handler |
 | `RECEIVE_MMS`, `RECEIVE_WAP_PUSH` | Receive MMS via the platform MMS service / WAP push |
 | `READ_CONTACTS` | Contact names for conversations and pickers |
-| `ACCESS_COARSE_LOCATION` | The on-demand "Use my location" fill described above. Precise/fine location is not used by the code |
+| `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION` | The on-demand location in the Location dialog described above. Fine (precise) location is what makes a shared location findable; approximate alone can be ~2 km off |
 | `POST_NOTIFICATIONS` | Notify you about incoming messages |
 | `READ_PHONE_STATE` | SIM names/slots for the SIM picker. Should be requested only from that picker (see integrator note) — the app degrades gracefully without it, showing no SIMs |
 | `WAKE_LOCK` | Briefly wake the CPU to store an incoming message or fire a scheduled send |
@@ -55,13 +56,12 @@ that you did not see and confirm.
 | `USE_FULL_SCREEN_INTENT` | Wake the screen for an incoming message while locked (default-SMS-handler entitlement) |
 
 Permissions a previous manifest declared but **no code path used** have
-been removed: `ACCESS_FINE_LOCATION` (only coarse location is ever
-requested), `USE_EXACT_ALARM` (restricted to alarm-clock apps), and the
+been removed: `USE_EXACT_ALARM` (restricted to alarm-clock apps), and the
 pre-Android-10 `WRITE_EXTERNAL_STORAGE` (`maxSdkVersion="28"`; the app's
 minimum SDK is 29 and saves go through MediaStore). `SCHEDULE_EXACT_ALARM`
 remains declared - scheduled sends arm exact alarms with it, and fall
 back to inexact alarms when the user has not granted it. No code path
-reads fine location or writes raw external storage.
+writes raw external storage.
 
 Every dangerous permission degrades gracefully: deny contacts, phone
 state, notifications or location and the affected feature

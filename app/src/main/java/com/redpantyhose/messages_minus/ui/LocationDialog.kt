@@ -36,6 +36,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.PermissionProbe
+import com.redpantyhose.messages_minus.data.PermissionStatus
 
 /**
  * The "share your location" dialog.
@@ -65,13 +67,41 @@ internal fun LocationDialog(
         cancel = LocationShare.requestFix(context) { state = it }
     }
 
+    var access by remember { mutableStateOf(PermissionProbe.locationAccess(context)) }
+
+    // Precise and approximate are asked together: Android then offers its own
+    // Precise / Approximate choice, and only Precise is good enough to be found.
+    val askBoth = arrayOf(
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION
+    )
     val permission = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted -> if (granted) locate() else state = LocationFixState.Failed }
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        access = PermissionProbe.locationAccess(context)
+        if (access != PermissionStatus.LocationAccess.NONE) locate() else state = LocationFixState.Failed
+    }
 
     LaunchedEffect(Unit) {
         if (LocationShare.hasPermission(context)) locate()
-        else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+        else permission.launch(askBoth)
+    }
+
+    // Back from Android's permission page with Precise switched on: ask for a
+    // fresh fix, since the one on screen came from the approximate provider.
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                val now = PermissionProbe.locationAccess(context)
+                if (now != access) {
+                    access = now
+                    if (now == PermissionStatus.LocationAccess.PRECISE) locate()
+                }
+            }
+        }
+        lifecycle.lifecycle.addObserver(observer)
+        onDispose { lifecycle.lifecycle.removeObserver(observer) }
     }
 
     DisposableEffect(Unit) {
@@ -82,14 +112,16 @@ internal fun LocationDialog(
         state = state,
         onReload = {
             if (LocationShare.hasPermission(context)) locate()
-            else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+            else permission.launch(askBoth)
         },
         onSend = { fix ->
             onSend(com.redpantyhose.messages_minus.data.MapLinks.link(provider, fix.latitude, fix.longitude, template))
             onDismiss()
         },
         onDismiss = onDismiss,
-        mapName = provider.brand ?: stringResource(R.string.settings_map_custom)
+        mapName = provider.brand ?: stringResource(R.string.settings_map_custom),
+        approximate = access == PermissionStatus.LocationAccess.APPROXIMATE,
+        onTurnOnPrecise = { PermissionProbe.open(context, PermissionStatus.Permission.LOCATION) }
     )
 }
 
@@ -105,7 +137,10 @@ internal fun LocationDialogContent(
     onSend: (LocationFix) -> Unit,
     onDismiss: () -> Unit,
     /** The map the link opens in, as Settings › Location links names it. */
-    mapName: String
+    mapName: String,
+    /** Only approximate location is allowed, so the fix can be ~2 km off. */
+    approximate: Boolean = false,
+    onTurnOnPrecise: () -> Unit = {}
 ) {
     val ready = state as? LocationFixState.Ready
     AlertDialog(
@@ -123,6 +158,10 @@ internal fun LocationDialogContent(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                if (approximate) {
+                    Spacer(Modifier.height(12.dp))
+                    PreciseLocationWarning(onTurnOn = onTurnOnPrecise)
+                }
                 Spacer(Modifier.height(16.dp))
                 LocationStatusCard(state = state, onReload = onReload)
             }
@@ -139,6 +178,28 @@ internal fun LocationDialogContent(
             }
         }
     )
+}
+
+/** Shown while only approximate location is allowed, with the way to fix it. */
+@Composable
+internal fun PreciseLocationWarning(onTurnOn: () -> Unit) {
+    Surface(
+        color = MaterialTheme.colorScheme.errorContainer,
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(Modifier.padding(start = 12.dp, top = 12.dp, end = 4.dp, bottom = 4.dp)) {
+            Text(
+                stringResource(R.string.location_approximate_warning),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(end = 8.dp)
+            )
+            TextButton(onClick = onTurnOn, modifier = Modifier.align(Alignment.End)) {
+                Text(stringResource(R.string.location_turn_on_precise))
+            }
+        }
+    }
 }
 
 /** The coordinates, how good they are, and the one control that asks again. */

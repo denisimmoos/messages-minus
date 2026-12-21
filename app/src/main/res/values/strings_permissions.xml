@@ -27,6 +27,7 @@
     <string name="permission_allowed">Allowed</string>
     <string name="permission_allow">Allow</string>
     <string name="permission_off">Off</string>
+    <string name="permission_approximate">Approximate</string>
     <string name="setup_title">Set up Messages⁻</string>
     <string name="setup_message">Allow what the app needs. You can change each one later in Settings › Permissions.</string>
     <string name="setup_later">Later</string>

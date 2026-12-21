@@ -20,6 +20,8 @@
     <string name="location_waiting">सटीक सिग्नल की प्रतीक्षा</string>
     <string name="location_accuracy">%1$s तक सटीक</string>
     <string name="location_imprecise">अभी बहुत सटीक नहीं</string>
+    <string name="location_approximate_warning">सटीक स्थान बंद है, इसलिए यह लगभग 2 किमी तक दूर हो सकता है। स्थान में Messages⁻ के लिए सटीक चालू करें।</string>
+    <string name="location_turn_on_precise">चालू करें</string>
     <string name="attach_wrong_image">यह फ़ाइल छवि नहीं है</string>
     <string name="attach_wrong_video">यह फ़ाइल वीडियो नहीं है</string>
     <string name="attach_wrong_audio">यह फ़ाइल ऑडियो फ़ाइल नहीं है</string>
