@@ -74,7 +74,7 @@
     <string name="swipe_action_mark_read">Отметить прочитанным/непрочитанным</string>
     <string name="swipe_left_title">Свайп влево</string>
     <string name="swipe_right_title">Свайп вправо</string>
-    <string name="settings_advanced_subtitle">Спец. возможности, автоудаление, MMS</string>
+    <string name="settings_advanced_subtitle">Автоудаление, MMS</string>
     <string name="settings_blocking_title">Спамеры</string>
     <string name="settings_blocked_numbers_title">Спамеры</string>
     <string name="settings_blocked_numbers_none">Нет номеров, помеченных как спам</string>

@@ -138,4 +138,16 @@ class Issue35RemovalsTest {
             }
         }
     }
+
+    @Test
+    fun theAdvancedSubtitleNoLongerNamesAccessibility() {
+        File(root, "app/src/main/res").listFiles().orEmpty().filter { it.name.startsWith("values") }.forEach { dir ->
+            val f = File(dir, "strings_settings.xml")
+            if (!f.isFile) return@forEach
+            val line = f.readLines().firstOrNull { it.contains("name=\"settings_advanced_subtitle\"") } ?: return@forEach
+            listOf("Accessibility", "Bedienungshilfen", "Accesibilidad", "Accessibilité", "Acessibilidade", "Ułatwienia", "Спец.", "无障碍", "無障礙", "ユーザー補助", "접근성", "सुलभता", "تسهيلات", "دسترس").forEach {
+                assertFalse("${dir.name}: $line", line.contains(it))
+            }
+        }
+    }
 }

@@ -72,7 +72,7 @@
     <string name="swipe_action_mark_read">Marquer comme lu/non lu</string>
     <string name="swipe_left_title">Balayer vers la gauche</string>
     <string name="swipe_right_title">Balayer vers la droite</string>
-    <string name="settings_advanced_subtitle">Accessibilité, suppression automatique, MMS</string>
+    <string name="settings_advanced_subtitle">Suppression automatique, MMS</string>
     <string name="settings_blocking_title">Spammeurs</string>
     <string name="settings_blocked_numbers_title">Spammeurs</string>
     <string name="settings_blocked_numbers_none">Aucun numéro signalé comme spam</string>

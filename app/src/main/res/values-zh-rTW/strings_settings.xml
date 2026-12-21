@@ -72,7 +72,7 @@
     <string name="swipe_action_mark_read">標記為已讀/未讀</string>
     <string name="swipe_left_title">向左滑動</string>
     <string name="swipe_right_title">向右滑動</string>
-    <string name="settings_advanced_subtitle">無障礙、自動刪除、MMS</string>
+    <string name="settings_advanced_subtitle">自動刪除、MMS</string>
     <string name="settings_blocking_title">垃圾訊息傳送者</string>
     <string name="settings_blocked_numbers_title">垃圾訊息傳送者</string>
     <string name="settings_blocked_numbers_none">沒有標示為垃圾訊息的號碼</string>

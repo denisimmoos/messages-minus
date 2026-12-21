@@ -72,7 +72,7 @@
     <string name="swipe_action_mark_read">Mark read/unread</string>
     <string name="swipe_left_title">Swipe left</string>
     <string name="swipe_right_title">Swipe right</string>
-    <string name="settings_advanced_subtitle">Accessibility, auto-delete, MMS</string>
+    <string name="settings_advanced_subtitle">Auto-delete, MMS</string>
     <string name="settings_blocking_title">Spammers</string>
     <string name="settings_blocked_numbers_title">Spammers</string>
     <string name="settings_blocked_numbers_none">No numbers marked as spam</string>

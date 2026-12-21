@@ -72,7 +72,7 @@
     <string name="swipe_action_mark_read">标记为已读/未读</string>
     <string name="swipe_left_title">向左滑动</string>
     <string name="swipe_right_title">向右滑动</string>
-    <string name="settings_advanced_subtitle">无障碍、自动删除、MMS</string>
+    <string name="settings_advanced_subtitle">自动删除、MMS</string>
     <string name="settings_blocking_title">垃圾信息发送者</string>
     <string name="settings_blocked_numbers_title">垃圾信息发送者</string>
     <string name="settings_blocked_numbers_none">没有标记为垃圾信息的号码</string>
