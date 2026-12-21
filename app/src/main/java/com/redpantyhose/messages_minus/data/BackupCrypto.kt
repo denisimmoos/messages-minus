@@ -27,7 +27,8 @@ object BackupCrypto {
     private const val GCM_TAG_LENGTH = 128
     private const val PIN_MAGIC_LENGTH = 4
     private const val PIN_SALT_LENGTH = 16
-    private const val PIN_MAX_DIGITS = 16
+    /** Longest PIN a backup takes; the PIN fields stop accepting digits there. */
+    const val PIN_MAX_DIGITS = 16
 
     /** Minimum PIN length for a NEW backup. Import has no minimum (above). */
     const val PIN_MIN_DIGITS = 6

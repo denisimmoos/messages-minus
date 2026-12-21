@@ -27,7 +27,7 @@ internal fun truncateTo(max: Int) = InputTransformation {
 }
 
 internal object PinInput {
-    const val MAX_LENGTH = 16
+    const val MAX_LENGTH = com.redpantyhose.messages_minus.data.BackupCrypto.PIN_MAX_DIGITS
 
     fun accepts(text: CharSequence): Boolean =
         text.length <= MAX_LENGTH && text.all { it.isDigit() }

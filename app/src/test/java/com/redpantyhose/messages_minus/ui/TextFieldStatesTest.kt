@@ -69,4 +69,12 @@ class TextFieldStatesTest {
         assertFalse(PinInput.accepts("12a4"))
         assertFalse(PinInput.accepts("12 4"))
     }
+
+    @Test
+    fun theFieldTakesEveryPinABackupAccepts() {
+        val longest = "1".repeat(PinInput.MAX_LENGTH)
+        assertTrue(PinInput.accepts(longest))
+        assertTrue(com.redpantyhose.messages_minus.data.BackupCrypto.isValidPin(longest))
+        assertFalse(com.redpantyhose.messages_minus.data.BackupCrypto.isValidPin(longest + "1"))
+    }
 }
