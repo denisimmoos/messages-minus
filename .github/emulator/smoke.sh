@@ -18,10 +18,15 @@ fail() {
 }
 
 adb install -r -g "$APK" >/dev/null || fail "install failed"
+# The role is granted asynchronously; Android 12 reports it a moment later.
+isDefault() { adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r' | grep -qx "$PKG"; }
 adb shell cmd role add-role-holder android.app.role.SMS "$PKG" 0 ||
-  adb shell cmd role add-role-holder android.app.role.SMS "$PKG"
-adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r' | grep -qx "$PKG" ||
+  adb shell cmd role add-role-holder android.app.role.SMS "$PKG" || true
+for _ in $(seq 1 15); do isDefault && break; sleep 1; done
+if ! isDefault; then
+  adb logcat -d | grep -iE "role|sms_default" | tail -40 || true
   fail "could not become the default SMS app"
+fi
 
 adb logcat -c
 adb shell am start -W -n "$PKG/com.redpantyhose.messages_minus.MainActivity" | tr -d '\r' | grep -q "Status: ok" ||
