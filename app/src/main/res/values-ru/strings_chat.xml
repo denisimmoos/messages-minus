@@ -33,7 +33,7 @@
     <string name="chat_media_video">Видео</string>
     <string name="chat_media_gallery">Галерея</string>
     <string name="chat_location_title">Поделиться местоположением</string>
-    <string name="chat_location_body">В этот чат будет отправлена ссылка Google Карт с вашим текущим местоположением.</string>
+    <string name="chat_location_body">В этот чат будет отправлена ссылка на карту (%1$s) с вашим текущим местоположением.</string>
     <string name="chat_location_send">Отправить</string>
     <string name="chat_location_unavailable">Не удалось определить местоположение. Повторите попытку чуть позже.</string>
     <string name="chat_contact_unavailable">У этого контакта нет номера для отправки.</string>

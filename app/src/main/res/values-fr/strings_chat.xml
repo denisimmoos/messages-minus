@@ -33,7 +33,7 @@
     <string name="chat_media_video">Vidéo</string>
     <string name="chat_media_gallery">Galerie</string>
     <string name="chat_location_title">Partager votre position</string>
-    <string name="chat_location_body">Un lien Google Maps vers l\'endroit où vous vous trouvez actuellement sera envoyé dans cette conversation.</string>
+    <string name="chat_location_body">Un lien de carte (%1$s) vers l\'endroit où vous vous trouvez sera envoyé dans cette conversation.</string>
     <string name="chat_location_send">Envoyer</string>
     <string name="chat_location_unavailable">Impossible de déterminer votre position. Veuillez réessayer dans quelques instants.</string>
     <string name="chat_contact_unavailable">Ce contact ne dispose d\'aucun numéro à envoyer.</string>

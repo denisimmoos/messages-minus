@@ -33,7 +33,7 @@
     <string name="chat_media_video">Video</string>
     <string name="chat_media_gallery">Galerie</string>
     <string name="chat_location_title">Standort teilen</string>
-    <string name="chat_location_body">Ein Google-Maps-Link zu Ihrem aktuellen Standort wird an diesen Chat gesendet.</string>
+    <string name="chat_location_body">Ein Kartenlink (%1$s) zu Ihrem aktuellen Standort wird an diesen Chat gesendet.</string>
     <string name="chat_location_send">Senden</string>
     <string name="chat_location_unavailable">ndort konnte nicht abgerufen werden. Versuchen Sie es in einem Moment erneut.</string>
     <string name="chat_contact_unavailable">Dieser Kontakt hat keine Nummer zum Senden.</string>

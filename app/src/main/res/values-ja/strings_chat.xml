@@ -33,7 +33,7 @@
     <string name="chat_media_video">動画</string>
     <string name="chat_media_gallery">ギャラリー</string>
     <string name="chat_location_title">位置情報を共有</string>
-    <string name="chat_location_body">現在地への Google マップのリンクがこのチャットに送信されます。</string>
+    <string name="chat_location_body">現在地への地図リンク（%1$s）がこのチャットに送信されます。</string>
     <string name="chat_location_send">送信</string>
     <string name="chat_location_unavailable">位置情報を取得できませんでした。しばらくしてからもう一度お試しください。</string>
     <string name="chat_contact_unavailable">この連絡先には送信できる電話番号がありません。</string>

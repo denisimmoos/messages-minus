@@ -88,7 +88,8 @@ internal fun LocationDialog(
             onSend(com.redpantyhose.messages_minus.data.MapLinks.link(provider, fix.latitude, fix.longitude, template))
             onDismiss()
         },
-        onDismiss = onDismiss
+        onDismiss = onDismiss,
+        mapName = provider.brand ?: stringResource(R.string.settings_map_custom)
     )
 }
 
@@ -102,7 +103,9 @@ internal fun LocationDialogContent(
     state: LocationFixState,
     onReload: () -> Unit,
     onSend: (LocationFix) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    /** The map the link opens in, as Settings › Location links names it. */
+    mapName: String
 ) {
     val ready = state as? LocationFixState.Ready
     AlertDialog(
@@ -111,7 +114,7 @@ internal fun LocationDialogContent(
         text = {
             Column(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(R.string.chat_location_body),
+                    stringResource(R.string.chat_location_body, mapName),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

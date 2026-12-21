@@ -49,6 +49,22 @@ class LocationDialogWiringTest {
     }
 
     @Test
+    fun theDialogNamesTheMapPickedInSettingsNotGoogle() {
+        assertTrue(dialog.contains("stringResource(R.string.chat_location_body, mapName)"))
+        assertTrue(dialog.contains("mapName = provider.brand ?: stringResource(R.string.settings_map_custom)"))
+        val res = generateSequence(java.io.File("").absoluteFile) { it.parentFile }
+            .map { java.io.File(it, "app/src/main/res") }
+            .first { it.isDirectory }
+        res.listFiles { f -> f.name.startsWith("values") }!!.forEach { dir ->
+            val chat = java.io.File(dir, "strings_chat.xml").takeIf { it.isFile } ?: return@forEach
+            val body = Regex("<string name=\"chat_location_body\">(.*?)</string>")
+                .find(chat.readText())?.groupValues?.get(1) ?: return@forEach
+            assertTrue("${dir.name} must name the picked map", body.contains("%1\$s"))
+            assertTrue("${dir.name} still says Google", !body.contains("Google"))
+        }
+    }
+
+    @Test
     fun closingStopsTheRequest() {
         assertTrue(dialog.contains("DisposableEffect(Unit)"))
         assertTrue(dialog.contains("cancel?.invoke()"))

@@ -32,7 +32,7 @@
     <string name="chat_media_video">影片</string>
     <string name="chat_media_gallery">相簿</string>
     <string name="chat_location_title">分享你的位置</string>
-    <string name="chat_location_body">指向你目前位置的 Google 地圖連結將傳送到這個對話。</string>
+    <string name="chat_location_body">指向你目前位置的地圖連結（%1$s）將傳送到這個對話。</string>
     <string name="chat_location_send">傳送</string>
     <string name="chat_location_unavailable">無法取得你的位置。請稍後再試一次。</string>
     <string name="chat_contact_unavailable">該聯絡人沒有可傳送的號碼。</string>

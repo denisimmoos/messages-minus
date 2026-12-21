@@ -33,7 +33,7 @@
     <string name="chat_media_video">فيديو</string>
     <string name="chat_media_gallery">المعرض</string>
     <string name="chat_location_title">مشاركة موقعك</string>
-    <string name="chat_location_body">سيتم إرسال رابط خرائط Google لموقعك الحالي إلى هذه المحادثة.</string>
+    <string name="chat_location_body">سيتم إرسال رابط خريطة (%1$s) لموقعك الحالي إلى هذه المحادثة.</string>
     <string name="chat_location_send">إرسال</string>
     <string name="chat_location_unavailable">تعذّر الحصول على موقعك. حاول مرة أخرى بعد قليل.</string>
     <string name="chat_contact_unavailable">لا يوجد رقم في جهة الاتصال هذه لإرساله.</string>

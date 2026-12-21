@@ -23,7 +23,8 @@ private fun LocationDialogLocatingPreview() {
             state = LocationFixState.Locating(previous = null),
             onReload = {},
             onSend = {},
-            onDismiss = {}
+            onDismiss = {},
+            mapName = "OpenStreetMap"
         )
     }
 }
@@ -37,7 +38,8 @@ private fun LocationDialogReadyPreview() {
             state = LocationFixState.Ready(LocationFix(12.9716, 77.5946, accuracyMeters = 8f)),
             onReload = {},
             onSend = {},
-            onDismiss = {}
+            onDismiss = {},
+            mapName = "OpenStreetMap"
         )
     }
 }
@@ -51,7 +53,8 @@ private fun LocationDialogFailedPreview() {
             state = LocationFixState.Failed,
             onReload = {},
             onSend = {},
-            onDismiss = {}
+            onDismiss = {},
+            mapName = "OpenStreetMap"
         )
     }
 }
