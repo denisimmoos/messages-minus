@@ -9,8 +9,6 @@ PKG=com.redpantyhose.messages_minus.debug
 NOW=$(( $(date +%s) * 1000 ))
 MIN=60000; HOUR=3600000; DAY=86400000
 
-adb shell wm size 1080x2340
-adb shell wm density 440
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
 adb install -r -g "$APK" >/dev/null || { echo "::error::install failed"; exit 1; }
@@ -63,45 +61,86 @@ demo enter
 demo clock -e hhmm 0941
 demo battery -e level 100 -e plugged false
 demo network -e wifi show -e level 4
-demo network -e mobile show -e datatype none -e level 4
+demo network -e mobile show -e datatype lte -e level 4
 demo notifications -e visible false
 
-tapText() { # tap the first node whose text or description is $1
+unAnr() { # tap Wait on any "isn't responding" dialog the slow emulator shows
+  for _ in 1 2 3; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb shell cat /sdcard/ui.xml | tr -d '\r' | grep -q "isn't responding" || return 0
+    tapRaw "Wait"; sleep 3
+  done
+}
+bounds() { # centre of the first node whose text or description is $1
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   local b
   b=$(adb shell cat /sdcard/ui.xml | tr -d '\r' | grep -oE "(text|content-desc)=\"$1\"[^>]*bounds=\"\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]\"" | head -1 | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]')
-  [ -n "$b" ] || { echo "no '$1' on screen"; return 1; }
-  read -r x1 y1 x2 y2 < <(echo "$b" | tr -d '[]' | tr ',' ' ' | sed 's/\]\[/ /')
-  adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))
+  [ -n "$b" ] || { echo "no '$1' on screen" >&2; return 1; }
+  read -r x1 y1 x2 y2 < <(echo "$b" | sed 's/\]\[/ /; s/[][]//g; s/,/ /g')
+  echo "$(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))"
 }
-shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "took $1"; texts; }
+tapRaw() { local c; c=$(bounds "$1") || return 1; adb shell input tap $c; }
+tapText() { unAnr; tapRaw "$1"; }
+pressText() { unAnr; local c; c=$(bounds "$1") || return 1; adb shell input swipe $c $c 900; }
 texts() { # what is on screen, for the log
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb shell cat /sdcard/ui.xml | tr -d '\r' | grep -oE '(text|content-desc)="[^"]+"' | tr '\n' '|'; echo
 }
+shot() { unAnr; sleep 1; adb exec-out screencap -p > "$OUT/$1.png"; echo "took $1"; texts; }
+open() { adb shell am force-stop "$PKG"; adb shell am start -W -n "$PKG/com.redpantyhose.messages_minus.MainActivity" >/dev/null; sleep 6; unAnr; }
+back() { adb shell input keyevent 4; sleep 2; }
 
+# Let the slow software-rendered system settle before the first screen.
+sleep 45; unAnr
 adb shell cmd uimode night yes
-adb shell am start -W -n "$PKG/com.redpantyhose.messages_minus.MainActivity" >/dev/null
-sleep 6
-tapText "Later" && sleep 3
-adb shell am force-stop "$PKG"; adb shell am start -W -n "$PKG/com.redpantyhose.messages_minus.MainActivity" >/dev/null
-sleep 8
+open
+tapText "Later"; sleep 3
+open
 shot chats-dark
 
 adb shell cmd uimode night no
-sleep 4
+open
 shot chats-light
-tapText "Dad" && sleep 3
-tapText "Message" || adb shell input tap 540 2200
+
+# Reply screen.
+tapText "Dad"; sleep 3
+tapText "Message" || true
 sleep 2
 adb shell input text "On%smy%sway,%swill%spick%sup%smilk"
 sleep 3
 shot replying-light
-adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
-tapText "Your one-time code is 482915. Do not share it." || tapText "Bank" || true
-sleep 3
-shot code-light
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > "$OUT/last-ui.xml"
+back; back
+
+# Tap to copy: the code in a text is underlined and copies on a tap.
+tapText "Your one-time code is 482915. Do not share it."; sleep 3
+shot tap-to-copy-light
+back
+
+# Long-press: the actions bar with Auto-cleanup.
+pressText "Jake"; sleep 2
+shot select-light
+tapText "Auto-cleanup"; sleep 3
+shot auto-cleanup-light
+back; back
+
+# Mute a chat from its details.
+tapText "Mom"; sleep 3
+tapText "Mom"; sleep 3
+shot details-light
+tapText "Mute"; sleep 2
+shot mute-light
+back; back; back
+
+# Archive and Settings.
+tapText "Archived"; sleep 3
+shot archive-light
+back
+tapText "Settings"; sleep 3
+shot settings-light
+tapText "Chats"; sleep 3
+shot settings-chats-light
+back; back
+
 ls -la "$OUT"
 # The artifact store is out of reach from some machines: print the images too.
 for f in "$OUT"/*.png; do
