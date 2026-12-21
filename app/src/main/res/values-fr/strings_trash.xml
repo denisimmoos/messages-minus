@@ -9,7 +9,7 @@
     <string name="trash_tab_messages">Messages</string>
     <string name="trash_messages_empty">Aucun message supprimé</string>
     <string name="trash_empty_is_empty">La corbeille est vide</string>
-    <string name="trash_empty_message">Les conversations supprimées sont définitivement supprimées après 30 jours</string>
+    <string name="trash_empty_message">Les conversations supprimées restent ici jusqu\'à ce que vous les supprimiez définitivement ou que la suppression automatique les efface.</string>
     <plurals name="trash_empty_confirm">
         <item quantity="one">Supprimer %1$d conversation de la corbeille ? Cela ne peut pas être annulé.</item>
         <item quantity="other">Supprimer toutes les %1$d conversations de la corbeille ? Cela ne peut pas être annulé.</item>

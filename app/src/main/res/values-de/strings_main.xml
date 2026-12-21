@@ -3,7 +3,7 @@
     <string name="app_name">Messages⁻</string>
     <!-- App lock & permissions -->
     <string name="lock_title">Authentifizieren, um auf Ihre Nachrichten zuzugreifen</string>
-    <string name="lock_unlock_title">Messages entsperren</string>
+    <string name="lock_unlock_title">Messages⁻ entsperren</string>
     <string name="lock_auth_subtitle">Authentifizieren, um diese Nachrichten anzuzeigen</string>
     <string name="lock_change_app_lock_title">Bestätigen, um die App-Sperre zu ändern</string>
     <string name="lock_change_app_lock_subtitle">Fingerabdruck, Gesicht oder PIN bestätigen Ihre Identität</string>
@@ -14,7 +14,7 @@
     <string name="lock_turn_on">Bildschirmsperre einrichten</string>
     <!-- Default SMS app prompt -->
     <string name="default_sms_title">Als Standard-SMS-App festlegen?</string>
-    <string name="default_sms_message">Messages⁻ ist nicht deine Standard-SMS-App, deshalb landen neue Nachrichten in einer anderen App. Lege sie als Standard fest, um hier Nachrichten zu senden und zu empfangen.</string>
+    <string name="default_sms_message">Messages⁻ ist nicht Ihre Standard-SMS-App, deshalb landen neue Nachrichten in einer anderen App. Legen Sie sie als Standard fest, um hier Nachrichten zu senden und zu empfangen.</string>
     <string name="default_sms_set">Als Standard festlegen</string>
     <!-- Notifications -->
     <string name="notifications_disabled">Benachrichtigungen deaktiviert — Sie werden nicht über neue Nachrichten informiert</string>
@@ -84,8 +84,8 @@
     <string name="notif_scheduled_minutes">%1$d Min.</string>
     <!-- Crash reports -->
     <string name="crash_report_title">Absturzbericht</string>
-    <string name="crash_report_message">Die App ist beim letzten Mal abgestürzt. Das Protokoll wurde in Downloads/Messages gespeichert – hängen Sie es an ein GitHub-Issue an, um bei der Behebung zu helfen.</string>
-    <string name="crash_report_message_many">Die App ist %1$d Mal abgestürzt. Die Protokolle wurden in Downloads/Messages gespeichert – hängen Sie sie an ein GitHub-Issue an, um bei der Behebung zu helfen.</string>
+    <string name="crash_report_message">Die App ist beim letzten Mal abgestürzt. Speichern Sie den Bericht als ZIP in Downloads/Messages oder kopieren Sie ihn, und hängen Sie ihn an ein GitHub-Issue an, um bei der Behebung zu helfen.</string>
+    <string name="crash_report_message_many">Die App ist %1$d-mal abgestürzt. Speichern Sie die Berichte als ZIP in Downloads/Messages oder kopieren Sie sie, und hängen Sie sie an ein GitHub-Issue an, um bei der Behebung zu helfen.</string>
     <string name="crash_report_export">ZIP speichern</string>
     <string name="crash_report_copy">Kopieren</string>
     <string name="crash_report_delete">Löschen</string>

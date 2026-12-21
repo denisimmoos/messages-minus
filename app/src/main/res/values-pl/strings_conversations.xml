@@ -27,7 +27,7 @@
     <string name="conversations_back_to_top">Wróć na górę</string>
     <string name="conversations_spam_blocked_empty">Brak spamu</string>
     <string name="conversations_allow_sms_access">Zezwól na dostęp do SMS</string>
-    <string name="conversations_sms_permission">Aplikacja Wiadomości wymaga uprawnień do odczytu Twoich wiadomości SMS, aby rozmowy pojawiały się tutaj.</string>
+    <string name="conversations_sms_permission">Messages⁻ potrzebuje uprawnienia do odczytu SMS, aby Twoje rozmowy pojawiły się tutaj.</string>
 
     <string name="spam_empty">Opróżnij</string>
     <plurals name="spam_empty_confirm">

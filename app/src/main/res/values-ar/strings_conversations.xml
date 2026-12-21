@@ -16,7 +16,7 @@
     <string name="group_name_visibility">أنت فقط يمكنك رؤية اسم المجموعة هذا</string>
     <string name="group_name_clear">محو النص</string>
     <string name="group_name_remaining">عدد الأحرف المتبقية: %1$s</string>
-    <string name="group_name_counter">%2$d/%1$d</string>
+    <string name="group_name_counter">%1$d/%2$d</string>
     <string name="contact_mobile">جوال %s</string>
     <string name="new_chat_to">إلى:</string>
     <string name="new_chat_hint">اكتب اسمًا أو رقم هاتف</string>
@@ -27,7 +27,7 @@
     <string name="conversations_back_to_top">العودة إلى الأعلى</string>
     <string name="conversations_spam_blocked_empty">لا توجد رسائل مزعجة</string>
     <string name="conversations_allow_sms_access">السماح بالوصول إلى الرسائل القصيرة</string>
-    <string name="conversations_sms_permission">يحتاج التطبيق إلى إذن لقراءة رسائل SMS القصيرة حتى تظهر محادثاتك هنا.</string>
+    <string name="conversations_sms_permission">يحتاج Messages⁻ إلى إذن لقراءة رسائل SMS حتى تظهر محادثاتك هنا.</string>
 
     <string name="spam_empty">تفريغ</string>
     <plurals name="spam_empty_confirm">

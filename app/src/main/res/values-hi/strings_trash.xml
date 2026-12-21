@@ -9,7 +9,7 @@
     <string name="trash_tab_messages">संदेश</string>
     <string name="trash_messages_empty">कोई हटाए गए संदेश नहीं</string>
     <string name="trash_empty_is_empty">कूड़ा खाली है</string>
-    <string name="trash_empty_message">हटाए गए संवाद 30 दिनों बाद स्थायी रूप से हटा दिए जाते हैं</string>
+    <string name="trash_empty_message">हटाई गई चैट यहाँ तब तक रहती हैं जब तक आप उन्हें स्थायी रूप से न हटाएँ, या स्वतः हटाना उन्हें न मिटा दे।</string>
     <plurals name="trash_empty_confirm">
         <item quantity="one">कूड़े से %1$d संवाद हटाएं? यह पूर्ववत नहीं किया जा सकता।</item>
         <item quantity="other">कूड़े से सभी %1$d संवाद हटाएं? यह पूर्ववत नहीं किया जा सकता।</item>

@@ -9,7 +9,7 @@
     <string name="trash_tab_messages">پیام‌ها</string>
     <string name="trash_messages_empty">هیچ پیام حذف‌شده‌ای نیست</string>
     <string name="trash_empty_is_empty">سطل زباله خالی است</string>
-    <string name="trash_empty_message">گفتگوهای حذف‌شده پس از 30 روز برای همیشه پاک می‌شوند</string>
+    <string name="trash_empty_message">گفتگوهای حذف‌شده اینجا می‌مانند تا آن‌ها را برای همیشه حذف کنید یا حذف خودکار پاکشان کند.</string>
     <plurals name="trash_empty_confirm">
         <item quantity="one">همه %1$d مورد سطل زباله برای همیشه حذف شوند؟ قابل بازگشت نیست.</item>
         <item quantity="other">همه %1$d مورد سطل زباله برای همیشه حذف شوند؟ قابل بازگشت نیست.</item>

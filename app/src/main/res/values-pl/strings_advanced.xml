@@ -4,8 +4,7 @@
     <string name="settings_advanced_highlight_links">Wyróżnij linki</string>
     <string name="settings_advanced_link_warning">Ostrzeżenie o otwarciu linku</string>
     <string name="settings_advanced_permanent_delete">Trwałe usunięcie</string>
-    <string name="settings_advanced_turn_off">Najpierw wyłącz „</string>
-    <string name="settings_advanced_turn_off_suffix">\"</string>
+    <string name="settings_turn_off_first">Najpierw wyłącz „%1$s”</string>
     <string name="settings_advanced_permanent_delete_on">Trwałe usuwanie jest włączone. Ta rozmowa i jej wiadomości zostaną natychmiast usunięte z urządzenia — nie przeniesione do kosza — i nie mogą zostać przywrócone.</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">Zdjęcia, filmy i kontakty są wysyłane przez MMS</string>

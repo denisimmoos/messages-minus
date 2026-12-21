@@ -274,9 +274,10 @@ fun LinkSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 position = RowPosition.MIDDLE,
                 title = stringResource(R.string.settings_advanced_highlight_links),
                 subtitle = if (hideLinks) {
-                    context.getString(R.string.settings_advanced_turn_off) +
-                        context.getString(R.string.settings_advanced_hide_links) +
-                        context.getString(R.string.settings_advanced_turn_off_suffix)
+                    context.getString(
+                        R.string.settings_turn_off_first,
+                        context.getString(R.string.settings_advanced_hide_links)
+                    )
                 } else {
                     context.getString(R.string.settings_link_tap_info)
                 },
@@ -288,9 +289,10 @@ fun LinkSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 position = RowPosition.LAST,
                 title = stringResource(R.string.settings_advanced_link_warning),
                 subtitle = when {
-                    hideLinks -> context.getString(R.string.settings_advanced_turn_off) +
-                        context.getString(R.string.settings_advanced_hide_links) +
-                        context.getString(R.string.settings_advanced_turn_off_suffix)
+                    hideLinks -> context.getString(
+                        R.string.settings_turn_off_first,
+                        context.getString(R.string.settings_advanced_hide_links)
+                    )
                     !highlightLinks -> context.getString(R.string.settings_link_needs_highlight)
                     else -> context.getString(R.string.link_warning_confirm)
                 },

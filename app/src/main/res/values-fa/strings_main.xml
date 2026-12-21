@@ -3,7 +3,7 @@
     <string name="app_name">Messages⁻</string>
     <!-- App lock & permissions -->
     <string name="lock_title">برای دسترسی به پیام‌هایتان احراز هویت کنید</string>
-    <string name="lock_unlock_title">باز کردن قفل پیام‌ها</string>
+    <string name="lock_unlock_title">باز کردن قفل Messages⁻</string>
     <string name="lock_auth_subtitle">برای نمایش این پیام‌ها احراز هویت کنید</string>
     <string name="lock_change_app_lock_title">تأیید تغییر قفل برنامه</string>
     <string name="lock_change_app_lock_subtitle">اثر انگشت، چهره یا پین شما تأیید می‌کند که خودتان هستید</string>
@@ -83,8 +83,8 @@
     <string name="notif_scheduled_minutes">%1$d دقیقه</string>
     <!-- Crash reports -->
     <string name="crash_report_title">گزارش خرابی</string>
-    <string name="crash_report_message">دفعه قبل برنامه از کار افتاد. گزارش در Downloads/Messages ذخیره شده است؛ آن را به یک issue در GitHub پیوست کنید تا به رفع آن کمک کنید.</string>
-    <string name="crash_report_message_many">برنامه %1$d بار از کار افتاد. گزارش‌ها در Downloads/Messages ذخیره شده‌اند؛ آن‌ها را به یک issue در GitHub پیوست کنید تا به رفع آن کمک کنید.</string>
+    <string name="crash_report_message">برنامه دفعهٔ قبل از کار افتاد. گزارش را به‌صورت ZIP در Downloads/Messages ذخیره یا کپی کنید و برای کمک به رفع مشکل، آن را به یک issue در GitHub پیوست کنید.</string>
+    <string name="crash_report_message_many">برنامه %1$d بار از کار افتاد. گزارش‌ها را به‌صورت ZIP در Downloads/Messages ذخیره یا کپی کنید و برای کمک به رفع مشکل، آن‌ها را به یک issue در GitHub پیوست کنید.</string>
     <string name="crash_report_export">ذخیره ZIP</string>
     <string name="crash_report_copy">کپی</string>
     <string name="crash_report_delete">حذف</string>

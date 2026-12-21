@@ -9,7 +9,7 @@
     <string name="trash_tab_messages">Mensagens</string>
     <string name="trash_messages_empty">Nenhuma mensagem excluída</string>
     <string name="trash_empty_is_empty">A lixeira está vazia</string>
-    <string name="trash_empty_message">Conversas excluídas são removidas permanentemente após 30 dias</string>
+    <string name="trash_empty_message">Conversas excluídas ficam aqui até você excluí-las de vez ou até a exclusão automática apagá-las.</string>
     <plurals name="trash_empty_confirm">
         <item quantity="one">Excluir todas as %1$d conversas da lixeira? Esta ação não pode ser desfeita.</item>
         <item quantity="other">Excluir todas as %1$d conversas da lixeira? Esta ação não pode ser desfeita.</item>

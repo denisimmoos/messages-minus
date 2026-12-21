@@ -3,7 +3,7 @@
     <string name="app_name">Messages⁻</string>
 
     <string name="lock_title">驗證以存取您的訊息</string>
-    <string name="lock_unlock_title">解鎖訊息</string>
+    <string name="lock_unlock_title">解鎖 Messages⁻</string>
     <string name="lock_auth_subtitle">驗證以顯示這些訊息</string>
     <string name="lock_change_app_lock_title">確認更改應用程式鎖定</string>
     <string name="lock_change_app_lock_subtitle">以指紋、臉部或 PIN 確認是您本人</string>
@@ -84,8 +84,8 @@
     <string name="notif_scheduled_minutes">%1$d 分鐘</string>
 
     <string name="crash_report_title">當機報告</string>
-    <string name="crash_report_message">上次應用程式發生當機。記錄檔已儲存在 Downloads/Messages — 請附到 GitHub issue 以協助修正。</string>
-    <string name="crash_report_message_many">應用程式當機 %1$d 次。記錄檔已儲存在 Downloads/Messages — 請附到 GitHub issue 以協助修正。</string>
+    <string name="crash_report_message">應用程式上次當機了。請將報告另存為 ZIP 到 Downloads/Messages，或複製它，並附到 GitHub issue 中以協助修正。</string>
+    <string name="crash_report_message_many">應用程式當機了 %1$d 次。請將報告另存為 ZIP 到 Downloads/Messages，或複製它們，並附到 GitHub issue 中以協助修正。</string>
     <string name="crash_report_export">儲存 ZIP</string>
     <string name="crash_report_copy">複製</string>
     <string name="crash_report_delete">刪除</string>

@@ -32,7 +32,7 @@
     <string name="settings_pin_sim_card">Carte SIM</string>
     <string name="settings_import_backup">Importer une sauvegarde</string>
     <string name="settings_loading">Chargement des messages</string>
-    <string name="settings_loading_progress">Messages chargés %s</string>
+    <string name="settings_loading_progress">%1$d messages chargés</string>
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Supprimer définitivement ?</string>
     <string name="settings_advanced_warning">Ne plus afficher cet avertissement</string>
@@ -99,7 +99,7 @@
     <string name="settings_trash_title">Corbeille</string>
     <string name="settings_retention_title">Suppression automatique</string>
     <string name="settings_choose_retention">S\'applique à la corbeille et au spam :</string>
-    <string name="settings_retention_subtitle">La corbeille et le spam sont supprimés automatiquement</string>
+    <string name="settings_retention_subtitle">Effacer automatiquement l\'ancienne corbeille et l\'ancien spam</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d jour</item>
         <item quantity="other">%1$d jours</item>
@@ -152,10 +152,10 @@
     <string name="settings_import">Importer</string>
     <string name="settings_swipe_actions_change">Changer</string>
     <string name="settings_link_behaviour_footer">Choisissez comment les liens de vos messages doivent se comporter : rester sous forme de texte brut, s\'ouvrir lorsque vous appuyez dessus ou demander confirmation avant de s\'ouvrir.</string>
-    <string name="settings_notif_footer">Définissez quelles conversations doivent vous envoyer une notification, si elles doivent émettre un son et combien de temps la notification doit rester affichée.</string>
-    <string name="settings_auto_delete_footer">Les conversations supprimées et le spam sont effacés après la durée choisie. Rien n\'est effacé tant que la suppression automatique est désactivée.</string>
+    <string name="settings_notif_footer">Choisissez les sons, les boutons d\'une notification et les réponses suggérées. Les conversations qui vous notifient, et comment, se règlent dans les paramètres de notification d\'Android.</string>
+    <string name="settings_auto_delete_footer">Les conversations et messages de la corbeille, et le spam, sont effacés après le nombre de jours choisi. Rien n\'est effacé tant que la suppression automatique est désactivée.</string>
     <string name="settings_accessibility_footer">Le mode d\'accessibilité agrandit le texte, les zones interactives et renforce le contraste. Ces modifications s\'appliquent à l\'ensemble de l\'application.</string>
-    <string name="settings_inbox_footer">Les actions de balayage, le spam et l\'envoi différé s\'appliquent aux conversations de votre boîte de réception.</string>
+    <string name="settings_inbox_footer">Balayez une conversation de la boîte de réception vers la gauche ou la droite pour lancer l\'action choisie ici.</string>
     <string name="settings_search_hint">Paramètres de recherche</string>
     <string name="settings_search_none">Aucun paramètre ne correspond</string>
     <string name="settings_theme_dynamic">Dynamique</string>

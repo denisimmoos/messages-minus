@@ -4,7 +4,7 @@
 
     <!-- App lock & permissions -->
     <string name="lock_title">Uwierzytelnij, aby uzyskać dostęp do wiadomości</string>
-    <string name="lock_unlock_title">Odblokuj Wiadomości</string>
+    <string name="lock_unlock_title">Odblokuj Messages⁻</string>
     <string name="lock_auth_subtitle">Uwierzytelnij, aby wyświetlić te wiadomości</string>
     <string name="lock_change_app_lock_title">Potwierdź zmianę blokady aplikacji</string>
     <string name="lock_change_app_lock_subtitle">Odcisk palca, twarz lub PIN potwierdzają, że to Ty</string>
@@ -88,8 +88,8 @@
 
     <!-- Crash reports -->
     <string name="crash_report_title">Raport awarii</string>
-    <string name="crash_report_message">Aplikacja ostatnio się zawiesiła. Log został zapisany w Downloads/Messages — dołącz go do zgłoszenia na GitHubie, aby pomóc w naprawie.</string>
-    <string name="crash_report_message_many">Aplikacja zawiesiła się %1$d razy. Logi zostały zapisane w Downloads/Messages — dołącz je do zgłoszenia na GitHubie, aby pomóc w naprawie.</string>
+    <string name="crash_report_message">Ostatnio aplikacja uległa awarii. Zapisz raport jako ZIP w Downloads/Messages albo go skopiuj i dołącz do zgłoszenia na GitHubie, aby pomóc w naprawie.</string>
+    <string name="crash_report_message_many">Aplikacja uległa awarii %1$d razy. Zapisz raporty jako ZIP w Downloads/Messages albo je skopiuj i dołącz do zgłoszenia na GitHubie, aby pomóc w naprawie.</string>
     <string name="crash_report_export">Zapisz ZIP</string>
     <string name="crash_report_copy">Kopiuj</string>
     <string name="crash_report_delete">Usuń</string>

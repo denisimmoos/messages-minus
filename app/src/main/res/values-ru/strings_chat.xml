@@ -23,7 +23,7 @@
     <string name="location_approximate_warning">Точное местоположение выключено, поэтому ошибка может достигать примерно 2 км. Включите «Точное» для Messages⁻ в разделе «Местоположение».</string>
     <string name="location_turn_on_precise">Включить</string>
     <string name="chat_mms_unavailable_title">MMS недоступны</string>
-    <string name="chat_mms_unavailable_body">Ваш оператор больше не доставляет фото, видео и аудио по MMS. Местоположения и контакты по-прежнему отправляются текстом.</string>
+    <string name="chat_mms_unavailable_body">Эта SIM-карта не может отправлять фото, видео и аудио по MMS. Местоположения и контакты по-прежнему уходят текстом.</string>
     <string name="attach_wrong_image">Этот файл не изображение</string>
     <string name="attach_wrong_video">Этот файл не видео</string>
     <string name="attach_wrong_audio">Этот файл не аудиофайл</string>
@@ -43,7 +43,7 @@
     <string name="chat_contact_unavailable">У этого контакта нет номера для отправки.</string>
     <string name="chat_camera_unavailable">На этом устройстве нет приложения камеры, чтобы сделать фото.</string>
     <string name="db_newer_title">Эта сборка старее ваших сообщений</string>
-    <string name="db_newer_body">Сообщения последний раз открывались более новой версией Messages (данные v%2$d, эта сборка v%1$d). Эта сборка их не читает, поэтому они отложены как %3$s, а Messages запускается пустым. Установите более новую сборку, чтобы вернуть их.</string>
+    <string name="db_newer_body">Сообщения последний раз открывались более новой версией Messages⁻ (данные v%2$d, эта сборка v%1$d). Эта сборка их не читает, поэтому они отложены как %3$s, а Messages⁻ запускается пустым. Установите более новую сборку, чтобы вернуть их.</string>
     <string name="db_newer_ok">Понятно</string>
     <string name="chat_gallery_unavailable">Ни одно приложение на этом устройстве не может выбрать фото.</string>
     <string name="chat_select_all">Выбрать все</string>

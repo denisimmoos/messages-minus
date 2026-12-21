@@ -9,7 +9,7 @@
     <string name="trash_tab_messages">Nachrichten</string>
     <string name="trash_messages_empty">Keine gelöschten Nachrichten</string>
     <string name="trash_empty_is_empty">Papierkorb ist leer</string>
-    <string name="trash_empty_message">Gelöschte Unterhaltungen werden nach 30 Tagen endgültig entfernt</string>
+    <string name="trash_empty_message">Gelöschte Chats bleiben hier, bis Sie sie endgültig löschen oder das automatische Löschen sie entfernt.</string>
     <plurals name="trash_empty_confirm">
         <item quantity="one">%1$d Unterhaltung endgültig aus dem Papierkorb löschen? Dies kann nicht rückgängig gemacht werden.</item>
         <item quantity="other">%1$d Unterhaltungen endgültig aus dem Papierkorb löschen? Dies kann nicht rückgängig gemacht werden.</item>

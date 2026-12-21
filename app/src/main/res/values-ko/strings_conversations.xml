@@ -27,7 +27,7 @@
     <string name="conversations_back_to_top">맨 위로</string>
     <string name="conversations_spam_blocked_empty">스팸 없음</string>
     <string name="conversations_allow_sms_access">SMS 접근 허용</string>
-    <string name="conversations_sms_permission">대화가 여기에 표시되도록 Messages에 SMS 읽기 권한이 필요합니다.</string>
+    <string name="conversations_sms_permission">대화가 여기에 표시되도록 Messages⁻에 SMS 읽기 권한이 필요합니다.</string>
 
     <string name="spam_empty">비우기</string>
     <plurals name="spam_empty_confirm">

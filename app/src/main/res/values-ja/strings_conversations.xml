@@ -27,7 +27,7 @@
     <string name="conversations_back_to_top">一番上へ</string>
     <string name="conversations_spam_blocked_empty">迷惑メッセージはありません</string>
     <string name="conversations_allow_sms_access">SMSアクセスを許可</string>
-    <string name="conversations_sms_permission">メッセージにはSMSを読み取る権限が必要です。これにより会話がここに表示されます。</string>
+    <string name="conversations_sms_permission">会話をここに表示するには、Messages⁻ に SMS を読み取る権限が必要です。</string>
 
     <string name="spam_empty">空にする</string>
     <plurals name="spam_empty_confirm">

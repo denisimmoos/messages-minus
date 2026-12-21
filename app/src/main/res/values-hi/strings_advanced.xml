@@ -4,8 +4,7 @@
     <string name="settings_advanced_highlight_links">लिंक हाइलाइट करें</string>
     <string name="settings_advanced_link_warning">लिंक खोलने की चेतावनी</string>
     <string name="settings_advanced_permanent_delete">स्थायी हटाना</string>
-    <string name="settings_advanced_turn_off">पहले \"</string>
-    <string name="settings_advanced_turn_off_suffix">\" बंद करें</string>
+    <string name="settings_turn_off_first">पहले \"%1$s\" बंद करें</string>
     <string name="settings_advanced_permanent_delete_on">स्थायी हटाना चालू है। यह संवाद और इसके संदेश आपके डिवाइस से तुरंत हटा दिए जाएंगे — कूड़े में नहीं ले जाए जाएंगे — और बहाल नहीं किए जा सकते।</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">फ़ोटो, वीडियो और संपर्क MMS से भेजे जाते हैं</string>

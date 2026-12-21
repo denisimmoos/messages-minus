@@ -9,7 +9,7 @@
     <string name="trash_tab_messages">الرسائل</string>
     <string name="trash_messages_empty">لا توجد رسائل محذوفة</string>
     <string name="trash_empty_is_empty">سلة المحذوفات فارغة</string>
-    <string name="trash_empty_message">تُحذف المحادثات المحذوفة نهائيًا بعد 30 يومًا</string>
+    <string name="trash_empty_message">تبقى المحادثات المحذوفة هنا حتى تحذفها نهائيًا أو حتى يمحوها الحذف التلقائي.</string>
     <plurals name="trash_empty_confirm">
         <item quantity="zero">هل تريد حذف جميع المحادثات %1$d من سلة المحذوفات؟ لا يمكن التراجع عن هذا الإجراء.</item>
         <item quantity="one">هل تريد حذف جميع المحادثات %1$d من سلة المحذوفات؟ لا يمكن التراجع عن هذا الإجراء.</item>

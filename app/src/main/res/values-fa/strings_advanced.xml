@@ -4,8 +4,7 @@
     <string name="settings_advanced_highlight_links">برجسته کردن پیوندها</string>
     <string name="settings_advanced_link_warning">هشدار باز شدن پیوند</string>
     <string name="settings_advanced_permanent_delete">حذف دائمی</string>
-    <string name="settings_advanced_turn_off">ابتدا «</string>
-    <string name="settings_advanced_turn_off_suffix">» را خاموش کنید</string>
+    <string name="settings_turn_off_first">ابتدا «%1$s» را خاموش کنید</string>
     <string name="settings_advanced_permanent_delete_on">حذف دائمی روشن است. این گفتگو و پیام‌هایش فوراً از دستگاه شما پاک می‌شوند و به سطل زباله نمی‌روند؛ بازیابی آن‌ها ممکن نیست.</string>
     <string name="settings_mms_enabled">MMS</string>
     <string name="settings_mms_enabled_summary">عکس‌ها، ویدیوها و مخاطبین با MMS ارسال می‌شوند</string>

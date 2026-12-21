@@ -27,7 +27,7 @@
     <string name="conversations_back_to_top">Back to top</string>
     <string name="conversations_spam_blocked_empty">No spam</string>
     <string name="conversations_allow_sms_access">Allow SMS access</string>
-    <string name="conversations_sms_permission">Messages needs permission to read your SMS so your conversations appear here.</string>
+    <string name="conversations_sms_permission">Messages⁻ needs permission to read your SMS so your conversations appear here.</string>
 
     <string name="spam_empty">Empty</string>
     <plurals name="spam_empty_confirm">

@@ -9,7 +9,7 @@
     <string name="trash_tab_messages">消息</string>
     <string name="trash_messages_empty">没有已删除的消息</string>
     <string name="trash_empty_is_empty">回收站是空的</string>
-    <string name="trash_empty_message">已删除的对话会在 30 天后永久移除</string>
+    <string name="trash_empty_message">已删除的对话会留在这里，直到你永久删除，或被自动删除清除。</string>
     <plurals name="trash_empty_confirm">
         <item quantity="one">确定要从回收站删除所有 %1$d 条对话吗？此操作无法恢复。</item>
         <item quantity="other">确定要从回收站删除所有 %1$d 条对话吗？此操作无法恢复。</item>

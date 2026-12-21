@@ -32,7 +32,7 @@
     <string name="settings_pin_sim_card">SIM card</string>
     <string name="settings_import_backup">Import backup</string>
     <string name="settings_loading">Loading messages</string>
-    <string name="settings_loading_progress">Loading messages loaded %s</string>
+    <string name="settings_loading_progress">%1$d messages loaded</string>
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Delete permanently?</string>
     <string name="settings_advanced_warning">Do not show this warning again</string>
@@ -100,7 +100,7 @@
     <string name="settings_retention_title">Auto-delete</string>
 
     <string name="settings_choose_retention">Applies to Trash and spam:</string>
-    <string name="settings_retention_subtitle">Trash and spam are deleted automatically</string>
+    <string name="settings_retention_subtitle">Erase old Trash and spam automatically</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
@@ -153,10 +153,10 @@
     <string name="settings_import">Import</string>
     <string name="settings_swipe_actions_change">CHANGE</string>
     <string name="settings_link_behaviour_footer">Choose how links in your messages behave: stay as plain text, open when you tap them, or ask before opening.</string>
-    <string name="settings_notif_footer">Control which conversations notify you, whether they make a sound, and how long the notification stays.</string>
-    <string name="settings_auto_delete_footer">Deleted chats and spam are erased after the time you choose. Nothing is erased while Auto-delete is off.</string>
+    <string name="settings_notif_footer">Choose the sounds, the buttons on a notification and suggested replies. Which chats notify you, and how, is set in Android\'s notification settings.</string>
+    <string name="settings_auto_delete_footer">Chats and messages in Trash, and spam, are erased after the days you choose. Nothing is erased while Auto-delete is off.</string>
     <string name="settings_accessibility_footer">Accessibility mode enlarges text, tap targets and contrast. Changes apply across the whole app.</string>
-    <string name="settings_inbox_footer">Swipe actions, spam and delayed sending apply to the chats in your inbox.</string>
+    <string name="settings_inbox_footer">Swipe a chat in the inbox to the left or right to run the action you pick here.</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_none">No settings match</string>
     <string name="settings_theme_dynamic">Dynamic</string>

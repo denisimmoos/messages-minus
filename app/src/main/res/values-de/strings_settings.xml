@@ -32,7 +32,7 @@
     <string name="settings_pin_sim_card">SIM-Karte</string>
     <string name="settings_import_backup">Sicherung importieren</string>
     <string name="settings_loading">Nachrichten werden geladen</string>
-    <string name="settings_loading_progress">Nachrichten geladen %s</string>
+    <string name="settings_loading_progress">%1$d Nachrichten geladen</string>
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Immer löschen?</string>
     <string name="settings_advanced_warning">Diese Warnung nicht wieder anzeigen</string>
@@ -99,7 +99,7 @@
     <string name="settings_trash_title">Papierkorb</string>
     <string name="settings_retention_title">Automatisches Löschen</string>
     <string name="settings_choose_retention">Gilt für Papierkorb und Spam:</string>
-    <string name="settings_retention_subtitle">Papierkorb und Spam werden automatisch gelöscht</string>
+    <string name="settings_retention_subtitle">Alten Papierkorb und Spam automatisch löschen</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d Tag</item>
         <item quantity="other">%1$d Tage</item>
@@ -127,13 +127,13 @@
     <string name="settings_periodic_backup_weekly">Wöchentlich</string>
     <string name="settings_pin_error_too_short_6">Die PIN muss mindestens 6 Ziffern enthalten</string>
     <string name="settings_import_title">Importieren</string>
-    <string name="settings_import_subtitle">Eine Sicherung zu deinen Nachrichten hinzufügen oder sie ersetzen</string>
+    <string name="settings_import_subtitle">Eine Sicherung zu Ihren Nachrichten hinzufügen oder sie ersetzen</string>
     <string name="settings_pinch_zoom_title">Text per Pinch zoomen</string>
     <string name="settings_import_failed">Import fehlgeschlagen: %s</string>
     <string name="settings_merge_title">Zu meinen Nachrichten hinzufügen</string>
     <string name="settings_merge_subtitle">Behält alles und fügt die Chats und Nachrichten aus der Sicherung hinzu</string>
     <string name="settings_restore_title">Alles ersetzen</string>
-    <string name="settings_restore_subtitle">Löscht deine aktuellen Nachrichten und stellt die Sicherung wieder her</string>
+    <string name="settings_restore_subtitle">Löscht Ihre aktuellen Nachrichten und stellt die Sicherung wieder her</string>
     <string name="settings_replace_confirm_title">Alle Nachrichten ersetzen?</string>
     <string name="settings_replace_confirm_text">Deine aktuellen Nachrichten (%1$d Chats, %2$d Nachrichten) werden gelöscht und durch die Sicherung ersetzt. Das lässt sich nicht rückgängig machen.</string>
     <string name="settings_delay_with_value">%s Sekunden vor dem Senden</string>
@@ -152,10 +152,10 @@
     <string name="settings_import">Importieren</string>
     <string name="settings_swipe_actions_change">ÄNDERN</string>
     <string name="settings_link_behaviour_footer">Legen Sie fest, wie Links in Ihren Nachrichten funktionieren: als reinen Text belassen, beim Tippen öffnen oder vorher nachfragen.</string>
-    <string name="settings_notif_footer">Legen Sie fest, welche Konversationen Sie benachrichtigen, ob ein Ton ertönt und wie lange die Benachrichtigung bleibt.</string>
-    <string name="settings_auto_delete_footer">Gelöschte Chats und Spam werden nach der gewählten Zeit endgültig gelöscht. Solange Automatisches Löschen aus ist, wird nichts gelöscht.</string>
+    <string name="settings_notif_footer">Wählen Sie die Töne, die Schaltflächen einer Benachrichtigung und die Antwortvorschläge. Welche Chats benachrichtigen und wie, legen Sie in den Benachrichtigungseinstellungen von Android fest.</string>
+    <string name="settings_auto_delete_footer">Chats und Nachrichten im Papierkorb sowie Spam werden nach den gewählten Tagen gelöscht. Solange das automatische Löschen aus ist, wird nichts gelöscht.</string>
     <string name="settings_accessibility_footer">Der Barrierefreiheitsmodus vergrößert Text, Bedienflächen und Kontrast. Die Änderungen gelten für die gesamte App.</string>
-    <string name="settings_inbox_footer">Wischaktionen, Spam und verzögertes Senden gelten für die Chats im Posteingang.</string>
+    <string name="settings_inbox_footer">Wischen Sie einen Chat im Posteingang nach links oder rechts, um die hier gewählte Aktion auszuführen.</string>
     <string name="settings_search_hint">Einstellungen durchsuchen</string>
     <string name="settings_search_none">Keine Einstellung passt</string>
     <string name="settings_theme_dynamic">Dynamisch</string>

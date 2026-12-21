@@ -23,7 +23,7 @@
     <string name="location_approximate_warning">الموقع الدقيق متوقف، لذا قد يبعد هذا الموقع حتى 2 كم تقريبًا. فعّل «دقيق» لتطبيق Messages⁻ ضمن الموقع.</string>
     <string name="location_turn_on_precise">تفعيل</string>
     <string name="chat_mms_unavailable_title">رسائل MMS غير متاحة</string>
-    <string name="chat_mms_unavailable_body">لم يعد مشغّل شبكتك يوصل الصور أو الفيديو أو الصوت عبر MMS. لا يزال الموقع وجهات الاتصال يُرسلان كنص.</string>
+    <string name="chat_mms_unavailable_body">لا تستطيع هذه الشريحة إرسال الصور أو الفيديو أو الصوت عبر MMS. تُرسل المواقع وجهات الاتصال كنص.</string>
     <string name="attach_wrong_image">هذا الملف ليس صورة</string>
     <string name="attach_wrong_video">هذا الملف ليس فيديو</string>
     <string name="attach_wrong_audio">هذا الملف ليس ملف صوت</string>
@@ -43,7 +43,7 @@
     <string name="chat_contact_unavailable">لا يوجد رقم في جهة الاتصال هذه لإرساله.</string>
     <string name="chat_camera_unavailable">لا يوجد تطبيق كاميرا على هذا الجهاز لالتقاط صورة.</string>
     <string name="db_newer_title">هذا الإصدار أقدم من رسائلك</string>
-    <string name="db_newer_body">آخر من فتح رسائلك إصدار أحدث من Messages (بيانات v%2$d، وهذا الإصدار v%1$d). لا يستطيع هذا الإصدار قراءتها، لذا نُقلت جانباً باسم %3$s ويبدأ Messages فارغاً. ثبّت الإصدار الأحدث لاستعادتها.</string>
+    <string name="db_newer_body">آخر من فتح رسائلك إصدار أحدث من Messages⁻ (بيانات v%2$d، وهذا الإصدار v%1$d). لا يستطيع هذا الإصدار قراءتها، لذا نُقلت جانباً باسم %3$s ويبدأ Messages⁻ فارغاً. ثبّت الإصدار الأحدث لاستعادتها.</string>
     <string name="db_newer_ok">حسناً</string>
     <string name="chat_gallery_unavailable">لا يوجد تطبيق على هذا الجهاز لاختيار صورة.</string>
     <string name="chat_select_all">تحديد الكل</string>

@@ -4,7 +4,7 @@
 
     <!-- App lock & permissions -->
     <string name="lock_title">Аутентификация для доступа к сообщениям</string>
-    <string name="lock_unlock_title">Разблокировать Messages</string>
+    <string name="lock_unlock_title">Разблокировать Messages⁻</string>
     <string name="lock_auth_subtitle">Аутентификация для просмотра сообщений</string>
     <string name="lock_change_app_lock_title">Подтвердите изменение блокировки приложения</string>
     <string name="lock_change_app_lock_subtitle">Отпечаток пальца, лицо или PIN-код подтвердят, что это вы</string>
@@ -88,8 +88,8 @@
 
     <!-- Crash reports -->
     <string name="crash_report_title">Отчёт о сбое</string>
-    <string name="crash_report_message">В прошлый раз приложение завершилось со сбоем. Журнал сохранён в Downloads/Messages — приложите его к задаче на GitHub, чтобы помочь с исправлением.</string>
-    <string name="crash_report_message_many">Приложение завершилось со сбоем %1$d раз. Журналы сохранены в Downloads/Messages — приложите их к задаче на GitHub, чтобы помочь с исправлением.</string>
+    <string name="crash_report_message">В прошлый раз приложение аварийно завершилось. Сохраните отчёт как ZIP в Downloads/Messages или скопируйте его и приложите к issue на GitHub, чтобы помочь исправить ошибку.</string>
+    <string name="crash_report_message_many">Приложение аварийно завершалось %1$d раз. Сохраните отчёты как ZIP в Downloads/Messages или скопируйте их и приложите к issue на GitHub, чтобы помочь исправить ошибку.</string>
     <string name="crash_report_export">Сохранить ZIP</string>
     <string name="crash_report_copy">Копировать</string>
     <string name="crash_report_delete">Удалить</string>

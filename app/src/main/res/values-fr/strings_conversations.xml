@@ -26,7 +26,7 @@
     <string name="conversations_back_to_top">Retour en haut de la page</string>
     <string name="conversations_spam_blocked_empty">Aucun spam</string>
     <string name="conversations_allow_sms_access">Autoriser l\'accès SMS</string>
-    <string name="conversations_sms_permission">Messages a besoin de la permission pour lire vos SMS afin que vos conversations apparaissent ici.</string>
+    <string name="conversations_sms_permission">Messages⁻ a besoin de l\'autorisation de lire vos SMS pour que vos conversations apparaissent ici.</string>
     <string name="spam_empty">Vider</string>
     <plurals name="spam_empty_confirm">
         <item quantity="one">Cela supprimera %1$d élément de cet onglet. Cette action est irréversible.</item>

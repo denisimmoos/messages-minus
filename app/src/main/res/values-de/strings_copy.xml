@@ -10,7 +10,7 @@
     <string name="copy_own_desc">Kopiere alles, was eine Regex findet, in jedem Chat. Der Teil in Klammern wird kopiert.</string>
     <string name="copy_own_add">Muster hinzufügen</string>
     <string name="copy_own_count">%1$d von %2$d</string>
-    <string name="copy_own_full">Du hast %1$d Muster. Lösche eines, um ein weiteres hinzuzufügen.</string>
+    <string name="copy_own_full">Sie haben %1$d Muster. Löschen Sie eines, um ein weiteres hinzuzufügen.</string>
     <string name="copy_own_delete">Muster löschen</string>
     <string name="copy_own_delete_confirm">„%1$s“ löschen?</string>
     <string name="copy_own_new_title">Neues Muster</string>
@@ -22,9 +22,9 @@
     <string name="copy_own_no_match">Nichts im Testtext passt.</string>
     <string name="copy_own_err_invalid">Das ist keine gültige Regex.</string>
     <string name="copy_own_err_matches_empty">Dieses Muster passt auf leeren Text. Es muss mindestens ein Zeichen finden.</string>
-    <string name="copy_own_err_too_slow">Eine Wiederholung in einer Wiederholung, wie (a+)+, kann die App einfrieren. Schreib sie ohne die äußere Wiederholung.</string>
+    <string name="copy_own_err_too_slow">Eine Wiederholung in einer Wiederholung, wie (a+)+, kann die App einfrieren. Schreiben Sie sie ohne die äußere Wiederholung.</string>
     <string name="copy_own_err_empty">Gib ein Muster ein.</string>
-    <string name="copy_own_help_title">So schreibst du ein Muster</string>
+    <string name="copy_own_help_title">So schreiben Sie ein Muster</string>
     <string name="copy_own_help">\\d{6} findet sechs Ziffern: \"123456\".\nSetze den Code in Klammern, um nur diesen Teil zu kopieren: code:\\s*(\\d{4,8}) → \"4821\" (code: 4821).\n(?i)pin\\s*(\\d{4}): (?i) ignoriert Gross- und Kleinschreibung.\n[A-Z0-9]{6} findet Codes aus Buchstaben und Ziffern wie \"A1B2C3\".\nProbiere es vor dem Speichern im Testfeld aus.</string>
     <string name="copy_save">Speichern</string>
     <string name="copy_sheet_builtin">Eingebaut, nur lesen.</string>
@@ -65,7 +65,7 @@
     <string name="copy_tracking_desc">Kopiert Paketnummern von der Post, DHL, UPS und anderen.</string>
     <string name="copy_flight_title">Flugnummern</string>
     <string name="copy_flight_desc">Kopiert Flugnummern wie LX 1612, wenn die SMS einen Flug, Boarding oder ein Gate erwähnt.</string>
-    <string name="copy_phone_sheet_note">Keine Regex: Telefonnummern findet libphonenumber, die Bibliothek der Android-Kontakte. Es zählen Nummern deiner Region, Nummern mit Ländervorwahl und europäische Nummern mit 8 oder mehr Ziffern.</string>
+    <string name="copy_phone_sheet_note">Keine Regex: Telefonnummern findet libphonenumber, die Bibliothek der Android-Kontakte. Es zählen Nummern Ihrer Region, Nummern mit Ländervorwahl und europäische Nummern mit 8 oder mehr Ziffern.</string>
     <string name="copy_iban_sheet_note">Nur unterstrichen, wenn die Länge für das Land und die Prüfziffern stimmen.</string>
     <string name="copy_tracking_sheet_note">Internationale Postnummern werden zusätzlich über ihre Prüfziffer geprüft. 10-stellige DHL-Express-Nummern zählen nur, wenn DHL in der SMS steht.</string>
     <string name="copy_flight_sheet_note">Nur wenn die SMS Flug, Boarding, Gate oder dasselbe in einer anderen Sprache erwähnt.</string>

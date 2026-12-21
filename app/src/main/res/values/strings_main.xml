@@ -4,7 +4,7 @@
 
     <!-- App lock & permissions -->
     <string name="lock_title">Authenticate to access your messages</string>
-    <string name="lock_unlock_title">Unlock Messages</string>
+    <string name="lock_unlock_title">Unlock Messages⁻</string>
     <string name="lock_auth_subtitle">Authenticate to reveal these messages</string>
     <string name="lock_change_app_lock_title">Confirm to change App lock</string>
     <string name="lock_change_app_lock_subtitle">Your fingerprint, face or PIN confirms this is you</string>
@@ -90,8 +90,8 @@
 
     <!-- Crash reports -->
     <string name="crash_report_title">Crash report</string>
-    <string name="crash_report_message">The app crashed last time. The log is saved in Downloads/Messages — attach it to a GitHub issue to help fix it.</string>
-    <string name="crash_report_message_many">The app crashed %1$d times. The logs are saved in Downloads/Messages — attach them to a GitHub issue to help fix it.</string>
+    <string name="crash_report_message">The app crashed last time. Save the report as a ZIP in Downloads/Messages, or copy it, and attach it to a GitHub issue to help fix it.</string>
+    <string name="crash_report_message_many">The app crashed %1$d times. Save the reports as a ZIP in Downloads/Messages, or copy them, and attach them to a GitHub issue to help fix it.</string>
     <string name="crash_report_export">Save ZIP</string>
     <string name="crash_report_copy">Copy</string>
     <string name="crash_report_delete">Delete</string>

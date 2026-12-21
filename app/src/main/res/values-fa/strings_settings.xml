@@ -32,7 +32,7 @@
     <string name="settings_pin_sim_card">سیم‌کارت</string>
     <string name="settings_import_backup">وارد کردن پشتیبان</string>
     <string name="settings_loading">در حال بارگذاری پیام‌ها</string>
-    <string name="settings_loading_progress">پیام‌های بارگذاری‌شده: %s</string>
+    <string name="settings_loading_progress">%1$d پیام بارگذاری شد</string>
     <string name="settings_countdown_placeholder">%s ثانیه</string>
     <string name="settings_advanced_delete_permanently">برای همیشه حذف شود؟</string>
     <string name="settings_advanced_warning">دیگر این هشدار را نشان نده</string>
@@ -99,7 +99,7 @@
     <string name="settings_trash_title">سطل زباله</string>
     <string name="settings_retention_title">حذف خودکار</string>
     <string name="settings_choose_retention">برای سطل زباله و هرزنامه اعمال می‌شود:</string>
-    <string name="settings_retention_subtitle">سطل زباله و هرزنامه به‌طور خودکار حذف می‌شوند</string>
+    <string name="settings_retention_subtitle">پاک کردن خودکار سطل زباله و هرزنامه‌های قدیمی</string>
     <plurals name="settings_retention_days">
         <item quantity="one">%1$d روز</item>
         <item quantity="other">%1$d روز</item>
@@ -152,10 +152,10 @@
     <string name="settings_import">وارد کردن</string>
     <string name="settings_swipe_actions_change">تغییر</string>
     <string name="settings_link_behaviour_footer">انتخاب کنید پیوندهای داخل پیام‌ها چگونه رفتار کنند: متن ساده بمانند، با ضربه باز شوند، یا پیش از باز شدن بپرسند.</string>
-    <string name="settings_notif_footer">کنترل کنید کدام گفتگوها به شما اعلان می‌دهند، صدا دارند یا نه، و اعلان چه مدت می‌ماند.</string>
-    <string name="settings_auto_delete_footer">گفتگوهای حذف‌شده و هرزنامه پس از مدتی که انتخاب می‌کنید پاک می‌شوند. تا وقتی حذف خودکار خاموش است چیزی پاک نمی‌شود.</string>
+    <string name="settings_notif_footer">صداها، دکمه‌های اعلان و پاسخ‌های پیشنهادی را انتخاب کنید. اینکه کدام گفتگوها و چگونه اعلان بدهند، در تنظیمات اعلان Android تعیین می‌شود.</string>
+    <string name="settings_auto_delete_footer">گفتگوها و پیام‌های سطل زباله و هرزنامه‌ها پس از روزهایی که انتخاب می‌کنید پاک می‌شوند. تا وقتی حذف خودکار خاموش است، چیزی پاک نمی‌شود.</string>
     <string name="settings_accessibility_footer">حالت دسترس‌پذیری متن، ناحیه‌های لمس و کنتراست را بزرگ‌تر می‌کند. تغییرها در کل برنامه اعمال می‌شوند.</string>
-    <string name="settings_inbox_footer">کارهای کشیدن، هرزنامه و ارسال با تأخیر برای گفتگوهای صندوق ورودی اعمال می‌شوند.</string>
+    <string name="settings_inbox_footer">یک گفتگو را در صندوق ورودی به چپ یا راست بکشید تا کاری که اینجا انتخاب می‌کنید انجام شود.</string>
     <string name="settings_search_hint">جستجوی تنظیمات</string>
     <string name="settings_search_none">هیچ تنظیمی مطابقت ندارد</string>
     <string name="settings_theme_dynamic">پویا</string>

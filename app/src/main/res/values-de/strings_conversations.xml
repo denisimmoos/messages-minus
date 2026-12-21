@@ -26,7 +26,7 @@
     <string name="conversations_back_to_top">Zum Seitenanfang</string>
     <string name="conversations_spam_blocked_empty">Kein Spam</string>
     <string name="conversations_allow_sms_access">SMS-Zugang erlauben</string>
-    <string name="conversations_sms_permission">Messages benötigt Berechtigung, um Ihre SMS zu lesen, damit Ihre Unterhaltungen hier erscheinen.</string>
+    <string name="conversations_sms_permission">Messages⁻ benötigt die Berechtigung, Ihre SMS zu lesen, damit Ihre Unterhaltungen hier erscheinen.</string>
     <string name="spam_empty">Leeren</string>
     <plurals name="spam_empty_confirm">
         <item quantity="one">Dies entfernt %1$d Element aus diesem Tab. Dies kann nicht rückgängig gemacht werden.</item>
