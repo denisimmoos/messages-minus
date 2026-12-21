@@ -11,5 +11,6 @@ Every UI change is shown as a mockup before it is built (`.agents/skills/new-fea
 | [mute-chat](mute-chat/README.md) | Mute a single chat | #5 |
 | [open-as-link](open-as-link/README.md) | Own patterns: open the match as a link | #32 |
 | [message-gestures](message-gestures/README.md) | Swipe and double-tap a message | #33 |
+| [app-icon](app-icon/README.md) | App icon: M⁻ bubble, violet app, terracotta debug | none |
 
 The permissions page (#28) and location links (#30) have no mockup here: #28's was never saved as an image, and #30 changed no screen layout.

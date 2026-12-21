@@ -17,14 +17,15 @@ class NotificationIconTest {
     private fun pathData(xml: String): List<String> =
         Regex("android:pathData=\"([^\"]+)\"").findAll(xml).map { it.groupValues[1] }.toList()
 
-    private fun attr(xml: String, name: String): Double =
-        Regex("android:$name=\"(-?[0-9.]+)\"").find(xml)!!.groupValues[1].toDouble()
+    private fun attr(xml: String, name: String, default: Double? = null): Double =
+        Regex("android:$name=\"(-?[0-9.]+)\"").find(xml)?.groupValues?.get(1)?.toDouble()
+            ?: default ?: error("no $name")
 
     private fun fillRatio(xml: String): Double {
         val coords = pathData(xml)
             .flatMap { Regex("-?[0-9]+(\\.[0-9]+)?").findAll(it).map { m -> m.value.toDouble() }.toList() }
-        val scale = attr(xml, "scaleX")
-        val translate = attr(xml, "translateX")
+        val scale = attr(xml, "scaleX", 1.0)
+        val translate = attr(xml, "translateX", 0.0)
         val min = coords.min() * scale + translate
         val max = coords.max() * scale + translate
         return (max - min) / attr(xml, "viewportWidth")
@@ -38,12 +39,12 @@ class NotificationIconTest {
     }
 
     @Test
-    fun notificationLinesAreCutOutSoTheySurviveTinting() {
+    fun notificationLettersAreCutOutSoTheySurviveTinting() {
         val xml = drawable("ic_stat_message")
         assertTrue(xml.contains("android:fillType=\"evenOdd\""))
         assertFalse(xml.contains("strokeColor"))
         val subpaths = Regex("M").findAll(pathData(xml).single()).count()
-        assertEquals(4, subpaths)
+        assertEquals(3, subpaths)
     }
 
     @Test
