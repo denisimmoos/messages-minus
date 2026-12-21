@@ -1818,6 +1818,7 @@ class MainActivity : FragmentActivity() {
                         "new-group" -> navRoute = "new"
                         "group-name" -> navRoute = "new-group"
                         "notif-settings" -> navRoute = "settings"
+                        "permissions" -> navRoute = "settings"
                         "auto-delete" -> navRoute = "advanced"
                         "links" -> navRoute = "advanced"
                         "advanced" -> navRoute = "settings"
@@ -1832,7 +1833,7 @@ class MainActivity : FragmentActivity() {
                         "advanced" to 2, "about" to 2, "accessibility" to 3,
                         "new-group" to 2,
                         "group-name" to 2,
-                        "notif-settings" to 2, "auto-delete" to 3, "links" to 3,
+                        "notif-settings" to 2, "permissions" to 2, "setup" to 0, "auto-delete" to 3, "links" to 3,
                         "transfer-log" to 3,
                         "add-people" to 3, "mms-check" to 3, "scheduled" to 2)
                 val reduceMotion = vm.a11y.reduceMotionEnabled
@@ -1983,6 +1984,7 @@ class MainActivity : FragmentActivity() {
                                         onOpenScheduled = { navRoute = "scheduled" },
                                         onOpenAbout = { navRoute = "about" },
                                         onOpenNotifications = { navRoute = "notif-settings" },
+                                        onOpenPermissions = { navRoute = "permissions" },
                                         scrollState = settingsScroll
                                     )
                                     "inbox" -> InboxSettingsScreen(
@@ -2028,6 +2030,14 @@ onOpenAccessibility = { navRoute = "accessibility" },
                                         onBack = { navRoute = "advanced" },
                                         mmsEnabled = vm.settings.mmsEnabled,
                                         onMmsEnabledChange = { on -> vm.setMmsEnabled(on) }
+                                    )
+                                    "permissions" -> com.redpantyhose.messages_minus.ui.PermissionsSettingsScreen(
+                                        vm = vm,
+                                        onBack = { navRoute = "settings" }
+                                    )
+                                    "setup" -> com.redpantyhose.messages_minus.ui.PermissionSetupRoute(
+                                        vm = vm,
+                                        onDone = { navRoute = "list" }
                                     )
                                     "notif-settings" -> NotificationSettingsScreen(
                                         vm = vm,
@@ -2214,9 +2224,17 @@ onOpenAccessibility = { navRoute = "accessibility" },
             com.redpantyhose.messages_minus.sms.NotificationHelper.reconcileAsync(this)
         }
         val now = System.currentTimeMillis()
+        // The first start walks through every permission once (#28); the
+        // single asks below wait until that page is done.
+        val setupPending = com.redpantyhose.messages_minus.data.PermissionStatus
+            .showSetup(repo.settings.permissionsSetupSeen)
+        if (setupPending && navRoute == "list") navRoute = "setup"
         // Checked on every return to the app: once another app holds the SMS
         // role, incoming messages stop arriving here while sending still works.
-        if (com.redpantyhose.messages_minus.sms.DefaultSmsCheck.shouldAsk(smsRoleHeld(), defaultSmsAskedAt, now)) {
+        if (setupPending) {
+            showDefaultSmsDialog = false
+            showNotificationsOffDialog = false
+        } else if (com.redpantyhose.messages_minus.sms.DefaultSmsCheck.shouldAsk(smsRoleHeld(), defaultSmsAskedAt, now)) {
             defaultSmsAskedAt = now
             showDefaultSmsDialog = true
         } else if (smsRoleHeld()) {

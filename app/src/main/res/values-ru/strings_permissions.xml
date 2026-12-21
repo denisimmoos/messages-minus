@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">Разрешения</string>
+    <string name="settings_permissions_all_ok">Всё нужное разрешено</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d выключено</item>
+        <item quantity="few">%1$d выключены</item>
+        <item quantity="many">%1$d выключено</item>
+        <item quantity="other">%1$d выключено</item>
+    </plurals>
+    <string name="permissions_needed_off">Что-то нужное приложению выключено. Нажмите ниже, чтобы разрешить.</string>
+    <string name="permissions_section_needed">Нужные</string>
+    <string name="permissions_section_optional">Необязательные</string>
+    <string name="permissions_footer">Нажмите на разрешение, чтобы выдать или отозвать его в настройках Android.</string>
+    <string name="permission_default_sms">SMS-приложение по умолчанию</string>
+    <string name="permission_default_sms_desc">Отправлять и получать сообщения</string>
+    <string name="permission_notifications">Уведомления</string>
+    <string name="permission_notifications_desc">Показывать новые сообщения</string>
+    <string name="permission_exact_alarms">Будильники и напоминания</string>
+    <string name="permission_exact_alarms_desc">Отправлять запланированные сообщения вовремя</string>
+    <string name="permission_full_screen">Полноэкранные уведомления</string>
+    <string name="permission_full_screen_desc">Включать экран при новом сообщении</string>
+    <string name="permission_contacts">Контакты</string>
+    <string name="permission_contacts_desc">Имена и фото в ваших чатах</string>
+    <string name="permission_phone">Телефон</string>
+    <string name="permission_phone_desc">Выбирать SIM-карту для сообщения</string>
+    <string name="permission_location">Местоположение</string>
+    <string name="permission_location_desc">Отправлять, где вы, только когда вы его прикрепляете</string>
+    <string name="permission_allowed">Разрешено</string>
+    <string name="permission_allow">Разрешить</string>
+    <string name="permission_off">Выкл.</string>
+    <string name="setup_title">Настройка Messages⁻</string>
+    <string name="setup_message">Разрешите то, что нужно приложению. Всё можно изменить позже в Настройки › Разрешения.</string>
+    <string name="setup_later">Позже</string>
+    <string name="setup_continue">Продолжить</string>
+    <string name="schedule_late_title">Оно может уйти с опозданием</string>
+    <string name="schedule_late_message">Messages⁻ не может ставить будильники. Тогда Android может задержать запланированное сообщение на много минут, пока телефон бездействует. Разрешите «Будильники и напоминания», чтобы отправлять его минута в минуту.</string>
+    <string name="schedule_late_anyway">Всё равно запланировать</string>
+</resources>

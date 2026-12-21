@@ -5,7 +5,6 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.util.Log
 import com.redpantyhose.messages_minus.MessagesApplication
 import kotlinx.coroutines.CoroutineScope
@@ -55,8 +54,7 @@ class SenderCleanupAlarm : BroadcastReceiver() {
             // Without the exact-alarm grant the platform may hold the alarm for
             // a while in Doze; the message is then cleaned a little late, never
             // early, and never missed.
-            val canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
-                alarmManager.canScheduleExactAlarms()
+            val canExact = com.redpantyhose.messages_minus.data.PermissionProbe.exactAlarmsAllowed(context)
             try {
                 if (canExact) {
                     alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)

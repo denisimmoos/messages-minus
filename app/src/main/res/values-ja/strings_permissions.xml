@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">権限</string>
+    <string name="settings_permissions_all_ok">必要な権限はすべて許可されています</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d 件がオフ</item>
+        <item quantity="other">%1$d 件がオフ</item>
+    </plurals>
+    <string name="permissions_needed_off">アプリに必要なものがオフです。下でタップして許可してください。</string>
+    <string name="permissions_section_needed">必須</string>
+    <string name="permissions_section_optional">任意</string>
+    <string name="permissions_footer">権限をタップすると、Android の設定で許可または取り消しができます。</string>
+    <string name="permission_default_sms">デフォルトの SMS アプリ</string>
+    <string name="permission_default_sms_desc">メッセージの送受信</string>
+    <string name="permission_notifications">通知</string>
+    <string name="permission_notifications_desc">新着メッセージを表示</string>
+    <string name="permission_exact_alarms">アラームとリマインダー</string>
+    <string name="permission_exact_alarms_desc">予約メッセージを時間どおりに送信</string>
+    <string name="permission_full_screen">全画面ポップアップ</string>
+    <string name="permission_full_screen_desc">新着メッセージで画面をオン</string>
+    <string name="permission_contacts">連絡先</string>
+    <string name="permission_contacts_desc">チャットの名前と写真</string>
+    <string name="permission_phone">電話</string>
+    <string name="permission_phone_desc">メッセージの SIM を選択</string>
+    <string name="permission_location">位置情報</string>
+    <string name="permission_location_desc">添付したときだけ現在地を送信</string>
+    <string name="permission_allowed">許可済み</string>
+    <string name="permission_allow">許可</string>
+    <string name="permission_off">オフ</string>
+    <string name="setup_title">Messages⁻ のセットアップ</string>
+    <string name="setup_message">アプリに必要なものを許可してください。あとで 設定 › 権限 からいつでも変更できます。</string>
+    <string name="setup_later">後で</string>
+    <string name="setup_continue">続ける</string>
+    <string name="schedule_late_title">送信が遅れる可能性があります</string>
+    <string name="schedule_late_message">Messages⁻ はアラームを設定できません。スマホが待機中だと、Android が予約メッセージを何分も保留することがあります。分単位で送るには「アラームとリマインダー」を許可してください。</string>
+    <string name="schedule_late_anyway">このまま予約</string>
+</resources>

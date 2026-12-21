@@ -50,6 +50,7 @@ object SettingsSearch {
             R.string.settings_pin_sim_card,
             R.string.settings_notif_title,
             R.string.settings_theme_title,
+            R.string.settings_permissions_title,
             R.string.settings_applock_title,
             R.string.settings_privacy_title,
             R.string.settings_trash_title,

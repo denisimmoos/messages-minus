@@ -1022,6 +1022,7 @@ fun ChatScreen(
     var sendCountdown by remember { mutableIntStateOf(0) }
 
     var showSchedulePicker by remember { mutableStateOf(false) }
+    var showScheduleLate by remember { mutableStateOf(false) }
     var scheduleStep by remember { mutableStateOf("date") }
     var scheduledDateMillis by remember { mutableStateOf<Long?>(null) }
     var scheduledHour by remember { mutableIntStateOf(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) }
@@ -1878,7 +1879,13 @@ fun ChatScreen(
                                 }
                                 if (addr.isBlank()) return@InputBar
                                 scheduleStep = "date"
-                                showSchedulePicker = true
+                                val exact = com.redpantyhose.messages_minus.data.PermissionProbe
+                                    .exactAlarmsAllowed(context)
+                                if (com.redpantyhose.messages_minus.data.PermissionStatus.warnBeforeScheduling(exact)) {
+                                    showScheduleLate = true
+                                } else {
+                                    showSchedulePicker = true
+                                }
                             }
                         },
                         onAttach = {
@@ -2399,6 +2406,22 @@ fun ChatScreen(
         )
     }
 
+    if (showScheduleLate) {
+        ScheduleLateDialog(
+            onAllow = {
+                showScheduleLate = false
+                com.redpantyhose.messages_minus.data.PermissionProbe.open(
+                    context,
+                    com.redpantyhose.messages_minus.data.PermissionStatus.Permission.EXACT_ALARMS
+                )
+            },
+            onScheduleAnyway = {
+                showScheduleLate = false
+                showSchedulePicker = true
+            },
+            onDismiss = { showScheduleLate = false }
+        )
+    }
     if (showSchedulePicker) {
         ChatSchedulePicker(
             visible = showSchedulePicker,

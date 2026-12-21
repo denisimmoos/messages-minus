@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">权限</string>
+    <string name="settings_permissions_all_ok">所需权限均已允许</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d 项已关闭</item>
+        <item quantity="other">%1$d 项已关闭</item>
+    </plurals>
+    <string name="permissions_needed_off">应用需要的某项权限已关闭。点按下方以允许。</string>
+    <string name="permissions_section_needed">必需</string>
+    <string name="permissions_section_optional">可选</string>
+    <string name="permissions_footer">点按某项权限，即可在 Android 设置中授予或撤销。</string>
+    <string name="permission_default_sms">默认短信应用</string>
+    <string name="permission_default_sms_desc">收发短信</string>
+    <string name="permission_notifications">通知</string>
+    <string name="permission_notifications_desc">显示新消息</string>
+    <string name="permission_exact_alarms">闹钟和提醒</string>
+    <string name="permission_exact_alarms_desc">按时发送定时消息</string>
+    <string name="permission_full_screen">全屏弹窗</string>
+    <string name="permission_full_screen_desc">新消息到达时点亮屏幕</string>
+    <string name="permission_contacts">通讯录</string>
+    <string name="permission_contacts_desc">聊天中的姓名和照片</string>
+    <string name="permission_phone">电话</string>
+    <string name="permission_phone_desc">为短信选择 SIM 卡</string>
+    <string name="permission_location">位置信息</string>
+    <string name="permission_location_desc">仅在你附加时发送你的位置</string>
+    <string name="permission_allowed">已允许</string>
+    <string name="permission_allow">允许</string>
+    <string name="permission_off">关闭</string>
+    <string name="setup_title">设置 Messages⁻</string>
+    <string name="setup_message">请允许应用所需的权限。之后可在 设置 › 权限 中随时更改。</string>
+    <string name="setup_later">稍后</string>
+    <string name="setup_continue">继续</string>
+    <string name="schedule_late_title">可能会延迟发送</string>
+    <string name="schedule_late_message">Messages⁻ 无权设置闹钟。手机空闲时，Android 可能会将定时消息推迟许多分钟。允许“闹钟和提醒”即可准时发送。</string>
+    <string name="schedule_late_anyway">仍然定时</string>
+</resources>

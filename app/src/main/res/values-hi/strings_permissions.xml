@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">अनुमतियाँ</string>
+    <string name="settings_permissions_all_ok">सभी ज़रूरी अनुमतियाँ दी गई हैं</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d बंद है</item>
+        <item quantity="other">%1$d बंद हैं</item>
+    </plurals>
+    <string name="permissions_needed_off">ऐप की कोई ज़रूरी चीज़ बंद है। अनुमति देने के लिए नीचे उस पर टैप करें।</string>
+    <string name="permissions_section_needed">ज़रूरी</string>
+    <string name="permissions_section_optional">वैकल्पिक</string>
+    <string name="permissions_footer">Android सेटिंग में अनुमति देने या हटाने के लिए किसी अनुमति पर टैप करें।</string>
+    <string name="permission_default_sms">डिफ़ॉल्ट SMS ऐप</string>
+    <string name="permission_default_sms_desc">संदेश भेजें और पाएँ</string>
+    <string name="permission_notifications">सूचनाएँ</string>
+    <string name="permission_notifications_desc">नए संदेश दिखाएँ</string>
+    <string name="permission_exact_alarms">अलार्म और रिमाइंडर</string>
+    <string name="permission_exact_alarms_desc">शेड्यूल किए गए संदेश समय पर भेजें</string>
+    <string name="permission_full_screen">फ़ुल-स्क्रीन पॉप-अप</string>
+    <string name="permission_full_screen_desc">नए संदेश पर स्क्रीन जगाएँ</string>
+    <string name="permission_contacts">संपर्क</string>
+    <string name="permission_contacts_desc">आपकी चैट में नाम और तस्वीरें</string>
+    <string name="permission_phone">फ़ोन</string>
+    <string name="permission_phone_desc">संदेश के लिए SIM कार्ड चुनें</string>
+    <string name="permission_location">स्थान</string>
+    <string name="permission_location_desc">आप कहाँ हैं, यह भेजें, सिर्फ़ जब आप जोड़ें</string>
+    <string name="permission_allowed">अनुमति है</string>
+    <string name="permission_allow">अनुमति दें</string>
+    <string name="permission_off">बंद</string>
+    <string name="setup_title">Messages⁻ सेट अप करें</string>
+    <string name="setup_message">ऐप को जो चाहिए उसकी अनुमति दें। हर चीज़ बाद में सेटिंग › अनुमतियाँ में बदल सकते हैं।</string>
+    <string name="setup_later">बाद में</string>
+    <string name="setup_continue">जारी रखें</string>
+    <string name="schedule_late_title">यह देर से जा सकता है</string>
+    <string name="schedule_late_message">Messages⁻ को अलार्म सेट करने की अनुमति नहीं है। फ़ोन निष्क्रिय होने पर Android शेड्यूल किए गए संदेश को कई मिनट रोक सकता है। ठीक समय पर भेजने के लिए “अलार्म और रिमाइंडर” की अनुमति दें।</string>
+    <string name="schedule_late_anyway">फिर भी शेड्यूल करें</string>
+</resources>

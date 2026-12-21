@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">Permissions</string>
+    <string name="settings_permissions_all_ok">All needed are allowed</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d is off</item>
+        <item quantity="other">%1$d are off</item>
+    </plurals>
+    <string name="permissions_needed_off">Something the app needs is off. Tap it below to allow it.</string>
+    <string name="permissions_section_needed">Needed</string>
+    <string name="permissions_section_optional">Optional</string>
+    <string name="permissions_footer">Tap a permission to allow or remove it in Android’s settings.</string>
+    <string name="permission_default_sms">Default SMS app</string>
+    <string name="permission_default_sms_desc">Send and receive texts</string>
+    <string name="permission_notifications">Notifications</string>
+    <string name="permission_notifications_desc">Show new messages</string>
+    <string name="permission_exact_alarms">Alarms &amp; reminders</string>
+    <string name="permission_exact_alarms_desc">Send scheduled messages on time</string>
+    <string name="permission_full_screen">Full-screen pop-ups</string>
+    <string name="permission_full_screen_desc">Wake the screen for a new message</string>
+    <string name="permission_contacts">Contacts</string>
+    <string name="permission_contacts_desc">Names and pictures in your chats</string>
+    <string name="permission_phone">Phone</string>
+    <string name="permission_phone_desc">Choose the SIM card for a text</string>
+    <string name="permission_location">Location</string>
+    <string name="permission_location_desc">Send where you are, only when you attach it</string>
+    <string name="permission_allowed">Allowed</string>
+    <string name="permission_allow">Allow</string>
+    <string name="permission_off">Off</string>
+    <string name="setup_title">Set up Messages⁻</string>
+    <string name="setup_message">Allow what the app needs. You can change each one later in Settings › Permissions.</string>
+    <string name="setup_later">Later</string>
+    <string name="setup_continue">Continue</string>
+    <string name="schedule_late_title">It may be sent late</string>
+    <string name="schedule_late_message">Messages⁻ isn’t allowed to set alarms. Android can then hold a scheduled message back for many minutes while the phone is idle. Allow “Alarms &amp; reminders” to send it on the minute.</string>
+    <string name="schedule_late_anyway">Schedule anyway</string>
+</resources>

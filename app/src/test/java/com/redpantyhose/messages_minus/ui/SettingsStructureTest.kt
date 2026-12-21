@@ -29,7 +29,7 @@ class SettingsStructureTest {
         "header:settings_section_look",
         "row:settings_theme_title",
         "header:settings_section_privacy",
-        "row:settings_applock_title", "row:settings_privacy_title",
+        "row:settings_permissions_title", "row:settings_applock_title", "row:settings_privacy_title",
         "header:settings_section_trash_spam",
         "row:settings_trash_title", "row:conversations_spam_blocked",
         "header:settings_section_backup",
@@ -53,7 +53,7 @@ class SettingsStructureTest {
             """SettingsSectionHeader\(|position = RowPosition\.(\w+)"""
         ).findAll(screen).map { it.groupValues[1].ifEmpty { "|" } }.joinToString(" ")
         assertEquals(
-            "SINGLE | FIRST MIDDLE LAST | SINGLE | SINGLE | FIRST LAST | FIRST LAST | FIRST LAST SINGLE",
+            "SINGLE | FIRST MIDDLE LAST | SINGLE | SINGLE | FIRST MIDDLE LAST | FIRST LAST | FIRST LAST SINGLE",
             positions
         )
     }

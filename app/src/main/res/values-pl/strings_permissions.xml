@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">Uprawnienia</string>
+    <string name="settings_permissions_all_ok">Wszystko, co potrzebne, jest dozwolone</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d jest wyłączone</item>
+        <item quantity="few">%1$d są wyłączone</item>
+        <item quantity="many">%1$d jest wyłączonych</item>
+        <item quantity="other">%1$d jest wyłączonych</item>
+    </plurals>
+    <string name="permissions_needed_off">Coś, czego aplikacja potrzebuje, jest wyłączone. Dotknij poniżej, aby zezwolić.</string>
+    <string name="permissions_section_needed">Potrzebne</string>
+    <string name="permissions_section_optional">Opcjonalne</string>
+    <string name="permissions_footer">Dotknij uprawnienia, aby je przyznać lub odebrać w ustawieniach Androida.</string>
+    <string name="permission_default_sms">Domyślna aplikacja SMS</string>
+    <string name="permission_default_sms_desc">Wysyłanie i odbieranie wiadomości</string>
+    <string name="permission_notifications">Powiadomienia</string>
+    <string name="permission_notifications_desc">Pokazywanie nowych wiadomości</string>
+    <string name="permission_exact_alarms">Alarmy i przypomnienia</string>
+    <string name="permission_exact_alarms_desc">Wysyłanie zaplanowanych wiadomości na czas</string>
+    <string name="permission_full_screen">Wyskakujące okna na pełnym ekranie</string>
+    <string name="permission_full_screen_desc">Włączanie ekranu przy nowej wiadomości</string>
+    <string name="permission_contacts">Kontakty</string>
+    <string name="permission_contacts_desc">Nazwy i zdjęcia w czatach</string>
+    <string name="permission_phone">Telefon</string>
+    <string name="permission_phone_desc">Wybór karty SIM dla wiadomości</string>
+    <string name="permission_location">Lokalizacja</string>
+    <string name="permission_location_desc">Wysyłanie, gdzie jesteś, tylko gdy ją dołączysz</string>
+    <string name="permission_allowed">Dozwolone</string>
+    <string name="permission_allow">Zezwól</string>
+    <string name="permission_off">Wył.</string>
+    <string name="setup_title">Konfiguracja Messages⁻</string>
+    <string name="setup_message">Zezwól na to, czego aplikacja potrzebuje. Każdą rzecz zmienisz później w Ustawienia › Uprawnienia.</string>
+    <string name="setup_later">Później</string>
+    <string name="setup_continue">Dalej</string>
+    <string name="schedule_late_title">Może zostać wysłana z opóźnieniem</string>
+    <string name="schedule_late_message">Messages⁻ nie może ustawiać alarmów. Android może wtedy wstrzymać zaplanowaną wiadomość o wiele minut, gdy telefon jest bezczynny. Zezwól na „Alarmy i przypomnienia”, aby wysłać ją co do minuty.</string>
+    <string name="schedule_late_anyway">Zaplanuj mimo to</string>
+</resources>

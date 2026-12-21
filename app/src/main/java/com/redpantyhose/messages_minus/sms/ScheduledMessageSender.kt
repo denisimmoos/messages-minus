@@ -177,9 +177,8 @@ class ScheduledMessageSender : BroadcastReceiver() {
             // SecurityException at boot re-arm). When the user has not
             // granted it, fall back to an inexact allow-while-idle alarm
             // rather than failing the schedule outright.
-            val canExact = android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S ||
-                alarmManager.canScheduleExactAlarms()
-            if (canExact && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+            val canExact = com.redpantyhose.messages_minus.data.PermissionProbe.exactAlarmsAllowed(context)
+            if (canExact) {
                 val showIntent = Intent(context, com.redpantyhose.messages_minus.MainActivity::class.java)
                 showIntent.setPackage(context.packageName)
                 val showPi = PendingIntent.getActivity(

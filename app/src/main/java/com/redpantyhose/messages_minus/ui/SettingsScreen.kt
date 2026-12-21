@@ -104,6 +104,7 @@ fun SettingsScreen(
     onOpenScheduled: () -> Unit = {},
     onOpenAbout: () -> Unit = {},
     onOpenNotifications: () -> Unit = {},
+    onOpenPermissions: () -> Unit = {},
     scrollState: ScrollState = rememberScrollState()
 ) {
     BackHandler(onBack = onBack)
@@ -359,6 +360,12 @@ fun SettingsScreen(
                 SettingsSectionHeader(stringResource(R.string.settings_section_privacy))
                 SettingsRow(
                     position = RowPosition.FIRST,
+                    title = stringResource(R.string.settings_permissions_title),
+                    subtitle = permissionsSubtitle(rememberPermissionRows()),
+                    onClick = onOpenPermissions
+                )
+                SettingsRow(
+                    position = RowPosition.MIDDLE,
                     title = stringResource(R.string.settings_applock_title),
                     subtitle = stringResource(R.string.settings_applock_subtitle),
                     checked = appLock,
@@ -898,6 +905,13 @@ fun GroupedRowList(
     ) {
         Column { content() }
     }
+}
+
+@Composable
+private fun permissionsSubtitle(rows: List<com.redpantyhose.messages_minus.data.PermissionStatus.Row>): String {
+    val missing = com.redpantyhose.messages_minus.data.PermissionStatus.missingNeeded(rows).size
+    return if (missing == 0) stringResource(R.string.settings_permissions_all_ok)
+    else pluralStringResource(R.plurals.settings_permissions_missing, missing, missing)
 }
 
 private fun themeLabel(mode: String, context: android.content.Context) = when (mode) {

@@ -82,6 +82,7 @@ class SettingsStore(context: Context) {
         const val KEY_SWIPE_LEFT_ACTION = "swipe_left_action"
         const val KEY_SWIPE_RIGHT_ACTION = "swipe_right_action"
         const val KEY_LINK_WARNING = "link_open_warning_enabled"
+        const val KEY_PERMISSIONS_SETUP_SEEN = "permissions_setup_seen"
         /** Preferences of removed features (spam scoring, keyword blocking, inbox tabs). */
         val RETIRED_KEYS = setOf(
             "spam_scoring_enabled", "blocked_keywords", "keyword_allowed_senders",
@@ -311,6 +312,11 @@ class SettingsStore(context: Context) {
         if (upTo <= notifClearedUpTo(conversationId)) return
         prefs.edit().putLong(KEY_NOTIF_CLEARED_PREFIX + conversationId, upTo).apply()
     }
+
+    /** Whether the first-start Permissions setup page has been shown (#28). */
+    var permissionsSetupSeen: Boolean
+        get() = prefs.getBoolean(KEY_PERMISSIONS_SETUP_SEEN, false)
+        set(v) { prefs.edit().putBoolean(KEY_PERMISSIONS_SETUP_SEEN, v).apply(); _revision.value++ }
 
     var pinchZoomEnabled: Boolean
         get() = prefs.getBoolean(KEY_PINCH_ZOOM, true)

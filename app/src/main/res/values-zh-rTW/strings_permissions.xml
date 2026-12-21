@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">權限</string>
+    <string name="settings_permissions_all_ok">所需權限皆已允許</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d 項已關閉</item>
+        <item quantity="other">%1$d 項已關閉</item>
+    </plurals>
+    <string name="permissions_needed_off">應用程式需要的某項權限已關閉。輕觸下方即可允許。</string>
+    <string name="permissions_section_needed">必要</string>
+    <string name="permissions_section_optional">選用</string>
+    <string name="permissions_footer">輕觸某項權限，即可在 Android 設定中授予或撤銷。</string>
+    <string name="permission_default_sms">預設簡訊應用程式</string>
+    <string name="permission_default_sms_desc">傳送及接收簡訊</string>
+    <string name="permission_notifications">通知</string>
+    <string name="permission_notifications_desc">顯示新訊息</string>
+    <string name="permission_exact_alarms">鬧鐘與提醒</string>
+    <string name="permission_exact_alarms_desc">準時傳送排定的訊息</string>
+    <string name="permission_full_screen">全螢幕彈出視窗</string>
+    <string name="permission_full_screen_desc">新訊息送達時喚醒螢幕</string>
+    <string name="permission_contacts">聯絡人</string>
+    <string name="permission_contacts_desc">聊天中的名稱與相片</string>
+    <string name="permission_phone">電話</string>
+    <string name="permission_phone_desc">為簡訊選擇 SIM 卡</string>
+    <string name="permission_location">位置</string>
+    <string name="permission_location_desc">僅在你附加時傳送你的位置</string>
+    <string name="permission_allowed">已允許</string>
+    <string name="permission_allow">允許</string>
+    <string name="permission_off">關閉</string>
+    <string name="setup_title">設定 Messages⁻</string>
+    <string name="setup_message">請允許應用程式需要的權限。之後可在 設定 › 權限 中隨時變更。</string>
+    <string name="setup_later">稍後</string>
+    <string name="setup_continue">繼續</string>
+    <string name="schedule_late_title">可能會延遲傳送</string>
+    <string name="schedule_late_message">Messages⁻ 無權設定鬧鐘。手機閒置時，Android 可能會將排定的訊息延後許多分鐘。允許「鬧鐘與提醒」即可準時傳送。</string>
+    <string name="schedule_late_anyway">仍要排定</string>
+</resources>

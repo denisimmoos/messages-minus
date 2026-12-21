@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">Autorisations</string>
+    <string name="settings_permissions_all_ok">Tout le nécessaire est autorisé</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d est désactivée</item>
+        <item quantity="other">%1$d sont désactivées</item>
+    </plurals>
+    <string name="permissions_needed_off">Une chose dont l\'appli a besoin est désactivée. Touchez-la ci-dessous pour l\'autoriser.</string>
+    <string name="permissions_section_needed">Nécessaires</string>
+    <string name="permissions_section_optional">Facultatives</string>
+    <string name="permissions_footer">Touchez une autorisation pour l\'accorder ou la retirer dans les paramètres Android.</string>
+    <string name="permission_default_sms">Appli SMS par défaut</string>
+    <string name="permission_default_sms_desc">Envoyer et recevoir des messages</string>
+    <string name="permission_notifications">Notifications</string>
+    <string name="permission_notifications_desc">Afficher les nouveaux messages</string>
+    <string name="permission_exact_alarms">Alarmes et rappels</string>
+    <string name="permission_exact_alarms_desc">Envoyer les messages programmés à l\'heure</string>
+    <string name="permission_full_screen">Fenêtres plein écran</string>
+    <string name="permission_full_screen_desc">Allumer l\'écran pour un nouveau message</string>
+    <string name="permission_contacts">Contacts</string>
+    <string name="permission_contacts_desc">Noms et photos dans vos discussions</string>
+    <string name="permission_phone">Téléphone</string>
+    <string name="permission_phone_desc">Choisir la carte SIM d\'un message</string>
+    <string name="permission_location">Position</string>
+    <string name="permission_location_desc">Envoyer où vous êtes, seulement quand vous la joignez</string>
+    <string name="permission_allowed">Autorisée</string>
+    <string name="permission_allow">Autoriser</string>
+    <string name="permission_off">Désactivée</string>
+    <string name="setup_title">Configurer Messages⁻</string>
+    <string name="setup_message">Autorisez ce dont l\'appli a besoin. Vous pourrez tout modifier plus tard dans Paramètres › Autorisations.</string>
+    <string name="setup_later">Plus tard</string>
+    <string name="setup_continue">Continuer</string>
+    <string name="schedule_late_title">Il risque de partir en retard</string>
+    <string name="schedule_late_message">Messages⁻ n\'a pas le droit de régler des alarmes. Android peut alors retenir un message programmé plusieurs minutes quand le téléphone est en veille. Autorisez « Alarmes et rappels » pour l\'envoyer à la minute près.</string>
+    <string name="schedule_late_anyway">Programmer quand même</string>
+</resources>

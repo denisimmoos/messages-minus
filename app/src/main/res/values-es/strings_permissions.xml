@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">Permisos</string>
+    <string name="settings_permissions_all_ok">Todo lo necesario está permitido</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d está desactivado</item>
+        <item quantity="other">%1$d están desactivados</item>
+    </plurals>
+    <string name="permissions_needed_off">Algo que la app necesita está desactivado. Tócalo abajo para permitirlo.</string>
+    <string name="permissions_section_needed">Necesarios</string>
+    <string name="permissions_section_optional">Opcionales</string>
+    <string name="permissions_footer">Toca un permiso para concederlo o quitarlo en los ajustes de Android.</string>
+    <string name="permission_default_sms">App de SMS predeterminada</string>
+    <string name="permission_default_sms_desc">Enviar y recibir mensajes</string>
+    <string name="permission_notifications">Notificaciones</string>
+    <string name="permission_notifications_desc">Mostrar mensajes nuevos</string>
+    <string name="permission_exact_alarms">Alarmas y recordatorios</string>
+    <string name="permission_exact_alarms_desc">Enviar a tiempo los mensajes programados</string>
+    <string name="permission_full_screen">Avisos a pantalla completa</string>
+    <string name="permission_full_screen_desc">Encender la pantalla con un mensaje nuevo</string>
+    <string name="permission_contacts">Contactos</string>
+    <string name="permission_contacts_desc">Nombres y fotos en tus chats</string>
+    <string name="permission_phone">Teléfono</string>
+    <string name="permission_phone_desc">Elegir la tarjeta SIM de un mensaje</string>
+    <string name="permission_location">Ubicación</string>
+    <string name="permission_location_desc">Enviar dónde estás, solo cuando la adjuntas</string>
+    <string name="permission_allowed">Permitido</string>
+    <string name="permission_allow">Permitir</string>
+    <string name="permission_off">Desactivado</string>
+    <string name="setup_title">Configurar Messages⁻</string>
+    <string name="setup_message">Permite lo que la app necesita. Puedes cambiar cada cosa luego en Ajustes › Permisos.</string>
+    <string name="setup_later">Más tarde</string>
+    <string name="setup_continue">Continuar</string>
+    <string name="schedule_late_title">Puede enviarse tarde</string>
+    <string name="schedule_late_message">Messages⁻ no puede programar alarmas. Android puede retrasar un mensaje programado muchos minutos mientras el teléfono está inactivo. Permite «Alarmas y recordatorios» para enviarlo puntual.</string>
+    <string name="schedule_late_anyway">Programar igualmente</string>
+</resources>

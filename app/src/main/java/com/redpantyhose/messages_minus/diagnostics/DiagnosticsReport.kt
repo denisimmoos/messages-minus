@@ -153,6 +153,8 @@ data class AppDetails(
      * screenshot. Reads the same permission and channel the notifier does.
      */
     val fullScreenIntentGranted: Boolean = false,
+    /** Whether scheduled sends can use an exact alarm (#28). */
+    val exactAlarmsAllowed: Boolean = false,
     val channelImportance: Int = 0,
     val channelImportanceLabel: String = "",
     /**
@@ -335,6 +337,7 @@ object DiagnosticsReport {
             }
             appendLine("Notifications enabled: ${data.appDetails.notificationsEnabled}")
             appendLine("Full-screen intent: ${if (data.appDetails.fullScreenIntentGranted) "granted" else "denied"}")
+            appendLine("Exact alarms: ${if (data.appDetails.exactAlarmsAllowed) "allowed" else "not allowed, scheduled sends may be late"}")
             appendLine("Channel importance: ${data.appDetails.channelImportanceLabel}")
             if (data.appDetails.channels.isEmpty()) {
                 appendLine("Channels: none created yet")
@@ -659,8 +662,9 @@ object DiagnosticsReport {
         }
 
     private fun fullScreenIntentGranted(context: Context): Boolean =
-        context.checkSelfPermission(Manifest.permission.USE_FULL_SCREEN_INTENT) ==
-            PackageManager.PERMISSION_GRANTED
+        com.redpantyhose.messages_minus.data.PermissionProbe.allowed(
+            context, com.redpantyhose.messages_minus.data.PermissionStatus.Permission.FULL_SCREEN
+        )
 
     private fun appDetails(
         context: Context,
@@ -748,6 +752,7 @@ object DiagnosticsReport {
             a11yReduceMotion = settings.a11yReduceMotion,
             a11yLargeTouch = settings.a11yLargeTouch,
             fullScreenIntentGranted = fullScreenIntentGranted(context),
+            exactAlarmsAllowed = com.redpantyhose.messages_minus.data.PermissionProbe.exactAlarmsAllowed(context),
             channelImportance = NotificationHelper.channelImportance(context),
             channelImportanceLabel = importanceLabel(NotificationHelper.channelImportance(context)),
             channels = NotificationHelper.createdChannels(context)

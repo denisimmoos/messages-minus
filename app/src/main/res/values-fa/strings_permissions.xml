@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">مجوزها</string>
+    <string name="settings_permissions_all_ok">همهٔ موارد لازم مجاز است</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d مورد خاموش است</item>
+        <item quantity="other">%1$d مورد خاموش است</item>
+    </plurals>
+    <string name="permissions_needed_off">چیزی که برنامه لازم دارد خاموش است. برای مجاز کردن، روی آن در پایین بزنید.</string>
+    <string name="permissions_section_needed">لازم</string>
+    <string name="permissions_section_optional">اختیاری</string>
+    <string name="permissions_footer">روی یک مجوز بزنید تا آن را در تنظیمات اندروید بدهید یا بگیرید.</string>
+    <string name="permission_default_sms">برنامهٔ پیش‌فرض SMS</string>
+    <string name="permission_default_sms_desc">ارسال و دریافت پیام</string>
+    <string name="permission_notifications">اعلان‌ها</string>
+    <string name="permission_notifications_desc">نمایش پیام‌های تازه</string>
+    <string name="permission_exact_alarms">زنگ‌ها و یادآورها</string>
+    <string name="permission_exact_alarms_desc">ارسال به‌موقع پیام‌های زمان‌بندی‌شده</string>
+    <string name="permission_full_screen">پنجره‌های تمام‌صفحه</string>
+    <string name="permission_full_screen_desc">روشن کردن صفحه برای پیام تازه</string>
+    <string name="permission_contacts">مخاطبین</string>
+    <string name="permission_contacts_desc">نام‌ها و عکس‌ها در گفتگوها</string>
+    <string name="permission_phone">تلفن</string>
+    <string name="permission_phone_desc">انتخاب سیم‌کارت برای پیام</string>
+    <string name="permission_location">مکان</string>
+    <string name="permission_location_desc">ارسال جایی که هستید، فقط وقتی پیوست می‌کنید</string>
+    <string name="permission_allowed">مجاز</string>
+    <string name="permission_allow">اجازه دادن</string>
+    <string name="permission_off">خاموش</string>
+    <string name="setup_title">راه‌اندازی Messages⁻</string>
+    <string name="setup_message">آنچه برنامه لازم دارد را مجاز کنید. بعداً می‌توانید هر کدام را در تنظیمات › مجوزها تغییر دهید.</string>
+    <string name="setup_later">بعداً</string>
+    <string name="setup_continue">ادامه</string>
+    <string name="schedule_late_title">ممکن است دیر ارسال شود</string>
+    <string name="schedule_late_message">Messages⁻ اجازهٔ تنظیم زنگ ندارد. در این حالت اندروید ممکن است پیام زمان‌بندی‌شده را تا چند دقیقه نگه دارد، وقتی گوشی بیکار است. «زنگ‌ها و یادآورها» را مجاز کنید تا سر دقیقه ارسال شود.</string>
+    <string name="schedule_late_anyway">در هر حال زمان‌بندی کن</string>
+</resources>

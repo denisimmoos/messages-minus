@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">الأذونات</string>
+    <string name="settings_permissions_all_ok">كل ما يلزم مسموح</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="zero">%1$d أذونات متوقفة</item>
+        <item quantity="one">%1$d إذن متوقف</item>
+        <item quantity="two">%1$d إذنان متوقفان</item>
+        <item quantity="few">%1$d أذونات متوقفة</item>
+        <item quantity="many">%1$d إذنًا متوقفًا</item>
+        <item quantity="other">%1$d إذن متوقف</item>
+    </plurals>
+    <string name="permissions_needed_off">شيء يحتاجه التطبيق متوقف. انقر عليه بالأسفل للسماح به.</string>
+    <string name="permissions_section_needed">مطلوبة</string>
+    <string name="permissions_section_optional">اختيارية</string>
+    <string name="permissions_footer">انقر على إذن لمنحه أو إزالته في إعدادات Android.</string>
+    <string name="permission_default_sms">تطبيق SMS الافتراضي</string>
+    <string name="permission_default_sms_desc">إرسال الرسائل واستلامها</string>
+    <string name="permission_notifications">الإشعارات</string>
+    <string name="permission_notifications_desc">عرض الرسائل الجديدة</string>
+    <string name="permission_exact_alarms">المنبهات والتذكيرات</string>
+    <string name="permission_exact_alarms_desc">إرسال الرسائل المجدولة في وقتها</string>
+    <string name="permission_full_screen">النوافذ بملء الشاشة</string>
+    <string name="permission_full_screen_desc">تشغيل الشاشة عند وصول رسالة جديدة</string>
+    <string name="permission_contacts">جهات الاتصال</string>
+    <string name="permission_contacts_desc">الأسماء والصور في محادثاتك</string>
+    <string name="permission_phone">الهاتف</string>
+    <string name="permission_phone_desc">اختيار شريحة SIM للرسالة</string>
+    <string name="permission_location">الموقع</string>
+    <string name="permission_location_desc">إرسال مكانك، فقط عندما ترفقه</string>
+    <string name="permission_allowed">مسموح</string>
+    <string name="permission_allow">سماح</string>
+    <string name="permission_off">متوقف</string>
+    <string name="setup_title">إعداد Messages⁻</string>
+    <string name="setup_message">اسمح بما يحتاجه التطبيق. يمكنك تغيير كل شيء لاحقًا في الإعدادات › الأذونات.</string>
+    <string name="setup_later">لاحقًا</string>
+    <string name="setup_continue">متابعة</string>
+    <string name="schedule_late_title">قد تُرسل متأخرة</string>
+    <string name="schedule_late_message">لا يُسمح لـ Messages⁻ بضبط المنبهات. قد يؤخر Android الرسالة المجدولة دقائق كثيرة أثناء خمول الهاتف. اسمح بـ «المنبهات والتذكيرات» لإرسالها في الدقيقة المحددة.</string>
+    <string name="schedule_late_anyway">جدولة على أي حال</string>
+</resources>

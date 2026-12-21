@@ -107,7 +107,7 @@ Swipe a chat left or right to archive, delete, mark read or mark as spam. Choose
 Tap the select button at the top. Delete, archive or mark as read many chats at once. **Select all** and **Mark as read** marks everything read.
 
 **Schedule**\
-Long press the send button. Pick a date and a time. **Settings > Scheduled messages** lists what is waiting.
+Long press the send button. Pick a date and a time. **Settings > Scheduled messages** lists what is waiting. If exact alarms are off, the app warns you first, because Android may then send late.
 
 **Delayed sending**\
 In **Settings > Inbox settings**. Gives you a few seconds to take a message back.
@@ -176,6 +176,10 @@ The app has no internet permission. Messages, contacts and backups never leave t
 | Phone state | Choosing a SIM on dual-SIM phones |
 | Photos and media | Attachments |
 | Location | Sharing your location in a chat |
+| Alarms and reminders | Sending scheduled messages on time |
+| Full-screen notifications | Showing a new message over the lock screen (Android 14+) |
+
+**Settings > Permissions** shows each one, needed first, with a tap to allow or remove it. The first start walks through them once.
 </details>
 
 ## 🐞 Common issues

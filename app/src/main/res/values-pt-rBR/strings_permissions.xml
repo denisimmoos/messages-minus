@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_permissions_title">Permissões</string>
+    <string name="settings_permissions_all_ok">Tudo o que é necessário está permitido</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%1$d está desativada</item>
+        <item quantity="other">%1$d estão desativadas</item>
+    </plurals>
+    <string name="permissions_needed_off">Algo de que o app precisa está desativado. Toque abaixo para permitir.</string>
+    <string name="permissions_section_needed">Necessárias</string>
+    <string name="permissions_section_optional">Opcionais</string>
+    <string name="permissions_footer">Toque numa permissão para concedê-la ou removê-la nas configurações do Android.</string>
+    <string name="permission_default_sms">App de SMS padrão</string>
+    <string name="permission_default_sms_desc">Enviar e receber mensagens</string>
+    <string name="permission_notifications">Notificações</string>
+    <string name="permission_notifications_desc">Mostrar mensagens novas</string>
+    <string name="permission_exact_alarms">Alarmes e lembretes</string>
+    <string name="permission_exact_alarms_desc">Enviar mensagens agendadas na hora certa</string>
+    <string name="permission_full_screen">Pop-ups em tela cheia</string>
+    <string name="permission_full_screen_desc">Ligar a tela para uma nova mensagem</string>
+    <string name="permission_contacts">Contatos</string>
+    <string name="permission_contacts_desc">Nomes e fotos nas suas conversas</string>
+    <string name="permission_phone">Telefone</string>
+    <string name="permission_phone_desc">Escolher o chip de uma mensagem</string>
+    <string name="permission_location">Localização</string>
+    <string name="permission_location_desc">Enviar onde você está, só quando você anexa</string>
+    <string name="permission_allowed">Permitida</string>
+    <string name="permission_allow">Permitir</string>
+    <string name="permission_off">Desativada</string>
+    <string name="setup_title">Configurar o Messages⁻</string>
+    <string name="setup_message">Permita o que o app precisa. Você pode mudar cada item depois em Configurações › Permissões.</string>
+    <string name="setup_later">Depois</string>
+    <string name="setup_continue">Continuar</string>
+    <string name="schedule_late_title">Ela pode sair atrasada</string>
+    <string name="schedule_late_message">O Messages⁻ não pode definir alarmes. O Android pode então segurar uma mensagem agendada por muitos minutos enquanto o telefone está ocioso. Permita “Alarmes e lembretes” para enviá-la no minuto certo.</string>
+    <string name="schedule_late_anyway">Agendar mesmo assim</string>
+</resources>
