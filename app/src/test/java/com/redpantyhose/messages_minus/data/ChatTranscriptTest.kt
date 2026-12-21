@@ -67,4 +67,20 @@ class ChatTranscriptTest {
         assertEquals("chat.txt", ChatTranscript.fileName("  "))
         assertEquals(64, ChatTranscript.fileName("x".repeat(200)).length)
     }
+
+    @Test
+    fun anUnknownSenderShownInNationalFormIsNamedOnce() {
+        // The chat paints "+15550109" as "555-0109"; that is not a name.
+        assertEquals("+15550109", ChatTranscript.senderLabel("555-0109", "+15550109"))
+        assertEquals("+41791234567", ChatTranscript.senderLabel("079 123 45 67", "+41791234567"))
+        // A different number or a real name still shows both.
+        assertEquals("555-0110 (+15550109)", ChatTranscript.senderLabel("555-0110", "+15550109"))
+        assertEquals("Bank 24 (+15550109)", ChatTranscript.senderLabel("Bank 24", "+15550109"))
+    }
+
+    @Test
+    fun theTextCapLeavesRoomInOneBinderTransaction() {
+        // Two copies (extra + ClipData), two bytes a char, under a quarter MB.
+        assertTrue(ChatTranscript.MAX_TEXT_CHARS * 2 * 2 <= 256 * 1024)
+    }
 }

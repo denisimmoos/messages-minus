@@ -9,7 +9,11 @@ import com.redpantyhose.messages_minus.data.Message
 import com.redpantyhose.messages_minus.hideUrls
 import java.io.File
 import java.text.DateFormat
+import java.time.Instant
+import java.time.ZoneId
 import java.util.Date
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Shares several messages or a whole chat with sender and time (#33). */
 internal object TranscriptShare {
@@ -37,13 +41,28 @@ internal object TranscriptShare {
                     number = if (m.isMe) null else numberOf(m)
                 )
             }
-        val format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
-        return ChatTranscript.format(entries) { format.format(Date(it)) }
+        // The date in the locale's short form, the time following the phone's
+        // 12/24-hour setting like the chat itself.
+        val date = DateFormat.getDateInstance(DateFormat.SHORT)
+        val time = timeOnlyFormatter(is24HourFormat(context))
+        val zone = ZoneId.systemDefault()
+        return ChatTranscript.format(entries) {
+            date.format(Date(it)) + ", " + time.format(Instant.ofEpochMilli(it).atZone(zone))
+        }
     }
 
-    fun share(context: Context, chatName: String, text: String) {
-        if (text.isBlank()) return
-        val send = if (ChatTranscript.fitsAsText(text)) {
+    /**
+     * Builds the text (a whole chat can be long) and writes the .txt file on
+     * the IO thread, then opens the share sheet.
+     */
+    suspend fun share(context: Context, chatName: String, build: () -> String) {
+        val send = withContext(Dispatchers.IO) { intentFor(context, chatName, build()) } ?: return
+        context.startActivity(Intent.createChooser(send, context.getString(R.string.chat_share)))
+    }
+
+    private fun intentFor(context: Context, chatName: String, text: String): Intent? {
+        if (text.isBlank()) return null
+        return if (ChatTranscript.fitsAsText(text)) {
             Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)
@@ -59,6 +78,5 @@ internal object TranscriptShare {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
         }
-        context.startActivity(Intent.createChooser(send, context.getString(R.string.chat_share)))
     }
 }
