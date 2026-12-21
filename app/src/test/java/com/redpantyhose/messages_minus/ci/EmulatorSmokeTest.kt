@@ -74,6 +74,8 @@ class EmulatorSmokeTest {
         assertTrue(smoke.canExecute())
         val script = smoke.readText()
         assertTrue(script.contains("add-role-holder android.app.role.SMS"))
+        // Older images refuse the role right after boot: it is asked for again.
+        assertTrue(script.contains("for _ in ${'$'}(seq 1 20); do\n  adb shell cmd role add-role-holder"))
         assertTrue(script.contains("adb emu sms send"))
         assertTrue(script.contains("FROM messages WHERE body="))
         assertTrue(script.contains("logcat -d -b crash"))
