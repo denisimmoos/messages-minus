@@ -38,6 +38,8 @@ Tap a feature to open it.
 ### Auto-cleanup
 A sender's old messages go away by themselves. Good for codes, bank alerts and delivery notices.
 
+<img src="docs/screenshots/chat-actions.jpg" width="240" alt="Long-press sheet with Pin, Archive, Auto-cleanup, Delete and Mark as spam" /> <img src="docs/screenshots/auto-cleanup.jpg" width="240" alt="Auto-cleanup for one sender" />
+
 <details>
 <summary><code>Modes, destination and limits</code></summary>
 
@@ -95,6 +97,8 @@ Empties Trash and Spam after a time you choose: 7, 30 (default), 90 or 365 days,
 ### Chats
 The things you do every day.
 
+<img src="docs/screenshots/mute.jpg" width="240" alt="Mute a chat for 1 hour, 8 hours, 1 week or always" /> <img src="docs/screenshots/settings.jpg" width="240" alt="Settings › Chats" />
+
 <details>
 <summary><code>List, swipe and schedule</code></summary>
 
@@ -119,6 +123,8 @@ In **Settings > Chats > Sending**. **Delayed sending** gives you a few seconds t
 
 ### Tap to copy
 Codes, numbers and IBANs are underlined. One tap copies them.
+
+<img src="docs/screenshots/tap-to-copy.jpg" width="240" alt="A one-time code underlined in a text" />
 
 <details>
 <summary><code>What can be copied</code></summary>
