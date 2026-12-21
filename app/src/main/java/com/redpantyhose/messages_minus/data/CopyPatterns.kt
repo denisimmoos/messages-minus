@@ -249,7 +249,7 @@ object CopyPatterns {
             }
         }
         val kept = mutableListOf<Pair<Int, OwnMatch>>()
-        all.sortedWith(compareByDescending<Pair<Int, OwnMatch>> { it.second.range.count() }.thenBy { it.first })
+        all.sortedWith(compareByDescending<Pair<Int, OwnMatch>> { it.second.range.last - it.second.range.first }.thenBy { it.first })
             .forEach { c ->
                 val r = c.second.range
                 if (kept.none { (_, k) -> k.range.first <= r.last && r.first <= k.range.last }) kept += c
