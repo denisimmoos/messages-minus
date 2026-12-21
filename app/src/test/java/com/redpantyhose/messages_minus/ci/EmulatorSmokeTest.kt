@@ -74,9 +74,9 @@ class EmulatorSmokeTest {
         assertTrue(smoke.canExecute())
         val script = smoke.readText()
         assertTrue(script.contains("add-role-holder android.app.role.SMS"))
-        // Android 10 and 12 print the holders in another shape; the setting is the fallback.
-        assertTrue(!script.contains("grep -qx \"${'$'}PKG\""))
-        assertTrue(script.contains("settings get secure sms_default_application"))
+        // "cmd role get-role-holders" is Android 13+; dumpsys works on 10 and 12 too.
+        assertTrue(!script.contains("get-role-holders"))
+        assertTrue(script.contains("adb shell dumpsys role"))
         // Older images refuse the role right after boot: it is asked for again.
         assertTrue(script.contains("for _ in ${'$'}(seq 1 20); do\n  adb shell cmd role add-role-holder"))
         assertTrue(script.contains("adb emu sms send"))
