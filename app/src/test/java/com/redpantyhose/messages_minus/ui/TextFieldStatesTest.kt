@@ -39,13 +39,17 @@ class TextFieldStatesTest {
     }
 
     @Test
-    fun writingKeepsTheCaretOrMovesItToTheEndOfAShorterText() {
-        val state = TextFieldState("Running late", TextRange(7))
+    fun writingPutsTheCaretAtTheEnd() {
+        // Every write is a whole replacement (a restored draft, a suggested
+        // reply, a shared text): typing must go on after it, not before it.
+        val state = TextFieldState()
         var text by state
-        text = "Running very late"
-        assertEquals(TextRange(7), state.selection)
-        text = "Run"
-        assertEquals(TextRange(3), state.selection)
+        text = "On my way"
+        assertEquals(TextRange(9), state.selection)
+        val typed = TextFieldState("Running late", TextRange(3))
+        var other by typed
+        other = "Run"
+        assertEquals(TextRange(3), typed.selection)
     }
 
     @Test

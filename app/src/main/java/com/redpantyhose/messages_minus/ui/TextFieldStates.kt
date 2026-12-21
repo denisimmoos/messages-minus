@@ -10,13 +10,14 @@ import kotlin.reflect.KProperty
 internal operator fun TextFieldState.getValue(thisRef: Any?, property: KProperty<*>): String =
     text.toString()
 
-/** The caret stays where it was, or moves to the end of a shorter text. */
+/** Replaces the whole text and puts the caret at the end. */
 internal operator fun TextFieldState.setValue(thisRef: Any?, property: KProperty<*>, value: String) {
     if (value.contentEquals(text)) return
+    // A write replaces the whole text (a restored draft, a suggested reply, a
+    // cleared field), so the caret goes to the end and typing carries on there.
     edit {
-        val caret = selection
         replace(0, length, value)
-        selection = TextRange(caret.start.coerceAtMost(length), caret.end.coerceAtMost(length))
+        selection = TextRange(length)
     }
 }
 
