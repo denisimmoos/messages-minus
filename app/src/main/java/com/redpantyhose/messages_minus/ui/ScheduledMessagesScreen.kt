@@ -74,7 +74,7 @@ fun ScheduledMessagesScreen(
     onOpenChat: (conversationId: Long) -> Unit,
     onEditScheduledBody: (id: Long, body: String) -> Unit = { _, _ -> }
 ) {
-    val scheduled by vm.scheduledMessages().collectAsStateWithLifecycle(emptyList())
+    val scheduled by remember(vm) { vm.scheduledMessages() }.collectAsStateWithLifecycle(emptyList())
     var searching by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var editing by remember { mutableStateOf<ScheduledMessage?>(null) }

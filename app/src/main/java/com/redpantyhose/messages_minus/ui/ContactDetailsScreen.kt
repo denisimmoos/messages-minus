@@ -146,7 +146,7 @@ onBack: () -> Unit,
             }
         )
     }
-    val convo by vm.conversationById(conversationId).collectAsStateWithLifecycle(null)
+    val convo by remember(vm, conversationId) { vm.conversationById(conversationId) }.collectAsStateWithLifecycle(null)
     val vmContacts by remember(vm) { vm.contacts }.collectAsStateWithLifecycle(emptyList())
     val workNums = remember(vmContacts) {
         vmContacts.filter { it.workProfile }.map { phoneKey(it.number) }.toSet()

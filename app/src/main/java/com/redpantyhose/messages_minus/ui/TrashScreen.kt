@@ -84,8 +84,11 @@ fun TrashScreen(
     conversationListState: LazyListState = rememberLazyListState(),
     messageListState: LazyListState = rememberLazyListState()
 ) {
-    val conversations by vm.trashedConversations().collectAsStateWithLifecycle(emptyList())
-    val messages by vm.trashedMessages().collectAsStateWithLifecycle(emptyList())
+    // null until the first read: an open chat is only closed once the list has loaded.
+    val loadedConversations by remember(vm) { vm.trashedConversations() }
+        .collectAsStateWithLifecycle(null as List<Conversation>?)
+    val conversations = loadedConversations.orEmpty()
+    val messages by remember(vm) { vm.trashedMessages() }.collectAsStateWithLifecycle(emptyList())
     val context = LocalContext.current
 
     var showMessages by rememberSaveable { mutableStateOf(false) }
@@ -99,7 +102,9 @@ fun TrashScreen(
     val visibleIds = conversations.map { it.id }
     LaunchedEffect(visibleIds) { selected = ConversationSelection.prune(selected, visibleIds) }
     val openChat = conversations.firstOrNull { it.id == openChatId }
-    LaunchedEffect(openChat == null) { if (openChat == null) openChatId = null }
+    LaunchedEffect(openChat == null, loadedConversations != null) {
+        if (openChat == null && loadedConversations != null) openChatId = null
+    }
     LaunchedEffect(deleteTargets) {
         deleteCounts = null
         if (deleteTargets.isEmpty()) return@LaunchedEffect

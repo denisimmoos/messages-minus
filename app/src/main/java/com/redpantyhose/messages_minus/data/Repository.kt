@@ -361,7 +361,7 @@ class Repository(private val context: Context) {
         db.readableDatabase.rawQuery(
             """SELECT c.id,c.address,c.name,c.snippet,c.timestamp,c.unread_count,c.last_is_me,
                c.archived,c.pinned,c.draft,c.draft_date,c.deleted_at,
-               COALESCE(p.display_destination, c.address),c.deleted_reason
+               COALESCE(p.display_destination, c.address),c.deleted_reason,c.muted_until
                FROM conversations c
                LEFT JOIN participants p ON p.normalized_destination = c.address
                WHERE c.deleted_at>0 ORDER BY c.deleted_at DESC""",
@@ -383,7 +383,8 @@ class Repository(private val context: Context) {
                         draftDate = c.getLong(10),
                         deletedAt = c.getLong(11),
                         display = c.getString(12),
-                        deletedReason = c.getString(13) ?: TrashReason.MANUAL
+                        deletedReason = c.getString(13) ?: TrashReason.MANUAL,
+                        mutedUntil = c.getLong(14)
                     )
                 )
             }
@@ -760,7 +761,7 @@ class Repository(private val context: Context) {
             """SELECT c.id,c.address,c.name,c.snippet,c.timestamp,c.unread_count,c.last_is_me,
                c.archived,c.pinned,c.draft,c.draft_date,
                COALESCE(p.display_destination, c.address), c.group_title, c.group_avatar,
-               $MEMBERS_SQL
+               $MEMBERS_SQL, c.muted_until
                FROM conversations c
                LEFT JOIN participants p ON p.normalized_destination = c.address
                WHERE c.id=? AND c.deleted_at=0""",
@@ -781,7 +782,8 @@ class Repository(private val context: Context) {
                 display = c.getString(11),
                 groupTitle = c.getString(12).orEmpty(),
                 groupAvatar = c.getString(13).orEmpty(),
-                members = memberList(c.getString(14))
+                members = memberList(c.getString(14)),
+                mutedUntil = c.getLong(15)
             )
         }
         found?.let { rememberConversations(listOf(it)) }
@@ -2276,8 +2278,8 @@ class Repository(private val context: Context) {
         notifyChanged()
     }
 
-    fun setMutedUntilSuspend(ids: Collection<Long>, mutedUntil: Long) {
-        if (ids.isEmpty()) return
+    fun setMutedUntilSuspend(ids: Collection<Long>, mutedUntil: Long) = runOnIo {
+        if (ids.isEmpty()) return@runOnIo
         db.writableDatabase.execSQL(
             "UPDATE conversations SET muted_until=? WHERE id IN (${ids.joinToString(",")})",
             arrayOf(mutedUntil)

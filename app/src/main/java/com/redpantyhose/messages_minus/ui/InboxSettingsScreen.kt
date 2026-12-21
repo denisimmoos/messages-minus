@@ -110,7 +110,7 @@ fun InboxSettingsScreen(
     var mapTemplate by remember(revision) { mutableStateOf(vm.settings.mapTemplate) }
     var mapDialog by remember { mutableStateOf(false) }
     var showBlocked by remember { mutableStateOf(false) }
-    val blockedNumbers by vm.blockedNumbers().collectAsStateWithLifecycle(emptyList())
+    val blockedNumbers by remember(vm) { vm.blockedNumbers() }.collectAsStateWithLifecycle(emptyList())
     val conversations by vm.conversations.collectAsStateWithLifecycle(emptyList())
 
     if (showSwipeActions) {

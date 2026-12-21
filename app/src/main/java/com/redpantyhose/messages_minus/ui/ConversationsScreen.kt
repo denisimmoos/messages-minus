@@ -161,7 +161,7 @@ fun ConversationsScreen(
 ) {
     val reduceMotion = LocalReduceMotion.current
     val conversations by remember(vm) { vm.conversations }.collectAsStateWithLifecycle(emptyList())
-    val scheduledAll by vm.scheduledMessages().collectAsStateWithLifecycle(emptyList())
+    val scheduledAll by remember(vm) { vm.scheduledMessages() }.collectAsStateWithLifecycle(emptyList())
     val scheduledPreview = remember(scheduledAll) {
         scheduledAll
             .sortedBy { it.timestamp }

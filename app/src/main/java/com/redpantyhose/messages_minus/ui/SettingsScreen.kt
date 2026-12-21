@@ -116,7 +116,7 @@ fun SettingsScreen(
     val appInfo = remember(context) { com.redpantyhose.messages_minus.crash.CrashReporter.appInfo(context) }
 
     val revision by vm.settings.revision.collectAsStateWithLifecycle()
-    val scheduledAll by vm.scheduledMessages().collectAsStateWithLifecycle(emptyList())
+    val scheduledAll by remember(vm) { vm.scheduledMessages() }.collectAsStateWithLifecycle(emptyList())
     val scheduledSubtitle = if (scheduledAll.isEmpty()) stringResource(R.string.settings_scheduled_none)
     else pluralStringResource(R.plurals.settings_scheduled_count, scheduledAll.size, scheduledAll.size)
 

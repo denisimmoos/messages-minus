@@ -887,7 +887,7 @@ fun ChatScreen(
     // Scheduled rows live in their own table, so they are merged into the list
     // by send time rather than read back as messages. A message that has not
     // fired yet has no row at all, which is why this cannot come from `messages`.
-    val allScheduled by vm.scheduledMessages().collectAsStateWithLifecycle(emptyList())
+    val allScheduled by remember(vm) { vm.scheduledMessages() }.collectAsStateWithLifecycle(emptyList())
     val chatRows = rememberChatRows(messages, allScheduled, conversationId)
     // Row indices and message indices stop agreeing once pending rows are
     // interleaved, so map each row to its position in `messages` (or -1). Without

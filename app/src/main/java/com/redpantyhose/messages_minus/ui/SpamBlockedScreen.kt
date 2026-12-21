@@ -69,8 +69,9 @@ fun SpamBlockedScreen(
     onBack: () -> Unit,
     conversationListState: LazyListState = rememberLazyListState()
 ) {
-    val conversations by vm.conversations.collectAsStateWithLifecycle(emptyList())
-    val blockedConversations = remember(conversations) { conversations.filter { it.blocked } }
+    // null until the first read: an open chat is only closed once the list has loaded.
+    val loadedConversations by vm.conversations.collectAsStateWithLifecycle(null as List<Conversation>?)
+    val blockedConversations = remember(loadedConversations) { loadedConversations.orEmpty().filter { it.blocked } }
     val context = LocalContext.current
     var showEmptyDialog by remember { mutableStateOf(false) }
     var spamDays by remember(vm.settings.revision) { mutableStateOf(vm.settings.retentionSpamDays) }
@@ -81,7 +82,9 @@ fun SpamBlockedScreen(
     val visibleIds = blockedConversations.map { it.id }
     LaunchedEffect(visibleIds) { selected = ConversationSelection.prune(selected, visibleIds) }
     val openChat = blockedConversations.firstOrNull { it.id == openChatId }
-    LaunchedEffect(openChat == null) { if (openChat == null) openChatId = null }
+    LaunchedEffect(openChat == null, loadedConversations != null) {
+        if (openChat == null && loadedConversations != null) openChatId = null
+    }
 
     fun notSpam(targets: List<Conversation>) {
         targets.forEach { vm.unblockNumber(it.address) }
