@@ -88,14 +88,11 @@ import com.redpantyhose.messages_minus.ui.NewGroupScreen
 import com.redpantyhose.messages_minus.ui.AboutScreen
 import com.redpantyhose.messages_minus.ui.SettingsScreen
 import com.redpantyhose.messages_minus.ui.AdvancedSettingsScreen
-import com.redpantyhose.messages_minus.ui.AccessibilityScreen
 import com.redpantyhose.messages_minus.ui.MmsSupportScreen
 import com.redpantyhose.messages_minus.ui.SpamBlockedScreen
 import com.redpantyhose.messages_minus.ui.TrashScreen
 import com.redpantyhose.messages_minus.ui.TransferLogScreen
 import com.redpantyhose.messages_minus.ui.isPhoneNumber
-import com.redpantyhose.messages_minus.ui.theme.A11yOptions
-import com.redpantyhose.messages_minus.ui.theme.a11yOptions
 import com.redpantyhose.messages_minus.ui.theme.MessagesTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -283,40 +280,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setTheme(mode: String) { themeMode = mode }
 
     private val _themeState = androidx.compose.runtime.mutableStateOf(settings.themeMode)
-
-    // Observable accessibility-mode state; AccessibilityScreen updates it.
-    val a11y: A11yOptions get() = _a11yState.value
-
-    private val _a11yState = androidx.compose.runtime.mutableStateOf(readA11y())
-
-    private fun readA11y() = settings.a11yOptions()
-
-    private fun refreshA11y() { _a11yState.value = readA11y() }
-
-    var a11yEnabled: Boolean
-        get() = _a11yState.value.enabled
-        set(value) { settings.a11yEnabled = value; refreshA11y() }
-
-    var a11yFontScalePercent: Int
-        get() = _a11yState.value.fontScalePercent
-        set(value) { settings.a11yFontScalePercent = value; refreshA11y() }
-
-    var a11yBold: Boolean
-        get() = _a11yState.value.bold
-        set(value) { settings.a11yBold = value; refreshA11y() }
-
-    var a11yHighContrast: Boolean
-        get() = _a11yState.value.highContrast
-        set(value) { settings.a11yHighContrast = value; refreshA11y() }
-
-    var a11yReduceMotion: Boolean
-        get() = _a11yState.value.reduceMotion
-        set(value) { settings.a11yReduceMotion = value; refreshA11y() }
-
-    var a11yLargeTouch: Boolean
-        get() = _a11yState.value.largeTouchTargets
-        set(value) { settings.a11yLargeTouch = value; refreshA11y() }
-
 
     fun messages(conversationId: Long, limit: Int = Int.MAX_VALUE, offset: Int = 0): Flow<List<Message>> =
         repo.messages(conversationId, limit, offset)
@@ -1631,7 +1594,6 @@ class MainActivity : FragmentActivity() {
                 if (lockNotAvailable) {
                     MessagesTheme(
             mode = vm.themeMode,
-            a11y = vm.a11y,
         ) {
                         Surface(
                             modifier = Modifier.fillMaxSize(),
@@ -1685,7 +1647,6 @@ class MainActivity : FragmentActivity() {
 
             MessagesTheme(
             mode = vm.themeMode,
-            a11y = vm.a11y,
         ) {
                 // The home-list query that opened the chat, so the chat can
                 // highlight and scroll to the matching message. Null for every
@@ -1702,7 +1663,6 @@ class MainActivity : FragmentActivity() {
                 // Row a search result asked a sub-screen to scroll to and flash.
                 var settingsJumpTarget by remember { mutableStateOf<Int?>(null) }
                 val advancedScroll = rememberScrollState()
-                val accessibilityScroll = rememberScrollState()
                 val aboutScroll = rememberScrollState()
                 val contactDetailsScroll = rememberScrollState()
                 val inboxScroll = rememberScrollState()
@@ -1876,20 +1836,19 @@ class MainActivity : FragmentActivity() {
                         "links" -> navRoute = "inbox"
                         "advanced" -> navRoute = "settings"
                         "about" -> navRoute = "settings"
-                        "accessibility" -> navRoute = "advanced"
                         "spam" -> navRoute = "settings"
                         else -> navRoute = "list"
                     }
                 }
 
                 val routeDepth = mapOf("list" to 0, "opening" to 0, "chat" to 1, "details" to 2, "new" to 1, "settings" to 1, "trash" to 2, "spam" to 2, "inbox" to 2,
-                        "advanced" to 2, "about" to 2, "accessibility" to 3,
+                        "advanced" to 2, "about" to 2,
                         "new-group" to 2,
                         "group-name" to 2,
                         "notif-settings" to 2, "permissions" to 2, "setup" to 0, "auto-delete" to 3, "links" to 3,
                         "transfer-log" to 3,
                         "add-people" to 3, "mms-check" to 3, "scheduled" to 2)
-                val reduceMotion = vm.a11y.reduceMotionEnabled
+                val reduceMotion = com.redpantyhose.messages_minus.ui.theme.LocalReduceMotion.current
 
                 // #478: a phone keeps the list behind and the route stack over
                 // it, the way it always has. At an expanded width the two become
@@ -1946,7 +1905,7 @@ class MainActivity : FragmentActivity() {
                                     (targetState == "list" && initialState == "chat")
                             com.redpantyhose.messages_minus.ui.ContainerTransform.run {
                                 routeTransition(
-                                    reduceMotion = vm.a11y.reduceMotionEnabled,
+                                    reduceMotion = reduceMotion,
                                     containerIn = containerIn,
                                     containerOut = containerOut,
                                     forward = to > from,
@@ -2049,7 +2008,6 @@ class MainActivity : FragmentActivity() {
                                     "advanced" -> AdvancedSettingsScreen(
                                         vm = vm,
                                         onBack = { navRoute = "settings" },
-onOpenAccessibility = { navRoute = "accessibility" },
                                         onOpenAutoDelete = { navRoute = "auto-delete" },
                                         onOpenMmsCheck = { navRoute = "mms-check" },
                                         onOpenTransferLog = { navRoute = "transfer-log" },
@@ -2103,11 +2061,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
                                     "links" -> LinkSettingsScreen(
                                         vm = vm,
                                         onBack = { navRoute = "inbox" }
-                                    )
-                                    "accessibility" -> AccessibilityScreen(
-                                        vm = vm,
-                                        onBack = { navRoute = "advanced" },
-                                        scrollState = accessibilityScroll
                                     )
                                     "trash" -> TrashScreen(
                                         vm = vm,
@@ -2199,7 +2152,7 @@ onOpenAccessibility = { navRoute = "accessibility" },
                 } else {
                     val listProgress = remember { androidx.compose.animation.core.Animatable(1f) }
                     val containerOpening = navRoute == "chat" || navRoute == "details"
-                    val rowsReduceMotion = vm.a11y.reduceMotionEnabled
+                    val rowsReduceMotion = reduceMotion
                     LaunchedEffect(containerOpening) {
                         if (rowsReduceMotion) listProgress.snapTo(if (containerOpening) 0f else 1f)
                         else if (containerOpening) listProgress.snapTo(0f)

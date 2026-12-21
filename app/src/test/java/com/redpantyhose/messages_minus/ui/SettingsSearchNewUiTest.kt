@@ -26,7 +26,6 @@ class SettingsSearchNewUiTest {
             SettingsSearch.Route.NOTIFICATIONS,
             SettingsSearch.Route.AUTO_DELETE,
             SettingsSearch.Route.LINKS,
-            SettingsSearch.Route.ACCESSIBILITY,
             SettingsSearch.Route.MMS,
             SettingsSearch.Route.ABOUT
         )

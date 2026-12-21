@@ -153,7 +153,6 @@
     <string name="settings_link_behaviour_footer">メッセージ内のリンクの動作を選択します。プレーンテキストのままにする、タップで開く、または開く前に確認する、のいずれかです。</string>
     <string name="settings_notif_footer">通知音、通知のボタン、返信の候補を選びます。どのチャットがどう通知するかは、Android の通知設定で決めます。</string>
     <string name="settings_auto_delete_footer">ゴミ箱のチャットとメッセージ、迷惑メッセージは、選んだ日数が過ぎると消去されます。自動削除がオフの間は何も消去されません。</string>
-    <string name="settings_accessibility_footer">アクセシビリティモードは文字、タッチ領域、コントラストを大きくします。変更はアプリ全体に適用されます。</string>
     <string name="settings_inbox_footer">受信トレイのチャットを左右にスワイプすると、ここで選んだ操作を実行します。</string>
     <string name="settings_search_hint">設定を検索</string>
     <string name="settings_search_none">一致する設定がありません</string>

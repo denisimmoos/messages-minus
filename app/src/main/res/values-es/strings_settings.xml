@@ -153,7 +153,6 @@
     <string name="settings_link_behaviour_footer">Elige cómo se comportan los enlaces en tus mensajes: quedar como texto sin formato, abrirse al tocarlos o pedirte confirmación antes de abrirlos.</string>
     <string name="settings_notif_footer">Elige los sonidos, los botones de una notificación y las respuestas sugeridas. Qué chats te avisan, y cómo, se ajusta en la configuración de notificaciones de Android.</string>
     <string name="settings_auto_delete_footer">Los chats y mensajes de la papelera, y el spam, se borran tras los días que elijas. Mientras el borrado automático esté desactivado, no se borra nada.</string>
-    <string name="settings_accessibility_footer">El modo de accesibilidad aumenta el texto, las áreas táctiles y el contraste. Los cambios se aplican a toda la app.</string>
     <string name="settings_inbox_footer">Desliza un chat de la bandeja de entrada a la izquierda o a la derecha para hacer la acción que elijas aquí.</string>
     <string name="settings_search_hint">Buscar en ajustes</string>
     <string name="settings_search_none">Ningún ajuste coincide</string>

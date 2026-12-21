@@ -1,12 +1,9 @@
 package com.redpantyhose.messages_minus.ui
 
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.redpantyhose.messages_minus.data.SettingsStore
 import com.redpantyhose.messages_minus.diagnostics.resolvedBackgroundHex
-import com.redpantyhose.messages_minus.ui.theme.A11yOptions
-import com.redpantyhose.messages_minus.ui.theme.reduceMotionOrSystemDisabled
-import com.redpantyhose.messages_minus.widget.scaledSp
+import com.redpantyhose.messages_minus.ui.theme.reduceMotionFromScale
 import java.io.File
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -22,8 +19,8 @@ import org.junit.Test
 
 /**
  * Lane 10 (accessibility & i18n) regressions: per-locale time formatters,
- * ungated font scale, system reduce-motion, high-contrast diagnostics,
- * grapheme initials, large touch targets and scaled widget text.
+ * system reduce-motion, diagnostics colours, grapheme initials and touch
+ * targets. Text size follows Android's font size alone.
  * Plural-category parity itself is covered by TranslationParityTest.
  */
 class Lane10A11yI18nTest {
@@ -80,60 +77,19 @@ class Lane10A11yI18nTest {
         assertTrue(src.contains("toLanguageTag()"))
     }
 
-    // --- A11yOptions: font scale is not gated by the master switch ---------
+    // --- Reduce motion follows Android's "Remove animations" switch ---------
 
     @Test
-    fun fontScaleAppliesEvenWhenAccessibilityModeIsOff() {
-        val options = A11yOptions(enabled = false, fontScalePercent = 130)
-        assertEquals(1.30f, options.fontScale, 0.0001f)
-        // The other options stay gated by the master switch.
-        val all = A11yOptions(
-            enabled = false, fontScalePercent = 130, bold = true,
-            highContrast = true, reduceMotion = true, largeTouchTargets = true
-        )
-        assertEquals(1.30f, all.fontScale, 0.0001f)
-        assertFalse(all.boldEnabled)
-        assertFalse(all.highContrastEnabled)
-        assertFalse(all.reduceMotionEnabled)
-        assertFalse(all.largeTouchTargetsEnabled)
+    fun reduceMotionFollowsTheSystemAnimatorScaleOnly() {
+        assertTrue(reduceMotionFromScale(0f))
+        assertFalse(reduceMotionFromScale(1f))
+        assertFalse(reduceMotionFromScale(0.5f))
     }
 
-    @Test
-    fun fontScaleStillClampsWhenUngated() {
-        assertEquals(0.85f, A11yOptions(enabled = false, fontScalePercent = 10).fontScale, 0.0001f)
-        assertEquals(1.30f, A11yOptions(enabled = false, fontScalePercent = 500).fontScale, 0.0001f)
-    }
-
-    // --- Reduce motion ORs the system animator scale ------------------------
+    // --- Diagnostics: resolved colours ---------------------------------------
 
     @Test
-    fun reduceMotionOrSystemDisabledCombinesBothSwitches() {
-        assertTrue(reduceMotionOrSystemDisabled(reduceMotionEnabled = true, animatorDurationScale = 1f))
-        assertTrue(reduceMotionOrSystemDisabled(reduceMotionEnabled = false, animatorDurationScale = 0f))
-        assertTrue(reduceMotionOrSystemDisabled(reduceMotionEnabled = true, animatorDurationScale = 0f))
-        assertFalse(reduceMotionOrSystemDisabled(reduceMotionEnabled = false, animatorDurationScale = 1f))
-        assertFalse(reduceMotionOrSystemDisabled(reduceMotionEnabled = false, animatorDurationScale = 0.5f))
-    }
-
-    // --- Diagnostics: resolved colours honour high contrast -----------------
-
-    @Test
-    fun diagnosticsResolvedBackgroundHonoursHighContrast() {
-        val hc = A11yOptions(enabled = true, highContrast = true)
-        assertEquals(
-            "#FFFFFF",
-            resolvedBackgroundHex(SettingsStore.THEME_LIGHT, systemIsDark = false, a11y = hc)
-        )
-        assertEquals(
-            "#000000",
-            resolvedBackgroundHex(SettingsStore.THEME_DARK, systemIsDark = true, a11y = hc)
-        )
-        // High contrast wins over AMOLED, as schemeFor selects it.
-        assertEquals(
-            "#000000",
-            resolvedBackgroundHex(SettingsStore.THEME_AMOLED, systemIsDark = false, a11y = hc)
-        )
-        // Default (DISABLED) keeps the previous reporting byte-for-byte.
+    fun diagnosticsResolvedBackgroundMatchesTheTheme() {
         assertEquals(
             "#F8F9FC",
             resolvedBackgroundHex(SettingsStore.THEME_LIGHT, systemIsDark = false)
@@ -142,14 +98,6 @@ class Lane10A11yI18nTest {
             "#131314",
             resolvedBackgroundHex(SettingsStore.THEME_DARK, systemIsDark = true)
         )
-    }
-
-    @Test
-    fun diagnosticsCallSitesThreadTheStoredA11yOptions() {
-        val src = mainFile("java/com/redpantyhose/messages_minus/diagnostics/DiagnosticsReport.kt").readText()
-        assertTrue(src.contains("settings.a11yOptions()"))
-        assertTrue(Regex("a11y\\s*=\\s*a11y").containsMatchIn(src))
-        assertFalse(src.contains("A11yOptions.DISABLED, themeIsDark"))
     }
 
     // --- Avatar initials: grapheme clusters, locale uppercase ---------------
@@ -194,37 +142,20 @@ class Lane10A11yI18nTest {
     // --- Touch targets -------------------------------------------------------
 
     @Test
-    fun largeTouchTargetsRaiseTheFloor() {
-        assertEquals(48.dp, A11y.touchTarget(32.dp, largeTargets = false))
-        assertEquals(56.dp, A11y.touchTarget(32.dp, largeTargets = true))
-        assertEquals(64.dp, A11y.touchTarget(64.dp, largeTargets = true))
+    fun touchTargetsHaveA48dpFloor() {
+        assertEquals(48.dp, A11y.touchTarget(32.dp))
+        assertEquals(64.dp, A11y.touchTarget(64.dp))
     }
 
-    @Test
-    fun accessibilityFontDialogRowsUseTheTouchTargetAndOneRadioSemantics() {
-        val src = mainFile("java/com/redpantyhose/messages_minus/ui/AccessibilityScreen.kt").readText()
-        assertTrue(src.contains("A11y.touchTarget(48.dp, largeTouch)"))
-        assertTrue(src.contains("Role.RadioButton"))
-        assertTrue(src.contains("onClick = null"))
-    }
-
-    // --- Widget text scaling --------------------------------------------------
+    // --- Widget text follows the system font size -----------------------------
 
     @Test
-    fun widgetScaledSpAppliesAndClampsTheAppFontScale() {
-        assertEquals(13.sp, scaledSp(13f, 1f))
-        assertEquals(16.9.sp, scaledSp(13f, 1.3f))
-        assertEquals(16.9.sp, scaledSp(13f, 2f))
-        assertEquals(11.05.sp, scaledSp(13f, 0.5f))
-    }
-
-    @Test
-    fun widgetTextReadsTheStoredFontScale() {
+    fun widgetTextUsesPlainSpWhichFollowsTheSystemScale() {
         val ui = mainFile("java/com/redpantyhose/messages_minus/widget/WidgetUi.kt").readText()
         val unread = mainFile("java/com/redpantyhose/messages_minus/widget/UnreadWidget.kt").readText()
-        assertTrue(ui.contains("a11yOptions().fontScale"))
-        assertTrue(ui.contains("scaledSp(13f, fontScale)"))
-        assertTrue(unread.contains("scaledSp(15f, fontScale)"))
+        assertFalse(ui.contains("scaledSp") || unread.contains("scaledSp"))
+        assertTrue(ui.contains("fontSize = 13.sp"))
+        assertTrue(unread.contains("fontSize = 15.sp"))
         assertTrue(unread.contains("R.plurals.widget_unread_content_description"))
     }
 

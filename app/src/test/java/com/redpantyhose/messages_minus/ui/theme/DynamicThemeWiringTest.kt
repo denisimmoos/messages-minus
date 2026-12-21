@@ -38,7 +38,7 @@ class DynamicThemeWiringTest {
         assertEquals(
             wallpaper.background,
             schemeFor(
-                SettingsStore.THEME_DYNAMIC, A11yOptions.DISABLED, darkTheme = true, dynamic = wallpaper
+                SettingsStore.THEME_DYNAMIC, darkTheme = true, dynamic = wallpaper
             ).background
         )
     }
@@ -48,31 +48,22 @@ class DynamicThemeWiringTest {
         // API < 31 has no wallpaper colours at all; the mode must still render.
         assertEquals(
             DarkColors.background,
-            schemeFor(SettingsStore.THEME_DYNAMIC, A11yOptions.DISABLED, darkTheme = true, dynamic = null)
+            schemeFor(SettingsStore.THEME_DYNAMIC, darkTheme = true, dynamic = null)
                 .background
         )
         assertEquals(
             LightColors.background,
-            schemeFor(SettingsStore.THEME_DYNAMIC, A11yOptions.DISABLED, darkTheme = false, dynamic = null)
+            schemeFor(SettingsStore.THEME_DYNAMIC, darkTheme = false, dynamic = null)
                 .background
         )
     }
 
     @Test
-    fun highContrastAndAmoledOutrankTheWallpaper() {
-        assertEquals(
-            Color(0xFF000000),
-            schemeFor(
-                SettingsStore.THEME_DYNAMIC,
-                A11yOptions(enabled = true, highContrast = true),
-                darkTheme = true,
-                dynamic = wallpaper
-            ).background
-        )
+    fun amoledOutranksTheWallpaper() {
         assertEquals(
             AmoledColors.background,
             schemeFor(
-                SettingsStore.THEME_AMOLED, A11yOptions.DISABLED, darkTheme = true, dynamic = wallpaper
+                SettingsStore.THEME_AMOLED, darkTheme = true, dynamic = wallpaper
             ).background
         )
     }
@@ -83,7 +74,7 @@ class DynamicThemeWiringTest {
         assertEquals(
             LightColors.background,
             schemeFor(
-                SettingsStore.THEME_LIGHT, A11yOptions.DISABLED, darkTheme = false, dynamic = pinned
+                SettingsStore.THEME_LIGHT, darkTheme = false, dynamic = pinned
             ).background
         )
     }

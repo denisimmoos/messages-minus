@@ -32,8 +32,6 @@ import com.redpantyhose.messages_minus.data.TransferOperation
 import com.redpantyhose.messages_minus.ui.BackToTop
 import com.redpantyhose.messages_minus.ui.DateStyle
 import com.redpantyhose.messages_minus.ui.formatDate
-import com.redpantyhose.messages_minus.ui.theme.A11yOptions
-import com.redpantyhose.messages_minus.ui.theme.a11yOptions
 import com.redpantyhose.messages_minus.ui.theme.schemeFor
 import com.redpantyhose.messages_minus.ui.theme.startChatContainer
 import com.redpantyhose.messages_minus.ui.theme.startChatContent
@@ -141,12 +139,8 @@ data class AppDetails(
     val privacyMode: Boolean = false,
     val appLock: Boolean = false,
     val drafts: Boolean = false,
-    val accessibilityMode: Boolean = false,
-    val a11yFontScale: Int = 100,
-    val a11yBold: Boolean = false,
-    val a11yHighContrast: Boolean = false,
-    val a11yReduceMotion: Boolean = false,
-    val a11yLargeTouch: Boolean = false,
+    /** Android's "Remove animations" switch, the only thing that turns motion down. */
+    val systemReduceMotion: Boolean = false,
     /**
      * Live state of the incoming-message wake chain, so a screen that stayed
      * asleep can be attributed to the app or to the device config without a
@@ -327,14 +321,7 @@ object DiagnosticsReport {
             // every theme: it states the rule rather than reporting a per-mode
             // value that would make two identical builds look different.
             appendLine("Avatar ink: ${data.appDetails.resolvedAvatarInk} on the fixed GM palette")
-            appendLine("Accessibility mode: ${data.appDetails.accessibilityMode}")
-            if (data.appDetails.accessibilityMode) {
-                appendLine("  Font scale: ${data.appDetails.a11yFontScale}%")
-                appendLine("  Bold text: ${data.appDetails.a11yBold}")
-                appendLine("  High contrast: ${data.appDetails.a11yHighContrast}")
-                appendLine("  Reduce motion: ${data.appDetails.a11yReduceMotion}")
-                appendLine("  Larger touch targets: ${data.appDetails.a11yLargeTouch}")
-            }
+            appendLine("Reduce motion (system): ${data.appDetails.systemReduceMotion}")
             appendLine("Notifications enabled: ${data.appDetails.notificationsEnabled}")
             appendLine("Full-screen intent: ${if (data.appDetails.fullScreenIntentGranted) "granted" else "denied"}")
             appendLine("Exact alarms: ${if (data.appDetails.exactAlarmsAllowed) "allowed" else "not allowed, scheduled sends may be late"}")
@@ -690,7 +677,6 @@ object DiagnosticsReport {
                 context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED
             )
         }
-        val a11y = settings.a11yOptions()
         return AppDetails(
             defaultSms = defaultSms,
             permissions = permissions,
@@ -712,16 +698,14 @@ object DiagnosticsReport {
                 // dynamic build reports the colour it actually paints.
                 com.redpantyhose.messages_minus.ui.theme.dynamicSchemeOrNull(
                     context, settings.themeMode, themeIsDark(settings.themeMode, systemIsDark())
-                ),
-                a11y = a11y
+                )
             ),
             resolvedStartChat = resolvedStartChatHex(
                 settings.themeMode,
                 systemIsDark(),
                 com.redpantyhose.messages_minus.ui.theme.dynamicSchemeOrNull(
                     context, settings.themeMode, themeIsDark(settings.themeMode, systemIsDark())
-                ),
-                a11y = a11y
+                )
             ),
             resolvedStartChatPage = resolvedStartChatPageHex(
                 settings.themeMode,
@@ -735,8 +719,7 @@ object DiagnosticsReport {
                 systemIsDark(),
                 com.redpantyhose.messages_minus.ui.theme.dynamicSchemeOrNull(
                     context, settings.themeMode, themeIsDark(settings.themeMode, systemIsDark())
-                ),
-                a11y = a11y
+                )
             ),
             backToTopEntry = BackToTop.ENTRY_DESCRIPTION,
             notificationsEnabled = settings.notificationsEnabled,
@@ -745,12 +728,7 @@ object DiagnosticsReport {
             privacyMode = settings.privacyModeEnabled,
             appLock = settings.appLockEnabled,
             drafts = true,
-            accessibilityMode = settings.a11yEnabled,
-            a11yFontScale = settings.a11yFontScalePercent,
-            a11yBold = settings.a11yBold,
-            a11yHighContrast = settings.a11yHighContrast,
-            a11yReduceMotion = settings.a11yReduceMotion,
-            a11yLargeTouch = settings.a11yLargeTouch,
+            systemReduceMotion = com.redpantyhose.messages_minus.ui.theme.systemReduceMotion(context),
             fullScreenIntentGranted = fullScreenIntentGranted(context),
             exactAlarmsAllowed = com.redpantyhose.messages_minus.data.PermissionProbe.exactAlarmsAllowed(context),
             channelImportance = NotificationHelper.channelImportance(context),
@@ -791,9 +769,8 @@ internal fun phoneCountForSdk(sdkInt: Int, activeModemCount: Int?, maxSubscripti
 internal fun resolvedBackgroundHex(
     mode: String,
     systemIsDark: Boolean,
-    dynamic: androidx.compose.material3.ColorScheme? = null,
-    a11y: A11yOptions = A11yOptions.DISABLED
-): String = resolvedRoleHex(mode, systemIsDark, dynamic, a11y) { it.background }
+    dynamic: androidx.compose.material3.ColorScheme? = null
+): String = resolvedRoleHex(mode, systemIsDark, dynamic) { it.background }
 
 /**
  * The page the start-chat flow (New conversation, New group, Name this group)
@@ -804,20 +781,18 @@ internal fun resolvedBackgroundHex(
 internal fun resolvedStartChatPageHex(
     mode: String,
     systemIsDark: Boolean,
-    dynamic: androidx.compose.material3.ColorScheme? = null,
-    a11y: A11yOptions = A11yOptions.DISABLED
-): String = resolvedRoleHex(mode, systemIsDark, dynamic, a11y) { it.startChatPage }
+    dynamic: androidx.compose.material3.ColorScheme? = null
+): String = resolvedRoleHex(mode, systemIsDark, dynamic) { it.startChatPage }
 
 /** One scheme role as #RRGGBB, so the report cannot format colours two ways. */
 private fun resolvedRoleHex(
     mode: String,
     systemIsDark: Boolean,
     dynamic: androidx.compose.material3.ColorScheme?,
-    a11y: A11yOptions,
     role: (androidx.compose.material3.ColorScheme) -> androidx.compose.ui.graphics.Color
 ): String {
     val color = role(
-        schemeFor(mode, a11y, themeIsDark(mode, systemIsDark), dynamic)
+        schemeFor(mode, themeIsDark(mode, systemIsDark), dynamic)
     )
     // Compose's Color channels are Floats in 0..1, not the packed ARGB Int, so
     // each has to be scaled and rounded before it can be formatted as hex.
@@ -835,11 +810,10 @@ private fun resolvedRoleHex(
 internal fun resolvedStartChatHex(
     mode: String,
     systemIsDark: Boolean,
-    dynamic: androidx.compose.material3.ColorScheme? = null,
-    a11y: A11yOptions = A11yOptions.DISABLED
+    dynamic: androidx.compose.material3.ColorScheme? = null
 ): String {
     val scheme = schemeFor(
-        mode, a11y, themeIsDark(mode, systemIsDark), dynamic
+        mode, themeIsDark(mode, systemIsDark), dynamic
     )
     fun channel(v: Float) = (v * 255f + 0.5f).toInt().coerceIn(0, 255)
     fun hex(c: androidx.compose.ui.graphics.Color) =
@@ -856,11 +830,10 @@ internal fun resolvedStartChatHex(
 internal fun resolvedAvatarInkHex(
     mode: String,
     systemIsDark: Boolean,
-    dynamic: androidx.compose.material3.ColorScheme? = null,
-    a11y: A11yOptions = A11yOptions.DISABLED
+    dynamic: androidx.compose.material3.ColorScheme? = null
 ): String {
     val scheme = schemeFor(
-        mode, a11y, themeIsDark(mode, systemIsDark), dynamic
+        mode, themeIsDark(mode, systemIsDark), dynamic
     )
     val ink = com.redpantyhose.messages_minus.ui.avatarGlyphInk(scheme)
     fun channel(v: Float) = (v * 255f + 0.5f).toInt().coerceIn(0, 255)

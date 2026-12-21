@@ -1,6 +1,7 @@
 package com.redpantyhose.messages_minus.ci
 
 import com.redpantyhose.messages_minus.data.BackupFormat
+import com.redpantyhose.messages_minus.data.SettingsStore
 import com.redpantyhose.messages_minus.i18n.LocaleCatalog
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -39,5 +40,54 @@ class Issue35RemovalsTest {
         assertTrue(repo.contains("BackupFormat.UNKNOWN -> decrypted = false"))
         assertTrue(repo.contains("else -> BackupFormat.UNKNOWN"))
         assertFalse(allMain().contains("BackupFormat.LEGACY"))
+    }
+
+    // 2. The Accessibility screen. Text follows Android's font size alone.
+
+    private val a11yKeys = listOf(
+        "a11y_enabled", "a11y_font_scale", "a11y_bold", "a11y_high_contrast",
+        "a11y_reduce_motion", "a11y_large_touch"
+    )
+
+    @Test
+    fun storedAccessibilityKeysAreDroppedOnUpgrade() {
+        val stored = a11yKeys.toSet() + "theme_mode"
+        assertEquals(a11yKeys.sorted(), SettingsStore.staleKeys(stored).sorted())
+    }
+
+    @Test
+    fun theAccessibilityScreenAndItsOptionsAreGone() {
+        assertFalse(File(main, "ui/AccessibilityScreen.kt").exists())
+        assertFalse(File(main, "ui/theme/A11yOptions.kt").exists())
+        val code = allMain()
+        for (gone in listOf(
+            "A11yOptions", "AccessibilityScreen", "LocalLargeTouchTargets", "HighContrastColors",
+            "steppedBoldWeight", "a11yEnabled", "a11yFontScalePercent", "\"accessibility\""
+        )) assertFalse("$gone is still in app/src/main", code.contains(gone))
+        for (key in a11yKeys) assertFalse(src("data/SettingsStore.kt").contains("prefs.getBoolean(\"$key\"") )
+    }
+
+    @Test
+    fun systemAccessibilityStillApplies() {
+        val theme = src("ui/theme/Theme.kt")
+        // Android's "Remove animations" still slows the app's own motion down.
+        assertTrue(theme.contains("systemReduceMotion(LocalContext.current)"))
+        assertTrue(theme.contains("LocalReduceMotion provides reduceMotion"))
+        // No app-side density: the system font scale is the only text scale.
+        assertFalse(theme.contains("LocalDensity provides"))
+        // Screen-reader labels stay.
+        assertTrue(allMain().contains("A11y.describe("))
+    }
+
+    @Test
+    fun accessibilityStringsAreGoneFromEveryLocale() {
+        val res = File(root, "app/src/main/res")
+        val dirs = res.listFiles { f: File -> f.isDirectory && f.name.startsWith("values") }.orEmpty()
+        for (dir in dirs) for (file in dir.listFiles().orEmpty()) {
+            val xml = file.readText()
+            for (name in listOf("settings_accessibility_title", "accessibility_options_title", "a11y_font_size_title")) {
+                assertFalse("${dir.name}/${file.name} still has $name", xml.contains("name=\"$name\""))
+            }
+        }
     }
 }

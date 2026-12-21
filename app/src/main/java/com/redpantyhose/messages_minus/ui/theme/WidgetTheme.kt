@@ -20,12 +20,11 @@ import com.redpantyhose.messages_minus.ui.avatarGlyphInk
  */
 internal fun widgetSchemes(
     mode: String,
-    a11y: A11yOptions,
     dynamicLight: ColorScheme? = null,
     dynamicDark: ColorScheme? = null
 ): Pair<ColorScheme, ColorScheme> =
-    schemeFor(mode, a11y, darkTheme = themeIsDark(mode, false), dynamic = dynamicLight) to
-        schemeFor(mode, a11y, darkTheme = themeIsDark(mode, true), dynamic = dynamicDark)
+    schemeFor(mode, darkTheme = themeIsDark(mode, false), dynamic = dynamicLight) to
+        schemeFor(mode, darkTheme = themeIsDark(mode, true), dynamic = dynamicDark)
 
 internal data class WidgetColors(
     val providers: ColorProviders,
@@ -47,7 +46,6 @@ internal fun widgetColors(context: Context, settings: SettingsStore): WidgetColo
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val (day, night) = widgetSchemes(
         mode = mode,
-        a11y = settings.a11yOptions(),
         dynamicLight = if (dynamic) dynamicLightColorScheme(context) else null,
         dynamicDark = if (dynamic) dynamicDarkColorScheme(context) else null
     )

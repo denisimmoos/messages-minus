@@ -7,22 +7,5 @@
         <item quantity="one">%1$d sin leer</item>
         <item quantity="other">%1$d sin leer</item>
     </plurals>
-    <!-- Accessibility mode (Advanced settings) -->
-    <string name="settings_accessibility_title">Modo de accesibilidad</string>
-    <string name="accessibility_options_title">Opciones de accesibilidad</string>
-    <string name="accessibility_title">Accesibilidad</string>
-    <!-- Text -->
-    <string name="a11y_font_size_title">Tamaño de fuente</string>
-    <string name="a11y_choose_font_size">Elegir tamaño de fuente</string>
-    <string name="a11y_font_85">Pequeño (85 %)</string>
-    <string name="a11y_font_100">Predeterminado (100 %)</string>
-    <string name="a11y_font_115">Grande (115 %)</string>
-    <string name="a11y_font_130">Muy grande (130 %)</string>
-    <string name="a11y_bold_title">Texto en negrita</string>
-    <!-- Display -->
-    <string name="a11y_high_contrast_title">Alto contraste</string>
-    <string name="a11y_large_touch_title">Áreas táctiles más grandes</string>
-    <!-- Motion -->
-    <string name="a11y_reduce_motion_title">Reducir movimiento</string>
     <string name="access_clear_selection">Borrar selección</string>
 </resources>

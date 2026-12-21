@@ -7,22 +7,5 @@
         <item quantity="one">%1$d خوانده‌نشده</item>
         <item quantity="other">%1$d خوانده‌نشده</item>
     </plurals>
-    <!-- Accessibility mode (Advanced settings) -->
-    <string name="settings_accessibility_title">حالت دسترس‌پذیری</string>
-    <string name="accessibility_options_title">گزینه‌های دسترس‌پذیری</string>
-    <string name="accessibility_title">دسترس‌پذیری</string>
-    <!-- Text -->
-    <string name="a11y_font_size_title">اندازه فونت</string>
-    <string name="a11y_choose_font_size">انتخاب اندازه فونت</string>
-    <string name="a11y_font_85">کوچک (85%)</string>
-    <string name="a11y_font_100">پیش‌فرض (100%)</string>
-    <string name="a11y_font_115">بزرگ (115%)</string>
-    <string name="a11y_font_130">بزرگ‌ترین (130%)</string>
-    <string name="a11y_bold_title">متن پررنگ</string>
-    <!-- Display -->
-    <string name="a11y_high_contrast_title">کنتراست بالا</string>
-    <string name="a11y_large_touch_title">ناحیه‌های لمسی بزرگ‌تر</string>
-    <!-- Motion -->
-    <string name="a11y_reduce_motion_title">کاهش حرکت</string>
     <string name="access_clear_selection">پاک کردن انتخاب</string>
 </resources>

@@ -7,22 +7,5 @@
         <item quantity="one">%1$d não lidas</item>
         <item quantity="other">%1$d não lidas</item>
     </plurals>
-    <!-- Accessibility mode (Advanced settings) -->
-    <string name="settings_accessibility_title">Modo de acessibilidade</string>
-    <string name="accessibility_options_title">Opções de acessibilidade</string>
-    <string name="accessibility_title">Acessibilidade</string>
-    <!-- Text -->
-    <string name="a11y_font_size_title">Tamanho da fonte</string>
-    <string name="a11y_choose_font_size">Escolher tamanho da fonte</string>
-    <string name="a11y_font_85">Pequeno (85%)</string>
-    <string name="a11y_font_100">Padrão (100%)</string>
-    <string name="a11y_font_115">Grande (115%)</string>
-    <string name="a11y_font_130">Maior (130%)</string>
-    <string name="a11y_bold_title">Texto em negrito</string>
-    <!-- Display -->
-    <string name="a11y_high_contrast_title">Alto contraste</string>
-    <string name="a11y_large_touch_title">Áreas de toque maiores</string>
-    <!-- Motion -->
-    <string name="a11y_reduce_motion_title">Reduzir movimento</string>
     <string name="access_clear_selection">Limpar seleção</string>
 </resources>

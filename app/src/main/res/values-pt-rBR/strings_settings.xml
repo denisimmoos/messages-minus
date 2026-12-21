@@ -153,7 +153,6 @@
     <string name="settings_link_behaviour_footer">Escolha como os links nas suas mensagens se comportam: permanecer como texto simples, abrir ao toque ou perguntar antes de abrir.</string>
     <string name="settings_notif_footer">Escolha os sons, os botões da notificação e as respostas sugeridas. Quais conversas notificam, e como, é definido nas configurações de notificação do Android.</string>
     <string name="settings_auto_delete_footer">Conversas e mensagens na lixeira, e spam, são apagadas após os dias escolhidos. Nada é apagado enquanto a exclusão automática estiver desativada.</string>
-    <string name="settings_accessibility_footer">O modo de acessibilidade aumenta o texto, as áreas de toque e o contraste. As mudanças valem para todo o app.</string>
     <string name="settings_inbox_footer">Deslize uma conversa da caixa de entrada para a esquerda ou a direita para fazer a ação escolhida aqui.</string>
     <string name="settings_search_hint">Buscar nas configurações</string>
     <string name="settings_search_none">Nenhuma configuração corresponde</string>

@@ -173,7 +173,6 @@
     <string name="settings_link_behaviour_footer">اختر سلوك الروابط في رسائلك: تبقى نصًا عاديًا، أو تُفتح عند الضغط عليها، أو يسألك التطبيق قبل فتحها.</string>
     <string name="settings_notif_footer">اختر الأصوات والأزرار في الإشعار والردود المقترحة. تُضبط المحادثات التي تُرسل إشعارات وطريقة ذلك في إعدادات الإشعارات في Android.</string>
     <string name="settings_auto_delete_footer">تُمحى المحادثات والرسائل في المهملات والرسائل غير المرغوب فيها بعد الأيام التي تختارها. لا يُمحى شيء ما دام الحذف التلقائي متوقفًا.</string>
-    <string name="settings_accessibility_footer">يكبّر وضع إمكانية الوصول النص ومناطق اللمس والتباين. تسري التغييرات على التطبيق كله.</string>
     <string name="settings_inbox_footer">اسحب محادثة في البريد الوارد إلى اليسار أو اليمين لتنفيذ الإجراء الذي تختاره هنا.</string>
     <string name="settings_search_hint">البحث في الإعدادات</string>
     <string name="settings_search_none">لا توجد إعدادات مطابقة</string>

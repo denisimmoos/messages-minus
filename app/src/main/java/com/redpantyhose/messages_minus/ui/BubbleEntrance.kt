@@ -11,8 +11,8 @@ object BubbleEntrance {
 
     /** A bubble animates only when it arrives after the screen's baseline and
      *  has not already played its entrance (LazyColumn disposes off-screen rows
-     *  and would otherwise replay on every scroll-back). Accessibility mode's
-     *  reduce-motion option suppresses it entirely. */
+     *  and would otherwise replay on every scroll-back). Android's "Remove
+     *  animations" switch suppresses it entirely. */
     fun shouldAnimate(
         messageId: Long,
         baselineId: Long,

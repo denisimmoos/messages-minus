@@ -7,22 +7,5 @@
         <item quantity="one">%1$d अपठित</item>
         <item quantity="other">%1$d अपठित</item>
     </plurals>
-    <!-- Accessibility mode (Advanced settings) -->
-    <string name="settings_accessibility_title">सुगम्यता मोड</string>
-    <string name="accessibility_options_title">सुगम्यता विकल्प</string>
-    <string name="accessibility_title">सुगम्यता</string>
-    <!-- Text -->
-    <string name="a11y_font_size_title">फ़ॉन्ट आकार</string>
-    <string name="a11y_choose_font_size">फ़ॉन्ट आकार चुनें</string>
-    <string name="a11y_font_85">छोटा (85%)</string>
-    <string name="a11y_font_100">डिफ़ॉल्ट (100%)</string>
-    <string name="a11y_font_115">बड़ा (115%)</string>
-    <string name="a11y_font_130">सबसे बड़ा (130%)</string>
-    <string name="a11y_bold_title">गाढ़ा टेक्स्ट</string>
-    <!-- Display -->
-    <string name="a11y_high_contrast_title">अधिक कंट्रास्ट</string>
-    <string name="a11y_large_touch_title">बड़े टच क्षेत्र</string>
-    <!-- Motion -->
-    <string name="a11y_reduce_motion_title">गति कम करें</string>
     <string name="access_clear_selection">चयन साफ़ करें</string>
 </resources>

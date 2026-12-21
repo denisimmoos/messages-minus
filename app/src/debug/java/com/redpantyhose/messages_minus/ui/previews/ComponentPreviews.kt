@@ -54,7 +54,6 @@ import com.redpantyhose.messages_minus.ui.SwipeActionPreview
 import com.redpantyhose.messages_minus.ui.SwipeDirection
 import com.redpantyhose.messages_minus.ui.UnreadBadge
 import com.redpantyhose.messages_minus.ui.WorkProfileBadge
-import com.redpantyhose.messages_minus.ui.theme.A11yOptions
 import com.redpantyhose.messages_minus.ui.theme.MessagesTheme
 
 /**
@@ -75,10 +74,9 @@ import com.redpantyhose.messages_minus.ui.theme.MessagesTheme
  */
 @Composable
 internal fun Stage(
-    a11y: A11yOptions = A11yOptions.DISABLED,
     content: @Composable () -> Unit
 ) {
-    MessagesTheme(mode = "system", a11y = a11y) {
+    MessagesTheme(mode = "system") {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -213,10 +211,10 @@ private fun ConversationAvatarsPreview() {
 }
 
 @PreviewLightDark
-@Preview(name = "Font scale 85% (smallest)", showBackground = true, widthDp = 380)
+@Preview(name = "Font scale 85% (smallest)", showBackground = true, widthDp = 380, fontScale = 0.85f)
 @Composable
 private fun FontScaleSmallestPreview() {
-    Stage(a11y = A11yOptions(enabled = true, fontScalePercent = 85)) {
+    Stage {
         ChatBubble(
             msg = bubble("And at 85%?", isMe = true, id = 501L),
             showTime = true,
@@ -261,10 +259,9 @@ private fun bubble(
 
 @Composable
 internal fun BubbleStage(
-    a11y: A11yOptions = A11yOptions.DISABLED,
     content: @Composable () -> Unit
 ) {
-    MessagesTheme(mode = "system", a11y = a11y) {
+    MessagesTheme(mode = "system") {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -424,25 +421,6 @@ private fun ReactionsPreview() {
             onTap = {},
             deliveryReports = true,
             highlightLinks = false,
-            linkWarningEnabled = false,
-            hideLinks = false,
-            isUnlocked = true,
-            showSimIndicator = false
-        )
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Bubble (large touch)", showBackground = true, widthDp = 380)
-@Composable
-private fun BubbleLargeTouchPreview() {
-    BubbleStage(a11y = A11yOptions(enabled = true, largeTouchTargets = true)) {
-        ChatBubble(
-            msg = bubble("Accessibility mode on", isMe = true),
-            showTime = true,
-            onTap = {},
-            deliveryReports = true,
-            highlightLinks = true,
             linkWarningEnabled = false,
             hideLinks = false,
             isUnlocked = true,
@@ -714,35 +692,12 @@ private fun AttachTilePreview() {
     }
 }
 
+/** Text follows Android's font size alone, so the preview sets the system scale. */
 @PreviewLightDark
-@Preview(name = "Avatars (large touch)", showBackground = true, widthDp = 380)
-@Composable
-private fun AvatarsLargeTouchPreview() {
-    Stage(a11y = A11yOptions(enabled = true, largeTouchTargets = true)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            PersonAvatar(key = "+15551230001", size = 56.dp)
-            Spacer(Modifier.width(12.dp))
-            PersonAvatar(key = "Sarah", size = 56.dp)
-        }
-        SettingsRow(
-            title = "Large touch targets",
-            subtitle = "Rows grow to 72dp when accessibility mode is on",
-            checked = true,
-            onChecked = {}
-        )
-    }
-}
-
-/**
- * Font scale is previewed through the app's own accessibility setting, because
- * that is the multiplier that ships: the theme composes a Density from
- * `A11yOptions.fontScalePercent` on top of the system scale.
- */
-@PreviewLightDark
-@Preview(name = "Font scale 130% (largest)", showBackground = true, widthDp = 380)
+@Preview(name = "Font scale 130% (largest)", showBackground = true, widthDp = 380, fontScale = 1.3f)
 @Composable
 private fun FontScaleLargestPreview() {
-    Stage(a11y = A11yOptions(enabled = true, fontScalePercent = 130)) {
+    Stage {
         SettingsRow(
             title = "Notifications",
             subtitle = "Sound, vibration and alerts",

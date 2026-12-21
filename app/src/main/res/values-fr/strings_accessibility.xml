@@ -7,22 +7,5 @@
         <item quantity="one">%1$d non lu</item>
         <item quantity="other">%1$d non lus</item>
     </plurals>
-    <!-- Accessibility mode (Advanced settings) -->
-    <string name="settings_accessibility_title">Mode accessibilité</string>
-    <string name="accessibility_options_title">Options d\'accessibilité</string>
-    <string name="accessibility_title">Accessibilité</string>
-    <!-- Text -->
-    <string name="a11y_font_size_title">Taille de police</string>
-    <string name="a11y_choose_font_size">Choisir la taille de police</string>
-    <string name="a11y_font_85">Petite (85 %)</string>
-    <string name="a11y_font_100">Par défaut (100 %)</string>
-    <string name="a11y_font_115">Grande (115 %)</string>
-    <string name="a11y_font_130">Très grande (130 %)</string>
-    <string name="a11y_bold_title">Texte gras</string>
-    <!-- Display -->
-    <string name="a11y_high_contrast_title">Contraste élevé</string>
-    <string name="a11y_large_touch_title">Zones tactiles plus grandes</string>
-    <!-- Motion -->
-    <string name="a11y_reduce_motion_title">Réduire les animations</string>
     <string name="access_clear_selection">Effacer la sélection</string>
 </resources>

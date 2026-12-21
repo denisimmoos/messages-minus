@@ -32,7 +32,7 @@ class PreviewCoverageTest {
 
     /** Screens the user reaches by navigating, which take an AppViewModel. */
     private val viewModelScreens = setOf(
-        "AccessibilityScreen", "AddPeopleScreen", "AdvancedSettingsScreen",
+        "AddPeopleScreen", "AdvancedSettingsScreen",
         "AutoDeleteSettingsScreen", "ChatScreen", "ContactDetailsScreen",
         "ConversationsScreen", "InboxSettingsScreen", "LinkSettingsScreen",
         "NewChatScreen", "NotificationSettingsScreen", "ScheduledMessagesScreen",

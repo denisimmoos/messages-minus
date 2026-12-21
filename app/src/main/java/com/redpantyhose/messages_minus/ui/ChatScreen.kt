@@ -1840,7 +1840,7 @@ fun ChatScreen(
                                 Box(
                                     Modifier
                                         .align(Alignment.TopEnd)
-                                        .size(A11y.touchTarget(48.dp, com.redpantyhose.messages_minus.ui.theme.LocalLargeTouchTargets.current))
+                                        .size(A11y.touchTarget(48.dp))
                                         .clickable { pendingMedia.remove(uri) },
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -2674,7 +2674,7 @@ internal fun ChatSearchBar(
             IconButton(
                 onClick = onPrevious,
                 enabled = matchIndex > 0,
-                modifier = Modifier.size(A11y.touchTarget(36.dp, com.redpantyhose.messages_minus.ui.theme.LocalLargeTouchTargets.current))
+                modifier = Modifier.size(A11y.touchTarget(36.dp))
             ) {
                     Icon(
                         Icons.Rounded.KeyboardArrowUp,
@@ -2685,7 +2685,7 @@ internal fun ChatSearchBar(
             IconButton(
                 onClick = onNext,
                 enabled = matchIndex in 0 until matchCount - 1,
-                modifier = Modifier.size(A11y.touchTarget(36.dp, com.redpantyhose.messages_minus.ui.theme.LocalLargeTouchTargets.current))
+                modifier = Modifier.size(A11y.touchTarget(36.dp))
             ) {
                     Icon(
                         Icons.Rounded.KeyboardArrowDown,

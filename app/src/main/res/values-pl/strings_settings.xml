@@ -163,7 +163,6 @@
     <string name="settings_link_behaviour_footer">Wybierz, jak mają się zachowywać linki w wiadomościach: pozostać zwykłym tekstem, otwierać się po dotknięciu lub pytać przed otwarciem.</string>
     <string name="settings_notif_footer">Wybierz dźwięki, przyciski powiadomienia i sugerowane odpowiedzi. Które czaty powiadamiają i jak, ustawisz w ustawieniach powiadomień Androida.</string>
     <string name="settings_auto_delete_footer">Czaty i wiadomości w koszu oraz spam są usuwane po wybranej liczbie dni. Gdy automatyczne usuwanie jest wyłączone, nic nie jest usuwane.</string>
-    <string name="settings_accessibility_footer">Tryb ułatwień dostępu powiększa tekst, obszary dotyku i kontrast. Zmiany dotyczą całej aplikacji.</string>
     <string name="settings_inbox_footer">Przesuń czat w skrzynce odbiorczej w lewo lub w prawo, aby wykonać wybraną tu czynność.</string>
     <string name="settings_search_hint">Szukaj w ustawieniach</string>
     <string name="settings_search_none">Żadne ustawienie nie pasuje</string>

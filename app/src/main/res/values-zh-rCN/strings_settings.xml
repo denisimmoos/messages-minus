@@ -153,7 +153,6 @@
     <string name="settings_link_behaviour_footer">选择消息中链接的行为：保持为纯文本、点击时打开，或打开前先询问你。</string>
     <string name="settings_notif_footer">选择提示音、通知上的按钮和建议回复。哪些对话通知你以及如何通知，在 Android 的通知设置中设定。</string>
     <string name="settings_auto_delete_footer">回收站中的对话和消息以及垃圾信息，会在你选择的天数后清除。自动删除关闭时不会清除任何内容。</string>
-    <string name="settings_accessibility_footer">无障碍模式会放大文字、点按区域和对比度。更改会应用到整个应用。</string>
     <string name="settings_inbox_footer">在收件箱中向左或向右滑动对话，即可执行此处选择的操作。</string>
     <string name="settings_search_hint">搜索设置</string>
     <string name="settings_search_none">没有匹配的设置</string>

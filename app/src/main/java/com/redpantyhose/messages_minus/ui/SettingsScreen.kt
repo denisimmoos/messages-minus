@@ -89,7 +89,6 @@ import com.redpantyhose.messages_minus.data.SimSelection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.redpantyhose.messages_minus.R
-import com.redpantyhose.messages_minus.ui.theme.LocalLargeTouchTargets
 
 private enum class PinDialogMode { SET, ENTER }
 
@@ -1065,10 +1064,7 @@ fun SettingsRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(
-                        min = SettingsLayout.rowMinHeight(
-                            hasSubtitle = subtitle != null,
-                            largeTouchTargets = LocalLargeTouchTargets.current
-                        )
+                        min = SettingsLayout.rowMinHeight(hasSubtitle = subtitle != null)
                     )
                     .padding(
                         horizontal = SettingsLayout.ROW_CONTENT_PADDING,

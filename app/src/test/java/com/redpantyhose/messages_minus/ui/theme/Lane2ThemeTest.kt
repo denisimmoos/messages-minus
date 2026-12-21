@@ -3,7 +3,6 @@ package com.redpantyhose.messages_minus.ui.theme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.text.font.FontWeight
 import com.redpantyhose.messages_minus.data.SettingsStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -13,8 +12,7 @@ import java.io.File
 /**
  * Lane 2 (L2-01/L2-02/L2-09/L2-19): the start-chat aliases read scheme
  * roles, the dynamic-AMOLED mode blackens only the page roles, the
- * navigation bar appearance follows the app theme, and bold text steps
- * up instead of flattening to Bold.
+ * navigation bar appearance follows the app theme.
  */
 class Lane2ThemeTest {
 
@@ -55,27 +53,14 @@ class Lane2ThemeTest {
         assertTrue(themeIsDark(THEME_DYNAMIC_AMOLED, systemIsDark = true))
         val wallpaper = darkColorScheme(primary = Color(0xFFA8C7FA))
         val withWallpaper = schemeFor(
-            THEME_DYNAMIC_AMOLED, A11yOptions.DISABLED, darkTheme = true, dynamic = wallpaper
+            THEME_DYNAMIC_AMOLED, darkTheme = true, dynamic = wallpaper
         )
         assertEquals(Color.Black, withWallpaper.background)
         assertEquals(Color.Black, withWallpaper.surface)
         assertEquals(wallpaper.primary, withWallpaper.primary)
         // API < 31: no wallpaper scheme, the seeded AMOLED page still wins.
-        val without = schemeFor(THEME_DYNAMIC_AMOLED, A11yOptions.DISABLED, darkTheme = true, dynamic = null)
+        val without = schemeFor(THEME_DYNAMIC_AMOLED, darkTheme = true, dynamic = null)
         assertEquals(AmoledColors.background, without.background)
-    }
-
-    @Test
-    fun highContrastStillOutranksDynamicAmoled() {
-        val wallpaper = darkColorScheme(background = Color(0xFF102030))
-        val scheme = schemeFor(
-            THEME_DYNAMIC_AMOLED,
-            A11yOptions(enabled = true, highContrast = true),
-            darkTheme = true,
-            dynamic = wallpaper
-        )
-        assertEquals(DarkHighContrastColors.primary, scheme.primary)
-        assertEquals(SettingsStore.THEME_DYNAMIC, "dynamic")
     }
 
     @Test
@@ -88,30 +73,5 @@ class Lane2ThemeTest {
         assertTrue(sideEffect.contains(".isAppearanceLightStatusBars = !darkTheme"))
         assertTrue(sideEffect.contains(".isAppearanceLightNavigationBars = !darkTheme"))
         assertTrue(theme.contains("shapes = MessagesShapes"))
-    }
-
-    @Test
-    fun boldStepsUpOneWeightInsteadOfFlattening() {
-        assertEquals(FontWeight.Medium, steppedBoldWeight(FontWeight.Normal))
-        assertEquals(FontWeight.Medium, steppedBoldWeight(FontWeight.Light))
-        assertEquals(FontWeight.SemiBold, steppedBoldWeight(FontWeight.Medium))
-        assertEquals(FontWeight.Bold, steppedBoldWeight(FontWeight.SemiBold))
-        assertEquals(FontWeight.Bold, steppedBoldWeight(FontWeight.Bold))
-        assertEquals(FontWeight.ExtraBold, steppedBoldWeight(FontWeight.ExtraBold))
-        assertEquals(FontWeight.Medium, steppedBoldWeight(null))
-    }
-
-    @Test
-    fun boldTypographyKeepsTheHierarchy() {
-        val bold = messagesTypography(bold = true)
-        // Body roles step Normal -> Medium; they must not be pinned to Bold.
-        assertEquals(FontWeight.Medium, bold.bodyLarge.fontWeight)
-        assertEquals(FontWeight.Medium, bold.bodyMedium.fontWeight)
-        // Whatever the base weights are, stepping must preserve ordering:
-        // a role that started heavier must not end up lighter.
-        val plain = messagesTypography(bold = false)
-        fun weightOf(w: FontWeight?) = (w ?: FontWeight.Normal).weight
-        assertTrue(weightOf(bold.titleMedium.fontWeight) >= weightOf(bold.bodyLarge.fontWeight))
-        assertTrue(weightOf(bold.bodyLarge.fontWeight) >= weightOf(plain.bodyLarge.fontWeight))
     }
 }

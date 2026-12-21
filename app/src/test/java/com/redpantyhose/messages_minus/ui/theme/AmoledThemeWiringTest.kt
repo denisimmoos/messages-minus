@@ -30,31 +30,13 @@ class AmoledThemeWiringTest {
     fun amoledIsMatchedBeforeTheGeneralDarkBranch() {
         // Order matters: schemeFor falls through to DarkColors on darkTheme, so
         // an AMOLED check placed after it would be unreachable.
-        val amoled = schemeFor(SettingsStore.THEME_AMOLED, A11yOptions.DISABLED, darkTheme = true)
+        val amoled = schemeFor(SettingsStore.THEME_AMOLED, darkTheme = true)
         assertEquals(
             "AMOLED must select its own scheme, not fall through to dark",
             AmoledColors.background,
             amoled.background
         )
     }
-
-    @Test
-    fun highContrastWinsOverAmoled() {
-        // DarkHighContrastColors already sits on #000000, so the page colour is
-        // the same and nothing is given up.
-        val scheme = schemeFor(
-            SettingsStore.THEME_AMOLED,
-            A11yOptions(enabled = true, highContrast = true),
-            darkTheme = true
-        )
-        assertEquals(Color(0xFF000000), scheme.background)
-        assertEquals(
-            "high contrast should win over AMOLED",
-            Color(0xFFD6E3FF),
-            scheme.primary
-        )
-    }
-
 
     private val app = generateSequence(File("").absoluteFile) { it.parentFile }
         .map { File(it, "app") }

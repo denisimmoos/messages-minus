@@ -18,7 +18,6 @@ object SettingsSearch {
     object Route {
         const val SETTINGS = "settings"
         const val ADVANCED = "advanced"
-        const val ACCESSIBILITY = "accessibility"
         const val INBOX = "inbox"
         const val NOTIFICATIONS = "notif-settings"
         const val AUTO_DELETE = "auto-delete"
@@ -72,8 +71,6 @@ object SettingsSearch {
             R.string.settings_delayed_title,
             R.string.settings_map_links_title)
         screen(Route.ADVANCED, R.string.settings_advanced_title,
-            R.string.settings_accessibility_title,
-            R.string.accessibility_options_title,
             R.string.settings_retention_title,
             R.string.mms_check_title,
             R.string.transfer_log_title,
@@ -94,12 +91,6 @@ object SettingsSearch {
             R.string.settings_advanced_hide_links,
             R.string.settings_advanced_highlight_links,
             R.string.settings_advanced_link_warning)
-        screen(Route.ACCESSIBILITY, R.string.settings_accessibility_title,
-            R.string.a11y_font_size_title,
-            R.string.a11y_bold_title,
-            R.string.a11y_high_contrast_title,
-            R.string.a11y_large_touch_title,
-            R.string.a11y_reduce_motion_title)
         screen(Route.MMS, R.string.mms_check_title,
             R.string.settings_mms_enabled)
         screen(Route.ABOUT, R.string.settings_about_title,

@@ -91,9 +91,6 @@ object SettingsLayout {
     /** Height of a row that also carries a description. */
     val ROW_HEIGHT_WITH_SUBTITLE: Dp = 76.dp
 
-    /** Extra height when large touch targets are on. */
-    val LARGE_TARGET_GROWTH: Dp = 12.dp
-
     /** Height of the mock conversation row shown as a swipe action's preview. */
     val PREVIEW_HEIGHT: Dp = 84.dp
 
@@ -135,13 +132,11 @@ object SettingsLayout {
     /**
      * A title-only row is shorter than one with a description, so the list does
      * not read as a column of identical slabs. Both still clear the 48dp touch
-     * target minimum, and both grow when large touch targets are on.
+     * target minimum.
      */
-    fun rowMinHeight(hasSubtitle: Boolean, largeTouchTargets: Boolean): Dp {
-        val base = if (hasSubtitle) ROW_HEIGHT_WITH_SUBTITLE else ROW_HEIGHT_TITLE_ONLY
-        return (if (largeTouchTargets) base + LARGE_TARGET_GROWTH else base)
+    fun rowMinHeight(hasSubtitle: Boolean): Dp =
+        (if (hasSubtitle) ROW_HEIGHT_WITH_SUBTITLE else ROW_HEIGHT_TITLE_ONLY)
             .coerceAtLeast(A11y.MIN_TOUCH_DP.dp)
-    }
 }
 
 /** Which way a conversation row is swiped, and so which configured action runs. */

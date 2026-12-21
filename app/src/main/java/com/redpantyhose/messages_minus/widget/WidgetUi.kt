@@ -2,7 +2,6 @@ package com.redpantyhose.messages_minus.widget
 
 import androidx.compose.runtime.Composable
 import androidx.glance.text.FontWeight
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
@@ -29,30 +28,8 @@ import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.ui.theme.WidgetColors
-import com.redpantyhose.messages_minus.ui.theme.a11yOptions
-
-/** [baseSp] at the app's accessibility font scale, clamped to its range. */
-internal fun scaledSp(baseSp: Float, fontScale: Float): TextUnit =
-    (baseSp * fontScale.coerceIn(0.85f, 1.30f)).sp
-
-/**
- * The app font scale for widget text. Glance `sp` follows the *system* font
- * scale but knows nothing of the in-app accessibility percentage, so widget
- * text read the settings here instead of ignoring the preference. Falls back
- * to 1 in previews and anywhere the application/settings are unavailable.
- */
-@Composable
-internal fun widgetFontScale(): Float {
-    val app = LocalContext.current.applicationContext as? MessagesApplication ?: return 1f
-    return try {
-        app.repository.settings.a11yOptions().fontScale
-    } catch (_: Exception) {
-        1f
-    }
-}
 
 @Composable
 internal fun MessagesListCard(
@@ -60,7 +37,6 @@ internal fun MessagesListCard(
     colors: WidgetColors,
     rowLimit: Int
 ) {
-    val fontScale = widgetFontScale()
     Column(
         modifier = GlanceModifier.fillMaxSize()
             .appWidgetBackground()
@@ -80,7 +56,7 @@ internal fun MessagesListCard(
                         text = LocalContext.current.getString(R.string.widget_no_conversations),
                         style = TextStyle(
                             color = GlanceTheme.colors.onSurfaceVariant,
-                            fontSize = scaledSp(13f, fontScale)
+                            fontSize = 13.sp
                         ),
                         maxLines = 1
                     )
@@ -96,7 +72,6 @@ internal fun MessagesListCard(
 
 @Composable
 internal fun WidgetLockedCard() {
-    val fontScale = widgetFontScale()
     Column(
         modifier = GlanceModifier.fillMaxSize()
             .clickable(actionStartActivity(WidgetIntents.inbox(LocalContext.current))),
@@ -113,14 +88,14 @@ internal fun WidgetLockedCard() {
             text = LocalContext.current.getString(R.string.app_name),
             style = TextStyle(
                 color = GlanceTheme.colors.onSurface,
-                fontSize = scaledSp(16f, fontScale),
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Medium
             ),
             maxLines = 1
         )
         Text(
             text = LocalContext.current.getString(R.string.widget_locked_body),
-            style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = scaledSp(13f, fontScale)),
+            style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
             maxLines = 1
         )
     }
@@ -128,7 +103,6 @@ internal fun WidgetLockedCard() {
 
 @Composable
 internal fun WidgetListHeader() {
-    val fontScale = widgetFontScale()
     Row(
         modifier = GlanceModifier.fillMaxWidth()
             .height(WidgetData.HEADER_HEIGHT_DP.dp)
@@ -145,7 +119,7 @@ internal fun WidgetListHeader() {
                 text = LocalContext.current.getString(R.string.app_name),
                 style = TextStyle(
                     color = GlanceTheme.colors.onSurface,
-                    fontSize = scaledSp(15f, fontScale),
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Medium
                 ),
                 maxLines = 1
@@ -177,7 +151,6 @@ internal fun WidgetComposeButton() {
 
 @Composable
 internal fun WidgetRow(item: WidgetConversation, colors: WidgetColors) {
-    val fontScale = widgetFontScale()
     Row(
         modifier = GlanceModifier.fillMaxWidth()
             .height(WidgetData.ROW_HEIGHT_DP.dp)
@@ -193,21 +166,21 @@ internal fun WidgetRow(item: WidgetConversation, colors: WidgetColors) {
                 text = item.title,
                 style = TextStyle(
                     color = GlanceTheme.colors.onSurface,
-                    fontSize = scaledSp(15f, fontScale),
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Medium
                 ),
                 maxLines = 1
             )
             Text(
                 text = item.preview,
-                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = scaledSp(13f, fontScale)),
+                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
                 maxLines = 1
             )
         }
         Column(horizontalAlignment = Alignment.End) {
             Text(
                 text = item.time,
-                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = scaledSp(11f, fontScale)),
+                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 11.sp),
                 maxLines = 1
             )
             if (item.unreadCount > 0) {

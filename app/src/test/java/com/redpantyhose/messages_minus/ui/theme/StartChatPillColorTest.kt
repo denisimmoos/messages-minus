@@ -73,18 +73,6 @@ class StartChatPillColorTest {
     }
 
     @Test
-    fun highContrastAlsoWalksThroughTheContainerPair() {
-        listOf(true, false).forEach { dark ->
-            val scheme = schemeFor(
-                SettingsStore.THEME_SYSTEM,
-                A11yOptions(enabled = true, highContrast = true),
-                darkTheme = dark
-            )
-            assertEquals(scheme.primaryContainer, scheme.startChatContainer)
-        }
-    }
-
-    @Test
     fun aWallpaperPaletteLetsThePillFollowTheContainer() {
         val wallpaper = lightColorScheme(
             primary = Color(0xFF6E7488),

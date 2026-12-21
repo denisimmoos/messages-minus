@@ -59,7 +59,6 @@ import com.redpantyhose.messages_minus.diagnostics.DiagnosticsDialog
 fun AdvancedSettingsScreen(
     vm: AppViewModel,
     onBack: () -> Unit,
-onOpenAccessibility: () -> Unit = {},
     onOpenAutoDelete: () -> Unit = {},
     onOpenMmsCheck: () -> Unit = {},
     onOpenTransferLog: () -> Unit = {},
@@ -91,13 +90,10 @@ onOpenAccessibility: () -> Unit = {},
     var retentionSpamDays by remember(revision) { mutableStateOf(vm.settings.retentionSpamDays) }
     var diagReport by remember { mutableStateOf<String?>(null) }
 
-    val searchResults = remember(query, revision, vm.a11y.enabled) {
+    val searchResults = remember(query, revision) {
         if (query.isBlank()) emptyList() else {
             SettingsSearch.NEW_OPTIONS.filter { option ->
                 val visible = when {
-                    option.route == SettingsSearch.Route.ADVANCED &&
-                        option.rowRes == R.string.accessibility_options_title ->
-                        vm.a11y.enabled
                     option.route == SettingsSearch.Route.ADVANCED &&
                         option.rowRes in DevTools.ROWS -> devTools
                     else -> true
@@ -219,19 +215,6 @@ onOpenAccessibility: () -> Unit = {},
             SearchableSettingsCard(0) {
                 SettingsRow(
                 position = RowPosition.FIRST,
-                title = stringResource(R.string.settings_accessibility_title),
-                checked = vm.a11y.enabled,
-                onChecked = { vm.a11yEnabled = it }
-                )
-                if (vm.a11y.enabled) {
-                SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.accessibility_options_title),
-                    onClick = onOpenAccessibility
-                )
-                }
-                SettingsRow(
-                position = RowPosition.MIDDLE,
                 title = stringResource(R.string.settings_retention_title),
                 subtitle = stringResource(R.string.settings_retention_subtitle),
                 onClick = onOpenAutoDelete

@@ -64,11 +64,10 @@ class ChatsPageTest {
         val rows = layout(advanced).filter { it.startsWith("row:") }
         assertEquals(
             listOf(
-                "row:settings_accessibility_title", "row:accessibility_options_title",
                 "row:settings_retention_title", "row:mms_check_title",
                 "row:transfer_log_title", "row:diagnostics_title",
             ),
-            rows.take(6)
+            rows.take(4)
         )
     }
 

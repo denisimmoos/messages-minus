@@ -7,22 +7,5 @@
         <item quantity="one">%1$d ungelesen</item>
         <item quantity="other">%1$d ungelesen</item>
     </plurals>
-    <!-- Accessibility mode (Advanced settings) -->
-    <string name="settings_accessibility_title">Barrierefreiheitsmodus</string>
-    <string name="accessibility_options_title">Barrierefreiheitsoptionen</string>
-    <string name="accessibility_title">Barrierefreiheit</string>
-    <!-- Text -->
-    <string name="a11y_font_size_title">Schriftgröße</string>
-    <string name="a11y_choose_font_size">Schriftgröße wählen</string>
-    <string name="a11y_font_85">Klein (85 %)</string>
-    <string name="a11y_font_100">Standard (100 %)</string>
-    <string name="a11y_font_115">Groß (115 %)</string>
-    <string name="a11y_font_130">Sehr groß (130 %)</string>
-    <string name="a11y_bold_title">Fetter Text</string>
-    <!-- Display -->
-    <string name="a11y_high_contrast_title">Hoher Kontrast</string>
-    <string name="a11y_large_touch_title">Größere Touch-Ziele</string>
-    <!-- Motion -->
-    <string name="a11y_reduce_motion_title">Bewegung reduzieren</string>
     <string name="access_clear_selection">Auswahl aufheben</string>
 </resources>

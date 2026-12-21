@@ -143,19 +143,12 @@ class DiagnosticsReportTest {
     }
 
     @Test
-    fun reportIncludesAccessibilityModeWhenEnabled() {
+    fun reportStatesTheSystemReduceMotionSwitch() {
         val text = DiagnosticsReport.format(
             DiagnosticsData(
                 device = device,
                 app = app,
-                appDetails = appDetails.copy(
-                    accessibilityMode = true,
-                    a11yFontScale = 130,
-                    a11yBold = true,
-                    a11yHighContrast = true,
-                    a11yReduceMotion = true,
-                    a11yLargeTouch = true
-                ),
+                appDetails = appDetails.copy(systemReduceMotion = true),
                 deviceExtra = deviceExtra,
                 appExtra = appExtra,
                 system = system,
@@ -168,19 +161,9 @@ class DiagnosticsReportTest {
                 timestamp = 0L
             )
         )
-        assertTrue(text.contains("Accessibility mode: true"))
-        assertTrue(text.contains("Font scale: 130%"))
-        assertTrue(text.contains("Bold text: true"))
-        assertTrue(text.contains("High contrast: true"))
-        assertTrue(text.contains("Reduce motion: true"))
-        assertTrue(text.contains("Larger touch targets: true"))
-    }
-
-    @Test
-    fun reportOmitsAccessibilityDetailsWhenDisabled() {
-        val text = report()
-        assertTrue(text.contains("Accessibility mode: false"))
-        assertTrue(!text.contains("Font scale: 130%"))
+        assertTrue(text.contains("Reduce motion (system): true"))
+        assertTrue(report().contains("Reduce motion (system): false"))
+        assertTrue(!text.contains("Accessibility mode"))
     }
 
     @Test

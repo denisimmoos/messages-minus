@@ -35,10 +35,6 @@ class SettingsFooterStringsTest {
             "settings_retention_title", "settings_retention_blocked",
             "settings_retention_keep_spam",
         ),
-        "settings_accessibility_footer" to listOf(
-            "settings_accessibility_title", "accessibility_options_title",
-            "a11y_bold_title", "a11y_reduce_motion_title",
-        ),
         "settings_inbox_footer" to listOf(
             "settings_inbox_title", "settings_pinned_title",
             "swipe_left_title", "swipe_right_title", "settings_unread_top_title",

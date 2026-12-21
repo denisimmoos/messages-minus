@@ -154,7 +154,6 @@
     <string name="settings_link_behaviour_footer">Choose how links in your messages behave: stay as plain text, open when you tap them, or ask before opening.</string>
     <string name="settings_notif_footer">Choose the sounds, the buttons on a notification and suggested replies. Which chats notify you, and how, is set in Android\'s notification settings.</string>
     <string name="settings_auto_delete_footer">Chats and messages in Trash, and spam, are erased after the days you choose. Nothing is erased while Auto-delete is off.</string>
-    <string name="settings_accessibility_footer">Accessibility mode enlarges text, tap targets and contrast. Changes apply across the whole app.</string>
     <string name="settings_inbox_footer">Swipe a chat in the inbox to the left or right to run the action you pick here.</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_none">No settings match</string>

@@ -45,7 +45,7 @@ class VoiceAndFontRemovalTest {
     @Test
     fun theTypographyIsTheSystemFontOnly() {
         val theme = read("ui/theme/Theme.kt")
-        assertTrue(theme.contains("messagesTypography(bold = a11y.boldEnabled)"))
+        assertTrue(theme.contains("messagesTypography()"))
         assertFalse(read("data/SettingsStore.kt").contains("KEY_FONT_FAMILY"))
     }
 

@@ -64,28 +64,16 @@ class SettingsLayoutTest {
 
     @Test
     fun aTitleOnlyRowIsShorterThanOneWithADescription() {
-        val titleOnly = SettingsLayout.rowMinHeight(hasSubtitle = false, largeTouchTargets = false)
-        val withSubtitle = SettingsLayout.rowMinHeight(hasSubtitle = true, largeTouchTargets = false)
+        val titleOnly = SettingsLayout.rowMinHeight(hasSubtitle = false)
+        val withSubtitle = SettingsLayout.rowMinHeight(hasSubtitle = true)
         assertTrue("$titleOnly should be shorter than $withSubtitle", titleOnly < withSubtitle)
     }
 
     @Test
     fun everyRowVariantClearsTheMinimumTouchTarget() {
         for (hasSubtitle in listOf(true, false)) {
-            for (large in listOf(true, false)) {
-                val h = SettingsLayout.rowMinHeight(hasSubtitle, large)
-                assertTrue("$h (subtitle=$hasSubtitle, large=$large) must clear 48dp", h >= A11y.MIN_TOUCH_DP.dp)
-            }
-        }
-    }
-
-    @Test
-    fun largeTouchTargetsGrowEveryVariant() {
-        for (hasSubtitle in listOf(true, false)) {
-            assertTrue(
-                SettingsLayout.rowMinHeight(hasSubtitle, largeTouchTargets = true) >
-                    SettingsLayout.rowMinHeight(hasSubtitle, largeTouchTargets = false)
-            )
+            val h = SettingsLayout.rowMinHeight(hasSubtitle)
+            assertTrue("$h (subtitle=$hasSubtitle) must clear 48dp", h >= A11y.MIN_TOUCH_DP.dp)
         }
     }
 
@@ -105,7 +93,6 @@ class SettingsLayoutTest {
         assertEquals(4.dp, SettingsLayout.INNER_RADIUS)
         assertEquals(56.dp, SettingsLayout.ROW_HEIGHT_TITLE_ONLY)
         assertEquals(76.dp, SettingsLayout.ROW_HEIGHT_WITH_SUBTITLE)
-        assertEquals(12.dp, SettingsLayout.LARGE_TARGET_GROWTH)
         assertEquals(6.dp, SettingsLayout.FOOTER_TOP_GAP)
         assertEquals(20.dp, SettingsLayout.FOOTER_BOTTOM_GAP)
     }
