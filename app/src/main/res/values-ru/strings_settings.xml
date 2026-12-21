@@ -136,7 +136,6 @@
     <string name="settings_pin_error_too_short_6">PIN-код должен содержать не менее 6 цифр</string>
     <string name="settings_import_title">Импорт</string>
     <string name="settings_import_subtitle">Добавить резервную копию к сообщениям или заменить их</string>
-    <string name="settings_pinch_zoom_title">Масштаб текста щипком</string>
     <string name="settings_import_failed">Ошибка импорта: %s</string>
     <string name="settings_merge_title">Добавить к моим сообщениям</string>
     <string name="settings_merge_subtitle">Сохраняет текущие и добавляет чаты и сообщения из копии</string>

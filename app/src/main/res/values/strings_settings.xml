@@ -129,7 +129,6 @@
     <string name="settings_pin_error_too_short_6">PIN must be at least 6 digits</string>
     <string name="settings_import_title">Import</string>
     <string name="settings_import_subtitle">Add a backup to your messages or replace them</string>
-    <string name="settings_pinch_zoom_title">Pinch to zoom conversation text</string>
     <string name="settings_import_failed">Import failed: %s</string>
     <string name="settings_merge_title">Add to my messages</string>
     <string name="settings_merge_subtitle">Keeps what you have and adds the chats and messages from the backup</string>

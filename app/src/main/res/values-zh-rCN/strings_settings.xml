@@ -128,7 +128,6 @@
     <string name="settings_pin_error_too_short_6">PIN 码至少需要 6 位数字</string>
     <string name="settings_import_title">导入</string>
     <string name="settings_import_subtitle">将备份添加到消息中，或替换现有消息</string>
-    <string name="settings_pinch_zoom_title">双指缩放文字</string>
     <string name="settings_import_failed">导入失败：%s</string>
     <string name="settings_merge_title">添加到我的消息</string>
     <string name="settings_merge_subtitle">保留现有内容，并添加备份中的聊天和消息</string>

@@ -128,7 +128,6 @@
     <string name="settings_pin_error_too_short_6">PINは6桁以上である必要があります</string>
     <string name="settings_import_title">インポート</string>
     <string name="settings_import_subtitle">バックアップをメッセージに追加するか、置き換えます</string>
-    <string name="settings_pinch_zoom_title">ピンチで文字を拡大</string>
     <string name="settings_import_failed">インポートに失敗しました: %s</string>
     <string name="settings_merge_title">メッセージに追加</string>
     <string name="settings_merge_subtitle">今のメッセージを残し、バックアップのチャットとメッセージを追加します</string>

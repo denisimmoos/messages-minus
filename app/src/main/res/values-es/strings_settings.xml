@@ -128,7 +128,6 @@
     <string name="settings_pin_error_too_short_6">El PIN debe tener al menos 6 dígitos</string>
     <string name="settings_import_title">Importar</string>
     <string name="settings_import_subtitle">Añade una copia de seguridad a tus mensajes o reemplázalos</string>
-    <string name="settings_pinch_zoom_title">Pellizcar para ampliar el texto</string>
     <string name="settings_import_failed">Error al importar: %s</string>
     <string name="settings_merge_title">Añadir a mis mensajes</string>
     <string name="settings_merge_subtitle">Conserva lo que tienes y añade los chats y mensajes de la copia</string>

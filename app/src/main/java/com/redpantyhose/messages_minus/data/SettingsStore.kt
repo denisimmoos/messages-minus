@@ -52,7 +52,6 @@ class SettingsStore(context: Context) {
         const val KEY_RETENTION_TRASH = "retention_trash"
         const val KEY_RETENTION_BLOCKED = "retention_blocked_senders"
         const val KEY_UNREAD_AT_TOP_ENABLED = "unread_at_top_enabled"
-        const val KEY_PINCH_ZOOM = "pinch_zoom_enabled"
         const val KEY_NOTIF_CLEARED_PREFIX = "notif_cleared_"
         const val KEY_DELAYED_SENDING_ENABLED = "delayed_sending_enabled"
         const val KEY_DELAY_SECONDS = "delay_seconds"
@@ -100,18 +99,19 @@ class SettingsStore(context: Context) {
             "inbox_categories_enabled", "scheduled_messages_enabled", "font_family", "calendar_system",
             "default_sms_prompt_seen", "bubble_back_closes", "forwarding_enabled",
             "drafts_enabled", "emoji_button_enabled", "emoji_recents",
-            "notif_action_delete"
+            "notif_action_delete",
+            // #34: pinch and double-tap zoom in chats removed.
+            "pinch_zoom_enabled"
         )
 
         /** Per-conversation preferences of removed features: one key per chat. */
-        val RETIRED_KEY_PREFIXES = setOf("bubble_off_")
+        val RETIRED_KEY_PREFIXES = setOf("bubble_off_", "chat_zoom_")
 
         /** The stored keys an upgraded install drops. */
         fun staleKeys(stored: Set<String>): List<String> =
             stored.filter { key ->
                 key in RETIRED_KEYS || RETIRED_KEY_PREFIXES.any(key::startsWith)
             }
-        const val KEY_CHAT_ZOOM_PREFIX = "chat_zoom_"
         const val KEY_BACKUP_TREE_URI = "backup_tree_uri"
         const val KEY_PERIODIC_BACKUP = "periodic_backup_enabled"
         const val KEY_PERIODIC_BACKUP_INTERVAL = "periodic_backup_interval"
@@ -132,9 +132,6 @@ class SettingsStore(context: Context) {
         const val DEFAULTS_DELIVERY = false
         const val DEFAULTS_SIM_SUBSCRIPTION_ID = -1
         const val DEFAULTS_UNREAD_AT_TOP = false
-
-        /** Per-conversation key holding that chat's zoom (#348). */
-        fun chatZoomKey(conversationId: Long): String = "$KEY_CHAT_ZOOM_PREFIX$conversationId"
 
         /**
          * The calendar dates render in. There is no setting: it follows the
@@ -327,15 +324,6 @@ class SettingsStore(context: Context) {
     var nudgeCleanupDone: Boolean
         get() = prefs.getBoolean(KEY_NUDGE_CLEANUP_DONE, false)
         set(v) { prefs.edit().putBoolean(KEY_NUDGE_CLEANUP_DONE, v).apply() }
-
-    /**
-     * Whether pinching a chat scales its text (#348). On by default, and
-     * off means the gesture is not installed at all, so a two-finger drag
-     * scrolls like any other drag.
-     */
-    var pinchZoomEnabled: Boolean
-        get() = prefs.getBoolean(KEY_PINCH_ZOOM, true)
-        set(v) { prefs.edit().putBoolean(KEY_PINCH_ZOOM, v).apply(); _revision.value++ }
 
     /** Swipes and double-tap on a message bubble (#33). */
     var messageSwipeLeft: MessageGestureAction
@@ -562,13 +550,4 @@ class SettingsStore(context: Context) {
     var lastBackupDetail: String
         get() = prefs.getString(KEY_LAST_BACKUP_DETAIL, "") ?: ""
         set(v) { prefs.edit().putString(KEY_LAST_BACKUP_DETAIL, v).apply(); _revision.value++ }
-
-    /** The zoom the chat with [conversationId] was last left at (#348), so a
-     *  pinch survives leaving the chat and an app restart. */
-    fun chatZoomFor(conversationId: Long): Float =
-        prefs.getFloat(chatZoomKey(conversationId), 1f)
-
-    fun setChatZoomFor(conversationId: Long, zoom: Float) {
-        prefs.edit().putFloat(chatZoomKey(conversationId), zoom).apply()
-    }
 }

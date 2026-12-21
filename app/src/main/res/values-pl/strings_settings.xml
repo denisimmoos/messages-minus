@@ -136,7 +136,6 @@
     <string name="settings_pin_error_too_short_6">PIN musi składać się z co najmniej 6 cyfr</string>
     <string name="settings_import_title">Importuj</string>
     <string name="settings_import_subtitle">Dodaj kopię zapasową do wiadomości lub je zastąp</string>
-    <string name="settings_pinch_zoom_title">Powiększanie tekstu szczypaniem</string>
     <string name="settings_import_failed">Import nie powiódł się: %s</string>
     <string name="settings_merge_title">Dodaj do moich wiadomości</string>
     <string name="settings_merge_subtitle">Zachowuje obecne i dodaje czaty oraz wiadomości z kopii</string>

@@ -65,7 +65,6 @@ object SettingsSearch {
             R.string.settings_unread_top_title,
             R.string.settings_delivery_reports_title,
             R.string.settings_sim_indicator,
-            R.string.settings_pinch_zoom_title,
             R.string.settings_blocking_title,
             R.string.copy_title,
             R.string.message_gestures_title,

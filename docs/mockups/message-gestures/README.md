@@ -13,5 +13,5 @@
 Decided:
 - Same set-up as the inbox swipe: one action per gesture, each can be None.
 - Defaults like the inbox swipe: swipe left Archive, swipe right Trash. Double-tap starts as Share, which opens the Android share sheet straight away.
-- Double-tap on empty space between bubbles keeps zooming the text; on a bubble whose Double-tap is None it does nothing.
+- Double-tap on empty space between bubbles does nothing (chat zoom was removed in #34); on a bubble whose Double-tap is None it does nothing either.
 - No Reply/quote action: the app has no quote feature and SMS has no reply threads.

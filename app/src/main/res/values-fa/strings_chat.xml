@@ -142,7 +142,6 @@
     <string name="chat_search_next">تطابق بعدی</string>
     <string name="chat_search_counter">%1$d از %2$d</string>
     <string name="chat_scroll_to_latest">پیمایش به آخرین پیام</string>
-    <string name="access_zoom_reset">بزرگ‌نمایی %1$d%%، برای بازنشانی ضربه بزنید</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d عکس</item>
         <item quantity="other">%1$d عکس</item>

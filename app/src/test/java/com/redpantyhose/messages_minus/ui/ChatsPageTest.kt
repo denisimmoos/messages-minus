@@ -36,11 +36,12 @@ class ChatsPageTest {
                 "header:settings_chats_section_in_chat",
                 "row:copy_title",
                 "row:message_gestures_title",
-                "row:settings_link_behaviour_title", "row:settings_pinch_zoom_title",
+                "row:settings_link_behaviour_title",
                 "row:settings_sim_indicator",
                 "header:settings_chats_section_sending",
                 "row:settings_delayed_title",
                 "row:settings_delivery_reports_title",
+                "row:settings_map_links_title",
             ),
             layout(chats).take(14)
         )
@@ -79,7 +80,7 @@ class ChatsPageTest {
         for (row in listOf(
             R.string.settings_pinned_title, R.string.settings_unread_top_title,
             R.string.settings_blocking_title, R.string.settings_link_behaviour_title,
-            R.string.settings_pinch_zoom_title, R.string.settings_sim_indicator,
+            R.string.settings_sim_indicator,
             R.string.settings_delayed_title, R.string.settings_delivery_reports_title,
             R.string.copy_title, R.string.message_gestures_title,
         )) assertTrue("row $row is not searchable on the Chats page", row in searched)

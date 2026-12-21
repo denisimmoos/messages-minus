@@ -128,7 +128,6 @@
     <string name="settings_pin_error_too_short_6">PIN कम से कम 6 अंकों का होना चाहिए</string>
     <string name="settings_import_title">आयात करें</string>
     <string name="settings_import_subtitle">अपने संदेशों में बैकअप जोड़ें या उन्हें बदलें</string>
-    <string name="settings_pinch_zoom_title">टेक्स्ट ज़ूम के लिए पिंच करें</string>
     <string name="settings_import_failed">आयात विफल: %s</string>
     <string name="settings_merge_title">मेरे संदेशों में जोड़ें</string>
     <string name="settings_merge_subtitle">आपके संदेश रखता है और बैकअप की चैट और संदेश जोड़ता है</string>

@@ -130,7 +130,6 @@ Download: %1$s</string>
     <string name="settings_pin_error_too_short_6">Die PIN muss mindestens 6 Ziffern enthalten</string>
     <string name="settings_import_title">Importieren</string>
     <string name="settings_import_subtitle">Eine Sicherung zu Ihren Nachrichten hinzufügen oder sie ersetzen</string>
-    <string name="settings_pinch_zoom_title">Text per Pinch zoomen</string>
     <string name="settings_import_failed">Import fehlgeschlagen: %s</string>
     <string name="settings_merge_title">Zu meinen Nachrichten hinzufügen</string>
     <string name="settings_merge_subtitle">Behält alles und fügt die Chats und Nachrichten aus der Sicherung hinzu</string>

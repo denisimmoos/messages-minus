@@ -233,12 +233,6 @@ fun InboxSettingsScreen(
                     onClick = onOpenLinks
                 )
                 SettingsRow(
-                    position = RowPosition.MIDDLE,
-                    title = stringResource(R.string.settings_pinch_zoom_title),
-                    checked = vm.settings.pinchZoomEnabled,
-                    onChecked = { vm.settings.pinchZoomEnabled = it }
-                )
-                SettingsRow(
                     position = RowPosition.LAST,
                     title = stringResource(R.string.settings_sim_indicator),
                     subtitle = stringResource(R.string.settings_sim_indicator_desc),

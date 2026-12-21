@@ -282,11 +282,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setTheme(mode: String) { themeMode = mode }
 
-    /** Script hook (--ef chat_zoom 1.8): the zoom a chat opens at. 0 means "no
-     *  override", so ordinary launches keep the user's setting. A real pinch is
-     *  two-finger touch, which adb cannot inject. */
-    var debugChatZoom: Float = 0f
-
     private val _themeState = androidx.compose.runtime.mutableStateOf(settings.themeMode)
 
     // Observable accessibility-mode state; AccessibilityScreen updates it.
@@ -1533,7 +1528,6 @@ class MainActivity : FragmentActivity() {
             when (intent.getStringExtra("set_theme")) {
                 "dark", "light", "system", "amoled", "dynamic", "dynamic_amoled" -> bootVm.themeMode = intent.getStringExtra("set_theme")!!
             }
-            intent.getFloatExtra("chat_zoom", 0f).takeIf { it > 0f }?.let { bootVm.debugChatZoom = it }
         }
         applyPrivacyModeProbe(intent, bootVm)
         applyLockSessionProbe(intent)
@@ -2627,7 +2621,6 @@ onOpenAccessibility = { navRoute = "accessibility" },
             when (intent.getStringExtra("set_theme")) {
                 "dark", "light", "system", "amoled", "dynamic", "dynamic_amoled" -> vm.themeMode = intent.getStringExtra("set_theme")!!
             }
-            intent.getFloatExtra("chat_zoom", 0f).takeIf { it > 0f }?.let { vm.debugChatZoom = it }
         }
         applyPrivacyModeProbe(intent, vm)
         applyAppLockProbe(intent, vm)

@@ -144,7 +144,6 @@
     <string name="settings_pin_error_too_short_6">يجب أن يتألف الرقم السري من 6 أرقام على الأقل</string>
     <string name="settings_import_title">استيراد</string>
     <string name="settings_import_subtitle">أضف نسخة احتياطية إلى رسائلك أو استبدلها بها</string>
-    <string name="settings_pinch_zoom_title">تكبير نص المحادثة بالقرص</string>
     <string name="settings_import_failed">فشل الاستيراد: %s</string>
     <string name="settings_merge_title">أضف إلى رسائلي</string>
     <string name="settings_merge_subtitle">يحتفظ بما لديك ويضيف المحادثات والرسائل من النسخة الاحتياطية</string>

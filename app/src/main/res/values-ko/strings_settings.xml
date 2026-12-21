@@ -128,7 +128,6 @@
     <string name="settings_pin_error_too_short_6">PIN은 최소 6자리여야 합니다</string>
     <string name="settings_import_title">가져오기</string>
     <string name="settings_import_subtitle">백업을 메시지에 추가하거나 메시지를 바꿉니다</string>
-    <string name="settings_pinch_zoom_title">핀치로 텍스트 확대</string>
     <string name="settings_import_failed">가져오기 실패: %s</string>
     <string name="settings_merge_title">내 메시지에 추가</string>
     <string name="settings_merge_subtitle">현재 메시지를 유지하고 백업의 채팅과 메시지를 추가합니다</string>

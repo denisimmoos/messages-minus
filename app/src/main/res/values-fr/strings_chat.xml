@@ -136,7 +136,6 @@
     <string name="chat_search_next">Correspondance suivante</string>
     <string name="chat_search_counter">%1$d sur %2$d</string>
     <string name="chat_scroll_to_latest">Défiler jusqu\'au dernier message</string>
-    <string name="access_zoom_reset">Zoom %1$d%%, appuyez pour réinitialiser</string>
     <plurals name="chat_album_photos">
         <item quantity="one">%1$d photo</item>
         <item quantity="other">%1$d photos</item>

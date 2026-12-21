@@ -3,10 +3,10 @@ package com.redpantyhose.messages_minus.ui
 /**
  * Zoom and pan rules for the full-screen picture viewer (#460).
  *
- * The viewer transforms a graphics layer: unlike the chat's pinch zoom (#348),
- * which scales text and lets the bubbles re-lay out, a picture has one layout
- * and only its pixels change size. Kept as plain floats so the rules can be
- * tested without a Compose runtime.
+ * The viewer transforms a graphics layer: the picture has one layout and only
+ * its pixels change size. This is the only zoom in the app; chats always show
+ * text at the system and Accessibility size (#34). Kept as plain floats so the
+ * rules can be tested without a Compose runtime.
  */
 internal object ViewerZoom {
 

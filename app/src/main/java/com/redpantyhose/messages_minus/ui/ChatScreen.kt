@@ -286,10 +286,6 @@ internal fun restoredDraft(saved: String?, alreadyLoaded: Boolean): String? =
         else -> saved
     }
 
-/** The visible rows in the shape [ChatZoom.anchorAt] takes. */
-private fun LazyListState.zoomItems(): List<ChatZoom.Item> =
-    layoutInfo.visibleItemsInfo.map { ChatZoom.Item(it.index, it.offset, it.size) }
-
 /** Partial-text copy (#231). The message text is shown in a dialog inside a
  *  SelectionContainer: the system handles and the Copy/Share toolbar then work
  *  normally, and the chat keeps its own long-press behaviour instead of losing
@@ -803,90 +799,6 @@ fun ChatScreen(
         vmContacts.filter { it.workProfile }.map { phoneKey(it.number) }.toSet()
     }
     val listState = rememberLazyListState()
-    // #348: pinch scales the message text and lets the bubbles re-lay out. The
-    // zoom is remembered per conversation, in settings, so it survives leaving
-    // the chat and an app restart.
-    var zoom by rememberSaveable(conversationId) {
-        mutableFloatStateOf(
-            ChatZoom.fontScale(
-                vm.debugChatZoom.takeIf { it > 0f } ?: vm.settings.chatZoomFor(conversationId)
-            )
-        )
-    }
-    val baseDensity = LocalDensity.current
-    val zoomedDensity = remember(baseDensity, zoom) {
-        Density(baseDensity.density, baseDensity.fontScale * ChatZoom.fontScale(zoom))
-    }
-    var anchorJob by remember { mutableStateOf<Job?>(null) }
-    // Held outside the gesture handler: Compose restarts a `pointerInput` block
-    // whenever its lambda changes, and this chat recomposes on every zoom step.
-    val pinch = remember(conversationId) { ChatZoom.Pinch() }
-    val pinchZoomEnabled = vm.settings.pinchZoomEnabled
-    // Every row changes height when the scale changes, and the list keeps its
-    // scroll offset, so the message under the fingers slides away. Re-anchor it:
-    // note the row under the touch point, then scroll back so that same point of
-    // that row is back under it once the new layout is in place.
-    fun zoomAnchored(target: Float, y: Float) {
-        if (target == zoom) return
-        val anchor = ChatZoom.anchorAt(y, listState.zoomItems())
-        zoom = target
-        if (anchor == null) return
-        anchorJob?.cancel()
-        anchorJob = scope.launch {
-            withFrameNanos { }
-            val item = listState.layoutInfo.visibleItemsInfo
-                .firstOrNull { it.index == anchor.index } ?: return@launch
-            listState.scrollBy(
-                ChatZoom.anchorScroll(
-                    y, anchor, ChatZoom.Item(item.index, item.offset, item.size)
-                )
-            )
-        }
-    }
-    // The pinch is handled here rather than with `Modifier.transformable`: a
-    // lazy list's own scroll gesture gets pointer events first and consumes the
-    // drag, which cancels a transform gesture for the whole touch sequence. A
-    // real pinch almost always starts with one finger landing before the other,
-    // so that cancellation was the norm and the chat only zoomed when both
-    // fingers landed on the same frame (#348).
-    //
-    // So: watch in the Initial pass, measure the finger spread from the moment
-    // the second finger lands (no zoom is lost to a slop gate), and consume the
-    // two-finger events so the list cannot scroll out from under the gesture.
-    // Single-finger events are left alone, and a two-finger drag that does not
-    // change the spread is not consumed either, so it still scrolls.
-    suspend fun PointerInputScope.pinchToZoom() {
-        val slop = viewConfiguration.touchSlop
-        awaitPointerEventScope {
-            while (true) {
-                val event = awaitPointerEvent(PointerEventPass.Initial)
-                val pressed = event.changes.filter { it.pressed }
-                if (pressed.size != 2) {
-                    pinch.clear()
-                    continue
-                }
-                val a = pressed[0].position
-                val b = pressed[1].position
-                val spread = ChatZoom.spread(b.x - a.x, b.y - a.y)
-                if (!pinch.tracking) {
-                    pinch.begin(spread, zoom)
-                    continue
-                }
-                if (abs(spread - pinch.startSpread) < slop) continue
-                zoomAnchored(pinch.zoomFor(spread), (a.y + b.y) / 2f)
-                event.changes.forEach { it.consume() }
-            }
-        }
-    }
-    LaunchedEffect(conversationId) {
-        snapshotFlow { zoom }.collectLatest { value ->
-            delay(400)
-            vm.settings.setChatZoomFor(conversationId, ChatZoom.fontScale(value))
-        }
-    }
-    DisposableEffect(conversationId) {
-        onDispose { vm.settings.setChatZoomFor(conversationId, ChatZoom.fontScale(zoom)) }
-    }
     // The whole thread loads up front. Chunking history made scrolling stop at
     // every page while opening a chat fired a burst of prepends that flickered
     // the list (#406, and the open-flicker report before it).
@@ -2168,23 +2080,9 @@ fun ChatScreen(
                 .containerRise()
         ) {
             val revealed = remember { mutableStateListOf<Long>() }
-            CompositionLocalProvider(LocalDensity provides zoomedDensity) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier
-                    .fillMaxSize()
-                    // Off means the handler is not installed, so two fingers
-                    // scroll the list instead of being captured by the zoom.
-                    .pointerInput(conversationId, pinchZoomEnabled) {
-                        if (pinchZoomEnabled) pinchToZoom()
-                    }
-                    .pointerInput(conversationId) {
-                        detectTapGestures(
-                            onDoubleTap = { offset ->
-                                zoomAnchored(ChatZoom.doubleTapTarget(zoom), offset.y)
-                            }
-                        )
-                    },
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
@@ -2311,32 +2209,6 @@ fun ChatScreen(
                             )
                         }
                     }
-                }
-            }
-            }
-            // The pinch has no other feedback, so a pill says where the zoom is
-            // and gives one tap back to 100% (a second pinch to undo is the
-            // "takes too much work" part).
-            if (!ChatZoom.isDefault(zoom)) {
-                Surface(
-                    onClick = { zoom = ChatZoom.DEFAULT },
-                    shape = RoundedCornerShape(50),
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(end = 12.dp, top = 8.dp)
-                        .semantics {
-                            contentDescription = context.getString(
-                                R.string.access_zoom_reset, ChatZoom.percent(zoom)
-                            )
-                        }
-                ) {
-                    Text(
-                        text = "${ChatZoom.percent(zoom)}%",
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                    )
                 }
             }
 
