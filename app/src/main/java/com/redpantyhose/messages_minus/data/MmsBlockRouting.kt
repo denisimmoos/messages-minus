@@ -12,8 +12,10 @@ object MmsBlockRouting {
 
     enum class Decision { DELIVER, BLOCKED_NUMBER }
 
-    fun decide(isMe: Boolean, addressBlocked: Boolean): Decision =
-        when (InboundIngest.classify(addressBlocked, isMe)) {
+    /** A [group] is delivered whoever wrote: marking one member as spam must not
+     *  hide everybody's chat. */
+    fun decide(isMe: Boolean, addressBlocked: Boolean, group: Boolean = false): Decision =
+        when (InboundIngest.classify(addressBlocked && !group, isMe)) {
             InboundKind.BLOCKED_NUMBER -> Decision.BLOCKED_NUMBER
             InboundKind.NORMAL -> Decision.DELIVER
         }

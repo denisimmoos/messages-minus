@@ -193,6 +193,11 @@ object HeaderField {
     const val RETRIEVE_STATUS_ERROR_PERMANENT_CONTENT_UNSUPPORTED = 0xE3
     const val RETRIEVE_STATUS_ERROR_END = 0xFF
 
+    /** False for a missing status, and for the range the carrier may still recover from. */
+    fun isPermanentRetrieveError(status: Int?): Boolean =
+        status != null && status != RETRIEVE_STATUS_OK &&
+            status !in RETRIEVE_STATUS_ERROR_TRANSIENT_FAILURE until RETRIEVE_STATUS_ERROR_PERMANENT_FAILURE
+
     private val MESSAGE_CLASS_NAMES = mapOf(
         MESSAGE_CLASS_PERSONAL to MESSAGE_CLASS_PERSONAL_STR,
         MESSAGE_CLASS_ADVERTISEMENT to MESSAGE_CLASS_ADVERTISEMENT_STR,

@@ -29,6 +29,8 @@
     <string name="mms_download_text">通信事業者が取得しています</string>
     <string name="mms_download_failed_title">メッセージをダウンロードできませんでした</string>
     <string name="mms_download_failed_text">通信事業者がエラーを報告しました。タップして再試行します。</string>
+    <string name="mms_download_large_text">このメッセージはサイズが大きいです。タップしてダウンロードします。</string>
+    <string name="mms_unknown_sender">不明な送信者</string>
     <string name="chat_media_contact">連絡先</string>
     <string name="chat_media_audio">音声</string>
     <string name="chat_media_camera">カメラ</string>

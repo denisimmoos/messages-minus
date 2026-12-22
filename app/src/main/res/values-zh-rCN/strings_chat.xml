@@ -28,6 +28,8 @@
     <string name="mms_download_text">运营商正在获取</string>
     <string name="mms_download_failed_title">无法下载信息</string>
     <string name="mms_download_failed_text">运营商报告了错误。点按重试。</string>
+    <string name="mms_download_large_text">这条信息较大。点按即可下载。</string>
+    <string name="mms_unknown_sender">未知发件人</string>
     <string name="chat_media_contact">联系人</string>
     <string name="chat_media_audio">音频</string>
     <string name="chat_media_camera">相机</string>

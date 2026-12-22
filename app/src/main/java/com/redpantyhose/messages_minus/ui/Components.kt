@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
@@ -133,12 +134,12 @@ fun conversationAvatarSpec(
     groupTitle: String
 ): ConversationAvatarSpec {
     // A generated group title is the members' names joined with ", "; a title
-    // the user typed is a single name.
-    val title = groupTitle.ifBlank { name }
-    val members = title.split(", ").map { it.trim() }.filter { it.isNotEmpty() }
+    // the user typed is a single name. A contact can hold a comma too
+    // ("Weber, Anna"), so only a group's title is split.
+    val members = groupTitle.split(", ").map { it.trim() }.filter { it.isNotEmpty() }
     return when {
         members.size > 1 ->
-            ConversationAvatarSpec(title, members.take(4).mapNotNull { avatarInitials(it) }, true)
+            ConversationAvatarSpec(groupTitle, members.take(4).mapNotNull { avatarInitials(it) }, true)
         groupTitle.isNotBlank() ->
             ConversationAvatarSpec(groupTitle, listOfNotNull(avatarInitials(groupTitle)), true)
         name != address ->
@@ -450,8 +451,10 @@ private fun isYesterday(ts: Long): Boolean =
 fun UnreadBadge(count: Int, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .size(20.dp)
+            .height(20.dp)
+            .widthIn(min = 20.dp)
             .background(MaterialTheme.colorScheme.primary, CircleShape)
+            .padding(horizontal = 3.dp)
             .clearAndSetSemantics {},
         contentAlignment = Alignment.Center
     ) {

@@ -60,6 +60,16 @@ object ConversationShortcut {
     internal fun publishedShortcutIds(context: Context): List<String> =
         publishedShortcuts(context).map { it.id }.sorted()
 
+    /** Takes every chat's name and picture out of the launcher and Android's Conversations. */
+    internal fun removeAll(context: Context) {
+        try {
+            val ids = publishedShortcutIds(context)
+            if (ids.isNotEmpty()) ShortcutManagerCompat.removeLongLivedShortcuts(context, ids)
+        } catch (e: Exception) {
+            android.util.Log.w("ConversationShortcut", "remove shortcuts: $e")
+        }
+    }
+
     /**
      * The picture each published shortcut shows, for Diagnostics: a contact
      * photo edit is otherwise only visible in a masked pixel, which no

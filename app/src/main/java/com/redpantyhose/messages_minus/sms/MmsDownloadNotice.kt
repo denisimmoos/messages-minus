@@ -84,8 +84,10 @@ internal object MmsDownloadNotice {
      * Quiet by design: it is information about a message the user may not even
      * know about, so it belongs in the shade rather than in front of whatever
      * they were doing.
+     *
+     * [large] is a message that was never asked for because of its size.
      */
-    fun fail(context: Context, rowId: Long) {
+    fun fail(context: Context, rowId: Long, large: Boolean = false) {
         if (rowId <= 0) return
         NotificationHelper.ensureDownloadChannels(context)
         val retry = PendingIntent.getBroadcast(
@@ -111,7 +113,11 @@ internal object MmsDownloadNotice {
         val notification = NotificationCompat.Builder(context, NotificationChannels.MMS_DOWNLOAD_FAILED)
             .setSmallIcon(R.drawable.ic_stat_message)
             .setContentTitle(context.getString(R.string.mms_download_failed_title))
-            .setContentText(context.getString(R.string.mms_download_failed_text))
+            .setContentText(
+                context.getString(
+                    if (large) R.string.mms_download_large_text else R.string.mms_download_failed_text
+                )
+            )
             .setContentIntent(retry)
             .setDeleteIntent(dismiss)
             .setAutoCancel(true)

@@ -68,9 +68,7 @@ fun AddPeopleScreen(
         existing = vm.conversationRecipients(conversationId).mapTo(HashSet(), ::phoneKey)
     }
 
-    val filtered = candidates.filter {
-        it.name.contains(query, ignoreCase = true) || it.number.contains(query)
-    }
+    val filtered = candidates.filter { contactMatchesQuery(it.name, it.number, query) }
 
     Scaffold(
         topBar = {

@@ -51,7 +51,7 @@ class UndoSnackbarWiringTest {
             "archiveWithUndo",
             "markReadWithUndo",
             "pinWithUndo",
-            "trashSelection",
+            "deleteChats",
             "archiveSelection"
         ).forEach { funName ->
             val body = Regex("fun $funName\\([^)]*\\) \\{([\\s\\S]*?)\\n    \\}")

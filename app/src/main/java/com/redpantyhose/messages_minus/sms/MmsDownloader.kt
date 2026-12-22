@@ -65,7 +65,7 @@ internal object MmsDownloader {
      * Largest announced PDU an *unattended* fetch will pull down. A carrier's
      * own cap is a few hundred KB; an announcement claiming megabytes is
      * either a provider glitch or a message nobody should pay roaming rates
-     * to discover — it stays announced for a manual retry either way.
+     * to discover. The user is told once and a tap fetches it.
      */
     const val MAX_AUTO_DOWNLOAD_BYTES = 1_048_576L
 
@@ -126,9 +126,6 @@ internal object MmsDownloader {
     private fun stagingFile(context: Context, rowId: Long) =
         MmsStaging.file(context, MmsStaging.nameFor(rowId))
 
-    /** A refusal PDU is a handful of header bytes; a real message is far larger. */
-    private const val REFUSAL_PDU_MAX_BYTES = 512
-
     /**
      * Turns the PDU the platform wrote for [rowId] into a stored message: the
      * downloaded `m-retrieve-conf` replaces the announcement row. Returns false
@@ -154,10 +151,9 @@ internal object MmsDownloader {
             if (retrieved == null) {
                 val reason = parser.failureReason ?: "no reason recorded"
                 MmsTrace.w(TAG, "MMS $rowId: downloaded PDU is unreadable (${bytes.size} bytes): $reason")
-                // A few dozen bytes is the carrier's refusal notice, never a
-                // message; keeping the announcement would re-request it on every
-                // start forever.
-                if (bytes.size < REFUSAL_PDU_MAX_BYTES) {
+                // Only a refusal the carrier calls final removes the announcement.
+                // Anything else is asked for again until the budget is spent.
+                if (HeaderField.isPermanentRetrieveError(parser.retrieveStatus)) {
                     MmsFacade.store(context).delete(Uri.parse(MmsSupport.messageContentUri(rowId)))
                     MmsTrace.i(TAG, "MMS $rowId: carrier no longer has the message, announcement removed")
                     return true
@@ -170,12 +166,24 @@ internal object MmsDownloader {
             if (retrieved.messageType == MessageType.RETRIEVE_CONF &&
                 status != null && status != HeaderField.RETRIEVE_STATUS_OK
             ) {
+                if (!HeaderField.isPermanentRetrieveError(status)) {
+                    MmsTrace.w(TAG, "MMS $rowId: temporary carrier error (retrieve-status 0x%02X)".format(status))
+                    return false
+                }
                 store.delete(announcement)
                 MmsTrace.i(
                     TAG,
                     "MMS $rowId: carrier refused the download (retrieve-status 0x%02X), announcement removed"
                         .format(status),
                 )
+                return true
+            }
+            val messageId = retrieved.headers.textOrNull(HeaderField.MESSAGE_ID)
+            if (!messageId.isNullOrBlank() &&
+                MmsProviderReader(context.contentResolver).hasDownloaded(messageId, subscriptionId)
+            ) {
+                store.delete(announcement)
+                MmsTrace.i(TAG, "MMS $rowId: already downloaded, repeated announcement removed")
                 return true
             }
             val stored = store.persist(retrieved, MmsBox.INBOX, subscriptionId)
@@ -231,7 +239,7 @@ internal object MmsDownloader {
         // user's tap on the failure notice re-arms it.
         val eligible = ArrayList<MmsSupport.PendingDownload>(rows.size)
         val now = System.currentTimeMillis()
-        val deadline = MmsDownloadProbe.noticeTimeoutOr(MmsDownloadNotice.TIMEOUT_MS)
+        val deadline = inFlightTimeout()
         for (row in rows) {
             val key = MmsSupport.messageContentUri(row.id)
             if (!budget.spent(key)) {
@@ -293,7 +301,7 @@ internal object MmsDownloader {
     /**
      * Asks the platform to fetch the announced MMS [row] from its
      * Content-Location. Refused while a previous attempt for the same message
-     * is still inside its backoff window, once its budget is spent, impossible
+     * is still running or inside its backoff window, once its budget is spent, impossible
      * at all without a location, and — for unattended requests — while
      * roaming or when the announced size is over [MAX_AUTO_DOWNLOAD_BYTES].
      * [userInitiated] retries skip that last gate.
@@ -303,6 +311,20 @@ internal object MmsDownloader {
         row: MmsSupport.PendingDownload,
         userInitiated: Boolean = false,
     ): Boolean {
+        val key = MmsSupport.messageContentUri(row.id)
+        // The running transfer writes the staging file, so neither its file nor its
+        // notice may be touched by a sweep that happens meanwhile.
+        if (budget(context).inFlight(key, System.currentTimeMillis(), inFlightTimeout())) {
+            MmsTrace.i(TAG, "MMS download for $key is still running, not requested again")
+            return false
+        }
+        val large = !userInitiated && row.sizeBytes > MAX_AUTO_DOWNLOAD_BYTES &&
+            budget(context).attempts(key) == 0
+        if (large) {
+            MmsTrace.i(TAG, "MMS $key is large (announced ${row.sizeBytes}B), left to the user")
+            if (budget(context).fail(key)) MmsDownloadNotice.fail(context, row.id, large = true)
+            return false
+        }
         val started = startTransfer(context, row, userInitiated)
         // A refusal means nothing is in flight, so a spinner still standing for
         // this row is stale: it was posted by the last transfer, and that one has
@@ -311,6 +333,10 @@ internal object MmsDownloader {
         return started
     }
 
+    private fun inFlightTimeout() = MmsDownloadProbe.noticeTimeoutOr(MmsDownloadNotice.TIMEOUT_MS)
+
+    /** One at a time: two sweeps must not both request the same row. */
+    @Synchronized
     private fun startTransfer(
         context: Context,
         row: MmsSupport.PendingDownload,
@@ -328,7 +354,11 @@ internal object MmsDownloader {
         // :mms receive path already refuses to auto-download while roaming,
         // and this downloader was the one route around it.
         val roaming = isRoaming(context, row.subscriptionId)
-        if (!autoRequestAllowed(roaming, row.sizeBytes, userInitiated)) {
+        val key = MmsSupport.messageContentUri(row.id)
+        val budget = budget(context)
+        // A message the user already asked for keeps its automatic retries.
+        val asked = userInitiated || budget.attempts(key) > 0
+        if (!autoRequestAllowed(roaming, if (asked) -1 else row.sizeBytes, userInitiated)) {
             MmsTrace.i(
                 TAG,
                 "MMS download for ${row.id} deferred (roaming=$roaming, " +
@@ -336,14 +366,13 @@ internal object MmsDownloader {
             )
             return false
         }
-        val key = MmsSupport.messageContentUri(row.id)
-        val budget = budget(context)
         if (budget.spent(key)) {
             MmsTrace.i(TAG, "MMS download for $key was given up on, not requesting it again")
             MmsStaging.release(context, MmsStaging.nameFor(row.id))
             return false
         }
         val now = System.currentTimeMillis()
+        if (budget.inFlight(key, now, inFlightTimeout())) return true
         val attempt = attempts.computeIfAbsent(key) { Attempt() }
         if (!MmsDownloadProbe.overridesBackoff && !MmsRetry.shouldRetryNow(
                 MmsRetry.AUTO_RETRY, budget.attempts(key), attempt.lastAt, now
@@ -392,7 +421,7 @@ internal object MmsDownloader {
             MmsDownloadNotice.show(
                 context,
                 row.id,
-                MmsDownloadProbe.noticeTimeoutOr(MmsDownloadNotice.TIMEOUT_MS),
+                inFlightTimeout(),
             )
             // The destination is named on this line because a provider row here is the
             // difference between a download that works and one that fails with

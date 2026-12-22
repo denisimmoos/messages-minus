@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_advanced_permanent_delete">Endgültig löschen</string>
     <string name="settings_advanced_permanent_delete_on">Endgültiges Löschen ist aktiviert. Diese Unterhaltung und ihre Nachrichten werden sofort von Ihrem Gerät entfernt — nicht in den Papierkorb verschoben — und können nicht wiederhergestellt werden.</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="one">Endgültiges Löschen ist aktiviert. %1$d Unterhaltung und ihre Nachrichten werden sofort von Ihrem Gerät entfernt — nicht in den Papierkorb verschoben — und können nicht wiederhergestellt werden.</item>
+        <item quantity="other">Endgültiges Löschen ist aktiviert. %1$d Unterhaltungen und ihre Nachrichten werden sofort von Ihrem Gerät entfernt — nicht in den Papierkorb verschoben — und können nicht wiederhergestellt werden.</item>
+    </plurals>
     <string name="diagnostics_title">Diagnose</string>
     <string name="diagnostics_copy">Kopieren</string>
     <string name="diagnostics_clip_label">Messages-Diagnose</string>

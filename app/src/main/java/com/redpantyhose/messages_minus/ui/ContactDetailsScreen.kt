@@ -249,11 +249,24 @@ onBack: () -> Unit,
     // typing inserts into the middle of it.
     var draft by remember { mutableStateOf(TextFieldValue("")) }
 
-    BackHandler(onBack = onBack)
+    fun commitName() {
+        if (!renaming) return
+        renaming = false
+        // An untouched name must stay the generated one, which follows the
+        // members. Blank clears the override, restoring the derived name.
+        if (draft.text != groupTitle) vm.setGroupTitle(conversationId, draft.text)
+    }
+
+    fun leave() {
+        commitName()
+        onBack()
+    }
+
+    BackHandler(onBack = ::leave)
 
     Scaffold(
         topBar = {
-            DetailsTopBar(onBack)
+            DetailsTopBar(::leave)
         }
     ) { padding ->
         Column(
@@ -322,12 +335,6 @@ onBack: () -> Unit,
                     // a blur after it has genuinely held focus counts.
                     var hadFocus by remember { mutableStateOf(false) }
                     LaunchedEffect(Unit) { focusRequester.requestFocus() }
-                    fun commit() {
-                        if (!renaming) return
-                        renaming = false
-                        // Blank clears the override, restoring the derived name.
-                        vm.setGroupTitle(conversationId, draft.text)
-                    }
                     // Borderless and centred: an outlined box in the middle of the
                     // header reads as a separate dialog-ish thing, and a
                     // left-aligned name would jump when the field takes over.
@@ -349,13 +356,13 @@ onBack: () -> Unit,
                             cursorColor = MaterialTheme.colorScheme.primary
                         ),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(onDone = { commit() }),
+                        keyboardActions = KeyboardActions(onDone = { commitName() }),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp)
                             .focusRequester(focusRequester)
                             .onFocusChanged {
-                                if (it.isFocused) hadFocus = true else if (hadFocus) commit()
+                                if (it.isFocused) hadFocus = true else if (hadFocus) commitName()
                             }
                     )
                 } else {

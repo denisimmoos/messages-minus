@@ -846,4 +846,29 @@ class PduParserTest {
         )
         assertNull(parse(bytes))
     }
+
+    @Test
+    fun onlyAFinalRetrieveErrorIsPermanent() {
+        for (status in listOf(
+            null, HeaderField.RETRIEVE_STATUS_OK, HeaderField.RETRIEVE_STATUS_ERROR_TRANSIENT_FAILURE,
+            HeaderField.RETRIEVE_STATUS_ERROR_TRANSIENT_NETWORK_PROBLEM,
+        )) assertEquals(false, HeaderField.isPermanentRetrieveError(status))
+        for (status in listOf(
+            HeaderField.RETRIEVE_STATUS_ERROR_PERMANENT_FAILURE,
+            HeaderField.RETRIEVE_STATUS_ERROR_PERMANENT_MESSAGE_NOT_FOUND,
+        )) assertTrue(HeaderField.isPermanentRetrieveError(status))
+    }
+
+    @Test
+    fun theRetrieveStatusOutlivesAPduThatCannotBeRead() {
+        val bytes = wsp {
+            appendOctet(HeaderField.MESSAGE_TYPE)
+            appendOctet(MessageType.RETRIEVE_CONF)
+            appendOctet(HeaderField.RETRIEVE_STATUS)
+            appendOctet(HeaderField.RETRIEVE_STATUS_ERROR_PERMANENT_MESSAGE_NOT_FOUND)
+        }
+        val parser = PduParser(bytes, nowSeconds = { now })
+        val _ = parser.parse()
+        assertEquals(HeaderField.RETRIEVE_STATUS_ERROR_PERMANENT_MESSAGE_NOT_FOUND, parser.retrieveStatus)
+    }
 }

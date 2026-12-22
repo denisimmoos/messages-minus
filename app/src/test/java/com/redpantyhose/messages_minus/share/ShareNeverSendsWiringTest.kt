@@ -18,7 +18,7 @@ class ShareNeverSendsWiringTest {
 
     @Test
     fun sharedMediaWaitsInTheComposer() {
-        val effect = chat.substringAfter("LaunchedEffect(conversationId, initialDraft, initialMedia) {")
+        val effect = chat.substringAfter("LaunchedEffect(conversationId, initialMedia) {")
             .substringBefore("LaunchedEffect(")
         assertFalse(effect.contains("vm.send"))
         assertTrue(effect.contains("pendingMedia.addAll(initialMedia"))
@@ -38,6 +38,22 @@ class ShareNeverSendsWiringTest {
         assertTrue(route.contains("pendingShareBody = body"))
         assertTrue(route.contains("pendingShareMedia = media"))
         assertTrue(route.contains("pendingOpenAddress = address"))
+    }
+
+    /** A chat saves nothing before its stored draft is in, and then compares with that draft. */
+    @Test
+    fun sharedTextIsSavedLikeTypedText() {
+        assertTrue(chat.contains("if (draftLoaded && initialDraft.isNotBlank())"))
+        assertTrue(chat.contains("lastSavedDraft = current.draft\n"))
+        assertFalse(chat.contains("lastSavedDraft == null"))
+    }
+
+    @Test
+    fun aShareOpenedAgainFromRecentsBringsNoContent() {
+        val route = activity.substringAfter("private fun applyRoute(").substringBefore("override fun ")
+        assertTrue(route.contains("Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY"))
+        assertTrue(route.contains("if (replayed) \"\" else"))
+        assertTrue(route.contains("if (replayed) emptyList() else"))
     }
 
     @Test

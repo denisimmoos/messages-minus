@@ -156,7 +156,9 @@ object ScheduledNotifications {
             .setContentText(
                 if (privacy) context.getString(R.string.notif_scheduled_private) else row.body
             )
-            .setSubText(String.format(context.getString(R.string.notif_scheduled_to), label))
+            .setSubText(
+                if (privacy) null else String.format(context.getString(R.string.notif_scheduled_to), label)
+            )
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setOngoing(true)

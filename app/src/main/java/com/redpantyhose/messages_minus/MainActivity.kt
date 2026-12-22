@@ -50,8 +50,10 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -148,9 +150,11 @@ import com.redpantyhose.messages_minus.ui.ListRowSpread
 import com.redpantyhose.messages_minus.ui.LocalContainerProgress
 import com.redpantyhose.messages_minus.ui.LocalListRowSpread
 import com.redpantyhose.messages_minus.ui.NewerDataDialog
+import com.redpantyhose.messages_minus.ui.PendingAttachments
 import com.redpantyhose.messages_minus.ui.PermissionSetupRoute
 import com.redpantyhose.messages_minus.ui.PermissionsSettingsScreen
 import com.redpantyhose.messages_minus.ui.ScrollReset
+import com.redpantyhose.messages_minus.ui.SingleFlight
 import com.redpantyhose.messages_minus.ui.directionalStyle
 import com.redpantyhose.messages_minus.ui.theme.LocalReduceMotion
 import com.redpantyhose.messages_minus.ui.verifyForAppUnlock
@@ -173,6 +177,17 @@ private const val CONTACT_RELOAD_DEBOUNCE_MS = 500L
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val repo: Repository = (app as MessagesApplication).repository
     val settings = repo.settings
+
+    /** What waits in the composers; see [PendingAttachments]. */
+    internal val attachments = PendingAttachments<Uri>(Uri::toString, Uri::parse)
+
+    /** Deletes this app's own copy of a photo or shared file that will not be sent. */
+    fun discardCopy(uri: Uri) {
+        val app = getApplication<Application>()
+        if (uri.authority != "${app.packageName}.fileprovider") return
+        if (uri.pathSegments.firstOrNull() !in setOf("camera", "shared")) return
+        val _ = runCatching { app.contentResolver.delete(uri, null, null) }
+    }
 
     // A throw escaping a fire-and-forget launch on a bare SupervisorJob reaches
     // the default uncaught handler and kills the process. Record it as a crash
@@ -376,6 +391,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setRead(id: Long, read: Boolean) = scope.launch(Dispatchers.IO) { repo.setReadSuspend(id, read) }
 
     fun deleteConversation(id: Long) = scope.launch(Dispatchers.IO) {
+        NotificationHelper.clearConversationNotification(getApplication(), id)
         if (settings.permanentDeleteEnabled) {
             repo.deleteConversationSuspend(id)
             NotificationHelper.deleteConversationChannels(
@@ -386,7 +402,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun restoreFromTrash(id: Long) = scope.launch(Dispatchers.IO) { repo.restoreFromTrashSuspend(id) }
+    /** [archived] true puts it back in the Archive, for the undo of a delete made there. */
+    fun restoreFromTrash(id: Long, archived: Boolean = false) =
+        scope.launch(Dispatchers.IO) { repo.restoreFromTrashSuspend(id, archived) }
 
     fun deleteForever(id: Long) = scope.launch(Dispatchers.IO) {
         repo.deleteConversationSuspend(id)
@@ -571,6 +589,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun send(conversationId: Long, body: String, subId: Int = settings.simSubscriptionId) {
         scope.launch {
+            // A location and a contact sent as text come here straight from their dialogs.
+            val address = repo.conversationByIdSuspend(conversationId)?.address ?: return@launch
+            if (isNumberBlocked(address)) {
+                Toast.makeText(
+                    getApplication(), R.string.chat_blocked_send, Toast.LENGTH_SHORT
+                ).show()
+                return@launch
+            }
             ConversationSender.sendText(getApplication(), conversationId, body, subId) {
                 NotificationHelper.playSentSound(getApplication())
             }
@@ -633,9 +659,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     }.getOrNull().orEmpty()
                 )
             }
-            val stored = repo.sendMediaAlbum(
-                conversationId, kinds, uris.map { it.toString() }, caption
-            )
+            val stored = try {
+                repo.sendMediaAlbum(conversationId, kinds, uris.map { it.toString() }, caption)
+            } catch (e: android.database.SQLException) {
+                android.util.Log.w("MmsSend", "album not stored", e)
+                Toast.makeText(
+                    getApplication(), R.string.message_status_failed, Toast.LENGTH_SHORT
+                ).show()
+                emptyList()
+            }
             if (stored.isEmpty()) return@launch onStored(0)
             // The rows exist now, so the composer may stop holding the pictures
             // and their caption; the hand-off below only decides the status.
@@ -736,12 +768,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    private val retrying = SingleFlight()
+
     fun retryMessage(messageId: Long) {
         scope.launch {
-            val msg = repo.messageByIdSuspend(messageId) ?: return@launch
-            val convo = repo.conversationByIdSuspend(msg.conversationId) ?: return@launch
-            if (!isPhoneNumber(convo.address)) return@launch
-            repo.markMessageStatusSuspend(messageId, "sending")
+            // The label stays for a moment after the first tap; a second one must not send again.
+            if (!retrying.begin()) return@launch
+            val msg = try {
+                val failed = repo.messageByIdSuspend(messageId)?.takeIf { it.status == "failed" }
+                    ?: return@launch
+                val convo = repo.conversationByIdSuspend(failed.conversationId) ?: return@launch
+                if (!isPhoneNumber(convo.address)) return@launch
+                repo.markMessageStatusSuspend(messageId, "sending")
+                failed
+            } finally {
+                retrying.end()
+            }
             val handedOff = MessageResend.handOff(getApplication(), msg, settings.simSubscriptionId)
             if (!handedOff) repo.markMessageStatusSuspend(messageId, "failed")
         }
@@ -971,6 +1013,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun unarchiveConversation(id: Long) = scope.launch(Dispatchers.IO) { repo.setArchivedSuspend(id, false) }
 
     fun saveDraft(conversationId: Long, draft: String) {
+        repo.rememberDraft(conversationId, draft)
         scope.launch(Dispatchers.IO) { repo.saveDraft(conversationId, draft) }
     }
 
@@ -978,6 +1021,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      *  ended up with nothing to show. Sequential so the emptiness check sees the
      *  draft we just wrote (and keeps a chat that still has one). */
     fun saveDraftAndMaybeTrash(conversationId: Long, draft: String) {
+        repo.rememberDraft(conversationId, draft)
         scope.launch(Dispatchers.IO) {
             repo.saveDraft(conversationId, draft)
             repo.trashConversationIfEmptySuspend(conversationId)
@@ -1322,6 +1366,7 @@ private const val STATE_ADDRESS = "open_address"
 private const val STATE_PRIVATELY = "open_privately"
 private const val STATE_SHARE_BODY = "share_body"
 private const val STATE_SHARE_MEDIA = "share_media"
+private const val STATE_ATTACHMENTS = "attachments"
 
 /** App lock hides the messages from everyone but the owner, so the recents
  *  thumbnail and screenshots are covered by it as well as by privacy mode. */
@@ -1640,10 +1685,7 @@ class MainActivity : FragmentActivity() {
                 }
 
                 androidx.compose.runtime.LaunchedEffect(navRoute) {
-                    if (!ShareRoute.keepsShare(navRoute)) {
-                        pendingShareBody = ""
-                        pendingShareMedia = emptyList()
-                    }
+                    if (!ShareRoute.keepsShare(navRoute)) dropShare(vm)
                 }
 
                 // Contacts are asked for at the first screen that needs them,
@@ -1907,8 +1949,7 @@ class MainActivity : FragmentActivity() {
                                     "new" -> NewChatScreen(
                                         vm = vm,
                                         onBack = {
-                                            pendingShareBody = ""
-                                            pendingShareMedia = emptyList()
+                                            dropShare(vm)
                                             navRoute = "list"
                                         },
                                         onPick = { address, name ->
@@ -2061,8 +2102,7 @@ class MainActivity : FragmentActivity() {
                                         initialMedia = if (takesShare) pendingShareMedia else emptyList(),
                                         initialStagedMedia = stagedMediaProbe,
                                         onBack = {
-                                            pendingShareBody = ""
-                                            pendingShareMedia = emptyList()
+                                            dropShare(vm)
                                             stagedMediaProbe = emptyList()
                                             navRoute = "list"
                                         },
@@ -2093,6 +2133,12 @@ class MainActivity : FragmentActivity() {
                     }
                 }
 
+                // One place in the composition for both layouts. Turning a large
+                // phone switches between them, and what a screen saved, a picker
+                // still open included, is only found again under the same place.
+                val latestPane by rememberUpdatedState(routePane)
+                val steadyPane = remember { movableContentOf<Modifier> { latestPane(it) } }
+
                 if (twoPaneLayout) {
                     androidx.compose.foundation.layout.Row(Modifier.fillMaxSize()) {
                         androidx.compose.foundation.layout.Box(
@@ -2101,7 +2147,7 @@ class MainActivity : FragmentActivity() {
                         androidx.compose.material3.VerticalDivider()
                         androidx.compose.foundation.layout.Box(
                             Modifier.weight(1f - listWeight).fillMaxSize()
-                        ) { routePane(Modifier.fillMaxSize()) }
+                        ) { steadyPane(Modifier.fillMaxSize()) }
                     }
                 } else {
                     val listProgress = remember { androidx.compose.animation.core.Animatable(1f) }
@@ -2132,7 +2178,7 @@ class MainActivity : FragmentActivity() {
                         ) {
                             conversationList()
                         }
-                        routePane(Modifier.fillMaxSize())
+                        steadyPane(Modifier.fillMaxSize())
                     }
                 }
             }
@@ -2542,11 +2588,14 @@ class MainActivity : FragmentActivity() {
         val recipient = recipientFromIntent(intent)
         val notified = intent.getStringExtra("open_conversation_address")
         val address = (recipient ?: notified).takeIf { conversationId == null }
-        val body = shareBodyFromIntent(intent).orEmpty()
-        val media = sharedMediaFromIntent(intent).orEmpty()
+        // Recents starts a finished share again; its content went out the first time.
+        val replayed = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        val body = if (replayed) "" else shareBodyFromIntent(intent).orEmpty()
+        val media = if (replayed) emptyList() else sharedMediaFromIntent(intent).orEmpty()
         val hasContent = body.isNotBlank() || media.isNotEmpty()
         if (screen == null && conversationId == null && address == null && !hasContent) return
 
+        dropShare(androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class.java])
         pendingShareBody = body
         pendingShareMedia = media
         pendingOpenConversationId = conversationId
@@ -2558,8 +2607,19 @@ class MainActivity : FragmentActivity() {
         navRoute = ShareRoute.routeFor(screen ?: navRoute, address != null, hasContent)
     }
 
+    /** Forgets a share that no chat took over, and the copies made for it. */
+    private fun dropShare(vm: AppViewModel) {
+        pendingShareMedia.forEach(vm::discardCopy)
+        pendingShareBody = ""
+        pendingShareMedia = emptyList()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        outState.putStringArrayList(
+            STATE_ATTACHMENTS,
+            androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class.java].attachments.save()
+        )
         outState.putLong(
             STATE_CHAT, pendingOpenConversationId ?: chatId.takeIf { navRoute == "chat" } ?: 0L
         )
@@ -2573,6 +2633,8 @@ class MainActivity : FragmentActivity() {
 
     /** The chat that was open, and a share that had not reached a chat yet. */
     private fun restoreRoute(state: Bundle) {
+        androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class.java]
+            .attachments.restore(state.getStringArrayList(STATE_ATTACHMENTS).orEmpty())
         pendingShareBody = state.getString(STATE_SHARE_BODY).orEmpty()
         pendingShareMedia = state.getStringArrayList(STATE_SHARE_MEDIA).orEmpty().map(Uri::parse)
         pendingOpenAddress = state.getString(STATE_ADDRESS)
@@ -2630,6 +2692,7 @@ class MainActivity : FragmentActivity() {
      * immediately and the cache copy is what travels on. `EXTRA_STREAM` is a
      * single Uri under `ACTION_SEND` and a list under `ACTION_SEND_MULTIPLE`;
      * both are accepted, and the clip is honoured when there is no stream extra.
+     * What another app may not point at is up to [ShareRoute.accepts].
      */
     private fun sharedMediaFromIntent(intent: Intent): List<Uri>? {
         val shared = when (intent.action) {
@@ -2645,7 +2708,7 @@ class MainActivity : FragmentActivity() {
                     .getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
                     ?: intent.clipDataUris()
             else -> null
-        }?.filter { it.scheme == "content" || it.scheme == "file" }
+        }?.filter { ShareRoute.accepts(it.scheme, it.authority, "$packageName.fileprovider") }
         if (shared.isNullOrEmpty()) return null
         return shared.mapNotNull(::copyIntoCache).distinct()
     }

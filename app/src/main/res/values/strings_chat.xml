@@ -29,6 +29,8 @@
     <string name="mms_download_text">Your carrier is fetching it</string>
     <string name="mms_download_failed_title">Couldn\'t download message</string>
     <string name="mms_download_failed_text">Your carrier reported an error. Tap to try again.</string>
+    <string name="mms_download_large_text">This message is large. Tap to download it.</string>
+    <string name="mms_unknown_sender">Unknown sender</string>
     <string name="chat_media_contact">Contact</string>
     <string name="chat_media_audio">Audio</string>
     <string name="chat_media_camera">Camera</string>

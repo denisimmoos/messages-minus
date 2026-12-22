@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.data
 
+import com.redpantyhose.messages_minus.mms.pdu.CharacterSets
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -363,18 +364,18 @@ class MmsSupportTest {
     fun aProviderSubjectIsDecodedFromItsBytes() {
         fun asColumn(text: String, charset: java.nio.charset.Charset) =
             String(text.toByteArray(charset), Charsets.ISO_8859_1)
-        assertEquals("Grüße 😀", MmsSupport.decodeSubject(asColumn("Grüße 😀", Charsets.UTF_8), 106))
-        assertEquals("Grüße", MmsSupport.decodeSubject(asColumn("Grüße", Charsets.UTF_8), 0))
-        assertEquals("Grüße", MmsSupport.decodeSubject(asColumn("Grüße", Charsets.UTF_16BE), 1000))
-        assertEquals("Hello", MmsSupport.decodeSubject("Hello", 106))
-        assertEquals("", MmsSupport.decodeSubject(null, 106))
+        assertEquals("Grüße 😀", MmsSupport.decodeColumn(asColumn("Grüße 😀", Charsets.UTF_8), 106))
+        assertEquals("Grüße", MmsSupport.decodeColumn(asColumn("Grüße", Charsets.UTF_8), 0))
+        assertEquals("Grüße", MmsSupport.decodeColumn(asColumn("Grüße", Charsets.UTF_16BE), 1000))
+        assertEquals("Hello", MmsSupport.decodeColumn("Hello", 106))
+        assertEquals("", MmsSupport.decodeColumn(null, 106))
     }
 
     @Test
     fun aSubjectStoredAsPlainTextIsKept() {
-        assertEquals("Grüße", MmsSupport.decodeSubject("Grüße", 106))
-        assertEquals("سلام", MmsSupport.decodeSubject("سلام", 106))
-        assertEquals("Hello", MmsSupport.decodeSubject("Hello", 99_999))
+        assertEquals("Grüße", MmsSupport.decodeColumn("Grüße", 106))
+        assertEquals("سلام", MmsSupport.decodeColumn("سلام", 106))
+        assertEquals("Hello", MmsSupport.decodeColumn("Hello", 99_999))
     }
 
     @Test
@@ -392,7 +393,7 @@ class MmsSupportTest {
         assertTrue(MmsSupport.acceptsTextChunk(0, MmsSupport.MAX_TEXT_BYTES))
         assertFalse(MmsSupport.acceptsTextChunk(MmsSupport.MAX_TEXT_BYTES, 1))
         assertFalse(MmsSupport.acceptsTextChunk(-1, 1))
-        assertEquals("café", MmsSupport.decodeText(byteArrayOf(99, 97, 102, -23), 4))
+        assertEquals("café", CharacterSets.decodeText(byteArrayOf(99, 97, 102, -23), 4))
     }
 
     /** #666: charset 38 is EUC-KR in the WAP table the provider stores. */
@@ -401,12 +402,12 @@ class MmsSupportTest {
         val korean = "안녕하세요"
         assertEquals(
             korean,
-            MmsSupport.decodeText(korean.toByteArray(java.nio.charset.Charset.forName("EUC-KR")), 38)
+            CharacterSets.decodeText(korean.toByteArray(java.nio.charset.Charset.forName("EUC-KR")), 38)
         )
         val japanese = "こんにちは"
         assertEquals(
             japanese,
-            MmsSupport.decodeText(japanese.toByteArray(java.nio.charset.Charset.forName("EUC-JP")), 18)
+            CharacterSets.decodeText(japanese.toByteArray(java.nio.charset.Charset.forName("EUC-JP")), 18)
         )
     }
 
@@ -417,7 +418,7 @@ class MmsSupportTest {
         fun roundTrip(code: Int, charset: String, text: String) {
             assertEquals(
                 text,
-                MmsSupport.decodeText(text.toByteArray(java.nio.charset.Charset.forName(charset)), code)
+                CharacterSets.decodeText(text.toByteArray(java.nio.charset.Charset.forName(charset)), code)
             )
         }
         roundTrip(5, "ISO-8859-2", "Zażółć gęślą jaźń")
@@ -434,7 +435,7 @@ class MmsSupportTest {
         roundTrip(2101, "Big5-HKSCS", "您好世界")
         // Codes without a sample above still have to decode, not throw.
         for (code in listOf(6, 7, 40)) {
-            assertEquals("abc", MmsSupport.decodeText("abc".toByteArray(), code))
+            assertEquals("abc", CharacterSets.decodeText("abc".toByteArray(), code))
         }
     }
 
@@ -661,5 +662,34 @@ class MmsSupportTest {
             "an unbraced interpolation of the list prints it whole",
             Regex("[$]imported[.]").containsMatchIn(repo)
         )
+    }
+
+    @Test
+    fun aTextStoredByteForByteReadsWithItsAccents() {
+        fun stored(text: String) = String(text.toByteArray(Charsets.UTF_8), Charsets.ISO_8859_1)
+        for (text in listOf("grün", "Café à Genève", "سلام", "Hi 😀")) {
+            assertEquals(text, MmsSupport.repairText(stored(text)))
+            assertEquals(text, MmsSupport.repairText(text))
+            assertEquals(
+                text, MmsSupport.content(listOf(MmsSupport.Part(1, "text/plain", stored(text)))).body
+            )
+        }
+    }
+
+    @Test
+    fun aSenderNameIsReadInItsOwnCharset() {
+        val name = "Bäckerei"
+        val column = String(name.toByteArray(Charsets.UTF_8), Charsets.ISO_8859_1)
+        assertEquals(name, MmsSupport.decodeColumn(column, CharacterSets.UTF_8))
+        assertEquals("+41790000000", MmsSupport.decodeColumn("+41790000000", CharacterSets.UTF_8))
+    }
+
+    @Test
+    fun anIncomingMessageWithoutASenderIsStillImported() {
+        val reader = generateSequence(java.io.File("").absoluteFile) { it.parentFile }
+            .map { java.io.File(it, "app/src/main/java/com/redpantyhose/messages_minus/data/MmsProviderReader.kt") }
+            .first { it.isFile }.readText()
+        val peer = reader.substringAfter("MmsSupport.peer(").substringBefore("if (address == null)")
+        assertTrue(peer.contains("?: unknownSender.takeIf { box == Telephony.Mms.MESSAGE_BOX_INBOX }"))
     }
 }

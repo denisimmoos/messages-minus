@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_advanced_permanent_delete">Suppression permanente</string>
     <string name="settings_advanced_permanent_delete_on">La suppression permanente est activée. Cette conversation et ses messages seront supprimés de votre appareil immédiatement — non déplacés dans la corbeille — et ne peuvent pas être restaurés.</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="one">La suppression permanente est activée. %1$d conversation et ses messages seront supprimés de votre appareil immédiatement — non déplacés dans la corbeille — et ne peuvent pas être restaurés.</item>
+        <item quantity="other">La suppression permanente est activée. %1$d conversations et leurs messages seront supprimés de votre appareil immédiatement — non déplacés dans la corbeille — et ne peuvent pas être restaurés.</item>
+    </plurals>
     <string name="diagnostics_title">Diagnostic</string>
     <string name="diagnostics_copy">Copier</string>
     <string name="diagnostics_clip_label">Diagnostic de Messages</string>

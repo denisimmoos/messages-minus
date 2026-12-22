@@ -114,6 +114,13 @@ class EmulatorSkipTest {
         )
     }
 
+    @Test
+    fun `an unanswered tag lookup does not skip the check`() {
+        val job = File(root, ".github/workflows/tests.yml").readText().substringAfter("\n  emulator:")
+        val lookup = job.substringAfter("git/ref/tags/\$TAG").substringBefore("is not a new release")
+        assertTrue(lookup.contains("if [ \"\$CODE\" = \"200\" ]; then"))
+    }
+
     private fun gradle(name: String, code: Int, library: String = "1.0") = """
         |android {
         |    defaultConfig {

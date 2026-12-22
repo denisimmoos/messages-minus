@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_advanced_permanent_delete">حذف دائمی</string>
     <string name="settings_advanced_permanent_delete_on">حذف دائمی روشن است. این گفتگو و پیام‌هایش فوراً از دستگاه شما پاک می‌شوند و به سطل زباله نمی‌روند؛ بازیابی آن‌ها ممکن نیست.</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="one">حذف دائمی روشن است. %1$d گفتگو و پیام‌هایشان فوراً از دستگاه شما پاک می‌شوند و به سطل زباله نمی‌روند؛ بازیابی آن‌ها ممکن نیست.</item>
+        <item quantity="other">حذف دائمی روشن است. %1$d گفتگو و پیام‌هایشان فوراً از دستگاه شما پاک می‌شوند و به سطل زباله نمی‌روند؛ بازیابی آن‌ها ممکن نیست.</item>
+    </plurals>
     <string name="diagnostics_title">عیب‌یابی</string>
     <string name="diagnostics_copy">کپی</string>
     <string name="diagnostics_clip_label">اطلاعات عیب‌یابی پیام‌ها</string>

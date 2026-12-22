@@ -265,7 +265,11 @@ fun ConversationsScreen(
         selectedIds = emptySet()
         selecting = false
     }
-    var permanentDeleteTarget by remember { mutableStateOf<Conversation?>(null) }
+    // Single messages have no selection, so the bar would act on chats that are
+    // not on the screen.
+    val showingCleaned = showArchived && !searching && archiveShowCleaned && archivedMessages.isNotEmpty()
+    LaunchedEffect(showingCleaned) { if (showingCleaned) endSelection() }
+    var permanentDeleteTargets by remember { mutableStateOf<List<Long>>(emptyList()) }
     // Recompute row-level settings whenever any setting changes (SettingsStore is a
     // singleton, so keying on the object would freeze these at first composition).
     val settingsRevision by vm.settings.revision.collectAsStateWithLifecycle()
@@ -362,14 +366,16 @@ fun ConversationsScreen(
     fun moveToTrash(convo: Conversation) {
         if (vm.settings.permanentDeleteEnabled) {
             if (vm.settings.permanentDeleteWarn) {
-                permanentDeleteTarget = convo
+                permanentDeleteTargets = listOf(convo.id)
             } else {
                 vm.deleteConversation(convo.id)
             }
             return
         }
         vm.deleteConversation(convo.id)
-        showUndo(context.getString(R.string.chat_moved_to_trash)) { vm.restoreFromTrash(convo.id) }
+        showUndo(context.getString(R.string.chat_moved_to_trash)) {
+            vm.restoreFromTrash(convo.id, archived = convo.archived)
+        }
     }
 
     fun archiveWithUndo(convo: Conversation) {
@@ -379,7 +385,7 @@ fun ConversationsScreen(
 
     fun markReadWithUndo(convo: Conversation) {
         val wasUnread = convo.unreadCount > 0
-        if (wasUnread) vm.markRead(convo.id) else vm.markUnread(convo.id)
+        if (wasUnread) vm.markReadMany(listOf(convo.id)) else vm.markUnread(convo.id)
         showUndo(
             context.getString(if (wasUnread) R.string.convo_marked_read else R.string.convo_marked_unread)
         ) { vm.setRead(convo.id, !wasUnread) }
@@ -440,17 +446,26 @@ fun ConversationsScreen(
 
     /** The batch follows the permanent-delete setting like any other delete, so
      *  it may only offer an Undo when it really went to Trash (#610). */
-    fun trashSelection() {
-        val ids = ConversationSelection.trashTargets(selectedIds, displayed.map { it.id })
-        if (ids.isEmpty()) return
+    fun deleteChats(ids: List<Long>) {
+        val fromArchive = showArchived
         endSelection()
         ids.forEach { vm.deleteConversation(it) }
         if (BulkDelete.undoable(vm.settings.permanentDeleteEnabled)) {
             showUndo(context.getString(R.string.convo_moved_to_trash_count, ids.size)) {
-                ids.forEach { vm.restoreFromTrash(it) }
+                ids.forEach { vm.restoreFromTrash(it, archived = fromArchive) }
             }
-        } else {
+        } else if (ids.size > 1) {
             showNotice(context.getString(R.string.convo_deleted_count, ids.size))
+        }
+    }
+
+    fun trashSelection() {
+        val ids = ConversationSelection.trashTargets(selectedIds, displayed.map { it.id })
+        if (ids.isEmpty()) return
+        if (BulkDelete.asksFirst(vm.settings.permanentDeleteEnabled, vm.settings.permanentDeleteWarn)) {
+            permanentDeleteTargets = ids
+        } else {
+            deleteChats(ids)
         }
     }
 
@@ -594,8 +609,10 @@ fun ConversationsScreen(
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.weight(1f)
                         )
-                        IconButton(onClick = { selecting = true }) {
-                            Icon(Icons.Rounded.SelectAll, stringResource(R.string.conversations_select))
+                        if (!showingCleaned) {
+                            IconButton(onClick = { selecting = true }) {
+                                Icon(Icons.Rounded.SelectAll, stringResource(R.string.conversations_select))
+                            }
                         }
                     } else {
                         Text(
@@ -648,7 +665,7 @@ fun ConversationsScreen(
             // fading it draws every row twice at partial alpha — which reads as
             // the list blinking when the skeleton is replaced or a chat is
             // closed back into it.
-            if (showArchived && !searching && archiveShowCleaned && archivedMessages.isNotEmpty()) {
+            if (showingCleaned) {
                 CleanedUpMessagesList(
                     messages = archivedMessages,
                     hint = stringResource(R.string.folder_archive_hint),
@@ -904,14 +921,15 @@ fun ConversationsScreen(
         }
     }
 
-    permanentDeleteTarget?.let { convo ->
+    if (permanentDeleteTargets.isNotEmpty()) {
         PermanentDeleteConfirmDialog(
+            count = permanentDeleteTargets.size,
             onConfirm = { dontShowAgain ->
                 if (dontShowAgain) vm.settings.permanentDeleteWarn = false
-                permanentDeleteTarget = null
-                vm.deleteConversation(convo.id)
+                deleteChats(permanentDeleteTargets)
+                permanentDeleteTargets = emptyList()
             },
-            onDismiss = { permanentDeleteTarget = null }
+            onDismiss = { permanentDeleteTargets = emptyList() }
         )
     }
 }

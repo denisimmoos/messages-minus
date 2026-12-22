@@ -3,6 +3,7 @@ package com.redpantyhose.messages_minus.data
 import android.content.ContentResolver
 import android.net.Uri
 import android.provider.Telephony
+import com.redpantyhose.messages_minus.mms.pdu.CharacterSets
 
 internal class MmsProviderReader(private val resolver: ContentResolver) {
     data class Message(
@@ -25,7 +26,8 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
         val participants: List<String> = emptyList()
     )
 
-    fun read(skip: Set<Long>, consume: (Message) -> Unit) {
+    /** [unknownSender] names the sender of an incoming message that has none. */
+    fun read(skip: Set<Long>, unknownSender: String, consume: (Message) -> Unit) {
         // Two provider queries over every thread: only paid when a sync finds
         // an MMS it has not imported yet, which most syncs do not.
         val threads by lazy(LazyThreadSafetyMode.NONE) { threadParticipants() }
@@ -42,6 +44,7 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
                     val threadId = cursor.getLong(1)
                     val participants = threads[threadId].orEmpty()
                     val address = MmsSupport.peer(box, addresses(id), participants.size)
+                        ?: unknownSender.takeIf { box == Telephony.Mms.MESSAGE_BOX_INBOX }
                     if (address == null) {
                         android.util.Log.i("RepoSync", "MMS skipped: group or unverified phone participants")
                         continue
@@ -49,7 +52,7 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
                     // The subject is some handsets' whole message: no text part
                     // at all, just these words. content() uses it only when
                     // the parts carry no text of their own.
-                    val subject = if (subjectIndex < 0) "" else MmsSupport.decodeSubject(
+                    val subject = if (subjectIndex < 0) "" else MmsSupport.decodeColumn(
                         cursor.getString(subjectIndex), if (charsetIndex < 0) 0 else cursor.getInt(charsetIndex)
                     )
                     val content = MmsSupport.content(parts(id), subject)
@@ -304,12 +307,27 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
         return result
     }
 
+    /**
+     * Whether the inbox already holds the downloaded message the carrier calls
+     * [messageId], on that line. A carrier can announce a message again after it
+     * was fetched. False when the provider cannot say, so nothing is lost.
+     */
+    fun hasDownloaded(messageId: String, subscriptionId: Int): Boolean = runCatching {
+        resolver.query(
+            Telephony.Mms.CONTENT_URI, arrayOf(Telephony.Mms._ID),
+            "msg_box=1 AND m_type=${MmsSupport.PDU_RETRIEVE_CONF} AND m_id=? AND sub_id=?",
+            arrayOf(messageId, subscriptionId.toString()), null
+        )?.use { it.moveToFirst() } == true
+    }.getOrDefault(false)
+
     private fun addresses(id: Long): List<MmsSupport.Address> {
         val result = mutableListOf<MmsSupport.Address>()
         val cursor = resolver.query(Uri.parse("content://mms/$id/addr"),
-            arrayOf("type", "address"), null, null, null) ?: error("MMS addresses unavailable")
+            arrayOf("type", "address", "charset"), null, null, null) ?: error("MMS addresses unavailable")
         cursor.use {
-            while (it.moveToNext()) result.add(MmsSupport.Address(it.getInt(0), it.getString(1).orEmpty()))
+            while (it.moveToNext()) result.add(MmsSupport.Address(
+                it.getInt(0), MmsSupport.decodeColumn(it.getString(1), it.getInt(2))
+            ))
         }
         return result
     }
@@ -334,7 +352,7 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
                             require(MmsSupport.acceptsTextChunk(output.size(), count))
                             output.write(buffer, 0, count)
                         }
-                        MmsSupport.decodeText(output.toByteArray(), if (it.isNull(4)) 106 else it.getInt(4))
+                        CharacterSets.decodeText(output.toByteArray(), if (it.isNull(4)) null else it.getInt(4))
                     } ?: error("MMS text unavailable")
                 } else null
                 result.add(MmsSupport.Part(partId, mime, text))

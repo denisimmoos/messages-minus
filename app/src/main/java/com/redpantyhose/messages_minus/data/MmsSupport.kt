@@ -1,7 +1,7 @@
 package com.redpantyhose.messages_minus.data
 
-import java.nio.charset.Charset
 import java.util.Locale
+import com.redpantyhose.messages_minus.mms.pdu.CharacterSets
 import com.redpantyhose.messages_minus.mms.pdu.ContentTypes
 
 object MmsSupport {
@@ -395,7 +395,7 @@ object MmsSupport {
         isImage(rawMime) || isVideo(rawMime) || isAudio(rawMime) || isVCard(rawMime)
 
     /**
-     * @param subject the provider row's subject, as [decodeSubject] read it. Some
+     * @param subject the provider row's subject, as [decodeColumn] read it. Some
      *  handsets put the whole message in the subject and send no text part at
      *  all; it is used only when there is no text part, never
      *  beside one (the same words twice is a worse bug than a missing subject).
@@ -416,7 +416,7 @@ object MmsSupport {
             .filter { it.isNotBlank() }
             // The provider keeps a text part as the network declared it, so an
             // MMS carries the same Latin-1 read of UTF-8 an SMS can (#652).
-            .map(Mojibake::repair)
+            .map(::repairText)
             .joinToString("\n")
         val bodyText = text.ifBlank { subject.trim() }
         val shownIds = (images + audios + videos + contacts).map { it.id }.toSet()
@@ -453,47 +453,25 @@ object MmsSupport {
         if (providerEmpty) stored else fresh
 
     /**
-     * The provider's `sub` column holds the subject's raw bytes, one character
-     * each, with their charset beside it. A row another app wrote as plain text
-     * is kept as it is.
+     * A text whose UTF-8 bytes were stored one per character. Older versions of
+     * this app filed every MMS text that way, so unlike [Mojibake] this also reads
+     * Western accents again.
      */
-    fun decodeSubject(raw: String?, charset: Int): String {
-        if (raw.isNullOrEmpty() || raw.any { it.code > 0xFF }) return raw.orEmpty()
-        val decoded = runCatching { decodeText(raw.toByteArray(Charsets.ISO_8859_1), charset) }.getOrNull()
-        return decoded?.takeIf { '\uFFFD' !in it } ?: raw
+    fun repairText(text: String): String {
+        if (text.any { it.code > 0xFF }) return Mojibake.repair(text)
+        val decoded = CharacterSets.decodeText(text.toByteArray(Charsets.ISO_8859_1), null)
+        return if (decoded != text) decoded else Mojibake.repair(text)
     }
 
-    fun decodeText(bytes: ByteArray, charset: Int): String {
-        val name = when (charset) {
-            0, 106 -> "UTF-8"
-            3 -> "US-ASCII"
-            4 -> "ISO-8859-1"
-            5 -> "ISO-8859-2"
-            6 -> "ISO-8859-3"
-            7 -> "ISO-8859-4"
-            8 -> "ISO-8859-5"
-            9 -> "ISO-8859-6"
-            10 -> "ISO-8859-7"
-            11 -> "ISO-8859-8"
-            12 -> "ISO-8859-9"
-            17 -> "Shift_JIS"
-            18 -> "EUC-JP"
-            37 -> "ISO-2022-KR"
-            38 -> "EUC-KR"
-            39 -> "ISO-2022-JP"
-            40 -> "ISO-2022-JP-2"
-            113 -> "GBK"
-            114 -> "GB18030"
-            2025 -> "GB2312"
-            2101 -> "Big5-HKSCS"
-            1000 -> "UTF-16BE"
-            1013 -> "UTF-16BE"
-            1014 -> "UTF-16LE"
-            1015 -> "UTF-16"
-            2026 -> "Big5"
-            else -> throw IllegalArgumentException("Unsupported MMS text charset")
-        }
-        return String(bytes, Charset.forName(name))
+    /**
+     * The provider's subject and address columns hold raw bytes, one character
+     * each, with their charset beside them. A row another app wrote as plain text
+     * is kept as it is.
+     */
+    fun decodeColumn(raw: String?, charset: Int): String {
+        if (raw.isNullOrEmpty() || raw.any { it.code > 0xFF }) return raw.orEmpty()
+        val decoded = CharacterSets.decodeText(raw.toByteArray(Charsets.ISO_8859_1), charset)
+        return decoded.takeIf { '\uFFFD' !in it } ?: raw
     }
 
     fun providerUri(transport: String): String? = when (transport) {

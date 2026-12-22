@@ -34,7 +34,7 @@ class MmsDownloadDismissTest {
 
     @Test
     fun theFailureNoticeRecordsItsDismissal() {
-        val failed = notice.substringAfter("fun fail(context: Context, rowId: Long)")
+        val failed = notice.substringAfter("fun fail(context: Context, rowId: Long, large: Boolean")
         assertTrue("a swipe must be delivered to the receiver", failed.contains("setDeleteIntent("))
         assertTrue("and it has to be the dismiss action", failed.contains("ACTION_DISMISS"))
     }

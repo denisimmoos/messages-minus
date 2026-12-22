@@ -196,6 +196,12 @@ private fun PermanentDeleteConfirmDialogPreview() {
 }
 
 @PreviewLightDark
+@Composable
+private fun PermanentDeleteManyConfirmDialogPreview() {
+    Stage { PermanentDeleteConfirmDialog(onConfirm = {}, onDismiss = {}, count = 5) }
+}
+
+@PreviewLightDark
 @Preview(name = "Crash report dialog", showBackground = true, widthDp = 380)
 @Composable
 private fun CrashReportDialogPreview() {

@@ -14,7 +14,7 @@ class ConversationAvatarSpecTest {
 
     @Test
     fun anUnnamedGroupStacksTheFirstTwoMembers() {
-        val spec = conversationAvatarSpec("Alex, Mom, Bank", "+1555", "")
+        val spec = conversationAvatarSpec("", "+1555", "Alex, Mom, Bank")
         assertTrue(spec.isGroup)
         assertEquals(listOf("A", "M", "B"), spec.initials)
     }

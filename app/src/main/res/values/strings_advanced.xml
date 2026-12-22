@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_advanced_permanent_delete">Permanent delete</string>
     <string name="settings_advanced_permanent_delete_on">Permanent delete is on. This conversation and its messages will be removed from your device right away — not moved to trash — and cannot be restored.</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="one">Permanent delete is on. %1$d conversation and its messages will be removed from your device right away — not moved to trash — and cannot be restored.</item>
+        <item quantity="other">Permanent delete is on. %1$d conversations and their messages will be removed from your device right away — not moved to trash — and cannot be restored.</item>
+    </plurals>
 
 
 

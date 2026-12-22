@@ -26,6 +26,13 @@ object ShareRoute {
     fun reachesChat(route: String, lookupPending: Boolean): Boolean =
         route == "chat" && !lookupPending
 
+    /**
+     * A shared file is read with this app's own rights, so a sender could name
+     * one it can't read itself: a path, or a file this app hands out.
+     */
+    fun accepts(scheme: String?, authority: String?, ownAuthority: String): Boolean =
+        scheme == "content" && authority?.substringAfterLast('@') != ownAuthority
+
     /** Leaving for any other screen abandons the share, so it cannot turn up in
      *  a chat opened later. */
     fun keepsShare(route: String): Boolean = route in CARRYING

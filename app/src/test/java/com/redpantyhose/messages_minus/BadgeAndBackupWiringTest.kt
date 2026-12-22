@@ -1,6 +1,7 @@
 package com.redpantyhose.messages_minus
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -93,13 +94,38 @@ class BadgeAndBackupWiringTest {
     }
 
     @Test
+    fun aFileIsProvenBeforeTheHistoryIsReplaced() {
+        val swap = repository.indexOf("putInPlace(tempFile, dbFile)")
+        for (step in listOf(
+            "BackupSchema.isBackup(relation", "BackupSchema.isIntact(tempFile)",
+            "upgradeBackup(tempFile)\n", "DatabaseFiles.copy(db.writableDatabase, backupFile)"
+        )) {
+            assertTrue("$step has to come before the swap", repository.indexOf(step) in 0 until swap)
+        }
+        assertTrue("a failed swap brings the old file back", repository.indexOf("putInPlace(backupFile, dbFile)") > swap)
+    }
+
+    @Test
+    fun theOnlyCheckpointReadsItsAnswer() {
+        assertFalse("a pragma whose row is never read never runs", "wal_checkpoint" in repository)
+    }
+
+    @Test
+    fun aSwappedDatabaseStartsWithoutTheOldAnswers() {
+        val reopen = repository.substringAfter("private fun reopenDatabase() {").substringBefore("\n    }")
+        for (reset in listOf("blockedCache.clear()", "storedProviderIdsLinked = false", "hasSenderCleanupRules = null")) {
+            assertTrue(reset, reset in reopen)
+        }
+    }
+
+    @Test
     fun aNewerBackupIsCheckedBeforeTheDatabaseIsSwapped() {
         val gate = repository.indexOf("BackupSchema.read(tempFile)")
         val swap = repository.indexOf("// Backup current DB in case swap fails")
         assertTrue("the version has to be read before the swap", gate in 0 until swap)
         assertTrue(
             "a newer file goes through the row-wise merge instead",
-            "!BackupSchema.importsDirectly(relation)" in repository
+            "!BackupSchema.importsDirectly(backupVersion, DB_VERSION)" in repository
         )
         assertTrue(
             "and a replace from it clears the history inside the merge transaction",

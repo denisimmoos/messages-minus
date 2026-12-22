@@ -29,6 +29,8 @@
     <string name="mms_download_text">Operator pobiera ją</string>
     <string name="mms_download_failed_title">Nie udało się pobrać wiadomości</string>
     <string name="mms_download_failed_text">Operator zgłosił błąd. Dotknij, aby spróbować ponownie.</string>
+    <string name="mms_download_large_text">Ta wiadomość jest duża. Dotknij, aby ją pobrać.</string>
+    <string name="mms_unknown_sender">Nieznany nadawca</string>
     <string name="chat_media_contact">Kontakt</string>
     <string name="chat_media_audio">Dźwięk</string>
     <string name="chat_media_camera">Aparat</string>

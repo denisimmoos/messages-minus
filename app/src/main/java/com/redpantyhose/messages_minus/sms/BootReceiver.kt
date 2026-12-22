@@ -21,7 +21,9 @@ class BootReceiver : BroadcastReceiver() {
             context, "badge-repost",
             onError = { Log.w("BootReceiver", "boot reconciliation failed", it) }
         ) {
-            NotificationHelper.repostUnread(context)
+            // The queued texts below must go out even when a card fails to post.
+            runCatching { NotificationHelper.repostUnread(context) }
+                .onFailure { Log.w("BootReceiver", "badge repost failed", it) }
             // Alarms do not survive a reboot either (the shade sync below
             // assumed they did): re-arm future rows and send past-due
             // ones now, before the cards are reconciled against the

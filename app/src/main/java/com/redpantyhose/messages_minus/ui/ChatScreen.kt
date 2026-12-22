@@ -136,10 +136,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -874,7 +871,7 @@ fun ChatScreen(
     val draftState = remember { TextFieldState() }
     var draft by draftState
     var draftLoaded by remember { mutableStateOf(false) }
-    var lastSavedDraft by remember { mutableStateOf<String?>(null) }
+    var lastSavedDraft by remember { mutableStateOf("") }
     // The chat was closed with its draft saved, or deleted: nothing to add.
     var left by remember { mutableStateOf(false) }
     var lastDraftSaveAt by remember { mutableLongStateOf(0L) }
@@ -917,13 +914,8 @@ fun ChatScreen(
     }
     // Picked media waits here until the user sends it, so a picture can be
     // explained or dropped before it leaves — it is no longer sent on pick.
-    val pendingMedia = rememberSaveable(
-        saver = listSaver<SnapshotStateList<Uri>, String>(
-            save = { uris -> uris.map { it.toString() } },
-            restore = { saved -> saved.map(Uri::parse).toMutableStateList() }
-        )
-    ) { mutableStateListOf() }
-
+    // The view model holds it, so it outlives this screen.
+    val pendingMedia = remember(vm, conversationId) { vm.attachments.of(conversationId) }
 
     val selectedMessageIds = remember { mutableStateListOf<Long>() }
     var textCopyMessage by remember { mutableStateOf<Message?>(null) }
@@ -931,8 +923,6 @@ fun ChatScreen(
     val messageSwipeLeft = vm.settings.messageSwipeLeft
     val messageSwipeRight = vm.settings.messageSwipeRight
     val messageDoubleTap = vm.settings.messageDoubleTap
-
-    var cameraFileUri by remember { mutableStateOf<Uri?>(null) }
 
     var currentSimId by remember { mutableIntStateOf(vm.settings.simSubscriptionId) }
     var sims by remember { mutableStateOf(emptyList<SimCard>()) }
@@ -983,7 +973,7 @@ fun ChatScreen(
 
     // A second tap before the first one is stored would send or schedule the
     // same thing again.
-    val mediaSend = remember { SingleFlight() }
+    val mediaSend = remember(vm, conversationId) { vm.attachments.sendOf(conversationId) }
     val scheduling = remember { SingleFlight() }
 
     val phoneStatePermissionLauncher = rememberLauncherForActivityResult(
@@ -1029,8 +1019,11 @@ fun ChatScreen(
     val cameraLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.TakePicture()
     ) { success ->
+        val cameraFileUri = vm.attachments.takeCapture(conversationId)
         if (success) {
             cameraFileUri?.let { pendingMedia.add(it) }
+        } else {
+            cameraFileUri?.let(vm::discardCopy)
         }
     }
 
@@ -1130,7 +1123,9 @@ fun ChatScreen(
 
     fun leaveChat() {
         left = true
-        vm.saveDraftAndMaybeTrash(conversationId, draft.trim())
+        // Pictures still waiting keep the chat, like a draft does.
+        if (pendingMedia.isEmpty()) vm.saveDraftAndMaybeTrash(conversationId, draft.trim())
+        else vm.saveDraft(conversationId, draft.trim())
         onBack()
     }
 
@@ -1147,6 +1142,8 @@ fun ChatScreen(
         val caption = draft.trim()
         val awaiting = pendingMedia.toList()
         if (!mediaSend.begin()) return
+        // A text counting down is still in the composer, so it leaves as the caption.
+        DelayedSends.cancel(conversationId)
         // One send for all of them: they leave in a single PDU, so the recipient
         // sees one message with several pictures rather than one each (#364).
         vm.sendMediaAlbum(conversationId, awaiting, caption) { stored ->
@@ -1579,12 +1576,16 @@ fun ChatScreen(
     // Content handed over by an external share waits in the composer like
     // anything picked here: only the send button sends. Text shared with a
     // picture becomes the draft, which is that picture's caption.
-    LaunchedEffect(conversationId, initialDraft, initialMedia) {
+    LaunchedEffect(conversationId, initialMedia) {
         if (initialMedia.isNotEmpty()) {
             pendingMedia.addAll(initialMedia.filter { it !in pendingMedia })
             onInitialMediaConsumed()
         }
-        if (initialDraft.isNotBlank()) {
+    }
+    // Only once the stored draft is in: until then a chat that closes saves
+    // nothing, and the shared text would be gone.
+    LaunchedEffect(conversationId, draftLoaded, initialDraft) {
+        if (draftLoaded && initialDraft.isNotBlank()) {
             draft = joinDrafts(draft, initialDraft)
             onInitialDraftConsumed()
         }
@@ -1601,24 +1602,17 @@ fun ChatScreen(
         if (restored != null) draft = joinDrafts(restored, draft)
         if (current != null && !draftLoaded) {
             draftLoaded = true
+            lastSavedDraft = current.draft
             numberIsBlocked = vm.isNumberBlocked(current.address)
         }
     }
     // Debounced draft autosave: typing survives process death, not only a
-    // clean back-navigation. The first loaded value is the stored draft, so
-    // it is adopted as "already saved" rather than rewritten.
+    // clean back-navigation.
     LaunchedEffect(draft, draftLoaded) {
         if (!draftLoaded) return@LaunchedEffect
-        val saved = lastSavedDraft
-        if (saved == null) {
-            lastSavedDraft = draft
-            lastDraftSaveAt = System.currentTimeMillis()
-            return@LaunchedEffect
-        }
-        if (draft == saved) return@LaunchedEffect
+        if (draft == lastSavedDraft) return@LaunchedEffect
         delay(DraftAutosave.DEBOUNCE_MS)
-        val latestSaved = lastSavedDraft ?: return@LaunchedEffect
-        if (DraftAutosave.shouldSave(draftLoaded, draft, latestSaved, System.currentTimeMillis(), lastDraftSaveAt)) {
+        if (DraftAutosave.shouldSave(draftLoaded, draft, lastSavedDraft, System.currentTimeMillis(), lastDraftSaveAt)) {
             vm.saveDraft(conversationId, draft)
             lastSavedDraft = draft
             lastDraftSaveAt = System.currentTimeMillis()
@@ -1840,7 +1834,12 @@ fun ChatScreen(
                                     Modifier
                                         .align(Alignment.TopEnd)
                                         .size(A11y.touchTarget(48.dp))
-                                        .clickable { pendingMedia.remove(uri) },
+                                        .clickable {
+                                            // A send that is running still reads the file.
+                                            if (pendingMedia.remove(uri) && !mediaSend.running) {
+                                                vm.discardCopy(uri)
+                                            }
+                                        },
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Box(
@@ -1982,11 +1981,12 @@ fun ChatScreen(
                             }
                             val dir = File(context.cacheDir, "camera").apply { mkdirs() }
                             val file = File(dir, "photo_${System.currentTimeMillis()}.jpg")
-                            cameraFileUri = FileProvider.getUriForFile(
+                            val target = FileProvider.getUriForFile(
                                 context, "${context.packageName}.fileprovider", file
                             )
+                            vm.attachments.awaitCapture(conversationId, target)
                             launchOrExplain(R.string.chat_camera_unavailable) {
-                                cameraLauncher.launch(cameraFileUri!!)
+                                cameraLauncher.launch(target)
                             }
                         },
                         keyboardHeight = keyboardSlot.takeIf { it > 0f }?.dp,
@@ -2805,7 +2805,8 @@ fun formatPhoneNumber(
     BidiText.ltr(
         // A dial string is not a phone number: libphonenumber reads the digits
         // of "*21*2258#" as 212258 and would paint "021 2258".
-        if (raw.any { it == '*' || it == '#' || it == ',' || it == ';' }) raw
+        // A text ID ("VM-HDFCBK", "A1 SRB") is a name: taking its digits blanks it.
+        if (raw.any { it.isLetter() || it == '*' || it == '#' || it == ',' || it == ';' }) raw
         // Short codes are not phone numbers either: 198 is one number, not
         // "1 98", which is what the short-number metadata produced. Google
         // Messages paints the digits alone, so join them.

@@ -24,7 +24,7 @@ class BackupSchemaTest {
         )
         assertTrue(
             "v1.0.33's database must still restore into this build",
-            BackupSchema.importsDirectly(BackupSchema.Relation.OLDER)
+            BackupSchema.importsDirectly(backupVersion = 33, appVersion = 35)
         )
     }
 
@@ -36,7 +36,7 @@ class BackupSchemaTest {
         )
         assertFalse(
             "opening it throws and leaves the app on an unreadable database",
-            BackupSchema.importsDirectly(BackupSchema.Relation.NEWER)
+            BackupSchema.importsDirectly(backupVersion = 36, appVersion = 35)
         )
     }
 
@@ -46,23 +46,28 @@ class BackupSchemaTest {
             BackupSchema.Relation.SAME,
             BackupSchema.relation(backupVersion = 35, appVersion = 35)
         )
-        assertTrue(BackupSchema.importsDirectly(BackupSchema.Relation.SAME))
+        assertTrue(BackupSchema.importsDirectly(backupVersion = 35, appVersion = 35))
     }
 
     @Test
-    fun aFileWithoutAVersionIsNotTreatedAsNewer() {
-        // A plain SQLite file with no user_version (or an unreadable header) is
-        // what the import saw before this check existed; keep that behaviour and
-        // let the swap's own validation decide.
+    fun aFileWithoutAVersionIsNotABackup() {
+        val tables = setOf("conversations", "messages")
         listOf(null, 0, -1).forEach { version ->
-            assertEquals(
-                BackupSchema.Relation.UNKNOWN,
-                BackupSchema.relation(backupVersion = version, appVersion = 35)
-            )
-            assertTrue(
-                "unknown must not be refused as newer ($version)",
-                BackupSchema.importsDirectly(BackupSchema.Relation.UNKNOWN)
-            )
+            assertFalse("$version", BackupSchema.isBackup(BackupSchema.relation(version, 35), tables))
         }
+    }
+
+    @Test
+    fun anotherAppsDatabaseIsNotABackup() {
+        assertFalse(BackupSchema.isBackup(BackupSchema.Relation.OLDER, setOf("messages", "threads")))
+        assertTrue(
+            BackupSchema.isBackup(BackupSchema.Relation.OLDER, setOf("conversations", "messages", "android_metadata"))
+        )
+    }
+
+    @Test
+    fun aVeryOldBackupIsMergedBecauseItsUpgradeDropsEveryMessage() {
+        assertFalse(BackupSchema.importsDirectly(backupVersion = 25, appVersion = 35))
+        assertTrue(BackupSchema.importsDirectly(backupVersion = 26, appVersion = 35))
     }
 }

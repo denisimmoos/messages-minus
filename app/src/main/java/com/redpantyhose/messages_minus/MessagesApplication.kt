@@ -18,6 +18,7 @@ import com.redpantyhose.messages_minus.crash.CrashReporter
 import com.redpantyhose.messages_minus.data.DB_VERSION
 import com.redpantyhose.messages_minus.data.DatabaseCompatibility
 import com.redpantyhose.messages_minus.data.MessageImageFetcher
+import com.redpantyhose.messages_minus.sms.ConversationShortcut
 import com.redpantyhose.messages_minus.sms.NotificationHelper
 import com.redpantyhose.messages_minus.sms.ScheduledMessageSender
 import com.redpantyhose.messages_minus.sms.ScheduledNotifications
@@ -25,8 +26,10 @@ import com.redpantyhose.messages_minus.widget.WidgetRefresh
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import okio.Path.Companion.toOkioPath
 
@@ -90,6 +93,13 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
             repository.settings.revision.drop(1).collect {
                 WidgetRefresh.request(this@MessagesApplication)
             }
+        }
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            repository.settings.revision
+                .map { repository.settings.hidesNotificationText }
+                .distinctUntilChanged()
+                .drop(1)
+                .collect { NotificationHelper.refreshForPrivacy(this@MessagesApplication) }
         }
         // An unlocked app-lock session ends with the screen (#354 follow-up):
         // the phone is out of the owner's hands again, which is the same moment
@@ -169,6 +179,8 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
                 // its own finally, so wait for the threads it just found.
                 repository.initialSyncDone.first { it }
             }
+            // Shortcuts published before the text was hidden still carry names.
+            if (repository.settings.hidesNotificationText) ConversationShortcut.removeAll(this@MessagesApplication)
             NotificationHelper
                 .repostUnread(this@MessagesApplication, onlyMissing = true)
             // Reply nudges were removed. An install that had them keeps the

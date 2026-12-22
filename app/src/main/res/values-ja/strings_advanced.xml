@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_advanced_permanent_delete">完全に削除</string>
     <string name="settings_advanced_permanent_delete_on">完全削除がオンになっています。この会話とそのメッセージはゴミ箱に移動されることなくデバイスから即座に削除され、復元できません。</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="one">完全削除がオンになっています。%1$d 件の会話とそのメッセージはゴミ箱に移動されることなくデバイスから即座に削除され、復元できません。</item>
+        <item quantity="other">完全削除がオンになっています。%1$d 件の会話とそのメッセージはゴミ箱に移動されることなくデバイスから即座に削除され、復元できません。</item>
+    </plurals>
     <string name="diagnostics_title">診断</string>
     <string name="diagnostics_copy">コピー</string>
     <string name="diagnostics_clip_label">Messages の診断情報</string>

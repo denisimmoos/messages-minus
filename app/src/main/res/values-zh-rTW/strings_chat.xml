@@ -28,6 +28,8 @@
     <string name="mms_download_text">電信業者正在取得</string>
     <string name="mms_download_failed_title">無法下載訊息</string>
     <string name="mms_download_failed_text">電信業者回報錯誤。輕觸重試。</string>
+    <string name="mms_download_large_text">這則訊息較大。輕觸即可下載。</string>
+    <string name="mms_unknown_sender">未知寄件者</string>
     <string name="chat_media_contact">聯絡人</string>
     <string name="chat_media_audio">音訊</string>
     <string name="chat_media_camera">相機</string>

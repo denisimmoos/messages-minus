@@ -17,6 +17,8 @@ data class MmsDownloadSpend(
      * done about. Only the user asking again clears it.
      */
     val failed: Boolean = false,
+    /** When the transfer that has not answered yet was requested; 0 when none is running. */
+    val requestedAt: Long = 0L,
 )
 
 /**
@@ -35,7 +37,9 @@ data class MmsDownloadSpend(
  * app's to redefine.
  *
  * The backing store is a pair of lambdas so the decisions here are testable
- * off-device; [forContext] is the only part that touches SharedPreferences.
+ * off-device; [forContext] is the only part that touches SharedPreferences. Every
+ * change is a read followed by a write, and downloads finish on threads of their
+ * own, so the two happen under one lock.
  */
 class MmsDownloadBudget(
     private val read: () -> String?,
@@ -50,22 +54,33 @@ class MmsDownloadBudget(
         return spend.failed || spend.attempts >= MmsRetry.MAX_AUTO_ATTEMPTS
     }
 
+    /**
+     * True while the platform still owes the answer to a request for [key]. It does
+     * not always give one, so after [timeoutMs] the transfer counts as over.
+     */
+    fun inFlight(key: String, now: Long, timeoutMs: Long): Boolean {
+        val requestedAt = state(key)?.requestedAt ?: return false
+        return requestedAt > 0L && now - requestedAt in 0L until timeoutMs
+    }
+
     /** One more attempt on [key], returning the total after it. */
+    @Synchronized
     fun recordAttempt(key: String, now: Long = System.currentTimeMillis()): Int {
         val rows = load()
         val spend = rows[key] ?: MmsDownloadSpend()
-        val next = spend.copy(attempts = spend.attempts + 1, lastAt = now)
+        val next = spend.copy(attempts = spend.attempts + 1, lastAt = now, requestedAt = now)
         rows[key] = next
         save(rows)
         return next.attempts
     }
 
     /** Hands one attempt back: the transfer never ran, so it cannot cost the budget. */
+    @Synchronized
     fun refund(key: String) {
         val rows = load()
         val spend = rows[key] ?: return
         val left = (spend.attempts - 1).coerceAtLeast(0)
-        if (left == 0 && !spend.failed) rows.remove(key) else rows[key] = spend.copy(attempts = left)
+        if (left == 0 && !spend.failed) rows.remove(key) else rows[key] = spend.copy(attempts = left, requestedAt = 0L)
         save(rows)
     }
 
@@ -73,6 +88,7 @@ class MmsDownloadBudget(
     fun state(key: String): MmsDownloadSpend? = load()[key]
 
     /** The trial failed: remembered so the report can say with what. */
+    @Synchronized
     fun recordFailure(
         key: String,
         resultCode: Int,
@@ -81,7 +97,9 @@ class MmsDownloadBudget(
     ) {
         val rows = load()
         val spend = rows[key] ?: MmsDownloadSpend()
-        rows[key] = spend.copy(lastAt = now, resultCode = resultCode, httpStatus = httpStatus)
+        rows[key] = spend.copy(
+            lastAt = now, resultCode = resultCode, httpStatus = httpStatus, requestedAt = 0L
+        )
         save(rows)
     }
 
@@ -89,16 +107,18 @@ class MmsDownloadBudget(
      * Closes the row; returns true only on the first call, so a repeated
      * completion cannot report the same failure again (#613).
      */
+    @Synchronized
     fun fail(key: String, now: Long = System.currentTimeMillis()): Boolean {
         val rows = load()
         val spend = rows[key] ?: MmsDownloadSpend()
         val first = !spend.failed
-        rows[key] = spend.copy(failed = true, lastAt = now)
+        rows[key] = spend.copy(failed = true, lastAt = now, requestedAt = 0L)
         save(rows)
         return first
     }
 
     /** The row was fetched, or the user asked for it again: the budget starts over. */
+    @Synchronized
     fun clear(key: String) {
         val rows = load()
         if (rows.remove(key) != null) save(rows)
@@ -110,6 +130,7 @@ class MmsDownloadBudget(
      * messages cannot grow it without bound. The entries kept at the cap are the
      * newest, which are the ones a sweep can still act on.
      */
+    @Synchronized
     fun prune(keep: Collection<String>) {
         val rows = load()
         val announced = keep.toSet()
@@ -143,6 +164,7 @@ class MmsDownloadBudget(
         private const val FIELD_FAILED = "f"
         private const val FIELD_RESULT = "r"
         private const val FIELD_HTTP = "h"
+        private const val FIELD_REQUESTED = "q"
 
         @Volatile
         private var instance: MmsDownloadBudget? = null
@@ -182,6 +204,7 @@ class MmsDownloadBudget(
                         resultCode = row.optInt(FIELD_RESULT),
                         httpStatus = row.optInt(FIELD_HTTP),
                         failed = row.optBoolean(FIELD_FAILED),
+                        requestedAt = row.optLong(FIELD_REQUESTED),
                     )
                 }
             }
@@ -199,6 +222,7 @@ class MmsDownloadBudget(
                         put(FIELD_RESULT, spend.resultCode)
                         put(FIELD_HTTP, spend.httpStatus)
                         put(FIELD_FAILED, spend.failed)
+                        put(FIELD_REQUESTED, spend.requestedAt)
                     }
                 )
             }

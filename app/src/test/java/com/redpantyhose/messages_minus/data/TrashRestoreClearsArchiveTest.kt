@@ -26,7 +26,7 @@ class TrashRestoreClearsArchiveTest {
 
     @Test
     fun restoringFromTheTrashAlsoLeavesTheArchive() {
-        val body = Regex("""fun restoreFromTrashSuspend\(conversationId: Long\) \{[\s\S]*?\n    \}""")
+        val body = Regex("""fun restoreFromTrashSuspend\(conversationId: Long, archived: Boolean = false\) \{[\s\S]*?\n    \}""")
             .find(repository)?.value ?: error("restoreFromTrashSuspend not found")
         assertTrue(
             "explicit Restore must clear archived too, or the chat returns to " +
@@ -36,13 +36,19 @@ class TrashRestoreClearsArchiveTest {
     }
 
     @Test
+    fun undoingADeleteMadeInTheArchivePutsTheChatBackThere() {
+        val body = repository.substringAfter("fun restoreFromTrashSuspend(").substringBefore("\n    }")
+        assertTrue(body.contains("if (archived) \"UPDATE conversations SET deleted_at=0,archived=1 WHERE id=?\""))
+    }
+
+    @Test
     fun anInboundMessageDoesNotReviveTheTrashedChat() {
         val body = Regex(
             """fun getOrCreateConversationBlocking\([\s\S]*?\n    \}"""
         ).find(repository)?.value ?: error("getOrCreateConversationBlocking not found")
         assertTrue(
             "normal inbound messages must only look up active conversations",
-            body.contains("findConversationForAddress(target, activeOnly = !mayReuseTrashed)")
+            body.contains("findConversationForAddress(target, activeOnly = !mayReuseTrashed,")
         )
         assertTrue(
             "only blocked traffic may reuse a trashed conversation",

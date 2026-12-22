@@ -77,6 +77,15 @@ class RetentionPolicyTest {
     }
 
     @Test
+    fun aGroupIsNeverDeletedAsSpam() {
+        assertTrue(
+            RetentionPolicy.BLOCKED_CONVERSATION_SQL.contains(
+                "id NOT IN (SELECT conversation_id FROM conversation_recipients GROUP BY conversation_id HAVING count(*)>1)"
+            )
+        )
+    }
+
+    @Test
     fun keywordBlockingIsGoneFromRetention() {
         assertEquals(listOf("TRASH", "BLOCKED_SENDERS"), RetentionBucket.entries.map { it.name })
     }

@@ -30,6 +30,10 @@ class PduParser(
     var failureReason: String? = null
         private set
 
+    /** The carrier's Retrieve-Status, also when [parse] could not read the rest. */
+    var retrieveStatus: Int? = null
+        private set
+
     fun parse(): Pdu? = try {
         failureReason = null
         parseChecked()
@@ -48,6 +52,7 @@ class PduParser(
         val reader = WspReader(data)
         val pdu = Pdu()
         val startContentId = parseHeaders(reader, pdu)
+        retrieveStatus = pdu.retrieveStatus
 
         val messageType = pdu.headers.octetOrNull(HeaderField.MESSAGE_TYPE)
             ?: throw MalformedPduException("no X-Mms-Message-Type")

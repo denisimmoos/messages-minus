@@ -169,8 +169,44 @@ class MmsDownloadBudgetTest {
     @Test
     fun theEncodingRoundTripsEveryField() {
         val rows = mapOf(
-            key to MmsDownloadSpend(attempts = 2, lastAt = 1_700_000_000_000L, failed = true),
+            key to MmsDownloadSpend(attempts = 2, lastAt = 1_700_000_000_000L, failed = true, requestedAt = 7L),
         )
         assertEquals(rows, MmsDownloadBudget.decode(MmsDownloadBudget.encode(rows)).toMap())
+    }
+
+    @Test
+    fun aRequestIsInFlightUntilItIsAnsweredOrTimesOut() {
+        assertFalse(store().inFlight(key, now = 10L, timeoutMs = 100L))
+        store().recordAttempt(key, now = 10L)
+        assertTrue("a relaunch must still see it", store().inFlight(key, now = 50L, timeoutMs = 100L))
+        assertFalse(store().inFlight(key, now = 110L, timeoutMs = 100L))
+        assertFalse("a clock set back must not block for ever", store().inFlight(key, now = 5L, timeoutMs = 100L))
+    }
+
+    @Test
+    fun everyAnswerEndsTheFlight() {
+        val answers = listOf<(MmsDownloadBudget) -> Unit>(
+            { it.recordFailure(key, 5, 0, now = 20L) },
+            { it.refund(key) },
+            { it.fail(key, now = 20L) },
+            { it.clear(key) },
+        )
+        for (answer in answers) {
+            val budget = store()
+            repeat(2) { budget.recordAttempt(key, now = 10L) }
+            answer(budget)
+            assertFalse(budget.inFlight(key, now = 21L, timeoutMs = 100L))
+            budget.clear(key)
+        }
+    }
+
+    @Test
+    fun downloadsThatFinishTogetherDoNotLoseEachOther() {
+        val budget = store()
+        val threads = (1..8).map { n ->
+            Thread { repeat(20) { budget.recordAttempt("content://mms/$n") } }.apply { start() }
+        }
+        threads.forEach { it.join() }
+        for (n in 1..8) assertEquals(20, budget.attempts("content://mms/$n"))
     }
 }

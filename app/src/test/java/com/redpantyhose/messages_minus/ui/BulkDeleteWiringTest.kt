@@ -20,9 +20,9 @@ class BulkDeleteWiringTest {
     }
 
     private fun selectionBody(source: String): String =
-        Regex("fun trashSelection\\(\\) \\{([\\s\\S]*?)\\n    \\}")
+        Regex("fun deleteChats\\([^)]*\\) \\{([\\s\\S]*?)\\n    \\}")
             .find(source)?.groupValues?.get(1)
-            ?: error("trashSelection not found")
+            ?: error("deleteChats not found")
 
     @Test
     fun theRedesignedListDecidesBeforePromisingAnUndo() {

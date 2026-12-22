@@ -12,4 +12,8 @@ package com.redpantyhose.messages_minus.data
 object ProviderPresence {
     fun key(transport: String, sysId: Long): Long =
         if (transport == MmsSupport.TRANSPORT_MMS) -sysId else sysId
+
+    /** The ids of the [stored] messages (id to [key]) that are no longer [live]. */
+    fun missing(stored: List<Pair<Long, Long>>, live: Set<Long>): List<Long> =
+        stored.filter { it.second !in live }.map { it.first }
 }

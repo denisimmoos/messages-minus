@@ -148,7 +148,9 @@ jobs:
           fi
           TAG="v$(sed -nE 's/^\s*versionName = "([^"]+)".*/\1/p' app/build.gradle.kts | head -1)"
           CODE=$(gh api -i "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" 2>/dev/null | head -1 | awk '{print $2}')
-          if [ "$CODE" != "404" ]; then
+          # Only a clear "found" means there is nothing to release: release.yml
+          # asks again later, so an API error must not skip the check.
+          if [ "$CODE" = "200" ]; then
             echo "::notice::$TAG is not a new release: emulator check skipped."
             echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
           fi

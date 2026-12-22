@@ -110,7 +110,7 @@ internal fun ContactCardBubble(
                 )
                 if (number != null) {
                     Text(
-                        text = number,
+                        text = BidiText.ltr(number),
                         style = MaterialTheme.typography.bodyMedium,
                         color = contactCardNumberColor(cs, isSelected, isMe)
                     )

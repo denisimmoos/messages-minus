@@ -11,8 +11,9 @@ import java.io.File
  * Restoring a newer file by swapping it in left the live database unopenable —
  * SQLiteOpenHelper answers with "Can't downgrade database from version 36 to
  * 35" and the app opens on an empty database the next time. The import reads
- * this first: an older or same file is used directly, a newer one goes through
- * the row-wise merge, which knows only the columns it was written against.
+ * this first: a same or somewhat older file is used directly, a newer or very
+ * old one goes through the row-wise merge, which knows only the columns it was
+ * written against.
  */
 object BackupSchema {
 
@@ -38,8 +39,35 @@ object BackupSchema {
         else -> Relation.SAME
     }
 
-    /** Whether the file can become the live database as-is. */
-    fun importsDirectly(relation: Relation): Boolean = relation != Relation.NEWER
+    /**
+     * The upgrade step below this version rebuilds the conversations table, and
+     * dropping the old one takes every message with it. An older file is merged
+     * row by row instead.
+     */
+    private const val OLDEST_UPGRADABLE = 26
+
+    /** Whether the file can become the live database, upgraded if it is older. */
+    fun importsDirectly(backupVersion: Int, appVersion: Int): Boolean =
+        backupVersion in OLDEST_UPGRADABLE..appVersion
+
+    /** Whether the file is a message database at all, not just any SQLite file. */
+    fun isBackup(relation: Relation, tables: Set<String>): Boolean =
+        relation != Relation.UNKNOWN && tables.containsAll(listOf("conversations", "messages"))
+
+    fun tables(file: File): Set<String> = runCatching {
+        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+            db.rawQuery("SELECT name FROM sqlite_master WHERE type='table'", null).use { c ->
+                buildSet { while (c.moveToNext()) add(c.getString(0)) }
+            }
+        }
+    }.getOrDefault(emptySet())
+
+    /** SQLite's own check for a damaged file. */
+    fun isIntact(file: File): Boolean = runCatching {
+        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+            db.rawQuery("PRAGMA quick_check(1)", null).use { it.moveToFirst() && it.getString(0) == "ok" }
+        }
+    }.getOrDefault(false)
 
     /**
      * The file's `user_version`, or null when it cannot be read.

@@ -264,11 +264,36 @@ class WspReader(private val data: ByteArray, start: Int = 0, private val end: In
         // Every other octet of UTF-16 text can be 0x00, so its end is the
         // value-length and not the first zero.
         val textBytes =
-            if (CharacterSets.isWide(charset)) withoutWideTerminator(data.copyOfRange(index, stop))
+            if (CharacterSets.isWide(charset)) wideText(data.copyOfRange(index, stop))
             else readTextStringBytes()
         index = stop
         return EncodedStringValue(charset, textBytes)
     }
+
+    /**
+     * Two-octet text without its quote and its terminator.
+     *
+     * Text whose first octet is above 0x7F is sent with a 0x7F quote in front, but
+     * 0x7F is also the first octet of characters such as U+7F8E. A byte-order mark
+     * behind it settles that. Otherwise the octet count does: text and quote make
+     * an odd count, and so do text and a one-octet terminator.
+     */
+    private fun wideText(bytes: ByteArray): ByteArray {
+        val quoted = bytes.size >= 3 && octetAt(bytes, 0) == TEXT_STRING_QUOTE &&
+            octetAt(bytes, 1) > TEXT_STRING_QUOTE &&
+            (startsWithByteOrderMark(bytes, 1) || (bytes.size - terminatorOf(bytes)) % 2 == 1)
+        return withoutWideTerminator(if (quoted) bytes.copyOfRange(1, bytes.size) else bytes)
+    }
+
+    private fun octetAt(bytes: ByteArray, at: Int): Int = bytes[at].toInt() and 0xFF
+
+    private fun startsWithByteOrderMark(bytes: ByteArray, at: Int): Boolean =
+        octetAt(bytes, at) + octetAt(bytes, at + 1) == 0xFE + 0xFF &&
+            octetAt(bytes, at) in 0xFE..0xFF
+
+    /** How many of the last two octets are the zeros that end a text. */
+    private fun terminatorOf(bytes: ByteArray): Int =
+        bytes.takeLast(2).reversed().takeWhile { it.toInt() == 0 }.size
 
     private fun withoutWideTerminator(bytes: ByteArray): ByteArray {
         fun zeroAt(fromEnd: Int) = bytes.size >= fromEnd && bytes[bytes.size - fromEnd].toInt() == 0

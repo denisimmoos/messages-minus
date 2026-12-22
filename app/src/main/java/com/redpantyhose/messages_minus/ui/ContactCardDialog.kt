@@ -58,7 +58,7 @@ internal fun ContactCardDialog(
                 )
                 if (number != null) {
                     Text(
-                        text = number,
+                        text = BidiText.ltr(number),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

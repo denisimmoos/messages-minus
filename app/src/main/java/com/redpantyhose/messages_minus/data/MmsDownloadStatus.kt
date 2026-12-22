@@ -40,6 +40,10 @@ object MmsDownloadStatus {
             return head + "the carrier announced it without a download address, " +
                 "so the app cannot fetch it."
         }
+        if (spend != null && spend.failed && spend.attempts <= 0) {
+            return head + "not fetched on its own because it is large; tap the " +
+                "\"Couldn't download message\" notification to download it."
+        }
         if (spend == null || spend.attempts <= 0) {
             return head + "waiting for the first download attempt."
         }

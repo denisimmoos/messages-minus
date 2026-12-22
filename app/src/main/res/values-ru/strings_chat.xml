@@ -29,6 +29,8 @@
     <string name="mms_download_text">Оператор получает его</string>
     <string name="mms_download_failed_title">Не удалось загрузить сообщение</string>
     <string name="mms_download_failed_text">Оператор сообщил об ошибке. Нажмите, чтобы повторить.</string>
+    <string name="mms_download_large_text">Это сообщение большое. Нажмите, чтобы загрузить.</string>
+    <string name="mms_unknown_sender">Неизвестный отправитель</string>
     <string name="chat_media_contact">Контакт</string>
     <string name="chat_media_audio">Аудио</string>
     <string name="chat_media_camera">Камера</string>

@@ -71,9 +71,23 @@ class BadgeRepostWiringTest {
             "the re-post feeds from the unread summaries, silently, on the row's own conversation",
             Regex(
                 """show\(\s*context, row\.address, row\.snippet, silentRepost = true,\s*""" +
-                    """conversationId = row\.conversationId\s*\)"""
+                    """conversationId = row\.conversationId, subId = row\.subId,"""
             ).containsMatchIn(sms)
         )
+    }
+
+    @Test
+    fun aRepostNeverReplacesACardThatJustArrived() {
+        val post = sms.substringAfter("synchronized(postLock) {").substringBefore("postedIdentity[notifId]")
+        val check = post.indexOf("if (onlyIfMissing && ")
+        assertTrue(check in 0 until post.indexOf("nm.notify(notifId"))
+        assertTrue(sms.contains("repost(context, row, onlyIfMissing = onlyMissing)"))
+    }
+
+    @Test
+    fun queuedTextsGoOutEvenWhenACardFails() {
+        val repost = receiver.indexOf("runCatching { NotificationHelper.repostUnread(context) }")
+        assertTrue(repost in 0 until receiver.indexOf("ScheduledMessageSender.rescheduleAll(context)"))
     }
 
     @Test

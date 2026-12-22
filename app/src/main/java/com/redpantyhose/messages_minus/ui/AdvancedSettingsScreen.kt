@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
@@ -132,7 +133,8 @@ fun transferLogSubtitle(vm: AppViewModel): String {
 @Composable
 fun PermanentDeleteConfirmDialog(
     onConfirm: (dontShowAgain: Boolean) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    count: Int = 1
 ) {
     var dontShowAgain by remember { mutableStateOf(false) }
     AlertDialog(
@@ -142,7 +144,11 @@ fun PermanentDeleteConfirmDialog(
         text = {
             Column(Modifier.fillMaxWidth()) {
                 DialogText(
-                    stringResource(R.string.settings_advanced_permanent_delete_on)
+                    if (count == 1) {
+                        stringResource(R.string.settings_advanced_permanent_delete_on)
+                    } else {
+                        pluralStringResource(R.plurals.settings_advanced_permanent_delete_many, count, count)
+                    }
                 )
                 Spacer(Modifier.height(4.dp))
                 Row(

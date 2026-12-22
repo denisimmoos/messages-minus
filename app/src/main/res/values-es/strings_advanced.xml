@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_advanced_permanent_delete">Eliminación permanente</string>
     <string name="settings_advanced_permanent_delete_on">La eliminación permanente está activada. Esta conversación y sus mensajes se eliminarán de tu dispositivo de inmediato — no se moverán a la papelera — y no podrán ser restaurados.</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="one">La eliminación permanente está activada. %1$d conversación y sus mensajes se eliminarán de tu dispositivo de inmediato — no se moverán a la papelera — y no podrán ser restaurados.</item>
+        <item quantity="other">La eliminación permanente está activada. %1$d conversaciones y sus mensajes se eliminarán de tu dispositivo de inmediato — no se moverán a la papelera — y no podrán ser restaurados.</item>
+    </plurals>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="diagnostics_copy">Copiar</string>
     <string name="diagnostics_clip_label">Diagnóstico de Messages</string>

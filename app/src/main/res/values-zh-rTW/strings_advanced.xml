@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_advanced_permanent_delete">永久刪除</string>
     <string name="settings_advanced_permanent_delete_on">永久刪除已開啟。此對話及其訊息將立即從您的裝置上移除 — 不會移至垃圾桶 — 且無法復原。</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="one">永久刪除已開啟。%1$d 個對話及其訊息將立即從您的裝置上移除 — 不會移至垃圾桶 — 且無法復原。</item>
+        <item quantity="other">永久刪除已開啟。%1$d 個對話及其訊息將立即從您的裝置上移除 — 不會移至垃圾桶 — 且無法復原。</item>
+    </plurals>
     <string name="diagnostics_title">診斷</string>
     <string name="diagnostics_copy">複製</string>
     <string name="diagnostics_clip_label">Messages 診斷資訊</string>

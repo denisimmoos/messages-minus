@@ -146,4 +146,12 @@ class MmsDownloadStatusTest {
         assertFalse("a report is pasted in public, so no address may appear", text.contains("+"))
         assertFalse(text.contains("content://"))
     }
+
+    @Test
+    fun aLargeMessageIsNotDescribedAsWaiting() {
+        val text = MmsDownloadStatus.describe(
+            7, MmsDownloadSpend(failed = true), hasLocation = true, now = now
+        )
+        assertTrue(text.contains("because it is large"))
+    }
 }

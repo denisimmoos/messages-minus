@@ -29,6 +29,8 @@
     <string name="mms_download_text">Ihr Mobilfunkanbieter lädt es</string>
     <string name="mms_download_failed_title">Nachricht konnte nicht heruntergeladen werden</string>
     <string name="mms_download_failed_text">Ihr Anbieter hat einen Fehler gemeldet. Tippen Sie, um es erneut zu versuchen.</string>
+    <string name="mms_download_large_text">Diese Nachricht ist groß. Tippen Sie, um sie herunterzuladen.</string>
+    <string name="mms_unknown_sender">Unbekannter Absender</string>
     <string name="chat_media_contact">Kontakt</string>
     <string name="chat_media_audio">Audio</string>
     <string name="chat_media_camera">Kamera</string>

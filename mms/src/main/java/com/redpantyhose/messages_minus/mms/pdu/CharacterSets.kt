@@ -2,9 +2,9 @@ package com.redpantyhose.messages_minus.mms.pdu
 
 /**
  * The IANA MIBenum values MMS uses for `Encoded-string-value`, and the MIME
- * charset names they map to. The table is sparse: only the encodings MMS
- * actually specifies are listed, and anything else falls back to UTF-8 on
- * decode rather than failing the whole PDU.
+ * charset names they map to. The one table for the whole app. It is sparse: only
+ * the encodings handsets and carriers declare are listed, and anything else falls
+ * back to UTF-8 on decode rather than failing the whole PDU.
  */
 object CharacterSets {
     const val ANY_CHARSET = 0x00
@@ -19,9 +19,20 @@ object CharacterSets {
     const val ISO_8859_8 = 0x0B
     const val ISO_8859_9 = 0x0C
     const val SHIFT_JIS = 0x11
+    const val EUC_JP = 0x12
+    const val ISO_2022_KR = 0x25
+    const val EUC_KR = 0x26
+    const val ISO_2022_JP = 0x27
+    const val ISO_2022_JP_2 = 0x28
     const val UTF_8 = 0x6A
+    const val GBK = 0x71
+    const val GB18030 = 0x72
+    const val GB2312 = 0x07E9
     const val BIG5 = 0x07EA
+    const val BIG5_HKSCS = 0x0835
     const val UCS2 = 0x03E8
+    const val UTF_16BE = 0x03F5
+    const val UTF_16LE = 0x03F6
     const val UTF_16 = 0x03F7
 
     const val DEFAULT_CHARSET = UTF_8
@@ -58,9 +69,20 @@ object CharacterSets {
         ISO_8859_8 to NAME_ISO_8859_8,
         ISO_8859_9 to NAME_ISO_8859_9,
         SHIFT_JIS to NAME_SHIFT_JIS,
+        EUC_JP to "euc-jp",
+        ISO_2022_KR to "iso-2022-kr",
+        EUC_KR to "euc-kr",
+        ISO_2022_JP to "iso-2022-jp",
+        ISO_2022_JP_2 to "iso-2022-jp-2",
         UTF_8 to NAME_UTF_8,
+        GBK to "gbk",
+        GB18030 to "gb18030",
+        GB2312 to "gb2312",
         BIG5 to NAME_BIG5,
+        BIG5_HKSCS to "big5-hkscs",
         UCS2 to NAME_UCS2,
+        UTF_16BE to "utf-16be",
+        UTF_16LE to "utf-16le",
         UTF_16 to NAME_UTF_16,
     )
 
@@ -73,7 +95,7 @@ object CharacterSets {
         NAME_TO_MIBENUM[mimeName.trim().lowercase()] ?: DEFAULT_CHARSET
 
     /** Two octets per character, so its text can hold 0x00 octets. */
-    fun isWide(mibEnum: Int): Boolean = mibEnum == UCS2 || mibEnum == UTF_16
+    fun isWide(mibEnum: Int): Boolean = mibEnum in listOf(UCS2, UTF_16BE, UTF_16LE, UTF_16)
 
     /**
      * Resolves the Charset for a MIBenum, falling back to UTF-8 for a value this

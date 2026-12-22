@@ -376,4 +376,30 @@ class TelephonyMmsStoreTest {
         assertEquals(emptyList<List<String>>(), resolver.queriedThreadParticipants())
         assertNull(resolver.message(1)!!["thread_id"])
     }
+
+    @Test
+    fun textInEveryAsianCharsetIsStoredReadable() {
+        val samples = listOf(
+            CharacterSets.GBK to "你好世界", CharacterSets.GB18030 to "你好世界", CharacterSets.GB2312 to "你好世界",
+            CharacterSets.BIG5_HKSCS to "你好世界", CharacterSets.EUC_KR to "안녕하세요",
+            CharacterSets.ISO_2022_KR to "안녕하세요", CharacterSets.EUC_JP to "こんにちは",
+            CharacterSets.ISO_2022_JP to "こんにちは", CharacterSets.UTF_16BE to "Hé あ", CharacterSets.UTF_16LE to "Hé あ",
+        )
+        for ((charset, text) in samples) {
+            val name = CharacterSets.mimeName(charset)
+            assertEquals(charset, CharacterSets.mibEnum(name))
+            assertEquals(name, text, CharacterSets.decodeText(text.toByteArray(java.nio.charset.Charset.forName(name)), charset))
+        }
+    }
+
+    @Test
+    fun plainTextIsFiledUnderTheTypeTheProviderComparesWith() {
+        val body = PduBody().apply {
+            add(PduPart().named("a.txt", "Text/Plain", "hello".toByteArray()))
+        }
+        store.persist(sendReq(body = body), MmsBox.OUTBOX, subscriptionId = 1)
+        val part = resolver.partsOf(1).single()
+        assertEquals("text/plain", part["ct"])
+        assertEquals("hello", part["text"])
+    }
 }

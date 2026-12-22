@@ -2,6 +2,14 @@
 <resources>
     <string name="settings_advanced_permanent_delete">حذف نهائي</string>
     <string name="settings_advanced_permanent_delete_on">الحذف النهائي مفعّل. سيتم إزالة هذه المحادثة ورسائلها من جهازك فورًا - لن تُنقل إلى سلة المحذوفات - ولا يمكن استعادتها.</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="zero">الحذف النهائي مفعّل. سيتم إزالة %1$d محادثة ورسائلها من جهازك فورًا - لن تُنقل إلى سلة المحذوفات - ولا يمكن استعادتها.</item>
+        <item quantity="one">الحذف النهائي مفعّل. سيتم إزالة %1$d محادثة ورسائلها من جهازك فورًا - لن تُنقل إلى سلة المحذوفات - ولا يمكن استعادتها.</item>
+        <item quantity="two">الحذف النهائي مفعّل. سيتم إزالة المحادثتين (%1$d) ورسائلهما من جهازك فورًا - لن تُنقلا إلى سلة المحذوفات - ولا يمكن استعادتهما.</item>
+        <item quantity="few">الحذف النهائي مفعّل. سيتم إزالة %1$d محادثات ورسائلها من جهازك فورًا - لن تُنقل إلى سلة المحذوفات - ولا يمكن استعادتها.</item>
+        <item quantity="many">الحذف النهائي مفعّل. سيتم إزالة %1$d محادثة ورسائلها من جهازك فورًا - لن تُنقل إلى سلة المحذوفات - ولا يمكن استعادتها.</item>
+        <item quantity="other">الحذف النهائي مفعّل. سيتم إزالة %1$d محادثة ورسائلها من جهازك فورًا - لن تُنقل إلى سلة المحذوفات - ولا يمكن استعادتها.</item>
+    </plurals>
     <string name="diagnostics_title">التشخيص</string>
     <string name="diagnostics_copy">نسخ</string>
     <string name="diagnostics_clip_label">تشخيص تطبيق Messages</string>

@@ -26,8 +26,8 @@ data class Conversation(
     val groupAvatar: String = "",
     /**
      * A group's recipients, in the order their names build [name] — the order
-     * `conversation_recipients` was written in. Empty for a 1:1: its avatar is
-     * the contact's own photo, not a composite.
+     * `conversation_recipients` was written in. A 1:1 lists its one address: ask
+     * [isGroup], not whether this is empty.
      */
     val members: List<String> = emptyList(),
     /** See [ChatMute]: 0 = not muted. */

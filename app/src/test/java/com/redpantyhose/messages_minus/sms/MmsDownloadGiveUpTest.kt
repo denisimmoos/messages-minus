@@ -89,7 +89,7 @@ class MmsDownloadGiveUpTest {
 
     @Test
     fun theFailureNoticeIsNotAnotherOngoingSpinner() {
-        val failed = notice.substringAfter("fun fail(context: Context, rowId: Long)")
+        val failed = notice.substringAfter("fun fail(context: Context, rowId: Long, large: Boolean")
         assertFalse(
             "a message that will not be fetched must not show an indeterminate progress bar",
             failed.contains("setProgress(")
@@ -98,6 +98,32 @@ class MmsDownloadGiveUpTest {
             "an ongoing notice on a message that is not downloading is the loop the report is about",
             failed.contains("setAutoCancel(true)")
         )
+    }
+
+    @Test
+    fun aRunningTransferKeepsItsFileAndItsNotice() {
+        val request = downloader.substringAfter("userInitiated: Boolean = false,\n    ): Boolean {")
+            .substringBefore("private fun startTransfer(")
+        val running = request.indexOf(".inFlight(")
+        assertTrue(running in 0 until request.indexOf("startTransfer(context"))
+        assertTrue(running < request.indexOf("MmsDownloadNotice.finish("))
+    }
+
+    @Test
+    fun aLargeMessageIsReportedOnceAndNotSilentlyLeftBehind() {
+        val large = downloader.substringAfter("if (large) {").substringBefore("return false")
+        assertTrue(large.contains("budget(context).fail(key)"))
+        assertTrue(large.contains("MmsDownloadNotice.fail(context, row.id, large = true)"))
+    }
+
+    @Test
+    fun onlyAFinalRefusalRemovesTheAnnouncementUnread() {
+        val store = downloader.substringAfter("private fun storeRetrieved(").substringBefore("private fun stagingUri(")
+        val unreadable = store.substringAfter("if (retrieved == null) {").substringBefore("return true")
+        assertTrue(unreadable.contains("isPermanentRetrieveError(parser.retrieveStatus)"))
+        val refused = store.substringAfter("status != HeaderField.RETRIEVE_STATUS_OK").substringBefore("store.delete(")
+        assertTrue(refused.contains("!HeaderField.isPermanentRetrieveError(status)") && refused.contains("return false"))
+        assertTrue(store.indexOf("hasDownloaded(") in 0 until store.indexOf("store.persist("))
     }
 
     private fun source(relative: String): String {

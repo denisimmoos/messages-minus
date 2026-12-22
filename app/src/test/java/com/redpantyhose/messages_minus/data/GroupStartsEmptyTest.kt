@@ -124,7 +124,7 @@ class GroupStartsEmptyTest {
         assertTrue(
             "starting a new chat must be able to exclude groups",
             open.contains("privateOnly: Boolean = false") &&
-                open.contains("if (privateOnly)")
+                open.contains("privateOnly || kind == InboundKind.BLOCKED_NUMBER")
         )
         assertTrue(
             "the picker path must ask for that behaviour",

@@ -29,6 +29,8 @@
     <string name="mms_download_text">اپراتور آن را دریافت می‌کند</string>
     <string name="mms_download_failed_title">پیام دانلود نشد</string>
     <string name="mms_download_failed_text">اپراتور شما خطایی گزارش کرد. برای تلاش دوباره ضربه بزنید.</string>
+    <string name="mms_download_large_text">این پیام بزرگ است. برای دانلود ضربه بزنید.</string>
+    <string name="mms_unknown_sender">فرستندهٔ ناشناس</string>
     <string name="chat_media_contact">مخاطب</string>
     <string name="chat_media_audio">صدا</string>
     <string name="chat_media_camera">دوربین</string>

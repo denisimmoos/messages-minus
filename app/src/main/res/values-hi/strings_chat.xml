@@ -29,6 +29,8 @@
     <string name="mms_download_text">आपका ऑपरेटर इसे ला रहा है</string>
     <string name="mms_download_failed_title">संदेश डाउनलोड नहीं हो सका</string>
     <string name="mms_download_failed_text">आपके ऑपरेटर ने त्रुटि की सूचना दी। फिर से कोशिश करने के लिए टैप करें।</string>
+    <string name="mms_download_large_text">यह संदेश बड़ा है। डाउनलोड करने के लिए टैप करें।</string>
+    <string name="mms_unknown_sender">अज्ञात प्रेषक</string>
     <string name="chat_media_contact">संपर्क</string>
     <string name="chat_media_audio">ऑडियो</string>
     <string name="chat_media_camera">कैमरा</string>

@@ -11,7 +11,7 @@ object ConversationList {
      * filters by [query].
      *
      * A number query ([AddressIdentity.isNumberQuery]) filters on address only.
-     * A text query filters against name / address / snippet ([snippetFor] maps a
+     * A text query filters against name / group title / address / snippet ([snippetFor] maps a
      * conversation's snippet to the text actually shown, so link hiding applies
      * to the search too), plus [messageMatchIds] — conversations with a hit
      * anywhere in their history (see `Repository.conversationIdsMatchingMessage`),
@@ -46,7 +46,7 @@ object ConversationList {
             list.filter {
                 val snippet = snippetFor(it)
                 it.id in messageMatchIds ||
-                    it.name.contains(query, true) || it.address.contains(query, true) ||
+                    namesMatch(it, query) ||
                     snippet.contains(query, true) ||
                     AddressIdentity.matchesNumber(it.address, query)
             }
@@ -69,7 +69,7 @@ object ConversationList {
             AddressIdentity.isNumberQuery(query)
         ) return conversations
         val (named, mentioned) = conversations.partition {
-            it.name.contains(query, true) || it.address.contains(query, true)
+            namesMatch(it, query)
         }
         return named + mentioned
     }
@@ -86,8 +86,13 @@ object ConversationList {
     fun handoffQuery(conversation: Conversation, query: String): String {
         val q = query.trim()
         if (q.isEmpty()) return ""
-        return if (conversation.name.contains(q, true) || conversation.address.contains(q, true)) "" else q
+        return if (namesMatch(conversation, q)) "" else q
     }
+
+    /** A group is known by its title: its name is empty or only its first member's. */
+    private fun namesMatch(convo: Conversation, query: String): Boolean =
+        convo.name.contains(query, true) || convo.groupTitle.contains(query, true) ||
+            convo.address.contains(query, true)
 
     /**
      * The conversation whose unread count grew since [previous], or null.

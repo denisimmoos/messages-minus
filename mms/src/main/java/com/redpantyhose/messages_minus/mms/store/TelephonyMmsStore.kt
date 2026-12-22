@@ -332,14 +332,16 @@ class TelephonyMmsStore(
      * Repairs the two content-type faults carriers actually send. `image/jpg` is
      * not a MIME type, so nothing downstream resolves a decoder for it; a vCard
      * labelled `text/plain` is stored as text and renders as raw vCard source
-     * rather than as a contact.
+     * rather than as a contact. Text and layout are also spelled the one way the
+     * provider compares with: it files `Text/Plain` as an attachment.
      */
     internal fun repairedContentType(part: PduPart): String? {
         val declared = part.contentType?.trim()?.takeIf { it.isNotEmpty() } ?: return null
         return when (ContentTypes.normalize(declared)) {
             IMAGE_JPG -> IMAGE_JPEG
             TEXT_PLAIN ->
-                if (part.data?.startsWithBytes(VCARD_MAGIC) == true) TEXT_X_VCARD else declared
+                if (part.data?.startsWithBytes(VCARD_MAGIC) == true) TEXT_X_VCARD else TEXT_PLAIN
+            PduPart.APP_SMIL -> PduPart.APP_SMIL
             else -> declared
         }
     }

@@ -215,7 +215,7 @@ fun InboxSettingsScreen(
             spammers = blockedNumbers,
             nameFor = { number ->
                 conversations.firstOrNull {
-                    it.members.isEmpty() && it.name != it.address &&
+                    !it.isGroup && it.name != it.address &&
                         AddressIdentity.samePerson(it.address, number)
                 }?.name
             },

@@ -77,6 +77,7 @@ class SettingsStore(context: Context) {
         const val KEY_EUC_KR_REPAIR_DONE = "euc_kr_repair_done"
         const val KEY_CJK_REPAIR_DONE = "cjk_repair_done"
         const val KEY_CP1252_REPAIR_DONE = "cp1252_repair_done"
+        const val KEY_MMS_TEXT_REPAIR_DONE = "mms_text_repair_done"
         const val KEY_PHONE_REGION = "phone_region"
         const val KEY_PERMANENT_DELETE = "permanent_delete_enabled"
         const val KEY_PERMANENT_DELETE_WARN = "permanent_delete_warn"
@@ -212,6 +213,14 @@ class SettingsStore(context: Context) {
     var cp1252RepairDone: Boolean
         get() = prefs.getBoolean(KEY_CP1252_REPAIR_DONE, false)
         set(v) { prefs.edit().putBoolean(KEY_CP1252_REPAIR_DONE, v).apply() }
+
+    /**
+     * One-shot: up to 1.3.1 a received MMS text was stored one byte per character,
+     * and Western accents stayed that way ([MmsSupport.repairText]).
+     */
+    var mmsTextRepairDone: Boolean
+        get() = prefs.getBoolean(KEY_MMS_TEXT_REPAIR_DONE, false)
+        set(v) { prefs.edit().putBoolean(KEY_MMS_TEXT_REPAIR_DONE, v).apply() }
 
     var phoneRegion: String
         get() = prefs.getString(KEY_PHONE_REGION, "") ?: ""

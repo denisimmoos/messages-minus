@@ -12,4 +12,7 @@ object BulkDelete {
 
     /** True when the batch can still be restored from Trash afterwards. */
     fun undoable(permanentDeleteEnabled: Boolean): Boolean = !permanentDeleteEnabled
+
+    /** True when the batch would be erased for good and the user still wants to be asked. */
+    fun asksFirst(permanentDeleteEnabled: Boolean, warn: Boolean): Boolean = permanentDeleteEnabled && warn
 }

@@ -43,9 +43,13 @@ class TwoPaneLayoutTest {
             activity.contains("val routePane: @Composable (Modifier) -> Unit = { paneModifier ->")
         )
         val listUses = Regex("""conversationList\(\)""").findAll(activity).count()
-        val paneUses = Regex("""routePane\(Modifier\.fillMaxSize\(\)\)""").findAll(activity).count()
+        val paneUses = Regex("""steadyPane\(Modifier\.fillMaxSize\(\)\)""").findAll(activity).count()
         assertTrue("both layouts render the list ($listUses uses)", listUses >= 2)
         assertTrue("both layouts render the route stack ($paneUses uses)", paneUses >= 2)
+        assertTrue(
+            "what the route stack saved is found again after the layout changes",
+            activity.contains("movableContentOf<Modifier> { latestPane(it) }")
+        )
     }
 
     @Test

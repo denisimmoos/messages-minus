@@ -50,4 +50,14 @@ class ShareRouteTest {
             assertFalse(route, ShareRoute.keepsShare(route))
         }
     }
+
+    @Test
+    fun onlyFilesTheSenderCouldReadAreTaken() {
+        val own = "app.fileprovider"
+        assertTrue(ShareRoute.accepts("content", "media", own))
+        assertFalse("a path is read with our rights", ShareRoute.accepts("file", "", own))
+        assertFalse("our own files", ShareRoute.accepts("content", own, own))
+        assertFalse("our own files, with a user in front", ShareRoute.accepts("content", "0@$own", own))
+        assertFalse(ShareRoute.accepts(null, null, own))
+    }
 }

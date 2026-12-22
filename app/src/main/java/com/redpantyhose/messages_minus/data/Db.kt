@@ -7,8 +7,8 @@ import android.database.sqlite.SQLiteOpenHelper
 private const val PREFS_NAME = "messages_schema"
 private const val PREF_HEAL_APPLIED = "heal_v1_applied"
 
-class Db(context: Context) :
-    SQLiteOpenHelper(context, DB_NAME, null, DB_VERSION) {
+class Db(context: Context, name: String = DB_NAME) :
+    SQLiteOpenHelper(context, name, null, DB_VERSION) {
 
     init {
         // WAL lets Flow readers run beside the single writer instead of

@@ -118,4 +118,38 @@ class EncodedStringValueTest {
             EncodedStringValue.utf8("x") == EncodedStringValue(CharacterSets.UTF_16, "x"),
         )
     }
+
+    private fun wide(charset: Int, vararg octets: ByteArray): String {
+        val bytes = WspWriter().apply {
+            appendValueLengthPrefixed {
+                appendLongInteger(charset.toLong())
+                octets.forEach { appendBytes(it) }
+            }
+        }.toByteArray()
+        return WspReader(bytes).readEncodedStringValue().text
+    }
+
+    @Test
+    fun theQuoteInFrontOfWideTextIsNotPartOfIt() {
+        val quote = byteArrayOf(0x7F)
+        val bigEndian = byteArrayOf(0xFE.toByte(), 0xFF.toByte()) + "Hi".toByteArray(Charsets.UTF_16BE)
+        val littleEndian = byteArrayOf(0xFF.toByte(), 0xFE.toByte()) + "Hi".toByteArray(Charsets.UTF_16LE)
+        for (terminator in listOf(ByteArray(0), ByteArray(1), ByteArray(2))) {
+            assertEquals("Hi", wide(CharacterSets.UTF_16, quote, bigEndian, terminator))
+            assertEquals("Hi", wide(CharacterSets.UTF_16, quote, littleEndian, terminator))
+            assertEquals("안녕", wide(CharacterSets.UCS2, quote, "안녕".toByteArray(Charsets.UTF_16BE), terminator))
+        }
+        val value = EncodedStringValue(CharacterSets.UCS2, "안녕")
+        val written = WspWriter().apply { appendEncodedStringValue(value) }.toByteArray()
+        assertEquals(value, WspReader(written).readEncodedStringValue())
+    }
+
+    @Test
+    fun aCharacterThatOnlyLooksQuotedIsKept() {
+        val text = "美好".toByteArray(Charsets.UTF_16BE)
+        assertEquals(0x7F, text[0].toInt())
+        for (terminator in listOf(ByteArray(0), ByteArray(1), ByteArray(2))) {
+            assertEquals("美好", wide(CharacterSets.UCS2, text, terminator))
+        }
+    }
 }

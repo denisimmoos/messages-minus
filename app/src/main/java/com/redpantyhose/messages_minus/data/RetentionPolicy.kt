@@ -32,8 +32,10 @@ object RetentionPolicy {
      *  blocked, not from their last message. Ageing by activity meant a blocked
      *  sender that kept texting reset its own clock on every delivery and could
      *  never age out, so the folder only ever grew. blocked_at>0 keeps a row
-     *  whose block date is unknown out of the purge. */
-    const val BLOCKED_CONVERSATION_SQL = "blocked=1 AND blocked_at>0 AND blocked_at<?"
+     *  whose block date is unknown out of the purge. A group is never one
+     *  person's spam, so it never ages out with them. */
+    const val BLOCKED_CONVERSATION_SQL = "blocked=1 AND blocked_at>0 AND blocked_at<? AND id NOT IN " +
+        "(SELECT conversation_id FROM conversation_recipients GROUP BY conversation_id HAVING count(*)>1)"
 
     fun cutoffFor(bucket: RetentionBucket, now: Long, trashDays: Int, spamDays: Int): Long =
         now - daysFor(bucket, trashDays, spamDays) * 24L * 60 * 60 * 1000

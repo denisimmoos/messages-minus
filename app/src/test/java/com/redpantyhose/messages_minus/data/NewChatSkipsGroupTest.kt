@@ -14,7 +14,7 @@ import org.junit.Test
  *
  * The fallback still resolves a spelling variant of a private chat, because
  * that genuinely is the same conversation. It just may no longer return a
- * group, so the second candidate is checked for having a single recipient.
+ * group, so it only looks at chats with a single recipient.
  *
  * Pinned at the source level: this is a private function inside `Repository`
  * whose behaviour lives in how the two lookups are ordered.
@@ -40,12 +40,12 @@ class NewChatSkipsGroupTest {
     @Test
     fun `a group is never the result of starting a new chat`() {
         assertTrue(
-            "the spelling-variant fallback must check the conversation is a 1:1",
-            lookup.contains("recipientCountBlocking")
+            "the spelling-variant fallback must only look at 1:1 chats",
+            lookup.contains("privateOnly = privateChat")
         )
         assertTrue(
             "a group must be rejected outright, or picking Alex opens Roadtrip",
-            Regex("""recipientCountBlocking\(alt\)\s*<=\s*1""").containsMatchIn(lookup)
+            repo.contains("PRIVATE_CHAT.takeIf { privateOnly }")
         )
     }
 
@@ -56,7 +56,7 @@ class NewChatSkipsGroupTest {
         // rejected.
         assertTrue(
             "the variant lookup must still be consulted",
-            lookup.contains("findConversationForAddress(target, activeOnly = !mayReuseTrashed)")
+            lookup.contains("findConversationForAddress(target, activeOnly = !mayReuseTrashed,")
         )
     }
 

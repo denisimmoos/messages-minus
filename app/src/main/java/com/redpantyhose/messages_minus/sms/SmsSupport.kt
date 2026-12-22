@@ -23,6 +23,7 @@ import com.redpantyhose.messages_minus.data.AddressIdentity
 import com.redpantyhose.messages_minus.data.ContactLookup
 import com.redpantyhose.messages_minus.data.CopyableDetector
 import com.redpantyhose.messages_minus.data.MmsSupport
+import com.redpantyhose.messages_minus.data.Repository
 import com.redpantyhose.messages_minus.data.SensitiveClipboard
 import com.redpantyhose.messages_minus.ui.BidiText
 import com.redpantyhose.messages_minus.ui.ContactDetails
@@ -429,7 +430,9 @@ object NotificationHelper {
         conversationId: Long = 0,
         /** The line this message arrived on; notification reply actions send
          *  back on it instead of the currently-selected SIM. -1 = unknown. */
-        subId: Int = -1
+        subId: Int = -1,
+        /** Leave a card that is already up alone, also one posted meanwhile. */
+        onlyIfMissing: Boolean = false
     ) {
         // Before any early return: Copy automatically also works while the chat
         // is open or notifications are off.
@@ -637,26 +640,6 @@ object NotificationHelper {
             builder.setFullScreenIntent(fullScreenIntent(context, reqCode), true)
         }
 
-        // A one-time code in the text is marked the way Android 16's SMS OTP
-        // protection expects: sensitive, so notification listeners cannot read
-        // it, with a public version whose digits are redacted rather than the
-        // whole notification hidden. The app still shows the code.
-        if (OtpNotificationPolicy.carriesCode(text, PhoneNumberUtils.region(), app.repository.copyConfig())) {
-            // NotificationCompat has no setSensitive(); VISIBILITY_PRIVATE plus a
-            // redacted public version is the equivalent: the lock screen and any
-            // listener get the public one, the app gets the code.
-            builder.setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-            builder.setPublicVersion(
-                NotificationCompat.Builder(context, channelId)
-                    .setSmallIcon(R.drawable.ic_stat_message)
-                    .setContentTitle(title)
-                    .setContentText(OtpNotificationPolicy.redact(text))
-                    .setAutoCancel(true)
-                    .build()
-            )
-            android.util.Log.d("OtpNotification", "sensitive=true conversation=$convoId")
-        }
-
         // OTP and Copy under the message (issues #1, #2): the code, or the
         // whole text, copied without opening the app. Both need the phone
         // unlocked, like the code on the lock screen.
@@ -697,10 +680,47 @@ object NotificationHelper {
             }
         }
         try {
-            NotificationManagerCompat.from(context).notify(notifId, builder.build())
+            synchronized(postLock) {
+                val nm = NotificationManagerCompat.from(context)
+                if (onlyIfMissing && notifId in liveCards(context)) return
+                nm.notify(notifId, builder.build())
+            }
             postedIdentity[notifId] = contactIdentity(context, from)
         } catch (_: SecurityException) {
         }
+    }
+
+    /** A silent re-post must not replace the card of a message arriving at the same time. */
+    private val postLock = Any()
+
+    /** Ids of the message cards in the shade; scheduled and failed cards carry a tag. */
+    private fun liveCards(context: Context): Set<Int> =
+        NotificationManagerCompat.from(context).activeNotifications
+            .filter { it.tag == null }.mapTo(HashSet()) { it.id }
+
+    /** Puts an unread conversation's card back without alerting. */
+    private fun repost(context: Context, row: Repository.UnreadForRepost, onlyIfMissing: Boolean = false) {
+        show(
+            context, row.address, row.snippet, silentRepost = true,
+            conversationId = row.conversationId, subId = row.subId, onlyIfMissing = onlyIfMissing
+        )
+    }
+
+    /**
+     * Turning privacy mode or app lock on or off has to reach what the app
+     * already posted: the live cards are drawn again under the new rule, and
+     * the shortcuts, which carry names and pictures, go while text is hidden.
+     */
+    fun refreshForPrivacy(context: Context) {
+        val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
+        if (canPost(context)) {
+            val live = liveCards(context)
+            app.repository.unreadForRepostBlocking()
+                .filter { it.conversationId.toInt() in live }
+                .forEach { repost(context, it) }
+        }
+        if (app.repository.settings.hidesNotificationText) ConversationShortcut.removeAll(context)
+        ScheduledNotifications.sync(context)
     }
 
     /** The contact name and picture each live card was posted with, by notification id. */
@@ -720,12 +740,11 @@ object NotificationHelper {
     private fun repostChangedContacts(context: Context) {
         val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
         if (!canPost(context)) return
-        val live = NotificationManagerCompat.from(context).activeNotifications
-            .mapTo(HashSet()) { it.id }
+        val live = liveCards(context)
         for (row in app.repository.unreadForRepostBlocking()) {
             val id = row.conversationId.toInt()
             if (!BadgePolicy.shouldRepostForContact(id in live, postedIdentity[id], contactIdentity(context, row.address))) continue
-            show(context, row.address, row.snippet, silentRepost = true, conversationId = row.conversationId)
+            repost(context, row)
         }
     }
 
@@ -745,8 +764,7 @@ object NotificationHelper {
         if (!canPost(context)) return
         // Cards that are already live need no repost on the app-start pass; the
         // boot/update call has none, so it posts every one of them.
-        val live = NotificationManagerCompat.from(context).activeNotifications
-            .mapTo(HashSet()) { it.id }
+        val live = liveCards(context)
         for (row in app.repository.unreadForRepostBlocking()) {
             if (!BadgePolicy.shouldRepost(
                     unread = row.unread,
@@ -756,10 +774,7 @@ object NotificationHelper {
                     onlyMissing = onlyMissing
                 )
             ) continue
-            show(
-                context, row.address, row.snippet, silentRepost = true,
-                conversationId = row.conversationId
-            )
+            repost(context, row, onlyIfMissing = onlyMissing)
         }
     }
 
@@ -1263,7 +1278,9 @@ object SmsSender {
                 context,
                 MultipartAggregation.requestCode(messageId, partIndex, delivered),
                 intent,
-                PendingIntent.FLAG_IMMUTABLE
+                // Android adds the delivery report itself as extras, which an
+                // immutable intent drops: every report then read as delivered.
+                if (delivered) PendingIntent.FLAG_MUTABLE else PendingIntent.FLAG_IMMUTABLE
             )
         }
 

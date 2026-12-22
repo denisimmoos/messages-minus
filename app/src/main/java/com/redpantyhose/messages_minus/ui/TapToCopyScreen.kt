@@ -556,7 +556,7 @@ internal fun PhoneNumberActionsDialog(number: String, onDismiss: () -> Unit) {
     val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(number) },
+        title = { Text(BidiText.ltr(number)) },
         text = {
             Column {
                 TextButton(onClick = {

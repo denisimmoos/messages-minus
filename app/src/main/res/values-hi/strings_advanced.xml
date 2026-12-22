@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_advanced_permanent_delete">स्थायी हटाना</string>
     <string name="settings_advanced_permanent_delete_on">स्थायी हटाना चालू है। यह संवाद और इसके संदेश आपके डिवाइस से तुरंत हटा दिए जाएंगे — कूड़े में नहीं ले जाए जाएंगे — और बहाल नहीं किए जा सकते।</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="one">स्थायी हटाना चालू है। %1$d संवाद और इसके संदेश आपके डिवाइस से तुरंत हटा दिए जाएंगे — कूड़े में नहीं ले जाए जाएंगे — और बहाल नहीं किए जा सकते।</item>
+        <item quantity="other">स्थायी हटाना चालू है। %1$d संवाद और उनके संदेश आपके डिवाइस से तुरंत हटा दिए जाएंगे — कूड़े में नहीं ले जाए जाएंगे — और बहाल नहीं किए जा सकते।</item>
+    </plurals>
     <string name="diagnostics_title">डायग्नोस्टिक्स</string>
     <string name="diagnostics_copy">कॉपी करें</string>
     <string name="diagnostics_clip_label">Messages डायग्नोस्टिक्स</string>

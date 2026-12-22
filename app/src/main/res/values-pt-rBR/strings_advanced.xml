@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_advanced_permanent_delete">Exclusão permanente</string>
     <string name="settings_advanced_permanent_delete_on">A exclusão permanente está ativada. Esta conversa e suas mensagens serão removidas do seu dispositivo imediatamente — não movidas para a lixeira — e não poderão ser restauradas.</string>
+    <plurals name="settings_advanced_permanent_delete_many">
+        <item quantity="one">A exclusão permanente está ativada. %1$d conversa e suas mensagens serão removidas do seu dispositivo imediatamente — não movidas para a lixeira — e não poderão ser restauradas.</item>
+        <item quantity="other">A exclusão permanente está ativada. %1$d conversas e suas mensagens serão removidas do seu dispositivo imediatamente — não movidas para a lixeira — e não poderão ser restauradas.</item>
+    </plurals>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="diagnostics_copy">Copiar</string>
     <string name="diagnostics_clip_label">Diagnóstico do Messages</string>
