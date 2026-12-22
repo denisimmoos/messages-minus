@@ -6,20 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Every `github/codeql-action` step in one workflow must run the same
- * version: `analyze` reads the configuration `init` wrote and refuses to run
- * when the two disagree.
- *
- * Dependabot bumped `analyze` and `upload-sarif` to v4.39.1 but left `init` on
- * v4.38.2, so every CodeQL job died at the analyze post-step with
- *
- *   Loaded a configuration file for version '4.38.2', but running version
- *   '4.39.1'
- *
- * That took out the scheduled scans from 2026-10-19 and the v1.0.31 release
- * run. These tests hold the invariant itself.
- */
+/** The upload steps in one workflow run the same version of `github/codeql-action`. */
 class SecurityWorkflowTest {
 
     private val workflowsDir = File(LocaleCatalog.repoRoot(), ".github/workflows")
@@ -56,53 +43,16 @@ class SecurityWorkflowTest {
         }
 
         assertEquals(
-            "CodeQL action versions must match within a workflow",
+            "github/codeql-action versions must match within a workflow",
             emptyList<String>(),
             mismatches
         )
-    }
-
-    /** Guard against the check passing because the steps were renamed away. */
-    @Test
-    fun securityWorkflowStillRunsInitAndAnalyze() {
-        val actions = pins(File(workflowsDir, "security.yml")).map { it.first }
-        assertTrue("security.yml must run codeql-action/init, found $actions", actions.contains("init"))
-        assertTrue("security.yml must run codeql-action/analyze, found $actions", actions.contains("analyze"))
     }
 
     @Test
     fun theScanHasOnlyTheJobsDenisKept() {
         val jobs = File(workflowsDir, "security.yml").readText().substringAfter("\njobs:\n")
         val names = Regex("""(?m)^  (\w+):$""").findAll(jobs).map { it.groupValues[1] }.toList()
-        assertEquals(listOf("codeql", "semgrep", "trivy"), names)
-    }
-
-    /**
-     * The Kotlin version cap must clear the compiler Gradle bundles for its
-     * Kotlin DSL, not just the project's own Kotlin, because the extractor sees
-     * the embedded one first while configuring. v1.0.34 shipped the release
-     * build with this cap derived from libs.versions.toml alone (2.2.21), while
-     * Gradle 9.9.2 embeds 2.4.21, and CodeQL refused to build:
-     *
-     *   Kotlin version 2.4.21 is too recent. CodeQL currently supports
-     *   versions below 2.2.21
-     */
-    @Test
-    fun theKotlinCapCoversGradlesEmbeddedCompiler() {
-        val workflow = File(workflowsDir, "security.yml").readText()
-        val step = workflow.substringAfter("Raise CodeQL Kotlin version cap", "")
-        assertTrue(
-            "the cap step must read Gradle's embedded Kotlin, or the cap stays " +
-                "below the compiler that runs first",
-            step.contains("./gradlew --version")
-        )
-        assertTrue(
-            "the cap must take the highest of the project and embedded versions",
-            step.contains("sort -V") && step.contains("tail -1")
-        )
-        assertTrue(
-            "the cap must still be exported under the extractor's variable",
-            step.contains("CODEQL_EXTRACTOR_KOTLIN_OVERRIDE_MAXIMUM_VERSION_LIMIT")
-        )
+        assertEquals(listOf("semgrep", "trivy"), names)
     }
 }

@@ -16,9 +16,9 @@
 
 ## Also found
 
-- CodeQL could not read any Kotlin file since the app moved to Kotlin 2.5.0. It would have found nothing and closed all alerts. The scan now uses an older Kotlin for its own copy, and fails when a file could not be read.
+- CodeQL could not read any Kotlin file since the app moved to Kotlin 2.5.0. It would have found nothing and closed all alerts. One repaired scan of the fixed code then came out clean.
 
 ## So it doesn't come back
 
-- GitHub runs CodeQL, Semgrep and Trivy after every push that touches code. The run is red when there is something to fix, and findings are fixed right away (`.agents/skills/code-scanning`).
-- The accepted findings and their reasons are in `.agents/skills/code-scanning/accepted.tsv`.
+- Afterwards Denis removed CodeQL and MobSF from the scan. GitHub runs Semgrep and Trivy after every push that touches code. The run is red when there is something to fix, and findings are fixed right away (`.agents/skills/code-scanning`).
+- A unit test (`CodeScanningTest`) finds bit operations without parentheses.
