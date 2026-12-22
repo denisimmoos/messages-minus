@@ -63,11 +63,11 @@ internal fun SchedulePicker(initial: Long, onSchedule: (Long) -> Unit, onDismiss
             onDismissRequest = onDismiss,
             confirmButton = {
                 TextButton(onClick = { choosingTime = true }, enabled = picked != null) {
-                    Text(stringResource(R.string.chat_next))
+                    Text(stringResource(R.string.common_next))
                 }
             },
             dismissButton = {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_cancel)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
             }
         ) {
             DatePicker(dateState, Modifier.verticalScroll(rememberScrollState()))
@@ -96,7 +96,7 @@ internal fun SchedulePicker(initial: Long, onSchedule: (Long) -> Unit, onDismiss
                 }
             },
             dismissButton = {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_cancel)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
             }
         ) {
             TimePicker(timeState)

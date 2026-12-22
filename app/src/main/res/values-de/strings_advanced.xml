@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">Endgültiges Löschen ist aktiviert. Diese Unterhaltung und ihre Nachrichten werden sofort von Ihrem Gerät entfernt — nicht in den Papierkorb verschoben — und können nicht wiederhergestellt werden.</string>
     <string name="diagnostics_title">Diagnose</string>
     <string name="diagnostics_copy">Kopieren</string>
-    <string name="diagnostics_close">Schließen</string>
     <string name="diagnostics_clip_label">Messages-Diagnose</string>
     <string name="settings_sim_unknown">Unbekannte SIM</string>
     <string name="mms_check_title">MMS-Unterstützung</string>

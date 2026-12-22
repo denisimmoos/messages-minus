@@ -556,7 +556,7 @@ onBack: () -> Unit,
                         )
                         Spacer(Modifier.width(4.dp))
                         Text(
-                            stringResource(R.string.contact_add_people),
+                            stringResource(R.string.chat_add_people),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary
                         )

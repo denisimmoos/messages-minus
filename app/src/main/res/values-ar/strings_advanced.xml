@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">الحذف النهائي مفعّل. سيتم إزالة هذه المحادثة ورسائلها من جهازك فورًا - لن تُنقل إلى سلة المحذوفات - ولا يمكن استعادتها.</string>
     <string name="diagnostics_title">التشخيص</string>
     <string name="diagnostics_copy">نسخ</string>
-    <string name="diagnostics_close">إغلاق</string>
     <string name="diagnostics_clip_label">تشخيص تطبيق Messages</string>
     <string name="settings_sim_unknown">شريحة SIM غير معروفة</string>
     <string name="mms_check_title">دعم MMS</string>

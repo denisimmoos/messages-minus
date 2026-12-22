@@ -36,7 +36,6 @@
     <string name="icon_close_search">بستن جستجو</string>
     <string name="icon_back_to_inbox">بازگشت به صندوق ورودی</string>
     <string name="icon_search">جستجو</string>
-    <string name="icon_cancel">لغو</string>
     <!-- Message statuses -->
     <string name="status_delivered">تحویل شد</string>
     <!-- Sheet actions -->
@@ -44,7 +43,6 @@
     <string name="sheet_unpin">برداشتن سنجاق</string>
     <string name="sheet_pin">سنجاق کردن</string>
     <string name="sheet_archive">بایگانی</string>
-    <string name="sheet_delete">حذف</string>
     <!-- Detail row labels -->
     <string name="common_unblock">هرزنامه نیست</string>
     <string name="swipe_action_pin">سنجاق</string>

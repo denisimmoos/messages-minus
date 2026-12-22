@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">영구 삭제가 켜져 있습니다. 이 대화와 메시지가 휴지통으로 이동되지 않고 기기에서 즉시 제거되며 복원할 수 없습니다.</string>
     <string name="diagnostics_title">진단</string>
     <string name="diagnostics_copy">복사</string>
-    <string name="diagnostics_close">닫기</string>
     <string name="diagnostics_clip_label">Messages 진단</string>
     <string name="settings_sim_unknown">알 수 없는 SIM</string>
     <string name="mms_check_title">MMS 지원 여부</string>

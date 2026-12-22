@@ -174,7 +174,7 @@ internal fun LocationDialogContent(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.chat_cancel))
+                Text(stringResource(R.string.common_cancel))
             }
         }
     )

@@ -31,7 +31,6 @@
     <string name="settings_notif_manage_channels_subtitle">카테고리별 소리, 진동 및 우선순위</string>
     <string name="settings_pin_sim_card">SIM 카드</string>
     <string name="settings_import_backup">백업 가져오기</string>
-    <string name="settings_loading">메시지 로딩 중</string>
     <string name="settings_loading_progress">메시지 %1$d개 로드됨</string>
     <string name="settings_countdown_placeholder">%s초</string>
     <string name="settings_advanced_delete_permanently">영구 삭제하시겠습니까?</string>

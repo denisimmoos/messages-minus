@@ -297,7 +297,7 @@ internal fun TextCopyDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_close)) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) }
         }
     )
 }
@@ -2203,7 +2203,7 @@ fun ChatScreen(
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         TextButton(onClick = { DelayedSends.cancel(conversationId) }) {
-                            Text(stringResource(R.string.chat_cancel))
+                            Text(stringResource(R.string.common_cancel))
                         }
                     }
                 }
@@ -2296,7 +2296,7 @@ fun ChatScreen(
                 }) { Text(stringResource(R.string.chat_unblock)) }
             },
             dismissButton = {
-                TextButton(onClick = { showBlockedDialog = false }) { Text(stringResource(R.string.chat_cancel)) }
+                TextButton(onClick = { showBlockedDialog = false }) { Text(stringResource(R.string.common_cancel)) }
             }
         )
     }
@@ -2745,7 +2745,7 @@ internal fun ChatTopBar(
                         onClick = { onMenuDismiss(); onArchive() }
                     )
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.chat_delete)) },
+                        text = { Text(stringResource(R.string.common_delete)) },
                         onClick = { onMenuDismiss(); onDelete() }
                     )
                     if (numberIsBlocked) {
@@ -3005,7 +3005,7 @@ internal fun LinkWarningDialog(url: String, onDismiss: () -> Unit, onOpen: () ->
                     Toast.makeText(context, context.getString(R.string.chat_link_copied), Toast.LENGTH_SHORT).show()
                     onDismiss()
                 }) { Text(stringResource(R.string.chat_copy_link)) }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_cancel)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
             }
         }
     )
@@ -3050,7 +3050,7 @@ internal fun MessageDetailsDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_close)) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) }
         }
     )
 }
@@ -3192,7 +3192,7 @@ internal fun ImagePreview(
             )
             PreviewControl(
                 icon = Icons.Rounded.Close,
-                description = stringResource(R.string.chat_close),
+                description = stringResource(R.string.common_close),
                 onClick = onDismiss
             )
         }
@@ -3335,7 +3335,7 @@ internal fun VideoPlayerDialog(
                 )
                 PreviewControl(
                     icon = Icons.Rounded.Close,
-                    description = stringResource(R.string.chat_close),
+                    description = stringResource(R.string.common_close),
                     onClick = onDismiss
                 )
             }
@@ -3685,7 +3685,7 @@ internal fun SimPickerDialog(
             TextButton(onClick = { onSelect(selected) }) { Text(stringResource(R.string.chat_retry)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_cancel)) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         }
     )
 }
@@ -3778,7 +3778,7 @@ internal fun ForwardPicker(
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_cancel)) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         }
     )
 }

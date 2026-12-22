@@ -30,8 +30,6 @@
     <string name="settings_pin_dialog_enter">Digitar PIN de backup</string>
     <string name="settings_pin_error_too_short">O PIN deve ter pelo menos 4 dígitos</string>
     <string name="settings_pin_error_mismatch">Os PINs não correspondem</string>
-    <string name="convo_moved_to_trash">Conversa movida para a lixeira</string>
-    <string name="convo_archived">Conversa arquivada</string>
     <string name="archive_inbound_choice_title">Novas mensagens em conversas arquivadas</string>
     <string name="archive_inbound_choice_body">Uma nova mensagem normalmente traz a conversa arquivada de volta para a caixa de entrada. Escolha o que deve acontecer a partir de agora. Essa escolha será lembrada.</string>
     <string name="archive_inbound_choice_inbox">Mover para a caixa de entrada</string>
@@ -65,7 +63,6 @@
     <string name="notif_scheduled_to">Para %1$s</string>
     <string name="notif_scheduled_private">Aguardando envio</string>
     <string name="notif_scheduled_send_now">Enviar agora</string>
-    <string name="notif_scheduled_cancel">Cancelar</string>
     <string name="notif_scheduled_channel_title">Mensagens agendadas</string>
     <string name="notif_scheduled_channel_desc">Contagem regressiva para mensagens aguardando envio</string>
     <string name="notif_scheduled_minutes">%1$d min</string>
@@ -76,7 +73,6 @@
     <string name="crash_report_message_many">O app travou %1$d vezes. Salve os relatórios como ZIP em Downloads/Messages, ou copie-os, e anexe a uma issue no GitHub para ajudar a corrigir.</string>
     <string name="crash_report_export">Salvar ZIP</string>
     <string name="crash_report_copy">Copiar</string>
-    <string name="crash_report_delete">Excluir</string>
     <string name="crash_report_saved">Salvo em Downloads/Messages</string>
     <string name="crash_report_clip_label">Relatório de falha do Messages</string>
     <string name="convo_moved_to_trash_count">%1$d conversas movidas para a lixeira</string>

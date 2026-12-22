@@ -7,7 +7,6 @@
 
     <string name="diagnostics_title">Diagnostics</string>
     <string name="diagnostics_copy">Copy</string>
-    <string name="diagnostics_close">Close</string>
     <string name="diagnostics_clip_label">Messages diagnostics</string>
     <string name="settings_sim_unknown">Unknown SIM</string>
 

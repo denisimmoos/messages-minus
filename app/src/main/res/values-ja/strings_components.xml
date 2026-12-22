@@ -36,7 +36,6 @@
     <string name="icon_close_search">検索を閉じる</string>
     <string name="icon_back_to_inbox">受信トレイに戻る</string>
     <string name="icon_search">検索</string>
-    <string name="icon_cancel">キャンセル</string>
     <!-- Message statuses -->
     <string name="status_delivered">配信済み</string>
     <!-- Sheet actions -->
@@ -44,7 +43,6 @@
     <string name="sheet_unpin">ピン留め解除</string>
     <string name="sheet_pin">ピン留め</string>
     <string name="sheet_archive">アーカイブ</string>
-    <string name="sheet_delete">削除</string>
     <!-- Detail row labels -->
     <string name="common_unblock">迷惑メッセージではない</string>
     <string name="swipe_action_pin">ピン留め</string>

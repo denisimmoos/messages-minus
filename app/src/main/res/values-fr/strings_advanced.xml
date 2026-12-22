@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">La suppression permanente est activée. Cette conversation et ses messages seront supprimés de votre appareil immédiatement — non déplacés dans la corbeille — et ne peuvent pas être restaurés.</string>
     <string name="diagnostics_title">Diagnostic</string>
     <string name="diagnostics_copy">Copier</string>
-    <string name="diagnostics_close">Fermer</string>
     <string name="diagnostics_clip_label">Diagnostic de Messages</string>
     <string name="settings_sim_unknown">SIM inconnue</string>
     <string name="mms_check_title">Prise en charge MMS</string>

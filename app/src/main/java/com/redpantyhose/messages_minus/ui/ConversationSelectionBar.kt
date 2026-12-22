@@ -67,7 +67,7 @@ fun ConversationSelectionBar(
             IconButton(onClick = onDelete) {
                 Icon(
                     Icons.Rounded.Delete,
-                    contentDescription = stringResource(R.string.sheet_delete),
+                    contentDescription = stringResource(R.string.common_delete),
                     tint = MaterialTheme.colorScheme.error
                 )
             }

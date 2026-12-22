@@ -777,7 +777,7 @@ fun SettingsScreen(
     if (importLoading != null) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text(stringResource(R.string.settings_loading)) },
+            title = { Text(stringResource(R.string.access_loading_messages)) },
             text = {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,

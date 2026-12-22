@@ -30,8 +30,6 @@
     <string name="settings_pin_dialog_enter">Введите PIN резервной копии</string>
     <string name="settings_pin_error_too_short">PIN-код должен содержать не менее 4 цифр</string>
     <string name="settings_pin_error_mismatch">PIN-коды не совпадают</string>
-    <string name="convo_moved_to_trash">Переписка перемещена в корзину</string>
-    <string name="convo_archived">Переписка отправлена в архив</string>
     <string name="archive_inbound_choice_title">Новые сообщения в архивных чатах</string>
     <string name="archive_inbound_choice_body">Новое сообщение обычно возвращает архивный чат во входящие. Выберите, что делать с такими чатами отныне. Этот выбор запоминается.</string>
     <string name="archive_inbound_choice_inbox">Вернуть во входящие</string>
@@ -65,7 +63,6 @@
     <string name="notif_scheduled_to">Кому: %1$s</string>
     <string name="notif_scheduled_private">Ожидает отправки</string>
     <string name="notif_scheduled_send_now">Отправить сейчас</string>
-    <string name="notif_scheduled_cancel">Отмена</string>
     <string name="notif_scheduled_channel_title">Запланированные сообщения</string>
     <string name="notif_scheduled_channel_desc">Обратный отсчёт для сообщений, ожидающих отправки</string>
     <string name="notif_scheduled_minutes">%1$d мин</string>
@@ -76,7 +73,6 @@
     <string name="crash_report_message_many">Приложение аварийно завершалось %1$d раз. Сохраните отчёты как ZIP в Downloads/Messages или скопируйте их и приложите к issue на GitHub, чтобы помочь исправить ошибку.</string>
     <string name="crash_report_export">Сохранить ZIP</string>
     <string name="crash_report_copy">Копировать</string>
-    <string name="crash_report_delete">Удалить</string>
     <string name="crash_report_saved">Сохранено в Downloads/Messages</string>
     <string name="crash_report_clip_label">Отчёт о сбое Messages</string>
     <string name="convo_moved_to_trash_count">%1$d переписок перемещено в корзину</string>

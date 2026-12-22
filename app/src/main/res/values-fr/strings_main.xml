@@ -26,8 +26,6 @@
     <string name="settings_pin_dialog_enter">Saisir le PIN de sauvegarde</string>
     <string name="settings_pin_error_too_short">Le PIN doit comporter au moins 4 chiffres</string>
     <string name="settings_pin_error_mismatch">Les PIN ne correspondent pas</string>
-    <string name="convo_moved_to_trash">Conversation déplacée dans la corbeille</string>
-    <string name="convo_archived">Conversation archivée</string>
     <string name="archive_inbound_choice_title">Nouveaux messages dans les conversations archivées</string>
     <string name="archive_inbound_choice_body">Un nouveau message renvoie normalement une discussion archivée à la boîte de réception. Choisissez ce qui devrait se passer à partir de maintenant. Ce choix est mémorisé.</string>
     <string name="archive_inbound_choice_inbox">Déplacer vers la boîte de réception</string>
@@ -62,7 +60,6 @@
     <string name="notif_scheduled_to">À %1$s</string>
     <string name="notif_scheduled_private">En attente d\'envoi</string>
     <string name="notif_scheduled_send_now">Envoyer maintenant</string>
-    <string name="notif_scheduled_cancel">Annuler</string>
     <string name="notif_scheduled_channel_title">Messages planifiés</string>
     <string name="notif_scheduled_channel_desc">Compte à rebours pour les messages en attente d\'envoi</string>
     <string name="notif_scheduled_minutes">%1$d min</string>
@@ -72,7 +69,6 @@
     <string name="crash_report_message_many">L\'app a planté %1$d fois. Enregistrez les rapports en ZIP dans Downloads/Messages, ou copiez-les, et joignez-les à une issue GitHub pour aider à corriger le problème.</string>
     <string name="crash_report_export">Enregistrer le ZIP</string>
     <string name="crash_report_copy">Copier</string>
-    <string name="crash_report_delete">Supprimer</string>
     <string name="crash_report_saved">Enregistré dans Downloads/Messages</string>
     <string name="crash_report_clip_label">Rapport d\'incident de Messages</string>
     <string name="convo_moved_to_trash_count">%1$d conversations déplacées dans la corbeille</string>

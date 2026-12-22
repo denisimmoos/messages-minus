@@ -31,7 +31,6 @@
     <string name="settings_notif_manage_channels_subtitle">الصوت والاهتزاز والأولوية لكل فئة</string>
     <string name="settings_pin_sim_card">شريحة SIM</string>
     <string name="settings_import_backup">استيراد نسخة احتياطية</string>
-    <string name="settings_loading">جارٍ تحميل الرسائل</string>
     <string name="settings_loading_progress">تم تحميل %1$d رسالة</string>
     <string name="settings_countdown_placeholder">%s ثانية</string>
     <string name="settings_advanced_delete_permanently">حذف نهائيًا؟</string>

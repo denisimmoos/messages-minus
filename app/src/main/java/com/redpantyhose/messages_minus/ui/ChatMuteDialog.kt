@@ -113,7 +113,7 @@ fun ChatMuteDialog(
                 if (currentLabel != null) {
                     TextButton(onClick = onUnmute) { Text(stringResource(R.string.mute_unmute)) }
                 }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.icon_cancel)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
             }
         }
     )

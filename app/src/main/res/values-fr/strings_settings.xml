@@ -31,7 +31,6 @@
     <string name="settings_notif_manage_channels_subtitle">Son, vibration et priorité par catégorie</string>
     <string name="settings_pin_sim_card">Carte SIM</string>
     <string name="settings_import_backup">Importer une sauvegarde</string>
-    <string name="settings_loading">Chargement des messages</string>
     <string name="settings_loading_progress">%1$d messages chargés</string>
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Supprimer définitivement ?</string>

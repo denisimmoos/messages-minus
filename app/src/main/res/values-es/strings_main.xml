@@ -30,8 +30,6 @@
     <string name="settings_pin_dialog_enter">Ingresar PIN de copia de seguridad</string>
     <string name="settings_pin_error_too_short">El PIN debe tener al menos 4 dígitos</string>
     <string name="settings_pin_error_mismatch">Los PIN no coinciden</string>
-    <string name="convo_moved_to_trash">Conversación movida a la papelera</string>
-    <string name="convo_archived">Conversación archivada</string>
     <string name="archive_inbound_choice_title">Mensajes nuevos en chats archivados</string>
     <string name="archive_inbound_choice_body">Un mensaje nuevo suele devolver un chat archivado a la bandeja de entrada. Elige qué debe ocurrir desde ahora. Esta elección se recuerda.</string>
     <string name="archive_inbound_choice_inbox">Mover a bandeja de entrada</string>
@@ -65,7 +63,6 @@
     <string name="notif_scheduled_to">Para %1$s</string>
     <string name="notif_scheduled_private">En espera de envío</string>
     <string name="notif_scheduled_send_now">Enviar ahora</string>
-    <string name="notif_scheduled_cancel">Cancelar</string>
     <string name="notif_scheduled_channel_title">Mensajes programados</string>
     <string name="notif_scheduled_channel_desc">Cuenta atrás para los mensajes en espera de envío</string>
     <string name="notif_scheduled_minutes">%1$d min</string>
@@ -76,7 +73,6 @@
     <string name="crash_report_message_many">La app se cerró por un error %1$d veces. Guarda los informes como ZIP en Downloads/Messages, o cópialos, y adjúntalos a un issue de GitHub para ayudar a corregirlo.</string>
     <string name="crash_report_export">Guardar ZIP</string>
     <string name="crash_report_copy">Copiar</string>
-    <string name="crash_report_delete">Eliminar</string>
     <string name="crash_report_saved">Guardado en Downloads/Messages</string>
     <string name="crash_report_clip_label">Informe de errores de Messages</string>
     <string name="convo_moved_to_trash_count">%1$d conversaciones movidas a la papelera</string>

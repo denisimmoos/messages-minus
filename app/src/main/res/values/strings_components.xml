@@ -39,7 +39,6 @@
     <string name="icon_close_search">Close search</string>
     <string name="icon_back_to_inbox">Back to inbox</string>
     <string name="icon_search">Search</string>
-    <string name="icon_cancel">Cancel</string>
     <!-- Message statuses -->
     <string name="status_delivered">Delivered</string>
     <!-- Sheet actions -->
@@ -47,7 +46,6 @@
     <string name="sheet_unpin">Unpin</string>
     <string name="sheet_pin">Pin</string>
     <string name="sheet_archive">Archive</string>
-    <string name="sheet_delete">Delete</string>
     <!-- Detail row labels -->
     <string name="common_unblock">Not spam</string>
     <string name="swipe_action_pin">Pin</string>

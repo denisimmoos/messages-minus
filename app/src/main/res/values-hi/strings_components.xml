@@ -36,7 +36,6 @@
     <string name="icon_close_search">खोज बंद करें</string>
     <string name="icon_back_to_inbox">इनबॉक्स पर वापस जाएं</string>
     <string name="icon_search">खोजें</string>
-    <string name="icon_cancel">रद्द करें</string>
     <!-- Message statuses -->
     <string name="status_delivered">वितरित</string>
     <!-- Sheet actions -->
@@ -44,7 +43,6 @@
     <string name="sheet_unpin">अनपिन</string>
     <string name="sheet_pin">पिन</string>
     <string name="sheet_archive">संग्रहित करें</string>
-    <string name="sheet_delete">हटाएं</string>
     <!-- Detail row labels -->
     <string name="common_unblock">स्पैम नहीं</string>
     <string name="swipe_action_pin">पिन करें</string>

@@ -31,7 +31,6 @@
     <string name="settings_notif_manage_channels_subtitle">प्रति श्रेणी ध्वनि, कंपन और प्राथमिकता</string>
     <string name="settings_pin_sim_card">SIM कार्ड</string>
     <string name="settings_import_backup">बैकअप आयात करें</string>
-    <string name="settings_loading">संदेश लोड हो रहे हैं</string>
     <string name="settings_loading_progress">%1$d संदेश लोड हुए</string>
     <string name="settings_countdown_placeholder">%s सेकंड</string>
     <string name="settings_advanced_delete_permanently">स्थायी रूप से हटाएं?</string>

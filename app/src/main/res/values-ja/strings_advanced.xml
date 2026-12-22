@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">完全削除がオンになっています。この会話とそのメッセージはゴミ箱に移動されることなくデバイスから即座に削除され、復元できません。</string>
     <string name="diagnostics_title">診断</string>
     <string name="diagnostics_copy">コピー</string>
-    <string name="diagnostics_close">閉じる</string>
     <string name="diagnostics_clip_label">Messages の診断情報</string>
     <string name="settings_sim_unknown">不明な SIM</string>
     <string name="mms_check_title">MMS の対応状況</string>

@@ -79,7 +79,7 @@ fun AddPeopleScreen(
                     if (searching) {
                         HeaderSearchField(query, { query = it }, stringResource(R.string.conversations_search), Modifier.fillMaxWidth())
                     } else {
-                        Text(stringResource(R.string.contact_add_people))
+                        Text(stringResource(R.string.chat_add_people))
                     }
                 },
                 navigationIcon = {

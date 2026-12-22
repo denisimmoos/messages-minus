@@ -33,7 +33,6 @@ Download: %1$s</string>
     <string name="settings_notif_manage_channels_subtitle">Ton, Vibration und Priorität pro Kategorie</string>
     <string name="settings_pin_sim_card">SIM-Karte</string>
     <string name="settings_import_backup">Sicherung importieren</string>
-    <string name="settings_loading">Nachrichten werden geladen</string>
     <string name="settings_loading_progress">%1$d Nachrichten geladen</string>
     <string name="settings_countdown_placeholder">%ss</string>
     <string name="settings_advanced_delete_permanently">Immer löschen?</string>

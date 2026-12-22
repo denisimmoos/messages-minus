@@ -36,7 +36,6 @@
     <string name="icon_close_search">Закрыть поиск</string>
     <string name="icon_back_to_inbox">Вернуться в входящие</string>
     <string name="icon_search">Поиск</string>
-    <string name="icon_cancel">Отмена</string>
     <!-- Message statuses -->
     <string name="status_delivered">Доставлено</string>
     <!-- Sheet actions -->
@@ -44,7 +43,6 @@
     <string name="sheet_unpin">Открепить</string>
     <string name="sheet_pin">Закрепить</string>
     <string name="sheet_archive">В архив</string>
-    <string name="sheet_delete">Удалить</string>
     <!-- Detail row labels -->
     <string name="common_unblock">Не спам</string>
     <string name="swipe_action_pin">Закрепить</string>

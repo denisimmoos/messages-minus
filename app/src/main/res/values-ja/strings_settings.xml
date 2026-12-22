@@ -31,7 +31,6 @@
     <string name="settings_notif_manage_channels_subtitle">カテゴリごとの通知音、振動、優先度</string>
     <string name="settings_pin_sim_card">SIMカード</string>
     <string name="settings_import_backup">バックアップをインポート</string>
-    <string name="settings_loading">メッセージを読み込み中</string>
     <string name="settings_loading_progress">%1$d 件のメッセージを読み込みました</string>
     <string name="settings_countdown_placeholder">%s秒</string>
     <string name="settings_advanced_delete_permanently">完全に削除しますか？</string>

@@ -36,7 +36,6 @@
     <string name="icon_close_search">검색 닫기</string>
     <string name="icon_back_to_inbox">받은 편지함으로 돌아가기</string>
     <string name="icon_search">검색</string>
-    <string name="icon_cancel">취소</string>
     <!-- Message statuses -->
     <string name="status_delivered">전달됨</string>
     <!-- Sheet actions -->
@@ -44,7 +43,6 @@
     <string name="sheet_unpin">고정 해제</string>
     <string name="sheet_pin">고정</string>
     <string name="sheet_archive">보관</string>
-    <string name="sheet_delete">삭제</string>
     <!-- Detail row labels -->
     <string name="common_unblock">스팸 아님</string>
     <string name="swipe_action_pin">고정</string>

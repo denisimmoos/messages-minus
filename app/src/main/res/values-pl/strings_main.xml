@@ -30,8 +30,6 @@
     <string name="settings_pin_dialog_enter">Wprowadź hasło PIN do kopii zapasowej</string>
     <string name="settings_pin_error_too_short">PIN musi mieć co najmniej 4 cyfry</string>
     <string name="settings_pin_error_mismatch">Hasła PIN nie są zgodne</string>
-    <string name="convo_moved_to_trash">Rozmowa przeniesiona do kosza</string>
-    <string name="convo_archived">Rozmowa zarchiwizowana</string>
     <string name="archive_inbound_choice_title">Nowe wiadomości w zarchiwizowanych czatach</string>
     <string name="archive_inbound_choice_body">Nowa wiadomość zwykle przywraca zarchiwizowany czat do skrzynki odbiorczej. Wybierz, co ma się dziać od teraz. Ten wybór zostanie zapamiętany.</string>
     <string name="archive_inbound_choice_inbox">Przenieś do skrzynki odbiorczej</string>
@@ -65,7 +63,6 @@
     <string name="notif_scheduled_to">Do %1$s</string>
     <string name="notif_scheduled_private">Oczekuje na wysłanie</string>
     <string name="notif_scheduled_send_now">Wyślij teraz</string>
-    <string name="notif_scheduled_cancel">Anuluj</string>
     <string name="notif_scheduled_channel_title">Wiadomości zaplanowane</string>
     <string name="notif_scheduled_channel_desc">Odliczanie dla wiadomości oczekujących na wysłanie</string>
     <string name="notif_scheduled_minutes">%1$d min</string>
@@ -76,7 +73,6 @@
     <string name="crash_report_message_many">Aplikacja uległa awarii %1$d razy. Zapisz raporty jako ZIP w Downloads/Messages albo je skopiuj i dołącz do zgłoszenia na GitHubie, aby pomóc w naprawie.</string>
     <string name="crash_report_export">Zapisz ZIP</string>
     <string name="crash_report_copy">Kopiuj</string>
-    <string name="crash_report_delete">Usuń</string>
     <string name="crash_report_saved">Zapisano w Downloads/Messages</string>
     <string name="crash_report_clip_label">Raport awarii Messages</string>
     <string name="convo_moved_to_trash_count">Przeniesiono %1$d rozmów do kosza</string>

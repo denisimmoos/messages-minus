@@ -364,12 +364,12 @@ fun ConversationsScreen(
             return
         }
         vm.deleteConversation(convo.id)
-        showUndo(context.getString(R.string.convo_moved_to_trash)) { vm.restoreFromTrash(convo.id) }
+        showUndo(context.getString(R.string.chat_moved_to_trash)) { vm.restoreFromTrash(convo.id) }
     }
 
     fun archiveWithUndo(convo: Conversation) {
         vm.archiveConversation(convo.id)
-        showUndo(context.getString(R.string.convo_archived)) { vm.unarchiveConversation(convo.id) }
+        showUndo(context.getString(R.string.chat_archived)) { vm.unarchiveConversation(convo.id) }
     }
 
     fun markReadWithUndo(convo: Conversation) {
@@ -855,7 +855,7 @@ fun ConversationsScreen(
                             subtitle = senderCleanupSummary(cleanupRule)
                         )
                     }
-                    SheetActionRow(Icons.Rounded.Delete, stringResource(R.string.sheet_delete), MaterialTheme.colorScheme.error) {
+                    SheetActionRow(Icons.Rounded.Delete, stringResource(R.string.common_delete), MaterialTheme.colorScheme.error) {
                         sheetConvoId = -1L; moveToTrash(sheetConvo)
                     }
                     if (!sheetConvo.isGroup) {
@@ -1202,7 +1202,7 @@ fun SwipeAction.labelRes(unread: Boolean = false): Int = when (this) {
     SwipeAction.ARCHIVE -> R.string.access_archive
     // Matches the long-press sheet: this app has no separate trash feature, so
     // the delete action is always labelled "Delete".
-    SwipeAction.DELETE -> R.string.sheet_delete
+    SwipeAction.DELETE -> R.string.common_delete
     // Settings name the action, not its current effect on the row, so the
     // summary stays neutral. The swipe background uses a11yLabelRes() instead.
     SwipeAction.MARK_READ_UNREAD -> R.string.swipe_action_mark_read

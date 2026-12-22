@@ -2,5 +2,4 @@
 <resources>
     <string name="contact_notification_profile">通知プロファイル</string>
     <string name="contact_one_person">他の1人</string>
-    <string name="contact_add_people">人を追加</string>
 </resources>

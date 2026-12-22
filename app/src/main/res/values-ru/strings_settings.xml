@@ -31,7 +31,6 @@
     <string name="settings_notif_manage_channels_subtitle">Звук, вибрация и приоритет по категориям</string>
     <string name="settings_pin_sim_card">SIM-карта</string>
     <string name="settings_import_backup">Импорт резервной копии</string>
-    <string name="settings_loading">Загрузка сообщений</string>
     <string name="settings_loading_progress">Загружено сообщений: %1$d</string>
     <string name="settings_countdown_placeholder">%s сек</string>
     <string name="settings_advanced_delete_permanently">Удалить безвозвратно?</string>

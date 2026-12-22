@@ -47,7 +47,7 @@ class ContactDetailsWiringTest {
         )
         assertTrue(
             "the row must still render the Add people label",
-            row.contains("contact_add_people"),
+            row.contains("chat_add_people"),
         )
     }
 

@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">La eliminación permanente está activada. Esta conversación y sus mensajes se eliminarán de tu dispositivo de inmediato — no se moverán a la papelera — y no podrán ser restaurados.</string>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="diagnostics_copy">Copiar</string>
-    <string name="diagnostics_close">Cerrar</string>
     <string name="diagnostics_clip_label">Diagnóstico de Messages</string>
     <string name="settings_sim_unknown">SIM desconocida</string>
     <string name="mms_check_title">Compatibilidad con MMS</string>

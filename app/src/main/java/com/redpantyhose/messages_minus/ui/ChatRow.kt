@@ -260,12 +260,12 @@ fun ScheduledBubble(
             text = { Text(scheduled.body, maxLines = 3) },
             confirmButton = {
                 TextButton(onClick = { confirmCancel = false; onCancel() }) {
-                    Text(stringResource(R.string.icon_cancel))
+                    Text(stringResource(R.string.common_cancel))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { confirmCancel = false }) {
-                    Text(stringResource(R.string.chat_close))
+                    Text(stringResource(R.string.common_close))
                 }
             }
         )

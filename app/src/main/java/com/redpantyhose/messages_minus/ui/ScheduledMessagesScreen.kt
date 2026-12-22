@@ -212,7 +212,7 @@ fun ScheduledMessagesScreen(
             },
             dismissButton = {
                 TextButton(onClick = { editingBody = null }) {
-                    Text(stringResource(R.string.chat_cancel))
+                    Text(stringResource(R.string.common_cancel))
                 }
             }
         )
@@ -307,7 +307,7 @@ internal fun ScheduledRow(
             ) {
                 Icon(
                     Icons.Rounded.Close,
-                    stringResource(R.string.icon_cancel),
+                    stringResource(R.string.common_cancel),
                     modifier = Modifier.size(20.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -36,7 +36,6 @@
     <string name="icon_close_search">Suche schließen</string>
     <string name="icon_back_to_inbox">Zurück zum Posteingang</string>
     <string name="icon_search">Durchsuchen</string>
-    <string name="icon_cancel">Abbrechen</string>
     <!-- Message statuses -->
     <string name="status_delivered">Zugestellt</string>
     <!-- Sheet actions -->
@@ -44,7 +43,6 @@
     <string name="sheet_unpin">Loslösen</string>
     <string name="sheet_pin">Anheften</string>
     <string name="sheet_archive">Archivieren</string>
-    <string name="sheet_delete">Löschen</string>
     <!-- Detail row labels -->
     <string name="common_unblock">Kein Spam</string>
     <string name="swipe_action_pin">Anheften</string>

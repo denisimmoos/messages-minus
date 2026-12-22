@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">Удаление безвозвратно включено. Эта переписка и её сообщения будут немедленно удалены с устройства — без перемещения в корзину — и не могут быть восстановлены.</string>
     <string name="diagnostics_title">Диагностика</string>
     <string name="diagnostics_copy">Копировать</string>
-    <string name="diagnostics_close">Закрыть</string>
     <string name="diagnostics_clip_label">Диагностика Messages</string>
     <string name="settings_sim_unknown">Неизвестная SIM</string>
     <string name="mms_check_title">Поддержка MMS</string>

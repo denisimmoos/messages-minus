@@ -31,7 +31,6 @@
     <string name="settings_notif_manage_channels_subtitle">每个类别的声音、振动和优先级</string>
     <string name="settings_pin_sim_card">SIM 卡</string>
     <string name="settings_import_backup">导入备份</string>
-    <string name="settings_loading">正在加载消息</string>
     <string name="settings_loading_progress">已加载 %1$d 条消息</string>
     <string name="settings_countdown_placeholder">%s 秒</string>
     <string name="settings_advanced_delete_permanently">永久删除？</string>

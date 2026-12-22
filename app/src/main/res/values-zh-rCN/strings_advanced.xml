@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">永久删除已开启。此对话及其消息将立即从您的设备上移除 — 不会移至回收站 — 且无法恢复。</string>
     <string name="diagnostics_title">诊断</string>
     <string name="diagnostics_copy">复制</string>
-    <string name="diagnostics_close">关闭</string>
     <string name="diagnostics_clip_label">Messages 诊断信息</string>
     <string name="settings_sim_unknown">未知 SIM 卡</string>
     <string name="mms_check_title">MMS 支持</string>

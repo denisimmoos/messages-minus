@@ -31,7 +31,6 @@
     <string name="settings_notif_manage_channels_subtitle">صدا، لرزش و اولویت برای هر دسته</string>
     <string name="settings_pin_sim_card">سیم‌کارت</string>
     <string name="settings_import_backup">وارد کردن پشتیبان</string>
-    <string name="settings_loading">در حال بارگذاری پیام‌ها</string>
     <string name="settings_loading_progress">%1$d پیام بارگذاری شد</string>
     <string name="settings_countdown_placeholder">%s ثانیه</string>
     <string name="settings_advanced_delete_permanently">برای همیشه حذف شود؟</string>

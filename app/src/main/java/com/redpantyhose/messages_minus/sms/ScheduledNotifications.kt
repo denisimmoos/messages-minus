@@ -170,7 +170,7 @@ object ScheduledNotifications {
             .setChronometerCountDown(true)
             .setContentIntent(tap)
             .addAction(0, context.getString(R.string.notif_scheduled_send_now), sendNow)
-            .addAction(0, context.getString(R.string.notif_scheduled_cancel), cancel)
+            .addAction(0, context.getString(R.string.common_cancel), cancel)
     }
 
     /**

@@ -36,7 +36,6 @@
     <string name="icon_close_search">关闭搜索</string>
     <string name="icon_back_to_inbox">返回收件箱</string>
     <string name="icon_search">搜索</string>
-    <string name="icon_cancel">取消</string>
     <!-- Message statuses -->
     <string name="status_delivered">已送达</string>
     <!-- Sheet actions -->
@@ -44,7 +43,6 @@
     <string name="sheet_unpin">取消置顶</string>
     <string name="sheet_pin">置顶</string>
     <string name="sheet_archive">归档</string>
-    <string name="sheet_delete">删除</string>
     <!-- Detail row labels -->
     <string name="common_unblock">不是垃圾信息</string>
     <string name="swipe_action_pin">置顶</string>

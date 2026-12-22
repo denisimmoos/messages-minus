@@ -30,8 +30,6 @@
     <string name="settings_pin_dialog_enter">Enter backup PIN</string>
     <string name="settings_pin_error_too_short">PIN must be at least 4 digits</string>
     <string name="settings_pin_error_mismatch">PINs do not match</string>
-    <string name="convo_moved_to_trash">Conversation moved to trash</string>
-    <string name="convo_archived">Conversation archived</string>
     <string name="archive_inbound_choice_title">New messages in archived chats</string>
     <string name="archive_inbound_choice_body">A new message normally brings an archived chat back to Inbox. Choose what should happen from now on. This choice is remembered.</string>
     <string name="archive_inbound_choice_inbox">Bring to Inbox</string>
@@ -67,7 +65,6 @@
     <string name="notif_scheduled_to">To %1$s</string>
     <string name="notif_scheduled_private">Waiting to send</string>
     <string name="notif_scheduled_send_now">Send now</string>
-    <string name="notif_scheduled_cancel">Cancel</string>
     <string name="notif_scheduled_channel_title">Scheduled messages</string>
     <string name="notif_scheduled_channel_desc">Countdown for messages waiting to send</string>
     <string name="notif_scheduled_minutes">%1$d min</string>
@@ -78,7 +75,6 @@
     <string name="crash_report_message_many">The app crashed %1$d times. Save the reports as a ZIP in Downloads/Messages, or copy them, and attach them to a GitHub issue to help fix it.</string>
     <string name="crash_report_export">Save ZIP</string>
     <string name="crash_report_copy">Copy</string>
-    <string name="crash_report_delete">Delete</string>
     <string name="crash_report_saved">Saved to Downloads/Messages</string>
     <string name="crash_report_clip_label">Messages crash report</string>
     <string name="convo_moved_to_trash_count">%1$d conversations moved to trash</string>

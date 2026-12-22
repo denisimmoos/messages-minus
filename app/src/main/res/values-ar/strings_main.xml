@@ -30,8 +30,6 @@
     <string name="settings_pin_dialog_enter">أدخل الرقم السري للنسخة الاحتياطية</string>
     <string name="settings_pin_error_too_short">يجب أن يتألف الرقم السري من 4 أرقام على الأقل</string>
     <string name="settings_pin_error_mismatch">الأرقام السرية غير متطابقة</string>
-    <string name="convo_moved_to_trash">تم نقل المحادثة إلى سلة المحذوفات</string>
-    <string name="convo_archived">تم أرشفت المحادثة</string>
     <string name="archive_inbound_choice_title">رسائل جديدة في المحادثات المؤرشفة</string>
     <string name="archive_inbound_choice_body">تؤدي الرسالة الجديدة عادةً إلى إعادة المحادثة المؤرشفة إلى الوارد. اختر ما يجب أن يحدث من الآن فصاعدًا. يتم تذكر هذا الاختيار.</string>
     <string name="archive_inbound_choice_inbox">نقل إلى الوارد</string>
@@ -65,7 +63,6 @@
     <string name="notif_scheduled_to">إلى %1$s</string>
     <string name="notif_scheduled_private">في انتظار الإرسال</string>
     <string name="notif_scheduled_send_now">إرسال الآن</string>
-    <string name="notif_scheduled_cancel">إلغاء</string>
     <string name="notif_scheduled_channel_title">الرسائل المجدولة</string>
     <string name="notif_scheduled_channel_desc">عدّاد تنازلي للرسائل التي تنتظر الإرسال</string>
     <string name="notif_scheduled_minutes">%1$d دقيقة</string>
@@ -76,7 +73,6 @@
     <string name="crash_report_message_many">تعطّل التطبيق %1$d مرات. احفظ التقارير كملف ZIP في Downloads/Messages أو انسخها، وأرفقها بمشكلة على GitHub للمساعدة في الإصلاح.</string>
     <string name="crash_report_export">حفظ ZIP</string>
     <string name="crash_report_copy">نسخ</string>
-    <string name="crash_report_delete">حذف</string>
     <string name="crash_report_saved">تم الحفظ في Downloads/Messages</string>
     <string name="crash_report_clip_label">تقرير أعطال تطبيق Messages</string>
     <string name="convo_moved_to_trash_count">تم نقل %1$d محادثات إلى سلة المحذوفات</string>

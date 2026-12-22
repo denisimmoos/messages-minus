@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">Trwałe usuwanie jest włączone. Ta rozmowa i jej wiadomości zostaną natychmiast usunięte z urządzenia — nie przeniesione do kosza — i nie mogą zostać przywrócone.</string>
     <string name="diagnostics_title">Diagnostyka</string>
     <string name="diagnostics_copy">Kopiuj</string>
-    <string name="diagnostics_close">Zamknij</string>
     <string name="diagnostics_clip_label">Diagnostyka Messages</string>
     <string name="settings_sim_unknown">Nieznana karta SIM</string>
     <string name="mms_check_title">Obsługa MMS</string>

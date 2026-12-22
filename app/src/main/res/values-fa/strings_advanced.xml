@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">حذف دائمی روشن است. این گفتگو و پیام‌هایش فوراً از دستگاه شما پاک می‌شوند و به سطل زباله نمی‌روند؛ بازیابی آن‌ها ممکن نیست.</string>
     <string name="diagnostics_title">عیب‌یابی</string>
     <string name="diagnostics_copy">کپی</string>
-    <string name="diagnostics_close">بستن</string>
     <string name="diagnostics_clip_label">اطلاعات عیب‌یابی پیام‌ها</string>
     <string name="settings_sim_unknown">سیم‌کارت ناشناس</string>
     <string name="mms_check_title">پشتیبانی MMS</string>

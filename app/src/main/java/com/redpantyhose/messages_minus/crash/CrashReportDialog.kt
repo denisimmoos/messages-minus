@@ -29,7 +29,7 @@ fun CrashReportDialog(
         },
         dismissButton = {
             TextButton(onClick = onCopy) { Text(stringResource(R.string.crash_report_copy)) }
-            TextButton(onClick = onDelete) { Text(stringResource(R.string.crash_report_delete)) }
+            TextButton(onClick = onDelete) { Text(stringResource(R.string.common_delete)) }
         }
     )
 }

@@ -35,7 +35,7 @@ fun DiagnosticsDialog(
         },
         confirmButton = {
             Row(horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.diagnostics_close)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) }
                 TextButton(onClick = onCopy) { Text(stringResource(R.string.diagnostics_copy)) }
             }
         }

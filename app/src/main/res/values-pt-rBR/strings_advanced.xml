@@ -4,7 +4,6 @@
     <string name="settings_advanced_permanent_delete_on">A exclusão permanente está ativada. Esta conversa e suas mensagens serão removidas do seu dispositivo imediatamente — não movidas para a lixeira — e não poderão ser restauradas.</string>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="diagnostics_copy">Copiar</string>
-    <string name="diagnostics_close">Fechar</string>
     <string name="diagnostics_clip_label">Diagnóstico do Messages</string>
     <string name="settings_sim_unknown">SIM desconhecido</string>
     <string name="mms_check_title">Suporte a MMS</string>

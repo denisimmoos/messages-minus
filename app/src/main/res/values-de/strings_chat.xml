@@ -91,11 +91,7 @@
     <string name="chat_link_label">Link</string>
     <string name="chat_messages_label">Nachrichten</string>
     <!-- General -->
-    <string name="chat_close">Schließen</string>
     <string name="chat_open">Öffnen</string>
-    <string name="chat_next">Weiter</string>
-    <string name="chat_cancel">Abbrechen</string>
-    <string name="chat_delete">Löschen</string>
     <string name="message_details_title">Nachrichtendetails</string>
     <string name="message_detail_type">Typ</string>
     <string name="message_detail_to">An</string>
