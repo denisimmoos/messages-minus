@@ -812,5 +812,5 @@ internal fun resolvedAvatarInkHex(
 
 /** The device's night setting, read without a Context. */
 private fun systemIsDark(): Boolean =
-    Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+    (Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
         Configuration.UI_MODE_NIGHT_YES

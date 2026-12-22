@@ -28,7 +28,7 @@ class EncodedStringValue(val charsetMibEnum: Int, val textBytes: ByteArray) {
     fun encodedLength(): Int {
         val charsetOctets = WspWriter().apply { appendIntegerValue(charsetMibEnum) }.size
         var length = charsetOctets + textBytes.size + 1
-        if (textBytes.isNotEmpty() && textBytes[0].toInt() and 0xFF > WspWriter.TEXT_STRING_QUOTE) length++
+        if (textBytes.isNotEmpty() && (textBytes[0].toInt() and 0xFF) > WspWriter.TEXT_STRING_QUOTE) length++
         return length
     }
 

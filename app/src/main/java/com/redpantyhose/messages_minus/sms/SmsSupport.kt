@@ -455,8 +455,6 @@ object NotificationHelper {
         if (!canPost(context)) return
 
         val replyable = AddressIdentity.isReplyable(from)
-        val contactName = app.repository.contactNameFor(from)
-        val settings = app.repository.settings
         val channelId = messageChannelFor(app, context, convoId, from)
         // Turning a chat's channel off in Android is that chat's mute. The
         // platform drops the post itself, but the wake is ours to decide, so a
@@ -1007,22 +1005,22 @@ internal object MultipartAggregation {
         val bit = 1L shl partIndex
         return when (event) {
             Event.SENT_OK ->
-                if (state.sentReportedMask() and bit != 0L) state
+                if ((state.sentReportedMask() and bit) != 0L) state
                 else state.copy(sentOkMask = state.sentOkMask or bit)
             Event.SENT_TRANSIENT ->
-                if (state.sentReportedMask() and bit != 0L) state
+                if ((state.sentReportedMask() and bit) != 0L) state
                 else state.copy(sentTransientMask = state.sentTransientMask or bit)
             Event.SENT_PERMANENT ->
-                if (state.sentReportedMask() and bit != 0L) state
+                if ((state.sentReportedMask() and bit) != 0L) state
                 else state.copy(sentPermanentMask = state.sentPermanentMask or bit)
             Event.DELIVERED_OK ->
-                if (state.deliveredReportedMask() and bit != 0L) state
+                if ((state.deliveredReportedMask() and bit) != 0L) state
                 else state.copy(deliveredOkMask = state.deliveredOkMask or bit)
             Event.DELIVERED_TRANSIENT ->
-                if (state.deliveredReportedMask() and bit != 0L) state
+                if ((state.deliveredReportedMask() and bit) != 0L) state
                 else state.copy(deliveredTransientMask = state.deliveredTransientMask or bit)
             Event.DELIVERED_PERMANENT ->
-                if (state.deliveredReportedMask() and bit != 0L) state
+                if ((state.deliveredReportedMask() and bit) != 0L) state
                 else state.copy(deliveredPermanentMask = state.deliveredPermanentMask or bit)
         }
     }

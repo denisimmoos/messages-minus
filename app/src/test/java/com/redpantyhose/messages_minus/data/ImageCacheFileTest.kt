@@ -43,6 +43,18 @@ class ImageCacheFileTest {
     }
 
     @Test
+    fun aFailedMoveReachesTheCaller() {
+        val file = File(folder.root, "images/part_3")
+        File(file, "in the way").mkdirs()
+        try {
+            MessageImageFetcher.writeCache(file, "picture".byteInputStream())
+            fail("the failure must reach the caller")
+        } catch (_: IOException) {
+        }
+        assertEquals("no temporary file may stay", listOf(file.name), file.parentFile!!.list()!!.toList())
+    }
+
+    @Test
     fun anEmptyFileIsNotCached() {
         assertFalse(MessageImageFetcher.isCached(folder.newFile()))
     }

@@ -24,8 +24,8 @@ internal object DeliveryStatus {
             // TP-Status: below 0x20 delivered, below 0x40 the network is still
             // trying, anything above means it has given up.
             when {
-                status and 0xFF < 0x20 -> Report.DELIVERED
-                status and 0xFF < 0x40 -> Report.PENDING
+                (status and 0xFF) < 0x20 -> Report.DELIVERED
+                (status and 0xFF) < 0x40 -> Report.PENDING
                 else -> Report.FAILED
             }
         }

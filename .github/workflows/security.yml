@@ -56,10 +56,18 @@ jobs:
           echo "CODEQL_EXTRACTOR_KOTLIN_OVERRIDE_MAXIMUM_VERSION_LIMIT=$limit" >> "$GITHUB_ENV"
 
       - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        id: init
         with:
           languages: java-kotlin
           queries: security-and-quality
           build-mode: manual
+
+      # The cap above only stops CodeQL from refusing to run. With a Kotlin newer
+      # than its newest extractor it reads no file and reports no alert.
+      - name: Use a Kotlin version CodeQL can read
+        env:
+          CODEQL: ${{ steps.init.outputs.codeql-path }}
+        run: .agents/skills/code-scanning/scripts/prepare-kotlin.sh "$(dirname "$CODEQL")" "$GITHUB_WORKSPACE"
 
       # --no-build-cache forces kotlinc to run under the CodeQL build tracer
       - name: Build for CodeQL
@@ -68,8 +76,21 @@ jobs:
           LC_ALL: C
           TZ: UTC
 
+      - name: Check that CodeQL read the Kotlin code
+        run: .agents/skills/code-scanning/scripts/check-extraction.sh "$RUNNER_TEMP/codeql_databases/java" "$GITHUB_WORKSPACE"
+
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
+          category: "/language:java-kotlin"
+          output: codeql-results
+          upload: never
+
+      - name: Leave out the accepted findings
+        run: python3 .agents/skills/code-scanning/scripts/findings.py codeql-results/java.sarif --write codeql.sarif
+
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: codeql.sarif
           category: "/language:java-kotlin"
 
   semgrep:

@@ -2639,7 +2639,7 @@ class MainActivity : FragmentActivity() {
         val notified = intent.getStringExtra("open_conversation_address")
         val address = (recipient ?: notified).takeIf { conversationId == null }
         // Recents starts a finished share again; its content went out the first time.
-        val replayed = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        val replayed = (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
         val body = if (replayed) "" else shareBodyFromIntent(intent).orEmpty()
         val media = if (replayed) emptyList() else sharedMediaFromIntent(intent).orEmpty()
         val hasContent = body.isNotBlank() || media.isNotEmpty()

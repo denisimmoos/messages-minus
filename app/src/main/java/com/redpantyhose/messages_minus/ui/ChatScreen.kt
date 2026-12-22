@@ -1236,7 +1236,6 @@ fun ChatScreen(
     fun copySelection() {
         val text = selectedText()
         if (text.isNotBlank()) {
-            val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
             SensitiveClipboard.copySensitive(context, context.getString(R.string.chat_messages_label), text)
             Toast.makeText(context, context.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
         }
@@ -3034,8 +3033,6 @@ internal fun LinkWarningDialog(url: String, onDismiss: () -> Unit, onOpen: () ->
         dismissButton = {
             Row {
                 TextButton(onClick = {
-                    val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
-                            as android.content.ClipboardManager
                     SensitiveClipboard.copySensitive(context, context.getString(R.string.chat_link_label), url)
                     Toast.makeText(context, context.getString(R.string.chat_link_copied), Toast.LENGTH_SHORT).show()
                     onDismiss()
@@ -3441,8 +3438,6 @@ internal fun InputBar(
     onCycleSim: () -> Unit = {}
 ) {
     val draft by draftState
-    val context = LocalContext.current
-    val reduceMotion = LocalReduceMotion.current
     // The count is a billing question, so it stays out of an MMS draft and
     // away from short texts; see SmsSegments for when it appears (#646).
     val visibleSegmentCount =

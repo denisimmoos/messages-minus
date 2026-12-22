@@ -19,6 +19,7 @@ This repository is a fork of `an1ndra/Messages`.
 
 ## Rules
 
+- Before a push that touches code: `.agents/skills/code-scanning`, down to 0 findings to fix.
 - Push only after the user asked for it or said ok, to the current branch. Never force.
 - Push with `git -c push.negotiate=true push origin <branch>` (plain pushes from cloud sessions can stall).
 - Never open a pull request unless the user asks; never to upstream.

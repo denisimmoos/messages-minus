@@ -1,0 +1,9 @@
+# Findings that stay, one per line, separated by tabs: rule, end of the file path, text in the message, reason.
+# Each line covers one finding. Only for something that cannot be fixed.
+java/deprecated-call	data/SimCard.kt	SubscriptionInfo.getNumber	The replacement needs Android 13 and a permission the app does not ask for.
+java/deprecated-call	sms/SimMmsProbe.kt	CarrierConfigManager.getConfigForSubId	The replacement needs Android 14; the app runs from Android 10.
+java/deprecated-call	mms/net/CarrierProfile.kt	CarrierConfigManager.getConfigForSubId	The replacement needs Android 14; the app runs from Android 10.
+java/deprecated-call	mms/store/TelephonyMmsStore.kt	PhoneNumberUtils.compare	The replacement needs Android 12; the app runs from Android 10.
+java/deprecated-call	mms/transport/SystemMmsTransport.kt	SmsManager.getSmsManagerForSubscriptionId	The replacement needs Android 12; the app runs from Android 10.
+java/field-masks-super-field	widget/MessagesListWidget.kt	$stable	Not in our code: the Compose compiler adds this field.
+java/field-masks-super-field	widget/UnreadWidget.kt	$stable	Not in our code: the Compose compiler adds this field.

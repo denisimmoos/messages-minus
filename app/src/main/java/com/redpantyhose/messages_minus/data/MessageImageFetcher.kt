@@ -12,6 +12,8 @@ import coil3.fetch.SourceFetchResult
 import coil3.request.Options
 import coil3.toAndroidUri
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okio.FileSystem
@@ -119,7 +121,7 @@ internal object MessageImageFetcher : Fetcher.Factory<CoilUri> {
         val temp = File.createTempFile("source_", ".tmp", folder)
         try {
             stream.use { input -> temp.outputStream().use { out -> input.copyTo(out) } }
-            temp.renameTo(file)
+            Files.move(temp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
         } finally {
             temp.delete()
         }

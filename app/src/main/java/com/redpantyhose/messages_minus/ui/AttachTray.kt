@@ -186,7 +186,7 @@ internal fun AttachTray(
                         ) {
                             row.forEachIndexed { column, action ->
                                 val index =
-                                    rowIndex * AttachTrayMetrics.COLUMNS + column
+                                    (rowIndex * AttachTrayMetrics.COLUMNS) + column
                                 android.util.Log.d(
                                     "AttachTrayTint",
                                     "index=$index label=${action.label}" +
