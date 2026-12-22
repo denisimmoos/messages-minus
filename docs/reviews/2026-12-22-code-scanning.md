@@ -2,7 +2,7 @@
 
 - **Why**: GitHub's CodeQL scan showed 24 open alerts, none of them rated as a security problem.
 - **Reviewed**: each alert, and the whole app again with the same CodeQL rules.
-- **Outcome**: 17 of the 24 fixed, 7 can't be fixed and are accepted. Two more of the same kind in newer code are fixed too.
+- **Outcome**: 17 of the 24 fixed in 1.5.2-beta, 7 can't be fixed and are accepted. Two more of the same kind in newer code are fixed too.
 
 ## What was found
 
