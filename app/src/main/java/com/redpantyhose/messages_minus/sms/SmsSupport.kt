@@ -8,8 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.telephony.SubscriptionManager
-import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -1071,6 +1069,15 @@ internal object MultipartAggregation {
  * everyone's hand-off has reported, so the first answer cannot decide for the rest.
  */
 internal object SendSettlement {
+    /** The recipients whose every part went out and was not reported lost. */
+    fun reached(states: Map<String, MultipartAggregation.State>): Set<String> = states.filterValues {
+        MultipartAggregation.sentOutcome(it) == MultipartAggregation.Outcome.ALL_OK && it.deliveredPermanent == 0
+    }.keys
+
+    /** Whom a new attempt goes to: only those missing it, or everyone when that is nobody. */
+    fun toSend(everyone: List<String>, reached: Set<String>): List<String> =
+        everyone.filterNot { it in reached }.ifEmpty { everyone }
+
     fun sent(states: Collection<MultipartAggregation.State>): MultipartAggregation.Outcome {
         val outcomes = states.map(MultipartAggregation::sentOutcome)
         return when {
@@ -1114,17 +1121,38 @@ internal object SmsPendingSends {
     fun keyFor(messageId: Long, address: String): String = "m$messageId:$address"
 
     /** The entries to drop before [messageId] is sent: its own from an earlier attempt, and expired ones. */
-    fun staleKeys(started: Map<String, Long>, messageId: Long, now: Long): Set<String> =
-        started.filter { (key, at) -> key.startsWith("m$messageId:") || now - at > KEEP_MS }.keys
+    fun staleKeys(
+        started: Map<String, Long>, messageId: Long, now: Long, keep: Collection<String> = emptyList()
+    ): Set<String> {
+        val kept = keep.map { keyFor(messageId, it) }
+        return started.filter { (key, at) ->
+            key !in kept && (key.startsWith("m$messageId:") || now - at > KEEP_MS)
+        }.keys
+    }
+
+    /** Who got [messageId] in the attempt that is still on record. */
+    @Synchronized
+    fun reached(context: Context, messageId: Long): Set<String> {
+        val prefix = keyFor(messageId, "")
+        return SendSettlement.reached(
+            prefs(context).all.keys.filter { it.startsWith(prefix) && it.endsWith(".expected") }
+                .map { it.removeSuffix(".expected") }
+                .mapNotNull { key -> load(context, key)?.let { key.removePrefix(prefix) to it } }
+                .toMap()
+        )
+    }
 
     /** Registers every recipient before the first hand-off, so an early report cannot settle the message alone. */
     @Synchronized
-    fun begin(context: Context, messageId: Long, partsByDestination: Map<String, Int>, expectDelivered: Boolean) {
+    fun begin(
+        context: Context, messageId: Long, partsByDestination: Map<String, Int>, expectDelivered: Boolean,
+        keep: Collection<String> = emptyList()
+    ) {
         val prefs = prefs(context)
         val now = System.currentTimeMillis()
         val started = prefs.all.keys.filter { it.endsWith(".expected") }.map { it.removeSuffix(".expected") }
             .associateWith { prefs.getLong("$it.at", 0L) }
-        staleKeys(started, messageId, now).forEach { remove(context, it) }
+        staleKeys(started, messageId, now, keep).forEach { remove(context, it) }
         partsByDestination.forEach { (destination, parts) ->
             val key = keyFor(messageId, destination)
             save(context, key, MultipartAggregation.State(parts.coerceAtLeast(1), expectDelivered))
@@ -1244,6 +1272,8 @@ object SmsSender {
      * A multipart body gets one PendingIntent per part and recipient, and the
      * expected counts are persisted ([SmsPendingSends]) before the first
      * hand-off, so the row settles only when every one has reported.
+     *
+     * With [onlyUnreached], as on Retry, whoever got the earlier attempt is left out.
      */
     fun sendToEach(
         context: Context,
@@ -1251,9 +1281,12 @@ object SmsSender {
         addresses: List<String>,
         body: String,
         subscriptionId: Int = -1,
-        wantDeliveryReport: Boolean = false
+        wantDeliveryReport: Boolean = false,
+        onlyUnreached: Boolean = false
     ): Boolean {
-        val destinations = addresses.map(::normalizeAddress).distinct()
+        val everyone = addresses.map(::normalizeAddress).distinct()
+        val reached = if (onlyUnreached) SmsPendingSends.reached(context, messageId) else emptySet()
+        val destinations = SendSettlement.toSend(everyone, reached)
         val sm: android.telephony.SmsManager
         val parts: List<String>
         try {
@@ -1264,7 +1297,8 @@ object SmsSender {
             return false
         }
         SmsPendingSends.begin(
-            context, messageId, destinations.associateWith { parts.size }, wantDeliveryReport
+            context, messageId, destinations.associateWith { parts.size }, wantDeliveryReport,
+            keep = everyone - destinations.toSet()
         )
         return destinations.map { send(context, sm, messageId, it, parts, wantDeliveryReport) }.any { it }
     }
@@ -1367,22 +1401,12 @@ object SmsSender {
 
     /** Whether a text to [recipients] people leaves as one group MMS ([GroupTextRoute]). */
     fun sendsAsGroupMms(context: Context, recipients: Int, subscriptionId: Int): Boolean = runCatching {
-        if (recipients <= 1) return false
-        val subId = normalizeSubscriptionId(subscriptionId).takeIf { it > 0 }
-            ?: SubscriptionManager.getDefaultSmsSubscriptionId()
         GroupTextRoute.asMms(
             recipients,
-            MmsFacade.profiles(context).of(subId).groupMmsEnabled(),
-            SimMmsProbe.forSubscription(context, subId),
-            simOperator(context, subId)
+            MmsFacade.profiles(context).of(normalizeSubscriptionId(subscriptionId)).groupMmsEnabled(),
+            SimMmsProbe.canSendMms(context, subscriptionId)
         )
     }.getOrDefault(false)
-
-    /** The SIM's network code. Unlike the SIM list it needs no permission. */
-    private fun simOperator(context: Context, subscriptionId: Int): String? {
-        val telephony = context.getSystemService(TelephonyManager::class.java) ?: return null
-        return (if (subscriptionId > 0) telephony.createForSubscriptionId(subscriptionId) else telephony).simOperator
-    }
 
     /**
      * Sends attachments as one MMS through the `:mms` stack (see [MmsSender]).

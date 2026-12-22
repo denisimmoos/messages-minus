@@ -36,14 +36,17 @@ internal object MessageResend {
         val shape = shapeOf(message, recipients.size, SmsSender.sendsAsGroupMms(context, recipients.size, subId))
         if (shape == Shape.SMS) {
             if (message.transport == MmsSupport.TRANSPORT_MMS) turnIntoSms(context, message)
+            repo.setOutgoingSim(listOf(message.id), subId)
             return@withContext SmsSender.sendToEach(
-                context, message.id, recipients, message.body, subId, repo.settings.deliveryReportsEnabled
+                context, message.id, recipients, message.body, subId, repo.settings.deliveryReportsEnabled,
+                onlyUnreached = true
             )
         }
         // A multi-picture message failed as a whole, so every row goes again (#364).
         val rows = if (shape == Shape.GROUP_TEXT) listOf(message) else {
             repo.messagesOfSameMms(message).filter(ForwardPlan::carriesAttachment).ifEmpty { listOf(message) }
         }
+        repo.setOutgoingSim(rows.map { it.id }, subId)
         val attachments = if (shape == Shape.GROUP_TEXT) emptyList() else rows
         val sent = SmsSender.sendMms(
             context, rows.map { it.id }, recipients, attachments.map { Uri.parse(it.mediaUri) }, subId,

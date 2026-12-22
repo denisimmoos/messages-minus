@@ -9,6 +9,7 @@ import android.util.Log
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.data.ScheduledMessage
 import com.redpantyhose.messages_minus.data.PermissionProbe
+import com.redpantyhose.messages_minus.data.SimSelection
 
 /**
  * Sends a queued message when its alarm fires, and answers the two actions the
@@ -82,7 +83,7 @@ class ScheduledMessageSender : BroadcastReceiver() {
                 return false
             }
             return ConversationSender.sendText(
-                context, conversationId, row.body, SmsSender.normalizeSubscriptionId(row.subId)
+                context, conversationId, row.body, SimSelection.effectiveForContext(row.subId, context)
             )
         }
 

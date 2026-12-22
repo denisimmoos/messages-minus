@@ -3,6 +3,8 @@ package com.redpantyhose.messages_minus.sms
 import android.content.Context
 import android.os.PersistableBundle
 import android.telephony.CarrierConfigManager
+import android.telephony.SubscriptionManager
+import android.telephony.TelephonyManager
 import android.util.Log
 import com.redpantyhose.messages_minus.data.MmsConfig
 import com.redpantyhose.messages_minus.data.SimCard
@@ -34,6 +36,20 @@ object SimMmsProbe {
         val sims = SimCards.load(context)
         val sim = sims.firstOrNull { it.subscriptionId == subscriptionId } ?: sims.firstOrNull()
         return sim?.let { check(context, it) }
+    }
+
+    /**
+     * Whether the SIM a message leaves from can send MMS at all. The one check
+     * for group texts, the + menu, waiting pictures and forwards.
+     */
+    fun canSendMms(context: Context, subscriptionId: Int): Boolean {
+        val subId = subscriptionId.takeIf { it > 0 } ?: SubscriptionManager.getDefaultSmsSubscriptionId()
+        return GroupTextRoute.canSendMms(forSubscription(context, subId), simOperator(context, subId))
+    }
+
+    private fun simOperator(context: Context, subscriptionId: Int): String? {
+        val telephony = context.getSystemService(TelephonyManager::class.java) ?: return null
+        return (if (subscriptionId > 0) telephony.createForSubscriptionId(subscriptionId) else telephony).simOperator
     }
 
     private fun check(context: Context, sim: SimCard): SimMmsCheck {

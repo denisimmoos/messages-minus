@@ -932,8 +932,7 @@ fun ChatScreen(
     // A SIM whose carrier has switched MMS off cannot send a picture at all, so
     // those tiles explain instead of staging something that will only fail.
     val mediaAllowed = remember(currentSimId) {
-        SimMmsProbe
-            .forSubscription(context, currentSimId)?.canSendMedia != false
+        SimMmsProbe.canSendMms(context, currentSimId)
     }
     var showMmsUnavailable by remember { mutableStateOf(false) }
 
@@ -1137,6 +1136,11 @@ fun ChatScreen(
             return
         }
         if (addr.isBlank()) return
+        // Shared here, or attached before the SIM was switched.
+        if (!mediaAllowed) {
+            showMmsUnavailable = true
+            return
+        }
         val caption = draft.trim()
         val awaiting = pendingMedia.toList()
         if (!mediaSend.begin()) return

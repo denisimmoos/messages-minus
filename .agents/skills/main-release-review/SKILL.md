@@ -26,7 +26,8 @@ Use `android-review` as the checklist. Ask in every area what the tests tend to 
 - a **double tap**, two things at once, or a sync at that moment;
 - the phone turned, the chat left or the app killed **halfway**;
 - a damaged, foreign or very old file, and full storage;
-- **two SIMs**, no contact, a sender with a text name or none;
+- a SIM whose carrier has **switched MMS off**, for everything that is sent (the carrier settings often don't say so);
+- **two SIMs**, one of them removed, no contact, a sender with a text name or none;
 - what stays visible with app lock, privacy mode or a locked message;
 - a failure that nobody is told about.
 

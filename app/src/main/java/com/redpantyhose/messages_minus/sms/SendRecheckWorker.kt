@@ -11,6 +11,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.redpantyhose.messages_minus.MessagesApplication
+import com.redpantyhose.messages_minus.data.SimSelection
 import java.util.concurrent.TimeUnit
 
 /**
@@ -110,7 +111,7 @@ class SendRecheckWorker(
         // send path, so a group re-send reaches everyone it first reached.
         val handedOff = SmsSender.sendToEach(
             applicationContext, messageId, ConversationSender.recipients(applicationContext, convo),
-            msg.body, msg.subId, repo.settings.deliveryReportsEnabled
+            msg.body, SimSelection.effectiveForContext(msg.subId, applicationContext), repo.settings.deliveryReportsEnabled
         )
         if (handedOff) return Result.success()
         Log.w(TAG, "re-send hand-off refused for message $messageId")

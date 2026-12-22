@@ -59,6 +59,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.redpantyhose.messages_minus.data.AddressIdentity
 import com.redpantyhose.messages_minus.data.Conversation
+import com.redpantyhose.messages_minus.data.SimSelection
+import com.redpantyhose.messages_minus.sms.SimMmsProbe
 import com.redpantyhose.messages_minus.ui.DevTools
 import com.redpantyhose.messages_minus.ui.theme.Motion
 import com.redpantyhose.messages_minus.R
@@ -493,7 +495,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         ?: emptyList()
                 }
             if (recipients.isEmpty()) return@launch
-            val subId = settings.simSubscriptionId
+            val subId = sendingSim()
             // Attempt every recipient: `any` short-circuits on the first
             // success, so in a group only one person ever got the tapback SMS.
             val results = withContext(Dispatchers.IO) {
@@ -591,7 +593,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
-    fun send(conversationId: Long, body: String, subId: Int = settings.simSubscriptionId) {
+    /** The SIM chosen in Settings, or the default one when that SIM is no longer in the phone. */
+    private fun sendingSim(): Int = SimSelection.effectiveForContext(settings.simSubscriptionId, getApplication())
+
+    fun send(conversationId: Long, body: String, subId: Int = sendingSim()) {
         scope.launch {
             // A location and a contact sent as text come here straight from their dialogs.
             val address = repo.conversationByIdSuspend(conversationId)?.address ?: return@launch
@@ -669,8 +674,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     }.getOrNull().orEmpty()
                 )
             }
+            val subId = sendingSim()
             val stored = try {
-                repo.sendMediaAlbum(conversationId, kinds, uris.map { it.toString() }, caption)
+                repo.sendMediaAlbum(conversationId, kinds, uris.map { it.toString() }, caption, subId)
             } catch (e: android.database.SQLException) {
                 android.util.Log.w("MmsSend", "album not stored", e)
                 Toast.makeText(
@@ -692,7 +698,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val handedOff = withContext(Dispatchers.IO) {
                 SmsSender.sendMms(
                     getApplication(), stored.map { it.id }, recipients, uris,
-                    settings.simSubscriptionId, stored.first().body,
+                    subId, stored.first().body,
                     kinds.map { MmsSupport.outgoingMime(it) }
                 )
             }
@@ -794,7 +800,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             } finally {
                 retrying.end()
             }
-            val handedOff = MessageResend.handOff(getApplication(), msg, settings.simSubscriptionId)
+            val handedOff = MessageResend.handOff(getApplication(), msg, sendingSim())
             if (!handedOff) repo.markMessageStatusSuspend(messageId, "failed")
         }
     }
@@ -1184,7 +1190,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 ).show()
                 return@launch
             }
-            val subId = settings.simSubscriptionId
+            val subId = sendingSim()
             val seen = mutableSetOf<Pair<String, Long>>()
             for (msg in msgs) {
                 if (msg.sysId > 0 && !seen.add(msg.transport to msg.sysId)) continue
@@ -1208,6 +1214,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 ConversationSender.sendText(getApplication(), targetConversationId, plan.body, subId)
             }
             is ForwardPlan.Mms -> {
+                if (!SimMmsProbe.canSendMms(getApplication(), subId)) {
+                    Toast.makeText(
+                        getApplication(), R.string.chat_mms_unavailable_title, Toast.LENGTH_LONG
+                    ).show()
+                    return
+                }
                 // The other rows of an album travel with this one; forwarding
                 // one of them alone would deliver a single picture of three.
                 val album = repo.messagesOfSameMms(msg)
@@ -1216,7 +1228,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val types = rows.map { it.mediaType }
                 val uris = rows.map { it.mediaUri }
                 val caption = rows.firstOrNull { it.body.isNotBlank() }?.body ?: plan.caption
-                val stored = repo.sendMediaAlbum(targetConversationId, types, uris, caption)
+                val stored = repo.sendMediaAlbum(targetConversationId, types, uris, caption, subId)
                 if (stored.isEmpty()) return
                 val recipients = ConversationSender.recipients(getApplication(), target)
                 handOff(stored.map { it.id }, target) {
@@ -1254,7 +1266,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             // an uncaught throw here would take the process down, so the caller is
             // told instead. (#281)
             val ok = runCatching {
-                val subId = settings.simSubscriptionId
+                val subId = sendingSim()
                 val id = repo.addScheduledMessage(address, body, timestamp, conversationId, subId)
                 ScheduledMessageSender.schedule(getApplication(), id, timestamp)
                 ScheduledNotifications.post(

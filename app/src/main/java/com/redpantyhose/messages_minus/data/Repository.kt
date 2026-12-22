@@ -1156,7 +1156,8 @@ class Repository(private val context: Context) {
         conversationId: Long,
         mediaTypes: List<String>,
         uris: List<String>,
-        caption: String = ""
+        caption: String = "",
+        subId: Int = -1
     ): List<Message> {
         if (uris.isEmpty()) return emptyList()
         val now = System.currentTimeMillis()
@@ -1177,9 +1178,10 @@ class Repository(private val context: Context) {
                     put("media_type", kind)
                     put("media_uri", uri)
                     put("transport", MmsSupport.TRANSPORT_SMS)
+                    put("sub_id", subId)
                 }
                 val id = database.insertOrThrow("messages", null, cv)
-                out.add(Message(id, conversationId, body, now, true, "sending", kind, uri))
+                out.add(Message(id, conversationId, body, now, true, "sending", kind, uri, subId = subId))
             }
             database.setTransactionSuccessful()
         } finally {
@@ -1306,6 +1308,14 @@ class Repository(private val context: Context) {
         db.writableDatabase.execSQL(
             "UPDATE messages SET transport=? WHERE id=?", arrayOf<Any?>(MmsSupport.TRANSPORT_SMS, messageId)
         )
+        notifyChanged()
+    }
+
+    /** Retry leaves from the SIM chosen now, which its label and a later attempt follow. */
+    fun setOutgoingSim(messageIds: List<Long>, subId: Int) {
+        messageIds.forEach {
+            db.writableDatabase.execSQL("UPDATE messages SET sub_id=? WHERE id=?", arrayOf<Any?>(subId, it))
+        }
         notifyChanged()
     }
 

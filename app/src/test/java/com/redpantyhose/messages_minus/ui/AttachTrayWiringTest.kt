@@ -144,10 +144,10 @@ class AttachTrayWiringTest {
 
     @Test
     fun withoutMmsTheMediaTilesExplainAndContactsGoAsText() {
-        assertTrue(chat.contains(".forSubscription(context, currentSimId)?.canSendMedia != false"))
+        assertTrue(chat.contains("SimMmsProbe.canSendMms(context, currentSimId)"))
         assertTrue("camera, gallery, video and audio are dimmed", Regex("muted = !mediaAllowed").findAll(chat).count() == 3)
         assertTrue(chat.contains("cameraMuted = !mediaAllowed"))
-        assertTrue("each of the four explains", Regex("showMmsUnavailable = true").findAll(chat).count() == 4)
+        assertTrue("each of the four and Send explain", Regex("showMmsUnavailable = true").findAll(chat).count() == 5)
         assertTrue(chat.contains("R.string.chat_mms_unavailable_body"))
         assertTrue(chat.contains("ContactShare.asText(sendable.first, sendable.second)"))
     }

@@ -199,6 +199,7 @@ class SmsStatusReceiver : BroadcastReceiver() {
             context, messageId, intent.getStringExtra(EXTRA_DEST_ADDRESS).orEmpty(), event,
             partIndex, expectedPartsFallback = expected, expectDeliveredFallback = true
         )
+        if (!recorded.changed) return
         when (SendSettlement.delivered(recorded.all)) {
             MultipartAggregation.Outcome.PENDING -> Unit
             MultipartAggregation.Outcome.ALL_OK -> {
@@ -207,8 +208,10 @@ class SmsStatusReceiver : BroadcastReceiver() {
                 repo.markMessageStatusSuspend(messageId, "delivered")
             }
             MultipartAggregation.Outcome.PERMANENT_FAILURE -> {
-                SmsPendingSends.clear(context, messageId)
-                fail(repo, context, messageId)
+                // Kept for a group, as above: the others' reports must not hide
+                // the failure, and Retry needs to know who got it.
+                if (recorded.all.size == 1) SmsPendingSends.clear(context, messageId)
+                if (repo.messageByIdSuspend(messageId)?.status != "failed") fail(repo, context, messageId)
             }
             MultipartAggregation.Outcome.TRANSIENT_FAILURE,
             MultipartAggregation.Outcome.MIXED_FAILURE -> {
