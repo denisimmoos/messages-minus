@@ -13,6 +13,7 @@ import com.redpantyhose.messages_minus.MainActivity
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.ScheduledMessage
+import com.redpantyhose.messages_minus.widget.WidgetIntents
 
 /**
  * The shade's view of a queued message (#475).
@@ -118,12 +119,17 @@ object ScheduledNotifications {
     ): NotificationCompat.Builder {
         val open = Intent(context, MainActivity::class.java).apply {
             putExtra("open_conversation_address", row.address)
+            if (NotificationHelper.isGroup(context.applicationContext as MessagesApplication, row.conversationId)) {
+                putExtra(WidgetIntents.EXTRA_OPEN_CONVERSATION_ID, row.conversationId)
+            }
+            identifier = "scheduled-${row.id}"
             setPackage(context.packageName)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val tap = PendingIntent.getActivity(
-            context, idOf(row.id), open, PendingIntent.FLAG_IMMUTABLE
+            context, idOf(row.id), open,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         // Same component and request code as the alarm; the action is what
         // keeps the three PendingIntents distinct, and the receiver routes on it.

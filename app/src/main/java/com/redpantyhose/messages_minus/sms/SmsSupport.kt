@@ -18,6 +18,7 @@ import com.redpantyhose.messages_minus.data.PhoneNumberUtils
 import com.redpantyhose.messages_minus.MainActivity
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.ConversationChannelTarget
+import com.redpantyhose.messages_minus.widget.WidgetIntents
 import kotlinx.coroutines.launch
 
 object NotificationHelper {
@@ -427,6 +428,9 @@ object NotificationHelper {
         com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(context, label, value)
     }
 
+    internal fun isGroup(app: com.redpantyhose.messages_minus.MessagesApplication, conversationId: Long): Boolean =
+        app.repository.conversationChannelTargetBlocking(conversationId)?.let { it.recipients > 1 } == true
+
     internal fun canPost(context: Context): Boolean =
         android.os.Build.VERSION.SDK_INT < 33 ||
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
@@ -495,12 +499,17 @@ object NotificationHelper {
 
         val tapIntent = Intent(context, MainActivity::class.java)
         tapIntent.putExtra("open_conversation_address", from)
+        // A group's address is only one member's, which opens their private chat.
+        if (convoId != null && isGroup(app, convoId)) {
+            tapIntent.putExtra(WidgetIntents.EXTRA_OPEN_CONVERSATION_ID, convoId)
+        }
+        tapIntent.identifier = "message-$notifId"
         tapIntent.setPackage(context.packageName)
         tapIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val tap = PendingIntent.getActivity(
             context, reqCode,
             tapIntent,
-            PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
         // The reply action must be backed by a MUTABLE PendingIntent (RemoteInput
@@ -520,7 +529,8 @@ object NotificationHelper {
         val replyIntent = PendingIntent.getBroadcast(
             context, reqCode,
             replyData,
-            PendingIntent.FLAG_MUTABLE
+            // The reply leaves on the line the newest message arrived on.
+            PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
         // The action labels are resolved from the app's own resources so they
@@ -549,7 +559,7 @@ object NotificationHelper {
         val markReadIntent = PendingIntent.getBroadcast(
             context, reqCode + 1000,
             markReadData,
-            PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val markReadAction = NotificationCompat.Action.Builder(
             0, context.getString(R.string.notif_action_mark_read), markReadIntent
@@ -670,6 +680,7 @@ object NotificationHelper {
             val copyData = Intent(context, CopyCodeReceiver::class.java)
             copyData.action = CopyCodeReceiver.ACTION_COPY_CODE
             copyData.setPackage(context.packageName)
+            copyData.identifier = "$notifId-$offset"
             copyData.putExtra(CopyCodeReceiver.EXTRA_CODE, value)
             copyData.putExtra(CopyCodeReceiver.EXTRA_WHOLE_MESSAGE, whole)
             copyData.putExtra(CopyCodeReceiver.EXTRA_ADDRESS, from)
@@ -842,13 +853,14 @@ object NotificationHelper {
         // "failed" tag decouples failure notifications from incoming-message ids
         val tapIntent = Intent(context, MainActivity::class.java)
         tapIntent.putExtra("open_conversation_address", to)
+        tapIntent.identifier = "failed-$failId"
         tapIntent.setPackage(context.packageName)
         tapIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         tapIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val tap = PendingIntent.getActivity(
             context, failId and 0x7FFFFFFF,
             tapIntent,
-            PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
         val privacyMode = app.repository.settings.privacyModeEnabled

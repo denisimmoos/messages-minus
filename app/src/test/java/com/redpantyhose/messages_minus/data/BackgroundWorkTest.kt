@@ -52,8 +52,7 @@ class BackgroundWorkTest {
         val sender = src("sms/ScheduledMessageSender.kt")
         assertFalse(sender.contains("deleteScheduledMessage(row.id)\n"))
         assertTrue(sender.contains("if (repo.claimScheduledMessage(row.id)) {\n                                dispatch("))
-        assertTrue(sender.contains("if (repo.claimScheduledMessage(id)) send(context, id, address, body, subId)"))
-        assertTrue(sender.contains("if (row != null && repo.claimScheduledMessage(row.id)) {"))
+        assertTrue(sender.contains("if (row != null && repo.claimScheduledMessage(id)) send(context, row)"))
         val claim = repo.substringAfter("fun claimScheduledMessage(id: Long): Boolean {").substringBefore("\n    }\n")
         assertTrue(claim.contains("delete(\"scheduled_messages\", \"id=?\", arrayOf(id.toString())) > 0"))
     }

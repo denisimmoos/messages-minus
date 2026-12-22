@@ -126,7 +126,7 @@ class ScheduledNotificationTest {
     fun theCardIsDroppedWhenTheSendLandsOrFails() {
         assertTrue(
             "every send path must retire the card in a finally, so a failure is covered too",
-            Regex("""private fun send\([\s\S]*?finally \{[\s\S]*?ScheduledNotifications\.cancel\(""")
+            Regex("""private suspend fun send\([\s\S]*?finally \{[\s\S]*?ScheduledNotifications\.cancel\(""")
                 .containsMatchIn(sender)
         )
     }

@@ -105,10 +105,10 @@ class GroupSendProviderIdTest {
         // The fix is about bookkeeping, not about changing the wire format:
         // group text stays N independent SMS, which is what Google Messages
         // does and what makes each member's copy look like a private text.
-        val vm = locate("app/src/main/java/com/redpantyhose/messages_minus/MainActivity.kt")
+        val sender = locate("app/src/main/java/com/redpantyhose/messages_minus/sms/ConversationSender.kt")
         assertTrue(
-            "dispatchText must still send once per recipient",
-            vm.contains("recipients.map { address ->"),
+            "the shared sender must still send once per recipient",
+            sender.contains("recipients.map { SmsSender.send("),
         )
     }
 }

@@ -254,8 +254,8 @@ class Lane8TelephonyTest {
     @Test
     fun scheduledSendsSurfaceRefusedHandOffsAndBootReschedules() {
         val sender = src("sms/ScheduledMessageSender.kt")
-        assertTrue(sender.contains("SmsSender.SendResult.Accepted"))
-        assertTrue(sender.contains("NotificationHelper.showSendFailed(context, address)"))
+        assertTrue(sender.contains("ConversationSender.sendText("))
+        assertTrue(src("sms/ConversationSender.kt").contains("NotificationHelper.showSendFailed(context, conversation.address)"))
         assertTrue(sender.contains("fun rescheduleAll(context: Context)"))
         assertTrue(sender.contains("RescheduleAction.SEND_NOW ->"))
         val boot = src("sms/BootReceiver.kt")
@@ -270,7 +270,7 @@ class Lane8TelephonyTest {
     fun quickReplyValidatesTheSimAndNeverWritesTheSentBoxEarly() {
         val quick = src("sms/QuickReplyReceiver.kt")
         assertTrue(quick.contains("SimSelection.effectiveForContext"))
-        assertTrue(quick.contains("NotificationHelper.showSendFailed(context, address)"))
+        assertTrue(quick.contains("ConversationSender.sendText("))
         assertFalse(
             "the pre-confirmation system write is deleted; SmsStatusReceiver.sent() owns it",
             quick.contains("repo.writeSentToSystem(")

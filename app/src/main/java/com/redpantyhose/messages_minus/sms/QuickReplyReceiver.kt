@@ -46,33 +46,15 @@ class QuickReplyReceiver : BroadcastReceiver() {
                         repo.settings.simSubscriptionId
                     ), context
                 )
-                val recipients = repo.conversationRecipients(convoId)
-                    .filter { com.redpantyhose.messages_minus.data.AddressIdentity.isReplyable(it) }
-                val message = repo.sendText(convoId, replyText, subId)
-
-                if (message != null) {
-                    val handedOff = if (recipients.size > 1) {
-                        // Group thread: the reply belongs to the group, over
-                        // group MMS, not as a private SMS to the sender.
-                        SmsSender.sendMms(context, listOf(message.id), recipients, emptyList(), subId, replyText)
-                    } else {
-                        SmsSender.sendChecked(
-                            context, message.id, address, replyText, subId
-                        ) is SmsSender.SendResult.Accepted
+                if (ConversationSender.sendText(context, convoId, replyText, subId)) {
+                    try {
+                        NotificationManagerCompat.from(context).cancel(notificationId)
+                    } catch (_: SecurityException) {
                     }
-                    if (!handedOff) {
-                        repo.markMessageStatusSuspend(message.id, "failed")
-                        NotificationHelper.showSendFailed(context, address)
-                    } else {
-                        try {
-                            NotificationManagerCompat.from(context).cancel(notificationId)
-                        } catch (_: SecurityException) {
-                        }
-                        // No writeSentToSystem here: the system Sent box write
-                        // belongs to SmsStatusReceiver.sent(), after the radio
-                        // confirms. Writing it at hand-off claimed a send the
-                        // network could still refuse.
-                    }
+                    // No writeSentToSystem here: the system Sent box write
+                    // belongs to SmsStatusReceiver.sent(), after the radio
+                    // confirms. Writing it at hand-off claimed a send the
+                    // network could still refuse.
                 }
             } catch (t: Throwable) {
                 Log.w("QuickReply", "quick reply failed", t)
@@ -84,7 +66,7 @@ class QuickReplyReceiver : BroadcastReceiver() {
 
     private fun extractReplyText(intent: Intent): String? {
         val results = RemoteInput.getResultsFromIntent(intent)
-        return results?.getCharSequence("quick_reply")?.toString()
+        return results?.getCharSequence("quick_reply")?.toString()?.takeIf { it.isNotBlank() }
     }
 
     companion object {

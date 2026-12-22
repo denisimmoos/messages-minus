@@ -67,6 +67,7 @@ import com.redpantyhose.messages_minus.data.TrashedMessage
 import com.redpantyhose.messages_minus.data.HiddenMessageCounts
 import com.redpantyhose.messages_minus.data.Message
 import com.redpantyhose.messages_minus.data.Repository
+import com.redpantyhose.messages_minus.sms.ConversationSender
 import com.redpantyhose.messages_minus.sms.NotificationHelper
 import com.redpantyhose.messages_minus.data.ForwardPlan
 import com.redpantyhose.messages_minus.sms.SmsSender
@@ -509,53 +510,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
 
     fun send(conversationId: Long, body: String, subId: Int = settings.simSubscriptionId) {
-        scope.launch { dispatchText(conversationId, body, subId) }
-    }
-
-    /**
-     * Store a message and hand it to the radio. Everything that puts a row on the
-     * wire goes through here: a forwarded message that only got stored stayed
-     * "Sending…" forever, because nothing was ever sent.
-     */
-    private suspend fun dispatchText(conversationId: Long, body: String, subId: Int) {
-        val convo = repo.conversationByIdSuspend(conversationId) ?: return
-        if (!isPhoneNumber(convo.address)) return
-        val recipients = repo.conversationRecipients(conversationId)
-            .filter { isPhoneNumber(it) }
-            .ifEmpty { listOf(convo.address) }
-        // A group text is one message to the whole group. Sent per person, the
-        // recipients never see a group and their replies come back private
-        // (#448); this is the same rule AOSP, QKSMS and Fossify follow. Where the
-        // carrier forbids a group MMS, the per-person SMS below is the fallback.
-        if (recipients.size > 1 &&
-            SmsSender.groupMmsEnabled(getApplication(), subId)
-        ) {
-            val stored = repo.sendTextAsMms(conversationId, body, subId) ?: return
-            NotificationHelper.playSentSound(getApplication())
-            val handedOff = SmsSender.sendMms(
-                getApplication(), listOf(stored.id), recipients, emptyList(), subId, body
-            )
-            if (!handedOff) {
-                repo.markMessageStatusSuspend(stored.id, "failed")
-                NotificationHelper.showSendFailed(getApplication(), convo.address)
+        scope.launch {
+            ConversationSender.sendText(getApplication(), conversationId, body, subId) {
+                NotificationHelper.playSentSound(getApplication())
             }
-            return
-        }
-        val stored = repo.sendText(conversationId, body, subId) ?: return
-        NotificationHelper.playSentSound(getApplication())
-        // A group is one stored message sent once per recipient. The row is
-        // marked failed only when every hand-off failed, since a partial
-        // send is still a send.
-        val results = recipients.map { address ->
-            SmsSender.send(
-                getApplication(), stored.id, address, body,
-                subId, settings.deliveryReportsEnabled
-            )
-        }
-        // accepted by framework; SmsStatusReceiver confirms sent/failed.
-        if (results.isNotEmpty() && results.none { it }) {
-            repo.markMessageStatusSuspend(stored.id, "failed")
-            NotificationHelper.showSendFailed(getApplication(), convo.address)
         }
     }
 
@@ -1127,13 +1085,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 // it now travels as MMS below. Anything else blank would put
                 // an empty SMS on the wire, so drop it.
                 if (plan.body.isBlank()) return
-                val stored = repo.sendText(targetConversationId, plan.body, subId) ?: return
-                handOff(listOf(stored.id), target.address) {
-                    SmsSender.send(
-                        getApplication(), stored.id, target.address, plan.body,
-                        subId, settings.deliveryReportsEnabled
-                    )
-                }
+                ConversationSender.sendText(getApplication(), targetConversationId, plan.body, subId)
             }
             is ForwardPlan.Mms -> {
                 // The other rows of an album travel with this one; forwarding
@@ -1146,9 +1098,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val caption = rows.firstOrNull { it.body.isNotBlank() }?.body ?: plan.caption
                 val stored = repo.sendMediaAlbum(targetConversationId, types, uris, caption)
                 if (stored.isEmpty()) return
+                val recipients = ConversationSender.recipients(getApplication(), target)
                 handOff(stored.map { it.id }, target.address) {
                     SmsSender.sendMms(
-                        getApplication(), stored.map { it.id }, listOf(target.address),
+                        getApplication(), stored.map { it.id }, recipients,
                         uris.map { Uri.parse(it) }, subId, caption,
                         types.map { MmsSupport.outgoingMime(it) }
                     )
@@ -1183,9 +1136,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val ok = runCatching {
                 val subId = settings.simSubscriptionId
                 val id = repo.addScheduledMessage(address, body, timestamp, conversationId, subId)
-                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.schedule(
-                    getApplication(), id, address, body, subId, timestamp
-                )
+                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.schedule(getApplication(), id, timestamp)
                 com.redpantyhose.messages_minus.sms.ScheduledNotifications.post(
                     getApplication(),
                     com.redpantyhose.messages_minus.data.ScheduledMessage(
@@ -1218,9 +1169,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val row = repo.scheduledMessageById(id) ?: error("no scheduled message $id")
                 repo.updateScheduledMessage(id, row.timestamp, body)
                 com.redpantyhose.messages_minus.sms.ScheduledMessageSender.cancel(getApplication(), id)
-                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.schedule(
-                    getApplication(), id, row.address, body, row.subId, row.timestamp
-                )
+                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.schedule(getApplication(), id, row.timestamp)
                 com.redpantyhose.messages_minus.sms.ScheduledNotifications.post(
                     getApplication(), row.copy(body = body)
                 )
@@ -1235,9 +1184,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 repo.updateScheduledMessage(id, timestamp)
                 // the old alarm is keyed by id, so re-arming replaces it
                 com.redpantyhose.messages_minus.sms.ScheduledMessageSender.cancel(getApplication(), id)
-                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.schedule(
-                    getApplication(), id, row.address, row.body, row.subId, timestamp
-                )
+                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.schedule(getApplication(), id, timestamp)
                 com.redpantyhose.messages_minus.sms.ScheduledNotifications.post(
                     getApplication(), row.copy(timestamp = timestamp)
                 )
