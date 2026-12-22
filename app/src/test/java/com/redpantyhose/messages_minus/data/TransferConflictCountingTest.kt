@@ -89,7 +89,7 @@ class TransferConflictCountingTest {
         assertTrue(
             "mergeDatabase counted `added++` unconditionally; a refused insert " +
                 "read as success",
-            body.contains("if (insertId <= 0) continue")
+            Regex("""if \(insertId <= 0\) \{\s+conflicts\.count\([^)]*\)\s+continue""").containsMatchIn(body)
         )
     }
 

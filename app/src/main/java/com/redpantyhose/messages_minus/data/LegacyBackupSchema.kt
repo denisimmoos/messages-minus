@@ -14,9 +14,11 @@ object LegacyBackupSchema {
      * Absent in older backups; each falls back to a constant of the same shape.
      *
      * The order matters: the caller reads these positionally and the original
-     * query put transport last, so the order here is locked, sub_id, transport.
+     * query put transport last, so the order here is locked, sub_id, transport;
+     * later additions follow it.
      */
-    private val OPTIONAL = listOf("locked" to "0", "sub_id" to "-1", "transport" to "'sms'")
+    private val OPTIONAL = listOf("locked" to "0", "sub_id" to "-1", "transport" to "'sms'",
+        "address" to "''", "delivered_at" to "0")
 
     /** Always present, in the order the caller reads them. */
     private val REQUIRED =
@@ -46,7 +48,8 @@ object LegacyBackupSchema {
      * delete, so a backup can have `deleted_at` and still no `blocked` — the
      * reason the same literal trick is needed for conversations.
      */
-    private val OPTIONAL_CONVERSATIONS = listOf("blocked" to "0", "blocked_at" to "0", "muted_until" to "0")
+    private val OPTIONAL_CONVERSATIONS = listOf("blocked" to "0", "blocked_at" to "0", "muted_until" to "0",
+        "group_title" to "''", "group_title_custom" to "0", "group_avatar" to "''")
 
     /** Every conversation column the merge reads, before the optional tail. */
     private val REQUIRED_CONVERSATIONS = listOf(
@@ -68,29 +71,18 @@ object LegacyBackupSchema {
         return "SELECT $select FROM conversations"
     }
 
-    /**
-     * Provider ids are meaningful only on the device that issued them.
-     *
-     * A backup carries them, so restoring it on the *same* phone keeps working:
-     * the rows are already mirrored and must not be inserted into the provider a
-     * second time. Restoring on a *different* phone is the dangerous case -- every
-     * carried id refers to a row that does not exist here, and a reconcile against
-     * the provider then concludes the messages were deleted and removes them.
-     *
-     * So a carried id is kept only if the local provider actually has it;
-     * otherwise it is cleared, which leaves the row local-only until it gets
-     * mirrored with a fresh id. Returns the ids to keep.
-     */
-    fun adoptProviderIds(carried: Collection<Long>, liveProviderIds: Set<Long>): Set<Long> =
-        carried.filterTo(HashSet()) { it > 0 && it in liveProviderIds }
-
     /** Positional indexes of the optional columns, in the order above. */
     const val LOCKED_INDEX = 9
     const val SUB_ID_INDEX = 10
     const val TRANSPORT_INDEX = 11
+    const val SENDER_INDEX = 12
+    const val DELIVERED_AT_INDEX = 13
 
     /** Same, for [conversationsQuery]. */
     const val BLOCKED_INDEX = 12
     const val BLOCKED_AT_INDEX = 13
     const val MUTED_UNTIL_INDEX = 14
+    const val GROUP_TITLE_INDEX = 15
+    const val GROUP_TITLE_CUSTOM_INDEX = 16
+    const val GROUP_AVATAR_INDEX = 17
 }

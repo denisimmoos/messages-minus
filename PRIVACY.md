@@ -30,7 +30,7 @@ It goes nowhere else.
 | Photos, videos, audio, files you explicitly save | "Save" actions write to `Pictures/Messages`, `Movies/Messages`, `Music/Messages`, or `Downloads/Messages` via MediaStore | Only the item you tapped Save on |
 | Copied codes and numbers | Only when you tap one, or when you turn on Copy automatically in Settings › Chats › Tap to copy | Android's clipboard, marked sensitive so the keyboard and clipboard preview hide it |
 | Drafts, settings, spam numbers, scheduled messages | App behaviour you configure | App-private storage on this device (`allowBackup="false"` — Android never cloud-backs this up) |
-| Backup files | Only when you export a backup yourself, to a file you choose (PIN encryption is offered) | That file only; never uploaded |
+| Backup files | Only when you export a backup yourself, to a file you choose (always encrypted with your PIN) | That file only; never uploaded |
 
 Location sharing details: the app asks for precise location (Android lets
 you grant approximate instead, and the dialog then warns that the fix can be

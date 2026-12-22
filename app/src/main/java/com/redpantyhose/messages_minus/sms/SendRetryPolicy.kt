@@ -37,15 +37,4 @@ internal object SendRetryPolicy {
     /** Minutes before retry [attempt] (0-based): 1, 2, 4, capped at 15. */
     fun delayMinutes(attempt: Int): Long =
         (1L shl attempt.coerceIn(0, 4)).coerceAtMost(15L)
-
-    /**
-     * Whether a whole-message re-send is safe after a multipart send settles.
-     *
-     * Only when no part succeeded and no part failed permanently: every part
-     * failed transiently, so nothing was delivered and re-sending the body
-     * cannot duplicate a part the recipient already has. A mixed outcome is
-     * left as a plain failure for the user to resend deliberately.
-     */
-    fun retryableWholeMessage(sentOk: Int, sentTransientFailed: Int, sentPermanentFailed: Int): Boolean =
-        sentOk == 0 && sentTransientFailed > 0 && sentPermanentFailed == 0
 }

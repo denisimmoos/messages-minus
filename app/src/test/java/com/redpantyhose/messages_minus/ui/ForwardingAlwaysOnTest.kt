@@ -25,7 +25,7 @@ class ForwardingAlwaysOnTest {
             .substringAfter("fun forwardSelection()")
             .substringBefore("fun shareSelection()")
         assertFalse("Forward still asks a setting", forward.contains("forwardingEnabled"))
-        assertFalse("Forward can still end in a toast", forward.contains("Toast"))
+        assertEquals("Only a locked message stops a forward", 1, Regex("Toast.makeText").findAll(forward).count())
         assertTrue("Forward must open the picker", forward.contains("showForwardPicker = true"))
     }
 

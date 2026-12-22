@@ -76,6 +76,9 @@
     <string name="chat_switch_sim">Switch SIM</string>
     <string name="chat_scheduled_for">Scheduled for %s</string>
     <string name="chat_schedule_failed">Could not schedule the message</string>
+    <string name="chat_schedule_text_only">Only text can be scheduled. Remove the attachment first.</string>
+    <string name="chat_scheduled_in">in %s</string>
+    <string name="app_not_found">No app on this device can open this.</string>
     <string name="chat_schedule_past">Choose a time in the future</string>
     <string name="chat_search_contacts">Search contacts</string>
     <string name="chat_add_people">Add people</string>

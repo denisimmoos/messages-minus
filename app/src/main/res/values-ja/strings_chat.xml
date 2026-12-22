@@ -76,6 +76,9 @@
     <string name="chat_switch_sim">SIM を切り替え</string>
     <string name="chat_scheduled_for">%s にスケジュールされました</string>
     <string name="chat_schedule_failed">メッセージを予約できませんでした</string>
+    <string name="chat_schedule_text_only">予約できるのはテキストだけです。先に添付ファイルを削除してください。</string>
+    <string name="chat_scheduled_in">あと %s</string>
+    <string name="app_not_found">この端末には、これを開けるアプリがありません。</string>
     <string name="chat_schedule_past">これから先の時刻を選んでください</string>
     <string name="chat_search_contacts">連絡先を検索</string>
     <string name="chat_add_people">人を追加</string>

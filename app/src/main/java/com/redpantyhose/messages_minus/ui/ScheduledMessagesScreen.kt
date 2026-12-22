@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.ui
 
+import android.widget.Toast
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.activity.compose.BackHandler
@@ -75,8 +76,10 @@ fun ScheduledMessagesScreen(
     var editingBody by remember { mutableStateOf<ScheduledMessage?>(null) }
 
     val contacts by vm.contacts.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     fun labelFor(sm: ScheduledMessage): String {
+        if (sm.groupTitle.isNotBlank()) return BidiText.groupTitle(sm.groupTitle)
         val key = phoneKey(sm.address)
         val name = contacts.firstOrNull { phoneKey(it.number) == key }?.name
         return name?.takeIf { it.isNotBlank() } ?: formatPhoneNumber(sm.address)
@@ -192,7 +195,9 @@ fun ScheduledMessagesScreen(
         SchedulePicker(
             initial = sm.timestamp,
             onSchedule = { millis ->
-                vm.rescheduleMessage(sm.id, millis)
+                vm.rescheduleMessage(sm.id, millis) { ok ->
+                    if (!ok) Toast.makeText(context, R.string.chat_schedule_failed, Toast.LENGTH_LONG).show()
+                }
                 editing = null
             },
             onDismiss = { editing = null }

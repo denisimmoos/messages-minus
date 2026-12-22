@@ -100,7 +100,7 @@ class Lane8TelephonyTest {
         for (part in 0..5) {
             for (delivered in listOf(false, true)) {
                 codes.add(MultipartAggregation.requestCode(42L, part, delivered))
-                uris.add(MultipartAggregation.partDataUri(42L, part, delivered))
+                uris.add(MultipartAggregation.partDataUri(42L, "+15551230000", part, delivered))
             }
         }
         assertEquals(12, codes.size)
@@ -160,22 +160,15 @@ class Lane8TelephonyTest {
     // ---- Incoming grouping (L8-12) ----
 
     @Test
-    fun groupingBucketsByAddressAndTimestampMinute() {
-        assertEquals(0L, IncomingGrouping.bucket(0L))
-        assertEquals(0L, IncomingGrouping.bucket(59_999L))
-        assertEquals(1L, IncomingGrouping.bucket(60_000L))
-        assertEquals(
-            IncomingGrouping.key("+15551230000", 61_000L),
-            IncomingGrouping.key("+15551230000", 119_000L)
+    fun aLongTextStaysOneMessageWhenItsPartsCrossAMinute() {
+        val joined = IncomingText.join(
+            listOf(
+                IncomingText("+15551230000", "Hello ", 59_900L),
+                IncomingText("+15551230000", "there", 60_100L)
+            )
         )
-        assertTrue(
-            IncomingGrouping.key("+15551230000", 61_000L) !=
-                IncomingGrouping.key("+15551230000", 121_000L)
-        )
-        assertTrue(
-            IncomingGrouping.key("+15551230000", 61_000L) !=
-                IncomingGrouping.key("+15551230001", 61_000L)
-        )
+        assertEquals(IncomingText("+15551230000", "Hello there", 59_900L), joined)
+        assertEquals(null, IncomingText.join(emptyList()))
     }
 
     // ---- Result-code classification and bounded retry (L8-07) ----
@@ -215,12 +208,54 @@ class Lane8TelephonyTest {
         assertEquals(15L, SendRetryPolicy.delayMinutes(10))
     }
 
+    private fun settled(event: MultipartAggregation.Event) =
+        MultipartAggregation.record(MultipartAggregation.State(1, expectDelivered = true), event, 0)
+
     @Test
-    fun onlyAnAllTransientFailureIsRetryableAsAWholeMessage() {
-        assertTrue(SendRetryPolicy.retryableWholeMessage(0, 2, 0))
-        assertFalse(SendRetryPolicy.retryableWholeMessage(1, 1, 0))
-        assertFalse(SendRetryPolicy.retryableWholeMessage(0, 1, 1))
-        assertFalse(SendRetryPolicy.retryableWholeMessage(0, 0, 0))
+    fun aGroupTextSettlesOnlyOnceEveryMemberReported() {
+        val waiting = MultipartAggregation.State(1)
+        val ok = settled(MultipartAggregation.Event.SENT_OK)
+        val noService = settled(MultipartAggregation.Event.SENT_TRANSIENT)
+        val refused = settled(MultipartAggregation.Event.SENT_PERMANENT)
+        assertEquals(MultipartAggregation.Outcome.PENDING, SendSettlement.sent(listOf(ok, waiting)))
+        assertEquals(MultipartAggregation.Outcome.PENDING, SendSettlement.sent(listOf(refused, waiting)))
+        assertEquals(MultipartAggregation.Outcome.ALL_OK, SendSettlement.sent(listOf(ok, ok)))
+        assertEquals(
+            "nobody got it, so sending again duplicates nothing",
+            MultipartAggregation.Outcome.TRANSIENT_FAILURE, SendSettlement.sent(listOf(noService, noService))
+        )
+        assertEquals(
+            "one member already has it",
+            MultipartAggregation.Outcome.MIXED_FAILURE, SendSettlement.sent(listOf(ok, noService))
+        )
+        assertEquals(MultipartAggregation.Outcome.MIXED_FAILURE, SendSettlement.sent(listOf(ok, refused)))
+    }
+
+    @Test
+    fun aGroupTextIsDeliveredOnlyWhenEveryoneHasIt() {
+        val waiting = settled(MultipartAggregation.Event.SENT_OK)
+        val delivered = settled(MultipartAggregation.Event.DELIVERED_OK)
+        val failed = settled(MultipartAggregation.Event.DELIVERED_PERMANENT)
+        assertEquals(MultipartAggregation.Outcome.PENDING, SendSettlement.delivered(listOf(delivered, waiting)))
+        assertEquals(MultipartAggregation.Outcome.ALL_OK, SendSettlement.delivered(listOf(delivered, delivered)))
+        assertEquals(
+            MultipartAggregation.Outcome.PERMANENT_FAILURE, SendSettlement.delivered(listOf(failed, waiting))
+        )
+    }
+
+    @Test
+    fun membersOfAGroupDoNotShareAStatusCallback() {
+        assertTrue(
+            MultipartAggregation.partDataUri(42L, "+15551230000", 0, false) !=
+                MultipartAggregation.partDataUri(42L, "+15551230001", 0, false)
+        )
+    }
+
+    @Test
+    fun aNewAttemptDropsTheOldEntriesAndThoseNeverAnswered() {
+        val day = 24 * 60 * 60_000L
+        val started = mapOf("m4:+1" to 10 * day, "m42:+1" to 10 * day, "m7:+1" to day)
+        assertEquals(setOf("m4:+1", "m7:+1"), SmsPendingSends.staleKeys(started, 4L, now = 10 * day))
     }
 
     // ---- SIM normalization (L8-02, L8-15) ----
@@ -246,8 +281,10 @@ class Lane8TelephonyTest {
         assertTrue(sms.contains("ArrayList<PendingIntent>(parts.size)"))
         assertTrue(sms.contains("SmsStatusReceiver.EXTRA_EXPECTED_PARTS"))
         assertTrue(sms.contains("SmsStatusReceiver.EXTRA_PART_INDEX"))
-        assertTrue(sms.contains("SmsPendingSends.remember(context, pendingKey, parts.size"))
-        assertTrue(sms.contains("SmsPendingSends.keyFor(messageId, dest)"))
+        assertTrue(
+            "every recipient is registered before the first hand-off",
+            sms.indexOf("SmsPendingSends.begin(") in 0 until sms.indexOf("destinations.map { send(")
+        )
         assertFalse("the single shared sent PendingIntent is gone", sms.contains("ArrayList(listOf(sent))"))
     }
 
@@ -255,7 +292,7 @@ class Lane8TelephonyTest {
     fun scheduledSendsSurfaceRefusedHandOffsAndBootReschedules() {
         val sender = src("sms/ScheduledMessageSender.kt")
         assertTrue(sender.contains("ConversationSender.sendText("))
-        assertTrue(src("sms/ConversationSender.kt").contains("NotificationHelper.showSendFailed(context, conversation.address)"))
+        assertTrue(src("sms/ConversationSender.kt").contains("NotificationHelper.showSendFailed(context, conversation.address, conversationId)"))
         assertTrue(sender.contains("fun rescheduleAll(context: Context)"))
         assertTrue(sender.contains("RescheduleAction.SEND_NOW ->"))
         val boot = src("sms/BootReceiver.kt")
@@ -282,7 +319,7 @@ class Lane8TelephonyTest {
         val status = src("sms/SmsStatusReceiver.kt")
         assertTrue(status.contains("catch (t: Throwable)"))
         assertTrue(status.contains("SendRetryPolicy.classify(resultCode)"))
-        assertTrue(status.contains("MultipartAggregation.sentOutcome(state)"))
+        assertTrue(status.contains("SendSettlement.sent(recorded.all)"))
         assertTrue(status.contains("SendRecheckScheduler.start(context, messageId)"))
         val worker = src("sms/SendRecheckWorker.kt")
         assertTrue(worker.contains("NetworkType.NOT_REQUIRED"))
@@ -305,7 +342,7 @@ class Lane8TelephonyTest {
         assertFalse(mms.contains("getIntExtra(\"subscription\""))
         val smsRecv = src("sms/SmsReceiver.kt")
         assertTrue(smsRecv.contains("SubscriptionIdExtractor.fromIntent(intent)"))
-        assertTrue(smsRecv.contains("IncomingGrouping.key(it.first, it.third)"))
+        assertTrue(smsRecv.contains("IncomingText.join(parts)"))
         assertTrue(smsRecv.contains("mapNotNull"))
         assertTrue(smsRecv.contains("dropped"))
         assertFalse("no force-unwrap of PDU fields", smsRecv.contains("!!"))

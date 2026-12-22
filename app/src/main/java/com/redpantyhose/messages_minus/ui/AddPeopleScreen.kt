@@ -66,14 +66,15 @@ fun AddPeopleScreen(
     var searching by remember { mutableStateOf(false) }
     var chosen by remember { mutableStateOf(emptySet<String>()) }
     var existing by remember { mutableStateOf(emptySet<String>()) }
+    // A member can be saved in another spelling, so numbers are compared in one form.
+    val candidates = remember(contacts, existing) { contacts.filter { phoneKey(it.number) !in existing } }
 
     androidx.compose.runtime.LaunchedEffect(conversationId) {
-        existing = vm.conversationRecipients(conversationId).toSet()
+        existing = vm.conversationRecipients(conversationId).mapTo(HashSet(), ::phoneKey)
     }
 
-    val filtered = contacts.filter {
-        (it.name.contains(query, ignoreCase = true) || it.number.contains(query)) &&
-            it.number !in existing
+    val filtered = candidates.filter {
+        it.name.contains(query, ignoreCase = true) || it.number.contains(query)
     }
 
     Scaffold(

@@ -102,63 +102,79 @@ class SmsStatusReceiver : BroadcastReceiver() {
         val messageId = MmsPendingSends.take(context, transactionId) ?: return
         MmsTrace.i("MmsSend", "MMS result applied id=$messageId disposition=$disposition")
         when {
-            sent -> repo.markMessageStatusSuspend(messageId, "sent")
-            deferForData -> repo.markMessageStatusSuspend(messageId, "sending")
-            else -> fail(repo, context, messageId)
+            sent -> {
+                DeferredMms.forget(context, messageId)
+                repo.markMessageStatusSuspend(messageId, "sent")
+            }
+            deferForData -> {
+                repo.markMessageStatusSuspend(messageId, "sending")
+                DeferredMms.defer(context, messageId)
+            }
+            else -> {
+                DeferredMms.forget(context, messageId)
+                fail(repo, context, messageId)
+            }
         }
     }
 
-    private fun eventFor(
-        delivered: Boolean,
-        classification: SendRetryPolicy.Classification
-    ): MultipartAggregation.Event = when {
-        delivered -> when (classification) {
-            SendRetryPolicy.Classification.SUCCESS -> MultipartAggregation.Event.DELIVERED_OK
-            SendRetryPolicy.Classification.TRANSIENT -> MultipartAggregation.Event.DELIVERED_TRANSIENT
-            SendRetryPolicy.Classification.PERMANENT -> MultipartAggregation.Event.DELIVERED_PERMANENT
-        }
-        else -> when (classification) {
+    private fun sentEventFor(resultCode: Int): MultipartAggregation.Event =
+        when (SendRetryPolicy.classify(resultCode)) {
             SendRetryPolicy.Classification.SUCCESS -> MultipartAggregation.Event.SENT_OK
             SendRetryPolicy.Classification.TRANSIENT -> MultipartAggregation.Event.SENT_TRANSIENT
             SendRetryPolicy.Classification.PERMANENT -> MultipartAggregation.Event.SENT_PERMANENT
         }
-    }
+
+    /** Null while the network is still trying to deliver. */
+    private fun deliveredEventFor(intent: Intent, resultCode: Int): MultipartAggregation.Event? =
+        when (DeliveryStatus.fromIntent(intent)) {
+            DeliveryStatus.Report.DELIVERED -> MultipartAggregation.Event.DELIVERED_OK
+            DeliveryStatus.Report.PENDING -> null
+            DeliveryStatus.Report.FAILED -> MultipartAggregation.Event.DELIVERED_PERMANENT
+            null -> when (SendRetryPolicy.classify(resultCode)) {
+                SendRetryPolicy.Classification.SUCCESS -> MultipartAggregation.Event.DELIVERED_OK
+                SendRetryPolicy.Classification.TRANSIENT -> MultipartAggregation.Event.DELIVERED_TRANSIENT
+                SendRetryPolicy.Classification.PERMANENT -> MultipartAggregation.Event.DELIVERED_PERMANENT
+            }
+        }
 
     private fun partExtras(intent: Intent): Pair<Int, Int> =
         intent.getIntExtra(EXTRA_EXPECTED_PARTS, 1).coerceAtLeast(1) to
             intent.getIntExtra(EXTRA_PART_INDEX, 0).coerceAtLeast(0)
 
     /**
-     * One part's sent report. The row settles only when every expected part
-     * has reported: all-ok sends it, a permanent (or mixed) failure fails it,
-     * and a failure where no part got through and every failure was transient
-     * (NO_SERVICE / RADIO_OFF) arms the bounded re-send instead of failing.
+     * One part's sent report. The row settles only when every expected part to
+     * every recipient has reported: all-ok sends it, a permanent (or mixed)
+     * failure fails it, and a failure where nothing got through and every
+     * failure was transient (NO_SERVICE / RADIO_OFF) arms the bounded re-send
+     * instead of failing.
      */
     private suspend fun sentEvent(repo: Repository, context: Context, intent: Intent, resultCode: Int) {
         val messageId = intent.getLongExtra(EXTRA_MESSAGE_ID, -1L)
         if (messageId <= 0) return
-        val classification = SendRetryPolicy.classify(resultCode)
         val (expected, partIndex) = partExtras(intent)
-        val pendingKey = SmsPendingSends.keyFor(
-            messageId, intent.getStringExtra(EXTRA_DEST_ADDRESS).orEmpty()
-        )
-        val state = SmsPendingSends.record(
-            context, pendingKey, eventFor(delivered = false, classification = classification),
+        val destination = intent.getStringExtra(EXTRA_DEST_ADDRESS).orEmpty()
+        val recorded = SmsPendingSends.record(
+            context, messageId, destination, sentEventFor(resultCode),
             partIndex, expectedPartsFallback = expected
         )
-        when (MultipartAggregation.sentOutcome(state)) {
+        if (!recorded.changed) return
+        val state = recorded.state
+        if (MultipartAggregation.sentOutcome(state) == MultipartAggregation.Outcome.ALL_OK) {
+            writeSentCopy(repo, messageId, destination)
+        }
+        when (SendSettlement.sent(recorded.all)) {
             MultipartAggregation.Outcome.PENDING -> Unit
             MultipartAggregation.Outcome.ALL_OK -> {
-                if (!state.expectDelivered) SmsPendingSends.clear(context, pendingKey)
+                if (!state.expectDelivered) SmsPendingSends.clear(context, messageId)
                 SendRecheckScheduler.clear(context, messageId)
-                sent(repo, messageId)
+                // A quick delivery report can be handled first.
+                if (repo.messageByIdSuspend(messageId)?.status != "delivered") {
+                    repo.markMessageStatusSuspend(messageId, "sent")
+                }
             }
             MultipartAggregation.Outcome.TRANSIENT_FAILURE -> {
-                SmsPendingSends.clear(context, pendingKey)
-                val retryable = SendRetryPolicy.retryableWholeMessage(
-                    state.sentOk, state.sentTransient, state.sentPermanent
-                )
-                if (retryable && SendRecheckScheduler.start(context, messageId)) {
+                SmsPendingSends.clear(context, messageId)
+                if (SendRecheckScheduler.start(context, messageId)) {
                     Log.i(TAG, "transient refusal for $messageId; re-send armed")
                 } else {
                     fail(repo, context, messageId)
@@ -166,63 +182,57 @@ class SmsStatusReceiver : BroadcastReceiver() {
             }
             MultipartAggregation.Outcome.PERMANENT_FAILURE,
             MultipartAggregation.Outcome.MIXED_FAILURE -> {
-                SmsPendingSends.clear(context, pendingKey)
+                // A group keeps its entries: a later delivery report from one
+                // member must not turn the failed message into a delivered one.
+                if (recorded.all.size == 1) SmsPendingSends.clear(context, messageId)
                 fail(repo, context, messageId)
             }
         }
     }
 
     /**
-     * One part's delivery report. All-ok marks the row delivered; a permanent
-     * delivery failure fails it (the previous behaviour); a transient one
-     * leaves the row "sent" — the message went out, only its report was lost,
-     * and re-sending the body would deliver it twice.
+     * One part's delivery report. The row is delivered once every recipient has
+     * all parts; a permanent delivery failure fails it; a transient one leaves
+     * the row "sent" — the message went out, only its report was lost, and
+     * re-sending the body would deliver it twice.
      */
     private suspend fun deliveredEvent(
         repo: Repository, context: Context, intent: Intent, resultCode: Int
     ) {
         val messageId = intent.getLongExtra(EXTRA_MESSAGE_ID, -1L)
         if (messageId <= 0) return
-        val classification = SendRetryPolicy.classify(resultCode)
+        val event = deliveredEventFor(intent, resultCode) ?: return
         val (expected, partIndex) = partExtras(intent)
-        val pendingKey = SmsPendingSends.keyFor(
-            messageId, intent.getStringExtra(EXTRA_DEST_ADDRESS).orEmpty()
-        )
-        val state = SmsPendingSends.record(
-            context, pendingKey, eventFor(delivered = true, classification = classification),
+        val recorded = SmsPendingSends.record(
+            context, messageId, intent.getStringExtra(EXTRA_DEST_ADDRESS).orEmpty(), event,
             partIndex, expectedPartsFallback = expected, expectDeliveredFallback = true
         )
-        when (MultipartAggregation.deliveredOutcome(state)) {
+        when (SendSettlement.delivered(recorded.all)) {
             MultipartAggregation.Outcome.PENDING -> Unit
             MultipartAggregation.Outcome.ALL_OK -> {
-                SmsPendingSends.clear(context, pendingKey)
+                SmsPendingSends.clear(context, messageId)
                 SendRecheckScheduler.clear(context, messageId)
                 repo.markMessageStatusSuspend(messageId, "delivered")
             }
             MultipartAggregation.Outcome.PERMANENT_FAILURE -> {
-                SmsPendingSends.clear(context, pendingKey)
+                SmsPendingSends.clear(context, messageId)
                 fail(repo, context, messageId)
             }
             MultipartAggregation.Outcome.TRANSIENT_FAILURE,
             MultipartAggregation.Outcome.MIXED_FAILURE -> {
-                SmsPendingSends.clear(context, pendingKey)
+                SmsPendingSends.clear(context, messageId)
                 Log.i(TAG, "transient delivery-report loss for $messageId; row stays sent")
             }
         }
     }
 
-    private suspend fun sent(repo: Repository, messageId: Long) {
-        // Fetch the row + parent conversation once, then run the two writes and
-        // (if applicable) the system provider write inside a single coroutine.
-        // Previously each step was its own suspending hop, which could hold
-        // the PendingResult across multiple executor round-trips and exceed
-        // the ~10s goAsync() timeout, leaving rows stuck in "sending".
-        repo.markMessageStatusSuspend(messageId, "sent")
+    /** Android's Sent box holds one row per recipient, each under that person's number. */
+    private suspend fun writeSentCopy(repo: Repository, messageId: Long, destination: String) {
         val msg = repo.messageByIdSuspend(messageId) ?: return
-        if (msg.mediaType == "text") {
-            val convo = repo.conversationByIdSuspend(msg.conversationId) ?: return
-            repo.writeSentToSystem(convo.address, msg.body, msg.subId)
-        }
+        if (msg.mediaType != "text") return
+        val convo = repo.conversationByIdSuspend(msg.conversationId) ?: return
+        val address = if (repo.isGroup(convo.id)) destination else convo.address
+        repo.writeSentToSystem(messageId, address, msg.body, msg.subId)
     }
 
     private suspend fun fail(repo: Repository, context: Context, messageId: Long) {
@@ -230,7 +240,7 @@ class SmsStatusReceiver : BroadcastReceiver() {
         repo.markMessageStatusSuspend(messageId, "failed")
         val msg = repo.messageByIdSuspend(messageId) ?: return
         val convo = repo.conversationByIdSuspend(msg.conversationId) ?: return
-        NotificationHelper.showSendFailed(context, convo.address)
+        NotificationHelper.showSendFailed(context, convo.address, convo.id)
     }
 
     companion object {

@@ -35,7 +35,7 @@ class ConversationSenderTest {
     fun aGroupIsReachedAsAWholeEvenWithoutGroupMms() {
         val sender = src("sms/ConversationSender.kt")
         assertTrue(sender.contains("recipients.size > 1 && SmsSender.groupMmsEnabled(context, subId)"))
-        assertTrue(sender.contains("recipients.map { SmsSender.send("))
+        assertTrue(sender.contains("SmsSender.sendToEach("))
         assertFalse(
             "a forwarded picture must not go to the first member only",
             src("MainActivity.kt").contains("listOf(target.address)")
@@ -62,7 +62,7 @@ class ConversationSenderTest {
     @Test
     fun deletingAGroupForGoodDropsItsSchedules() {
         val repo = src("data/Repository.kt")
-        val userDeletes = Regex("""dropGroupSchedules\([^\n]*\)\n\s*db\.writableDatabase\.execSQL\(\s*"DELETE FROM conversations""")
+        val userDeletes = Regex("""cancelSchedules\([^\n]*\)\n\s*db\.writableDatabase\.execSQL\(\s*"DELETE FROM conversations""")
         assertEquals("one chat, empty trash, trash and spam retention", 4, userDeletes.findAll(repo).count())
     }
 

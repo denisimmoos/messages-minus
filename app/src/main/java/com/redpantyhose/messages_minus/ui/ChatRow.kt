@@ -244,7 +244,7 @@ fun ScheduledBubble(
         Text(
             buildString {
                 append(timeText)
-                if (countdown.isNotEmpty()) append(" • in ").append(countdown)
+                if (countdown.isNotEmpty()) append(" • ").append(context.getString(R.string.chat_scheduled_in, countdown))
                 append(simLabel)
             },
             style = MaterialTheme.typography.labelSmall,

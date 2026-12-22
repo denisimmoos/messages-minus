@@ -313,6 +313,10 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_DELAYED_SENDING_ENABLED, false)
         set(v) { prefs.edit().putBoolean(KEY_DELAYED_SENDING_ENABLED, v).apply(); _revision.value++ }
 
+    /** Message text stays out of notifications: privacy mode, and app lock too,
+     *  because the shade shows what the lock keeps shut. */
+    val hidesNotificationText: Boolean get() = privacyModeEnabled || appLockEnabled
+
     var privacyModeEnabled: Boolean
         get() = prefs.getBoolean(KEY_PRIVACY_MODE, false)
         set(v) { prefs.edit().putBoolean(KEY_PRIVACY_MODE, v).apply(); _revision.value++ }
@@ -335,11 +339,6 @@ class SettingsStore(context: Context) {
         get() = prefs.getString(KEY_MAP_TEMPLATE, "") ?: ""
         set(v) { prefs.edit().putString(KEY_MAP_TEMPLATE, v.trim()).apply(); _revision.value++ }
 
-    /**
-     * One-tap replies above the composer and on the notification (#483). Off by
-     * default: a wrong suggestion is worse than none, so the chips are opt-in
-     * from Notifications settings, and off removes both places at once.
-     */
     var permanentDeleteEnabled: Boolean
         get() = prefs.getBoolean(KEY_PERMANENT_DELETE, false)
         set(v) { prefs.edit().putBoolean(KEY_PERMANENT_DELETE, v).apply(); _revision.value++ }

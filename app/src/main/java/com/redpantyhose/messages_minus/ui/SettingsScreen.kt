@@ -146,7 +146,6 @@ fun SettingsScreen(
     val pinConfirmState = remember { TextFieldState() }
     var pinConfirm by pinConfirmState
     var pinError by remember { mutableStateOf<String?>(null) }
-    var periodicBackup by remember(revision) { mutableStateOf(vm.settings.periodicBackupEnabled) }
 
     LaunchedEffect(Unit) {
         sims = SimCards.load(context)
@@ -632,6 +631,30 @@ fun SettingsScreen(
         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
     }
 
+    // Turned on with Save, once there is a PIN to encrypt with: a switch that
+    // took effect at once stayed on after Cancel, and every backup failed.
+    var automaticBackup by remember(pinMode) { mutableStateOf(vm.settings.periodicBackupEnabled) }
+    var backupInterval by remember(pinMode) { mutableStateOf(vm.settings.periodicBackupInterval) }
+
+    fun applyAutomaticBackup(enabled: Boolean) {
+        vm.settings.periodicBackupEnabled = enabled
+        vm.settings.periodicBackupInterval = backupInterval
+        PeriodicBackupScheduler.apply(context, enabled, backupInterval)
+    }
+
+    fun setAutomaticBackup(enabled: Boolean) {
+        automaticBackup = enabled
+        if (!enabled) {
+            com.redpantyhose.messages_minus.data.BackupPinVault.clear(context)
+            applyAutomaticBackup(false)
+        }
+    }
+
+    fun setBackupInterval(value: String) {
+        backupInterval = value
+        if (vm.settings.periodicBackupEnabled) applyAutomaticBackup(true)
+    }
+
     pinMode?.let { mode ->
         AlertDialog(
             onDismissRequest = {
@@ -722,12 +745,7 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable {
-                                    val enabled = !periodicBackup
-                                    periodicBackup = enabled
-                                    vm.settings.periodicBackupEnabled = enabled
-                                    PeriodicBackupScheduler.apply(context, enabled, vm.settings.periodicBackupInterval)
-                                }
+                                .clickable { setAutomaticBackup(!automaticBackup) }
                                 .padding(vertical = 6.dp)
                         ) {
                             Text(
@@ -735,15 +753,11 @@ fun SettingsScreen(
                                 modifier = Modifier.weight(1f)
                             )
                             Switch(
-                                checked = periodicBackup,
-                                onCheckedChange = { enabled ->
-                                    periodicBackup = enabled
-                                    vm.settings.periodicBackupEnabled = enabled
-                                    PeriodicBackupScheduler.apply(context, enabled, vm.settings.periodicBackupInterval)
-                                }
+                                checked = automaticBackup,
+                                onCheckedChange = ::setAutomaticBackup
                             )
                         }
-                        if (periodicBackup) {
+                        if (automaticBackup) {
                             Text(
                                 stringResource(R.string.settings_periodic_backup_pin_note),
                                 style = MaterialTheme.typography.bodySmall,
@@ -764,16 +778,14 @@ fun SettingsScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clickable {
-                                            vm.settings.periodicBackupInterval = value
-                                            PeriodicBackupScheduler.apply(context, true, value)
+                                            setBackupInterval(value)
                                         }
                                         .padding(vertical = 4.dp)
                                 ) {
                                     RadioButton(
-                                        selected = vm.settings.periodicBackupInterval == value,
+                                        selected = backupInterval == value,
                                         onClick = {
-                                            vm.settings.periodicBackupInterval = value
-                                            PeriodicBackupScheduler.apply(context, true, value)
+                                            setBackupInterval(value)
                                         }
                                     )
                                     Spacer(Modifier.width(8.dp))
@@ -798,8 +810,10 @@ fun SettingsScreen(
                             if (mode == PinDialogMode.SET) {
                                 pinMode = null
                                 // Automatic backups use the PIN entered here (#17).
-                                if (periodicBackup) com.redpantyhose.messages_minus.data.BackupPinVault.store(context, pin)
-                                else com.redpantyhose.messages_minus.data.BackupPinVault.clear(context)
+                                val stored = automaticBackup &&
+                                    com.redpantyhose.messages_minus.data.BackupPinVault.store(context, pin)
+                                if (!stored) com.redpantyhose.messages_minus.data.BackupPinVault.clear(context)
+                                applyAutomaticBackup(stored)
                                 vm.backupDatabase(pin) { reportExport(it) }
                             } else {
                                 val uri = pendingImportUri

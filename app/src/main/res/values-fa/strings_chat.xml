@@ -77,6 +77,9 @@
     <string name="chat_switch_sim">تغییر سیم‌کارت</string>
     <string name="chat_scheduled_for">زمان‌بندی‌شده برای %s</string>
     <string name="chat_schedule_failed">پیام زمان‌بندی نشد</string>
+    <string name="chat_schedule_text_only">فقط متن را می‌توان زمان‌بندی کرد. ابتدا پیوست را حذف کنید.</string>
+    <string name="chat_scheduled_in">%s دیگر</string>
+    <string name="app_not_found">هیچ برنامه‌ای در این دستگاه نمی‌تواند این را باز کند.</string>
     <string name="chat_schedule_past">زمانی در آینده انتخاب کنید</string>
     <string name="chat_search_contacts">جستجوی مخاطبان</string>
     <string name="chat_add_people">افزودن افراد</string>

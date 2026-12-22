@@ -9,6 +9,7 @@ import android.Manifest
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.Intent
 import android.net.Uri
+import android.telephony.SmsManager
 import android.widget.Toast
 import android.widget.VideoView
 import android.text.SpannableStringBuilder
@@ -193,7 +194,9 @@ import com.redpantyhose.messages_minus.data.MessageSearch
 import com.redpantyhose.messages_minus.data.MmsSupport
 import com.redpantyhose.messages_minus.data.SimCard
 import com.redpantyhose.messages_minus.data.SimCards
+import com.redpantyhose.messages_minus.data.SimSelection
 import com.redpantyhose.messages_minus.data.SimSwitcher
+import com.redpantyhose.messages_minus.sms.DelayedSends
 import com.redpantyhose.messages_minus.sms.SmsSegments
 import com.redpantyhose.messages_minus.data.MessageLockCrypto
 import androidx.compose.ui.res.painterResource
@@ -270,6 +273,10 @@ internal fun restoredDraft(saved: String?, alreadyLoaded: Boolean): String? =
         else -> saved
     }
 
+/** A saved draft and text shared into the chat both stay, the draft first. */
+internal fun joinDrafts(first: String, second: String): String =
+    listOf(first, second).filter { it.isNotBlank() }.distinct().joinToString("\n")
+
 /** Partial-text copy (#231). The message text is shown in a dialog inside a
  *  SelectionContainer: the system handles and the Copy/Share toolbar then work
  *  normally, and the chat keeps its own long-press behaviour instead of losing
@@ -333,7 +340,9 @@ internal fun ChatBubble(
     val cs = MaterialTheme.colorScheme
     val context = LocalContext.current
     var pendingUrl by remember { mutableStateOf<String?>(null) }
-    val isLockedAndHidden = msg.locked && !isUnlocked
+    val isLockedAndHidden = (msg.locked || albumMessages.any { it.locked }) && !isUnlocked
+    // Hidden media takes the plain bubble below, like hidden text.
+    val showsMedia = msg.mediaUri.isNotBlank() && !isLockedAndHidden
     val displayBody = if (isLockedAndHidden) "@Lock" else msg.body
     // The bubble is aligned by logical Start/End, so "mine" sits on the physical
     // right in LTR and on the physical left in RTL. The reaction bar has to hug
@@ -438,7 +447,7 @@ internal fun ChatBubble(
             Layout(
                 content = {
             Box {
-                if (msg.mediaType == "video" && msg.mediaUri.isNotBlank()) {
+                if (msg.mediaType == "video" && showsMedia) {
                     VideoBubble(
                         uri = msg.mediaUri,
                         isMe = msg.isMe,
@@ -446,7 +455,7 @@ internal fun ChatBubble(
                         onLongPress = onLongPress,
                         onDoubleTap = onDoubleTap
                     )
-                } else if (msg.mediaType == "image" && msg.mediaUri.isNotBlank()) {
+                } else if (msg.mediaType == "image" && showsMedia) {
                     Column(
                         horizontalAlignment = if (msg.isMe) Alignment.End else Alignment.Start,
                         modifier = Modifier.combinedClickable(
@@ -494,7 +503,7 @@ internal fun ChatBubble(
                             }
                         }
                     }
-                } else if (msg.mediaType == MmsSupport.KIND_CONTACT && msg.mediaUri.isNotBlank()) {
+                } else if (msg.mediaType == MmsSupport.KIND_CONTACT && showsMedia) {
                     ContactBubble(
                         uri = msg.mediaUri,
                         isMe = msg.isMe,
@@ -503,7 +512,7 @@ internal fun ChatBubble(
                         onDoubleTap = onDoubleTap,
                         onClick = { onContactTap(msg) }
                     )
-                } else if (msg.mediaType == "audio" && msg.mediaUri.isNotBlank()) {
+                } else if (msg.mediaType == "audio" && showsMedia) {
                     // Received audio opens in the media viewer; the app records
                     // and plays no voice notes of its own.
                     AudioBubble(
@@ -844,6 +853,8 @@ fun ChatScreen(
     var draft by draftState
     var draftLoaded by remember { mutableStateOf(false) }
     var lastSavedDraft by remember { mutableStateOf<String?>(null) }
+    // The chat was closed with its draft saved, or deleted: nothing to add.
+    var left by remember { mutableStateOf(false) }
     var lastDraftSaveAt by remember { mutableLongStateOf(0L) }
     var menuOpen by remember { mutableStateOf(false) }
     // The attachment tray takes the keyboard's place rather than covering the
@@ -932,26 +943,16 @@ fun ChatScreen(
     var previewImage by remember { mutableStateOf<Message?>(null) }
     var playingVideo by remember { mutableStateOf<Message?>(null) }
 
-    var pendingSendText by remember { mutableStateOf("") }
-    var sendCountdown by remember { mutableIntStateOf(0) }
+    val delayedSends by DelayedSends.secondsLeft.collectAsStateWithLifecycle()
+    val sendCountdown = delayedSends[conversationId] ?: 0
+    LaunchedEffect(conversationId) {
+        DelayedSends.sent.collect {
+            if (it.conversationId == conversationId) draft = DelayedSends.remainingDraft(draft, it.text)
+        }
+    }
 
     var showSchedulePicker by remember { mutableStateOf(false) }
     var showScheduleLate by remember { mutableStateOf(false) }
-
-    // sendAttempt (re)arms the countdown effect; Compose cancels the old one (#93)
-    var sendAttempt by remember { mutableIntStateOf(0) }
-    LaunchedEffect(sendAttempt) {
-        if (sendAttempt == 0 || pendingSendText.isEmpty() || sendCountdown <= 0) return@LaunchedEffect
-        while (sendCountdown > 0) {
-            delay(1000L)
-            sendCountdown--
-        }
-        val toSend = pendingSendText
-        pendingSendText = ""
-        vm.send(conversationId, toSend, currentSimId)
-        vm.saveDraft(conversationId, "")
-        draft = ""
-    }
 
     // SIM management
     var retryingMessageId by remember { mutableStateOf(-1L) }
@@ -962,10 +963,7 @@ fun ChatScreen(
     ) { granted ->
         if (granted) {
             sims = SimCards.load(context).filter { it.slotIndex >= 0 }.sortedBy { it.slotIndex }
-            if (sims.isNotEmpty() && sims.none { it.subscriptionId == currentSimId }) {
-                currentSimId = sims.first().subscriptionId
-                vm.settings.simSubscriptionId = currentSimId
-            }
+            currentSimId = SimSelection.shown(vm.settings.simSubscriptionId, sims, SmsManager.getDefaultSmsSubscriptionId())
         }
     }
 
@@ -976,10 +974,9 @@ fun ChatScreen(
     DisposableEffect(Unit) {
         onDispose { biometricExecutor.shutdown() }
     }
-    DisposableEffect(convo?.address) {
-        val address = convo?.address
-        com.redpantyhose.messages_minus.sms.ForegroundTracker.openConversation(address)
-        onDispose { com.redpantyhose.messages_minus.sms.ForegroundTracker.closeConversation(address) }
+    DisposableEffect(conversationId) {
+        com.redpantyhose.messages_minus.sms.ForegroundTracker.openConversation(conversationId)
+        onDispose { com.redpantyhose.messages_minus.sms.ForegroundTracker.closeConversation(conversationId) }
     }
 
     fun cycleSim() {
@@ -993,10 +990,7 @@ fun ChatScreen(
 
     LaunchedEffect(Unit) {
         sims = SimCards.load(context).filter { it.slotIndex >= 0 }.sortedBy { it.slotIndex }
-        if (sims.isNotEmpty() && sims.none { it.subscriptionId == currentSimId }) {
-            currentSimId = sims.first().subscriptionId
-            vm.settings.simSubscriptionId = currentSimId
-        }
+        currentSimId = SimSelection.shown(vm.settings.simSubscriptionId, sims, SmsManager.getDefaultSmsSubscriptionId())
         if (sims.isEmpty() &&
             context.checkSelfPermission(Manifest.permission.READ_PHONE_STATE) !=
             android.content.pm.PackageManager.PERMISSION_GRANTED) {
@@ -1107,6 +1101,7 @@ fun ChatScreen(
     }
 
     fun leaveChat() {
+        left = true
         vm.saveDraftAndMaybeTrash(conversationId, draft.trim())
         onBack()
     }
@@ -1219,7 +1214,12 @@ fun ChatScreen(
     }
 
     fun forwardSelection() {
-        val ids = messages.filter { it.id in selectedMessageIds }.map { it.id }
+        val picked = messages.filter { it.id in selectedMessageIds }
+        if (picked.any { MessageLockState.isHidden(it.locked, it.id, unlockedIds) }) {
+            Toast.makeText(context, context.getString(R.string.message_gesture_locked), Toast.LENGTH_SHORT).show()
+            return
+        }
+        val ids = picked.map { it.id }
         if (ids.isEmpty()) return
         forwardingMessageIds = ids
         showForwardPicker = true
@@ -1541,6 +1541,8 @@ fun ChatScreen(
             // Closes the exit-animation window the script measures: this must happen
             // after the transition, never in the same frame as the route change.
             android.util.Log.d("NavTransition", "chat closed")
+            // Another chat can open over this one before the autosave ran.
+            if (draftLoaded && !left && draft != lastSavedDraft) vm.saveDraft(conversationId, draft)
             vm.setViewedConversation(0L)
         }
     }
@@ -1557,7 +1559,7 @@ fun ChatScreen(
             onInitialMediaConsumed()
             onInitialDraftConsumed()
         } else if (initialDraft.isNotBlank()) {
-            draft = initialDraft
+            draft = joinDrafts(draft, initialDraft)
             onInitialDraftConsumed()
         }
     }
@@ -1570,7 +1572,7 @@ fun ChatScreen(
     LaunchedEffect(convo) {
         val current = convo
         val restored = restoredDraft(current?.draft, draftLoaded)
-        if (restored != null) draft = restored
+        if (restored != null) draft = joinDrafts(restored, draft)
         if (current != null && !draftLoaded) {
             draftLoaded = true
             numberIsBlocked = vm.isNumberBlocked(current.address)
@@ -1662,14 +1664,15 @@ fun ChatScreen(
             ) { mode ->
             when (mode) {
             "select" -> {
-                val saveTargets = SelectionToolbar.saveTargets(messages, selectedMessageIds)
+                val shown = messages.filterNot { MessageLockState.isHidden(it.locked, it.id, unlockedIds) }
+                val saveTargets = SelectionToolbar.saveTargets(shown, selectedMessageIds)
                 val saveTarget = saveTargets.firstOrNull()
                     ?.let { SelectionToolbar.saveTargetFor(it.mediaType) }
                 MessageSelectionToolbar(
                     count = selectedMessageIds.size,
                     allLocked = messages.filter { it.id in selectedMessageIds }.all { it.locked },
                     onSelectAll = { selectAllMessages() },
-                    onSelectText = messages.firstOrNull { it.id in selectedMessageIds }
+                    onSelectText = shown.firstOrNull { it.id in selectedMessageIds }
                         ?.takeIf { it.body.isNotBlank() }
                         ?.let { m -> { startTextSelection(m.id) } },
                     saveTarget = saveTarget,
@@ -1854,9 +1857,7 @@ fun ChatScreen(
                                     }
                                     if (addr.isBlank()) return@InputBar
                                     if (vm.settings.delayedSendingEnabled) {
-                                        pendingSendText = text
-                                        sendCountdown = vm.settings.delaySeconds
-                                        sendAttempt++
+                                        vm.sendDelayed(conversationId, text, currentSimId)
                                     } else {
                                         vm.send(conversationId, text, currentSimId)
                                         vm.saveDraft(conversationId, "")
@@ -1874,6 +1875,10 @@ fun ChatScreen(
                                     return@InputBar
                                 }
                                 if (addr.isBlank()) return@InputBar
+                                if (pendingMedia.isNotEmpty()) {
+                                    Toast.makeText(context, R.string.chat_schedule_text_only, Toast.LENGTH_LONG).show()
+                                    return@InputBar
+                                }
                                 val exact = com.redpantyhose.messages_minus.data.PermissionProbe
                                     .exactAlarmsAllowed(context)
                                 if (com.redpantyhose.messages_minus.data.PermissionStatus.warnBeforeScheduling(exact)) {
@@ -2215,11 +2220,7 @@ fun ChatScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
-                        TextButton(onClick = {
-                            sendAttempt++          // cancels the ticking effect
-                            sendCountdown = 0
-                            pendingSendText = ""
-                        }) {
+                        TextButton(onClick = { DelayedSends.cancel(conversationId) }) {
                             Text(stringResource(R.string.chat_cancel))
                         }
                     }
@@ -2716,11 +2717,14 @@ internal fun ChatTopBar(
             }
         },
         actions = {
-            IconButton(onClick = {
-                convo?.address?.let {
-                    context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$it")))
-                }
-            }) { Icon(Icons.Rounded.Call, stringResource(R.string.icon_call)) }
+            // A group has no single number to dial.
+            if (convo?.isGroup != true) {
+                IconButton(onClick = {
+                    convo?.address?.let {
+                        startOrExplain(context, Intent(Intent.ACTION_DIAL, Uri.parse("tel:$it")))
+                    }
+                }) { Icon(Icons.Rounded.Call, stringResource(R.string.icon_call)) }
+            }
 
             Box {
                 IconButton(onClick = onMenuToggle) {
@@ -2783,7 +2787,7 @@ internal fun ChatTopBar(
                             text = { Text(stringResource(R.string.chat_unblock_number)) },
                             onClick = { onMenuDismiss(); onUnblock() }
                         )
-                    } else {
+                    } else if (convo?.isGroup != true) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.spam_mark)) },
                             onClick = { onMenuDismiss(); onBlock() }

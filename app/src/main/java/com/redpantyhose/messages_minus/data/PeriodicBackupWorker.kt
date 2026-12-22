@@ -59,6 +59,9 @@ internal object AutomaticBackup {
         }
         val pin = BackupPinVault.load(appContext)
         if (pin == null) {
+            // Settings must not say "on" for backups that can't be made.
+            settings.periodicBackupEnabled = false
+            PeriodicBackupScheduler.apply(appContext, false, settings.periodicBackupInterval)
             settings.lastBackupAt = System.currentTimeMillis()
             settings.lastBackupOk = false
             settings.lastBackupDetail = "No PIN for automatic backups: turn them off and on again with a PIN"

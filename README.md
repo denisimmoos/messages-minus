@@ -115,7 +115,7 @@ Links in a message are underlined. Tapping one asks before it opens.
 With two SIMs in the phone, each message shows which SIM it went through. With one SIM it shows nothing.
 
 **Swipe a chat**\
-Swipe a chat left or right to archive, delete, mark read or mark as spam. Choose the actions in **Settings > Chats > Swipe a chat**.
+Swipe a chat left or right to archive, delete, pin, mark read or mark as spam. A group cannot be marked as spam. Choose the actions in **Settings > Chats > Swipe a chat**.
 
 **Message gestures**\
 Inside a chat, swipe a message left to archive it, right to move it to Trash, or double-tap it to share it. Pick other actions in **Settings > Chats > Message gestures**: Copy, Forward, Share, Archive, Trash, Lock / unlock, Details or nothing, for each gesture. Locked messages are never archived or trashed by a gesture.
@@ -130,7 +130,7 @@ Tap the select button at the top. Delete, archive, mute or mark as read many cha
 Open a chat's details and tap **Mute**: 1 hour, 8 hours, 1 week or always. New texts still arrive and show in the notification shade, but without sound, vibration or pop-up.
 
 **Schedule**\
-Long press the send button. Pick a date and a time. **Settings > Scheduled messages** lists what is waiting. If exact alarms are off, the app warns you first, because Android may then send late.
+Long press the send button. Pick a date and a time. Only text can be scheduled, not pictures. Deleting a chat cancels what is scheduled in it. **Settings > Scheduled messages** lists what is waiting. If exact alarms are off, the app warns you first, because Android may then send late.
 
 **Sending**\
 In **Settings > Chats > Sending**. **Delayed sending** gives you a few seconds to take a message back. **Delivery reports** tell you when an SMS arrived. **Location links** chooses the map a shared location opens in: OpenStreetMap (default), Google, Apple, Bing or your own link.
@@ -138,8 +138,6 @@ In **Settings > Chats > Sending**. **Delayed sending** gives you a few seconds t
 
 ### Tap to copy
 Codes, numbers and IBANs are underlined. One tap copies them. Your own patterns can open a link instead, like a ticket number in your ticket system.
-
-<img src="docs/screenshots/tap-to-copy.jpg" width="240" alt="A one-time code underlined in a text" />
 
 <img src="docs/screenshots/tap-to-copy.jpg" width="240" alt="A one-time code underlined in a text" />
 
@@ -189,10 +187,10 @@ Your messages stay on the phone.
 Asks for a fingerprint or PIN to open the app.
 
 **Locked messages**\
-Long press a message, then **Lock**. It opens only with your fingerprint.
+Long press a message, then **Lock**. It opens only with your fingerprint or the PIN of your phone.
 
 **Privacy mode**\
-Hides the app from screenshots and screen recordings.
+Hides the app from screenshots and screen recordings, and the text of messages from notifications. Backups are off while it is on.
 </details>
 
 ### Backup and import

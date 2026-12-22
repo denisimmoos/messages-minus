@@ -876,8 +876,10 @@ fun ConversationsScreen(
                     SheetActionRow(Icons.Rounded.Delete, stringResource(R.string.sheet_delete), MaterialTheme.colorScheme.error) {
                         sheetConvoId = -1L; moveToTrash(sheetConvo)
                     }
-                    SheetActionRow(Icons.Rounded.Block, stringResource(R.string.spam_mark), MaterialTheme.colorScheme.error) {
-                        spamDialogConvo = sheetConvo; sheetConvoId = -1L
+                    if (!sheetConvo.isGroup) {
+                        SheetActionRow(Icons.Rounded.Block, stringResource(R.string.spam_mark), MaterialTheme.colorScheme.error) {
+                            spamDialogConvo = sheetConvo; sheetConvoId = -1L
+                        }
                     }
                 }
             }
@@ -940,7 +942,7 @@ internal fun SwipeableConversationItem(
     modifier: Modifier = Modifier
 ) {
     if (swipeEnabled) {
-        SwipeConversationItem(context, settings, convo, workProfile, onClick, onDelete, onArchive, onToggleRead, onTogglePin, onBlock, onLongClick, modifier, selected, selectionMode)
+        SwipeConversationItem(context, settings.forChat(convo.isGroup), convo, workProfile, onClick, onDelete, onArchive, onToggleRead, onTogglePin, onBlock, onLongClick, modifier, selected, selectionMode)
     } else {
         ConversationRow(
             modifier = modifier,
@@ -1237,11 +1239,17 @@ fun SwipeAction.a11yLabelRes(unread: Boolean): Int = when (this) {
 internal data class RowSettings(
     /** Inbox rows show and offer pins; folder rows (Trash, Spam) do not. */
     val showPins: Boolean,
-    val reverseSwipe: Boolean = false,
     val swipeEnabled: Boolean,
     val swipeLeftAction: SwipeAction = SwipeAction.ARCHIVE,
     val swipeRightAction: SwipeAction = SwipeAction.DELETE
-)
+) {
+    /** Spam is about one sender, so a group cannot be swiped there. */
+    fun forChat(isGroup: Boolean): RowSettings {
+        if (!isGroup) return this
+        fun offered(action: SwipeAction) = if (action == SwipeAction.BLOCK) SwipeAction.OFF else action
+        return copy(swipeLeftAction = offered(swipeLeftAction), swipeRightAction = offered(swipeRightAction))
+    }
+}
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

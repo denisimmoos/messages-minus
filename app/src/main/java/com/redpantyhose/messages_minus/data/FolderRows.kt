@@ -19,12 +19,14 @@ internal object FolderRows {
     const val COL_IS_ME = 7
     const val COL_CHAT_ARCHIVED = 8
     const val COL_CHAT_DELETED_AT = 9
+    const val COL_MEDIA_TYPE = 10
+    const val COL_LOCKED = 11
 
     /** Single messages in Trash: not blocked, not archived by Auto-cleanup. */
     const val TRASHED_WHERE = "deleted_at>0 AND blocked_reason='' AND cleanup_archived=0"
 
     private const val FOLDER_SELECT =
-        "SELECT m.id,m.conversation_id,c.address,c.name,m.body,m.timestamp,m.deleted_at,m.is_me,c.archived,c.deleted_at " +
+        "SELECT m.id,m.conversation_id,c.address,c.name,m.body,m.timestamp,m.deleted_at,m.is_me,c.archived,c.deleted_at,m.media_type,m.locked " +
             "FROM messages m JOIN conversations c ON c.id=m.conversation_id "
 
     const val TRASHED_SELECT = FOLDER_SELECT +

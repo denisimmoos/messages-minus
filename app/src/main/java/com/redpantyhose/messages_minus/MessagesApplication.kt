@@ -142,7 +142,7 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
             // app's notification settings are never empty on a fresh install.
             // No per-chat channel is created here — those are opt-in.
             com.redpantyhose.messages_minus.sms.NotificationHelper
-                .ensureChannels(this@MessagesApplication, recoverDemoted = false)
+                .ensureChannels(this@MessagesApplication)
             // Chats no longer get a channel just for existing (#339 follow-up).
             // This only re-titles the ones that have one — after a restore or an
             // import the names may have changed — and drops those of chats that

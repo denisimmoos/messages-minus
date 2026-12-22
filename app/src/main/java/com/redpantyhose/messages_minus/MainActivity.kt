@@ -1,6 +1,7 @@
 package com.redpantyhose.messages_minus
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.setValue
 import android.app.Activity
 import android.app.Application
@@ -70,6 +71,7 @@ import com.redpantyhose.messages_minus.data.Repository
 import com.redpantyhose.messages_minus.sms.ConversationSender
 import com.redpantyhose.messages_minus.sms.NotificationHelper
 import com.redpantyhose.messages_minus.data.ForwardPlan
+import com.redpantyhose.messages_minus.sms.MessageResend
 import com.redpantyhose.messages_minus.sms.SmsSender
 import com.redpantyhose.messages_minus.share.ShareText
 import com.redpantyhose.messages_minus.ui.ChatScreen
@@ -305,16 +307,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** The already-read copy of a conversation, for a header's first frame. */
     fun cachedConversation(id: Long): Conversation? = repo.cachedConversation(id)
 
-    fun markRead(id: Long) = scope.launch { repo.markReadSuspend(id) }
+    fun markRead(id: Long) = scope.launch(Dispatchers.IO) { repo.markReadSuspend(id) }
 
     fun setViewedConversation(id: Long) { repo.viewedConversationId = id }
 
-    fun markUnread(id: Long) = scope.launch { repo.setReadSuspend(id, read = false) }
+    fun markUnread(id: Long) = scope.launch(Dispatchers.IO) { repo.setReadSuspend(id, read = false) }
 
     /** Restores a read state exactly, which is what an undo needs. */
-    fun setRead(id: Long, read: Boolean) = scope.launch { repo.setReadSuspend(id, read) }
+    fun setRead(id: Long, read: Boolean) = scope.launch(Dispatchers.IO) { repo.setReadSuspend(id, read) }
 
-    fun deleteConversation(id: Long) = scope.launch {
+    fun deleteConversation(id: Long) = scope.launch(Dispatchers.IO) {
         if (settings.permanentDeleteEnabled) {
             repo.deleteConversationSuspend(id)
             com.redpantyhose.messages_minus.sms.NotificationHelper.deleteConversationChannels(
@@ -325,14 +327,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun restoreFromTrash(id: Long) = scope.launch { repo.restoreFromTrashSuspend(id) }
+    fun restoreFromTrash(id: Long) = scope.launch(Dispatchers.IO) { repo.restoreFromTrashSuspend(id) }
 
-    fun deleteForever(id: Long) = scope.launch {
+    fun deleteForever(id: Long) = scope.launch(Dispatchers.IO) {
         repo.deleteConversationSuspend(id)
         com.redpantyhose.messages_minus.sms.NotificationHelper.deleteConversationChannels(getApplication(), id)
     }
 
-    fun emptyTrash() = scope.launch {
+    fun emptyTrash() = scope.launch(Dispatchers.IO) {
         repo.emptyTrashSuspend()
         com.redpantyhose.messages_minus.sms.NotificationHelper.pruneConversationChannels(getApplication())
     }
@@ -344,9 +346,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun archivedMessages(): Flow<List<TrashedMessage>> = repo.archivedMessages()
 
     fun deleteMessageForever(messageId: Long) =
-        scope.launch { repo.deleteMessageForeverSuspend(messageId) }
+        scope.launch(Dispatchers.IO) { repo.deleteMessageForeverSuspend(messageId) }
 
-    fun emptyMessageTrash() = scope.launch { repo.emptyMessageTrashSuspend() }
+    fun emptyMessageTrash() = scope.launch(Dispatchers.IO) { repo.emptyMessageTrashSuspend() }
 
     fun deleteSpamConversation(conversationId: Long) = scope.launch(Dispatchers.IO) {
         repo.deleteSpamConversationSuspend(conversationId)
@@ -359,19 +361,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setLocked(messageId: Long, locked: Boolean) =
-        scope.launch { repo.setLockedSuspend(messageId, locked) }
+        scope.launch(Dispatchers.IO) { repo.setLockedSuspend(messageId, locked) }
 
     fun deleteMessage(messageId: Long) =
-        scope.launch { repo.deleteMessageSuspend(messageId) }
+        scope.launch(Dispatchers.IO) { repo.deleteMessageSuspend(messageId) }
 
     fun restoreMessage(messageId: Long) =
-        scope.launch { repo.restoreMessageSuspend(messageId) }
+        scope.launch(Dispatchers.IO) { repo.restoreMessageSuspend(messageId) }
 
     fun undoHideMessages(messageIds: Collection<Long>) =
-        scope.launch { repo.undoHideMessagesSuspend(messageIds) }
+        scope.launch(Dispatchers.IO) { repo.undoHideMessagesSuspend(messageIds) }
 
     fun archiveMessages(messageIds: Collection<Long>) =
-        scope.launch { repo.archiveMessagesSuspend(messageIds) }
+        scope.launch(Dispatchers.IO) { repo.archiveMessagesSuspend(messageIds) }
 
     suspend fun hiddenMessageCounts(conversationId: Long): HiddenMessageCounts =
         repo.hiddenMessageCounts(conversationId)
@@ -380,7 +382,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      *  which otherwise stayed up for messages already read (#345 follow-up). */
     fun markReadMany(ids: Collection<Long>) {
         val ctx = getApplication<android.app.Application>()
-        scope.launch {
+        scope.launch(Dispatchers.IO) {
             ids.forEach { id ->
                 repo.markReadSuspend(id)
                 com.redpantyhose.messages_minus.sms.NotificationHelper.clearConversationNotification(ctx, id)
@@ -397,7 +399,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setReactions(messageId: Long, reactions: Map<String, Int>) =
-        scope.launch { repo.setReactionsSuspend(messageId, reactions) }
+        scope.launch(Dispatchers.IO) { repo.setReactionsSuspend(messageId, reactions) }
 
     /**
      * The SMS fallback for a local reaction (issue #188). SMS has no reaction
@@ -509,6 +511,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             membershipRevision.value++
         }
 
+    fun sendDelayed(conversationId: Long, body: String, subId: Int) {
+        saveDraft(conversationId, body)
+        com.redpantyhose.messages_minus.sms.DelayedSends.start(
+            getApplication(), conversationId, body, subId, settings.delaySeconds
+        )
+    }
+
     fun send(conversationId: Long, body: String, subId: Int = settings.simSubscriptionId) {
         scope.launch {
             ConversationSender.sendText(getApplication(), conversationId, body, subId) {
@@ -586,14 +595,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val recipients = repo.conversationRecipients(conversationId)
                 .filter { isPhoneNumber(it) }
                 .ifEmpty { listOf(convo.address) }
-            val handedOff = SmsSender.sendMms(
-                getApplication(), stored.map { it.id }, recipients, uris,
-                settings.simSubscriptionId, stored.first().body,
-                kinds.map { MmsSupport.outgoingMime(it) }
-            )
+            // Reading and shrinking pictures takes seconds; the screen must not wait for it.
+            val handedOff = withContext(Dispatchers.IO) {
+                SmsSender.sendMms(
+                    getApplication(), stored.map { it.id }, recipients, uris,
+                    settings.simSubscriptionId, stored.first().body,
+                    kinds.map { MmsSupport.outgoingMime(it) }
+                )
+            }
             if (!handedOff) {
                 stored.forEach { repo.markMessageStatusSuspend(it.id, "failed") }
-                NotificationHelper.showSendFailed(getApplication(), convo.address)
+                NotificationHelper.showSendFailed(getApplication(), convo.address, conversationId)
             }
         }
     }
@@ -609,13 +621,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * stored one picture and still reported success.
      */
     fun saveMessageImages(messageIds: List<Long>) {
-        scope.launch {
+        scope.launch(Dispatchers.IO) {
             val app = getApplication<Application>()
             val resolver = app.contentResolver
             val messages = messageIds.mapNotNull { repo.messageByIdSuspend(it) }
                 .filter { it.mediaUri.isNotBlank() }
             if (messages.isEmpty()) {
-                Toast.makeText(app, R.string.chat_image_save_failed, Toast.LENGTH_SHORT).show()
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(app, R.string.chat_image_save_failed, Toast.LENGTH_SHORT).show()
+                }
                 return@launch
             }
             var saved = 0
@@ -677,41 +691,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val convo = repo.conversationByIdSuspend(msg.conversationId) ?: return@launch
             if (!isPhoneNumber(convo.address)) return@launch
             repo.markMessageStatusSuspend(messageId, "sending")
-            val recipients = repo.conversationRecipients(msg.conversationId)
-                .filter { isPhoneNumber(it) }
-                .ifEmpty { listOf(convo.address) }
-            val handedOff = when {
-                // A group text was stored as one group MMS; retrying it as N SMS
-                // would put it back on the wire as the broadcast it is not
-                // (#448).
-                msg.mediaType == "text" && msg.transport == MmsSupport.TRANSPORT_MMS &&
-                    recipients.size > 1 ->
-                    SmsSender.sendMms(
-                        getApplication(), listOf(messageId), recipients, emptyList(), simId, msg.body
-                    )
-                msg.mediaType.let { it == "image" || it == "audio" || it == "video" } &&
-                    msg.mediaUri.isNotBlank() -> {
-                    // A multi-picture message failed as a whole, so retrying one
-                    // row of it has to resend every row (#364).
-                    val album = if (msg.sysId > 0) repo.messagesBySysId(msg.sysId) else emptyList()
-                    val rows = album.filter { it.mediaUri.isNotBlank() }.ifEmpty { listOf(msg) }
-                    SmsSender.sendMms(
-                        getApplication(), rows.map { it.id }, recipients,
-                        rows.map { Uri.parse(it.mediaUri) }, simId,
-                        rows.firstOrNull { it.body.isNotBlank() }?.body.orEmpty(),
-                        rows.map { MmsSupport.outgoingMime(it.mediaType) }
-                    )
-                }
-                else -> {
-                    val results = recipients.map { address ->
-                        SmsSender.send(
-                            getApplication(), messageId, address, msg.body,
-                            simId, settings.deliveryReportsEnabled
-                        )
-                    }
-                    results.isNotEmpty() && results.any { it }
-                }
-            }
+            val handedOff = MessageResend.handOff(getApplication(), msg, simId)
             if (!handedOff) repo.markMessageStatusSuspend(messageId, "failed")
         }
     }
@@ -861,12 +841,26 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         onResult: (com.redpantyhose.messages_minus.data.Repository.ImportResult) -> Unit
     ) {
         importLoading.value = 0
+        val replaces = mode == com.redpantyhose.messages_minus.data.ImportMode.REPLACE
         val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
         scope.launch {
             val result = try {
                 withContext(Dispatchers.IO) {
-                    repo.importDatabase(getApplication(), uri, pin, mode) { n ->
-                        mainHandler.post { importLoading.value = n }
+                    // The restored rows reuse the ids of today's, so an old
+                    // alarm would send a restored message at the wrong time.
+                    if (replaces) repo.scheduledMessagesBlocking().forEach {
+                        com.redpantyhose.messages_minus.sms.ScheduledMessageSender.cancel(getApplication(), it.id)
+                    }
+                    try {
+                        repo.importDatabase(getApplication(), uri, pin, mode) { n ->
+                            mainHandler.post { importLoading.value = n }
+                        }
+                    } finally {
+                        if (replaces) {
+                            com.redpantyhose.messages_minus.sms.ScheduledNotifications.cancelAll(getApplication())
+                            com.redpantyhose.messages_minus.sms.ScheduledMessageSender.rescheduleAll(getApplication())
+                            com.redpantyhose.messages_minus.sms.ScheduledNotifications.sync(getApplication())
+                        }
                     }
                 }
             } catch (e: Exception) {
@@ -874,7 +868,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
             if (result is com.redpantyhose.messages_minus.data.Repository.ImportResult.Success) {
                 syncChannelsAfterBulkImport()
-                syncBadgeAfterImport(mode == com.redpantyhose.messages_minus.data.ImportMode.REPLACE)
+                syncBadgeAfterImport(replaces)
             }
             importLoading.value = null
             refreshTransferLog()
@@ -899,19 +893,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun togglePin(id: Long) = scope.launch {
+    fun togglePin(id: Long) = scope.launch(Dispatchers.IO) {
         val convo = repo.conversationByIdSuspend(id) ?: return@launch
         repo.setPinnedSuspend(id, !convo.pinned)
     }
 
-    fun unpinAll() = scope.launch { repo.unpinAll() }
+    fun unpinAll() = scope.launch(Dispatchers.IO) { repo.unpinAll() }
 
-    fun unpin(id: Long) = scope.launch { repo.setPinnedSuspend(id, false) }
+    fun unpin(id: Long) = scope.launch(Dispatchers.IO) { repo.setPinnedSuspend(id, false) }
 
-    fun setPinned(id: Long, pinned: Boolean) = scope.launch { repo.setPinnedSuspend(id, pinned) }
-    fun setMutedUntil(ids: Collection<Long>, mutedUntil: Long) = scope.launch { repo.setMutedUntilSuspend(ids, mutedUntil) }
+    fun setPinned(id: Long, pinned: Boolean) = scope.launch(Dispatchers.IO) { repo.setPinnedSuspend(id, pinned) }
+    fun setMutedUntil(ids: Collection<Long>, mutedUntil: Long) = scope.launch(Dispatchers.IO) { repo.setMutedUntilSuspend(ids, mutedUntil) }
 
-    fun archiveConversation(id: Long) = scope.launch {
+    fun archiveConversation(id: Long) = scope.launch(Dispatchers.IO) {
         repo.setArchivedSuspend(id, true)
         if (!settings.archiveInboundChoiceAsked) {
             showArchiveInboundChoice.value = true
@@ -923,7 +917,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         showArchiveInboundChoice.value = false
     }
 
-    fun unarchiveConversation(id: Long) = scope.launch { repo.setArchivedSuspend(id, false) }
+    fun unarchiveConversation(id: Long) = scope.launch(Dispatchers.IO) { repo.setArchivedSuspend(id, false) }
 
     fun saveDraft(conversationId: Long, draft: String) {
         scope.launch(Dispatchers.IO) { repo.saveDraft(conversationId, draft) }
@@ -1065,9 +1059,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             val subId = settings.simSubscriptionId
-            val seen = mutableSetOf<Long>()
+            val seen = mutableSetOf<Pair<String, Long>>()
             for (msg in msgs) {
-                if (msg.sysId > 0 && !seen.add(msg.sysId)) continue
+                if (msg.sysId > 0 && !seen.add(msg.transport to msg.sysId)) continue
                 forwardOne(msg, target, targetConversationId, subId)
             }
         }
@@ -1090,7 +1084,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             is ForwardPlan.Mms -> {
                 // The other rows of an album travel with this one; forwarding
                 // one of them alone would deliver a single picture of three.
-                val album = if (msg.sysId > 0) repo.messagesBySysId(msg.sysId) else emptyList()
+                val album = repo.messagesOfSameMms(msg)
                 val rows = album.filter { ForwardPlan.of(it, it.body) is ForwardPlan.Mms }
                     .ifEmpty { listOf(msg) }
                 val types = rows.map { it.mediaType }
@@ -1099,7 +1093,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val stored = repo.sendMediaAlbum(targetConversationId, types, uris, caption)
                 if (stored.isEmpty()) return
                 val recipients = ConversationSender.recipients(getApplication(), target)
-                handOff(stored.map { it.id }, target.address) {
+                handOff(stored.map { it.id }, target) {
                     SmsSender.sendMms(
                         getApplication(), stored.map { it.id }, recipients,
                         uris.map { Uri.parse(it) }, subId, caption,
@@ -1114,10 +1108,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      *  handoff; on success SmsStatusReceiver confirms sent/failed. Every row of
      *  an album is marked because a refusal happens before any row is linked to
      *  the provider, so the sys_id cascade has nothing to follow. */
-    private suspend fun handOff(rowIds: List<Long>, address: String, send: () -> Boolean) {
-        if (send()) return
+    private suspend fun handOff(rowIds: List<Long>, target: Conversation, send: () -> Boolean) {
+        if (withContext(Dispatchers.IO) { send() }) return
         rowIds.forEach { repo.markMessageStatusSuspend(it, "failed") }
-        NotificationHelper.showSendFailed(getApplication(), address)
+        NotificationHelper.showSendFailed(getApplication(), target.address, target.id)
     }
 
     fun scheduledMessages() = repo.scheduledMessages()
@@ -1998,7 +1992,10 @@ class MainActivity : FragmentActivity() {
                                             }
                                         }
                                     )
-                                    else -> ChatScreen(
+                                    // One chat, one screen state: without the key, a chat
+                                    // opened over another took over its typed text,
+                                    // picked pictures and selection.
+                                    else -> key(chatId) { ChatScreen(
                                         vm = vm,
                                         conversationId = chatId,
                                         searchQuery = chatSearchQuery,
@@ -2031,7 +2028,7 @@ class MainActivity : FragmentActivity() {
                                         onInitialDraftConsumed = { pendingShareBody = "" },
                                         onInitialMediaConsumed = { pendingShareMedia = emptyList() },
                                         onInitialStagedMediaConsumed = { stagedMediaProbe = emptyList() }
-                                    )
+                                    ) }
                                 }
                             }
                         }
@@ -2180,6 +2177,7 @@ class MainActivity : FragmentActivity() {
         val app = applicationContext
         lifecycleScope.launch(Dispatchers.IO) {
             val _ = runCatching { com.redpantyhose.messages_minus.sms.MmsDownloader.requestPending(app) }
+            val _ = runCatching { com.redpantyhose.messages_minus.sms.DeferredMms.resendWaiting(app) }
         }
     }
 

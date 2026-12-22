@@ -51,6 +51,12 @@ class ForwardPlanTest {
     }
 
     @Test
+    fun aContactCardForwardsAsMms() {
+        val plan = ForwardPlan.of(msg("contact", "content://mms/part/9"), "")
+        assertEquals(ForwardPlan.Mms("content://mms/part/9", "", "contact"), plan)
+    }
+
+    @Test
     fun aVideoClipForwardsAsMms() {
         val plan = ForwardPlan.of(msg("video", "content://video/7"), "hi")
         assertTrue(plan is ForwardPlan.Mms)

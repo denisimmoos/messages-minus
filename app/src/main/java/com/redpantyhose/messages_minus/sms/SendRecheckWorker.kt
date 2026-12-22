@@ -108,20 +108,16 @@ class SendRecheckWorker(
         }
         // One row, one hand-off per recipient — the same shape as the manual
         // send path, so a group re-send reaches everyone it first reached.
-        val recipients = repo.conversationRecipients(msg.conversationId)
-            .ifEmpty { listOf(convo.address) }
-        val handedOff = recipients.map { address ->
-            SmsSender.send(
-                applicationContext, messageId, address, msg.body,
-                msg.subId, repo.settings.deliveryReportsEnabled
-            )
-        }.any { it }
+        val handedOff = SmsSender.sendToEach(
+            applicationContext, messageId, ConversationSender.recipients(applicationContext, convo),
+            msg.body, msg.subId, repo.settings.deliveryReportsEnabled
+        )
         if (handedOff) return Result.success()
         Log.w(TAG, "re-send hand-off refused for message $messageId")
         if (!SendRecheckScheduler.start(applicationContext, messageId)) {
             repo.markMessageStatusSuspend(messageId, "failed")
             SendRecheckScheduler.clear(applicationContext, messageId)
-            NotificationHelper.showSendFailed(applicationContext, convo.address)
+            NotificationHelper.showSendFailed(applicationContext, convo.address, convo.id)
         }
         return Result.success()
     }

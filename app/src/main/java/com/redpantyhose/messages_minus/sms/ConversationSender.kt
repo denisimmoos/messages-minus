@@ -5,6 +5,8 @@ import android.util.Log
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.data.AddressIdentity
 import com.redpantyhose.messages_minus.data.Conversation
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Stores a text and hands it to everyone in its conversation. The composer, a
@@ -42,13 +44,17 @@ internal object ConversationSender {
             ) ?: return false
         onStored()
         val handedOff = try {
-            if (asGroupMms) {
-                SmsSender.sendMms(context, listOf(stored.id), recipients, emptyList(), subId, body)
-            } else {
-                // One stored message sent once per recipient, every one attempted.
-                // A partial send is still a send.
-                val reports = repo.settings.deliveryReportsEnabled
-                recipients.map { SmsSender.send(context, stored.id, it, body, subId, reports) }.any { it }
+            // Reading and packing the message takes a moment; the composer calls from the main thread.
+            withContext(Dispatchers.IO) {
+                if (asGroupMms) {
+                    SmsSender.sendMms(context, listOf(stored.id), recipients, emptyList(), subId, body)
+                } else {
+                    // One stored message sent once per recipient, every one attempted.
+                    // A partial send is still a send.
+                    SmsSender.sendToEach(
+                        context, stored.id, recipients, body, subId, repo.settings.deliveryReportsEnabled
+                    )
+                }
             }
         } catch (e: Exception) {
             Log.w("ConversationSender", "hand-off failed", e)
@@ -57,7 +63,7 @@ internal object ConversationSender {
         // Accepted by the framework; SmsStatusReceiver confirms sent or failed.
         if (!handedOff) {
             repo.markMessageStatusSuspend(stored.id, "failed")
-            NotificationHelper.showSendFailed(context, conversation.address)
+            NotificationHelper.showSendFailed(context, conversation.address, conversationId)
         }
         return handedOff
     }

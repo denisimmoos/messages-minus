@@ -1,6 +1,10 @@
 package com.redpantyhose.messages_minus.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
+import android.widget.Toast
+import com.redpantyhose.messages_minus.R
 import android.provider.ContactsContract
 
 /**
@@ -28,5 +32,14 @@ object ContactActions {
             putExtra(ContactsContract.Intents.Insert.NAME, safeName)
             putExtra(ContactsContract.Intents.Insert.PHONE, phone)
         }
+    }
+}
+
+/** Opens [intent], or says so when no app on the phone can. */
+internal fun startOrExplain(context: Context, intent: Intent) {
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(context, R.string.app_not_found, Toast.LENGTH_SHORT).show()
     }
 }

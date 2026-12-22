@@ -28,7 +28,7 @@ class LegacyBackupSchemaTest {
     )
 
     private val currentColumns = v8Columns + setOf(
-        "locked", "sub_id", "transport", "deleted_at"
+        "locked", "sub_id", "transport", "deleted_at", "address", "delivered_at"
     )
 
     @Test
@@ -62,7 +62,7 @@ class LegacyBackupSchemaTest {
         val now = select(currentColumns)
 
         listOf(old to "v8", now to "current").forEach { (cols, label) ->
-            assertEquals("$label: column count must be stable", 12, cols.size)
+            assertEquals("$label: column count must be stable", 14, cols.size)
             assertEquals("$label: sys_id must stay at index 8", "sys_id", cols[8])
             assertEquals(
                 "$label: locked must land at index 9",
@@ -79,6 +79,11 @@ class LegacyBackupSchemaTest {
                 if (label == "v8") "'sms'" else "transport",
                 cols[LegacyBackupSchema.TRANSPORT_INDEX]
             )
+            assertEquals(
+                "$label: a group message's sender must land at index 12",
+                if (label == "v8") "''" else "address",
+                cols[LegacyBackupSchema.SENDER_INDEX]
+            )
         }
     }
 
@@ -93,7 +98,7 @@ class LegacyBackupSchemaTest {
     fun aPreBlocklistConversationsQueryUsesLiteralsAndKeepsItsShape() {
         val q = LegacyBackupSchema.conversationsQuery(preBlockColumns)
         assertFalse("must not select a column the file lacks: $q", "blocked" in q)
-        assertTrue("blocked falls back to 0: $q", q.endsWith(",0,0 FROM conversations"))
+        assertTrue("blocked falls back to 0: $q", q.contains("deleted_at,0,0,"))
 
         fun select(cols: Set<String>) = LegacyBackupSchema.conversationsQuery(cols)
             .removePrefix("SELECT ").substringBefore(" FROM")
@@ -101,11 +106,12 @@ class LegacyBackupSchemaTest {
 
         val old = select(preBlockColumns)
         val now = select(preBlockColumns + setOf("blocked", "blocked_at"))
-        assertEquals("column count must be stable", 15, old.size)
-        assertEquals(15, now.size)
+        assertEquals("column count must be stable", 18, old.size)
+        assertEquals(18, now.size)
         assertEquals("deleted_at keeps index 11", "deleted_at", old[11])
         assertEquals("blocked lands at 12", "0", old[LegacyBackupSchema.BLOCKED_INDEX])
         assertEquals("blocked_at lands at 13", "0", old[LegacyBackupSchema.BLOCKED_AT_INDEX])
+        assertEquals("a group's name has a fallback too", "''", old[LegacyBackupSchema.GROUP_TITLE_INDEX])
         assertEquals("blocked", now[LegacyBackupSchema.BLOCKED_INDEX])
         assertEquals("blocked_at", now[LegacyBackupSchema.BLOCKED_AT_INDEX])
     }

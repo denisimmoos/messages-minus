@@ -74,6 +74,9 @@
     <string name="chat_switch_sim">Changer de SIM</string>
     <string name="chat_scheduled_for">Planifié pour %s</string>
     <string name="chat_schedule_failed">Impossible de planifier le message</string>
+    <string name="chat_schedule_text_only">Seul du texte peut être planifié. Retirez d\'abord la pièce jointe.</string>
+    <string name="chat_scheduled_in">dans %s</string>
+    <string name="app_not_found">Aucune application sur cet appareil ne peut ouvrir ceci.</string>
     <string name="chat_schedule_past">Choisissez une heure à venir</string>
     <string name="chat_search_contacts">Rechercher des contacts</string>
     <string name="chat_add_people">Ajouter des personnes</string>

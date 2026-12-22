@@ -49,21 +49,6 @@ class FullScreenIntentWiringTest {
     }
 
     @Test
-    fun channelDemotionRecoveryDeletesBeforeRecreating() {
-        val s = source("SmsSupport.kt")
-        val idx = s.indexOf("private fun recoverDemotedChannel")
-        assertTrue("recoverDemotedChannel missing", idx >= 0)
-        val body = s.substring(idx, s.indexOf("private fun", idx + 10))
-        assertTrue(body.contains("getNotificationChannel"))
-        assertTrue(body.contains("IMPORTANCE_DEFAULT"))
-        val guard = body.indexOf("if (")
-        val check = body.indexOf("existing.importance >=")
-        val del = body.indexOf("deleteNotificationChannel")
-        assertTrue(guard >= 0 && check >= 0 && del >= 0)
-        assertTrue("must test importance before deleting", check < del)
-    }
-
-    @Test
     fun fullScreenThemeShowsOverTheKeyguard() {
         val t = res("themes.xml")
         assertTrue(Regex("""name="Theme\.Messages\.FullScreen"""").containsMatchIn(t))

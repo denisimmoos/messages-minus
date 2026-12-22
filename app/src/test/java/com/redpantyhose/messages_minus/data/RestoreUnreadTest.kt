@@ -87,7 +87,7 @@ class RestoreUnreadTest {
         )
         assertTrue(
             "the columns are optional, because blocking postdates soft delete",
-            repo.contains("LegacyBackupSchema.conversationsQuery(conversationColumns)")
+            repo.contains("LegacyBackupSchema.conversationsQuery(tableColumns(backup, \"conversations\"))")
         )
         assertTrue(
             "a restored blocked sender has to reach the blocklist screen too",

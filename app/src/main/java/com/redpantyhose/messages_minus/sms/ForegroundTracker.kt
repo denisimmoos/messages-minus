@@ -13,30 +13,33 @@ import java.util.concurrent.ConcurrentHashMap
  * rather than held in a single slot: closing the bubble must not tell the SMS
  * layer that the chat still visible in the app window is gone.
  *
- * The open addresses are in-memory only. They used to be restored from
+ * Chats are known by id: a group and a private chat can share a number, and
+ * reading one must not silence the other.
+ *
+ * The open chats are in-memory only. They used to be restored from
  * SharedPreferences on startup, which let a stale address from an older build
  * suppress notifications for that sender forever; the value now only ever
  * comes from a chat that is genuinely on screen.
  */
 internal object ForegroundTracker {
-    private val openAddresses = ConcurrentHashMap<String, Int>()
+    private val openChats = ConcurrentHashMap<Long, Int>()
     @Volatile private var foreground: Boolean = false
 
     val isAppInForeground: Boolean get() = foreground
 
-    fun isConversationOpen(address: String?): Boolean =
-        address != null && openAddresses.containsKey(address)
+    fun isConversationOpen(conversationId: Long?): Boolean =
+        conversationId != null && openChats.containsKey(conversationId)
 
     fun setAppForeground(value: Boolean) { foreground = value }
 
-    fun openConversation(address: String?) {
-        if (address == null) return
-        openAddresses.merge(address, 1, Int::plus)
+    fun openConversation(conversationId: Long?) {
+        if (conversationId == null) return
+        openChats.merge(conversationId, 1, Int::plus)
     }
 
-    fun closeConversation(address: String?) {
-        if (address == null) return
-        openAddresses.compute(address) { _, count ->
+    fun closeConversation(conversationId: Long?) {
+        if (conversationId == null) return
+        openChats.compute(conversationId) { _, count ->
             when {
                 count == null -> null
                 count <= 1 -> null
@@ -47,7 +50,7 @@ internal object ForegroundTracker {
 
     /** Test seam: forget every window's registration. */
     internal fun reset() {
-        openAddresses.clear()
+        openChats.clear()
         foreground = false
     }
 }

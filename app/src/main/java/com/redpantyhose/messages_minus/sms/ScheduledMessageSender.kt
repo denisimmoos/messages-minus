@@ -90,7 +90,7 @@ class ScheduledMessageSender : BroadcastReceiver() {
                 ?: repo.getOrCreateConversation(row.address)
             if (repo.conversationByIdSuspend(conversationId) == null) {
                 // The group is in Trash: nothing goes out, but the user is told.
-                NotificationHelper.showSendFailed(context, row.address)
+                NotificationHelper.showSendFailed(context, row.address, conversationId)
                 return false
             }
             return ConversationSender.sendText(

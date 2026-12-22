@@ -434,8 +434,8 @@ onBack: () -> Unit,
                             icon = Icons.Rounded.Call,
                             label = stringResource(R.string.action_call),
                             onClick = {
-                                context.startActivity(
-                                    Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:$address"))
+                                startOrExplain(
+                                    context, Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:$address"))
                                 )
                             }
                         )
@@ -448,8 +448,8 @@ onBack: () -> Unit,
                                 icon = Icons.Rounded.Person,
                                 label = stringResource(R.string.action_info),
                                 onClick = {
-                                    context.startActivity(
-                                        Intent(Intent.ACTION_VIEW, savedContact!!.viewUri())
+                                    startOrExplain(
+                                        context, Intent(Intent.ACTION_VIEW, savedContact!!.viewUri())
                                     )
                                 }
                             )
@@ -459,7 +459,8 @@ onBack: () -> Unit,
                                 icon = Icons.Rounded.Person,
                                 label = stringResource(R.string.action_contact),
                                 onClick = {
-                                    context.startActivity(
+                                    startOrExplain(
+                                        context,
                                         Intent(ContactsContract.Intents.Insert.ACTION).apply {
                                             type = ContactsContract.RawContacts.CONTENT_TYPE
                                             putExtra(ContactsContract.Intents.Insert.PHONE, address)
@@ -625,7 +626,7 @@ onBack: () -> Unit,
         val mutedUntil = convo?.mutedUntil ?: ChatMute.OFF
         val muted = ChatMute.isMuted(mutedUntil, now)
         ChatMuteDialog(
-            title = stringResource(R.string.mute_dialog_title, name),
+            title = stringResource(R.string.mute_dialog_title, if (isGroup) groupTitleDisplay else name),
             preselected = ChatMute.preselect(mutedUntil, now),
             currentLabel = if (muted) chatMuteLabel(context, mutedUntil, now) else null,
             onMute = { duration ->

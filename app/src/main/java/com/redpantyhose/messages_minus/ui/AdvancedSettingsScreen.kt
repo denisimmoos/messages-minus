@@ -61,13 +61,6 @@ fun AdvancedSettingsScreen(
     val context = LocalContext.current
     val devTools = remember(context) { DevTools.shown(context) }
     val revision by vm.settings.revision.collectAsStateWithLifecycle()
-    var retentionDaysDialog by remember { mutableStateOf(false) }
-    var daysTarget by remember { mutableStateOf("") }
-    var retentionOn by remember(revision) { mutableStateOf(vm.settings.retentionEnabled) }
-    var retentionTrash by remember(revision) { mutableStateOf(vm.settings.retentionTrash) }
-    var retentionBlocked by remember(revision) { mutableStateOf(vm.settings.retentionBlockedSenders) }
-    var retentionTrashDays by remember(revision) { mutableStateOf(vm.settings.retentionTrashDays) }
-    var retentionSpamDays by remember(revision) { mutableStateOf(vm.settings.retentionSpamDays) }
     var diagReport by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
@@ -132,62 +125,6 @@ fun AdvancedSettingsScreen(
 
     }
 
-    if (retentionDaysDialog) {
-        val editingTrash = daysTarget == DAYS_TRASH
-        val currentDays = if (editingTrash) retentionTrashDays else retentionSpamDays
-        AlertDialog(
-            onDismissRequest = { retentionDaysDialog = false },
-            title = { Text(stringResource(R.string.settings_retention_after)) },
-            text = {
-                Column {
-                    DialogText(
-                        stringResource(R.string.settings_choose_retention),
-                        modifier = Modifier.padding(bottom = 8.dp)
-                    )
-                    RetentionPolicy.DAY_OPTIONS.forEach { days ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    if (editingTrash) {
-                                        retentionTrashDays = days
-                                        vm.settings.retentionTrashDays = days
-                                    } else {
-                                        retentionSpamDays = days
-                                        vm.settings.retentionSpamDays = days
-                                    }
-                                    retentionDaysDialog = false
-                                }
-                                .padding(vertical = 4.dp)
-                        ) {
-                            RadioButton(
-                                selected = currentDays == days,
-                                onClick = {
-                                    if (editingTrash) {
-                                        retentionTrashDays = days
-                                        vm.settings.retentionTrashDays = days
-                                    } else {
-                                        retentionSpamDays = days
-                                        vm.settings.retentionSpamDays = days
-                                    }
-                                    retentionDaysDialog = false
-                                }
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(pluralStringResource(R.plurals.settings_retention_days, days, days))
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { retentionDaysDialog = false }) {
-                    Text(stringResource(R.string.common_cancel))
-                }
-            }
-        )
-    }
-
     val report = diagReport
     if (report != null) {
         DiagnosticsDialog(
@@ -246,5 +183,3 @@ fun PermanentDeleteConfirmDialog(
     )
 }
 
-private const val DAYS_TRASH = "trash"
-private const val DAYS_SPAM = "spam"

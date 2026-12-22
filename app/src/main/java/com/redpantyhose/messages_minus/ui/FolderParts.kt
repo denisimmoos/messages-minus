@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.Message
+import com.redpantyhose.messages_minus.data.MessagePreview
 import com.redpantyhose.messages_minus.data.TrashedMessage
 
 /** Folder rows are plain inbox rows: no swipe, no pin, no Block. */
@@ -114,7 +115,7 @@ internal fun folderMessages(convo: Conversation, messages: List<Message>): List<
             conversationId = convo.id,
             address = convo.address,
             name = convo.name,
-            body = it.body,
+            body = MessagePreview.of(it.body, it.mediaType, it.locked),
             timestamp = it.timestamp,
             deletedAt = convo.deletedAt,
             isMe = it.isMe

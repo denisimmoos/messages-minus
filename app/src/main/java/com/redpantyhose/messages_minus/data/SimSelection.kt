@@ -23,6 +23,14 @@ object SimSelection {
     fun effective(persistedId: Int, sims: List<SimCard>): Int =
         if (isAvailable(persistedId, sims)) persistedId else DEFAULT_ID
 
+    /** The SIM a chat shows and sends with. "System default" stays a setting of
+     *  its own: it resolves to Android's SMS SIM here and is never saved as it. */
+    fun shown(persistedId: Int, sims: List<SimCard>, systemDefaultId: Int): Int = when {
+        isAvailable(persistedId, sims) -> persistedId
+        isAvailable(systemDefaultId, sims) -> systemDefaultId
+        else -> sims.firstOrNull()?.subscriptionId ?: DEFAULT_ID
+    }
+
     /** [effective] against the SIMs the platform currently reports. A denied
      *  READ_PHONE_STATE loads no SIMs, which resolves to the default rather
      *  than a stale saved id. Receivers that send outside the UI (quick

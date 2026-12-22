@@ -47,8 +47,8 @@ object ScheduledNotifications {
         if (!NotificationHelper.canPost(context)) return
         ensureChannel(context)
         val app = context.applicationContext as MessagesApplication
-        val privacy = app.repository.settings.privacyModeEnabled
-        val label = app.repository.contactNameFor(row.address) ?: row.address
+        val privacy = app.repository.settings.hidesNotificationText
+        val label = row.groupTitle.ifBlank { app.repository.contactNameFor(row.address) ?: row.address }
         val base = builder(context, row, label, privacy).build()
         try {
             NotificationManagerCompat.from(context).notify(TAG, idOf(row.id), promote(context, base, row))

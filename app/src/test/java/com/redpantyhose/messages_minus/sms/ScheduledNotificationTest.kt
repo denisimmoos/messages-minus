@@ -169,7 +169,7 @@ class ScheduledNotificationTest {
         )
         assertTrue(
             "a private body must not appear on the lock screen's card",
-            poster.contains("privacyModeEnabled") &&
+            poster.contains("hidesNotificationText") &&
                 Regex("""if \(privacy\).*notif_scheduled_private""", RegexOption.DOT_MATCHES_ALL)
                     .containsMatchIn(poster)
         )

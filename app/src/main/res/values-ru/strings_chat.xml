@@ -76,6 +76,9 @@
     <string name="chat_switch_sim">Сменить SIM</string>
     <string name="chat_scheduled_for">Запланировано на %s</string>
     <string name="chat_schedule_failed">Не удалось запланировать сообщение</string>
+    <string name="chat_schedule_text_only">Запланировать можно только текст. Сначала удалите вложение.</string>
+    <string name="chat_scheduled_in">через %s</string>
+    <string name="app_not_found">На этом устройстве нет приложения, которое может это открыть.</string>
     <string name="chat_schedule_past">Выберите время в будущем</string>
     <string name="chat_search_contacts">Поиск контактов</string>
     <string name="chat_add_people">Добавить участников</string>

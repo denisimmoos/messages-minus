@@ -24,49 +24,49 @@ class ForegroundTrackerTest {
 
     @Test
     fun aChatIsOpenWhileItIsOnScreen() {
-        ForegroundTracker.openConversation("+15550001")
-        assertTrue(ForegroundTracker.isConversationOpen("+15550001"))
+        ForegroundTracker.openConversation(1L)
+        assertTrue(ForegroundTracker.isConversationOpen(1L))
 
-        ForegroundTracker.closeConversation("+15550001")
-        assertFalse(ForegroundTracker.isConversationOpen("+15550001"))
+        ForegroundTracker.closeConversation(1L)
+        assertFalse(ForegroundTracker.isConversationOpen(1L))
     }
 
     @Test
     fun closingOneWindowLeavesTheSameChatOpenInAnother() {
-        ForegroundTracker.openConversation("+15550001")
-        ForegroundTracker.openConversation("+15550001")
+        ForegroundTracker.openConversation(1L)
+        ForegroundTracker.openConversation(1L)
 
-        ForegroundTracker.closeConversation("+15550001")
+        ForegroundTracker.closeConversation(1L)
         assertTrue(
             "the app window still shows this chat, so its notification stays suppressed",
-            ForegroundTracker.isConversationOpen("+15550001")
+            ForegroundTracker.isConversationOpen(1L)
         )
 
-        ForegroundTracker.closeConversation("+15550001")
-        assertFalse(ForegroundTracker.isConversationOpen("+15550001"))
+        ForegroundTracker.closeConversation(1L)
+        assertFalse(ForegroundTracker.isConversationOpen(1L))
     }
 
     @Test
     fun chatsAreTrackedIndependently() {
-        ForegroundTracker.openConversation("+15550001")
-        ForegroundTracker.openConversation("+15550002")
+        ForegroundTracker.openConversation(1L)
+        ForegroundTracker.openConversation(2L)
 
-        ForegroundTracker.closeConversation("+15550001")
-        assertFalse(ForegroundTracker.isConversationOpen("+15550001"))
-        assertTrue(ForegroundTracker.isConversationOpen("+15550002"))
+        ForegroundTracker.closeConversation(1L)
+        assertFalse(ForegroundTracker.isConversationOpen(1L))
+        assertTrue(ForegroundTracker.isConversationOpen(2L))
     }
 
     @Test
     fun closingAChatThatNeverOpenedDoesNotSuppressItsNotifications() {
-        ForegroundTracker.closeConversation("+15550009")
-        assertFalse(ForegroundTracker.isConversationOpen("+15550009"))
+        ForegroundTracker.closeConversation(9L)
+        assertFalse(ForegroundTracker.isConversationOpen(9L))
     }
 
     @Test
     fun aNullAddressIsNeverOpen() {
         ForegroundTracker.openConversation(null)
         assertFalse(ForegroundTracker.isConversationOpen(null))
-        assertFalse(ForegroundTracker.isConversationOpen("+15550001"))
+        assertFalse(ForegroundTracker.isConversationOpen(1L))
     }
 
     @Test

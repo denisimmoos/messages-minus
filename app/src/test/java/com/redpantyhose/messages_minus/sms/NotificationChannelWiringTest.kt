@@ -307,10 +307,6 @@ class NotificationChannelWiringTest {
         val app = read("java/com/redpantyhose/messages_minus/MessagesApplication.kt")
         val ensure = app.indexOf("ensureChannels(")
         assertTrue("the category channels are never created at launch", ensure >= 0)
-        assertTrue(
-            "the launch pass must not rebuild a channel the user quieted",
-            app.contains("recoverDemoted = false")
-        )
     }
 
     @Test

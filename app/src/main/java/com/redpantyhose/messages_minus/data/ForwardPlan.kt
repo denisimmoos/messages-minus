@@ -3,7 +3,7 @@ package com.redpantyhose.messages_minus.data
 /**
  * What a forward should hand to the SMS framework for a given source message.
  * Text stays an SMS; a message carrying an attachment — a picture, a voice
- * note or a clip — is re-sent as MMS carrying that attachment, not as an SMS
+ * note, a clip or a contact — is re-sent as MMS carrying that attachment, not as an SMS
  * with an (often empty) caption.
  */
 sealed interface ForwardPlan {
@@ -30,11 +30,14 @@ sealed interface ForwardPlan {
          * send path carries video as happily as pictures, it was only this
          * list that refused.
          */
-        private val FORWARDABLE = setOf(MEDIA_IMAGE, MEDIA_AUDIO, MEDIA_VIDEO)
+        private val FORWARDABLE = setOf(MEDIA_IMAGE, MEDIA_AUDIO, MEDIA_VIDEO, MmsSupport.KIND_CONTACT)
+
+        fun carriesAttachment(msg: Message): Boolean =
+            msg.mediaType in FORWARDABLE && msg.mediaUri.isNotBlank()
 
         /** [body] has already had links hidden if the "hide links" setting is on. */
         fun of(msg: Message, body: String): ForwardPlan =
-            if (msg.mediaType in FORWARDABLE && msg.mediaUri.isNotBlank()) {
+            if (carriesAttachment(msg)) {
                 Mms(msg.mediaUri, body, msg.mediaType)
             } else {
                 Sms(body)

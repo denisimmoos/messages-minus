@@ -41,7 +41,7 @@ object ContactLookup {
         // it accepts E.164 and the national form, but rejects anything shorter
         // and rejects a leading '+' outright. Try each shape in turn.
         for (candidate in queryForms(number, wanted)) {
-            val hit = queryLookup(context, candidate, wanted) ?: continue
+            val hit = queryLookup(context, candidate, number) ?: continue
             return hit
         }
         // Region-agnostic fallback (#444): a contact stored as "+46701234567"
@@ -76,7 +76,7 @@ object ContactLookup {
         return forms.toList()
     }
 
-    private fun queryLookup(context: Context, query: String, wanted: String): SavedContact? {
+    private fun queryLookup(context: Context, query: String, number: String): SavedContact? {
         if (query.isBlank()) return null
         val uri = Uri.withAppendedPath(PhoneLookup.CONTENT_FILTER_URI, query)
         // Only columns the phone_lookup view really exposes. Its number column
@@ -115,9 +115,9 @@ object ContactLookup {
 
         for ((id, name) in candidates) {
             // The provider matches loosely, so confirm the contact really owns
-            // this number before claiming it is already saved.
-            val owns = contactNumbers(context, id).any { compareDigits(canonical(it), wanted) }
-            if (owns || candidates.size == 1) {
+            // this number before claiming it is already saved. Seven equal digits
+            // are not enough: 079 and 078 numbers can share them.
+            if (contactNumbers(context, id).any { samePhone(number, it) }) {
                 return SavedContact(contactId = id, displayName = name)
             }
         }
@@ -151,6 +151,14 @@ object ContactLookup {
         val digits = digitsOnly(number)
         if (digits.isEmpty()) return null
         return if (digits.length > MIN_MATCH_DIGITS) digits.takeLast(MIN_MATCH_DIGITS) else digits
+    }
+
+    /** Whether [a] and [b] are one phone number; [compareDigits] decides only when one cannot be parsed. */
+    fun samePhone(a: String, b: String): Boolean {
+        val region = PhoneNumberUtils.region()
+        val first = PhoneNumberUtils.toE164(a, region)
+        val second = PhoneNumberUtils.toE164(b, region)
+        return if (first != null && second != null) first == second else compareDigits(a, b)
     }
 
     /**

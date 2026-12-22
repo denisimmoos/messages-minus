@@ -51,15 +51,11 @@ class GroupMembershipWiringTest {
 
     @Test
     fun aTypedNameIsNotOverwrittenButAnAutomaticOneIs() {
-        // ensureGroupTitle reads the custom flag and bails when it is set.
+        // ensureGroupTitle hands the custom flag to GroupTitle, which GroupTitleTest covers.
         val title = repo.substringAfter("private fun ensureGroupTitle(").substringBefore("\n    }")
         assertTrue(
             "the automatic name must stop for a user-set name",
-            title.contains("group_title_custom"),
-        )
-        assertTrue(
-            "a set flag must skip the recompute",
-            Regex("""group_title_custom[\s\S]{0,200}?if \(custom\) return""").containsMatchIn(title),
+            title.contains("GroupTitle.of(current, custom, members)"),
         )
         assertTrue(
             "renaming must record that the name is the user's",

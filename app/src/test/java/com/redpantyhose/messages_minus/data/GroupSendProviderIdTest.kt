@@ -108,7 +108,7 @@ class GroupSendProviderIdTest {
         val sender = locate("app/src/main/java/com/redpantyhose/messages_minus/sms/ConversationSender.kt")
         assertTrue(
             "the shared sender must still send once per recipient",
-            sender.contains("recipients.map { SmsSender.send("),
+            sender.contains("SmsSender.sendToEach("),
         )
     }
 }

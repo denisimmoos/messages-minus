@@ -152,7 +152,7 @@ class SenderCleanupPolicyTest {
         assertTrue(FolderRows.TRASHED_SELECT.contains("m.cleanup_archived=0"))
         assertTrue(FolderRows.ARCHIVED_SELECT.contains("m.cleanup_archived=1"))
         assertTrue(FolderRows.TRASHED_WHERE.contains("cleanup_archived=0"))
-        assertTrue(sources.contains("DELETE FROM messages WHERE \${FolderRows.TRASHED_WHERE}"))
+        assertTrue(sources.contains("SELECT id FROM messages WHERE \${FolderRows.TRASHED_WHERE}"))
         assertTrue(sources.contains("UPDATE messages SET deleted_at=?,cleanup_archived=0 WHERE id=?"))
         assertTrue(sources.contains("UPDATE messages SET deleted_at=0,cleanup_archived=0"))
     }

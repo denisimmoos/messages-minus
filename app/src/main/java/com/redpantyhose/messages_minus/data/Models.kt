@@ -32,7 +32,9 @@ data class Conversation(
     val members: List<String> = emptyList(),
     /** See [ChatMute]: 0 = not muted. */
     val mutedUntil: Long = ChatMute.OFF
-)
+) {
+    val isGroup: Boolean get() = members.size > 1
+}
 
 data class Message(
     val id: Long,
@@ -92,7 +94,9 @@ data class ScheduledMessage(
     val body: String,
     val timestamp: Long,
     val conversationId: Long,
-    val subId: Int = -1
+    val subId: Int = -1,
+    /** Blank for a private chat. */
+    val groupTitle: String = ""
 )
 
 /**

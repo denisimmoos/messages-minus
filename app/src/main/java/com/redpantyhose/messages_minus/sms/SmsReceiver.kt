@@ -34,20 +34,17 @@ internal object SubscriptionIdExtractor {
         firstPositive(KEYS.map { intent.getIntExtra(it, -1) })
 }
 
-/**
- * Groups the PDUs of one broadcast into messages. Segments of one long SMS
- * share the sender and (to the minute) the service-centre timestamp, while
- * two separate texts from the same sender in one broadcast usually fall in
- * different buckets — grouping by address alone merged those into one
- * message with the bodies concatenated.
- */
-internal object IncomingGrouping {
-    const val BUCKET_MS = 60_000L
-
-    fun bucket(timestampMillis: Long): Long = Math.floorDiv(timestampMillis, BUCKET_MS)
-
-    fun key(address: String, timestampMillis: Long): Pair<String, Long> =
-        address to bucket(timestampMillis)
+/** One part of an incoming SMS, or the whole text once joined. */
+internal data class IncomingText(val address: String, val body: String, val sentAt: Long) {
+    companion object {
+        /**
+         * One broadcast is one message, however many parts it came in. The
+         * parts' own timestamps can differ, even across a full minute, so they
+         * never decide what belongs together.
+         */
+        fun join(parts: List<IncomingText>): IncomingText? =
+            parts.firstOrNull()?.copy(body = parts.joinToString("") { it.body })
+    }
 }
 
 /** Stores incoming SMS into the local database and posts a notification. */
@@ -87,22 +84,20 @@ class SmsReceiver : BroadcastReceiver() {
         // are dropped by mapNotNull and counted, never force-unwrapped.
         val rawMsgs = Telephony.Sms.Intents.getMessagesFromIntent(intent)
         val total = rawMsgs?.size ?: 0
-        val msgs = rawMsgs?.mapNotNull { msg ->
+        val parts = rawMsgs?.mapNotNull { msg ->
             val address = msg.originatingAddress?.takeIf { it.isNotBlank() }
                 ?: return@mapNotNull null
             val body = msg.messageBody?.takeIf { it.isNotEmpty() }
                 ?: return@mapNotNull null
-            Triple(address, body, msg.timestampMillis)
+            IncomingText(address, body, msg.timestampMillis)
         }.orEmpty()
-        val dropped = total - msgs.size
+        val dropped = total - parts.size
         if (dropped > 0) {
             Log.w("SmsReceiver", "dropped $dropped malformed PDU(s) of $total")
         }
         val subId: Int = SubscriptionIdExtractor.fromIntent(intent)
-        for ((_, group) in msgs.groupBy { IncomingGrouping.key(it.first, it.third) }) {
-            val address = group.first().first
-            val body = MessageBody.inbound(group.joinToString("") { it.second })
-            val sentAt = group.first().third
+        IncomingText.join(parts)?.let { (address, joined, sentAt) ->
+            val body = MessageBody.inbound(joined)
             // One text failing must not cost it its notification (#21): the
             // user is told about it even when storing or filing it broke.
             try {
@@ -141,7 +136,7 @@ class SmsReceiver : BroadcastReceiver() {
             // first, spam included (#19), so another app, a reinstall or a
             // restore still finds it.
             val inForeground = ForegroundTracker.isAppInForeground
-            val threadOpen = ForegroundTracker.isConversationOpen(address)
+            val threadOpen = ForegroundTracker.isConversationOpen(repo.conversationForInbound(address))
             val sysId = if (isDefaultHandler) {
                 ProviderInsert.insertWithRetry {
                     context.contentResolver.insert(

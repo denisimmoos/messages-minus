@@ -28,10 +28,10 @@ class AlbumRetryForwardTest {
 
     @Test
     fun retryingAPictureResendsEveryPictureOfItsMessage() {
-        val retry = section(activity, "fun retryMessage(")
+        val retry = section(locate("app/src/main/java/com/redpantyhose/messages_minus/sms/MessageResend.kt"), "suspend fun handOff(")
         assertTrue(
             "retry must resolve the album from the provider id",
-            retry.contains("repo.messagesBySysId(msg.sysId)"),
+            retry.contains("repo.messagesOfSameMms(message)"),
         )
         assertTrue(
             "every row must be linked to the resend",
@@ -39,7 +39,7 @@ class AlbumRetryForwardTest {
         )
         assertTrue(
             "every picture must travel in the one PDU",
-            retry.contains("rows.map { Uri.parse(it.mediaUri) }"),
+            retry.contains("attachments.map { Uri.parse(it.mediaUri) }"),
         )
     }
 
@@ -66,14 +66,14 @@ class AlbumRetryForwardTest {
 
     @Test
     fun anAlbumReadsBackInTheOrderItWasStored() {
-        val bySysId = section(repo, "fun messagesBySysId(")
+        val album = section(repo, "fun messagesOfSameMms(")
         assertTrue(
             "the album rows must be returned oldest first",
-            bySysId.contains("WHERE sys_id=? ORDER BY id ASC"),
+            section(repo, "private fun readMessages(").contains("ORDER BY id ASC"),
         )
         assertTrue(
-            "a message with no provider row is not an album",
-            bySysId.contains("if (sysId <= 0) return@runOnIoAsync emptyList()"),
+            "an SMS can carry the same number, so the transport decides too",
+            album.contains("sys_id=? AND transport=?"),
         )
     }
 
