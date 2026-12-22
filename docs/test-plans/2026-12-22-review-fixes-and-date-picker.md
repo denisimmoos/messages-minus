@@ -12,3 +12,5 @@ APK: `messages-minus-debug-<commit>.apk` ("M⁻ Debug"). It installs over the la
 If you can: turn mobile data off and send a picture. It stays on "Sending" and is sent again when you open the app with data on. Swiss carriers have switched MMS off, so there it can only fail, and the app must say so.
 
 Play Protect may block the install: **More details > Install anyway**.
+
+Tested by Denis on the phone on 2026-12-22 with build dfe2259: OK.
