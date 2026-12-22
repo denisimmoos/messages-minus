@@ -20,6 +20,5 @@
 
 ## So it doesn't come back
 
-- The same scan runs on the whole app before every push that touches code, and findings are fixed right away (`.agents/skills/code-scanning`).
-- GitHub runs CodeQL, Semgrep and Trivy after every such push, and the run is red when there is something to fix.
+- GitHub runs CodeQL, Semgrep and Trivy after every push that touches code. The run is red when there is something to fix, and findings are fixed right away (`.agents/skills/code-scanning`).
 - The accepted findings and their reasons are in `.agents/skills/code-scanning/accepted.tsv`.

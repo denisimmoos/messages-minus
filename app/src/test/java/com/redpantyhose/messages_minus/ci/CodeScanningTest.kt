@@ -9,7 +9,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
-/** The CodeQL scan before a push and on GitHub (.agents/skills/code-scanning). */
+/** The security scans on GitHub (.agents/skills/code-scanning). */
 class CodeScanningTest {
 
     @get:Rule
@@ -135,7 +135,7 @@ class CodeScanningTest {
     }
 
     @Test
-    fun theRulesAskForTheScanBeforeAPush() {
+    fun theRulesAskToCheckTheScansAfterAPush() {
         listOf("AGENTS.md", ".agents/skills/branches/SKILL.md").forEach {
             assertTrue(it, File(root, it).readText().contains(".agents/skills/code-scanning"))
         }
