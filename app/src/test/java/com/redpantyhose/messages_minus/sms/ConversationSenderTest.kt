@@ -47,6 +47,25 @@ class ConversationSenderTest {
         assertTrue(scheduled.contains("row.conversationId.takeIf { repo.isGroup(it) }"))
     }
 
+    /** getOrCreateConversation is private-only; the Blocking form may settle for a group. */
+    @Test
+    fun aPrivateTextNeverFallsBackToAGroup() {
+        for (rel in listOf("MainActivity.kt", "sms/QuickReplyReceiver.kt", "sms/ScheduledMessageSender.kt")) {
+            assertFalse(rel, src(rel).contains("getOrCreateConversationBlocking("))
+        }
+        val repo = src("data/Repository.kt")
+        assertTrue(repo.contains("getOrCreateConversationBlocking(address, displayName, privateOnly = true)"))
+        assertTrue(src("MainActivity.kt").contains("repo.conversationIdForAddress(addr).takeUnless { openPrivately }"))
+    }
+
+    /** Its members are deleted with it, so the text would go to the first one privately. */
+    @Test
+    fun deletingAGroupForGoodDropsItsSchedules() {
+        val repo = src("data/Repository.kt")
+        val userDeletes = Regex("""dropGroupSchedules\([^\n]*\)\n\s*db\.writableDatabase\.execSQL\(\s*"DELETE FROM conversations""")
+        assertEquals("one chat, empty trash, trash and spam retention", 4, userDeletes.findAll(repo).count())
+    }
+
     /** The alarm once carried its own copy of the text, which an edit did not change. */
     @Test
     fun theAlarmCarriesNoCopyOfTheMessage() {

@@ -1324,6 +1324,8 @@ class MainActivity : FragmentActivity() {
     /** The people picked in the group picker, carried into the naming step. */
     private var namingAddresses by androidx.compose.runtime.mutableStateOf(listOf<String>())
     private var pendingOpenAddress by androidx.compose.runtime.mutableStateOf<String?>(null)
+    /** Another app asked to text this one person, so a group they are in won't do. */
+    private var openPrivately = false
     private var pendingOpenConversationId by androidx.compose.runtime.mutableStateOf<Long?>(null)
     private var pendingShareBody by androidx.compose.runtime.mutableStateOf("")
     private var pendingShareMedia by androidx.compose.runtime.mutableStateOf<List<Uri>>(emptyList())
@@ -1614,12 +1616,14 @@ class MainActivity : FragmentActivity() {
                     val addr = pendingOpenAddress ?: return@LaunchedEffect
                     val repo = (application as com.redpantyhose.messages_minus.MessagesApplication).repository
                     val id = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                        repo.conversationIdForAddress(addr) ?: repo.getOrCreateConversationBlocking(addr)
+                        repo.conversationIdForAddress(addr).takeUnless { openPrivately }
+                            ?: repo.getOrCreateConversation(addr)
                     }
                     chatId = id
                     chatSearchQuery = null
                     navRoute = if (id > 0) "chat" else "list"
                     pendingOpenAddress = null
+                    openPrivately = false
                 }
 
                 androidx.compose.runtime.LaunchedEffect(pendingOpenConversationId) {
@@ -2495,7 +2499,10 @@ class MainActivity : FragmentActivity() {
      * first, so it opens the picker and carries the content to the chat.
      */
     private fun applyShareIntent(intent: Intent) {
-        recipientFromIntent(intent)?.let { pendingOpenAddress = it }
+        recipientFromIntent(intent)?.let {
+            pendingOpenAddress = it
+            openPrivately = true
+        }
         shareBodyFromIntent(intent)?.let { pendingShareBody = it }
         sharedMediaFromIntent(intent)?.let { pendingShareMedia = it }
         val hasContent = pendingShareBody.isNotBlank() || pendingShareMedia.isNotEmpty()

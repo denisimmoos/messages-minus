@@ -36,7 +36,7 @@ class QuickReplyReceiver : BroadcastReceiver() {
                 val convoId = com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveConversationId(
                     intent.getLongExtra(EXTRA_CONVERSATION_ID, -1L),
                     repo.conversationIdForAddress(address)
-                ) ?: repo.getOrCreateConversationBlocking(address)
+                ) ?: repo.getOrCreateConversation(address)
                 // Validate whichever SIM wins against the ones present: a
                 // stale id (SIM swapped out) must fall back to the system
                 // default, not reach createForSubscriptionId.

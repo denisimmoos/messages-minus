@@ -80,13 +80,14 @@ class ScheduledMessageSender : BroadcastReceiver() {
 
         /**
          * Sends to the chat the message was written in. A group is found by its
-         * id, because its address is only its first member's; a 1:1 by address,
-         * so a chat deleted meanwhile starts afresh.
+         * id, because its address is only its first member's. A 1:1 is found by
+         * address, so a chat deleted meanwhile starts afresh, and only ever as
+         * a private chat: a group with that person must not get the text.
          */
         internal suspend fun dispatch(context: Context, row: ScheduledMessage): Boolean {
             val repo = (context.applicationContext as MessagesApplication).repository
             val conversationId = row.conversationId.takeIf { repo.isGroup(it) }
-                ?: repo.getOrCreateConversationBlocking(row.address)
+                ?: repo.getOrCreateConversation(row.address)
             if (repo.conversationByIdSuspend(conversationId) == null) {
                 // The group is in Trash: nothing goes out, but the user is told.
                 NotificationHelper.showSendFailed(context, row.address)

@@ -1882,6 +1882,7 @@ class Repository(private val context: Context) {
         db.writableDatabase.execSQL(
             "DELETE FROM messages WHERE conversation_id IN (SELECT id FROM conversations WHERE deleted_at>0)"
         )
+        dropGroupSchedules("deleted_at>0")
         db.writableDatabase.execSQL("DELETE FROM conversations WHERE deleted_at>0")
         notifyChanged()
     }
@@ -2154,6 +2155,7 @@ class Repository(private val context: Context) {
                     "(SELECT id FROM conversations WHERE $sql)",
                 arg
             )
+            dropGroupSchedules(sql, arg)
             db.writableDatabase.execSQL("DELETE FROM conversations WHERE $sql", arg)
         }
         if (RetentionBucket.BLOCKED_SENDERS in buckets) {
@@ -2164,6 +2166,7 @@ class Repository(private val context: Context) {
                     "(SELECT id FROM conversations WHERE $sql)",
                 arg
             )
+            dropGroupSchedules(sql, arg)
             db.writableDatabase.execSQL("DELETE FROM conversations WHERE $sql", arg)
         }
         if (purged || stale.isNotEmpty()) notifyChanged()
@@ -2226,10 +2229,26 @@ class Repository(private val context: Context) {
         db.writableDatabase.execSQL(
             "DELETE FROM messages WHERE conversation_id=?", arrayOf(conversationId)
         )
+        dropGroupSchedules("id=?", arrayOf(conversationId.toString()))
         db.writableDatabase.execSQL(
             "DELETE FROM conversations WHERE id=?", arrayOf(conversationId)
         )
         notifyChanged()
+    }
+
+    /**
+     * Drops what is still scheduled for groups about to be deleted for good.
+     * The members go with the group, and the row's own address is only the
+     * first one's: sent later, the group's text would reach them privately.
+     */
+    private fun dropGroupSchedules(conversationsWhere: String, args: Array<String> = emptyArray()) {
+        db.writableDatabase.execSQL(
+            "DELETE FROM scheduled_messages WHERE conversation_id IN " +
+                "(SELECT conversation_id FROM conversation_recipients " +
+                "GROUP BY conversation_id HAVING count(*)>1) AND conversation_id IN " +
+                "(SELECT id FROM conversations WHERE $conversationsWhere)",
+            args
+        )
     }
 
     fun setReactionsSuspend(messageId: Long, reactions: Map<String, Int>) {
