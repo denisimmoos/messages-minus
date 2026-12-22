@@ -1,6 +1,5 @@
 package com.redpantyhose.messages_minus.ui
 
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -18,9 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -29,8 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -41,7 +36,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -85,22 +79,7 @@ fun GroupNameScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.startChatPage,
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.group_name_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
-                            stringResource(R.string.icon_back)
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.startChatPage
-                )
-            )
-        }
+        topBar = { StartChatTopBar(stringResource(R.string.group_name_title), onBack) }
     ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
             Column(
@@ -157,29 +136,11 @@ fun GroupNameScreen(
                             .height(52.dp)
                             .padding(start = 32.dp, end = 24.dp)
                     ) {
-                        BasicTextField(
-                            state = nameState,
-                            inputTransformation = truncateTo(GROUP_NAME_MAX),
-                            lineLimits = TextFieldLineLimits.SingleLine,
-                            textStyle = MaterialTheme.typography.bodyLarge.copy(
-                                color = MaterialTheme.colorScheme.onSurface
-                            ),
-                            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                            decorator = { inner ->
-                                Box {
-                                    if (name.isEmpty()) {
-                                        Text(
-                                            stringResource(R.string.group_name_field),
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                    inner()
-                                }
-                            },
-                            modifier = Modifier
-                                .weight(1f)
-                                .focusRequester(nameFocus)
+                        HintedTextField(
+                            nameState,
+                            stringResource(R.string.group_name_field),
+                            Modifier.weight(1f).focusRequester(nameFocus),
+                            inputTransformation = truncateTo(GROUP_NAME_MAX)
                         )
                         IconButton(onClick = { name = "" }, modifier = Modifier.size(32.dp)) {
                             Icon(

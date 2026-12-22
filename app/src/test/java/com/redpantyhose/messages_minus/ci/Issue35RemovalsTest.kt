@@ -124,7 +124,7 @@ class Issue35RemovalsTest {
             "LocalSettingsJump", "LocalSearchedSetting", "LocalSearchCardOffsets",
             "SettingsJump", "settingsJumpTarget", "onSearchNavigate"
         )) assertFalse("$gone is still in app/src/main", code.contains(gone))
-        assertTrue(src("ui/AdvancedSettingsScreen.kt").contains("Text(stringResource(R.string.settings_advanced_title))"))
+        assertTrue(src("ui/AdvancedSettingsScreen.kt").contains("SettingsTopBar(stringResource(R.string.settings_advanced_title), onBack)"))
     }
 
     @Test

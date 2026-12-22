@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.ui
 
+import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.getValue
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Box
@@ -25,11 +27,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.GroupAdd
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -114,6 +114,87 @@ internal fun contactMatchesQuery(name: String, number: String, query: String): B
     return digits.isNotEmpty() && number.filter { it.isDigit() }.contains(digits)
 }
 
+/** The bar of the three start-chat screens, painted like their page. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun StartChatTopBar(title: String, onBack: () -> Unit) {
+    TopAppBar(
+        title = { Text(title) },
+        navigationIcon = { BackButton(onBack) },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.startChatPage
+        )
+    )
+}
+
+/** The one-line "To" row: its label, then the [field]. */
+@Composable
+internal fun ToRow(field: @Composable RowScope.() -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(46.dp)
+            .padding(start = 20.dp, end = 18.dp)
+    ) {
+        Text(
+            stringResource(R.string.new_chat_to),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.width(18.dp))
+        field()
+    }
+}
+
+/** A one-line field without a frame. The [hint] sits behind the input, so the
+ *  caret is still painted while the field is empty. */
+@Composable
+internal fun HintedTextField(
+    state: TextFieldState,
+    hint: String,
+    modifier: Modifier = Modifier,
+    inputTransformation: InputTransformation? = null,
+    hintMaxLines: Int = Int.MAX_VALUE
+) {
+    BasicTextField(
+        state = state,
+        inputTransformation = inputTransformation,
+        lineLimits = TextFieldLineLimits.SingleLine,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(
+            color = MaterialTheme.colorScheme.onSurface
+        ),
+        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+        decorator = { inner ->
+            Box {
+                if (state.text.isEmpty()) {
+                    Text(
+                        hint,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = hintMaxLines,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                inner()
+            }
+        },
+        modifier = modifier
+    )
+}
+
+/** The number under a contact's name in the two pickers. */
+@Composable
+internal fun ContactNumberText(number: String) {
+    Text(
+        stringResource(R.string.contact_mobile, formatPhoneNumber(number)),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+    )
+}
+
 /**
  * Google Messages' New conversation, not a contact browser: the "To" field is
  * the whole screen. Typing filters people; a typed number offers "Send to" as
@@ -146,23 +227,9 @@ fun NewChatScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.startChatPage,
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.new_chat_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.startChatPage
-                )
-            )
-        }
+        topBar = { StartChatTopBar(stringResource(R.string.new_chat_title), onBack) }
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Spacer(Modifier.height(0.dp))
-
             Surface(
                 color = MaterialTheme.colorScheme.startChatField,
                 shape = RoundedCornerShape(28.dp),
@@ -173,43 +240,11 @@ fun NewChatScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp)
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(46.dp)
-                        .padding(start = 20.dp, end = 18.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.new_chat_to),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.width(18.dp))
-                    BasicTextField(
-                        state = queryState,
-                        lineLimits = TextFieldLineLimits.SingleLine,
-                        textStyle = MaterialTheme.typography.bodyLarge.copy(
-                            color = MaterialTheme.colorScheme.onSurface
-                        ),
-                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                        decorator = { inner ->
-                            // The hint sits behind the input so the caret is
-                            // still painted while the field is empty.
-                            Box {
-                                if (query.isEmpty()) {
-                                    Text(
-                                        stringResource(R.string.new_chat_hint),
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                inner()
-                            }
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .focusRequester(focusRequester)
+                ToRow {
+                    HintedTextField(
+                        queryState,
+                        stringResource(R.string.new_chat_hint),
+                        Modifier.weight(1f).focusRequester(focusRequester)
                     )
                 }
             }
@@ -321,13 +356,7 @@ fun NewChatScreen(
                                         WorkProfileBadge()
                                     }
                                 }
-                                Text(
-                                    stringResource(R.string.contact_mobile, formatPhoneNumber(contact.number)),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                ContactNumberText(contact.number)
                             }
                         }
                     }

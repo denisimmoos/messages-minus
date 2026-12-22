@@ -32,7 +32,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Call
@@ -42,7 +41,7 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PersonAdd
-import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -97,11 +96,7 @@ import com.redpantyhose.messages_minus.data.ContactLookup
 internal fun DetailsTopBar(onBack: () -> Unit) {
     TopAppBar(
         title = {},
-        navigationIcon = {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
-            }
-        }
+        navigationIcon = { BackButton(onBack) }
     )
 }
 
@@ -305,7 +300,7 @@ onBack: () -> Unit,
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                Icons.Rounded.PhotoCamera,
+                                Icons.Rounded.CameraAlt,
                                 contentDescription = stringResource(R.string.contact_group_photo),
                                 tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(17.dp)

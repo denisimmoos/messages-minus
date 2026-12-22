@@ -52,7 +52,7 @@ class ForwardPickerDirectionTest {
         assertTrue(
             "a typed number must not inherit the RTL window direction",
             picker.contains("BidiText.firstStrongDirection(query)") &&
-                picker.contains("textStyle = queryStyle")
+                picker.substringAfter("BareSearchField(").substringBefore("\n                )").trimEnd().endsWith(", queryStyle")
         )
     }
 

@@ -29,4 +29,9 @@ object MessageRestoreGuard {
 }
 
 /** A chat's messages that are in Archive or Trash on their own. */
-data class HiddenMessageCounts(val archived: Int, val trashed: Int)
+data class HiddenMessageCounts(val archived: Int, val trashed: Int) {
+    companion object {
+        fun sum(counts: List<HiddenMessageCounts>) =
+            HiddenMessageCounts(counts.sumOf { it.archived }, counts.sumOf { it.trashed })
+    }
+}

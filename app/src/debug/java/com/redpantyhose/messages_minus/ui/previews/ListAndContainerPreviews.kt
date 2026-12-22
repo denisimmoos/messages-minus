@@ -4,7 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.redpantyhose.messages_minus.data.SwipeAction
-import com.redpantyhose.messages_minus.ui.EmptyTrash
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DeleteOutline
+import com.redpantyhose.messages_minus.ui.EmptyFolder
 import com.redpantyhose.messages_minus.ui.GroupedRowList
 import com.redpantyhose.messages_minus.ui.ImageBubble
 import com.redpantyhose.messages_minus.ui.MmsSupportScreen
@@ -95,9 +97,10 @@ private fun SpamConversationsTabPreview() {
 @PreviewLightDark
 @Preview(name = "Trash empty state", showBackground = true, widthDp = 380, heightDp = 400)
 @Composable
-private fun EmptyTrashPreview() {
+private fun TrashEmptyStatePreview() {
     Stage {
-        EmptyTrash(
+        EmptyFolder(
+            icon = Icons.Outlined.DeleteOutline,
             title = "Trash is empty",
             message = "Deleted messages and conversations stay here for 30 days."
         )

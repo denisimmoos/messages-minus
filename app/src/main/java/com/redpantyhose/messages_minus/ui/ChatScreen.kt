@@ -122,7 +122,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -149,6 +148,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.geometry.Offset
@@ -387,6 +387,29 @@ internal fun ChatBubble(
             .joinToString(",") { if (it.direction == BidiText.Direction.RTL) "Rtl" else "Ltr" }
         android.util.Log.d("BubbleDirection", "id=${msg.id} dirs=$lines")
     }
+    // The message's text, on its own or as the caption under a picture.
+    val textBubble: @Composable (Shape, Modifier) -> Unit = { shape, modifier ->
+        Surface(
+            color = if (isSelected) cs.selectedBubble else if (msg.isMe) cs.outgoingBubble else cs.incomingBubble,
+            shape = shape,
+            border = if (isSearchFocus) BorderStroke(2.dp, cs.primary.copy(alpha = searchHighlightAlpha)) else null,
+            modifier = modifier.combinedClickable(
+                onClick = { onTap() },
+                onLongClick = { onLongPress() },
+                onDoubleClick = onDoubleTap
+            )
+        ) {
+            Text(
+                text = bodyText,
+                style = bodyStyle,
+                modifier = Modifier
+                    .padding(horizontal = 14.dp, vertical = 8.dp)
+                    .semantics {
+                        if (isSearchFocus) contentDescription = A11y.describe(bodyText.text, searchResultLabel)
+                    }
+            )
+        }
+    }
 
     if (senderName != null && !msg.isMe) {
         Row(
@@ -479,28 +502,7 @@ internal fun ChatBubble(
                             ImageBubble(uri = msg.mediaUri, isMe = msg.isMe)
                         }
                         if (msg.body.isNotBlank()) {
-                            Surface(
-                                color = if (isSelected) cs.selectedBubble else if (msg.isMe) cs.outgoingBubble else cs.incomingBubble,
-                                shape = RoundedCornerShape(16.dp),
-                                border = if (isSearchFocus) BorderStroke(2.dp, cs.primary.copy(alpha = searchHighlightAlpha)) else null,
-                                modifier = Modifier.widthIn(max = 260.dp).padding(top = 2.dp)
-                                    .combinedClickable(
-                                        onClick = { onTap() },
-                                        onLongClick = { onLongPress() },
-                                        onDoubleClick = onDoubleTap
-                                    )
-                            ) {
-                                Text(
-                                    text = bodyText,
-                                    style = bodyStyle,
-                                    modifier = Modifier
-                                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                                        .semantics {
-                                            if (isSearchFocus) contentDescription =
-                                                A11y.describe(bodyText.text, searchResultLabel)
-                                        }
-                                )
-                            }
+                            textBubble(RoundedCornerShape(16.dp), Modifier.widthIn(max = 260.dp).padding(top = 2.dp))
                         }
                     }
                 } else if (msg.mediaType == MmsSupport.KIND_CONTACT && showsMedia) {
@@ -523,27 +525,7 @@ internal fun ChatBubble(
                         onDoubleTap = onDoubleTap
                     )
                 } else {
-                    Surface(
-                        color = if (isSelected) cs.selectedBubble else if (msg.isMe) cs.outgoingBubble else cs.incomingBubble,
-                        shape = corners.toShape(),
-                        border = if (isSearchFocus) BorderStroke(2.dp, cs.primary.copy(alpha = searchHighlightAlpha)) else null,
-                        modifier = Modifier.widthIn(max = 300.dp).combinedClickable(
-                            onClick = { onTap() },
-                            onLongClick = { onLongPress() },
-                            onDoubleClick = onDoubleTap
-                        )
-                    ) {
-                        Text(
-                            text = bodyText,
-                            style = bodyStyle,
-                            modifier = Modifier
-                                .padding(horizontal = 14.dp, vertical = 8.dp)
-                                .semantics {
-                                    if (isSearchFocus) contentDescription =
-                                        A11y.describe(bodyText.text, searchResultLabel)
-                                }
-                        )
-                    }
+                    textBubble(corners.toShape(), Modifier.widthIn(max = 300.dp))
                 }
             }
 
@@ -2570,8 +2552,6 @@ internal fun ChatSearchBar(
     onNext: () -> Unit,
     onClose: () -> Unit
 ) {
-    val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusRequester.requestFocus() }
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.chatBar
@@ -2585,19 +2565,9 @@ internal fun ChatSearchBar(
             }
         },
         title = {
-            TextField(
-                value = query,
-                onValueChange = onQueryChange,
-                placeholder = { Text(stringResource(R.string.chat_search_hint)) },
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge,
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent
-                ),
-                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
+            HeaderSearchField(
+                query, onQueryChange, stringResource(R.string.chat_search_hint),
+                Modifier.fillMaxWidth(), MaterialTheme.typography.bodyLarge
             )
         },
         actions = {
@@ -2666,11 +2636,7 @@ internal fun ChatTopBar(
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.chatBar
         ),
-        navigationIcon = {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
-            }
-        },
+        navigationIcon = { BackButton(onBack) },
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -3756,19 +3722,9 @@ internal fun ForwardPicker(
         title = { Text(stringResource(R.string.chat_forward_to)) },
         text = {
             Column {
-                TextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    placeholder = { Text(stringResource(R.string.chat_search_contacts)) },
-                    singleLine = true,
-                    textStyle = queryStyle,
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent
-                    ),
-                    modifier = Modifier.fillMaxWidth()
+                BareSearchField(
+                    query, { query = it }, stringResource(R.string.chat_search_contacts),
+                    Modifier.fillMaxWidth(), queryStyle
                 )
                 Spacer(Modifier.height(8.dp))
                 LazyColumn(Modifier.heightIn(max = 300.dp)) {

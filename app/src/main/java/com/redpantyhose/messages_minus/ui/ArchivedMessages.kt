@@ -9,11 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
@@ -230,9 +226,7 @@ internal fun FolderThreadView(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
         ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
-            }
+            BackButton(onBack)
             if (first != null) {
                 PersonAvatar(first.address, size = 36.dp)
                 Spacer(Modifier.width(12.dp))
@@ -351,40 +345,22 @@ internal fun CleanedThreadView(
         )
     }
     deleteTarget?.let { target ->
-        AlertDialog(
-            onDismissRequest = { deleteTarget = null },
-            title = { Text(stringResource(R.string.trash_delete_message)) },
-            text = { DialogText(String.format(context.getString(R.string.trash_delete_forever_confirm), target.body)) },
-            confirmButton = {
-                TextButton(onClick = { onDeleteForever(target.id); deleteTarget = null }) {
-                    Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { deleteTarget = null }) { Text(stringResource(R.string.common_cancel)) }
-            }
+        ConfirmDeleteDialog(
+            title = stringResource(R.string.trash_delete_message),
+            text = String.format(context.getString(R.string.trash_delete_forever_confirm), target.body),
+            onConfirm = { onDeleteForever(target.id); deleteTarget = null },
+            onDismiss = { deleteTarget = null }
         )
     }
     if (deleteAll) {
-        AlertDialog(
-            onDismissRequest = { deleteAll = false },
-            title = { Text(stringResource(R.string.archive_delete_all)) },
-            text = {
-                DialogText(
-                    String.format(
-                        context.getString(R.string.folder_delete_all_confirm),
-                        senderLabel(first.name, first.address)
-                    )
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { messages.forEach { onDeleteForever(it.id) }; deleteAll = false }) {
-                    Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { deleteAll = false }) { Text(stringResource(R.string.common_cancel)) }
-            }
+        ConfirmDeleteDialog(
+            title = stringResource(R.string.archive_delete_all),
+            text = String.format(
+                context.getString(R.string.folder_delete_all_confirm),
+                senderLabel(first.name, first.address)
+            ),
+            onConfirm = { messages.forEach { onDeleteForever(it.id) }; deleteAll = false },
+            onDismiss = { deleteAll = false }
         )
     }
 }

@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,19 +28,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -109,26 +104,9 @@ fun NewGroupScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.startChatPage,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        stringResource(
-                            if (chosen.isEmpty()) R.string.new_group_title
-                            else R.string.new_group_mms_title
-                        )
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
-                            stringResource(R.string.icon_back)
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.startChatPage
-                )
+            StartChatTopBar(
+                stringResource(if (chosen.isEmpty()) R.string.new_group_title else R.string.new_group_mms_title),
+                onBack
             )
         }
     ) { padding ->
@@ -146,43 +124,12 @@ fun NewGroupScreen(
                         .heightIn(min = 46.dp)
                 ) {
                     if (chosen.isEmpty()) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(46.dp)
-                                .padding(start = 20.dp, end = 18.dp)
-                        ) {
-                            Text(
-                                stringResource(R.string.new_chat_to),
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Spacer(Modifier.width(18.dp))
-                            BasicTextField(
-                                state = queryState,
-                                lineLimits = TextFieldLineLimits.SingleLine,
-                                textStyle = MaterialTheme.typography.bodyLarge.copy(
-                                    color = MaterialTheme.colorScheme.onSurface
-                                ),
-                                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                                decorator = { inner ->
-                                    Box {
-                                        if (query.isEmpty()) {
-                                            Text(
-                                                stringResource(R.string.new_group_hint),
-                                                style = MaterialTheme.typography.bodyLarge,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
-                                        inner()
-                                    }
-                                },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .focusRequester(fieldFocus)
+                        ToRow {
+                            HintedTextField(
+                                queryState,
+                                stringResource(R.string.new_group_hint),
+                                Modifier.weight(1f).focusRequester(fieldFocus),
+                                hintMaxLines = 1
                             )
                         }
                     } else {
@@ -314,13 +261,7 @@ fun NewGroupScreen(
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Text(
-                                    stringResource(R.string.contact_mobile, formatPhoneNumber(contact.number)),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                ContactNumberText(contact.number)
                             }
                             if (contact.workProfile) {
                                 Spacer(Modifier.width(4.dp))

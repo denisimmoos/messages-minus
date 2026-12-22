@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.ErrorOutline
@@ -69,11 +68,7 @@ fun TransferLogScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.transfer_log_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
-                    }
-                },
+                navigationIcon = { BackButton(onBack) },
                 actions = {
                     if (entries.isNotEmpty()) {
                         IconButton(onClick = onClear) {

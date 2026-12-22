@@ -7,7 +7,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,21 +19,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -142,19 +134,7 @@ fun InboxSettingsScreen(
         // Same sheet as General settings: page and app bar are surfaceContainer,
         // rows are inset at the page background.
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        topBar = {
-            TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                ),
-                title = { Text(stringResource(R.string.settings_inbox_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
-                    }
-                }
-            )
-        }
+        topBar = { SettingsTopBar(stringResource(R.string.settings_inbox_title), onBack) }
     ) { padding ->
         Column(
             Modifier
@@ -281,23 +261,16 @@ fun InboxSettingsScreen(
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
                     DelayedSending.CHOICES.forEach { secs ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { pick(secs) }
-                                .heightIn(min = A11y.MIN_TOUCH_DP.dp)
-                        ) {
-                            RadioButton(selected = delayChoice == secs, onClick = { pick(secs) })
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                text = if (secs == DelayedSending.OFF) {
-                                    stringResource(R.string.settings_delay_off)
-                                } else {
-                                    context.getString(R.string.settings_countdown_placeholder, secs)
-                                }
-                            )
-                        }
+                        ChoiceRow(
+                            label = if (secs == DelayedSending.OFF) {
+                                stringResource(R.string.settings_delay_off)
+                            } else {
+                                context.getString(R.string.settings_countdown_placeholder, secs)
+                            },
+                            selected = delayChoice == secs,
+                            onSelect = { pick(secs) },
+                            modifier = Modifier.heightIn(min = A11y.MIN_TOUCH_DP.dp)
+                        )
                     }
                 }
             },
@@ -387,17 +360,7 @@ internal fun MapProviderDialog(
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
                 com.redpantyhose.messages_minus.data.MapProvider.entries.forEach { provider ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { pick(provider) }
-                            .heightIn(min = A11y.MIN_TOUCH_DP.dp)
-                    ) {
-                        RadioButton(selected = choice == provider, onClick = { pick(provider) })
-                        Spacer(Modifier.width(8.dp))
-                        Text(provider.brand ?: stringResource(R.string.settings_map_custom))
-                    }
+                    ChoiceRow(provider.brand ?: stringResource(R.string.settings_map_custom), selected = choice == provider, onSelect = { pick(provider) }, Modifier.heightIn(min = A11y.MIN_TOUCH_DP.dp))
                 }
                 if (choice == custom) {
                     androidx.compose.material3.OutlinedTextField(

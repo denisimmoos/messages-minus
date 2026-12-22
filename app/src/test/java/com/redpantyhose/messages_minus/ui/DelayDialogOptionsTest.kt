@@ -33,15 +33,27 @@ class DelayDialogOptionsTest {
         inboxScreen.substring(start, end)
     }
 
+    private val choiceRow: String by lazy {
+        val controls = File(main, "java/com/redpantyhose/messages_minus/ui/SharedControls.kt").readText()
+        val start = controls.indexOf("fun ChoiceRow(")
+        assertTrue("ChoiceRow not found in SharedControls", start >= 0)
+        controls.substring(start, controls.indexOf("\n}\n", start))
+    }
+
+    @Test
+    fun theDialogUsesTheSharedRow() {
+        assertTrue(delayDialog.contains("ChoiceRow("))
+    }
+
     @Test
     fun eachOptionRowFillsWidthNotHeight() {
         assertTrue(
             "delay option rows must be fillMaxWidth so they stack inside the dialog",
-            delayDialog.contains(".fillMaxWidth()")
+            choiceRow.contains(".fillMaxWidth()")
         )
         assertFalse(
             "a fillMaxSize() option row claims the whole dialog height and hides the rest",
-            delayDialog.contains(".fillMaxSize()")
+            (delayDialog + choiceRow).contains(".fillMaxSize()")
         )
     }
 
@@ -69,7 +81,7 @@ class DelayDialogOptionsTest {
     fun theWholeRowSelectsTheOption() {
         assertTrue(
             "tapping the row, not only the radio, must pick the delay",
-            delayDialog.contains(".clickable")
+            choiceRow.contains(".clickable(onClick = onSelect)")
         )
     }
 }

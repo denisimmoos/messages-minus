@@ -67,6 +67,24 @@ internal fun FolderChatList(
     }
 }
 
+/** Asks before [chats] go for good; [cascade] says which hidden messages go with them. */
+@Composable
+internal fun DeleteChatsDialog(
+    chats: List<Conversation>,
+    cascade: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val names = chats.joinToString(", ") { senderLabel(it.name, it.address) }
+    val question = String.format(LocalContext.current.getString(R.string.trash_delete_forever_confirm), names)
+    ConfirmDeleteDialog(
+        title = stringResource(R.string.trash_delete_conversation),
+        text = if (cascade.isEmpty()) question else "$question\n\n$cascade",
+        onConfirm = onConfirm,
+        onDismiss = onDismiss
+    )
+}
+
 /** The bar that replaces a folder's title while chats are selected: the
  *  folder's way back ([primaryIcon]), Delete forever and Select all. */
 @Composable

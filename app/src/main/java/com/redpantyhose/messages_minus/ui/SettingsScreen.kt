@@ -36,7 +36,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -44,15 +43,11 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.ui.unit.Dp
@@ -212,23 +207,7 @@ fun SettingsScreen(
         // Google Messages paints the settings sheet a step lighter than the rest
         // of the app and insets the rows into it: page #1E1F20, row #131314.
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        topBar = {
-            TopAppBar(
-                // GM paints the app bar with the sheet, not with the page: the
-                // title band is #1E1F20 like the gaps, and only the rows are
-                // inset at #131314. Left at the default role it was the one
-                // black band that made the screen read darker than GM.
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                ),
-                title = { Text(stringResource(R.string.settings_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
-                    }
-                }
-            )
-        }
+        topBar = { SettingsTopBar(stringResource(R.string.settings_title), onBack) }
     ) { padding ->
         val pageColor = MaterialTheme.colorScheme.surfaceContainer
         val rowColor = MaterialTheme.colorScheme.background
@@ -457,20 +436,7 @@ fun SettingsScreen(
                         SettingsStore.THEME_DARK to stringResource(R.string.settings_theme_dark)
                     )
                     options.forEach { (value, label) ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { vm.setTheme(value) }
-                                .padding(vertical = 4.dp)
-                        ) {
-                            RadioButton(
-                                selected = themeMode == value,
-                                onClick = { vm.setTheme(value) }
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(label)
-                        }
+                        ChoiceRow(label, selected = themeMode == value, onSelect = { vm.setTheme(value) }, Modifier.padding(vertical = 4.dp))
                     }
                 }
             },
@@ -499,20 +465,7 @@ fun SettingsScreen(
             text = {
                 Column {
                     options.forEach { (id, label) ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { selected = id }
-                                .padding(vertical = 4.dp)
-                        ) {
-                            RadioButton(
-                                selected = selected == id,
-                                onClick = { selected = id }
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(label)
-                        }
+                        ChoiceRow(label, selected = selected == id, onSelect = { selected = id }, Modifier.padding(vertical = 4.dp))
                     }
                 }
             },
@@ -773,24 +726,7 @@ fun SettingsScreen(
                                 PeriodicBackupScheduler.INTERVAL_DAILY to stringResource(R.string.settings_periodic_backup_daily),
                                 PeriodicBackupScheduler.INTERVAL_WEEKLY to stringResource(R.string.settings_periodic_backup_weekly)
                             ).forEach { (value, label) ->
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable {
-                                            setBackupInterval(value)
-                                        }
-                                        .padding(vertical = 4.dp)
-                                ) {
-                                    RadioButton(
-                                        selected = backupInterval == value,
-                                        onClick = {
-                                            setBackupInterval(value)
-                                        }
-                                    )
-                                    Spacer(Modifier.width(8.dp))
-                                    Text(label)
-                                }
+                                ChoiceRow(label, selected = backupInterval == value, onSelect = { setBackupInterval(value) }, Modifier.padding(vertical = 4.dp))
                             }
                         }
                     }

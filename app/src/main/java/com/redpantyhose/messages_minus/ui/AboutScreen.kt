@@ -24,21 +24,15 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.ui.window.Dialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -254,22 +248,7 @@ internal fun AboutScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        topBar = {
-            TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                ),
-                title = { Text(stringResource(R.string.settings_about_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
-                            stringResource(R.string.icon_back)
-                        )
-                    }
-                }
-            )
-        }
+        topBar = { SettingsTopBar(stringResource(R.string.settings_about_title), onBack) }
     ) { padding ->
         Column(
             modifier = Modifier
@@ -322,111 +301,89 @@ internal fun AboutScreen(
         // into a ragged block with Cancel stranded underneath. A dialog that
         // states the privacy contract deserves full-width buttons in the order
         // they are likely to be read.
-        Dialog(onDismissRequest = { issueDialog = false }) {
-            Surface(
-                shape = RoundedCornerShape(28.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh
+        CardDialog(stringResource(R.string.about_issue_title), onDismiss = { issueDialog = false }) {
+            Spacer(Modifier.height(16.dp))
+            DialogText(
+                stringResource(R.string.about_diagnostics_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(24.dp))
+            Button(
+                onClick = {
+                    issueDialog = false
+                    requestDiagnostics { report ->
+                        val body = diagnosticsForIssue(report)
+                        android.util.Log.d(
+                            "AboutAction",
+                            "issue body=${body.length} limit=${AboutLinks.ISSUE_BODY_LIMIT}"
+                        )
+                        openAboutUrl(context, AboutLinks.issueUrl(issueTitle, body))
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Column(Modifier.padding(24.dp)) {
-                    Text(
-                        stringResource(R.string.about_issue_title),
-                        style = MaterialTheme.typography.headlineSmall
-                    )
-                    Spacer(Modifier.height(16.dp))
-                    DialogText(
-                        stringResource(R.string.about_diagnostics_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.height(24.dp))
-                    Button(
-                        onClick = {
-                            issueDialog = false
-                            requestDiagnostics { report ->
-                                val body = diagnosticsForIssue(report)
-                                android.util.Log.d(
-                                    "AboutAction",
-                                    "issue body=${body.length} limit=${AboutLinks.ISSUE_BODY_LIMIT}"
-                                )
-                                openAboutUrl(context, AboutLinks.issueUrl(issueTitle, body))
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.about_open_with_diagnostics))
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    TextButton(
-                        onClick = {
-                            issueDialog = false
-                            openAboutUrl(context, AboutLinks.issueUrl(issueTitle, ""))
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.about_open_without))
-                    }
-                    TextButton(
-                        onClick = { issueDialog = false },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.common_cancel))
-                    }
-                }
+                Text(stringResource(R.string.about_open_with_diagnostics))
+            }
+            Spacer(Modifier.height(8.dp))
+            TextButton(
+                onClick = {
+                    issueDialog = false
+                    openAboutUrl(context, AboutLinks.issueUrl(issueTitle, ""))
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.about_open_without))
+            }
+            TextButton(
+                onClick = { issueDialog = false },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.common_cancel))
             }
         }
     }
 
     if (licencesDialog) {
-        Dialog(onDismissRequest = { licencesDialog = false }) {
-            Surface(
-                shape = RoundedCornerShape(28.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh
-            ) {
-                Column(Modifier.padding(24.dp)) {
+        CardDialog(stringResource(R.string.about_licences_title), onDismiss = { licencesDialog = false }) {
+            Spacer(Modifier.height(8.dp))
+            DialogText(
+                stringResource(R.string.about_licences_intro),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(20.dp))
+            for ((licence, libraries) in AboutLinks.LICENCES) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                ) {
                     Text(
-                        stringResource(R.string.about_licences_title),
-                        style = MaterialTheme.typography.headlineSmall
+                        licence,
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                     )
-                    Spacer(Modifier.height(8.dp))
-                    DialogText(
-                        stringResource(R.string.about_licences_intro),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.height(20.dp))
-                    for ((licence, libraries) in AboutLinks.LICENCES) {
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        ) {
-                            Text(
-                                licence,
-                                style = MaterialTheme.typography.labelLarge,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                            )
-                        }
-                        Spacer(Modifier.height(10.dp))
-                        for (library in libraries) {
-                            Row(Modifier.padding(vertical = 3.dp)) {
-                                Text(
-                                    "•",
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Spacer(Modifier.width(10.dp))
-                                Text(library, style = MaterialTheme.typography.bodyLarge)
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(20.dp))
-                    TextButton(
-                        onClick = { licencesDialog = false },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.common_ok))
+                }
+                Spacer(Modifier.height(10.dp))
+                for (library in libraries) {
+                    Row(Modifier.padding(vertical = 3.dp)) {
+                        Text(
+                            "•",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(library, style = MaterialTheme.typography.bodyLarge)
                     }
                 }
+            }
+            Spacer(Modifier.height(20.dp))
+            TextButton(
+                onClick = { licencesDialog = false },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.common_ok))
             }
         }
     }

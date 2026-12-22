@@ -8,40 +8,30 @@ import androidx.compose.runtime.rememberUpdatedState
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.automirrored.rounded.Undo
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.Conversation
@@ -100,8 +90,7 @@ fun TrashScreen(
     LaunchedEffect(deleteTargets) {
         deleteCounts = null
         if (deleteTargets.isEmpty()) return@LaunchedEffect
-        val counts = deleteTargets.map { vm.hiddenMessageCounts(it) }
-        deleteCounts = HiddenMessageCounts(counts.sumOf { it.archived }, counts.sumOf { it.trashed })
+        deleteCounts = HiddenMessageCounts.sum(deleteTargets.map { vm.hiddenMessageCounts(it) })
     }
 
     BackHandler {
@@ -138,11 +127,7 @@ fun TrashScreen(
             } else {
                 TopAppBar(
                     title = { Text(stringResource(R.string.trash_title)) },
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
-                        }
-                    },
+                    navigationIcon = { BackButton(onBack) },
                     actions = {
                         AutoDeleteDurationAction(
                             days = trashDays,
@@ -197,9 +182,10 @@ fun TrashScreen(
                     modifier = Modifier.weight(1f)
                 )
             } else if (conversations.isEmpty()) {
-                EmptyTrash(
-                    title = stringResource(R.string.trash_empty_is_empty),
-                    message = stringResource(R.string.trash_empty_message)
+                EmptyFolder(
+                    Icons.Outlined.DeleteOutline,
+                    stringResource(R.string.trash_empty_is_empty),
+                    stringResource(R.string.trash_empty_message)
                 )
             } else {
                 FolderHint(stringResource(R.string.trash_empty_message))
@@ -215,92 +201,33 @@ fun TrashScreen(
         }
 
         if (showEmptyTrashDialog) {
-            AlertDialog(
-                onDismissRequest = { showEmptyTrashDialog = false },
-                title = { Text(stringResource(R.string.trash_empty)) },
-                text = {
-                    DialogText(
-                        context.resources.getQuantityString(R.plurals.trash_empty_confirm, conversations.size + messages.size, conversations.size + messages.size)
-                    )
+            val count = conversations.size + messages.size
+            ConfirmDeleteDialog(
+                title = stringResource(R.string.trash_empty),
+                text = context.resources.getQuantityString(R.plurals.trash_empty_confirm, count, count),
+                confirmLabel = stringResource(R.string.trash_empty),
+                onConfirm = {
+                    vm.emptyTrash()
+                    vm.emptyMessageTrash()
+                    showEmptyTrashDialog = false
+                    Toast.makeText(context, context.getString(R.string.trash_emptied), Toast.LENGTH_SHORT).show()
                 },
-                confirmButton = {
-                    TextButton(onClick = {
-                        vm.emptyTrash()
-                        vm.emptyMessageTrash()
-                        showEmptyTrashDialog = false
-                        Toast.makeText(context, context.getString(R.string.trash_emptied), Toast.LENGTH_SHORT).show()
-                    }) {
-                        Text(stringResource(R.string.trash_empty), color = MaterialTheme.colorScheme.error)
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showEmptyTrashDialog = false }) {
-                        Text(stringResource(R.string.common_cancel))
-                    }
-                }
+                onDismiss = { showEmptyTrashDialog = false }
             )
         }
 
         if (deleteTargets.isNotEmpty()) {
-            val names = conversations.filter { it.id in deleteTargets }
-                .joinToString(", ") { senderLabel(it.name, it.address) }
-            val cascade = cascadeDeleteText(deleteCounts)
-            AlertDialog(
-                onDismissRequest = { deleteTargets = emptyList() },
-                title = { Text(stringResource(R.string.trash_delete_conversation)) },
-                text = {
-                    DialogText(
-                        (String.format(context.getString(R.string.trash_delete_forever_confirm), names) +
-                            if (cascade.isEmpty()) "" else "\n\n$cascade")
-                    )
+            DeleteChatsDialog(
+                chats = conversations.filter { it.id in deleteTargets },
+                cascade = cascadeDeleteText(deleteCounts),
+                onConfirm = {
+                    deleteTargets.forEach { vm.deleteForever(it) }
+                    deleteTargets = emptyList()
+                    selected = emptySet()
+                    Toast.makeText(context, context.getString(R.string.toast_trash_deleted), Toast.LENGTH_SHORT).show()
                 },
-                confirmButton = {
-                    TextButton(onClick = {
-                        deleteTargets.forEach { vm.deleteForever(it) }
-                        deleteTargets = emptyList()
-                        selected = emptySet()
-                        Toast.makeText(context, context.getString(R.string.toast_trash_deleted), Toast.LENGTH_SHORT).show()
-                    }) {
-                        Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error)
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { deleteTargets = emptyList() }) {
-                        Text(stringResource(R.string.common_cancel))
-                    }
-                }
+                onDismiss = { deleteTargets = emptyList() }
             )
         }
-    }
-}
-
-@Composable
-internal fun EmptyTrash(title: String, message: String) {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .padding(horizontal = 48.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Icon(
-            Icons.Outlined.DeleteOutline,
-            contentDescription = null,
-            modifier = Modifier.size(64.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.height(16.dp))
-        Text(
-            title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Medium
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            message,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
     }
 }

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.automirrored.rounded.Undo
@@ -24,9 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -46,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.Conversation
+import com.redpantyhose.messages_minus.data.HiddenMessageCounts
 
 /** The Spam folder: chats from numbers marked as spam with "Keep in the
  *  Spam folder". Numbers marked "Delete as they arrive" never store anything,
@@ -66,16 +64,13 @@ fun SpamBlockedScreen(
     var selected by remember { mutableStateOf(emptySet<Long>()) }
     var openChatId by rememberSaveable { mutableStateOf<Long?>(null) }
     var deleteTargets by remember { mutableStateOf<List<Conversation>>(emptyList()) }
-    var deleteCounts by remember { mutableStateOf<com.redpantyhose.messages_minus.data.HiddenMessageCounts?>(null) }
+    var deleteCounts by remember { mutableStateOf<HiddenMessageCounts?>(null) }
     // The same cascade lines as Trash (#25): archived or trashed messages of
     // the chat go with it, and the dialog says how many.
     LaunchedEffect(deleteTargets) {
         deleteCounts = null
         if (deleteTargets.isEmpty()) return@LaunchedEffect
-        val counts = deleteTargets.map { vm.hiddenMessageCounts(it.id) }
-        deleteCounts = com.redpantyhose.messages_minus.data.HiddenMessageCounts(
-            counts.sumOf { it.archived }, counts.sumOf { it.trashed }
-        )
+        deleteCounts = HiddenMessageCounts.sum(deleteTargets.map { vm.hiddenMessageCounts(it.id) })
     }
 
     val visibleIds = blockedConversations.map { it.id }
@@ -123,11 +118,7 @@ fun SpamBlockedScreen(
             } else {
                 TopAppBar(
                     title = { Text(stringResource(R.string.conversations_spam_blocked)) },
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.icon_back))
-                        }
-                    },
+                    navigationIcon = { BackButton(onBack) },
                     actions = {
                         AutoDeleteDurationAction(
                             days = spamDays,
@@ -180,59 +171,41 @@ fun SpamBlockedScreen(
     }
 
     if (deleteTargets.isNotEmpty()) {
-        val names = deleteTargets.joinToString(", ") { senderLabel(it.name, it.address) }
-        val cascade = cascadeDeleteText(deleteCounts)
-        AlertDialog(
-            onDismissRequest = { deleteTargets = emptyList() },
-            title = { Text(stringResource(R.string.trash_delete_conversation)) },
-            text = {
-                DialogText(
-                    String.format(context.getString(R.string.trash_delete_forever_confirm), names) +
-                        if (cascade.isEmpty()) "" else "\n\n$cascade"
-                )
+        DeleteChatsDialog(
+            chats = deleteTargets,
+            cascade = cascadeDeleteText(deleteCounts),
+            onConfirm = {
+                deleteTargets.forEach { vm.deleteSpamConversation(it.id) }
+                deleteTargets = emptyList()
+                selected = emptySet()
+                Toast.makeText(context, context.getString(R.string.spam_conversation_deleted), Toast.LENGTH_SHORT).show()
             },
-            confirmButton = {
-                TextButton(onClick = {
-                    deleteTargets.forEach { vm.deleteSpamConversation(it.id) }
-                    deleteTargets = emptyList()
-                    selected = emptySet()
-                    Toast.makeText(context, context.getString(R.string.spam_conversation_deleted), Toast.LENGTH_SHORT).show()
-                }) {
-                    Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { deleteTargets = emptyList() }) { Text(stringResource(R.string.common_cancel)) }
-            }
+            onDismiss = { deleteTargets = emptyList() }
         )
     }
 
     if (showEmptyDialog) {
         val count = blockedConversations.size
-        AlertDialog(
-            onDismissRequest = { showEmptyDialog = false },
-            title = { Text(stringResource(R.string.spam_empty)) },
-            text = { DialogText(context.resources.getQuantityString(R.plurals.spam_empty_confirm, count, count)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    vm.emptySpam()
-                    Toast.makeText(context, context.getString(R.string.spam_conversations_cleared), Toast.LENGTH_SHORT).show()
-                    showEmptyDialog = false
-                }) {
-                    Text(stringResource(R.string.spam_empty), color = MaterialTheme.colorScheme.error)
-                }
+        ConfirmDeleteDialog(
+            title = stringResource(R.string.spam_empty),
+            text = context.resources.getQuantityString(R.plurals.spam_empty_confirm, count, count),
+            confirmLabel = stringResource(R.string.spam_empty),
+            onConfirm = {
+                vm.emptySpam()
+                Toast.makeText(context, context.getString(R.string.spam_conversations_cleared), Toast.LENGTH_SHORT).show()
+                showEmptyDialog = false
             },
-            dismissButton = {
-                TextButton(onClick = { showEmptyDialog = false }) {
-                    Text(stringResource(R.string.common_cancel))
-                }
-            }
+            onDismiss = { showEmptyDialog = false }
         )
     }
 }
 
 @Composable
-internal fun EmptyFolder(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String) {
+internal fun EmptyFolder(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    message: String? = null
+) {
     Column(
         Modifier
             .fillMaxSize()
@@ -248,10 +221,19 @@ internal fun EmptyFolder(icon: androidx.compose.ui.graphics.vector.ImageVector, 
         )
         Spacer(Modifier.height(16.dp))
         Text(
-            text,
+            title,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center
         )
+        if (message != null) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
     }
 }
