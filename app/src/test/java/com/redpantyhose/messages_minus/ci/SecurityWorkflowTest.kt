@@ -70,6 +70,13 @@ class SecurityWorkflowTest {
         assertTrue("security.yml must run codeql-action/analyze, found $actions", actions.contains("analyze"))
     }
 
+    @Test
+    fun theScanHasOnlyTheJobsDenisKept() {
+        val jobs = File(workflowsDir, "security.yml").readText().substringAfter("\njobs:\n")
+        val names = Regex("""(?m)^  (\w+):$""").findAll(jobs).map { it.groupValues[1] }.toList()
+        assertEquals(listOf("codeql", "semgrep", "trivy"), names)
+    }
+
     /**
      * The Kotlin version cap must clear the compiler Gradle bundles for its
      * Kotlin DSL, not just the project's own Kotlin, because the extractor sees
