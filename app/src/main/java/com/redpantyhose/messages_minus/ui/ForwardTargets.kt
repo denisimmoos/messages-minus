@@ -4,8 +4,13 @@ import com.redpantyhose.messages_minus.data.AddressIdentity
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.PhoneNumberUtils
 
-/** One row in the forward picker: a person, or a bare number the user typed. */
-data class ForwardTarget(val name: String?, val number: String)
+/**
+ * One row in the forward picker: a person, a bare number the user typed, or a
+ * [group]. A group's [number] is only its first member's.
+ */
+data class ForwardTarget(val name: String?, val number: String, val group: Conversation? = null) {
+    val key: String get() = group?.let { "group:${it.id}" } ?: number
+}
 
 /**
  * Who a message can be forwarded to.
@@ -48,6 +53,17 @@ object ForwardTargets {
             }
         }
         conversations.sortedByDescending { it.timestamp }.forEach { conversation ->
+            if (conversation.members.size > 1) {
+                val target = ForwardTarget(
+                    ContactDetails.listLabel(
+                        conversation.groupTitle, conversation.name, conversation.address, conversation.display
+                    ),
+                    conversation.address,
+                    conversation
+                )
+                rows[target.key] = target
+                return@forEach
+            }
             val key = keyOf(conversation.address, region)
             val name = conversation.name.ifBlank { null }
             // A sender ID has no number to dial, so an SMS to it never leaves
@@ -79,6 +95,7 @@ object ForwardTargets {
     private fun matches(target: ForwardTarget, query: String, queryDigits: String): Boolean {
         if (query.isBlank()) return true
         if (target.name?.contains(query, ignoreCase = true) == true) return true
+        if (target.group != null) return false
         val number = digits(target.number)
         return queryDigits.isNotEmpty() && (number.contains(queryDigits) || queryDigits.contains(number))
     }

@@ -55,6 +55,19 @@ class ForwardTargetsTest {
         assertEquals("Alex", rows.first { it.number == "+1555771010" }.name)
     }
 
+    /** A group used to be listed under its first member and sent to them alone. */
+    @Test
+    fun aGroupIsItsOwnTargetBesideItsFirstMember() {
+        val group = convo("+1555771010", "Alex", 7L)
+            .copy(groupTitle = "Roadtrip", members = listOf("+1555771010", "+1555775020"))
+        val rows = ForwardTargets.build(contacts, listOf(group, convo("+1555771010", "Alex", 5L)), "")
+        assertEquals(1, rows.count { it.name == "Alex" && it.group == null })
+        assertEquals(7L, rows.single { it.group != null }.group?.id)
+        assertEquals("rows need distinct keys", rows.size, rows.map { it.key }.toSet().size)
+        assertEquals(7L, ForwardTargets.build(contacts, listOf(group), "road").single().group?.id)
+        assertTrue(ForwardTargets.build(contacts, listOf(group), "1555771010").none { it.group != null })
+    }
+
     @Test
     fun conversationsAreOfferedMostRecentFirst() {
         val convos = listOf(convo("+15551110001", "Old", 1L), convo("+15551110002", "New", 9L))

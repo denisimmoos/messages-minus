@@ -2375,14 +2375,17 @@ fun ChatScreen(
         ForwardPicker(
             contacts = vmContacts,
             conversations = vmConversations,
-            onPick = { address, name ->
+            onPick = { target ->
                 showForwardPicker = false
-                val targets = forwardingMessageIds
-                vm.openOrCreate(address, name) { targetId ->
-                    vm.forwardMessages(targets, targetId)
+                val messageIds = forwardingMessageIds
+                val forward = { targetId: Long ->
+                    vm.forwardMessages(messageIds, targetId)
                     forwardingMessageIds = emptyList()
                     Toast.makeText(context, context.getString(R.string.chat_forwarded), Toast.LENGTH_SHORT).show()
                 }
+                val group = target.group
+                if (group != null) forward(group.id)
+                else vm.openOrCreate(target.number, target.name.orEmpty(), forward)
             },
             onDismiss = {
                 showForwardPicker = false
@@ -3720,7 +3723,7 @@ internal fun SimPickerDialog(
 internal fun ForwardPicker(
     contacts: List<Contact>,
     conversations: List<Conversation>,
-    onPick: (String, String) -> Unit,
+    onPick: (ForwardTarget) -> Unit,
     onDismiss: () -> Unit
 ) {
     var query by remember { mutableStateOf("") }
@@ -3764,15 +3767,27 @@ internal fun ForwardPicker(
                 )
                 Spacer(Modifier.height(8.dp))
                 LazyColumn(Modifier.heightIn(max = 300.dp)) {
-                    items(targets, key = { it.number }) { target ->
+                    items(targets, key = { it.key }) { target ->
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { onPick(target.number, target.name.orEmpty()) }
+                                .clickable { onPick(target) }
                                 .padding(vertical = 8.dp)
                         ) {
-                            PersonAvatar(target.number, size = 36.dp)
+                            val group = target.group
+                            if (group != null) {
+                                ConversationAvatar(
+                                    name = group.name,
+                                    address = group.address,
+                                    groupTitle = group.groupTitle,
+                                    size = 36.dp,
+                                    photoModel = group.groupAvatar.takeIf { it.isNotBlank() },
+                                    memberAddresses = group.members
+                                )
+                            } else {
+                                PersonAvatar(target.number, size = 36.dp)
+                            }
                             Spacer(Modifier.width(12.dp))
                             val name = target.name
                             Column {
@@ -3787,7 +3802,7 @@ internal fun ForwardPicker(
                                     ),
                                     fontWeight = FontWeight.Medium
                                 )
-                                if (name != null) {
+                                if (name != null && group == null) {
                                     Text(
                                         formatPhoneNumber(target.number),
                                         style = MaterialTheme.typography.bodySmall,

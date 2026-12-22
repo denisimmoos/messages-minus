@@ -76,7 +76,7 @@ class ForwardNumberDisplayTest {
         )
         assertTrue(
             "the picker must still send the stored number, not the painted one",
-            picker.contains("onPick(target.number"),
+            source.contains("vm.openOrCreate(target.number,"),
         )
     }
 }
