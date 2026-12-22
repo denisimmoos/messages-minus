@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.net.Uri
 import android.provider.Telephony
 import com.redpantyhose.messages_minus.mms.pdu.CharacterSets
+import com.redpantyhose.messages_minus.mms.pdu.EncodedStringValue
 
 internal class MmsProviderReader(private val resolver: ContentResolver) {
     data class Message(
@@ -43,8 +44,11 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
                     val timestamp = MmsSupport.milliseconds(cursor.getLong(2)) ?: continue
                     val threadId = cursor.getLong(1)
                     val participants = threads[threadId].orEmpty()
-                    val address = MmsSupport.peer(box, addresses(id), participants.size)
-                        ?: unknownSender.takeIf { box == Telephony.Mms.MESSAGE_BOX_INBOX }
+                    val addresses = addresses(id)
+                    // Without any address row the message is still being stored:
+                    // the next pass reads it whole.
+                    val address = MmsSupport.peer(box, addresses, participants.size)
+                        ?: unknownSender.takeIf { box == Telephony.Mms.MESSAGE_BOX_INBOX && addresses.isNotEmpty() }
                     if (address == null) {
                         android.util.Log.i("RepoSync", "MMS skipped: group or unverified phone participants")
                         continue
@@ -124,7 +128,7 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
                         .split(Regex("\\s+"))
                         .mapNotNull { it.trim().toLongOrNull() }
                         .mapNotNull { addresses[it] }
-                        .filter { it.isNotBlank() }
+                        .filter { it.isNotBlank() && it != EncodedStringValue.INSERT_ADDRESS_TOKEN_STR }
                         .distinct()
                     if (members.isNotEmpty()) out[threadId] = members
                 }

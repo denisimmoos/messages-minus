@@ -157,7 +157,9 @@ fun ConversationsScreen(
     vm: AppViewModel,
     onOpenConversation: (Long, String) -> Unit,
     onNewChat: () -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    /** False while a chat or another page is open, which Back belongs to then. */
+    inFront: Boolean
 ) {
     val reduceMotion = LocalReduceMotion.current
     val conversations by remember(vm) { vm.conversations }.collectAsStateWithLifecycle(emptyList())
@@ -305,19 +307,19 @@ fun ConversationsScreen(
             if (scrolling) userScrolledAway = !(index == 0 && offset == 0)
         }
     }
-    BackHandler(enabled = selectionActive) {
+    BackHandler(enabled = inFront && selectionActive) {
         endSelection()
     }
-    BackHandler(enabled = !selectionActive && searching) {
+    BackHandler(enabled = inFront && !selectionActive && searching) {
         searching = false
         query = ""
     }
-    BackHandler(enabled = !selectionActive && !searching && showArchived) {
+    BackHandler(enabled = inFront && !selectionActive && !searching && showArchived) {
         showArchived = false
     }
     // One Back from the inbox closes the app: no "press again to exit", which
     // only ever made the first press look like it did nothing.
-    BackHandler(enabled = !selectionActive && !searching && !showArchived) {
+    BackHandler(enabled = inFront && !selectionActive && !searching && !showArchived) {
         (context as? Activity)?.finish()
     }
 

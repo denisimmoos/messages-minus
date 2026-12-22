@@ -6,9 +6,9 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 /**
  * What waits in each chat's composer, and the photo a camera was asked for.
  *
- * It belongs to the view model, not to the chat screen: turning the phone,
- * opening contact details or the app lock all throw the screen away. Main
- * thread only.
+ * It belongs to the app, not to the chat screen or the activity: turning the
+ * phone, contact details and the app lock throw the screen away, and Back from
+ * the list ends the activity. Main thread only.
  */
 internal class PendingAttachments<T : Any>(
     private val write: (T) -> String,
@@ -22,6 +22,16 @@ internal class PendingAttachments<T : Any>(
     fun of(chatId: Long): SnapshotStateList<T> {
         used = true
         return waiting.getOrPut(chatId) { mutableStateListOf() }
+    }
+
+    fun waitsIn(chatId: Long): Boolean = waiting[chatId]?.isNotEmpty() == true
+
+    /** Empties every chat, in place because a screen may hold its list, and returns what waited. */
+    fun clear(): List<T> {
+        val dropped = waiting.values.flatten() + captures.values
+        waiting.values.forEach { it.clear() }
+        captures.clear()
+        return dropped
     }
 
     /** Guards the send of this chat's attachments, also across a rebuilt screen. */

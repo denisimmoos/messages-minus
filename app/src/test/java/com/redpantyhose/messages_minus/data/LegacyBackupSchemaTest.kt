@@ -95,6 +95,14 @@ class LegacyBackupSchemaTest {
     )
 
     @Test
+    fun aConversationOlderThanTheTrashIsNotInIt() {
+        val columns = LegacyBackupSchema.conversationsQuery(preBlockColumns - "deleted_at")
+            .removePrefix("SELECT ").substringBefore(" FROM").split(",")
+        assertEquals(18, columns.size)
+        assertEquals("0", columns[11])
+    }
+
+    @Test
     fun aPreBlocklistConversationsQueryUsesLiteralsAndKeepsItsShape() {
         val q = LegacyBackupSchema.conversationsQuery(preBlockColumns)
         assertFalse("must not select a column the file lacks: $q", "blocked" in q)

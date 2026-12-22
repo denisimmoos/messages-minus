@@ -318,8 +318,7 @@ internal object MmsDownloader {
             MmsTrace.i(TAG, "MMS download for $key is still running, not requested again")
             return false
         }
-        val large = !userInitiated && row.sizeBytes > MAX_AUTO_DOWNLOAD_BYTES &&
-            budget(context).attempts(key) == 0
+        val large = !userInitiated && row.sizeBytes > MAX_AUTO_DOWNLOAD_BYTES && !budget(context).asked(key)
         if (large) {
             MmsTrace.i(TAG, "MMS $key is large (announced ${row.sizeBytes}B), left to the user")
             if (budget(context).fail(key)) MmsDownloadNotice.fail(context, row.id, large = true)
@@ -357,7 +356,7 @@ internal object MmsDownloader {
         val key = MmsSupport.messageContentUri(row.id)
         val budget = budget(context)
         // A message the user already asked for keeps its automatic retries.
-        val asked = userInitiated || budget.attempts(key) > 0
+        val asked = userInitiated || budget.asked(key)
         if (!autoRequestAllowed(roaming, if (asked) -1 else row.sizeBytes, userInitiated)) {
             MmsTrace.i(
                 TAG,
@@ -598,6 +597,23 @@ internal object MmsDownloader {
     }
 
     /**
+     * A reboot or an app update clears the shade and ends the transfers: failure
+     * notices the user has not swiped away come back, because their tap is the only
+     * way to fetch those messages, and a transfer that was running is checked again.
+     */
+    fun resumeAfterRestart(context: Context) {
+        val rows = MmsProviderReader(context.contentResolver).pendingDownloads()
+        val budget = budget(context)
+        for (row in rows) {
+            val spend = budget.state(MmsSupport.messageContentUri(row.id)) ?: continue
+            if (MmsDownloadStatus.shouldReportAgain(spend)) {
+                MmsDownloadNotice.fail(context, row.id, large = spend.attempts == 0)
+            }
+        }
+        if (rows.any { !budget.spent(MmsSupport.messageContentUri(it.id)) }) MmsRecheckScheduler.start(context)
+    }
+
+    /**
      * The user swiped the failure notice away: stop the automatic loop, cancel
      * any scheduled retry, and leave the row closed (#613).
      */
@@ -606,7 +622,7 @@ internal object MmsDownloader {
         val key = MmsSupport.messageContentUri(rowId)
         cancelRetry(key)
         attempts.remove(key)
-        budget(context).fail(key)
+        budget(context).dismiss(key)
         MmsStaging.release(context, MmsStaging.nameFor(rowId))
         MmsTrace.i(
             TAG,
@@ -631,7 +647,7 @@ internal object MmsDownloader {
         if (rowId <= 0) return
         val key = MmsSupport.messageContentUri(rowId)
         cancelRetry(key)
-        budget(context).clear(key)
+        budget(context).rearm(key)
         attempts.remove(key)
         MmsDownloadNotice.finish(context, rowId)
         val row = pendingRow(context, rowId)

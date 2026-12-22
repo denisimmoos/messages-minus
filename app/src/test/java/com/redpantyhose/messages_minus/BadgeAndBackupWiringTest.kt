@@ -98,11 +98,27 @@ class BadgeAndBackupWiringTest {
         val swap = repository.indexOf("putInPlace(tempFile, dbFile)")
         for (step in listOf(
             "BackupSchema.isBackup(relation", "BackupSchema.isIntact(tempFile)",
-            "upgradeBackup(tempFile)\n", "DatabaseFiles.copy(db.writableDatabase, backupFile)"
+            "prepareBackup(tempFile)\n", "DatabaseFiles.copy(db.writableDatabase, backupFile)"
         )) {
             assertTrue("$step has to come before the swap", repository.indexOf(step) in 0 until swap)
         }
         assertTrue("a failed swap brings the old file back", repository.indexOf("putInPlace(backupFile, dbFile)") > swap)
+    }
+
+    @Test
+    fun aRestoredHistoryIsCompleteBeforeItIsSwappedIn() {
+        val prepare = repository.substringAfter("private fun prepareBackup(").substringBefore("\n    }")
+        val fold = prepare.indexOf("DatabaseFiles.foldJournal(database)")
+        for (step in listOf(
+            "UPDATE conversations SET deleted_at=0", "DELETE FROM scheduled_messages", "adoptRestoredHistory(database)"
+        )) {
+            assertTrue("$step has to be in the file that is swapped in", prepare.indexOf(step) in 0 until fold)
+        }
+    }
+
+    @Test
+    fun restoredTextsAreReadAgainForGarbledAccents() {
+        assertEquals("a swap and a merge", 2, Regex("mmsTextRepairDone = false").findAll(repository).count())
     }
 
     @Test

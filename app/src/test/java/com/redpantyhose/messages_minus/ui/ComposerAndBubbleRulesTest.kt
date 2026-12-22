@@ -51,6 +51,10 @@ class ComposerAndBubbleRulesTest {
             "a full disk must not leave Send dead",
             album.contains("catch (e: android.database.SQLException)")
         )
+        assertTrue(
+            "a send that ends in any other way frees it too",
+            album.contains(".invokeOnCompletion { ui.post { if (!answered) answer(0) } }")
+        )
     }
 
     @Test

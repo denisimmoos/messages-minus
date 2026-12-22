@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Application
 import android.content.pm.PackageManager
 import android.content.Intent
+import android.net.Uri
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
@@ -22,6 +23,7 @@ import com.redpantyhose.messages_minus.sms.ConversationShortcut
 import com.redpantyhose.messages_minus.sms.NotificationHelper
 import com.redpantyhose.messages_minus.sms.ScheduledMessageSender
 import com.redpantyhose.messages_minus.sms.ScheduledNotifications
+import com.redpantyhose.messages_minus.ui.PendingAttachments
 import com.redpantyhose.messages_minus.widget.WidgetRefresh
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -36,6 +38,9 @@ import okio.Path.Companion.toOkioPath
 class MessagesApplication : Application(), SingletonImageLoader.Factory {
     lateinit var repository: Repository
         private set
+
+    /** What waits in the composers. */
+    internal val attachments = PendingAttachments<Uri>(Uri::toString, Uri::parse)
 
     /**
      * One image loader for the whole app, with a disk cache and the

@@ -21,12 +21,22 @@ class SingleBackExitTest {
     @Test
     fun theInboxBackHandlerFinishesTheActivity() {
         val handler = source.substringAfter(
-            "BackHandler(enabled = !selectionActive && !searching && !showArchived)"
+            "BackHandler(enabled = inFront && !selectionActive && !searching && !showArchived)"
         ).substringBefore("BackHandler(")
         assertTrue(
             "the inbox Back handler should finish the activity:\n$handler",
             handler.contains("finish()")
         )
+    }
+
+    /** Beside an open chat the list is drawn too, and must not take the chat's Back. */
+    @Test
+    fun theListLeavesBackToThePageInFrontOfIt() {
+        val handlers = Regex("""BackHandler\(([^)]*)\)""").findAll(source).map { it.groupValues[1] }.toList()
+        assertTrue(handlers.isNotEmpty())
+        assertTrue(handlers.toString(), handlers.all { it.startsWith("enabled = inFront && ") })
+        val activity = File("src/main/java/com/redpantyhose/messages_minus/MainActivity.kt").readText()
+        assertTrue(activity.contains("inFront = navRoute == \"list\""))
     }
 
     @Test

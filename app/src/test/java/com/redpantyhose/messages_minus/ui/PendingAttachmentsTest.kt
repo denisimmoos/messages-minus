@@ -41,6 +41,33 @@ class PendingAttachmentsTest {
         assertTrue(all.of(1).isEmpty())
     }
 
+    /** After "Replace all" a chat's number can belong to someone else. */
+    @Test
+    fun clearingEmptiesTheListsAScreenHolds() {
+        val all = attachments()
+        val shown = all.of(1).apply { add("content://a") }
+        all.awaitCapture(2, "content://photo")
+        assertTrue(all.waitsIn(1))
+        assertEquals(listOf("content://a", "content://photo"), all.clear())
+        assertTrue(shown.isEmpty())
+        assertFalse(all.waitsIn(1))
+        assertNull(all.takeCapture(2))
+    }
+
+    @Test
+    fun aReplacedHistoryAndAClosedAppAreHandled() {
+        val activity = java.io.File("src/main/java/com/redpantyhose/messages_minus/MainActivity.kt").readText()
+        val import = activity.substringAfter("fun importDatabase(").substringBefore("fun currentTotals(")
+        assertTrue(import.contains("attachments.clear().forEach(::discardCopy)"))
+        val model = activity.substringBefore("fun discardCopy(")
+        assertTrue("held by the app, not the activity", model.contains("(app as MessagesApplication).attachments"))
+        val created = activity.substringAfter("override fun onCreate(savedInstanceState")
+        assertTrue(
+            "an empty chat goes once its pictures are lost",
+            created.indexOf("bootVm.trashChatsThatLostTheirPictures()") in 0 until created.indexOf("applyRoute(intent)")
+        )
+    }
+
     @Test
     fun unreadableStateIsIgnored() {
         val all = attachments().apply { restore(listOf("", "waiting x content://a", "waiting 1")) }

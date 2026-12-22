@@ -433,12 +433,18 @@ class TelephonyMmsStore(
             val own = ownNumbers()
             participants += addressed.filterNot { number -> own.any { numbersEqual(number, it) } }
         }
-        return participants.distinct()
+        // A hidden sender is nobody's address, so a group is the people it does name.
+        val named = participants.filter { it != EncodedStringValue.INSERT_ADDRESS_TOKEN_STR }.distinct()
+        return if (named.size > 1) named else participants.distinct()
     }
 
     private fun persistAddresses(messageId: Long, pdu: Pdu) = guarded("persistAddresses", true) {
         val uri = addressesUri(messageId)
-        pdu.from?.let { insertAddress(uri, HeaderField.FROM, it) }
+        // Written first and always for a received message: a reader that finds no
+        // address row knows this message is still being stored.
+        val received = pdu.messageType == MessageType.NOTIFICATION_IND || pdu.messageType == MessageType.RETRIEVE_CONF
+        (pdu.from ?: EncodedStringValue.insertAddressToken().takeIf { received })
+            ?.let { insertAddress(uri, HeaderField.FROM, it) }
         listOf(
             HeaderField.TO to pdu.to,
             HeaderField.CC to pdu.cc,

@@ -28,7 +28,9 @@ class ShareNeverSendsWiringTest {
     @Test
     fun aRebuiltActivityDoesNotReadItsIntentAgain() {
         assertTrue(
-            activity.contains("if (savedInstanceState == null) applyRoute(intent) else restoreRoute(savedInstanceState)")
+            Regex(
+                """if \(savedInstanceState == null\) \{[^}]*applyRoute\(intent\)\s*\} else \{\s*restoreRoute\(savedInstanceState\)"""
+            ).containsMatchIn(activity)
         )
     }
 

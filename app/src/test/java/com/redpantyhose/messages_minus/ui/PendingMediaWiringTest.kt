@@ -90,11 +90,11 @@ class PendingMediaWiringTest {
         val activity = locate("MainActivity.kt")
         assertTrue(
             "a send that stops before storing must report that it stored nothing",
-            activity.contains("return@launch onStored(0)"),
+            activity.contains("if (!answered) answer(0)"),
         )
         assertTrue(
             "the rows' existence is the moment the composer may clear",
-            activity.contains("onStored(stored.size)"),
+            activity.contains("answer(stored.size)"),
         )
     }
 

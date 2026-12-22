@@ -55,7 +55,7 @@ class PreReleaseCleanupFixesTest {
         val repo = main("data/Repository.kt")
         assertTrue(repo.contains("if (storedProviderIdsLinked) return"))
         // The field's start value plus the restore and import paths.
-        assertEquals(4, Regex("storedProviderIdsLinked = false").findAll(repo).count())
+        assertEquals(3, Regex("storedProviderIdsLinked = false").findAll(repo).count())
         assertTrue(Regex("linkProviderRow\\(MmsSupport.TRANSPORT_SMS, sysId\\)").findAll(repo).count() >= 2)
     }
 

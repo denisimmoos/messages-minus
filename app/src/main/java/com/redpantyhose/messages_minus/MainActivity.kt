@@ -179,7 +179,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val settings = repo.settings
 
     /** What waits in the composers; see [PendingAttachments]. */
-    internal val attachments = PendingAttachments<Uri>(Uri::toString, Uri::parse)
+    internal val attachments: PendingAttachments<Uri> = (app as MessagesApplication).attachments
+
+    /** Chats left with nothing but waiting pictures, which end with the process. */
+    private val pictureOnlyChats =
+        app.getSharedPreferences(PREFS_PICTURE_ONLY_CHATS, android.content.Context.MODE_PRIVATE)
 
     /** Deletes this app's own copy of a photo or shared file that will not be sent. */
     fun discardCopy(uri: Uri) {
@@ -639,10 +643,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             onStored(0)
             return
         }
+        // The send guard waits for this answer, so it comes whatever goes wrong.
+        var answered = false
+        fun answer(count: Int) {
+            answered = true
+            onStored(count)
+        }
         scope.launch {
             val convo = repo.conversationByIdSuspend(conversationId)
-                ?: return@launch onStored(0)
-            if (!isPhoneNumber(convo.address)) return@launch onStored(0)
+                ?: return@launch
+            if (!isPhoneNumber(convo.address)) return@launch
             // The composer asks before it sends a picture, but a contact card
             // reaches this function directly. A block has to stop every
             // attachment, not only the ones picked in the tray.
@@ -650,7 +660,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 Toast.makeText(
                     getApplication(), R.string.chat_blocked_send, Toast.LENGTH_SHORT
                 ).show()
-                return@launch onStored(0)
+                return@launch
             }
             val kinds = uris.mapIndexed { index, uri ->
                 mediaTypes.getOrNull(index)?.takeIf { it.isNotBlank() } ?: MmsSupport.mediaKind(
@@ -668,10 +678,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 ).show()
                 emptyList()
             }
-            if (stored.isEmpty()) return@launch onStored(0)
+            if (stored.isEmpty()) return@launch
             // The rows exist now, so the composer may stop holding the pictures
             // and their caption; the hand-off below only decides the status.
-            onStored(stored.size)
+            answer(stored.size)
             NotificationHelper.playSentSound(getApplication(), "mms")
             // A group MMS addresses every member in one PDU, unlike SMS which
             // is sent once per person.
@@ -690,7 +700,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 stored.forEach { repo.markMessageStatusSuspend(it.id, "failed") }
                 NotificationHelper.showSendFailed(getApplication(), convo.address, conversationId)
             }
-        }
+        }.invokeOnCompletion { ui.post { if (!answered) answer(0) } }
     }
 
     /** Saves a message attachment (an MMS picture, clip or voice note) to the
@@ -960,6 +970,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 Repository.ImportResult.Error("Import error: ${e.message}")
             }
             if (result is Repository.ImportResult.Success) {
+                // The same number can be another person's chat now.
+                if (replaces) {
+                    pictureOnlyChats.edit().clear().apply()
+                    attachments.clear().forEach(::discardCopy)
+                }
                 syncChannelsAfterBulkImport()
                 syncBadgeAfterImport(replaces)
             }
@@ -1021,11 +1036,27 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      *  ended up with nothing to show. Sequential so the emptiness check sees the
      *  draft we just wrote (and keeps a chat that still has one). */
     fun saveDraftAndMaybeTrash(conversationId: Long, draft: String) {
+        if (attachments.waitsIn(conversationId)) {
+            pictureOnlyChats.edit().putBoolean(conversationId.toString(), true).apply()
+            saveDraft(conversationId, draft)
+            return
+        }
         repo.rememberDraft(conversationId, draft)
         scope.launch(Dispatchers.IO) {
             repo.saveDraft(conversationId, draft)
             repo.trashConversationIfEmptySuspend(conversationId)
         }
+    }
+
+    /** Pictures kept an empty chat in the list; when they are gone, so is its reason to stay. */
+    fun trashChatsThatLostTheirPictures() {
+        val lost = pictureOnlyChats.all.keys.mapNotNull { it.toLongOrNull() }
+            .filterNot(attachments::waitsIn)
+        if (lost.isEmpty()) return
+        val forget = pictureOnlyChats.edit()
+        lost.forEach { forget.remove(it.toString()) }
+        forget.apply()
+        scope.launch(Dispatchers.IO) { lost.forEach(repo::trashConversationIfEmptySuspend) }
     }
 
     /** Mark as spam from the long-press sheet; see [SpamMode]. */
@@ -1367,6 +1398,7 @@ private const val STATE_PRIVATELY = "open_privately"
 private const val STATE_SHARE_BODY = "share_body"
 private const val STATE_SHARE_MEDIA = "share_media"
 private const val STATE_ATTACHMENTS = "attachments"
+private const val PREFS_PICTURE_ONLY_CHATS = "picture_only_chats"
 
 /** App lock hides the messages from everyone but the owner, so the recents
  *  thumbnail and screenshots are covered by it as well as by privacy mode. */
@@ -1505,7 +1537,12 @@ class MainActivity : FragmentActivity() {
         applyWidgetProbe(intent, bootVm)
         // A rebuilt activity still holds the intent it was started with. Reading
         // it again would share the same content a second time.
-        if (savedInstanceState == null) applyRoute(intent) else restoreRoute(savedInstanceState)
+        if (savedInstanceState == null) {
+            bootVm.trashChatsThatLostTheirPictures()
+            applyRoute(intent)
+        } else {
+            restoreRoute(savedInstanceState)
+        }
 
         setContent {
             val vm: AppViewModel = viewModel()
@@ -1878,6 +1915,7 @@ class MainActivity : FragmentActivity() {
                         },
                         onNewChat = { navRoute = "new" },
                         onOpenSettings = { navRoute = "settings" },
+                        inFront = navRoute == "list",
                     )
                 }
 

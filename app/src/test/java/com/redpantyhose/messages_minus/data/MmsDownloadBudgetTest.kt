@@ -169,7 +169,7 @@ class MmsDownloadBudgetTest {
     @Test
     fun theEncodingRoundTripsEveryField() {
         val rows = mapOf(
-            key to MmsDownloadSpend(attempts = 2, lastAt = 1_700_000_000_000L, failed = true, requestedAt = 7L),
+            key to MmsDownloadSpend(attempts = 2, lastAt = 1_700_000_000_000L, failed = true, requestedAt = 7L, asked = true, dismissed = true),
         )
         assertEquals(rows, MmsDownloadBudget.decode(MmsDownloadBudget.encode(rows)).toMap())
     }
@@ -198,6 +198,29 @@ class MmsDownloadBudgetTest {
             assertFalse(budget.inFlight(key, now = 21L, timeoutMs = 100L))
             budget.clear(key)
         }
+    }
+
+    @Test
+    fun aMessageTheUserAskedForStaysAskedForWhenMobileDataIsOff() {
+        val budget = store()
+        budget.fail(key)
+        budget.rearm(key)
+        assertFalse(budget.spent(key))
+        budget.recordAttempt(key)
+        budget.refund(key)
+        assertTrue(store().asked(key))
+        assertEquals(0, budget.attempts(key))
+    }
+
+    @Test
+    fun aSwipedNoticeIsNotReportedAgain() {
+        val budget = store()
+        budget.fail(key)
+        assertTrue(MmsDownloadStatus.shouldReportAgain(budget.state(key)!!))
+        budget.dismiss(key)
+        assertFalse(MmsDownloadStatus.shouldReportAgain(store().state(key)!!))
+        val fromOlderVersion = MmsDownloadBudget.decode("""{"v":1,"rows":[{"k":"$key","n":3,"f":true}]}""")
+        assertFalse(MmsDownloadStatus.shouldReportAgain(fromOlderVersion.getValue(key)))
     }
 
     @Test

@@ -19,6 +19,10 @@ data class MmsDownloadSpend(
     val failed: Boolean = false,
     /** When the transfer that has not answered yet was requested; 0 when none is running. */
     val requestedAt: Long = 0L,
+    /** The user asked for the message, so its announced size no longer holds it back. */
+    val asked: Boolean = false,
+    /** The user swiped the failure notice away, so it is not posted again. */
+    val dismissed: Boolean = false,
 )
 
 /**
@@ -80,7 +84,7 @@ class MmsDownloadBudget(
         val rows = load()
         val spend = rows[key] ?: return
         val left = (spend.attempts - 1).coerceAtLeast(0)
-        if (left == 0 && !spend.failed) rows.remove(key) else rows[key] = spend.copy(attempts = left, requestedAt = 0L)
+        if (left == 0 && !spend.failed && !spend.asked) rows.remove(key) else rows[key] = spend.copy(attempts = left, requestedAt = 0L)
         save(rows)
     }
 
@@ -117,7 +121,26 @@ class MmsDownloadBudget(
         return first
     }
 
-    /** The row was fetched, or the user asked for it again: the budget starts over. */
+    /** The user is done with [key]: closed like [fail], and never reported again. */
+    @Synchronized
+    fun dismiss(key: String, now: Long = System.currentTimeMillis()) {
+        fail(key, now)
+        val rows = load()
+        rows[key]?.let { rows[key] = it.copy(dismissed = true) }
+        save(rows)
+    }
+
+    /** The user asked for [key] again: a new budget, whatever its size. */
+    @Synchronized
+    fun rearm(key: String) {
+        val rows = load()
+        rows[key] = MmsDownloadSpend(asked = true)
+        save(rows)
+    }
+
+    fun asked(key: String): Boolean = state(key)?.asked == true
+
+    /** The row was fetched: nothing about it needs remembering. */
     @Synchronized
     fun clear(key: String) {
         val rows = load()
@@ -165,6 +188,8 @@ class MmsDownloadBudget(
         private const val FIELD_RESULT = "r"
         private const val FIELD_HTTP = "h"
         private const val FIELD_REQUESTED = "q"
+        private const val FIELD_ASKED = "a"
+        private const val FIELD_DISMISSED = "d"
 
         @Volatile
         private var instance: MmsDownloadBudget? = null
@@ -205,6 +230,9 @@ class MmsDownloadBudget(
                         httpStatus = row.optInt(FIELD_HTTP),
                         failed = row.optBoolean(FIELD_FAILED),
                         requestedAt = row.optLong(FIELD_REQUESTED),
+                        asked = row.optBoolean(FIELD_ASKED),
+                        // An older version did not note a swipe, so its failures count as seen.
+                        dismissed = row.optBoolean(FIELD_DISMISSED, row.optBoolean(FIELD_FAILED)),
                     )
                 }
             }
@@ -223,6 +251,8 @@ class MmsDownloadBudget(
                         put(FIELD_HTTP, spend.httpStatus)
                         put(FIELD_FAILED, spend.failed)
                         put(FIELD_REQUESTED, spend.requestedAt)
+                        put(FIELD_ASKED, spend.asked)
+                        put(FIELD_DISMISSED, spend.dismissed)
                     }
                 )
             }

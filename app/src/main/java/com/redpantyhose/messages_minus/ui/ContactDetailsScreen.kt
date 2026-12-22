@@ -85,6 +85,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.AddressIdentity
 import com.redpantyhose.messages_minus.data.ChatMute
 import com.redpantyhose.messages_minus.AppViewModel
 import kotlinx.coroutines.withContext
@@ -433,16 +434,19 @@ onBack: () -> Unit,
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        DetailActionButton(
-                            icon = Icons.Rounded.Call,
-                            label = stringResource(R.string.action_call),
-                            onClick = {
-                                startOrExplain(
-                                    context, Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:$address"))
-                                )
-                            }
-                        )
-                        Spacer(Modifier.width(32.dp))
+                        // A sender that is only a name has no number to dial.
+                        if (AddressIdentity.isReplyable(address)) {
+                            DetailActionButton(
+                                icon = Icons.Rounded.Call,
+                                label = stringResource(R.string.action_call),
+                                onClick = {
+                                    startOrExplain(
+                                        context, Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:$address"))
+                                    )
+                                }
+                            )
+                            Spacer(Modifier.width(32.dp))
+                        }
                         // Saved contacts get a plain profile icon and an "Info"
                         // label, matching Google Messages: the person already
                         // exists, so there is nothing to add.

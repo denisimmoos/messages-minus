@@ -719,8 +719,27 @@ object NotificationHelper {
                 .filter { it.conversationId.toInt() in live }
                 .forEach { repost(context, it) }
         }
-        if (app.repository.settings.hidesNotificationText) ConversationShortcut.removeAll(context)
+        if (app.repository.settings.hidesNotificationText) {
+            hideFailedNames(context)
+            ConversationShortcut.removeAll(context)
+        }
         ScheduledNotifications.sync(context)
+    }
+
+    /** Takes the recipient out of the "not delivered" cards already in the shade. */
+    private fun hideFailedNames(context: Context) {
+        if (!canPost(context)) return
+        val manager = NotificationManagerCompat.from(context)
+        manager.activeNotifications.filter { it.tag == "failed" }.forEach { card ->
+            val hidden = NotificationCompat.Builder(context, card.notification)
+                .setContentText(context.getString(R.string.notif_send_fail_private))
+                .setSilent(true)
+                .build()
+            try {
+                manager.notify(card.tag, card.id, hidden)
+            } catch (_: SecurityException) {
+            }
+        }
     }
 
     /** The contact name and picture each live card was posted with, by notification id. */

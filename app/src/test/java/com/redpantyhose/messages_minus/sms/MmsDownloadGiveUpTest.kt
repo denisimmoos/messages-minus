@@ -79,7 +79,7 @@ class MmsDownloadGiveUpTest {
         )
         assertTrue(
             "the retry has to clear the budget, or the tap changes nothing",
-            downloader.contains("fun retryFailed(") && downloader.contains("budget(context).clear(")
+            downloader.contains("fun retryFailed(") && downloader.contains("budget(context).rearm(key)")
         )
         assertTrue(
             "the receiver has to route the tap to the retry",

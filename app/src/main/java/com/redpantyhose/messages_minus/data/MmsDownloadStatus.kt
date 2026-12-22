@@ -29,6 +29,9 @@ object MmsDownloadStatus {
             spend.attempts >= MmsRetry.MAX_AUTO_ATTEMPTS &&
             now - spend.lastAt >= deadlineMs
 
+    /** True when the failure notice has to come back after the shade was cleared. */
+    fun shouldReportAgain(spend: MmsDownloadSpend): Boolean = spend.failed && !spend.dismissed
+
     fun describe(
         rowId: Long,
         spend: MmsDownloadSpend?,

@@ -24,6 +24,8 @@ class BootReceiver : BroadcastReceiver() {
             // The queued texts below must go out even when a card fails to post.
             runCatching { NotificationHelper.repostUnread(context) }
                 .onFailure { Log.w("BootReceiver", "badge repost failed", it) }
+            runCatching { MmsDownloader.resumeAfterRestart(context) }
+                .onFailure { Log.w("BootReceiver", "MMS download notices failed", it) }
             // Alarms do not survive a reboot either (the shade sync below
             // assumed they did): re-arm future rows and send past-due
             // ones now, before the cards are reconciled against the

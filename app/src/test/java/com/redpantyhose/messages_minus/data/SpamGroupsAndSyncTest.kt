@@ -59,6 +59,8 @@ class SpamGroupsAndSyncTest {
         assertEquals(listOf(2L, 3L), ProviderPresence.missing(stored, live = setOf(10L, 12L)))
         val prune = body("fun pruneMessagesMissingFromProvider(")
         assertTrue(prune.indexOf("FROM messages WHERE sys_id>0") in 0 until prune.indexOf("resolver.query("))
+        assertTrue("a row that got another id meanwhile stays", prune.contains("AND sys_id=${'$'}{abs(key)}"))
+        assertTrue("no copy, no prune", prune.contains("if (!backUpBeforePrune(doomed.size)) return false"))
     }
 
     @Test

@@ -369,6 +369,30 @@ class TelephonyMmsStoreTest {
         assertEquals(listOf("+15550000001"), resolver.queriedThreadParticipants().single())
     }
 
+    private fun hiddenSender(vararg to: String) = Pdu(MessageType.RETRIEVE_CONF).apply {
+        to.forEach { headers.addEncoded(HeaderField.TO, EncodedStringValue.utf8(it)) }
+    }
+
+    @Test
+    fun aReceivedMessageAlwaysHasASenderRow() {
+        store.persist(hiddenSender("+15550000002"), MmsBox.INBOX, subscriptionId = 1)
+
+        val sender = resolver.addressesOf(1).first()
+        assertEquals(HeaderField.FROM, sender["type"])
+        assertEquals(EncodedStringValue.INSERT_ADDRESS_TOKEN_STR, sender["address"])
+    }
+
+    @Test
+    fun aHiddenSenderIsNotAMemberOfTheGroup() {
+        val pdu = hiddenSender("+15550000004", "+15550000005").apply {
+            headers.setFrom(EncodedStringValue.insertAddressToken())
+        }
+
+        store.persist(pdu, MmsBox.INBOX, subscriptionId = 1)
+
+        assertEquals(listOf("+15550000004", "+15550000005"), resolver.queriedThreadParticipants().single())
+    }
+
     @Test
     fun onlyConversationTypesResolveAThread() {
         store.persist(sendReq(MessageType.ACKNOWLEDGE_IND), MmsBox.INBOX, subscriptionId = 1)

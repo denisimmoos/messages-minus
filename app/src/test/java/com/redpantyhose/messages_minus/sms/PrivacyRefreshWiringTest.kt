@@ -23,7 +23,9 @@ class PrivacyRefreshWiringTest {
         val refresh = src("sms/SmsSupport.kt")
             .substringAfter("fun refreshForPrivacy(").substringBefore("\n    }\n")
         assertTrue(refresh.contains(".forEach { repost(context, it) }"))
-        assertTrue(refresh.contains("hidesNotificationText) ConversationShortcut.removeAll(context)"))
+        val hidden = refresh.substringAfter("if (app.repository.settings.hidesNotificationText) {").substringBefore("}")
+        assertTrue(hidden.contains("hideFailedNames(context)"))
+        assertTrue(hidden.contains("ConversationShortcut.removeAll(context)"))
         assertTrue(refresh.contains("ScheduledNotifications.sync(context)"))
     }
 

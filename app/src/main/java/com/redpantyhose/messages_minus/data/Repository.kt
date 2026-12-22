@@ -11,6 +11,7 @@ import android.provider.MediaStore
 import android.util.Log
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.sms.MmsTrace
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -824,7 +825,11 @@ class Repository(private val context: Context) {
                 route.conversationId
             }
             is ThreadRouting.Route.Create ->
-                createConversationBlocking(primary, subId, members, threadId)
+                // A hidden sender cannot be written to, so it does not lead the group.
+                createConversationBlocking(
+                    if (sender == context.getString(R.string.mms_unknown_sender)) members.first() else primary,
+                    subId, members, threadId
+                )
         }
     }
 
@@ -3029,26 +3034,16 @@ class Repository(private val context: Context) {
             }
 
             onProgress(countMessages(tempFile))
-            upgradeBackup(tempFile)
+            prepareBackup(tempFile)
 
             // Backup current DB in case swap fails
             DatabaseFiles.copy(db.writableDatabase, backupFile)
             db.close()
+            settings.mmsTextRepairDone = false
             try {
                 if (!putInPlace(tempFile, dbFile)) throw IOException("the file could not be replaced")
                 reopenDatabase()
-                // A restored backup should be fully visible: lift any
-                // conversations that were in the trash when the backup was made,
-                // and keep them out of the Archive for the same reason (#405).
-                db.writableDatabase.execSQL(
-                    "UPDATE conversations SET deleted_at=0,archived=0 WHERE deleted_at>0"
-                )
-                db.writableDatabase.execSQL("UPDATE messages SET deleted_at=0,cleanup_archived=0 WHERE blocked_reason=''")
-                // What was due while the backup lay around is not sent now.
-                db.writableDatabase.execSQL(
-                    "DELETE FROM scheduled_messages WHERE timestamp<=?", arrayOf<Any>(System.currentTimeMillis())
-                )
-                adoptRestoredHistory()
+                linkStoredProviderIds()
             } catch (e: Exception) {
                 db.close()
                 if (backupFile.isFile) {
@@ -3083,14 +3078,26 @@ class Repository(private val context: Context) {
     /**
      * Opens the staged file as this app's database, which upgrades it, so a
      * file that cannot be one is found out before the live history is touched.
+     * Everything the restored history needs is done here too: once the file is
+     * in place, a sync or a killed app finds it complete.
      */
-    private fun upgradeBackup(tempFile: File) {
+    private fun prepareBackup(tempFile: File) {
         val before = countMessages(tempFile)
         val staged = Db(context, tempFile.name)
         try {
             val database = staged.writableDatabase
             val after = android.database.DatabaseUtils.queryNumEntries(database, "messages")
             if (before > 0 && after == 0L) throw IOException("the backup could not be upgraded")
+            // A restored backup should be fully visible: lift any
+            // conversations that were in the trash when the backup was made,
+            // and keep them out of the Archive for the same reason (#405).
+            database.execSQL("UPDATE conversations SET deleted_at=0,archived=0 WHERE deleted_at>0")
+            database.execSQL("UPDATE messages SET deleted_at=0,cleanup_archived=0 WHERE blocked_reason=''")
+            // What was due while the backup lay around is not sent now.
+            database.execSQL(
+                "DELETE FROM scheduled_messages WHERE timestamp<=?", arrayOf<Any>(System.currentTimeMillis())
+            )
+            adoptRestoredHistory(database)
             if (!DatabaseFiles.foldJournal(database)) throw IOException("the backup is busy")
         } finally {
             staged.close()
@@ -3545,6 +3552,7 @@ class Repository(private val context: Context) {
         // would let the next message from one of them through.
         blockedCache.clear()
         storedProviderIdsLinked = false
+        settings.mmsTextRepairDone = false
         publishCopySettings(readCopyPatterns())
         return MergeReport(added, conflicts)
     }
@@ -3595,13 +3603,12 @@ class Repository(private val context: Context) {
     }.getOrNull()
 
     /**
-     * Ties a history swapped in from a backup to this phone's provider rows.
+     * Ties a history about to be swapped in from a backup to this phone's provider rows.
      * On another phone its ids name other messages: kept, the next sync would
      * prune the pictures and hang texts on a stranger's row.
      */
-    private fun adoptRestoredHistory() {
+    private fun adoptRestoredHistory(database: SQLiteDatabase) {
         val provider = readProviderRows() ?: return
-        val database = db.writableDatabase
         val sms = ArrayList<ProviderAdoption.Row>()
         database.rawQuery(
             "SELECT id, sys_id, timestamp, is_me, body FROM messages WHERE transport='sms'", null
@@ -3648,8 +3655,6 @@ class Repository(private val context: Context) {
         } finally {
             database.endTransaction()
         }
-        storedProviderIdsLinked = false
-        linkStoredProviderIds()
         Log.i(TAG_IMPORT, "restored history: sameStore=$sameStore, ${changed.size} SMS and ${orphanMms.size} MMS ids changed")
     }
 
@@ -4014,17 +4019,21 @@ class Repository(private val context: Context) {
             }
         }
 
-        val doomed = ProviderPresence.missing(stored, live)
+        val doomed = ProviderPresence.missing(stored, live).toSet()
         if (doomed.isEmpty()) return false
 
         // This deletes user data on the strength of the provider's state, and
         // the local copy is the only one left if the provider was emptied by
         // something else. A copy is taken first so the decision is reversible.
-        backUpBeforePrune(doomed.size)
+        if (!backUpBeforePrune(doomed.size)) return false
 
         database.beginTransaction()
         try {
-            doomed.forEach { database.delete("messages", "id=?", arrayOf(it.toString())) }
+            // Only while the row still holds the id that is gone: a send that
+            // was refused or retried meanwhile has another one, or none.
+            for ((id, key) in stored) {
+                if (id in doomed) database.delete("messages", "id=$id AND sys_id=${abs(key)}", null)
+            }
             database.setTransactionSuccessful()
         } finally {
             database.endTransaction()
@@ -4041,12 +4050,11 @@ class Repository(private val context: Context) {
      * currently holds, and the local rows are frequently the only surviving copy
      * -- that is exactly the case that made this necessary. If the reconcile is
      * ever wrong, the messages have to be recoverable, so the file is copied
-     * aside first and the name says how many rows it was taken for.
+     * aside first and the name says how many rows it was taken for. Without
+     * that copy there is no prune; the next sync tries again.
      */
-    private fun backUpBeforePrune(doomed: Int) {
+    private fun backUpBeforePrune(doomed: Int): Boolean =
         runCatching {
-            val dbFile = context.getDatabasePath(DB_NAME)
-            if (!dbFile.isFile) return
             val dir = File(context.filesDir, "prune-backups").apply { mkdirs() }
             val stamp = java.text.SimpleDateFormat(
                 "yyyyMMdd-HHmmss", java.util.Locale.US
@@ -4061,11 +4069,8 @@ class Repository(private val context: Context) {
                 ?.forEach { val _ = runCatching { it.delete() } }
             Log.i("RepoSync", "database copied to ${target.name} before pruning $doomed row(s)")
         }.onFailure {
-            // Not fatal: the prune is still correct. But say so, because this is
-            // the difference between a reversible decision and an irreversible one.
-            Log.w("RepoSync", "could not back up before prune: ${it.message}")
-        }
-    }
+            Log.w("RepoSync", "could not back up, not pruning: ${it.message}")
+        }.isSuccess
 
     private var providerObserver: android.database.ContentObserver? = null
     private val providerHandler by lazy { Handler(android.os.Looper.getMainLooper()) }

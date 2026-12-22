@@ -685,11 +685,20 @@ class MmsSupportTest {
     }
 
     @Test
+    fun aHiddenSenderIsNotAGroupMember() {
+        val reader = generateSequence(java.io.File("").absoluteFile) { it.parentFile }
+            .map { java.io.File(it, "app/src/main/java/com/redpantyhose/messages_minus/data/MmsProviderReader.kt") }
+            .first { it.isFile }.readText()
+        val members = reader.substringAfter("private fun threadParticipants()").substringBefore("out[threadId] = members")
+        assertTrue(members.contains("it != EncodedStringValue.INSERT_ADDRESS_TOKEN_STR"))
+    }
+
+    @Test
     fun anIncomingMessageWithoutASenderIsStillImported() {
         val reader = generateSequence(java.io.File("").absoluteFile) { it.parentFile }
             .map { java.io.File(it, "app/src/main/java/com/redpantyhose/messages_minus/data/MmsProviderReader.kt") }
             .first { it.isFile }.readText()
         val peer = reader.substringAfter("MmsSupport.peer(").substringBefore("if (address == null)")
-        assertTrue(peer.contains("?: unknownSender.takeIf { box == Telephony.Mms.MESSAGE_BOX_INBOX }"))
+        assertTrue(peer.contains("?: unknownSender.takeIf { box == Telephony.Mms.MESSAGE_BOX_INBOX && addresses.isNotEmpty() }"))
     }
 }

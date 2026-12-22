@@ -46,12 +46,21 @@ class MmsDownloadDismissTest {
             "the swipe has to close the row and cancel its retry",
             downloader.contains("fun dismissed(") &&
                 downloader.contains("cancelRetry(key)") &&
-                downloader.contains("budget(context).fail(key)")
+                downloader.contains("budget(context).dismiss(key)")
         )
         assertTrue(
             "cancelling has to remove the scheduled runnable, not just forget it",
             downloader.contains("handler.removeCallbacks(")
         )
+    }
+
+    @Test
+    fun aRestartBringsBackOnlyNoticesThatWereNotSwiped() {
+        val resume = downloader.substringAfter("fun resumeAfterRestart(").substringBefore("fun dismissed(")
+        assertTrue(resume.contains("if (MmsDownloadStatus.shouldReportAgain(spend))"))
+        assertTrue(resume.contains("MmsRecheckScheduler.start(context)"))
+        val boot = source("app/src/main/java/com/redpantyhose/messages_minus/sms/BootReceiver.kt")
+        assertTrue(boot.contains("MmsDownloader.resumeAfterRestart(context)"))
     }
 
     @Test

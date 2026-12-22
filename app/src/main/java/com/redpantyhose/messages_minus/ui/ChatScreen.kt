@@ -1123,9 +1123,7 @@ fun ChatScreen(
 
     fun leaveChat() {
         left = true
-        // Pictures still waiting keep the chat, like a draft does.
-        if (pendingMedia.isEmpty()) vm.saveDraftAndMaybeTrash(conversationId, draft.trim())
-        else vm.saveDraft(conversationId, draft.trim())
+        vm.saveDraftAndMaybeTrash(conversationId, draft.trim())
         onBack()
     }
 

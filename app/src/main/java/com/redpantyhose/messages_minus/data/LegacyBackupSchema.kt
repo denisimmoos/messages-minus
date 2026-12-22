@@ -66,6 +66,8 @@ object LegacyBackupSchema {
         val select = (REQUIRED_CONVERSATIONS + OPTIONAL_CONVERSATIONS.map { it.first })
             .joinToString(",") { column ->
                 if (column in available) column
+                // Older than soft delete: nothing is in the trash.
+                else if (column == "deleted_at") "0"
                 else OPTIONAL_CONVERSATIONS.first { it.first == column }.second
             }
         return "SELECT $select FROM conversations"
