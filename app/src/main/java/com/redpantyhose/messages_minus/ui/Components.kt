@@ -505,7 +505,7 @@ fun ProvideShimmer(content: @Composable () -> Unit) {
         anim
     }
     androidx.compose.runtime.CompositionLocalProvider(
-        androidx.compose.runtime.compositionLocalOf { 0f } provides translateAnim,
+        LocalShimmerTranslate provides translateAnim,
         content = content
     )
 }

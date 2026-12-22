@@ -50,6 +50,9 @@ class FakeContentResolver(
     /** Makes any call whose description it matches throw, the way the provider does. */
     var failMatching: (String) -> Boolean = { false }
 
+    /** The same for a part file the provider cannot open or write. */
+    var failWithIo: (String) -> Boolean = { false }
+
     data class Query(val uri: String, val selection: String?, val selectionArgs: Array<String>?)
 
     fun message(id: Long): Map<String, Any?>? = messages[id]
@@ -316,6 +319,7 @@ class FakeContentResolver(
     }
 
     private fun fail(call: String) {
+        if (failWithIo(call)) throw java.io.IOException("cannot open: $call")
         if (failMatching(call)) throw SQLiteException("provider refused: $call")
     }
 

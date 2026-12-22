@@ -68,4 +68,12 @@ class MessageDetailsTest {
         assertEquals(MessageDetails.Meta.KIND, MessageDetails.meta("received", deliveryReports = true))
         assertEquals(MessageDetails.Meta.KIND, MessageDetails.meta("", deliveryReports = true))
     }
+
+    @Test
+    fun aGroupMessageNamesTheMemberWhoSentIt() {
+        val received = msg(isMe = false, status = "received").copy(address = "+15550002")
+        assertEquals("+15550002", MessageDetails.otherParty(received, "+15550001"))
+        assertEquals("+15550001", MessageDetails.otherParty(received.copy(address = ""), "+15550001"))
+        assertEquals("+15550001", MessageDetails.otherParty(msg(isMe = true), "+15550001"))
+    }
 }

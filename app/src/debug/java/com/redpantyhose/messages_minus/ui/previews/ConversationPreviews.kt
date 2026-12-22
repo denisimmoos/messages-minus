@@ -107,6 +107,15 @@ private fun ConversationSelectionPreview() {
             onMarkRead = {},
             onSelectAll = {}
         )
+        ConversationSelectionBar(
+            selectedCount = 2,
+            onClear = {},
+            onDelete = {},
+            onArchive = {},
+            onMarkRead = {},
+            onSelectAll = {},
+            archived = true
+        )
         ConversationRow(
             context = androidx.compose.ui.platform.LocalContext.current,
             settings = fullRowSettings,

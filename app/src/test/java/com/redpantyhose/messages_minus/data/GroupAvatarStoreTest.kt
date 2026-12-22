@@ -1,7 +1,10 @@
 package com.redpantyhose.messages_minus.data
 
+import com.redpantyhose.messages_minus.i18n.LocaleCatalog
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 /**
@@ -54,5 +57,18 @@ class GroupAvatarStoreTest {
     fun aStoredCopyIsNeverUpscaled() {
         // The cap is a maximum, not a target: a 64 px picture stays 64 px.
         assertTrue(GroupAvatarStore.MAX_PX >= 512)
+    }
+
+    /** Saving one group's picture used to delete the oldest pictures of others. */
+    @Test
+    fun savingAPictureDeletesNoOther() {
+        val store = File(
+            LocaleCatalog.repoRoot(),
+            "app/src/main/java/com/redpantyhose/messages_minus/data/GroupAvatarStore.kt"
+        ).readText()
+        val save = store.substringAfter("fun save(").substringBefore("}.getOrNull()")
+        assertFalse(save.contains("prune"))
+        assertFalse(save.contains("delete"))
+        assertFalse(store.contains("listFiles"))
     }
 }

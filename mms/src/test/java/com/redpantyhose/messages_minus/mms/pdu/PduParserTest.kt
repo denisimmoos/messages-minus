@@ -329,6 +329,82 @@ class PduParserTest {
         assertEquals(1, pdu.body!!.size)
     }
 
+    /** One text part whose header block is [headers]. */
+    private fun rawPart(data: String, headers: WspWriter.() -> Unit): ByteArray {
+        val headerBytes = wsp(headers)
+        return wsp {
+            appendUintvar(headerBytes.size.toLong())
+            appendUintvar(data.length.toLong())
+            appendBytes(headerBytes)
+            appendBytes(text(data))
+        }
+    }
+
+    private fun onlyPart(data: String, headers: WspWriter.() -> Unit): PduPart =
+        parse(sendReq(bodyBytes = body(rawPart(data, headers))))!!.body!!.partAt(0)!!
+
+    @Test
+    fun aHeaderWhoseValueStartsWithALengthIsSkippedWhole() {
+        val pdu = parse(
+            sendReq(
+                extra = wsp {
+                    appendOctet(0xC0)
+                    appendValueLength(3)
+                    appendBytes(byteArrayOf(0x41, 0x00, 0x42))
+                },
+                bodyBytes = body(part(textPlain, "a.txt", data = text("a"))),
+            ),
+        )
+        assertEquals("T-probe", pdu!!.transactionId)
+        assertEquals(1, pdu.body!!.size)
+    }
+
+    @Test
+    fun aTwoOctetCharsetIsReadAsOneNumber() {
+        val part = onlyPart("hi") {
+            appendValueLengthPrefixed {
+                appendBytes(textPlain)
+                appendOctet(PduPart.CHARSET)
+                appendLongInteger(CharacterSets.UTF_16.toLong())
+                appendOctet(PduPart.NAME)
+                appendTextString("a.txt")
+            }
+        }
+        assertEquals(CharacterSets.UTF_16, part.charset)
+        assertEquals("a.txt", part.name)
+    }
+
+    @Test
+    fun partHeadersWrittenOutAsTextAreUnderstood() {
+        val part = onlyPart("aGk=") {
+            appendValueLengthPrefixed { appendBytes(textPlain) }
+            appendTextString("Content-ID")
+            appendTextString("<text1>")
+            appendTextString("X-Carrier")
+            appendShortInteger(3)
+            appendTextString("Content-Transfer-Encoding")
+            appendTextString("base64")
+        }
+        assertEquals("text1", part.contentIdOrNull())
+        assertArrayEquals(text("hi"), part.data)
+    }
+
+    @Test
+    fun theNewerCodesForNameAndDispositionAreUnderstood() {
+        val part = onlyPart("hi") {
+            appendValueLengthPrefixed {
+                appendBytes(textPlain)
+                appendOctet(0x97)
+                appendTextString("\"photo.jpg")
+            }
+            appendOctet(0xAE)
+            appendValueLength(1)
+            appendOctet(0x81)
+        }
+        assertEquals("photo.jpg", part.name)
+        assertEquals("attachment", part.contentDisposition)
+    }
+
     @Test
     fun anUnknownPartHeaderFieldIsSkippedAndTheDataAfterItStillParses() {
         val headerBytes = wsp {

@@ -20,7 +20,7 @@ import com.redpantyhose.messages_minus.mms.pdu.Pdu
 import com.redpantyhose.messages_minus.mms.pdu.PduBody
 import com.redpantyhose.messages_minus.mms.pdu.PduHeaders
 import com.redpantyhose.messages_minus.mms.pdu.PduPart
-import java.io.FileNotFoundException
+import java.io.IOException
 import java.io.InputStream
 import java.nio.charset.StandardCharsets
 
@@ -29,14 +29,15 @@ import java.nio.charset.StandardCharsets
  *
  * Every provider call goes through [guarded]: the provider throws
  * [SQLiteException] for an unknown column, a uri shape it does not route, or a
- * full database, and none of those should take a transaction down. Only those
- * four exception types are absorbed — anything else is a bug in here.
+ * full database, and an [IOException] for a part file it cannot open or write.
+ * None of those should take a transaction down. Only the types [guarded] names
+ * are absorbed — anything else is a bug in here.
  */
 class TelephonyMmsStore(
     private val resolver: ContentResolver,
     private val clock: () -> Long = System::currentTimeMillis,
     /** Injected so participant derivation can be exercised without a SIM. */
-    private val lineOneNumber: () -> String? = { null },
+    private val ownNumbers: () -> List<String> = { emptyList() },
     // The platform comparison, not string equality: a carrier writes this device's
     // own number into To in whatever format the SIM reports, which rarely matches
     // the format the sender typed.
@@ -82,15 +83,19 @@ class TelephonyMmsStore(
                 // non-null result, so a partial MMS would be acknowledged as
                 // complete. The parts already written are cleaned up; the
                 // message row was never inserted.
-                val _ = runCatching { resolver.delete(partsUri(placeholderId), null, null) }
+                deletePlaceholderParts(placeholderId)
                 return@guarded null
             }
             if (pdu.headers.longOrNull(HeaderField.MESSAGE_SIZE) == null) {
                 values.put(COLUMN_MESSAGE_SIZE, messageSize)
             }
 
-            val inserted = resolver.insert(box.contentUri(), values) ?: return@guarded null
-            val messageId = inserted.lastPathSegment?.toLongOrNull() ?: return@guarded null
+            val inserted = guarded("insertMessage", null) { resolver.insert(box.contentUri(), values) }
+            val messageId = inserted?.lastPathSegment?.toLongOrNull()
+            if (messageId == null) {
+                deletePlaceholderParts(placeholderId)
+                return@guarded null
+            }
 
             // Scoped to the placeholder's own part uri, because a placeholder id can
             // collide with a message id the provider has already handed out.
@@ -101,6 +106,10 @@ class TelephonyMmsStore(
             persistAddresses(messageId, pdu)
             inserted
         }
+
+    private fun deletePlaceholderParts(placeholderId: Long) {
+        val _ = runCatching { resolver.delete(partsUri(placeholderId), null, null) }
+    }
 
     override fun load(uri: Uri): Pdu? = guarded("load", null) {
         val messageId = uri.lastPathSegment?.toLongOrNull() ?: return@guarded null
@@ -152,11 +161,7 @@ class TelephonyMmsStore(
         }
 
     override fun openPartStream(partUri: Uri): InputStream? = guarded("openPartStream", null) {
-        try {
-            resolver.openInputStream(partUri)
-        } catch (e: FileNotFoundException) {
-            null
-        }
+        resolver.openInputStream(partUri)
     }
 
     override fun partBytes(uri: Uri): ByteArray? = openPartStream(uri)?.use { it.readBytes() }
@@ -320,7 +325,7 @@ class TelephonyMmsStore(
         }
 
         val partUri = resolver.insert(partsUri(messageId), values) ?: return@guarded false
-        writePartData(partUri, contentType, part.data)
+        writePartData(partUri, contentType, part)
     }
 
     /**
@@ -341,15 +346,17 @@ class TelephonyMmsStore(
 
     /**
      * Text bodies live in the part's `text` column, where the provider makes them
-     * searchable. Everything else streams — an attachment does not belong in a
-     * column, and reading it in to get there is how a photo takes the heap down.
+     * searchable, as readable text: other apps show the column as it is.
+     * Everything else streams, a contact card included, because the provider hands
+     * those parts out as files. An attachment does not belong in a column, and
+     * reading it in to get there is how a photo takes the heap down.
      */
-    private fun writePartData(partUri: Uri, contentType: String, data: ByteArray?): Boolean =
+    private fun writePartData(partUri: Uri, contentType: String, part: PduPart): Boolean =
         guarded("writePartData", false) {
-            val bytes = data ?: EMPTY_BYTES
-            if (ContentTypes.isText(contentType) || ContentTypes.normalize(contentType) == PduPart.APP_SMIL) {
+            val bytes = part.data ?: EMPTY_BYTES
+            if (ContentTypes.normalize(contentType) in listOf(TEXT_PLAIN, PduPart.APP_SMIL)) {
                 val values = ContentValues(1)
-                values.put(Part.TEXT, bytes.toProviderText())
+                values.put(Part.TEXT, CharacterSets.decodeText(bytes, part.charset))
                 resolver.update(partUri, values, null, null) > 0
             } else {
                 val out = resolver.openOutputStream(partUri) ?: return@guarded false
@@ -380,7 +387,7 @@ class TelephonyMmsStore(
                             cursor.getColumnIndexOrThrow(Part.CONTENT_DISPOSITION)
                         )
                         part.charset = cursor.nullableInt(Part.CHARSET)
-                        part.data = readPartData(cursor, contentType)
+                        part.data = readPartData(cursor, part.charset)
                     },
                 )
             }
@@ -388,9 +395,9 @@ class TelephonyMmsStore(
         }
     }
 
-    private fun readPartData(cursor: Cursor, contentType: String): ByteArray {
+    private fun readPartData(cursor: Cursor, charset: Int?): ByteArray {
         val textIndex = cursor.getColumnIndexOrThrow(Part.TEXT)
-        if (!cursor.isNull(textIndex)) return cursor.getString(textIndex)!!.fromProviderText()
+        if (!cursor.isNull(textIndex)) return CharacterSets.encodeText(cursor.getString(textIndex)!!, charset)
         val partId = cursor.getLong(cursor.getColumnIndexOrThrow(BaseColumns._ID))
         return openPartStream(uriWithId(PART_CONTENT_URI, partId))
             ?.use { it.readBytes() } ?: EMPTY_BYTES
@@ -413,15 +420,16 @@ class TelephonyMmsStore(
      * An inbound message belongs to its sender plus everyone else it was addressed
      * to. This device's own number sits in To because the carrier fills it in, and
      * leaving it in files the message under a thread that contains ourselves.
+     * A message addressed to one number can only have been addressed to us,
+     * whatever number the SIM reports or fails to.
      */
     private fun participantsOf(pdu: Pdu): List<String> {
-        val mine = lineOneNumber()
         val addressed = (pdu.to + pdu.cc).mapNotNull { it.text.takeIf(String::isNotBlank) }
         val participants = mutableListOf<String>()
         pdu.from?.text?.takeIf { it.isNotBlank() }?.let { participants += it }
-        addressed.forEach { number ->
-            val ours = if (mine == null) addressed.size == 1 else numbersEqual(number, mine)
-            if (!ours) participants += number
+        if (addressed.size > 1) {
+            val own = ownNumbers()
+            participants += addressed.filterNot { number -> own.any { numbersEqual(number, it) } }
         }
         return participants.distinct()
     }
@@ -497,6 +505,9 @@ class TelephonyMmsStore(
     private inline fun <T> guarded(what: String, fallback: T, block: () -> T): T = try {
         block()
     } catch (e: SQLiteException) {
+        Log.w(TAG, "$what failed: ${e.message}", e)
+        fallback
+    } catch (e: IOException) {
         Log.w(TAG, "$what failed: ${e.message}", e)
         fallback
     } catch (e: IllegalArgumentException) {

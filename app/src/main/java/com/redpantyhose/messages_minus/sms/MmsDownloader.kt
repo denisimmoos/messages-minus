@@ -437,15 +437,20 @@ internal object MmsDownloader {
         // The result code alone cannot separate "the network was down" from "the
         // carrier has thrown this message away": a discarded message reports 404,
         // and retrying it forever re-requests a URL that will never exist.
-        val outcome = MmsRetry.classify(resultCode, httpStatus)
+        val transfer = MmsRetry.classify(resultCode, httpStatus)
         if (resultCode != android.app.Activity.RESULT_OK) {
             MmsTrace.w(
                 TAG,
                 "MMS $key: the transfer ended with result code $resultCode and HTTP $httpStatus" +
-                    " — ${MmsRetry.describeOutcome(outcome)}"
+                    " — ${MmsRetry.describeOutcome(transfer)}"
             )
         }
         MmsFacade.diagnostics.downloadCompleted(rowId, resultCode, httpStatus)
+        // The budget is cleared only by a message that was kept: a PDU that never
+        // parses would otherwise be downloaded again on every sweep.
+        val stored = transfer != MmsRetry.SUCCEEDED || rowId <= 0 ||
+            storeRetrieved(context, rowId, subscriptionId)
+        val outcome = MmsRetry.afterStoring(transfer, stored)
         val budget = budget(context)
         if (outcome != MmsRetry.SUCCEEDED) {
             budget.recordFailure(key, resultCode, httpStatus)
@@ -458,13 +463,7 @@ internal object MmsDownloader {
                 attempts.remove(key)
                 cancelRetry(key)
                 budget.clear(key)
-                if (rowId > 0 && !storeRetrieved(context, rowId, subscriptionId)) {
-                    // Success with nothing readable behind it: leave the announcement
-                    // in place so it is requested again rather than lost.
-                    MmsTrace.w(TAG, "MMS $key downloaded but not stored; will be requested again")
-                } else if (rowId > 0) {
-                    MmsStaging.release(context, MmsStaging.nameFor(rowId))
-                }
+                if (rowId > 0) MmsStaging.release(context, MmsStaging.nameFor(rowId))
             }
             MmsRetry.WAIT_FOR_DATA -> {
                 // Mobile data is off. The message stays announced and eligible, the

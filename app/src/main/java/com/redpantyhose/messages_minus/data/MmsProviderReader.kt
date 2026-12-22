@@ -30,7 +30,8 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
         // an MMS it has not imported yet, which most syncs do not.
         val threads by lazy(LazyThreadSafetyMode.NONE) { threadParticipants() }
         messageCursor()?.use { cursor ->
-            val subjectIndex = cursor.getColumnIndex("subject")
+            val subjectIndex = cursor.getColumnIndex("sub")
+            val charsetIndex = cursor.getColumnIndex("sub_cs")
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(0)
                 if (id <= 0 || id in skip) continue
@@ -48,7 +49,9 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
                     // The subject is some handsets' whole message: no text part
                     // at all, just these words. content() uses it only when
                     // the parts carry no text of their own.
-                    val subject = if (subjectIndex >= 0) cursor.getString(subjectIndex).orEmpty() else ""
+                    val subject = if (subjectIndex < 0) "" else MmsSupport.decodeSubject(
+                        cursor.getString(subjectIndex), if (charsetIndex < 0) 0 else cursor.getInt(charsetIndex)
+                    )
                     val content = MmsSupport.content(parts(id), subject)
                     if (content.mediaRows().isEmpty() && content.body.isBlank()) continue
                     Message(
@@ -70,16 +73,17 @@ internal class MmsProviderReader(private val resolver: ContentResolver) {
     }
 
     /**
-     * The MMS rows, with the subject when the provider carries that column.
+     * The MMS rows, with the subject and its charset when the provider
+     * carries those columns.
      *
-     * A provider without `subject` rejects the whole projection (the query
+     * A provider without them rejects the whole projection (the query
      * throws rather than returning a cursor without the column), so the plain
      * projection is the fallback — losing the subject is losing one handset's
      * message text, losing the query is losing every MMS on the provider.
      */
     private fun messageCursor(): android.database.Cursor? {
-        val withSubject = arrayOf("_id", "thread_id", "date", "msg_box", "m_type", "read", "sub_id", "subject")
-        val plain = Array(withSubject.size - 1) { withSubject[it] }
+        val withSubject = arrayOf("_id", "thread_id", "date", "msg_box", "m_type", "read", "sub_id", "sub", "sub_cs")
+        val plain = Array(withSubject.size - 2) { withSubject[it] }
         fun query(columns: Array<String>) = runCatching {
             resolver.query(
                 Telephony.Mms.CONTENT_URI, columns,

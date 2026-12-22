@@ -70,8 +70,6 @@
     <string name="chat_blocked_send">यह नंबर स्पैम के रूप में चिह्नित है। भेजने के लिए इसे स्पैम नहीं के रूप में चिह्नित करें?</string>
     <string name="chat_number_blocked">स्पैम के रूप में चिह्नित</string>
     <string name="chat_number_unblocked">स्पैम नहीं के रूप में चिह्नित</string>
-    <string name="chat_retry">पुनः प्रयास करें</string>
-    <string name="chat_retry_sim">SIM के साथ पुनः प्रयास करें</string>
     <string name="chat_sending_via">%s के माध्यम से भेजा जा रहा है</string>
     <string name="chat_switch_sim">SIM बदलें</string>
     <string name="chat_scheduled_for">%s के लिए शीड्यूल किया गया</string>

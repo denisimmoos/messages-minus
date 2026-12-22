@@ -4,7 +4,10 @@ import android.content.Context
 import android.net.Uri
 import android.provider.ContactsContract
 import androidx.core.content.FileProvider
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.nio.charset.Charset
+import java.util.Locale
 import com.redpantyhose.messages_minus.data.MmsSupport
 
 /**
@@ -79,27 +82,124 @@ object ContactShare {
     }
 
     /** The name and number a card carries, or null when it has no number. */
-    fun parse(vCard: String): Pair<String, String>? {
-        var name: String? = null
-        var number: String? = null
-        for (line in vCard.lineSequence()) {
-            val trimmed = line.trim()
-            when {
-                trimmed.startsWith("FN:", ignoreCase = true) && name == null ->
-                    name = trimmed.substringAfter(':').trim()
-                trimmed.startsWith("TEL", ignoreCase = true) && number == null ->
-                    number = trimmed.substringAfter(':').trim()
+    fun parse(vCard: String): Pair<String, String>? = parse(vCard.toByteArray())
+
+    /**
+     * The card as bytes, because each property may declare its own charset. The
+     * lines are read as Latin-1, which keeps every byte as one char, and each
+     * value is decoded once its CHARSET is known.
+     */
+    fun parse(vCard: ByteArray): Pair<String, String>? {
+        var formattedName = ""
+        var structuredName = ""
+        var number = ""
+        for (line in contentLines(vCard.toString(Charsets.ISO_8859_1))) {
+            val colon = valueSeparator(line)
+            if (colon < 0) continue
+            val header = line.substring(0, colon).split(';')
+            val value = decodeValue(line.substring(colon + 1), header.drop(1))
+            // "item1.TEL" is TEL in the group "item1".
+            when (header.first().substringAfterLast('.').trim().uppercase(Locale.ROOT)) {
+                "FN" -> if (formattedName.isEmpty()) formattedName = unescape(value)
+                "N" -> if (structuredName.isEmpty()) structuredName = givenThenFamily(value)
+                "TEL" -> if (number.isEmpty()) number = phoneNumber(value)
             }
         }
-        val cleanNumber = number?.takeIf { it.isNotBlank() } ?: return null
-        val cleanName = name?.takeIf { it.isNotBlank() } ?: cleanNumber
-        return cleanName to cleanNumber
+        if (number.isEmpty()) return null
+        return formattedName.ifEmpty { structuredName }.ifEmpty { number } to number
+    }
+
+    /** Joins folded lines: a continuation starts with a space or tab, or, in a
+     *  quoted-printable value, follows a line that ends in `=`. */
+    private fun contentLines(text: String): List<String> {
+        val lines = mutableListOf<StringBuilder>()
+        var softBreak = false
+        for (raw in text.lineSequence()) {
+            val last = lines.lastOrNull()
+            if (last != null && softBreak) {
+                last.setLength(last.length - 1)
+                last.append(raw)
+            } else if (last != null && (raw.startsWith(' ') || raw.startsWith('\t'))) {
+                last.append(raw, 1, raw.length)
+            } else {
+                lines += StringBuilder(raw)
+            }
+            softBreak = raw.endsWith('=') && isQuotedPrintable(lines.last())
+        }
+        return lines.map { it.toString() }
+    }
+
+    private fun isQuotedPrintable(line: CharSequence): Boolean {
+        val colon = valueSeparator(line)
+        return colon >= 0 && isQuotedPrintable(line.substring(0, colon).split(';').drop(1))
+    }
+
+    /** The first colon outside quotes; a quoted parameter may hold one. */
+    private fun valueSeparator(line: CharSequence): Int {
+        var quoted = false
+        line.forEachIndexed { index, char ->
+            if (char == '"') quoted = !quoted
+            if (char == ':' && !quoted) return index
+        }
+        return -1
+    }
+
+    private fun isQuotedPrintable(params: List<String>): Boolean =
+        params.any { it.substringAfter('=').trim().equals("QUOTED-PRINTABLE", ignoreCase = true) }
+
+    private fun decodeValue(raw: String, params: List<String>): String {
+        val charset = params
+            .firstOrNull { it.trim().startsWith("CHARSET=", ignoreCase = true) }
+            ?.substringAfter('=')?.trim(' ', '"')
+            ?.let { runCatching { Charset.forName(it) }.getOrNull() }
+            ?: Charsets.UTF_8
+        val bytes = if (isQuotedPrintable(params)) unquote(raw) else raw.toByteArray(Charsets.ISO_8859_1)
+        return bytes.toString(charset)
+    }
+
+    private fun unquote(raw: String): ByteArray {
+        val out = ByteArrayOutputStream(raw.length)
+        var i = 0
+        while (i < raw.length) {
+            val high = if (raw[i] == '=') raw.getOrNull(i + 1)?.digitToIntOrNull(16) else null
+            val low = if (high != null) raw.getOrNull(i + 2)?.digitToIntOrNull(16) else null
+            if (high != null && low != null) {
+                out.write(high * 16 + low)
+                i += 3
+            } else {
+                out.write(raw[i].code)
+                i++
+            }
+        }
+        return out.toByteArray()
+    }
+
+    /** `\,` `\;` and `\\` stand for themselves; a line break becomes a space. */
+    private fun unescape(value: String): String =
+        value.replace(Regex("""\\(.)""")) { match ->
+            match.groupValues[1].let { if (it.equals("n", ignoreCase = true)) " " else it }
+        }.trim()
+
+    /** N is "Family;Given;Additional;Prefix;Suffix". */
+    private fun givenThenFamily(value: String): String {
+        val parts = value.split(Regex("""(?<!\\);""")).map(::unescape)
+        return listOf(parts.getOrElse(1) { "" }, parts[0]).filter { it.isNotEmpty() }.joinToString(" ")
+    }
+
+    /** vCard 4.0 writes the number as a uri: `tel:+1-555-0100;ext=5`. */
+    private fun phoneNumber(value: String): String {
+        val text = unescape(value)
+        return if (text.startsWith("tel:", ignoreCase = true)) {
+            text.substring(4).substringBefore(';').trim()
+        } else {
+            text
+        }
     }
 
     /** The card behind an attachment uri, for drawing it as a card. */
     fun readCard(context: Context, uri: Uri): Pair<String, String>? = try {
         context.contentResolver.openInputStream(uri)?.use { input ->
-            parse(input.readBytes().toString(Charsets.UTF_8))
+            parse(input.readBytes())
         }
     } catch (_: Exception) {
         null

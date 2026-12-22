@@ -354,6 +354,40 @@ class MmsSupportTest {
     }
 
     @Test
+    fun anInboundClipIsMarkedAsSuch() {
+        assertTrue(MmsSupport.InboundMms("+15551234567", "", 1L, videoUri = "content://mms/part/3").isVideo)
+        assertFalse(MmsSupport.InboundMms("+15551234567", "hi", 1L).isVideo)
+    }
+
+    @Test
+    fun aProviderSubjectIsDecodedFromItsBytes() {
+        fun asColumn(text: String, charset: java.nio.charset.Charset) =
+            String(text.toByteArray(charset), Charsets.ISO_8859_1)
+        assertEquals("Grüße 😀", MmsSupport.decodeSubject(asColumn("Grüße 😀", Charsets.UTF_8), 106))
+        assertEquals("Grüße", MmsSupport.decodeSubject(asColumn("Grüße", Charsets.UTF_8), 0))
+        assertEquals("Grüße", MmsSupport.decodeSubject(asColumn("Grüße", Charsets.UTF_16BE), 1000))
+        assertEquals("Hello", MmsSupport.decodeSubject("Hello", 106))
+        assertEquals("", MmsSupport.decodeSubject(null, 106))
+    }
+
+    @Test
+    fun aSubjectStoredAsPlainTextIsKept() {
+        assertEquals("Grüße", MmsSupport.decodeSubject("Grüße", 106))
+        assertEquals("سلام", MmsSupport.decodeSubject("سلام", 106))
+        assertEquals("Hello", MmsSupport.decodeSubject("Hello", 99_999))
+    }
+
+    @Test
+    fun theProviderReaderAsksForTheRealSubjectColumns() {
+        val reader = generateSequence(java.io.File("").absoluteFile) { it.parentFile }
+            .map { java.io.File(it, "app/src/main/java/com/redpantyhose/messages_minus/data/MmsProviderReader.kt") }
+            .first { it.isFile }.readText()
+        assertTrue(reader.contains("\"sub_id\", \"sub\", \"sub_cs\")"))
+        assertTrue(reader.contains("Array(withSubject.size - 2)"))
+        assertFalse(reader.contains("\"subject\""))
+    }
+
+    @Test
     fun boundsStreamedTextAndDecodesCharset() {
         assertTrue(MmsSupport.acceptsTextChunk(0, MmsSupport.MAX_TEXT_BYTES))
         assertFalse(MmsSupport.acceptsTextChunk(MmsSupport.MAX_TEXT_BYTES, 1))

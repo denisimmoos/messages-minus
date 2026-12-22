@@ -20,8 +20,8 @@ class SimBadgeColorTest {
     private val inputBar: String by lazy {
         val start = Regex("(?:private|internal|public)?\\s*fun InputBar\\(").find(source)?.range?.first
             ?: error("fun InputBar( not found")
-        val end = Regex("(?:private|internal|public)?\\s*fun SimPickerDialog\\(").find(source)?.range?.first
-            ?: error("fun SimPickerDialog( not found")
+        val end = Regex("(?:private|internal|public)?\\s*fun ForwardPicker\\(").find(source)?.range?.first
+            ?: error("fun ForwardPicker( not found")
         assertTrue(start < end)
         source.substring(start, end)
     }

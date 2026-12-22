@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.data
 
+import android.content.ContentResolver
 import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
@@ -17,14 +18,8 @@ object DownloadsStore {
             put(MediaStore.Downloads.DISPLAY_NAME, displayName)
             put(MediaStore.Downloads.MIME_TYPE, mime)
             put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + DIR)
-            put(MediaStore.Downloads.IS_PENDING, 1)
         }
-        val uri = resolver.insert(collection, values) ?: return false
-        resolver.openOutputStream(uri)?.use { it.write(bytes) }
-        values.clear()
-        values.put(MediaStore.Downloads.IS_PENDING, 0)
-        resolver.update(uri, values, null, null)
-        true
+        insert(resolver, collection, values, bytes)
     } catch (_: Exception) {
         false
     }
@@ -75,15 +70,46 @@ object DownloadsStore {
             put(MediaStore.MediaColumns.DISPLAY_NAME, displayName)
             put(MediaStore.MediaColumns.MIME_TYPE, mime)
             put(MediaStore.MediaColumns.RELATIVE_PATH, destination.relativePath)
-            put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
-        val uri = resolver.insert(destination.collection, values) ?: return false
-        val written = resolver.openOutputStream(uri)?.use { it.write(bytes) } != null
-        values.clear()
-        values.put(MediaStore.MediaColumns.IS_PENDING, 0)
-        resolver.update(uri, values, null, null)
-        written
+        insert(resolver, destination.collection, values, bytes)
     } catch (_: Exception) {
         false
+    }
+
+    private fun insert(
+        resolver: ContentResolver,
+        collection: Uri,
+        values: ContentValues,
+        bytes: ByteArray
+    ): Boolean {
+        values.put(MediaStore.MediaColumns.IS_PENDING, 1)
+        val uri = resolver.insert(collection, values) ?: return false
+        return publish(
+            write = { resolver.openOutputStream(uri)?.use { it.write(bytes) } != null },
+            commit = {
+                val done = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
+                resolver.update(uri, done, null, null)
+            },
+            discard = { resolver.delete(uri, null, null) }
+        )
+    }
+
+    /** Commits a row only when its bytes were written; otherwise discards it, so
+     *  a failed save leaves neither an empty file nor a hidden pending row. */
+    internal fun publish(write: () -> Boolean, commit: () -> Unit, discard: () -> Unit): Boolean {
+        val saved = try {
+            if (write()) {
+                commit()
+                true
+            } else {
+                false
+            }
+        } catch (_: Exception) {
+            false
+        }
+        if (!saved) {
+            val _ = runCatching { discard() }
+        }
+        return saved
     }
 }

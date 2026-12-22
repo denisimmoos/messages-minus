@@ -70,8 +70,6 @@
     <string name="chat_blocked_send">هذا الرقم عليه علامة رسالة مزعجة. هل تريد إزالة العلامة للإرسال؟</string>
     <string name="chat_number_blocked">تم وضع علامة رسالة مزعجة</string>
     <string name="chat_number_unblocked">تم وضع علامة ليست مزعجة</string>
-    <string name="chat_retry">إعادة المحاولة</string>
-    <string name="chat_retry_sim">إعادة المحاولة باستخدام شريحة SIM</string>
     <string name="chat_sending_via">جارٍ الإرسال عبر %s</string>
     <string name="chat_switch_sim">تبديل شريحة SIM</string>
     <string name="chat_scheduled_for">مجدولة في %s</string>

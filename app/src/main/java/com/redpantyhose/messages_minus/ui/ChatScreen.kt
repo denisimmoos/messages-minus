@@ -1,6 +1,5 @@
 package com.redpantyhose.messages_minus.ui
 
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.collectAsState
@@ -137,7 +136,10 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -319,6 +321,11 @@ internal fun TextCopyDialog(
     )
 }
 
+/** Text sent with an attachment is part of the message, except while the
+ *  message is locked. */
+internal fun showsCaption(body: String, lockedAndHidden: Boolean): Boolean =
+    body.isNotBlank() && !lockedAndHidden
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun ChatBubble(
@@ -428,6 +435,16 @@ internal fun ChatBubble(
         }
     }
 
+    // An attachment with the text that came with it underneath.
+    val captioned: @Composable (@Composable () -> Unit) -> Unit = { attachment ->
+        Column(horizontalAlignment = if (msg.isMe) Alignment.End else Alignment.Start) {
+            attachment()
+            if (showsCaption(msg.body, isLockedAndHidden)) {
+                textBubble(RoundedCornerShape(16.dp), Modifier.widthIn(max = 260.dp).padding(top = 2.dp))
+            }
+        }
+    }
+
     if (senderName != null && !msg.isMe) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -488,13 +505,15 @@ internal fun ChatBubble(
                 content = {
             Box {
                 if (msg.mediaType == "video" && showsMedia) {
-                    VideoBubble(
-                        uri = msg.mediaUri,
-                        isMe = msg.isMe,
-                        onClick = { onVideoTap(msg) },
-                        onLongPress = onLongPress,
-                        onDoubleTap = onDoubleTap
-                    )
+                    captioned {
+                        VideoBubble(
+                            uri = msg.mediaUri,
+                            isMe = msg.isMe,
+                            onClick = { onVideoTap(msg) },
+                            onLongPress = onLongPress,
+                            onDoubleTap = onDoubleTap
+                        )
+                    }
                 } else if (msg.mediaType == "image" && showsMedia) {
                     Column(
                         horizontalAlignment = if (msg.isMe) Alignment.End else Alignment.Start,
@@ -518,29 +537,33 @@ internal fun ChatBubble(
                         } else {
                             ImageBubble(uri = msg.mediaUri, isMe = msg.isMe)
                         }
-                        if (msg.body.isNotBlank()) {
+                        if (showsCaption(msg.body, isLockedAndHidden)) {
                             textBubble(RoundedCornerShape(16.dp), Modifier.widthIn(max = 260.dp).padding(top = 2.dp))
                         }
                     }
                 } else if (msg.mediaType == MmsSupport.KIND_CONTACT && showsMedia) {
-                    ContactBubble(
-                        uri = msg.mediaUri,
-                        isMe = msg.isMe,
-                        isSelected = isSelected,
-                        onLongPress = onLongPress,
-                        onDoubleTap = onDoubleTap,
-                        onClick = { onContactTap(msg) }
-                    )
+                    captioned {
+                        ContactBubble(
+                            uri = msg.mediaUri,
+                            isMe = msg.isMe,
+                            isSelected = isSelected,
+                            onLongPress = onLongPress,
+                            onDoubleTap = onDoubleTap,
+                            onClick = { onContactTap(msg) }
+                        )
+                    }
                 } else if (msg.mediaType == "audio" && showsMedia) {
                     // Received audio opens in the media viewer; the app records
                     // and plays no voice notes of its own.
-                    AudioBubble(
-                        isMe = msg.isMe,
-                        isSelected = isSelected,
-                        onClick = { onVideoTap(msg) },
-                        onLongPress = onLongPress,
-                        onDoubleTap = onDoubleTap
-                    )
+                    captioned {
+                        AudioBubble(
+                            isMe = msg.isMe,
+                            isSelected = isSelected,
+                            onClick = { onVideoTap(msg) },
+                            onLongPress = onLongPress,
+                            onDoubleTap = onDoubleTap
+                        )
+                    }
                 } else {
                     textBubble(corners.toShape(), Modifier.widthIn(max = 300.dp))
                 }
@@ -894,7 +917,12 @@ fun ChatScreen(
     }
     // Picked media waits here until the user sends it, so a picture can be
     // explained or dropped before it leaves — it is no longer sent on pick.
-    val pendingMedia = remember { mutableStateListOf<Uri>() }
+    val pendingMedia = rememberSaveable(
+        saver = listSaver<SnapshotStateList<Uri>, String>(
+            save = { uris -> uris.map { it.toString() } },
+            restore = { saved -> saved.map(Uri::parse).toMutableStateList() }
+        )
+    ) { mutableStateListOf() }
 
 
     val selectedMessageIds = remember { mutableStateListOf<Long>() }
@@ -953,9 +981,10 @@ fun ChatScreen(
     var showSchedulePicker by remember { mutableStateOf(false) }
     var showScheduleLate by remember { mutableStateOf(false) }
 
-    // SIM management
-    var retryingMessageId by remember { mutableStateOf(-1L) }
-    var showRetrySimPicker by remember { mutableStateOf(false) }
+    // A second tap before the first one is stored would send or schedule the
+    // same thing again.
+    val mediaSend = remember { SingleFlight() }
+    val scheduling = remember { SingleFlight() }
 
     val phoneStatePermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -1117,9 +1146,11 @@ fun ChatScreen(
         if (addr.isBlank()) return
         val caption = draft.trim()
         val awaiting = pendingMedia.toList()
+        if (!mediaSend.begin()) return
         // One send for all of them: they leave in a single PDU, so the recipient
         // sees one message with several pictures rather than one each (#364).
         vm.sendMediaAlbum(conversationId, awaiting, caption) { stored ->
+            mediaSend.end()
             // A send that stored nothing leaves the tray and the caption alone,
             // so the user can retry (#364).
             if (stored == 0) return@sendMediaAlbum
@@ -1241,7 +1272,7 @@ fun ChatScreen(
         val unlocked = unlockedIds.toSet()
         val fallback = selectedText()
         scope.launch {
-            TranscriptShare.share(context, convo?.name ?: "") {
+            TranscriptShare.share(context, convo?.let { it.groupTitle.ifBlank { it.name } }.orEmpty()) {
                 TranscriptShare.text(context, picked, unlocked, ::senderAddress, ::senderName)
                     .ifBlank { fallback }
             }
@@ -1346,7 +1377,7 @@ fun ChatScreen(
         val all = messages
         val unlocked = unlockedIds.toSet()
         scope.launch {
-            TranscriptShare.share(context, convo?.name ?: "") {
+            TranscriptShare.share(context, convo?.let { it.groupTitle.ifBlank { it.name } }.orEmpty()) {
                 TranscriptShare.text(context, all, unlocked, ::senderAddress, ::senderName)
             }
         }
@@ -1545,19 +1576,15 @@ fun ChatScreen(
             vm.setViewedConversation(0L)
         }
     }
-    // Content handed over by an external share, handled in one effect so the text
-    // and the media are read from the same composition. Sharing text with an
-    // image makes the text that image's caption, not a second message, so it is
-    // never also left in the composer. Both are cleared through the consume
-    // callbacks, which re-runs this effect with nothing to do.
+    // Content handed over by an external share waits in the composer like
+    // anything picked here: only the send button sends. Text shared with a
+    // picture becomes the draft, which is that picture's caption.
     LaunchedEffect(conversationId, initialDraft, initialMedia) {
         if (initialMedia.isNotEmpty()) {
-            // Several shared pictures are one message with one caption, the same
-            // way the composer sends them.
-            vm.sendMediaAlbum(conversationId, initialMedia, initialDraft)
+            pendingMedia.addAll(initialMedia.filter { it !in pendingMedia })
             onInitialMediaConsumed()
-            onInitialDraftConsumed()
-        } else if (initialDraft.isNotBlank()) {
+        }
+        if (initialDraft.isNotBlank()) {
             draft = joinDrafts(draft, initialDraft)
             onInitialDraftConsumed()
         }
@@ -1776,12 +1803,13 @@ fun ChatScreen(
                         pendingMedia.forEach { uri ->
                             // A clip has no frame to draw without a video
                             // decoder, so it shows a play tile instead of a
-                            // blank box.
-                            val isVideo = remember(uri) {
-                                context.contentResolver.getType(uri)?.startsWith("video/") == true
+                            // blank box; a sound has nothing to draw at all.
+                            val tile = remember(uri) {
+                                AttachmentTile.of(context.contentResolver.getType(uri))
                             }
                             Box(Modifier.size(72.dp)) {
-                                if (isVideo) {
+                                if (tile != AttachmentTile.PICTURE) {
+                                    val isAudio = tile == AttachmentTile.AUDIO
                                     Box(
                                         Modifier
                                             .matchParentSize()
@@ -1790,8 +1818,10 @@ fun ChatScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            Icons.Rounded.PlayArrow,
-                                            contentDescription = stringResource(R.string.chat_media_video),
+                                            if (isAudio) Icons.Rounded.Audiotrack else Icons.Rounded.PlayArrow,
+                                            contentDescription = stringResource(
+                                                if (isAudio) R.string.chat_media_audio else R.string.chat_media_video
+                                            ),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(32.dp)
                                         )
@@ -2282,22 +2312,6 @@ fun ChatScreen(
     // ActivityNotFoundException crashed the chat the moment that tile was
     // tapped, which is how an AVD with the camera package removed behaved.
 
-    if (showRetrySimPicker && retryingMessageId > 0) {
-        SimPickerDialog(
-            sims = sims,
-            currentSimId = currentSimId,
-            onSelect = { simId ->
-                showRetrySimPicker = false
-                vm.retryMessage(retryingMessageId, simId)
-                retryingMessageId = -1
-            },
-            onDismiss = {
-                showRetrySimPicker = false
-                retryingMessageId = -1
-            }
-        )
-    }
-
     if (showBlockedDialog) {
         AlertDialog(
             onDismissRequest = { showBlockedDialog = false },
@@ -2348,7 +2362,7 @@ fun ChatScreen(
     detailsMessage?.let { detail ->
         MessageDetailsDialog(
             message = detail,
-            address = convo?.address ?: "",
+            address = MessageDetails.otherParty(detail, convo?.address ?: ""),
             onDismiss = { detailsMessage = null }
         )
     }
@@ -2417,7 +2431,9 @@ fun ChatScreen(
             onSchedule = { ts ->
                 val text = draft.trim()
                 val addr = convo?.address ?: return@SchedulePicker
+                if (!scheduling.begin()) return@SchedulePicker
                 vm.scheduleMessage(addr, text, ts, conversationId) { ok ->
+                    scheduling.end()
                     if (!ok) {
                         Toast.makeText(
                             context, context.getString(R.string.chat_schedule_failed), Toast.LENGTH_LONG
@@ -2457,7 +2473,6 @@ internal fun MessageSelectionToolbar(
     onSaveMedia: () -> Unit,
     saveTarget: MmsSupport.SaveTarget?,
     saveCount: Int = 1,
-    saveHasVideo: Boolean = false,
     onClose: () -> Unit,
     onCopy: () -> Unit,
     onForward: () -> Unit,
@@ -3667,39 +3682,6 @@ internal fun InputBar(
         }
         }
     }
-}
-
-@Composable
-internal fun SimPickerDialog(
-    sims: List<SimCard>,
-    currentSimId: Int,
-    onSelect: (Int) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var selected by remember { mutableIntStateOf(currentSimId) }
-    val context = LocalContext.current
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.chat_retry_sim)) },
-        text = {
-            Column(Modifier.selectableGroup()) {
-                sims.forEach { sub ->
-                    val label = simOptionLabel(context, sub)
-                    ChoiceRow(
-                        label = label,
-                        selected = selected == sub.subscriptionId,
-                        onSelect = { selected = sub.subscriptionId }
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { onSelect(selected) }) { Text(stringResource(R.string.chat_retry)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
-        }
-    )
 }
 
 @Composable

@@ -51,6 +51,14 @@ object MmsRetry {
     }
 
     /**
+     * What a finished download came to once its message was [stored], or not. A
+     * message that arrives but cannot be kept is asked for again within the same
+     * budget as a transfer that failed.
+     */
+    fun afterStoring(outcome: Int, stored: Boolean): Int =
+        if (outcome == SUCCEEDED && !stored) AUTO_RETRY else outcome
+
+    /**
      * What a finished *send* should do to its row, as opposed to a download's
      * backoff decision ([classify] above answers both, this names the send
      * side's states so the receiver does not re-derive them from a result
@@ -89,6 +97,8 @@ object MmsRetry {
      * what a maintainer greps for.
      */
     fun describeFailure(resultCode: Int, httpStatus: Int = 0): String = when (resultCode) {
+        Activity.RESULT_OK ->
+            "the message was downloaded but could not be read or saved"
         SmsManager.MMS_ERROR_UNABLE_CONNECT_MMS ->
             "could not reach the carrier's MMS server"
         SmsManager.MMS_ERROR_IO_ERROR ->

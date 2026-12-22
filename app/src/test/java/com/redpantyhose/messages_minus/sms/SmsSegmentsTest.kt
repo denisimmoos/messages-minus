@@ -18,14 +18,15 @@ class SmsSegmentsTest {
     }
 
     @Test
-    fun aGsmTextFills160Then153PerSegment() {
+    fun aGsmTextFills160AloneOr153InEverySegment() {
         assertEquals(1, SmsSegments.count("a".repeat(160)).segments)
         assertEquals(0, SmsSegments.count("a".repeat(160)).remaining)
         assertEquals(2, SmsSegments.count("a".repeat(161)).segments)
-        assertEquals(152, SmsSegments.count("a".repeat(161)).remaining)
-        assertEquals(2, SmsSegments.count("a".repeat(313)).segments)
-        assertEquals(3, SmsSegments.count("a".repeat(314)).segments)
-        assertEquals(152, SmsSegments.count("a".repeat(314)).remaining)
+        assertEquals(145, SmsSegments.count("a".repeat(161)).remaining)
+        assertEquals(2, SmsSegments.count("a".repeat(306)).segments)
+        assertEquals(0, SmsSegments.count("a".repeat(306)).remaining)
+        assertEquals(3, SmsSegments.count("a".repeat(307)).segments)
+        assertEquals(152, SmsSegments.count("a".repeat(307)).remaining)
     }
 
     @Test
@@ -59,12 +60,13 @@ class SmsSegmentsTest {
     }
 
     @Test
-    fun ucs2Fills70Then67PerSegment() {
+    fun ucs2Fills70AloneOr67InEverySegment() {
         assertEquals(1, SmsSegments.count("ع".repeat(70)).segments)
         val two = SmsSegments.count("ع".repeat(71))
         assertEquals(2, two.segments)
-        assertEquals(66, two.remaining)
-        assertEquals(3, SmsSegments.count("ع".repeat(138)).segments)
+        assertEquals(63, two.remaining)
+        assertEquals(2, SmsSegments.count("ع".repeat(134)).segments)
+        assertEquals(3, SmsSegments.count("ع".repeat(135)).segments)
     }
 
     @Test

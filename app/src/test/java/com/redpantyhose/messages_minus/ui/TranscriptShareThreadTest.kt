@@ -23,7 +23,7 @@ class TranscriptShareThreadTest {
         assertFalse("ChatScreen builds the transcript on the main thread",
             Regex("""val (transcript|text) = TranscriptShare\.text\(""").containsMatchIn(chat))
         val inbox = File(ui, "ConversationsScreen.kt").readText()
-        assertTrue(inbox.contains("TranscriptShare.share(context, convo.name) {"))
+        assertTrue(inbox.contains("TranscriptShare.share(context, convo.groupTitle.ifBlank { convo.name }) {"))
     }
 
     @Test

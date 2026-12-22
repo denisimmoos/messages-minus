@@ -95,4 +95,66 @@ class ContactShareTest {
         assertEquals("+41791234567", ContactShare.asText("+41791234567", "+41791234567"))
         assertEquals("A B\n123456", ContactShare.asText("A\nB", "123456"))
     }
+
+    private fun card(vararg lines: String) =
+        (listOf("BEGIN:VCARD") + lines + "END:VCARD").joinToString("\r\n")
+
+    @Test
+    fun parametersAndGroupPrefixesDoNotHideTheProperty() {
+        assertEquals(
+            "Anna Müller" to "+41791234567",
+            ContactShare.parse(card("item1.FN;LANGUAGE=de:Anna Müller", "item2.TEL;TYPE=\"cell:x\":+41791234567"))
+        )
+    }
+
+    @Test
+    fun quotedPrintableIsDecodedAcrossSoftBreaks() {
+        assertEquals(
+            "Anna Müller" to "0791234567",
+            ContactShare.parse(card("FN;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:Anna M=C3=", "=BCller", "TEL;CELL:0791234567"))
+        )
+        assertEquals(
+            "José" to "0791234567",
+            ContactShare.parse(card("FN;QUOTED-PRINTABLE;CHARSET=ISO-8859-1:Jos=E9", "TEL:0791234567"))
+        )
+    }
+
+    @Test
+    fun aDeclaredCharsetAppliesToRawBytes() {
+        val bytes = card("FN;CHARSET=ISO-8859-1:José", "TEL:0791234567").toByteArray(Charsets.ISO_8859_1)
+        assertEquals("José" to "0791234567", ContactShare.parse(bytes))
+        val unknown = card("FN;CHARSET=no-such-set:José", "TEL:0791234567")
+        assertEquals("José" to "0791234567", ContactShare.parse(unknown))
+    }
+
+    @Test
+    fun foldedLinesAreJoined() {
+        assertEquals(
+            "Anna Müller" to "+41791234567",
+            ContactShare.parse(card("FN:Anna Mül", " ler", "TEL:+4179", "\t1234567"))
+        )
+    }
+
+    @Test
+    fun aPictureEndingInEqualsDoesNotSwallowTheNextLine() {
+        assertEquals(
+            "Dad" to "+1555771010",
+            ContactShare.parse(card("FN:Dad", "PHOTO;ENCODING=b;TYPE=JPEG:AAA=", "TEL:+1555771010"))
+        )
+    }
+
+    @Test
+    fun theStructuredNameStandsInForAMissingFormattedOne() {
+        assertEquals("Anna Müller" to "123456", ContactShare.parse(card("N:Müller;Anna;;;", "TEL:123456")))
+        assertEquals("Dad" to "123456", ContactShare.parse(card("N:Dad;;;;", "FN:", "TEL:123456")))
+        assertEquals("A;B C" to "123456", ContactShare.parse(card("N:C;A\\;B;;;", "TEL:123456")))
+    }
+
+    @Test
+    fun aTelUriIsReadAsItsNumber() {
+        assertEquals(
+            "Smith, Jo" to "+1-555-0100",
+            ContactShare.parse(card("FN:Smith\\, Jo", "TEL;VALUE=uri:tel:+1-555-0100;ext=5"))
+        )
+    }
 }

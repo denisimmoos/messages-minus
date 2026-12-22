@@ -52,7 +52,8 @@ object ImageSizing {
     }
 
     /**
-     * The correction an EXIF orientation asks for, as rotation plus flips.
+     * The correction an EXIF orientation asks for: the flips first, then the
+     * rotation.
      *
      * [orientation] is the raw `EXIF` value (1..8, mirroring
      * `android.media.ExifInterface.ORIENTATION_*`): 1 normal, 2 flip
@@ -76,9 +77,9 @@ object ImageSizing {
         2 -> ExifTransform(flipHorizontal = true)
         3 -> ExifTransform(degreesClockwise = 180)
         4 -> ExifTransform(flipVertical = true)
-        5 -> ExifTransform(degreesClockwise = 90, flipHorizontal = true)
+        5 -> ExifTransform(degreesClockwise = 270, flipHorizontal = true)
         6 -> ExifTransform(degreesClockwise = 90)
-        7 -> ExifTransform(degreesClockwise = 270, flipHorizontal = true)
+        7 -> ExifTransform(degreesClockwise = 90, flipHorizontal = true)
         8 -> ExifTransform(degreesClockwise = 270)
         else -> ExifTransform()
     }

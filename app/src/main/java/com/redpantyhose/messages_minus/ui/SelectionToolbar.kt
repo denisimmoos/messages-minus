@@ -80,8 +80,4 @@ object SelectionToolbar {
         count > 1 -> R.string.chat_save_images
         else -> R.string.chat_save_image
     }
-    /** Whether an action dismisses the selection afterwards. Non-destructive
-     *  actions (copy, share, forward) leave the selection in place so the user
-     *  can chain actions; destructive/state-changing ones (trash, lock) clear it. */
-    enum class Action { COPY, SHARE, FORWARD, TRASH, LOCK }
 }

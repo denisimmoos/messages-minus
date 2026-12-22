@@ -68,8 +68,6 @@
     <string name="chat_blocked_send">Diese Nummer ist als Spam markiert. Als kein Spam markieren, um zu senden?</string>
     <string name="chat_number_blocked">Als Spam markiert</string>
     <string name="chat_number_unblocked">Als kein Spam markiert</string>
-    <string name="chat_retry">Erneut versuchen</string>
-    <string name="chat_retry_sim">Erneut versuchen mit SIM</string>
     <string name="chat_sending_via">Senden über %s</string>
     <string name="chat_switch_sim">SIM wechseln</string>
     <string name="chat_scheduled_for">Geplant für %s</string>

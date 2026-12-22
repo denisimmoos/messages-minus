@@ -27,6 +27,41 @@ class EncodedStringValueTest {
     }
 
     @Test
+    fun aCharsetNameIsFoundWhateverItsCase() {
+        assertEquals(CharacterSets.SHIFT_JIS, CharacterSets.mibEnum("Shift_JIS"))
+        assertEquals(CharacterSets.UTF_16, CharacterSets.mibEnum("UTF-16"))
+    }
+
+    @Test
+    fun utf16TextSurvivesItsZeroOctetsAndItsTwoOctetCharset() {
+        for (charset in listOf(CharacterSets.UTF_16, CharacterSets.UCS2)) {
+            val value = EncodedStringValue(charset, "Hi あ".toByteArray(Charsets.UTF_16BE))
+            val bytes = WspWriter().apply {
+                appendEncodedStringValue(value)
+                appendOctet(0x55)
+            }.toByteArray()
+            val reader = WspReader(bytes)
+            val read = reader.readEncodedStringValue()
+            assertEquals(charset, read.charsetMibEnum)
+            assertEquals("Hi あ", read.text)
+            assertEquals(0x55, reader.readOctet())
+        }
+    }
+
+    @Test
+    fun aWideTerminatorIsNotPartOfTheText() {
+        val text = "Hi".toByteArray(Charsets.UTF_16BE)
+        val bytes = WspWriter().apply {
+            appendValueLengthPrefixed {
+                appendLongInteger(CharacterSets.UTF_16.toLong())
+                appendBytes(text)
+                appendBytes(ByteArray(2))
+            }
+        }.toByteArray()
+        assertArrayEquals(text, WspReader(bytes).readEncodedStringValue().textBytes)
+    }
+
+    @Test
     fun theWireFormIsCharsetThenTextThenTerminator() {
         val value = EncodedStringValue.utf8("hi")
         val bytes = WspWriter().apply { appendEncodedStringValue(value) }.toByteArray()

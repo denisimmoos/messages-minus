@@ -53,24 +53,4 @@ class Lane5PhotoDecodeTest {
         )
         assertEquals(0L, PhotoDecode.bitmapBytes(0, 100))
     }
-
-    @Test
-    fun groupAvatarCopiesArePruned() {
-        val dir = File.createTempFile("lane5", "dir").apply { delete(); mkdirs() }
-        try {
-            val files = (0 until 20).map { i ->
-                File(dir, "group-1-$i.jpg").apply {
-                    writeBytes(byteArrayOf(1))
-                    setLastModified(1_000L + i * 1000L)
-                }
-            }
-            val keep = files.last()
-            GroupAvatarStore.pruneCopies(dir, maxFiles = 4, keep = keep)
-            val remaining = dir.listFiles()?.toList().orEmpty()
-            assertTrue("pruned to the cap: ${remaining.size}", remaining.size <= 4)
-            assertTrue("the freshly saved copy survives", keep.exists())
-        } finally {
-            dir.deleteRecursively()
-        }
-    }
 }

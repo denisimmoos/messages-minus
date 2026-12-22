@@ -30,7 +30,6 @@ import com.redpantyhose.messages_minus.ui.PreviewControl
 import com.redpantyhose.messages_minus.ui.VideoBubble
 import com.redpantyhose.messages_minus.ui.VideoPlayerDialog
 import com.redpantyhose.messages_minus.ui.ScheduledBubble
-import com.redpantyhose.messages_minus.ui.SimPickerDialog
 import com.redpantyhose.messages_minus.ui.TextCopyDialog
 import com.redpantyhose.messages_minus.ui.ForwardPicker
 import com.redpantyhose.messages_minus.ui.ImagePreview
@@ -245,20 +244,6 @@ private fun PreviewControlPreview() {
 private fun LinkWarningDialogPreview() {
     Stage {
         LinkWarningDialog("http://suspicious.example.com/claim", onDismiss = {}, onOpen = {})
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "SIM picker", showBackground = true, widthDp = 380)
-@Composable
-private fun SimPickerDialogPreview() {
-    Stage {
-        SimPickerDialog(
-            sims = listOf(sampleSim(1, 0, "Jio"), sampleSim(2, 1, "Airtel")),
-            currentSimId = 1,
-            onSelect = {},
-            onDismiss = {}
-        )
     }
 }
 

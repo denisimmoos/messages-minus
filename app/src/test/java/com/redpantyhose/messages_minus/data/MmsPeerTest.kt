@@ -66,16 +66,19 @@ class MmsPeerTest {
     }
 
     @Test
-    fun unverifiedAddressTypesAreRejected() {
-        // 140 is the BCC field, which must never be treated as a participant.
-        val bcc = MmsSupport.Address(140, "+15559998888")
-        assertNull(MmsSupport.peer(1, listOf(from("+15558887777"), bcc), 1))
+    fun copiedRecipientsDoNotHideTheSender() {
+        val cc = MmsSupport.Address(130, "+15559998888")
+        val bcc = MmsSupport.Address(129, "+15556667777")
+        assertEquals("+15558887777", MmsSupport.peer(1, listOf(from("+15558887777"), cc, bcc), 3))
+        assertEquals("+15551112222", MmsSupport.peer(2, listOf(cc, to("+15551112222"), bcc), 3))
+        assertNull(MmsSupport.peer(1, listOf(cc, bcc), 2))
     }
 
     @Test
-    fun nonPhoneRecipientsAreRejected() {
-        // An alphanumeric sender ID cannot be routed to a conversation.
-        assertNull(MmsSupport.peer(1, listOf(from("A1 SRB"), to("+15551112222")), 1))
+    fun aNamedOrEmailSenderIsKeptAsItIs() {
+        assertEquals("A1 SRB", MmsSupport.peer(1, listOf(from("A1 SRB"), to("+15551112222")), 1))
+        assertEquals("a@example.test", MmsSupport.peer(1, listOf(from("a@example.test")), 1))
+        assertNull(MmsSupport.peer(1, listOf(from(" ")), 1))
     }
 
     @Test

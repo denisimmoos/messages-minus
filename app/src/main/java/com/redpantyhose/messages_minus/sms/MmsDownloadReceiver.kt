@@ -47,7 +47,7 @@ class MmsDownloadReceiver : BroadcastReceiver() {
             for (mms in repo.importDownloadedMms()) {
                 NotificationHelper.show(
                     context, mms.address, mms.body, mms.imageUri, audio = mms.isAudio,
-                    contact = mms.isContact,
+                    contact = mms.isContact, video = mms.isVideo,
                     conversationId = mms.conversationId,
                     subId = mms.subId
                 )

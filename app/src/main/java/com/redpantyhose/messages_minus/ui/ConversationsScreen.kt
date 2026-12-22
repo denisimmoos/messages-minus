@@ -136,6 +136,7 @@ import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.ChatMute
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.ConversationList
+import com.redpantyhose.messages_minus.data.ScheduledMessage
 import com.redpantyhose.messages_minus.data.SwipeAction
 import com.redpantyhose.messages_minus.data.SenderCleanupPolicy
 import com.redpantyhose.messages_minus.data.SenderCleanupRule
@@ -145,6 +146,10 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
+
+/** Each chat's next scheduled text: the earliest one wins. */
+internal fun nextScheduledBodies(scheduled: List<ScheduledMessage>): Map<Long, String> =
+    scheduled.sortedByDescending { it.timestamp }.associate { it.conversationId to it.body }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -158,9 +163,7 @@ fun ConversationsScreen(
     val conversations by remember(vm) { vm.conversations }.collectAsStateWithLifecycle(emptyList())
     val scheduledAll by remember(vm) { vm.scheduledMessages() }.collectAsStateWithLifecycle(emptyList())
     val scheduledPreview = remember(scheduledAll) {
-        scheduledAll
-            .sortedBy { it.timestamp }
-            .associate { it.conversationId to it.body }
+        nextScheduledBodies(scheduledAll)
     }
     val contacts by remember(vm) { vm.contacts }.collectAsStateWithLifecycle(emptyList())
     val workNums = remember(contacts) {
@@ -521,6 +524,10 @@ fun ConversationsScreen(
         val ids = ConversationSelection.trashTargets(selectedIds, displayed.map { it.id })
         if (ids.isEmpty()) return
         endSelection()
+        if (showArchived) {
+            ids.forEach { vm.unarchiveConversation(it) }
+            return
+        }
         ids.forEach { vm.archiveConversation(it) }
         showUndo(context.getString(R.string.convo_archived_count, ids.size)) {
             ids.forEach { vm.unarchiveConversation(it) }
@@ -553,6 +560,7 @@ fun ConversationsScreen(
                     onClear = { endSelection() },
                     onDelete = { trashSelection() },
                     onArchive = { archiveSelection() },
+                    archived = showArchived,
                     onMarkRead = { markReadSelection() },
                     allMuted = ChatMute.bulkAction(
                         displayed.filter { it.id in selectedIds }.map { it.mutedUntil },
@@ -818,7 +826,9 @@ fun ConversationsScreen(
                     .padding(bottom = 32.dp)
             ) {
                 Text(
-                    text = if (sheetConvo.name == sheetConvo.address) BidiText.ltr(sheetConvo.display) else sheetConvo.name,
+                    text = ContactDetails.listLabel(
+                        sheetConvo.groupTitle, sheetConvo.name, sheetConvo.address, BidiText.ltr(sheetConvo.display)
+                    ),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
@@ -1535,7 +1545,7 @@ internal fun SearchScopeChips(selected: SearchScope, onSelect: (SearchScope) -> 
 /** Double-tap on a chat in the list: the whole chat as text with sender and time (#33). */
 private suspend fun shareConversation(context: android.content.Context, vm: AppViewModel, convo: Conversation) {
     val messages = vm.messages(convo.id).first()
-    TranscriptShare.share(context, convo.name) {
+    TranscriptShare.share(context, convo.groupTitle.ifBlank { convo.name }) {
         TranscriptShare.text(
             context, messages, emptySet(),
             numberOf = { m -> m.address.ifBlank { convo.address } }

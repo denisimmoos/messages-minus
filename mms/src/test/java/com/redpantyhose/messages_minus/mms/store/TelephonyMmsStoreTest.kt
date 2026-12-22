@@ -89,6 +89,65 @@ class TelephonyMmsStoreTest {
     }
 
     @Test
+    fun anAttachmentFileThatCannotBeWrittenIsAFailureAndNotACrash() {
+        resolver.failWithIo = { it.startsWith("openOutputStream") }
+        val body = PduBody().apply {
+            add(PduPart().named("photo.jpg", "image/jpeg", ByteArray(16)))
+        }
+
+        assertNull(store.persist(sendReq(body = body), MmsBox.INBOX, subscriptionId = 1))
+        assertTrue(resolver.partsOf(CLOCK).isEmpty())
+    }
+
+    @Test
+    fun aRefusedMessageRowLeavesNoPartsBehind() {
+        resolver.failMatching = { it == "insert content://mms/inbox" }
+        val body = PduBody().apply {
+            add(PduPart().named("a.txt", "text/plain", "hello".toByteArray()))
+        }
+
+        assertNull(store.persist(sendReq(body = body), MmsBox.INBOX, subscriptionId = 1))
+        assertTrue(resolver.partsOf(CLOCK).isEmpty())
+    }
+
+    private fun textPart(charset: Int?, data: ByteArray) =
+        PduPart().named("t.txt", "text/plain", data).also { it.charset = charset }
+
+    @Test
+    fun textPartsAreStoredReadableWhateverTheirCharset() {
+        val body = PduBody().apply {
+            add(textPart(CharacterSets.UTF_8, "Grüße 😀".toByteArray()))
+            add(textPart(null, "Grüße".toByteArray()))
+            add(textPart(CharacterSets.US_ASCII, "Grüße".toByteArray()))
+            add(textPart(null, "Grüße".toByteArray(Charsets.ISO_8859_1)))
+            add(textPart(CharacterSets.UTF_16, "Grüße".toByteArray(Charsets.UTF_16LE).let { byteArrayOf(-1, -2) + it }))
+            add(textPart(CharacterSets.BIG5, "你好".toByteArray(java.nio.charset.Charset.forName("Big5"))))
+        }
+
+        val uri = store.persist(sendReq(body = body), MmsBox.INBOX, subscriptionId = 1)!!
+
+        assertEquals(
+            listOf("Grüße 😀", "Grüße", "Grüße", "Grüße", "Grüße", "你好"),
+            resolver.partsOf(1).map { it["text"] },
+        )
+        assertEquals(
+            listOf("Grüße 😀", "Grüße", "Grüße", "Grüße", "Grüße", "你好"),
+            store.load(uri)!!.body!!.parts().map { CharacterSets.decodeText(it.data!!, it.charset) },
+        )
+    }
+
+    @Test
+    fun aContactCardIsWrittenToThePartFile() {
+        val card = "BEGIN:VCARD\nFN:Jürgen\nEND:VCARD".toByteArray()
+        val body = PduBody().apply { add(PduPart().named("c.vcf", "text/x-vCard", card)) }
+
+        val uri = store.persist(sendReq(body = body), MmsBox.INBOX, subscriptionId = 1)!!
+
+        assertNull(resolver.partsOf(1).single()["text"])
+        assertArrayEquals(card, store.load(uri)!!.body!!.parts().single().data)
+    }
+
+    @Test
     fun partsAreWrittenBeforeTheMessageRowAndRepointedAfterwards() {
         val body = PduBody().apply {
             add(PduPart().named("a.txt", "text/plain", "a".toByteArray()))
@@ -271,7 +330,7 @@ class TelephonyMmsStoreTest {
         val store = TelephonyMmsStore(
             resolver,
             clock = { CLOCK },
-            lineOneNumber = { "+1 555 000 0002" },
+            ownNumbers = { listOf("+1 555 000 0009", "+1 555 000 0002") },
             numbersEqual = { a, b -> a.filter(Char::isDigit) == b.filter(Char::isDigit) },
         )
         val pdu = Pdu(MessageType.RETRIEVE_CONF).apply {
@@ -293,8 +352,13 @@ class TelephonyMmsStoreTest {
     }
 
     @Test
-    fun aSoleInboundAddressIsOursWhenTheLineNumberIsUnknown() {
-        val store = TelephonyMmsStore(resolver, clock = { CLOCK }, lineOneNumber = { null })
+    fun aSoleInboundAddressIsOursWhateverTheSimReports() {
+        val store = TelephonyMmsStore(
+            resolver,
+            clock = { CLOCK },
+            ownNumbers = { listOf("+15550000003") },
+            numbersEqual = { a, b -> a == b },
+        )
         val pdu = Pdu(MessageType.RETRIEVE_CONF).apply {
             headers.setFrom(EncodedStringValue.utf8("+15550000001"))
             headers.addEncoded(HeaderField.TO, EncodedStringValue.utf8("+15550000002"))

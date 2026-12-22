@@ -8,7 +8,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.Manifest
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -76,6 +75,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.data.SettingsStore
+import com.redpantyhose.messages_minus.data.LockSession
 import com.redpantyhose.messages_minus.data.ImportChoice
 import com.redpantyhose.messages_minus.data.PeriodicBackupScheduler
 import com.redpantyhose.messages_minus.data.SimCards
@@ -359,6 +359,9 @@ fun SettingsScreen(
                         verifyForAppLockChange(context) { verdict ->
                             when (verdict) {
                                 AppLockVerdict.Verified -> {
+                                    // The check that turned the lock on also
+                                    // unlocks this session.
+                                    if (enable) LockSession.grant()
                                     appLock = enable
                                     vm.settings.appLockEnabled = enable
                                 }
@@ -378,7 +381,7 @@ fun SettingsScreen(
                     checked = privacyMode,
                     onChecked = {
                         privacyMode = it
-                        (context as? Activity)?.let { act -> vm.setPrivacyMode(act, it) }
+                        vm.settings.privacyModeEnabled = it
                     }
                 )
 

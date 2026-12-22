@@ -177,6 +177,17 @@ class MmsRetryTest {
     }
 
     @Test
+    fun aDownloadThatCouldNotBeStoredIsRetriedWithinTheBudget() {
+        assertEquals(MmsRetry.SUCCEEDED, MmsRetry.afterStoring(MmsRetry.SUCCEEDED, stored = true))
+        assertEquals(MmsRetry.AUTO_RETRY, MmsRetry.afterStoring(MmsRetry.SUCCEEDED, stored = false))
+        assertEquals(MmsRetry.NO_RETRY, MmsRetry.afterStoring(MmsRetry.NO_RETRY, stored = true))
+        assertEquals(
+            "the message was downloaded but could not be read or saved",
+            MmsRetry.describeFailure(android.app.Activity.RESULT_OK)
+        )
+    }
+
+    @Test
     fun neverRetriesNonTransientOutcomes() {
         val now = 1_700_000_000_000L
         assertFalse(MmsRetry.shouldRetryNow(MmsRetry.NO_RETRY, 0, 0L, now))

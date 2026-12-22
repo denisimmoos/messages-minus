@@ -89,23 +89,23 @@ internal fun highlightedName(
     color: Color
 ): AnnotatedString {
     val q = query.trim()
-    val range = if (q.isEmpty()) null else run {
-        var start = 0
-        name.split(' ').firstOrNull { it.startsWith(q, ignoreCase = true) }?.let { word ->
-            start = name.indexOf(word, start)
-            start until start + q.length
-        }
-    }
-    return if (range == null) AnnotatedString(name) else buildAnnotatedString {
+    val start = if (q.isEmpty()) -1 else wordStartOf(name, q)
+    return if (start < 0) AnnotatedString(name) else buildAnnotatedString {
         append(name)
-        addStyle(SpanStyle(color = color), range.first, range.last + 1)
+        addStyle(SpanStyle(color = color), start, start + q.length)
     }
 }
+
+/** Where a word of [name] begins that [q] matches from, or -1. [q] may run on
+ *  into the next words, so a full name finds its contact. */
+private fun wordStartOf(name: String, q: String): Int = name.indices.firstOrNull { i ->
+    (i == 0 || name[i - 1] == ' ') && name.startsWith(q, i, ignoreCase = true)
+} ?: -1
 
 internal fun contactMatchesQuery(name: String, number: String, query: String): Boolean {
     val q = query.trim()
     if (q.isEmpty()) return true
-    if (name.split(' ').any { it.startsWith(q, ignoreCase = true) }) return true
+    if (wordStartOf(name, q) >= 0) return true
     // A number is only matched by a digits-only query. "t1" is a name search:
     // reading its "1" as a number filter listed every contact whose number
     // contains a 1, which is most of an address book.

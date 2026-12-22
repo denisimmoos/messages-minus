@@ -76,4 +76,15 @@ class ContactMatchQueryTest {
         assertEquals(null, avatarInitials(null))
         assertEquals(null, avatarInitials("+1555771030"))
     }
+
+    @Test
+    fun aFullNameFindsAndHighlightsItsContact() {
+        assertTrue(contactMatchesQuery("Anna Müller", "+1555771030", "anna müller"))
+        assertTrue(contactMatchesQuery("Dr. Anna Müller", "+1555771030", "Anna Mü"))
+        assertFalse(contactMatchesQuery("Joanna Müller", "+1555771030", "anna müller"))
+
+        val span = highlightedName("Dr. Anna Müller", "Anna Mü", Color.Red).spanStyles.single()
+        assertEquals(4, span.start)
+        assertEquals(11, span.end)
+    }
 }

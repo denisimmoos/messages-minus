@@ -765,11 +765,12 @@ class Repository(private val context: Context) {
         sender: String,
         subId: Int = -1
     ): Long {
+        val own = SimCards.ownNumbers(context)
         val members = participants.map { canonical(it).ifEmpty { it.trim() } }
             .filter { it.isNotBlank() }
             // A thread another app created may list this device among its
             // members; sending to ourselves would be a message to ourselves.
-            .filterNot { member -> ownNumbersBlocking().any { AddressIdentity.samePerson(it, member) } }
+            .filterNot { member -> own.any { AddressIdentity.samePerson(it, member) } }
             .distinct()
         val primary = canonical(sender).ifEmpty { sender.trim() }
         // One member is a private MMS; it keeps the existing rules, including
@@ -797,12 +798,6 @@ class Repository(private val context: Context) {
                 createConversationBlocking(primary, subId, members, threadId)
         }
     }
-
-    /** This device's own numbers, so a provider thread that lists us is read as
-     *  the people in it rather than as a group that includes ourselves. */
-    private fun ownNumbersBlocking(): List<String> = runCatching {
-        SimCards.load(context).mapNotNull { it.number?.takeIf(String::isNotBlank) }
-    }.getOrDefault(emptyList())
 
     /** Every live conversation as something [ThreadRouting] can match against. */
     private fun threadCandidatesBlocking(): List<ThreadRouting.Candidate> {
@@ -1959,7 +1954,7 @@ class Repository(private val context: Context) {
         val unread = unreadCountFor(conversationId)
         val out = mutableListOf<NotificationLine>()
         db.readableDatabase.rawQuery(
-            "SELECT body,timestamp,media_type,media_uri FROM messages WHERE conversation_id=? AND deleted_at=0" +
+            "SELECT body,timestamp,media_type,media_uri,address FROM messages WHERE conversation_id=? AND deleted_at=0" +
                 " AND is_me=0 AND locked=0 ORDER BY timestamp DESC, id DESC LIMIT ?",
             arrayOf(
                 conversationId.toString(),
@@ -1975,7 +1970,10 @@ class Repository(private val context: Context) {
                         fromMe = false,
                         isImage = c.getString(2) == "image",
                         imageUri = c.getString(3)?.takeIf { it.isNotEmpty() },
-                        isAudio = c.getString(2) == "audio"
+                        isAudio = c.getString(2) == "audio",
+                        isContact = c.getString(2) == MmsSupport.KIND_CONTACT,
+                        isVideo = c.getString(2) == "video",
+                        address = c.getString(4).orEmpty()
                     )
                 )
             }
@@ -4796,6 +4794,8 @@ class Repository(private val context: Context) {
                                     audioUri = if (message.content.mediaType == "audio")
                                         message.content.audioId?.let { "content://mms/part/$it" } else null,
                                     contactUri = message.content.contactIds.firstOrNull()
+                                        ?.let { "content://mms/part/$it" },
+                                    videoUri = message.content.videoIds.firstOrNull()
                                         ?.let { "content://mms/part/$it" },
                                     conversationId = cid,
                                     subId = message.subId

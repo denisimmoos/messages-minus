@@ -32,6 +32,10 @@ class WspWriter {
         out.write((value or 0x80) and 0xFF)
     }
 
+    /** Integer-value: a short-integer when it fits, else a long-integer (UTF-16 is 1015). */
+    fun appendIntegerValue(value: Int) =
+        if (value <= 0x7F) appendShortInteger(value) else appendLongInteger(value.toLong())
+
     fun appendValueLength(value: Int) {
         if (value < 0) throw IllegalArgumentException("value-length out of range: $value")
         if (value < LENGTH_QUOTE) {
@@ -93,7 +97,7 @@ class WspWriter {
 
     fun appendEncodedStringValue(value: EncodedStringValue) {
         appendValueLength(value.encodedLength())
-        appendShortInteger(value.charsetMibEnum)
+        appendIntegerValue(value.charsetMibEnum)
         appendTextStringBytes(value.textBytes)
     }
 
@@ -203,6 +207,15 @@ class WspReader(private val data: ByteArray, start: Int = 0, private val end: In
     fun readIntegerValue(): Long =
         if (peekOctet() > 0x7F) readShortInteger().toLong() else readLongInteger()
 
+    /**
+     * A charset is an integer-value: one octet for the small codes, a
+     * long-integer for UTF-16, UCS-2 and Big5. No charset needs more than two
+     * octets, so a first octet of 1 or 2 is that length; anything else is a
+     * short-integer, with or without its high bit.
+     */
+    fun readCharset(): Int =
+        if (peekOctet() in 1..MAX_CHARSET_OCTETS) readLongInteger().toInt() else readShortInteger()
+
     fun readTextString(): String = String(readTextStringBytes(), Charsets.UTF_8)
 
     fun readQuotedString(): String = String(readWapStringBytes(QUOTED_STRING_START), Charsets.UTF_8)
@@ -246,10 +259,24 @@ class WspReader(private val data: ByteArray, start: Int = 0, private val end: In
             throw MalformedPduException("encoded-string-value length $length overruns $remaining")
         }
         val stop = index + length
-        val charset = readShortInteger()
-        val textBytes = readTextStringBytes()
+        val charset = readCharset()
+        if (index > stop) throw MalformedPduException("charset overruns encoded-string-value")
+        // Every other octet of UTF-16 text can be 0x00, so its end is the
+        // value-length and not the first zero.
+        val textBytes =
+            if (CharacterSets.isWide(charset)) withoutWideTerminator(data.copyOfRange(index, stop))
+            else readTextStringBytes()
         index = stop
         return EncodedStringValue(charset, textBytes)
+    }
+
+    private fun withoutWideTerminator(bytes: ByteArray): ByteArray {
+        fun zeroAt(fromEnd: Int) = bytes.size >= fromEnd && bytes[bytes.size - fromEnd].toInt() == 0
+        return when {
+            bytes.size % 2 == 1 && zeroAt(1) -> bytes.copyOf(bytes.size - 1)
+            bytes.size % 2 == 0 && zeroAt(1) && zeroAt(2) -> bytes.copyOf(bytes.size - 2)
+            else -> bytes
+        }
     }
 
     /**
@@ -279,8 +306,9 @@ class WspReader(private val data: ByteArray, start: Int = 0, private val end: In
     }
 
     /**
-     * Skips one WSP value of unknown shape: a text-string when the leading octet
-     * could begin one, otherwise a single short-integer octet. Returns -1 when
+     * Skips one WSP value of unknown shape (WAP-230 §8.4.1.2): a leading octet
+     * up to 0x1F is a length with that many octets behind it, one above 0x7F is
+     * the whole value, and anything else begins a text-string. Returns -1 when
      * the data ends first, which is the caller's signal to abandon the
      * structure rather than guess at a length.
      */
@@ -288,13 +316,12 @@ class WspReader(private val data: ByteArray, start: Int = 0, private val end: In
         if (exhausted) return -1
         return try {
             val first = peekOctet()
-            if (first > TEXT_STRING_QUOTE) {
-                skip(1)
-                1
-            } else {
-                readTextStringBytes()
-                1
+            when {
+                first <= LENGTH_QUOTE -> skip(readValueLength())
+                first > TEXT_STRING_QUOTE -> skip(1)
+                else -> readTextStringBytes()
             }
+            1
         } catch (_: MalformedPduException) {
             -1
         }
@@ -303,6 +330,7 @@ class WspReader(private val data: ByteArray, start: Int = 0, private val end: In
     companion object {
         const val LENGTH_QUOTE = 0x1F
         const val MAX_SHORT_LENGTH = 30
+        const val MAX_CHARSET_OCTETS = 2
         const val MAX_LONG_INTEGER_OCTETS = 8
         const val TEXT_STRING_QUOTE = 0x7F
         const val QUOTED_STRING_START = 0x22

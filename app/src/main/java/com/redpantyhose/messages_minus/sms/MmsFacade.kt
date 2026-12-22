@@ -29,9 +29,6 @@ import com.redpantyhose.messages_minus.mms.transport.TransportRegistry
  */
 internal object MmsFacade {
 
-    /** "whatever SIM carries the default SMS role", the app's convention. */
-    private const val DEFAULT_SUBSCRIPTION = -1
-
     /**
      * One recorder per process, so a Diagnostics read and a send see the same
      * history. The stack has no other way to report what it did: every
@@ -79,7 +76,7 @@ internal object MmsFacade {
         val app = context.applicationContext
         return TelephonyMmsStore(
             resolver = app.contentResolver,
-            lineOneNumber = { ownNumber(app, DEFAULT_SUBSCRIPTION) },
+            ownNumbers = { SimCards.ownNumbers(app) },
         )
     }
 
@@ -107,16 +104,6 @@ internal object MmsFacade {
             diagnostics = diagnostics,
         )
     }
-
-    private fun ownNumber(context: Context, subscriptionId: Int): String? = runCatching {
-        val cards = SimCards.load(context)
-        val card = if (subscriptionId > 0) {
-            cards.firstOrNull { it.subscriptionId == subscriptionId }
-        } else {
-            null
-        }
-        (card ?: cards.firstOrNull())?.number?.takeIf { it.isNotBlank() }
-    }.getOrNull()
 
     /**
      * The destination an announced message is fetched into.

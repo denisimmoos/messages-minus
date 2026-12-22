@@ -1,5 +1,8 @@
 package com.redpantyhose.messages_minus.sms
 
+import androidx.annotation.StringRes
+import com.redpantyhose.messages_minus.R
+
 /** One line of a grouped notification. */
 data class NotificationLine(
     val text: String,
@@ -14,8 +17,23 @@ data class NotificationLine(
      *  has a blank body and is dropped unless it says what it is. */
     val isAudio: Boolean = false,
     /** True when the message carries a contact card, which is also blank-bodied. */
-    val isContact: Boolean = false
-)
+    val isContact: Boolean = false,
+    /** True when the message carries a clip, which is also blank-bodied. */
+    val isVideo: Boolean = false,
+    /** Who sent it, or blank when the row does not say. */
+    val address: String = ""
+) {
+    /** What a line without text is shown as, or null when there is nothing to show. */
+    @get:StringRes
+    val mediaLabel: Int?
+        get() = when {
+            isImage -> R.string.notif_photo
+            isVideo -> R.string.chat_media_video
+            isAudio -> R.string.notif_voice
+            isContact -> R.string.notif_contact
+            else -> null
+        }
+}
 
 /**
  * A grouped notification is rebuilt from scratch on every post, because
@@ -29,10 +47,10 @@ object NotificationHistory {
 
     /** The newest [MAX_LINES], oldest first, which is the order
      *  MessagingStyle expects. Blank text lines are dropped: the system renders an
-     *  empty line as an empty row. A picture line is kept even when its text is
-     *  blank, because the caller gives it a label and the image itself. */
+     *  empty line as an empty row. An attachment's line is kept even when its text
+     *  is blank, because the caller gives it a label. */
     fun window(lines: List<NotificationLine>): List<NotificationLine> =
-        lines.filter { it.text.isNotBlank() || it.isImage || it.isAudio }
+        lines.filter { it.text.isNotBlank() || it.mediaLabel != null }
             .takeLast(MAX_LINES)
 
     /** How many of their messages to carry. Bounded by what is actually
@@ -44,6 +62,11 @@ object NotificationHistory {
         unread >= maxLines -> maxLines
         else -> unread
     }
+
+    /** Whose name a line carries. A 1:1 has one sender; in a group each line has
+     *  its own, and null means the row does not say who. */
+    fun senderOf(line: NotificationLine, from: String, group: Boolean): String? =
+        if (group) line.address.ifBlank { null } else from
 
     /** What the collapsed notification reads as. */
     fun summary(count: Int, sender: String): String = when (count) {

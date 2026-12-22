@@ -305,7 +305,7 @@ object PduComposer {
                 appendTextString(name)
                 part.charset?.let {
                     appendOctet(PduPart.CHARSET)
-                    appendShortInteger(it)
+                    appendIntegerValue(it)
                 }
             }
             part.contentIdOrNull()?.let {

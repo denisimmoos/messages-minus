@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.core.app.Person
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
+import com.redpantyhose.messages_minus.widget.WidgetIntents
 
 /**
  * The long-lived shortcut a conversation's notification references. Android
@@ -149,5 +150,10 @@ object ConversationShortcut {
             setPackage(context.packageName)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             putExtra("open_conversation_address", address)
+            // A group's address is only one member's, which opens their private chat.
+            val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
+            if (NotificationHelper.isGroup(app, conversationId)) {
+                putExtra(WidgetIntents.EXTRA_OPEN_CONVERSATION_ID, conversationId)
+            }
         }
 }

@@ -70,8 +70,6 @@
     <string name="chat_blocked_send">この番号は迷惑メッセージとして報告されています。送信するために解除しますか？</string>
     <string name="chat_number_blocked">迷惑メッセージとして報告しました</string>
     <string name="chat_number_unblocked">迷惑メッセージではないとしてマークしました</string>
-    <string name="chat_retry">再試行</string>
-    <string name="chat_retry_sim">SIMで再試行</string>
     <string name="chat_sending_via">%s 経由で送信中</string>
     <string name="chat_switch_sim">SIM を切り替え</string>
     <string name="chat_scheduled_for">%s にスケジュールされました</string>

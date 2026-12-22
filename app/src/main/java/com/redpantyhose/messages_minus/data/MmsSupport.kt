@@ -140,6 +140,8 @@ object MmsSupport {
         /** The contact card of a card MMS, or null. Like a picture, a card-only
          *  MMS has a blank body and needs a label to be shown at all. */
         val contactUri: String? = null,
+        /** The clip of a video MMS, or null. */
+        val videoUri: String? = null,
         /**
          * The conversation the import filed this message under (#448).
          *
@@ -154,6 +156,7 @@ object MmsSupport {
     ) {
         val isAudio: Boolean get() = audioUri != null
         val isContact: Boolean get() = contactUri != null
+        val isVideo: Boolean get() = videoUri != null
     }
     /** [subscriptionId] is the line the announcement was filed under, or -1 when the
      *  provider does not record one. The downloaded message keeps it.
@@ -289,24 +292,23 @@ object MmsSupport {
      * incoming message, or the recipient on one we sent, so the message can be
      * filed against the right conversation and labelled.
      *
-     * Types 137 and 151 are the PDU originator and destination;
-     * "insert-address-token" is the PDU's own placeholder, not a participant.
+     * Types 137 and 151 are the PDU originator and destination; copied
+     * recipients (130, 129) do not change who that is. A sender can also be a
+     * name or an e-mail address rather than a number. "insert-address-token" is
+     * the PDU's own placeholder, not a participant.
      */
     fun peer(box: Int, addresses: List<Address>, threadRecipientCount: Int?): String? {
         if (box !in 1..2) return null
-        if (addresses.any { it.type !in setOf(137, 151) }) return null
-        val real = addresses.filter { it.value != "insert-address-token" }
-        if (real.any { phoneAddress(it.value) == null }) return null
-        return when (box) {
+        val peer = when (box) {
             // Incoming: the single sender, even inside a group thread.
             1 -> addresses.filter { it.type == 137 && it.value != "insert-address-token" }
-                .singleOrNull()?.value?.let(::phoneAddress)
+                .singleOrNull()
             // Outgoing: a 1:1 has one recipient; a group send has several and is
             // already filed under its conversation, so the first is enough.
             else -> addresses.filter { it.type == 151 }
                 .let { if (threadRecipientCount == 1) it.singleOrNull() else it.firstOrNull() }
-                ?.value?.let(::phoneAddress)
-        }
+        }?.value ?: return null
+        return phoneAddress(peer) ?: peer.trim().takeIf { it.isNotEmpty() }
     }
 
     /** Every distinct phone recipient of an outgoing group MMS. */
@@ -393,9 +395,9 @@ object MmsSupport {
         isImage(rawMime) || isVideo(rawMime) || isAudio(rawMime) || isVCard(rawMime)
 
     /**
-     * @param subject the provider row's subject, already decoded by the
-     *  provider. Some handsets put the whole message in the subject and send
-     *  no text part at all; it is used only when there is no text part, never
+     * @param subject the provider row's subject, as [decodeSubject] read it. Some
+     *  handsets put the whole message in the subject and send no text part at
+     *  all; it is used only when there is no text part, never
      *  beside one (the same words twice is a worse bug than a missing subject).
      */
     fun content(parts: List<Part>, subject: String = ""): Content {
@@ -450,7 +452,19 @@ object MmsSupport {
     fun refreshedBody(stored: String, fresh: String, providerEmpty: Boolean): String =
         if (providerEmpty) stored else fresh
 
-    fun decodeText(bytes: ByteArray, charset: Int): String {        val name = when (charset) {
+    /**
+     * The provider's `sub` column holds the subject's raw bytes, one character
+     * each, with their charset beside it. A row another app wrote as plain text
+     * is kept as it is.
+     */
+    fun decodeSubject(raw: String?, charset: Int): String {
+        if (raw.isNullOrEmpty() || raw.any { it.code > 0xFF }) return raw.orEmpty()
+        val decoded = runCatching { decodeText(raw.toByteArray(Charsets.ISO_8859_1), charset) }.getOrNull()
+        return decoded?.takeIf { '\uFFFD' !in it } ?: raw
+    }
+
+    fun decodeText(bytes: ByteArray, charset: Int): String {
+        val name = when (charset) {
             0, 106 -> "UTF-8"
             3 -> "US-ASCII"
             4 -> "ISO-8859-1"

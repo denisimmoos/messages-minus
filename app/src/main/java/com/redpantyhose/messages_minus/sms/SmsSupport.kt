@@ -24,6 +24,7 @@ import com.redpantyhose.messages_minus.data.ContactLookup
 import com.redpantyhose.messages_minus.data.CopyableDetector
 import com.redpantyhose.messages_minus.data.MmsSupport
 import com.redpantyhose.messages_minus.data.SensitiveClipboard
+import com.redpantyhose.messages_minus.ui.BidiText
 import com.redpantyhose.messages_minus.ui.ContactDetails
 import kotlinx.coroutines.launch
 
@@ -108,13 +109,12 @@ object NotificationHelper {
         context: Context,
         app: com.redpantyhose.messages_minus.MessagesApplication,
         convoId: Long?,
+        from: String,
         senderName: String,
-        fallbackText: String,
-        imageUri: String? = null,
+        groupName: String?,
+        incoming: NotificationLine,
         privacyMode: Boolean = false,
-        senderIcon: IconCompat? = null,
-        audio: Boolean = false,
-        contact: Boolean = false
+        senderIcon: IconCompat? = null
     ): NotificationCompat.Style {
         // Privacy/app-lock: the expanded shade must not re-show history bodies
         // or the real sender name under a generic collapsed title.
@@ -126,51 +126,32 @@ object NotificationHelper {
             .setIcon(IconCompat.createWithResource(context, R.drawable.ic_stat_message))
             .build()
         val style = NotificationCompat.MessagingStyle(me)
-            .setConversationTitle(effectiveName)
+            .setConversationTitle(if (privacyMode) effectiveName else groupName ?: effectiveName)
+        val group = !privacyMode && groupName != null
+        if (group) style.setGroupConversation(true)
+        val people = hashMapOf<String?, Person>(from to person)
+        fun personFor(address: String?): Person = people.getOrPut(address) {
+            val icon = address?.let { ConversationAvatar.forAddress(context, it).icon }
+            Person.Builder()
+                .setName(address?.let { app.repository.contactNameFor(it) ?: it } ?: groupName)
+                .setKey(address)
+                .setIcon(icon ?: IconCompat.createWithResource(context, R.drawable.ic_stat_message))
+                .build()
+        }
 
         val history = if (privacyMode) emptyList() else convoId
             ?.let { app.repository.notificationHistory(it, NotificationHistory.MAX_LINES) }
             .orEmpty()
-        // A picture-only MMS has a blank body: it gets a label instead of an
-        // empty row, and the picture itself rides along as message data.
-        val photoLabel = context.getString(R.string.notif_photo)
-        val voiceLabel = context.getString(R.string.notif_voice)
-        val contactLabel = context.getString(R.string.notif_contact)
-        val lines = NotificationHistory.window(
-            if (history.isEmpty()) {
-                listOf(
-                    NotificationLine(
-                        fallbackText, System.currentTimeMillis(), false,
-                        isImage = imageUri != null, imageUri = imageUri, isAudio = audio,
-                        isContact = contact
-                    )
-                )
-            } else history.map {
-                NotificationLine(
-                    it.text,
-                    it.timestamp,
-                    fromMe = false,
-                    isImage = it.isImage,
-                    imageUri = it.imageUri,
-                    isAudio = it.isAudio,
-                    isContact = it.isContact
-                )
-            }
-        )
+        val lines = NotificationHistory.window(history.ifEmpty { listOf(incoming) })
         // Only the newest picture is prepared: copying every one would be work
         // on a receiver thread for lines that sit below the visible one.
         val newestImage = lines.lastOrNull { it.isImage }
         lines.forEach {
-            val text = when {
-                it.text.isNotBlank() -> it.text
-                it.isImage -> photoLabel
-                it.isAudio -> voiceLabel
-                it.isContact -> contactLabel
-                else -> it.text
-            }
-            val message = NotificationCompat.MessagingStyle.Message(
-                text, it.timestamp, if (it.fromMe) me else person
-            )
+            // A picture-only MMS has a blank body: it gets a label instead of an
+            // empty row, and the picture itself rides along as message data.
+            val text = it.text.ifBlank { it.mediaLabel?.let { label -> context.getString(label) }.orEmpty() }
+            val sender = if (it.fromMe) me else personFor(NotificationHistory.senderOf(it, from, group))
+            val message = NotificationCompat.MessagingStyle.Message(text, it.timestamp, sender)
             if (!privacyMode && it === newestImage && it.imageUri != null) {
                 NotificationImage.prepare(context, it.imageUri)?.let { uri ->
                     message.setData(NotificationImage.MIME, uri)
@@ -421,6 +402,11 @@ object NotificationHelper {
     internal fun isGroup(app: com.redpantyhose.messages_minus.MessagesApplication, conversationId: Long): Boolean =
         app.repository.conversationChannelTargetBlocking(conversationId)?.let { it.recipients > 1 } == true
 
+    /** The name a group's notification and shortcut carry, or null for a 1:1. */
+    private fun groupNameFor(app: com.redpantyhose.messages_minus.MessagesApplication, conversationId: Long): String? =
+        app.repository.conversationChannelTargetBlocking(conversationId)
+            ?.takeIf { it.recipients > 1 }?.groupTitle?.ifBlank { null }?.let(BidiText::groupTitle)
+
     internal fun canPost(context: Context): Boolean =
         android.os.Build.VERSION.SDK_INT < 33 ||
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
@@ -434,6 +420,7 @@ object NotificationHelper {
         silentRepost: Boolean = false,
         audio: Boolean = false,
         contact: Boolean = false,
+        video: Boolean = false,
         /**
          * The chat the import filed this message under (#448). A group has no
          * single address, so looking it up by [from] would post the group on the
@@ -555,19 +542,21 @@ object NotificationHelper {
         ).build()
 
         val senderName = app.repository.contactNameFor(from) ?: from
+        val groupName = convoId?.let { groupNameFor(app, it) }
         // The person's own picture in the panel and in the shortcut (#354
         // follow-up); privacy mode keeps the identity out of the shade's
         // large-icon slot as well.
         val avatar = if (privacyMode) null else ConversationAvatar.forAddress(context, from)
-        val title = if (privacyMode) context.getString(R.string.notif_title_private) else senderName
-        val text = when {
-            privacyMode -> context.getString(R.string.notif_body_private)
-            // A picture- or voice-only MMS has no text; an empty text is what
-            // made the whole notification blank.
-            body.isBlank() && imageUri != null -> context.getString(R.string.notif_photo)
-            body.isBlank() && audio -> context.getString(R.string.notif_voice)
-            else -> body
-        }
+        val title = if (privacyMode) context.getString(R.string.notif_title_private) else groupName ?: senderName
+        val incoming = NotificationLine(
+            body, System.currentTimeMillis(), fromMe = false,
+            isImage = imageUri != null, imageUri = imageUri, isAudio = audio,
+            isContact = contact, isVideo = video, address = from
+        )
+        // An attachment on its own has no text; an empty text is what made the
+        // whole notification blank.
+        val text = if (privacyMode) context.getString(R.string.notif_body_private)
+            else body.ifBlank { incoming.mediaLabel?.let { context.getString(it) } ?: body }
 
         // A conversation notification needs a published long-lived shortcut;
         // when one cannot be published (shortcut updates are rate limited) the
@@ -576,7 +565,13 @@ object NotificationHelper {
             ConversationShortcut.shouldAttach(it, replyable)
         }
         val shortcutReady = !privacyMode && shortcutConversationId != null &&
-            ConversationShortcut.ensureShortcut(context, shortcutConversationId, from, senderName)
+            ConversationShortcut.ensureShortcut(
+                context, shortcutConversationId,
+                // One picture for the group, whoever wrote last.
+                if (groupName == null) from
+                else app.repository.addressForConversationBlocking(shortcutConversationId) ?: from,
+                groupName ?: senderName
+            )
 
         // The channel carries the selected tone; the platform plays the channel
         // sound. The per-notification sound is kept in sync so status dumps and
@@ -600,8 +595,8 @@ object NotificationHelper {
             .setContentIntent(tap)
             .setStyle(
                 groupedStyle(
-                    context, app, convoId, senderName, text, imageUri, privacyMode,
-                    senderIcon = avatar?.icon, audio = audio, contact = contact
+                    context, app, convoId, from, senderName, groupName, incoming.copy(text = text),
+                    privacyMode, senderIcon = avatar?.icon
                 )
             )
         avatar?.let { builder.setLargeIcon(it.bitmap) }
@@ -784,7 +779,7 @@ object NotificationHelper {
         Thread({
             for (id in ids) {
                 val address = app.repository.addressForConversationBlocking(id) ?: continue
-                val name = app.repository.contactNameFor(address) ?: address
+                val name = groupNameFor(app, id) ?: app.repository.contactNameFor(address) ?: address
                 ConversationShortcut.ensureShortcut(context, id, address, name)
             }
             // Silent: the pictures change, the messages they announce do not.

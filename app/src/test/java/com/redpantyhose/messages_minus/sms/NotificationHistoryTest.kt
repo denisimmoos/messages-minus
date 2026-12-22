@@ -1,6 +1,9 @@
 package com.redpantyhose.messages_minus.sms
 
+import com.redpantyhose.messages_minus.R
+import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -46,6 +49,42 @@ class NotificationHistoryTest {
         val picture = NotificationLine("", 2L, false, isImage = true, imageUri = "content://mms/part/7")
         val out = NotificationHistory.window(listOf(line(""), picture, line("   ")))
         assertEquals(listOf(picture), out)
+    }
+
+    @Test
+    fun keepsAttachmentLinesWithBlankTextAndNamesThem() {
+        val clip = NotificationLine("", 1L, false, isVideo = true)
+        val card = NotificationLine("", 2L, false, isContact = true)
+        assertEquals(listOf(clip, card), NotificationHistory.window(listOf(clip, line(""), card)))
+        assertEquals(R.string.chat_media_video, clip.mediaLabel)
+        assertEquals(R.string.notif_contact, card.mediaLabel)
+        assertNull(line("text").mediaLabel)
+    }
+
+    @Test
+    fun aGroupLineCarriesItsOwnSender() {
+        val ann = NotificationLine("hi", 1L, false, address = "+15550000001")
+        val bob = "+15550000002"
+        assertEquals("+15550000001", NotificationHistory.senderOf(ann, bob, group = true))
+        assertNull("an unknown sender is not the latest one", NotificationHistory.senderOf(line("old"), bob, group = true))
+        assertEquals(bob, NotificationHistory.senderOf(ann, bob, group = false))
+    }
+
+    @Test
+    fun aGroupIsTitledWithItsNameAndPrivacyStaysGeneric() {
+        val main = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, "app/src/main/java/com/redpantyhose/messages_minus") }
+            .first { it.isDirectory }
+        val poster = File(main, "sms/SmsSupport.kt").readText()
+        assertTrue(poster.contains("if (privacyMode) context.getString(R.string.notif_title_private) else groupName ?: senderName"))
+        assertTrue(poster.contains(".setConversationTitle(if (privacyMode) effectiveName else groupName ?: effectiveName)"))
+        assertTrue(poster.contains("val group = !privacyMode && groupName != null"))
+        assertTrue(poster.contains("groupName ?: senderName\n            )"))
+        assertTrue(poster.contains("val history = if (privacyMode) emptyList()"))
+        val shortcut = File(main, "sms/ConversationShortcut.kt").readText()
+        assertTrue(shortcut.contains("putExtra(WidgetIntents.EXTRA_OPEN_CONVERSATION_ID, conversationId)"))
+        val repository = File(main, "data/Repository.kt").readText()
+        assertTrue(repository.contains("SELECT body,timestamp,media_type,media_uri,address FROM messages"))
     }
 
     @Test

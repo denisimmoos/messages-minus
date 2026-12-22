@@ -615,6 +615,17 @@ private fun ScheduledRowPreview() {
             onCancel = {},
             onEditBody = {}
         )
+        com.redpantyhose.messages_minus.ui.ScheduledRow(
+            address = "+15551230001",
+            label = "Hiking club",
+            body = "Happy birthday! 🎉",
+            timestamp = 1_800_000_000_000L,
+            onOpenChat = {},
+            onReschedule = {},
+            onCancel = {},
+            onEditBody = {},
+            groupTitle = "Hiking club"
+        )
     }
 }
 

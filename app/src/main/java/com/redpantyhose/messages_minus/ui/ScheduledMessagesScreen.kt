@@ -152,6 +152,7 @@ fun ScheduledMessagesScreen(
                         Column(Modifier.animateItem()) {
                         ScheduledRow(
                             address = sm.address,
+                            groupTitle = sm.groupTitle,
                             label = labelFor(sm),
                             body = sm.body,
                             timestamp = sm.timestamp,
@@ -228,7 +229,8 @@ internal fun ScheduledRow(
     onOpenChat: () -> Unit,
     onReschedule: () -> Unit,
     onCancel: () -> Unit,
-    onEditBody: (() -> Unit)? = null
+    onEditBody: (() -> Unit)? = null,
+    groupTitle: String = ""
 ) {
     val context = LocalContext.current
     val is24Hour = is24HourFormat(context)
@@ -244,7 +246,7 @@ internal fun ScheduledRow(
                 .fillMaxWidth()
                 .padding(horizontal = 14.dp, vertical = 12.dp)
         ) {
-            PersonAvatar(address)
+            ConversationAvatar(name = address, address = address, groupTitle = groupTitle)
             Spacer(Modifier.width(16.dp))
             Column(
                 Modifier

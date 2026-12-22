@@ -3,7 +3,6 @@ package com.redpantyhose.messages_minus
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.setValue
-import android.app.Activity
 import android.app.Application
 import android.Manifest
 import android.content.Intent
@@ -73,6 +72,7 @@ import com.redpantyhose.messages_minus.sms.NotificationHelper
 import com.redpantyhose.messages_minus.data.ForwardPlan
 import com.redpantyhose.messages_minus.sms.MessageResend
 import com.redpantyhose.messages_minus.sms.SmsSender
+import com.redpantyhose.messages_minus.share.ShareRoute
 import com.redpantyhose.messages_minus.share.ShareText
 import com.redpantyhose.messages_minus.ui.ChatScreen
 import com.redpantyhose.messages_minus.ui.ConversationsScreen
@@ -161,6 +161,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -448,14 +449,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Applies FLAG_SECURE immediately so privacy mode toggles without restart. */
-    fun setPrivacyMode(activity: Activity, enabled: Boolean) {
-        settings.privacyModeEnabled = enabled
-        val window = activity.window
-        if (enabled) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
-        else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
-    }
-
     fun setReactions(messageId: Long, reactions: Map<String, Int>) =
         scope.launch(Dispatchers.IO) { repo.setReactionsSuspend(messageId, reactions) }
 
@@ -624,7 +617,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val convo = repo.conversationByIdSuspend(conversationId)
                 ?: return@launch onStored(0)
             if (!isPhoneNumber(convo.address)) return@launch onStored(0)
-            // The composer asks before it stages a picture, but the share path
+            // The composer asks before it sends a picture, but a contact card
             // reaches this function directly. A block has to stop every
             // attachment, not only the ones picked in the tray.
             if (isNumberBlocked(convo.address)) {
@@ -743,13 +736,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun retryMessage(messageId: Long, simId: Int = settings.simSubscriptionId) {
+    fun retryMessage(messageId: Long) {
         scope.launch {
             val msg = repo.messageByIdSuspend(messageId) ?: return@launch
             val convo = repo.conversationByIdSuspend(msg.conversationId) ?: return@launch
             if (!isPhoneNumber(convo.address)) return@launch
             repo.markMessageStatusSuspend(messageId, "sending")
-            val handedOff = MessageResend.handOff(getApplication(), msg, simId)
+            val handedOff = MessageResend.handOff(getApplication(), msg, settings.simSubscriptionId)
             if (!handedOff) repo.markMessageStatusSuspend(messageId, "failed")
         }
     }
@@ -1324,6 +1317,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 /** logcat tag the transfer-log dump is written under; see applyTransferLogProbe. */
 private const val TRANSFER_LOG_TAG = "TransferLog"
 
+private const val STATE_CHAT = "chat"
+private const val STATE_ADDRESS = "open_address"
+private const val STATE_PRIVATELY = "open_privately"
+private const val STATE_SHARE_BODY = "share_body"
+private const val STATE_SHARE_MEDIA = "share_media"
+
+/** App lock hides the messages from everyone but the owner, so the recents
+ *  thumbnail and screenshots are covered by it as well as by privacy mode. */
+internal fun hidesWindowContent(privacyModeEnabled: Boolean, appLockEnabled: Boolean): Boolean =
+    privacyModeEnabled || appLockEnabled
+
 class MainActivity : FragmentActivity() {
 
     private val permissionLauncher =
@@ -1446,19 +1450,17 @@ class MainActivity : FragmentActivity() {
         }
 
         val bootVm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class.java]
-        if (bootVm.settings.privacyModeEnabled || bootVm.settings.appLockEnabled) {
-            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
-        }
-
         applyAppLockProbe(intent, bootVm)
-        appLockEnabled = bootVm.settings.appLockEnabled
+        followWindowProtection(bootVm.settings)
 
         // Script hooks: --es set_theme dark|light|system, --ez open_settings true, --ez privacy_mode true|false
         applyThemeProbe(intent, bootVm)
         applyPrivacyModeProbe(intent, bootVm)
         applyLockSessionProbe(intent)
         applyWidgetProbe(intent, bootVm)
-        applyRoute(intent)
+        // A rebuilt activity still holds the intent it was started with. Reading
+        // it again would share the same content a second time.
+        if (savedInstanceState == null) applyRoute(intent) else restoreRoute(savedInstanceState)
 
         setContent {
             val vm: AppViewModel = viewModel()
@@ -1635,6 +1637,13 @@ class MainActivity : FragmentActivity() {
                         settingsScroll.scrollTo(0)
                     }
                     lastRoute = navRoute
+                }
+
+                androidx.compose.runtime.LaunchedEffect(navRoute) {
+                    if (!ShareRoute.keepsShare(navRoute)) {
+                        pendingShareBody = ""
+                        pendingShareMedia = emptyList()
+                    }
                 }
 
                 // Contacts are asked for at the first screen that needs them,
@@ -1831,6 +1840,10 @@ class MainActivity : FragmentActivity() {
                 }
 
                 val routePane: @Composable (Modifier) -> Unit = { paneModifier ->
+                    val takesShare = ShareRoute.reachesChat(
+                        navRoute,
+                        lookupPending = pendingOpenAddress != null || pendingOpenConversationId != null
+                    )
                     AnimatedContent(
                         targetState = navRoute,
                         transitionSpec = {
@@ -2044,8 +2057,8 @@ class MainActivity : FragmentActivity() {
                                         vm = vm,
                                         conversationId = chatId,
                                         searchQuery = chatSearchQuery,
-                                        initialDraft = pendingShareBody,
-                                        initialMedia = pendingShareMedia,
+                                        initialDraft = if (takesShare) pendingShareBody else "",
+                                        initialMedia = if (takesShare) pendingShareMedia else emptyList(),
                                         initialStagedMedia = stagedMediaProbe,
                                         onBack = {
                                             pendingShareBody = ""
@@ -2464,6 +2477,31 @@ class MainActivity : FragmentActivity() {
         android.util.Log.d("AppLockProbe", "appLockEnabled=$enabled")
     }
 
+    /**
+     * Follows the two settings that protect the window for as long as it lives,
+     * so a change in Settings needs no restart. Only a change is taken over: the
+     * gate may have set [appLockEnabled] aside for this session.
+     */
+    private fun followWindowProtection(settings: com.redpantyhose.messages_minus.data.SettingsStore) {
+        lifecycleScope.launch {
+            settings.revision.map { settings.appLockEnabled }
+                .distinctUntilChanged()
+                .collect { appLockEnabled = it }
+        }
+        lifecycleScope.launch {
+            settings.revision
+                .map { hidesWindowContent(settings.privacyModeEnabled, settings.appLockEnabled) }
+                .distinctUntilChanged()
+                .collect { hidden ->
+                    if (hidden) {
+                        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+                    } else {
+                        window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+                    }
+                }
+        }
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -2484,57 +2522,67 @@ class MainActivity : FragmentActivity() {
         applyRoute(intent)
     }
 
-    /** Goes to the screen, chat or share the intent asks for. */
+    /**
+     * Goes to the screen, chat or share the intent asks for.
+     *
+     * A widget row names its conversation by id, because a group created from a
+     * 1:1 keeps that contact's address, and the address route resolves back to
+     * the 1:1 thread. A named recipient (`SENDTO`, a notification) opens straight
+     * into that chat, while shared content with no recipient opens the picker.
+     * An intent that goes somewhere replaces whatever an earlier one left
+     * waiting, so old content never travels to the new destination.
+     */
     private fun applyRoute(intent: Intent) {
-        if (intent.getBooleanExtra("open_settings", false)) navRoute = "settings"
-        WidgetRoute.forExtras(
+        val screen = WidgetRoute.forExtras(
             intent.getBooleanExtra(WidgetIntents.EXTRA_OPEN_INBOX, false),
             intent.getBooleanExtra(WidgetIntents.EXTRA_OPEN_NEW_MESSAGE, false)
-        )?.let { navRoute = it }
-        applyConversationRoute(intent)
-        applyShareIntent(intent)
+        ) ?: "settings".takeIf { intent.getBooleanExtra("open_settings", false) }
+        val conversationId = intent.getLongExtra(WidgetIntents.EXTRA_OPEN_CONVERSATION_ID, 0L)
+            .takeIf { it > 0L }
+        val recipient = recipientFromIntent(intent)
+        val notified = intent.getStringExtra("open_conversation_address")
+        val address = (recipient ?: notified).takeIf { conversationId == null }
+        val body = shareBodyFromIntent(intent).orEmpty()
+        val media = sharedMediaFromIntent(intent).orEmpty()
+        val hasContent = body.isNotBlank() || media.isNotEmpty()
+        if (screen == null && conversationId == null && address == null && !hasContent) return
+
+        pendingShareBody = body
+        pendingShareMedia = media
+        pendingOpenConversationId = conversationId
+        pendingOpenAddress = address
+        openPrivately = recipient != null
+        if (address != null && recipient == null) {
+            NotificationHelper.clearConversationNotification(this@MainActivity, null, address)
+        }
+        navRoute = ShareRoute.routeFor(screen ?: navRoute, address != null, hasContent)
     }
 
-    /**
-     * Opens the chat an intent names. A widget row names its conversation by id,
-     * because a group created from a 1:1 keeps that contact's address, and the
-     * address route resolves back to the 1:1 thread.
-     */
-    private fun applyConversationRoute(intent: Intent) {
-        val widgetId = intent.getLongExtra(
-            WidgetIntents.EXTRA_OPEN_CONVERSATION_ID,
-            0L
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putLong(
+            STATE_CHAT, pendingOpenConversationId ?: chatId.takeIf { navRoute == "chat" } ?: 0L
         )
-        if (widgetId > 0L) {
-            pendingOpenConversationId = widgetId
-            return
-        }
-        intent.getStringExtra("open_conversation_address")?.let {
-            pendingOpenAddress = it
-            NotificationHelper.clearConversationNotification(
-                this@MainActivity, null, it
-            )
-        }
+        outState.putString(STATE_ADDRESS, pendingOpenAddress)
+        outState.putBoolean(STATE_PRIVATELY, openPrivately)
+        outState.putString(STATE_SHARE_BODY, pendingShareBody)
+        outState.putStringArrayList(
+            STATE_SHARE_MEDIA, ArrayList(pendingShareMedia.map { it.toString() })
+        )
     }
 
-    /**
-     * Reads an inbound share (`ACTION_SEND` / `ACTION_SEND_MULTIPLE` / `SENDTO`)
-     * and decides where it lands: a named recipient opens straight into that
-     * chat, while shared content with no recipient needs a recipient chosen
-     * first, so it opens the picker and carries the content to the chat.
-     */
-    private fun applyShareIntent(intent: Intent) {
-        recipientFromIntent(intent)?.let {
-            pendingOpenAddress = it
-            openPrivately = true
-        }
-        shareBodyFromIntent(intent)?.let { pendingShareBody = it }
-        sharedMediaFromIntent(intent)?.let { pendingShareMedia = it }
-        val hasContent = pendingShareBody.isNotBlank() || pendingShareMedia.isNotEmpty()
-        when {
-            pendingOpenAddress != null && navRoute == "list" -> navRoute = "opening"
-            pendingOpenAddress == null && hasContent && navRoute == "list" -> navRoute = "new"
-        }
+    /** The chat that was open, and a share that had not reached a chat yet. */
+    private fun restoreRoute(state: Bundle) {
+        pendingShareBody = state.getString(STATE_SHARE_BODY).orEmpty()
+        pendingShareMedia = state.getStringArrayList(STATE_SHARE_MEDIA).orEmpty().map(Uri::parse)
+        pendingOpenAddress = state.getString(STATE_ADDRESS)
+        openPrivately = state.getBoolean(STATE_PRIVATELY)
+        chatId = state.getLong(STATE_CHAT).takeIf { it > 0L } ?: -1L
+        navRoute = ShareRoute.routeFor(
+            if (chatId > 0L) "chat" else "list",
+            pendingOpenAddress != null,
+            pendingShareBody.isNotBlank() || pendingShareMedia.isNotEmpty()
+        )
     }
 
     /** Recipient of an external `sms:`/`smsto:`/`mms:`/`mmsto:` launch (the

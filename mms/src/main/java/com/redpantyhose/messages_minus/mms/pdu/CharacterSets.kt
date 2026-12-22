@@ -64,13 +64,16 @@ object CharacterSets {
         UTF_16 to NAME_UTF_16,
     )
 
-    private val NAME_TO_MIBENUM = MIBENUM_TO_NAME.entries.associate { (k, v) -> v to k }
+    private val NAME_TO_MIBENUM = MIBENUM_TO_NAME.entries.associate { (k, v) -> v.lowercase() to k }
 
     fun mimeName(mibEnum: Int): String =
         MIBENUM_TO_NAME[mibEnum] ?: DEFAULT_CHARSET_NAME
 
     fun mibEnum(mimeName: String): Int =
         NAME_TO_MIBENUM[mimeName.trim().lowercase()] ?: DEFAULT_CHARSET
+
+    /** Two octets per character, so its text can hold 0x00 octets. */
+    fun isWide(mibEnum: Int): Boolean = mibEnum == UCS2 || mibEnum == UTF_16
 
     /**
      * Resolves the Charset for a MIBenum, falling back to UTF-8 for a value this
@@ -80,4 +83,23 @@ object CharacterSets {
     fun charsetFor(mibEnum: Int): java.nio.charset.Charset =
         runCatching { java.nio.charset.Charset.forName(mimeName(mibEnum)) }
             .getOrDefault(java.nio.charset.StandardCharsets.UTF_8)
+
+    /**
+     * A text part as readable text. Undeclared text, and text declared as ASCII,
+     * is usually UTF-8; bytes that are not valid UTF-8 are read as Latin-1, which
+     * loses nothing.
+     */
+    fun decodeText(bytes: ByteArray, mibEnum: Int?): String {
+        val charset = textCharset(mibEnum)
+        if (charset != Charsets.UTF_8) return String(bytes, charset)
+        return runCatching { bytes.decodeToString(throwOnInvalidSequence = true) }
+            .getOrElse { String(bytes, Charsets.ISO_8859_1) }
+    }
+
+    /** The reverse of [decodeText]. */
+    fun encodeText(text: String, mibEnum: Int?): ByteArray = text.toByteArray(textCharset(mibEnum))
+
+    private fun textCharset(mibEnum: Int?): java.nio.charset.Charset =
+        if (mibEnum == null || mibEnum == ANY_CHARSET || mibEnum == US_ASCII) Charsets.UTF_8
+        else charsetFor(mibEnum)
 }

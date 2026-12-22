@@ -2,6 +2,7 @@ package com.redpantyhose.messages_minus.ui
 
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * CLDR skeletons, not literal patterns.
@@ -38,7 +39,8 @@ private val androidResolver = SkeletonResolver { locale, skeleton ->
     android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton)
 }
 
-private val cache = HashMap<String, DateTimeFormatter>()
+// Read by the lists on the main thread and by background work at the same time.
+private val cache = ConcurrentHashMap<String, DateTimeFormatter>()
 
 private fun cacheKey(locale: Locale, skeleton: String) = "${locale.toLanguageTag()}|$skeleton"
 

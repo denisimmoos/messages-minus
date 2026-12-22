@@ -59,6 +59,11 @@ object SimCards {
         }
     }
 
+    /** The numbers of every active SIM, for telling ourselves apart from the
+     *  other people in a group: with two SIMs a message can come in on either. */
+    fun ownNumbers(context: Context): List<String> =
+        load(context).mapNotNull { it.number?.takeIf(String::isNotBlank) }
+
     /** A SIM's own number needs READ_PHONE_NUMBERS (API 30+), which this app
      *  deliberately does not request, so a denial here is the normal case
      *  rather than an error. The replacement, SubscriptionManager.getPhoneNumber,

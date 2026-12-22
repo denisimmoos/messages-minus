@@ -33,19 +33,6 @@ object GroupAvatarStore {
     fun sampleSizeFor(width: Int, height: Int, maxPx: Int = MAX_PX): Int =
         PhotoDecode.sampleSizeForLongestSide(width, height, maxPx)
 
-    /** Stored copies kept per install; replaced pictures used to accumulate. */
-    internal const val MAX_FILES = 16
-
-    /** Deletes all but the newest [maxFiles] copies in [dir] ([keep] excepted). */
-    internal fun pruneCopies(dir: File, maxFiles: Int = MAX_FILES, keep: File? = null) {
-        if (maxFiles < 1) return
-        val files = dir.listFiles()?.filter { it.isFile } ?: return
-        files.sortedByDescending { it.lastModified() }
-            .drop(maxFiles)
-            .filter { it != keep }
-            .forEach { val _ = runCatching { it.delete() } }
-    }
-
     /** [bitmap] scaled so its longest side is at most [maxPx]; the original is
      *  returned untouched when it already fits. */
     fun scaleDown(bitmap: Bitmap, maxPx: Int = MAX_PX): Bitmap {
@@ -63,6 +50,9 @@ object GroupAvatarStore {
     /**
      * Copies [source] into the app's files as this conversation's picture and
      * returns its absolute path, or null when the image cannot be read.
+     *
+     * Other files here are left alone: each may be another group's picture, so
+     * only the caller, who knows the replaced path, may [delete] one.
      */
     fun save(context: Context, conversationId: Long, source: Uri): String? = runCatching {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -83,7 +73,6 @@ object GroupAvatarStore {
         target.outputStream().use { scaled.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, it) }
         if (scaled !== decoded) decoded.recycle()
         scaled.recycle()
-        pruneCopies(directory, keep = target)
         target.absolutePath
     }.getOrNull()
 

@@ -70,7 +70,7 @@ class Lane4FitterTest {
             ImageSizing.exifTransform(4),
         )
         assertEquals(
-            ImageSizing.ExifTransform(degreesClockwise = 90, flipHorizontal = true),
+            ImageSizing.ExifTransform(degreesClockwise = 270, flipHorizontal = true),
             ImageSizing.exifTransform(5),
         )
         assertEquals(
@@ -78,13 +78,29 @@ class Lane4FitterTest {
             ImageSizing.exifTransform(6),
         )
         assertEquals(
-            ImageSizing.ExifTransform(degreesClockwise = 270, flipHorizontal = true),
+            ImageSizing.ExifTransform(degreesClockwise = 90, flipHorizontal = true),
             ImageSizing.exifTransform(7),
         )
         assertEquals(
             ImageSizing.ExifTransform(degreesClockwise = 270),
             ImageSizing.exifTransform(8),
         )
+    }
+
+    /**
+     * EXIF 5 is stored transposed: the pixel at column 2, row 0 belongs at
+     * column 0, row 2. 7 is the same across the other diagonal.
+     */
+    @Test
+    fun mirroredQuarterTurnsPutEveryPixelWhereTheTagSays() {
+        fun place(orientation: Int, x: Int, y: Int, width: Int, height: Int): Pair<Int, Int> {
+            val transform = ImageSizing.exifTransform(orientation)
+            val flippedX = if (transform.flipHorizontal) width - 1 - x else x
+            return if (transform.degreesClockwise == 90) (height - 1 - y) to flippedX
+            else y to (width - 1 - flippedX)
+        }
+        assertEquals(0 to 2, place(5, x = 2, y = 0, width = 4, height = 3))
+        assertEquals(2 to 1, place(7, x = 2, y = 0, width = 4, height = 3))
     }
 
     @Test

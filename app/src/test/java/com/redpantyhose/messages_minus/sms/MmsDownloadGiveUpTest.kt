@@ -61,6 +61,17 @@ class MmsDownloadGiveUpTest {
     }
 
     @Test
+    fun theBudgetIsClearedOnlyOnceTheMessageIsStored() {
+        val complete = downloader.substringAfter("fun onComplete(").substringBefore("private fun giveUp(")
+        val stored = complete.indexOf("storeRetrieved(context, rowId, subscriptionId)")
+        assertTrue(stored in 0 until complete.indexOf("MmsRetry.afterStoring(transfer, stored)"))
+        assertTrue(
+            "a PDU that never parses must run out of attempts, not reset them",
+            stored < complete.indexOf("budget.clear(key)")
+        )
+    }
+
+    @Test
     fun theFailureNoticeOffersTheOneThingThatRearmsTheRow() {
         assertTrue(
             "the failure notice has to do something when tapped",

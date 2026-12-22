@@ -13,6 +13,7 @@ import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material.icons.rounded.Unarchive
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,8 @@ fun ConversationSelectionBar(
     onMarkRead: () -> Unit,
     onSelectAll: () -> Unit,
     allMuted: Boolean = false,
+    /** In the Archive, [onArchive] takes the selected chats out of it. */
+    archived: Boolean = false,
     onMute: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -73,8 +76,8 @@ fun ConversationSelectionBar(
             }
             IconButton(onClick = onArchive) {
                 Icon(
-                    Icons.Rounded.Archive,
-                    contentDescription = stringResource(R.string.access_archive)
+                    if (archived) Icons.Rounded.Unarchive else Icons.Rounded.Archive,
+                    contentDescription = stringResource(if (archived) R.string.sheet_unarchive else R.string.access_archive)
                 )
             }
             IconButton(onClick = onMute) {

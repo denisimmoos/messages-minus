@@ -12,6 +12,11 @@ object MessageDetails {
     fun kind(transport: String): Kind =
         if (transport.equals("mms", ignoreCase = true)) Kind.MMS else Kind.SMS
 
+    /** Who the From/To row names: in a group, the member who sent this message
+     *  rather than the address the chat itself is filed under. */
+    fun otherParty(message: Message, conversationAddress: String): String =
+        if (message.isMe) conversationAddress else message.address.ifBlank { conversationAddress }
+
     fun direction(isMe: Boolean): Direction = if (isMe) Direction.TO else Direction.FROM
 
     fun status(status: String): Status = when (status) {

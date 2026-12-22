@@ -186,12 +186,15 @@ class PduParser(
         if (length < 1 || length > reader.remaining) {
             throw MalformedPduException("From value-length $length, ${reader.remaining} left")
         }
+        val stop = reader.index + length
         val token = reader.readOctet()
-        return if (token == EncodedStringValue.ADDRESS_PRESENT_TOKEN) {
+        val from = if (token == EncodedStringValue.ADDRESS_PRESENT_TOKEN) {
             reader.readEncodedStringValue().withoutPhoneAddressType()
         } else {
             EncodedStringValue.insertAddressToken()
         }
+        reader.seek(stop)
+        return from
     }
 
     private fun readContentType(reader: WspReader): MediaType {
@@ -213,10 +216,10 @@ class PduParser(
         var name: String? = null
         var charset: Int? = null
         while (reader.index < stop) {
-            when (reader.readOctet()) {
-                PARAM_START -> start = reader.readTextString()
-                PduPart.NAME -> name = reader.readTextString()
-                PduPart.CHARSET -> charset = reader.readShortInteger()
+            when (readFieldCode(reader, PARAM_CODES)) {
+                PARAM_START, PARAM_START_TEXT -> start = readParameterText(reader)
+                PduPart.NAME, PARAM_NAME_TEXT -> name = readParameterText(reader)
+                PduPart.CHARSET -> charset = reader.readCharset()
                 else -> if (reader.skipWapValue() < 0) {
                     throw MalformedPduException("unskippable content-type parameter")
                 }
@@ -225,6 +228,19 @@ class PduParser(
         reader.seek(stop)
         return MediaType(type, start, name, charset)
     }
+
+    /**
+     * The code of the next parameter or part header. Either may be written out
+     * as text ("Content-ID") instead of its code; [names] maps the ones this
+     * parser reads, and any other name comes back as [UNKNOWN_FIELD].
+     */
+    private fun readFieldCode(reader: WspReader, names: Map<String, Int>): Int =
+        if (reader.peekOctet() > WspReader.TEXT_STRING_QUOTE) reader.readOctet()
+        else names[reader.readTextString().trim().lowercase()] ?: UNKNOWN_FIELD
+
+    /** A text-value may be quoted: one opening quote, and from some senders a closing one. */
+    private fun readParameterText(reader: WspReader): String =
+        reader.readTextString().removePrefix("\"").removeSuffix("\"")
 
     private fun parseBody(reader: WspReader, startContentId: String? = null): PduBody {
         val count = reader.readUintvar()
@@ -263,19 +279,18 @@ class PduParser(
         val mediaType = readContentType(reader)
         // A part whose declared header-length is shorter than the content-type
         // it opens with is forged, and reading on would walk into the data.
-        var remainingHeaderBytes = headerLength.toInt() - (reader.index - headerStart)
-        if (remainingHeaderBytes < 0) throw MalformedPduException("content-type overruns header-length")
+        val headerStop = headerStart + headerLength.toInt()
+        if (reader.index > headerStop) throw MalformedPduException("content-type overruns header-length")
 
         val part = PduPart()
         part.contentType = mediaType.type
         part.name = mediaType.name
         part.charset = mediaType.charset
-        while (remainingHeaderBytes > 0) {
-            val fieldStart = reader.index
-            when (val field = reader.readOctet()) {
+        while (reader.index < headerStop) {
+            when (val field = readFieldCode(reader, PART_HEADER_CODES)) {
                 PduPart.CONTENT_ID -> part.contentId = reader.readQuotedString()
                 PduPart.CONTENT_LOCATION -> part.contentLocation = reader.readTextString()
-                PART_CONTENT_DISPOSITION -> readContentDisposition(reader, part)
+                PART_CONTENT_DISPOSITION, PART_CONTENT_DISPOSITION_V14 -> readContentDisposition(reader, part)
                 PART_CONTENT_TRANSFER_ENCODING -> part.transferEncoding = reader.readTextString()
                 else -> if (reader.skipWapValue() < 0) {
                     throw MalformedPduException(
@@ -283,8 +298,8 @@ class PduParser(
                     )
                 }
             }
-            remainingHeaderBytes -= reader.index - fieldStart
         }
+        reader.seek(headerStop)
         // §7: carriers do send nameless parts, and one that cannot be re-composed
         // cannot be forwarded.
         if (part.name.isNullOrBlank() &&
@@ -390,7 +405,14 @@ class PduParser(
         /** §6 content-type parameter naming the leading part. */
         const val PARAM_START = 0x8A
 
-        const val PART_CONTENT_DISPOSITION = 0xC5
+        /** WSP 1.4 gave these two parameters a second code for a text-value. */
+        const val PARAM_NAME_TEXT = 0x97
+        const val PARAM_START_TEXT = 0x99
+
+        const val UNKNOWN_FIELD = -1
+
+        const val PART_CONTENT_DISPOSITION = 0xAE
+        const val PART_CONTENT_DISPOSITION_V14 = 0xC5
         const val PART_CONTENT_TRANSFER_ENCODING = 0xC8
 
         const val DISPOSITION_FORM_DATA = 0x80
@@ -403,6 +425,17 @@ class PduParser(
             DISPOSITION_FORM_DATA to "form-data",
             0x81 to "attachment",
             0x82 to "inline",
+        )
+
+        val PARAM_CODES = mapOf(
+            "start" to PARAM_START,
+            "name" to PduPart.NAME,
+        )
+
+        val PART_HEADER_CODES = mapOf(
+            "content-id" to PduPart.CONTENT_ID,
+            "content-location" to PduPart.CONTENT_LOCATION,
+            "content-transfer-encoding" to PART_CONTENT_TRANSFER_ENCODING,
         )
 
         /** A container part whose alternatives the client picks between. */

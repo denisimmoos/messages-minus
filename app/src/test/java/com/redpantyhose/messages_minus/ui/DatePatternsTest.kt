@@ -139,4 +139,12 @@ class DatePatternsTest {
         assertEquals("2 août", f.format(sample))
         assertEquals("1 févr.", f.format(LocalDate.of(2024, 2, 1)))
     }
+
+    /** One thread resizing a HashMap while another reads it can lose entries or loop. */
+    @Test
+    fun theFormatterCacheIsSafeAcrossThreads() {
+        val cache = Class.forName("com.redpantyhose.messages_minus.ui.DatePatternsKt")
+            .getDeclaredField("cache").apply { isAccessible = true }.get(null)
+        assertTrue(cache is java.util.concurrent.ConcurrentHashMap<*, *>)
+    }
 }

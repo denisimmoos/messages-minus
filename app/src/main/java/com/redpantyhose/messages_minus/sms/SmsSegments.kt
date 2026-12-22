@@ -4,10 +4,11 @@ package com.redpantyhose.messages_minus.sms
  * How one draft splits into SMS segments (#646).
  *
  * The split is decided by the encoding, not by the carrier: a text that fits
- * the GSM 7-bit alphabet (3GPP TS 23.038) carries 160 septets in its only
- * segment and 153 in each further one, because a concatenated message spends
- * six bytes on its reassembly header. Anything outside that alphabet — an
- * emoji, a Persian letter — goes out as UCS-2 at 70 units, then 67. That is
+ * the GSM 7-bit alphabet (3GPP TS 23.038) carries 160 septets in a single
+ * segment. Once it needs more than one, every segment including the first
+ * carries 153, because a concatenated message spends six bytes of each on its
+ * reassembly header. Anything outside that alphabet — an
+ * emoji, a Persian letter — goes out as UCS-2: 70 units alone, or 67 in each of several. That is
  * the same arithmetic [android.telephony.SmsManager.divideMessage] applies
  * when the message is sent, on every network that speaks SMS: the encoding
  * the draft needs is the encoding the phone will use.
@@ -74,10 +75,10 @@ object SmsSegments {
         count.segments > 1 || count.remaining <= SHOW_REMAINING
 
     private fun segmentsFor(units: Int, single: Int, concat: Int): Int =
-        if (units <= single) 1 else 1 + (units - single + concat - 1) / concat
+        if (units <= single) 1 else (units + concat - 1) / concat
 
     private fun capacity(segments: Int, single: Int, concat: Int): Int =
-        single + (segments - 1) * concat
+        if (segments == 1) single else segments * concat
 
     private val GSM_BASIC: Set<Char> = (
         "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡" +
