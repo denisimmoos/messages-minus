@@ -5,6 +5,7 @@ import java.nio.charset.CharacterCodingException
 import java.nio.charset.CharsetDecoder
 import java.nio.charset.CodingErrorAction
 import java.nio.charset.StandardCharsets
+import com.redpantyhose.messages_minus.data.Mojibake
 
 /**
  * Reads a message body another app handed over in a share intent.
@@ -95,12 +96,12 @@ object ShareText {
      * Undoes a body whose UTF-8 bytes were read as ISO-8859-1 one byte per char.
      *
      * The same repair serves every inbound body, so the decision lives once in
-     * [com.redpantyhose.messages_minus.data.Mojibake]: a bank receipt arrives as Persian
+     * [Mojibake]: a bank receipt arrives as Persian
      * letters and a Wordle grid as `â¬›` triples, and both come back readable
      * while `Café` stays untouched — `E9` alone is not valid UTF-8.
      */
     fun repairMojibake(text: String): String =
-        com.redpantyhose.messages_minus.data.Mojibake.repair(text)
+        Mojibake.repair(text)
 
     /** Decodes as UTF-8 or returns null; a malformed sequence must not be
      *  replaced with U+FFFD, which would replace one wrong body with another. */

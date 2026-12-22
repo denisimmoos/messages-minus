@@ -9,6 +9,7 @@ import androidx.core.app.NotificationManagerCompat
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.SensitiveClipboard
+import com.redpantyhose.messages_minus.data.NotificationActionExtras
 
 /**
  * The OTP and Copy buttons on a message notification: put the code, or the
@@ -34,7 +35,7 @@ class CopyCodeReceiver : BroadcastReceiver() {
 
         finishInBackground(context, onError = { Log.w("CopyCode", "mark-read after copy failed", it) }) {
             val repo = (context.applicationContext as MessagesApplication).repository
-            val convoId = com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveConversationId(
+            val convoId = NotificationActionExtras.resolveConversationId(
                 intent.getLongExtra(EXTRA_CONVERSATION_ID, -1L),
                 address?.let { repo.conversationIdForAddress(it) }
             )
@@ -49,6 +50,6 @@ class CopyCodeReceiver : BroadcastReceiver() {
         const val EXTRA_WHOLE_MESSAGE = "whole_message"
         const val EXTRA_ADDRESS = "address"
         const val EXTRA_NOTIF_ID = "notif_id"
-        const val EXTRA_CONVERSATION_ID = com.redpantyhose.messages_minus.data.NotificationActionExtras.EXTRA_CONVERSATION_ID
+        const val EXTRA_CONVERSATION_ID = NotificationActionExtras.EXTRA_CONVERSATION_ID
     }
 }

@@ -4,6 +4,7 @@ import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.redpantyhose.messages_minus.data.CopyConfig
 import com.redpantyhose.messages_minus.data.CopyPatterns
 import com.redpantyhose.messages_minus.data.OtpRule
+import com.redpantyhose.messages_minus.data.CopyableDetector
 
 /**
  * Finds the one-time codes in a message. The chat underlines exactly these and
@@ -102,7 +103,7 @@ object OtpDetector {
         if (body.isBlank()) return emptyList()
         val own = CopyPatterns.ownMatches(body, config.ownCompiled)
         val ownRanges = own.map { it.range }
-        val structured = com.redpantyhose.messages_minus.data.CopyableDetector.structuredRanges(body)
+        val structured = CopyableDetector.structuredRanges(body)
         val builtIn = builtInRanges(body, region, config.otpOff).filter { !overlaps(it, ownRanges) && !overlaps(it, structured) }
         return own.filter { it.url == null }.map { it.range } + builtIn
     }

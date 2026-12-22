@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.ui.theme.groupNameField
 import com.redpantyhose.messages_minus.ui.theme.startChatPage
+import com.redpantyhose.messages_minus.data.ContactLookup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -71,7 +72,7 @@ fun GroupNameScreen(
     LaunchedEffect(addresses) {
         names = withContext(Dispatchers.IO) {
             addresses.associateWith {
-                com.redpantyhose.messages_minus.data.ContactLookup.find(context, it)?.displayName.orEmpty()
+                ContactLookup.find(context, it)?.displayName.orEmpty()
             }
         }
         nameFocus.requestFocus()

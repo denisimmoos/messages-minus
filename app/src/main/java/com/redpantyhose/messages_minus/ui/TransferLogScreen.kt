@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.TransferEntry
 import com.redpantyhose.messages_minus.data.TransferOperation
+import com.redpantyhose.messages_minus.data.Repository
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -291,17 +292,17 @@ internal fun TransferPill(
  */
 @Composable
 private fun conflictLabel(reason: String): String = when (reason) {
-    com.redpantyhose.messages_minus.data.Repository.Conflict.ALREADY_PRESENT ->
+    Repository.Conflict.ALREADY_PRESENT ->
         stringResource(R.string.transfer_conflict_already_present)
-    com.redpantyhose.messages_minus.data.Repository.Conflict.PROVIDER_ID_TAKEN ->
+    Repository.Conflict.PROVIDER_ID_TAKEN ->
         stringResource(R.string.transfer_conflict_provider_id_taken)
-    com.redpantyhose.messages_minus.data.Repository.Conflict.PROVIDER_ID_DROPPED ->
+    Repository.Conflict.PROVIDER_ID_DROPPED ->
         stringResource(R.string.transfer_conflict_provider_id_dropped)
-    com.redpantyhose.messages_minus.data.Repository.Conflict.CONVERSATION_MERGED ->
+    Repository.Conflict.CONVERSATION_MERGED ->
         stringResource(R.string.transfer_conflict_conversation_merged)
-    com.redpantyhose.messages_minus.data.Repository.Conflict.CONVERSATION_UNRESOLVED ->
+    Repository.Conflict.CONVERSATION_UNRESOLVED ->
         stringResource(R.string.transfer_conflict_conversation_unresolved)
-    com.redpantyhose.messages_minus.data.Repository.Conflict.RECORD_UNREADABLE ->
+    Repository.Conflict.RECORD_UNREADABLE ->
         stringResource(R.string.transfer_conflict_record_unreadable)
     else -> reason
 }

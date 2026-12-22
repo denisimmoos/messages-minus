@@ -136,7 +136,7 @@ fun TapToCopyRoute(vm: AppViewModel, onBack: () -> Unit) {
         note = stringResource(R.string.copy_sheet_builtin),
         patterns = OtpRule.entries.flatMap { rule ->
             val name = stringResource(OtpRuleLabels.title(rule))
-            com.redpantyhose.messages_minus.ui.OtpDetector.patternsOf(rule).map { name to it }
+            OtpDetector.patternsOf(rule).map { name to it }
         }
     )
     val typeSheets = CopyType.entries.associateWith { type ->

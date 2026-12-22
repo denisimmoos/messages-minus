@@ -2,6 +2,7 @@ package com.redpantyhose.messages_minus.data
 
 import java.nio.charset.Charset
 import java.util.Locale
+import com.redpantyhose.messages_minus.mms.pdu.ContentTypes
 
 object MmsSupport {
     const val TRANSPORT_SMS = "sms"
@@ -351,7 +352,7 @@ object MmsSupport {
 
     /** What a contact card is declared as on the wire; the receiving phone
      *  turns a part of this type into a contact rather than into a file. */
-    const val VCARD_MIME = com.redpantyhose.messages_minus.mms.pdu.ContentTypes.VCARD
+    const val VCARD_MIME = ContentTypes.VCARD
 
     /** The MIME an outgoing attachment of this kind is sent with, or null when
      *  the picked file's own type is the right one.

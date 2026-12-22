@@ -49,12 +49,12 @@ internal object MmsFacade {
     private var profileStore: CarrierProfileStore? = null
 
     /** The recent MMS events, oldest first. Diagnostics prints these as text. */
-    fun trace(): List<com.redpantyhose.messages_minus.mms.debug.MmsDebugRecorder.MmsEvent> = recorder.snapshot()
+    fun trace(): List<MmsDebugRecorder.MmsEvent> = recorder.snapshot()
 
     /** Records an event from outside the `:mms` stack (downloads, provider reads). */
-    val diagnostics: com.redpantyhose.messages_minus.mms.spi.MmsDiagnostics get() = traced
+    val diagnostics: MmsDiagnostics get() = traced
 
-    private val traced: com.redpantyhose.messages_minus.mms.spi.MmsDiagnostics by lazy {
+    private val traced: MmsDiagnostics by lazy {
         LogcatMmsDiagnostics(recorder)
     }
 

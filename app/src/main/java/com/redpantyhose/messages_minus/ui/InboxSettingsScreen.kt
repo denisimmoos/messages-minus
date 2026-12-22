@@ -41,6 +41,9 @@ import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.DelayedSending
 import com.redpantyhose.messages_minus.data.SwipeAction
+import com.redpantyhose.messages_minus.data.AddressIdentity
+import com.redpantyhose.messages_minus.data.MapLinks
+import com.redpantyhose.messages_minus.data.MapProvider
 
 
 /**
@@ -217,7 +220,7 @@ fun InboxSettingsScreen(
             nameFor = { number ->
                 conversations.firstOrNull {
                     it.members.isEmpty() && it.name != it.address &&
-                        com.redpantyhose.messages_minus.data.AddressIdentity.samePerson(it.address, number)
+                        AddressIdentity.samePerson(it.address, number)
                 }?.name
             },
             onUnblock = { vm.unblockNumber(it.number) },
@@ -233,7 +236,7 @@ fun InboxSettingsScreen(
             onPick = { picked, template ->
                 mapProvider = picked
                 vm.settings.mapProvider = picked
-                if (picked == com.redpantyhose.messages_minus.data.MapProvider.CUSTOM) {
+                if (picked == MapProvider.CUSTOM) {
                     mapTemplate = template.trim()
                     vm.settings.mapTemplate = template
                 }
@@ -336,16 +339,16 @@ internal fun SwipeActionDialog(
  */
 @Composable
 internal fun MapProviderDialog(
-    selected: com.redpantyhose.messages_minus.data.MapProvider,
+    selected: MapProvider,
     template: String,
-    onPick: (com.redpantyhose.messages_minus.data.MapProvider, String) -> Unit,
+    onPick: (MapProvider, String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val custom = com.redpantyhose.messages_minus.data.MapProvider.CUSTOM
+    val custom = MapProvider.CUSTOM
     var choice by remember { mutableStateOf(selected) }
     var draft by remember { mutableStateOf(template) }
-    val draftValid = com.redpantyhose.messages_minus.data.MapLinks.isValidTemplate(draft)
-    fun pick(provider: com.redpantyhose.messages_minus.data.MapProvider) {
+    val draftValid = MapLinks.isValidTemplate(draft)
+    fun pick(provider: MapProvider) {
         choice = provider
         if (provider != custom) onPick(provider, draft)
     }
@@ -359,7 +362,7 @@ internal fun MapProviderDialog(
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
-                com.redpantyhose.messages_minus.data.MapProvider.entries.forEach { provider ->
+                MapProvider.entries.forEach { provider ->
                     ChoiceRow(provider.brand ?: stringResource(R.string.settings_map_custom), selected = choice == provider, onSelect = { pick(provider) }, Modifier.heightIn(min = A11y.MIN_TOUCH_DP.dp))
                 }
                 if (choice == custom) {

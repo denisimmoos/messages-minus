@@ -21,6 +21,11 @@ import com.redpantyhose.messages_minus.sms.DelayedSends
 import com.redpantyhose.messages_minus.sms.NotificationHelper
 import com.redpantyhose.messages_minus.sms.ScheduledMessageSender
 import com.redpantyhose.messages_minus.sms.ScheduledNotifications
+import com.redpantyhose.messages_minus.sms.ForegroundTracker
+import com.redpantyhose.messages_minus.sms.NotificationHistory
+import com.redpantyhose.messages_minus.sms.NotificationLine
+import com.redpantyhose.messages_minus.sms.SenderCleanupAlarm
+import com.redpantyhose.messages_minus.ui.ChatRow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
@@ -52,7 +57,7 @@ enum class ImportMode { REPLACE, MERGE }
 /** Log tag for backup imports. */
 private const val TAG_IMPORT = "BackupImport"
 
-/** Tag for the MMS provider-import trace; see com.redpantyhose.messages_minus.sms.MmsTrace. */
+/** Tag for the MMS provider-import trace; see MmsTrace. */
 private const val TRACE = "MmsImport"
 
 internal const val DB_VERSION = 43
@@ -1128,7 +1133,7 @@ class Repository(private val context: Context) {
      * Stores one message per attachment under a single conversation entry.
      *
      * They are one message to the user: the send path links every row to the
-     * same provider MMS, and [com.redpantyhose.messages_minus.ui.ChatRow.foldAlbums] draws
+     * same provider MMS, and [ChatRow.foldAlbums] draws
      * them as one bubble (#364). Only the first row carries the caption, which
      * is where the album reads it from.
      */
@@ -1841,7 +1846,7 @@ class Repository(private val context: Context) {
         // The pass runs after every change; the alarm is set again only when
         // its time moved, or once that time has come (the alarm fired).
         if (nextDue != armedCleanupAt || nextDue?.let { it <= now } == true) {
-            com.redpantyhose.messages_minus.sms.SenderCleanupAlarm.arm(context, nextDue)
+            SenderCleanupAlarm.arm(context, nextDue)
             armedCleanupAt = nextDue
         }
         if (changed) notifyChanged()
@@ -1962,21 +1967,21 @@ class Repository(private val context: Context) {
     fun notificationHistory(
         conversationId: Long,
         maxLines: Int
-    ): List<com.redpantyhose.messages_minus.sms.NotificationLine> = runOnIo {
+    ): List<NotificationLine> = runOnIo {
         val unread = unreadCountFor(conversationId)
-        val out = mutableListOf<com.redpantyhose.messages_minus.sms.NotificationLine>()
+        val out = mutableListOf<NotificationLine>()
         db.readableDatabase.rawQuery(
             "SELECT body,timestamp,media_type,media_uri FROM messages WHERE conversation_id=? AND deleted_at=0" +
                 " AND is_me=0 AND locked=0 ORDER BY timestamp DESC, id DESC LIMIT ?",
             arrayOf(
                 conversationId.toString(),
-                com.redpantyhose.messages_minus.sms.NotificationHistory
+                NotificationHistory
                     .takeCount(unread, maxLines).toString()
             )
         ).use { c ->
             while (c.moveToNext()) {
                 out.add(
-                    com.redpantyhose.messages_minus.sms.NotificationLine(
+                    NotificationLine(
                         text = c.getString(0) ?: "",
                         timestamp = c.getLong(1),
                         fromMe = false,
@@ -3789,7 +3794,7 @@ class Repository(private val context: Context) {
                     // A batch still querying while the app is cached is what
                     // the system kills for excessive binder traffic (#640);
                     // the next foreground resume re-runs it.
-                    if (!com.redpantyhose.messages_minus.sms.ForegroundTracker.isAppInForeground) return@Thread
+                    if (!ForegroundTracker.isAppInForeground) return@Thread
                     val resolved = contactNameFor(address) ?: address
                     if (resolved != name) changed[id] = resolved
                 }

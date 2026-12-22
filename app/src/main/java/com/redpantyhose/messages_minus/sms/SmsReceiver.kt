@@ -8,6 +8,8 @@ import android.util.Log
 import com.redpantyhose.messages_minus.data.SpamArrival
 import com.redpantyhose.messages_minus.data.MessageBody
 import com.redpantyhose.messages_minus.data.ReactionFallback
+import com.redpantyhose.messages_minus.data.ProviderSelfWrites
+import com.redpantyhose.messages_minus.data.Repository
 
 /**
  * The subscription an incoming broadcast arrived on, read from the four
@@ -96,7 +98,7 @@ class SmsReceiver : BroadcastReceiver() {
 
     private suspend fun deliverOne(
         context: Context,
-        repo: com.redpantyhose.messages_minus.data.Repository,
+        repo: Repository,
         isDefaultHandler: Boolean,
         address: String,
         body: String,
@@ -126,7 +128,7 @@ class SmsReceiver : BroadcastReceiver() {
                     context.contentResolver.insert(
                         Telephony.Sms.Inbox.CONTENT_URI,
                         ProviderInsert.inboxValues(address, body, sentAt, subId, seen = threadOpen)
-                    )?.also(com.redpantyhose.messages_minus.data.ProviderSelfWrites::note)?.lastPathSegment?.toLongOrNull()
+                    )?.also(ProviderSelfWrites::note)?.lastPathSegment?.toLongOrNull()
                 }
             } else 0L
 

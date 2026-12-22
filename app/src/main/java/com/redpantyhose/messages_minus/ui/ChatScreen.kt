@@ -218,6 +218,22 @@ import com.redpantyhose.messages_minus.ui.theme.inputPill
 import com.redpantyhose.messages_minus.ui.theme.onSelectedBubble
 import com.redpantyhose.messages_minus.ui.theme.outgoingBubble
 import com.redpantyhose.messages_minus.ui.theme.selectedBubble
+import com.redpantyhose.messages_minus.data.AddressIdentity
+import com.redpantyhose.messages_minus.data.CopyConfig
+import com.redpantyhose.messages_minus.data.CopyPatterns
+import com.redpantyhose.messages_minus.data.CopySettings
+import com.redpantyhose.messages_minus.data.CopyType
+import com.redpantyhose.messages_minus.data.Copyable
+import com.redpantyhose.messages_minus.data.CopyableDetector
+import com.redpantyhose.messages_minus.data.PermissionProbe
+import com.redpantyhose.messages_minus.data.PermissionStatus
+import com.redpantyhose.messages_minus.data.PhoneNumberUtils
+import com.redpantyhose.messages_minus.data.ReactionFallback
+import com.redpantyhose.messages_minus.data.SensitiveClipboard
+import com.redpantyhose.messages_minus.data.VideoFitProbe
+import com.redpantyhose.messages_minus.sms.ForegroundTracker
+import com.redpantyhose.messages_minus.sms.NotificationHelper
+import com.redpantyhose.messages_minus.sms.SimMmsProbe
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -595,7 +611,7 @@ internal fun ChatBubble(
                         MessageDetails.Meta.DELIVERED -> stringResource(R.string.status_delivered)
                         MessageDetails.Meta.SENDING -> stringResource(R.string.message_status_sending)
                         MessageDetails.Meta.KIND ->
-                            com.redpantyhose.messages_minus.data.MmsSupport.outgoingKind(msg.mediaType, msg.transport)
+                            MmsSupport.outgoingKind(msg.mediaType, msg.transport)
                     }
                 } else ""
                 val simLabel = remember(msg.subId, showSimIndicator, simCard) {
@@ -892,12 +908,12 @@ fun ChatScreen(
     var currentSimId by remember { mutableIntStateOf(vm.settings.simSubscriptionId) }
     var sims by remember { mutableStateOf(emptyList<SimCard>()) }
     // #36: no switch; the SIM label shows only on a phone with 2+ active SIMs.
-    val showSimLabel = com.redpantyhose.messages_minus.data.SimSwitcher.showsSimLabel(sims.size)
+    val showSimLabel = SimSwitcher.showsSimLabel(sims.size)
     val carrierCapBytes = remember(currentSimId) { vm.carrierMaxMessageSize() }
     // A SIM whose carrier has switched MMS off cannot send a picture at all, so
     // those tiles explain instead of staging something that will only fail.
     val mediaAllowed = remember(currentSimId) {
-        com.redpantyhose.messages_minus.sms.SimMmsProbe
+        SimMmsProbe
             .forSubscription(context, currentSimId)?.canSendMedia != false
     }
     var showMmsUnavailable by remember { mutableStateOf(false) }
@@ -957,8 +973,8 @@ fun ChatScreen(
         onDispose { biometricExecutor.shutdown() }
     }
     DisposableEffect(conversationId) {
-        com.redpantyhose.messages_minus.sms.ForegroundTracker.openConversation(conversationId)
-        onDispose { com.redpantyhose.messages_minus.sms.ForegroundTracker.closeConversation(conversationId) }
+        ForegroundTracker.openConversation(conversationId)
+        onDispose { ForegroundTracker.closeConversation(conversationId) }
     }
 
     fun cycleSim() {
@@ -1018,10 +1034,10 @@ fun ChatScreen(
             // Pre-flight against the carrier cap before staging: an oversized
             // clip can only fail later at the raw fitter, after being read.
             scope.launch(Dispatchers.IO) {
-                val verdict = com.redpantyhose.messages_minus.data.VideoFitProbe.probe(context, picked, carrierCapBytes)
+                val verdict = VideoFitProbe.probe(context, picked, carrierCapBytes)
                 withContext(Dispatchers.Main) {
-                    if (verdict.reason == com.redpantyhose.messages_minus.data.VideoFitProbe.Reason.TOO_LARGE_BYTES ||
-                        verdict.reason == com.redpantyhose.messages_minus.data.VideoFitProbe.Reason.TOO_LONG
+                    if (verdict.reason == VideoFitProbe.Reason.TOO_LARGE_BYTES ||
+                        verdict.reason == VideoFitProbe.Reason.TOO_LONG
                     ) {
                         Toast.makeText(context, R.string.chat_video_too_large, Toast.LENGTH_LONG).show()
                     } else {
@@ -1140,9 +1156,9 @@ fun ChatScreen(
         val snippet = MessageReactions.quote(msg.body)
         if (snippet.isNotBlank()) {
             val body = if (wasPresent) {
-                com.redpantyhose.messages_minus.data.ReactionFallback.remove(emoji, snippet)
+                ReactionFallback.remove(emoji, snippet)
             } else {
-                com.redpantyhose.messages_minus.data.ReactionFallback.add(emoji, snippet)
+                ReactionFallback.add(emoji, snippet)
             }
             vm.sendReactionFallback(conversationId, body)
         }
@@ -1190,7 +1206,7 @@ fun ChatScreen(
         val text = selectedText()
         if (text.isNotBlank()) {
             val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-            com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(context, context.getString(R.string.chat_messages_label), text)
+            SensitiveClipboard.copySensitive(context, context.getString(R.string.chat_messages_label), text)
             Toast.makeText(context, context.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
         }
     }
@@ -1483,7 +1499,7 @@ fun ChatScreen(
             chatLifecycleOwner.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
         ) {
             vm.markRead(conversationId)
-            com.redpantyhose.messages_minus.sms.NotificationHelper.clearConversationNotification(
+            NotificationHelper.clearConversationNotification(
                 context, conversationId
             )
         }
@@ -1513,7 +1529,7 @@ fun ChatScreen(
     LaunchedEffect(conversationId) {
         vm.markRead(conversationId)
         vm.setViewedConversation(conversationId)
-        com.redpantyhose.messages_minus.sms.NotificationHelper.clearConversationNotification(
+        NotificationHelper.clearConversationNotification(
             context, conversationId
         )
         draftLoaded = false
@@ -1861,9 +1877,9 @@ fun ChatScreen(
                                     Toast.makeText(context, R.string.chat_schedule_text_only, Toast.LENGTH_LONG).show()
                                     return@InputBar
                                 }
-                                val exact = com.redpantyhose.messages_minus.data.PermissionProbe
+                                val exact = PermissionProbe
                                     .exactAlarmsAllowed(context)
-                                if (com.redpantyhose.messages_minus.data.PermissionStatus.warnBeforeScheduling(exact)) {
+                                if (PermissionStatus.warnBeforeScheduling(exact)) {
                                     showScheduleLate = true
                                 } else {
                                     showSchedulePicker = true
@@ -2382,9 +2398,9 @@ fun ChatScreen(
         ScheduleLateDialog(
             onAllow = {
                 showScheduleLate = false
-                com.redpantyhose.messages_minus.data.PermissionProbe.open(
+                PermissionProbe.open(
                     context,
-                    com.redpantyhose.messages_minus.data.PermissionStatus.Permission.EXACT_ALARMS
+                    PermissionStatus.Permission.EXACT_ALARMS
                 )
             },
             onScheduleAnyway = {
@@ -2611,7 +2627,7 @@ internal fun ChatSearchBar(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ChatTopBar(
-    convo: com.redpantyhose.messages_minus.data.Conversation?,
+    convo: Conversation?,
     workProfile: Boolean,
     sims: List<SimCard>,
     currentSimId: Int,
@@ -2768,7 +2784,7 @@ internal fun ChatTopBar(
 /** Locale-formatted number, LTR-isolated so RTL layouts don't reorder its groups. */
 fun formatPhoneNumber(
     raw: String,
-    region: String = com.redpantyhose.messages_minus.data.PhoneNumberUtils.region()
+    region: String = PhoneNumberUtils.region()
 ): String =
     BidiText.ltr(
         // A dial string is not a phone number: libphonenumber reads the digits
@@ -2778,19 +2794,19 @@ fun formatPhoneNumber(
         // "1 98", which is what the short-number metadata produced. Google
         // Messages paints the digits alone, so join them.
         else if (raw.count { it.isDigit() } < 7) raw.filter { it.isDigit() || it == '+' }
-        else com.redpantyhose.messages_minus.data.PhoneNumberUtils.displayFor(raw, region)
+        else PhoneNumberUtils.displayFor(raw, region)
     )
 
 /** Stable identity for cross-referencing a stored address against a contact
  *  number: E.164 when valid, else the address unchanged (alphanumeric IDs). */
 fun phoneKey(address: String): String =
-    com.redpantyhose.messages_minus.data.AddressIdentity.canonical(
-        address, com.redpantyhose.messages_minus.data.PhoneNumberUtils.region()
+    AddressIdentity.canonical(
+        address, PhoneNumberUtils.region()
     )
 
 /** True for actual phone/short-code numbers; false for alphanumeric sender IDs (DK-AIRCEL, VM-HDFCBK…). */
 fun isPhoneNumber(address: String): Boolean =
-    com.redpantyhose.messages_minus.data.AddressIdentity.isReplyable(address)
+    AddressIdentity.isReplyable(address)
 
 /** Opens a web link; false when nothing on the phone can take it. */
 fun openUrl(context: android.content.Context, url: String): Boolean {
@@ -2819,23 +2835,23 @@ private fun rememberLinkedText(
 ): AnnotatedString {
     val otpContext = LocalContext.current
     val effectiveOtpClick: (String) -> Unit = onOtpClick ?: { code ->
-        com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(
+        SensitiveClipboard.copySensitive(
             otpContext,
             otpContext.getString(R.string.chat_copied),
             OtpTapCopy.clipboardText(code)
         )
         Toast.makeText(otpContext, otpContext.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
     }
-    var phoneActions by remember { mutableStateOf<com.redpantyhose.messages_minus.data.Copyable?>(null) }
+    var phoneActions by remember { mutableStateOf<Copyable?>(null) }
     val ownLinkClick: (String) -> Unit = { url ->
         if (!openUrl(otpContext, url)) {
             Toast.makeText(otpContext, otpContext.getString(R.string.about_open_failed), Toast.LENGTH_SHORT).show()
         }
     }
-    val copyableClick: (com.redpantyhose.messages_minus.data.Copyable) -> Unit = { found ->
-        if (found.type == com.redpantyhose.messages_minus.data.CopyType.PHONE) phoneActions = found
+    val copyableClick: (Copyable) -> Unit = { found ->
+        if (found.type == CopyType.PHONE) phoneActions = found
         else {
-            com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(
+            SensitiveClipboard.copySensitive(
                 otpContext, otpContext.getString(R.string.chat_copied), found.value
             )
             Toast.makeText(otpContext, otpContext.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
@@ -2843,7 +2859,7 @@ private fun rememberLinkedText(
     }
     phoneActions?.let { found -> PhoneNumberActionsDialog(found.value, onDismiss = { phoneActions = null }) }
     val linkColor = if (highlight) textColor.copy(alpha = 0.8f) else MaterialTheme.colorScheme.primary
-    val copyConfig by com.redpantyhose.messages_minus.data.CopySettings.state.collectAsState()
+    val copyConfig by CopySettings.state.collectAsState()
     // Own patterns that open a link (#32) look different from the ones that copy.
     val ownLinkColor = MaterialTheme.colorScheme.error
     val searchBackground = MaterialTheme.colorScheme.tertiaryContainer.copy(
@@ -2884,8 +2900,8 @@ private fun styledBody(
     urls: Map<IntRange, String>,
     onLinkClick: ((String) -> Unit)?,
     onOtpClick: ((String) -> Unit)? = null,
-    copyConfig: com.redpantyhose.messages_minus.data.CopyConfig = com.redpantyhose.messages_minus.data.CopyConfig(),
-    onCopyableClick: ((com.redpantyhose.messages_minus.data.Copyable) -> Unit)? = null,
+    copyConfig: CopyConfig = CopyConfig(),
+    onCopyableClick: ((Copyable) -> Unit)? = null,
     onOwnLinkClick: ((String) -> Unit)? = null,
     ownLinkColor: Color = linkColor
 ): AnnotatedString {
@@ -2909,11 +2925,11 @@ private fun styledBody(
         out.addStyle(SpanStyle(color = linkColor), range.first, range.last + 1)
         out.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), range.first, range.last + 1)
     }
-    val region = com.redpantyhose.messages_minus.data.PhoneNumberUtils.region()
+    val region = PhoneNumberUtils.region()
     val codeRanges = OtpDetector.findRanges(body, region, copyConfig)
         .filter { r -> urls.keys.none { s -> r.first >= s.first && r.last <= s.last } }
     // Own patterns with "Open as link" (#32): a tap opens the filled-in address.
-    val ownLinks = com.redpantyhose.messages_minus.data.CopyPatterns.ownMatches(body, copyConfig.ownCompiled)
+    val ownLinks = CopyPatterns.ownMatches(body, copyConfig.ownCompiled)
         .filter { m -> m.url != null && urls.keys.none { s -> m.range.first <= s.last && s.first <= m.range.last } }
     ownLinks.forEach { m ->
         val range = iso.remap(m.range)
@@ -2932,7 +2948,7 @@ private fun styledBody(
         }
     }
     // Phone numbers, IBANs, tracking and flight numbers (#29): tap to copy.
-    com.redpantyhose.messages_minus.data.CopyableDetector.find(body, region, copyConfig.types)
+    CopyableDetector.find(body, region, copyConfig.types)
         .filter { c ->
             urls.keys.none { s -> c.range.first <= s.last && s.first <= c.range.last } &&
                 codeRanges.none { r -> c.range.first <= r.last && r.first <= c.range.last } &&
@@ -3001,7 +3017,7 @@ internal fun LinkWarningDialog(url: String, onDismiss: () -> Unit, onOpen: () ->
                 TextButton(onClick = {
                     val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
                             as android.content.ClipboardManager
-                    com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(context, context.getString(R.string.chat_link_label), url)
+                    SensitiveClipboard.copySensitive(context, context.getString(R.string.chat_link_label), url)
                     Toast.makeText(context, context.getString(R.string.chat_link_copied), Toast.LENGTH_SHORT).show()
                     onDismiss()
                 }) { Text(stringResource(R.string.chat_copy_link)) }

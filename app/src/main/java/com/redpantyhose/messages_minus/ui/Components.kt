@@ -31,6 +31,8 @@ import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.CalendarSystem
 import com.redpantyhose.messages_minus.ui.theme.LocalReduceMotion
+import com.redpantyhose.messages_minus.data.ContactLookup
+import com.redpantyhose.messages_minus.data.ContactPhotoStore
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -319,19 +321,19 @@ fun PersonAvatar(
     // Seeded from the store, not only the in-process cache: a cold start has a
     // photo URI for every row it resolved before, so the image request starts on
     // the first frame instead of waiting for a Contacts query.
-    val contactsRevision = com.redpantyhose.messages_minus.data.ContactPhotoStore.revision
+    val contactsRevision = ContactPhotoStore.revision
     val stored = remember(key, photoModel, contactsRevision) {
-        if (photoModel != null) null else com.redpantyhose.messages_minus.data.ContactPhotoStore.get(context, key)
+        if (photoModel != null) null else ContactPhotoStore.get(context, key)
     }
     val photo by produceState<String?>(initialValue = stored, key, photoModel, contactsRevision) {
         if (photoModel != null) {
             value = null
             return@produceState
         }
-        val hit = com.redpantyhose.messages_minus.data.ContactPhotoStore.get(context, key)
+        val hit = ContactPhotoStore.get(context, key)
         if (hit != null) { value = hit; return@produceState }
         val resolved = withContext(Dispatchers.IO) { resolveContactPhoto(context, key) }
-        com.redpantyhose.messages_minus.data.ContactPhotoStore.put(context, key, resolved)
+        ContactPhotoStore.put(context, key, resolved)
         value = resolved
     }
     Box(
@@ -340,8 +342,8 @@ fun PersonAvatar(
             .background(fill, CircleShape),
         contentAlignment = Alignment.Center
     ) {
-        val version = com.redpantyhose.messages_minus.data.ContactPhotoStore.versionOf(photo)
-        val photoUri = com.redpantyhose.messages_minus.data.ContactPhotoStore.uriOf(photo)
+        val version = ContactPhotoStore.versionOf(photo)
+        val photoUri = ContactPhotoStore.uriOf(photo)
         val model = contactPhotoModel(photoModel, photoUri, version, contactsRevision)
         if (model != null) {
             coil3.compose.AsyncImage(
@@ -384,9 +386,9 @@ private fun resolveContactPhoto(context: Context, number: String): String {
     // One resolver with the repository's batch (ContactLookup.photoFor), so an
     // avatar composed before it and one resolved by it can never disagree.
     val matched = runCatching {
-        com.redpantyhose.messages_minus.data.ContactLookup.photoFor(context, number)
+        ContactLookup.photoFor(context, number)
     }.getOrNull()
-    return com.redpantyhose.messages_minus.data.ContactPhotoStore.encode(matched?.first, matched?.second, now)
+    return ContactPhotoStore.encode(matched?.first, matched?.second, now)
 }
 
 /** Small briefcase glyph marking a contact that comes from the work profile. */

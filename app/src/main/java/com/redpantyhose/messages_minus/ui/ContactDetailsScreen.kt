@@ -90,6 +90,7 @@ import com.redpantyhose.messages_minus.AppViewModel
 import kotlinx.coroutines.withContext
 import com.redpantyhose.messages_minus.data.SavedContact
 import com.redpantyhose.messages_minus.data.ContactLookup
+import com.redpantyhose.messages_minus.data.SensitiveClipboard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -126,7 +127,7 @@ onBack: () -> Unit,
     val copyNumber = remember(context) {
         NumberCopy(
             write = { number ->
-                com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(
+                SensitiveClipboard.copySensitive(
                     context, context.getString(R.string.icon_copy), number
                 )
             },
@@ -177,7 +178,7 @@ onBack: () -> Unit,
     var now by remember { androidx.compose.runtime.mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(convo?.mutedUntil) {
         now = System.currentTimeMillis()
-        val wait = com.redpantyhose.messages_minus.data.ChatMute.msUntilExpiry(convo?.mutedUntil ?: 0L, now)
+        val wait = ChatMute.msUntilExpiry(convo?.mutedUntil ?: 0L, now)
         if (wait != null) {
             kotlinx.coroutines.delay(wait)
             now = System.currentTimeMillis()

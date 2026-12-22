@@ -5,6 +5,7 @@ import android.net.Uri
 import android.provider.ContactsContract
 import androidx.core.content.FileProvider
 import java.io.File
+import com.redpantyhose.messages_minus.data.MmsSupport
 
 /**
  * A contact sent as a vCard.
@@ -17,7 +18,7 @@ import java.io.File
 object ContactShare {
 
     /** What the attachment is declared as on the wire. */
-    const val MIME = com.redpantyhose.messages_minus.data.MmsSupport.VCARD_MIME
+    const val MIME = MmsSupport.VCARD_MIME
 
     /** The name the receiving app sees; its extension is what makes a contact
      *  app treat the part as a card rather than as an unnamed file. */

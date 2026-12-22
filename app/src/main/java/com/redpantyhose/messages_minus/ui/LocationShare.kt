@@ -10,10 +10,11 @@ import android.location.LocationManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import com.redpantyhose.messages_minus.data.MapLinks
 
 /**
  * Reads where the phone is, for the Location tile. The link it becomes is
- * built by [com.redpantyhose.messages_minus.data.MapLinks].
+ * built by [MapLinks].
  */
 object LocationShare {
 

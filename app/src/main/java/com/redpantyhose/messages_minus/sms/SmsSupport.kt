@@ -19,6 +19,12 @@ import com.redpantyhose.messages_minus.MainActivity
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.ConversationChannelTarget
 import com.redpantyhose.messages_minus.widget.WidgetIntents
+import com.redpantyhose.messages_minus.data.AddressIdentity
+import com.redpantyhose.messages_minus.data.ContactLookup
+import com.redpantyhose.messages_minus.data.CopyableDetector
+import com.redpantyhose.messages_minus.data.MmsSupport
+import com.redpantyhose.messages_minus.data.SensitiveClipboard
+import com.redpantyhose.messages_minus.ui.ContactDetails
 import kotlinx.coroutines.launch
 
 object NotificationHelper {
@@ -57,7 +63,7 @@ object NotificationHelper {
             ?: NotificationCategory.resolve(
                 isGroup = false,
                 knownContact = app.repository.contactNameFor(from) != null,
-                replyable = com.redpantyhose.messages_minus.data.AddressIdentity.isReplyable(from)
+                replyable = AddressIdentity.isReplyable(from)
             )
         return channelIdFor(
             category,
@@ -299,7 +305,7 @@ object NotificationHelper {
 
     /** The row Android shows in system settings for a conversation. */
     internal fun channelLabel(target: ConversationChannelTarget): String =
-        com.redpantyhose.messages_minus.ui.ContactDetails.listLabel(
+        ContactDetails.listLabel(
             target.groupTitle, target.name, target.address, target.display
         )
 
@@ -310,10 +316,10 @@ object NotificationHelper {
     internal fun categoryFor(target: ConversationChannelTarget): NotificationCategory =
         NotificationCategory.resolve(
             isGroup = target.recipients > 1,
-            knownContact = com.redpantyhose.messages_minus.ui.ContactDetails.isKnown(
+            knownContact = ContactDetails.isKnown(
                 target.name, target.address
             ),
-            replyable = com.redpantyhose.messages_minus.data.AddressIdentity.isReplyable(target.address)
+            replyable = AddressIdentity.isReplyable(target.address)
         )
 
     /** Deletes a conversation's channel, current and legacy ids alike. */
@@ -405,11 +411,11 @@ object NotificationHelper {
         val settings = app.repository.settings
         val privacyMode = settings.hidesNotificationText
         val copyConfig = app.repository.copyConfig()
-        if (!com.redpantyhose.messages_minus.data.CopyableDetector.autoCopies(copyConfig.autoCopy, privacyMode, silentRepost)) return
-        val value = com.redpantyhose.messages_minus.data.CopyableDetector
+        if (!CopyableDetector.autoCopies(copyConfig.autoCopy, privacyMode, silentRepost)) return
+        val value = CopyableDetector
             .autoCopyValue(body, PhoneNumberUtils.region(), copyConfig) ?: return
         val label = app.repository.contactNameFor(from) ?: from
-        com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(context, label, value)
+        SensitiveClipboard.copySensitive(context, label, value)
     }
 
     internal fun isGroup(app: com.redpantyhose.messages_minus.MessagesApplication, conversationId: Long): Boolean =
@@ -458,7 +464,7 @@ object NotificationHelper {
         ensureChannels(context)
         if (!canPost(context)) return
 
-        val replyable = com.redpantyhose.messages_minus.data.AddressIdentity.isReplyable(from)
+        val replyable = AddressIdentity.isReplyable(from)
         val contactName = app.repository.contactNameFor(from)
         val settings = app.repository.settings
         val channelId = messageChannelFor(app, context, convoId, from)
@@ -709,7 +715,7 @@ object NotificationHelper {
     private fun contactIdentity(context: Context, address: String): String {
         val app = context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication
         val photo = runCatching {
-            com.redpantyhose.messages_minus.data.ContactLookup.photoFor(context, address)
+            ContactLookup.photoFor(context, address)
         }.getOrNull()
         return listOf(app.repository.contactNameFor(address).orEmpty(), photo?.first.orEmpty(), photo?.second?.toString().orEmpty())
             .joinToString("|")
@@ -823,7 +829,7 @@ object NotificationHelper {
             ?: NotificationCategory.resolve(
                 isGroup = false,
                 knownContact = app.repository.contactNameFor(to) != null,
-                replyable = com.redpantyhose.messages_minus.data.AddressIdentity.isReplyable(to)
+                replyable = AddressIdentity.isReplyable(to)
             )
         val channelId = channelIdFor(
             category,
@@ -1356,9 +1362,9 @@ object SmsSender {
         mimeTypes: List<String?> = emptyList()
     ): Boolean {
         val mimes = media.mapIndexed { index, uri ->
-            com.redpantyhose.messages_minus.data.MmsSupport.canonicalMime(
+            MmsSupport.canonicalMime(
                 mimeTypes.getOrNull(index)
-                    ?: com.redpantyhose.messages_minus.data.MmsSupport.defaultAttachmentMime(
+                    ?: MmsSupport.defaultAttachmentMime(
                         context.contentResolver.getType(uri), uri.toString()
                     )
             )

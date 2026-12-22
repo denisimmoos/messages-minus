@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.delete
 import androidx.compose.ui.text.TextRange
 import kotlin.reflect.KProperty
+import com.redpantyhose.messages_minus.data.BackupCrypto
 
 /** Lets a screen read and write a field's text as a plain String: `var query by queryState`. */
 internal operator fun TextFieldState.getValue(thisRef: Any?, property: KProperty<*>): String =
@@ -27,7 +28,7 @@ internal fun truncateTo(max: Int) = InputTransformation {
 }
 
 internal object PinInput {
-    const val MAX_LENGTH = com.redpantyhose.messages_minus.data.BackupCrypto.PIN_MAX_DIGITS
+    const val MAX_LENGTH = BackupCrypto.PIN_MAX_DIGITS
 
     fun accepts(text: CharSequence): Boolean =
         text.length <= MAX_LENGTH && text.all { it.isDigit() }

@@ -8,6 +8,7 @@ import android.content.Intent
 import android.util.Log
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.data.ScheduledMessage
+import com.redpantyhose.messages_minus.data.PermissionProbe
 
 /**
  * Sends a queued message when its alarm fires, and answers the two actions the
@@ -120,7 +121,7 @@ class ScheduledMessageSender : BroadcastReceiver() {
             // SecurityException at boot re-arm). When the user has not
             // granted it, fall back to an inexact allow-while-idle alarm
             // rather than failing the schedule outright.
-            val canExact = com.redpantyhose.messages_minus.data.PermissionProbe.exactAlarmsAllowed(context)
+            val canExact = PermissionProbe.exactAlarmsAllowed(context)
             if (canExact) {
                 val showIntent = Intent(context, com.redpantyhose.messages_minus.MainActivity::class.java)
                 showIntent.setPackage(context.packageName)

@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.PermissionProbe
 import com.redpantyhose.messages_minus.data.PermissionStatus
+import com.redpantyhose.messages_minus.data.MapLinks
+import com.redpantyhose.messages_minus.data.MapProvider
 
 /**
  * The "share your location" dialog.
@@ -54,8 +56,8 @@ import com.redpantyhose.messages_minus.data.PermissionStatus
 internal fun LocationDialog(
     onDismiss: () -> Unit,
     onSend: (String) -> Unit,
-    provider: com.redpantyhose.messages_minus.data.MapProvider =
-        com.redpantyhose.messages_minus.data.MapProvider.DEFAULT,
+    provider: MapProvider =
+        MapProvider.DEFAULT,
     template: String = ""
 ) {
     val context = LocalContext.current
@@ -115,7 +117,7 @@ internal fun LocationDialog(
             else permission.launch(askBoth)
         },
         onSend = { fix ->
-            onSend(com.redpantyhose.messages_minus.data.MapLinks.link(provider, fix.latitude, fix.longitude, template))
+            onSend(MapLinks.link(provider, fix.latitude, fix.longitude, template))
             onDismiss()
         },
         onDismiss = onDismiss,

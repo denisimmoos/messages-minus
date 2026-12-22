@@ -99,6 +99,64 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import com.redpantyhose.messages_minus.crash.CrashReportFormatter
 import com.redpantyhose.messages_minus.crash.CrashReporter
 import com.redpantyhose.messages_minus.crash.CrashReportStore
+import com.redpantyhose.messages_minus.crash.CrashReportDialog
+import com.redpantyhose.messages_minus.data.AppLockGate
+import com.redpantyhose.messages_minus.data.BackupFormat
+import com.redpantyhose.messages_minus.data.BlockedNumber
+import com.redpantyhose.messages_minus.data.CopySettings
+import com.redpantyhose.messages_minus.data.CopyType
+import com.redpantyhose.messages_minus.data.DatabaseCompatibility
+import com.redpantyhose.messages_minus.data.EnterpriseContacts
+import com.redpantyhose.messages_minus.data.GroupAvatarStore
+import com.redpantyhose.messages_minus.data.ImportMode
+import com.redpantyhose.messages_minus.data.LaunchPermissions
+import com.redpantyhose.messages_minus.data.LockSession
+import com.redpantyhose.messages_minus.data.MmsConfig
+import com.redpantyhose.messages_minus.data.MmsProviderReader
+import com.redpantyhose.messages_minus.data.OtpRule
+import com.redpantyhose.messages_minus.data.PermissionStatus
+import com.redpantyhose.messages_minus.data.ScheduledMessage
+import com.redpantyhose.messages_minus.data.SenderCleanupRule
+import com.redpantyhose.messages_minus.data.SensitiveClipboard
+import com.redpantyhose.messages_minus.data.SimCards
+import com.redpantyhose.messages_minus.data.SpamMode
+import com.redpantyhose.messages_minus.data.TransferEntry
+import com.redpantyhose.messages_minus.data.TransferLogStore
+import com.redpantyhose.messages_minus.data.TransferRetry
+import com.redpantyhose.messages_minus.diagnostics.DiagnosticsReport
+import com.redpantyhose.messages_minus.diagnostics.DisplayModeInfo
+import com.redpantyhose.messages_minus.diagnostics.DisplayModeSelector
+import com.redpantyhose.messages_minus.diagnostics.MmsDetails
+import com.redpantyhose.messages_minus.sms.DefaultSmsCheck
+import com.redpantyhose.messages_minus.sms.DeferredMms
+import com.redpantyhose.messages_minus.sms.DelayedSends
+import com.redpantyhose.messages_minus.sms.ForegroundTracker
+import com.redpantyhose.messages_minus.sms.MmsDownloadProbe
+import com.redpantyhose.messages_minus.sms.MmsDownloader
+import com.redpantyhose.messages_minus.sms.MmsFacade
+import com.redpantyhose.messages_minus.sms.ScheduledMessageSender
+import com.redpantyhose.messages_minus.sms.ScheduledNotifications
+import com.redpantyhose.messages_minus.ui.AppLockVerdict
+import com.redpantyhose.messages_minus.ui.ArchiveInboundChoiceDialog
+import com.redpantyhose.messages_minus.ui.Contact
+import com.redpantyhose.messages_minus.ui.ContactRoster
+import com.redpantyhose.messages_minus.ui.ContactRow
+import com.redpantyhose.messages_minus.ui.ContainerTransform
+import com.redpantyhose.messages_minus.ui.DialogText
+import com.redpantyhose.messages_minus.ui.ImeGuard
+import com.redpantyhose.messages_minus.ui.ListRowSpread
+import com.redpantyhose.messages_minus.ui.LocalContainerProgress
+import com.redpantyhose.messages_minus.ui.LocalListRowSpread
+import com.redpantyhose.messages_minus.ui.NewerDataDialog
+import com.redpantyhose.messages_minus.ui.PermissionSetupRoute
+import com.redpantyhose.messages_minus.ui.PermissionsSettingsScreen
+import com.redpantyhose.messages_minus.ui.ScrollReset
+import com.redpantyhose.messages_minus.ui.directionalStyle
+import com.redpantyhose.messages_minus.ui.theme.LocalReduceMotion
+import com.redpantyhose.messages_minus.ui.verifyForAppUnlock
+import com.redpantyhose.messages_minus.widget.WidgetIntents
+import com.redpantyhose.messages_minus.widget.WidgetProbe
+import com.redpantyhose.messages_minus.widget.WidgetRoute
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -147,7 +205,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         scope.cancel()
     }
 
-    val contacts = kotlinx.coroutines.flow.MutableStateFlow<List<com.redpantyhose.messages_minus.ui.Contact>>(emptyList())
+    val contacts = kotlinx.coroutines.flow.MutableStateFlow<List<Contact>>(emptyList())
 
     val pendingCrashReports =
         androidx.compose.runtime.mutableStateOf<List<java.io.File>>(emptyList())
@@ -163,7 +221,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         observeContacts()
         scope.launch(kotlinx.coroutines.Dispatchers.IO) {
             pendingCrashReports.value =
-                com.redpantyhose.messages_minus.crash.CrashReporter.pending(app.applicationContext)
+                CrashReporter.pending(app.applicationContext)
         }
     }
 
@@ -212,8 +270,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private fun readContacts(ctx: android.content.Context): List<com.redpantyhose.messages_minus.ui.Contact> {
-        val rows = mutableListOf<com.redpantyhose.messages_minus.ui.ContactRow>()
+    private fun readContacts(ctx: android.content.Context): List<Contact> {
+        val rows = mutableListOf<ContactRow>()
         val enterpriseBase = android.provider.ContactsContract.Directory.ENTERPRISE_DEFAULT
 
         fun load(uri: android.net.Uri, withContactId: Boolean) {
@@ -233,7 +291,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             )?.use { c ->
                 while (c.moveToNext()) {
                     val work = withContactId && c.getLong(2) >= enterpriseBase
-                    rows += com.redpantyhose.messages_minus.ui.ContactRow(c.getString(0), c.getString(1), work)
+                    rows += ContactRow(c.getString(0), c.getString(1), work)
                 }
             }
         }
@@ -250,12 +308,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             // leaving the picker showing work contacts, or nothing at all.
             // Referencing it below API 34 throws NoSuchFieldError (an Error,
             // not an Exception), hence the SDK guard. (#209)
-            if (com.redpantyhose.messages_minus.data.EnterpriseContacts.isSupported(Build.VERSION.SDK_INT)) {
-                load(com.redpantyhose.messages_minus.data.EnterpriseContacts.phoneUri(), true)
+            if (EnterpriseContacts.isSupported(Build.VERSION.SDK_INT)) {
+                load(EnterpriseContacts.phoneUri(), true)
             }
         } catch (_: Throwable) {
         }
-        return com.redpantyhose.messages_minus.ui.ContactRoster.merge(rows)
+        return ContactRoster.merge(rows)
     }
 
     val conversations: Flow<List<Conversation>> = repo.conversations()
@@ -319,7 +377,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun deleteConversation(id: Long) = scope.launch(Dispatchers.IO) {
         if (settings.permanentDeleteEnabled) {
             repo.deleteConversationSuspend(id)
-            com.redpantyhose.messages_minus.sms.NotificationHelper.deleteConversationChannels(
+            NotificationHelper.deleteConversationChannels(
                 getApplication(), id
             )
         } else {
@@ -331,12 +389,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun deleteForever(id: Long) = scope.launch(Dispatchers.IO) {
         repo.deleteConversationSuspend(id)
-        com.redpantyhose.messages_minus.sms.NotificationHelper.deleteConversationChannels(getApplication(), id)
+        NotificationHelper.deleteConversationChannels(getApplication(), id)
     }
 
     fun emptyTrash() = scope.launch(Dispatchers.IO) {
         repo.emptyTrashSuspend()
-        com.redpantyhose.messages_minus.sms.NotificationHelper.pruneConversationChannels(getApplication())
+        NotificationHelper.pruneConversationChannels(getApplication())
     }
 
     fun trashedConversations(): Flow<List<Conversation>> = repo.trashedConversations()
@@ -352,12 +410,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun deleteSpamConversation(conversationId: Long) = scope.launch(Dispatchers.IO) {
         repo.deleteSpamConversationSuspend(conversationId)
-        com.redpantyhose.messages_minus.sms.NotificationHelper.deleteConversationChannels(getApplication(), conversationId)
+        NotificationHelper.deleteConversationChannels(getApplication(), conversationId)
     }
 
     fun emptySpam() = scope.launch(Dispatchers.IO) {
         repo.emptySpamSuspend()
-        com.redpantyhose.messages_minus.sms.NotificationHelper.pruneConversationChannels(getApplication())
+        NotificationHelper.pruneConversationChannels(getApplication())
     }
 
     fun setLocked(messageId: Long, locked: Boolean) =
@@ -385,7 +443,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         scope.launch(Dispatchers.IO) {
             ids.forEach { id ->
                 repo.markReadSuspend(id)
-                com.redpantyhose.messages_minus.sms.NotificationHelper.clearConversationNotification(ctx, id)
+                NotificationHelper.clearConversationNotification(ctx, id)
             }
         }
     }
@@ -494,12 +552,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun setGroupAvatar(conversationId: Long, source: android.net.Uri) = scope.launch {
         val previous = repo.groupAvatarBlocking(conversationId)
-        val saved = com.redpantyhose.messages_minus.data.GroupAvatarStore.save(
+        val saved = GroupAvatarStore.save(
             getApplication(), conversationId, source
         ) ?: return@launch
         repo.setGroupAvatar(conversationId, saved)
         if (previous.isNotBlank() && previous != saved) {
-            com.redpantyhose.messages_minus.data.GroupAvatarStore.delete(previous)
+            GroupAvatarStore.delete(previous)
         }
         membershipRevision.value++
     }
@@ -513,7 +571,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun sendDelayed(conversationId: Long, body: String, subId: Int) {
         saveDraft(conversationId, body)
-        com.redpantyhose.messages_minus.sms.DelayedSends.start(
+        DelayedSends.start(
             getApplication(), conversationId, body, subId, settings.delaySeconds
         )
     }
@@ -700,9 +758,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The raw carrier cap for the selected line, for pre-flight probes. */
     fun carrierMaxMessageSize(): Long = runCatching {
-        com.redpantyhose.messages_minus.sms.MmsFacade.profiles(getApplication())
+        MmsFacade.profiles(getApplication())
             .of(settings.simSubscriptionId).maxMessageSize()
-    }.getOrDefault(com.redpantyhose.messages_minus.data.MmsConfig.DEFAULT_MAX_MESSAGE_SIZE).toLong()
+    }.getOrDefault(MmsConfig.DEFAULT_MAX_MESSAGE_SIZE).toLong()
 
     fun openOrCreate(address: String, name: String?, onReady: (Long) -> Unit) {
         scope.launch {
@@ -737,7 +795,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun backupDatabase(pin: String, onResult: (com.redpantyhose.messages_minus.data.Repository.ExportResult) -> Unit) {
+    fun backupDatabase(pin: String, onResult: (Repository.ExportResult) -> Unit) {
         scope.launch {
             val result = withContext(Dispatchers.IO) {
                 repo.backupDatabase(getApplication(), pin)
@@ -749,27 +807,27 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
 
     private val _transferLog = androidx.compose.runtime.mutableStateOf(
-        emptyList<com.redpantyhose.messages_minus.data.TransferEntry>()
+        emptyList<TransferEntry>()
     )
 
     /** Newest last. Reloaded from disk on demand so it survives a restart. */
-    val transferLog: androidx.compose.runtime.MutableState<List<com.redpantyhose.messages_minus.data.TransferEntry>>
+    val transferLog: androidx.compose.runtime.MutableState<List<TransferEntry>>
         get() = _transferLog
 
     fun refreshTransferLog() {
         scope.launch {
             val entries = withContext(Dispatchers.IO) {
-                com.redpantyhose.messages_minus.data.TransferLogStore.read(getApplication())
+                TransferLogStore.read(getApplication())
             }
             _transferLog.value = entries
         }
     }
 
     /** Same read path as [refreshTransferLog], surfaced to logcat for scripts. */
-    fun dumpTransferLog(onReady: (List<com.redpantyhose.messages_minus.data.TransferEntry>) -> Unit) {
+    fun dumpTransferLog(onReady: (List<TransferEntry>) -> Unit) {
         scope.launch {
             val entries = withContext(Dispatchers.IO) {
-                com.redpantyhose.messages_minus.data.TransferLogStore.read(getApplication())
+                TransferLogStore.read(getApplication())
             }
             _transferLog.value = entries
             onReady(entries)
@@ -779,7 +837,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun clearTransferLog() {
         scope.launch {
             withContext(Dispatchers.IO) {
-                com.redpantyhose.messages_minus.data.TransferLogStore.clear(getApplication())
+                TransferLogStore.clear(getApplication())
             }
             _transferLog.value = emptyList()
         }
@@ -791,7 +849,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * The log screen proves the UI renders it; this proves the *same* runs
      * reached storage, without a screenshot. Reads what the screen reads.
      */
-    fun logTransferEntries(entries: List<com.redpantyhose.messages_minus.data.TransferEntry>) {
+    fun logTransferEntries(entries: List<TransferEntry>) {
         if (entries.isEmpty()) {
             android.util.Log.i(TRANSFER_LOG_TAG, "entries=0")
             return
@@ -837,11 +895,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun importDatabase(
         uri: Uri,
         pin: String?,
-        mode: com.redpantyhose.messages_minus.data.ImportMode,
-        onResult: (com.redpantyhose.messages_minus.data.Repository.ImportResult) -> Unit
+        mode: ImportMode,
+        onResult: (Repository.ImportResult) -> Unit
     ) {
         importLoading.value = 0
-        val replaces = mode == com.redpantyhose.messages_minus.data.ImportMode.REPLACE
+        val replaces = mode == ImportMode.REPLACE
         val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
         scope.launch {
             val result = try {
@@ -849,7 +907,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     // The restored rows reuse the ids of today's, so an old
                     // alarm would send a restored message at the wrong time.
                     if (replaces) repo.scheduledMessagesBlocking().forEach {
-                        com.redpantyhose.messages_minus.sms.ScheduledMessageSender.cancel(getApplication(), it.id)
+                        ScheduledMessageSender.cancel(getApplication(), it.id)
                     }
                     try {
                         repo.importDatabase(getApplication(), uri, pin, mode) { n ->
@@ -857,16 +915,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         }
                     } finally {
                         if (replaces) {
-                            com.redpantyhose.messages_minus.sms.ScheduledNotifications.cancelAll(getApplication())
-                            com.redpantyhose.messages_minus.sms.ScheduledMessageSender.rescheduleAll(getApplication())
-                            com.redpantyhose.messages_minus.sms.ScheduledNotifications.sync(getApplication())
+                            ScheduledNotifications.cancelAll(getApplication())
+                            ScheduledMessageSender.rescheduleAll(getApplication())
+                            ScheduledNotifications.sync(getApplication())
                         }
                     }
                 }
             } catch (e: Exception) {
-                com.redpantyhose.messages_minus.data.Repository.ImportResult.Error("Import error: ${e.message}")
+                Repository.ImportResult.Error("Import error: ${e.message}")
             }
-            if (result is com.redpantyhose.messages_minus.data.Repository.ImportResult.Success) {
+            if (result is Repository.ImportResult.Success) {
                 syncChannelsAfterBulkImport()
                 syncBadgeAfterImport(replaces)
             }
@@ -885,7 +943,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun peekBackupFormat(uri: Uri, onResult: (com.redpantyhose.messages_minus.data.BackupFormat) -> Unit) {        scope.launch {
+    fun peekBackupFormat(uri: Uri, onResult: (BackupFormat) -> Unit) {        scope.launch {
             val format = withContext(Dispatchers.IO) {
                 repo.peekBackupFormat(getApplication(), uri)
             }
@@ -933,20 +991,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Mark as spam from the long-press sheet; see [com.redpantyhose.messages_minus.data.SpamMode]. */
-    fun markAsSpam(number: String, mode: com.redpantyhose.messages_minus.data.SpamMode, trashChat: Boolean) {
+    /** Mark as spam from the long-press sheet; see [SpamMode]. */
+    fun markAsSpam(number: String, mode: SpamMode, trashChat: Boolean) {
         scope.launch(Dispatchers.IO) { repo.markAsSpam(number, mode, trashChat) }
     }
 
     /** Undo for an unblock in Settings › Spammers: puts the entry back as it was. */
-    fun restoreSpamMarker(entry: com.redpantyhose.messages_minus.data.BlockedNumber) {
+    fun restoreSpamMarker(entry: BlockedNumber) {
         scope.launch(Dispatchers.IO) { repo.restoreSpamMarker(entry) }
     }
 
-    suspend fun senderCleanupRule(conversationId: Long): com.redpantyhose.messages_minus.data.SenderCleanupRule =
+    suspend fun senderCleanupRule(conversationId: Long): SenderCleanupRule =
         kotlinx.coroutines.withContext(Dispatchers.IO) { repo.senderCleanupRule(conversationId) }
 
-    fun setSenderCleanupRule(conversationId: Long, rule: com.redpantyhose.messages_minus.data.SenderCleanupRule) {
+    fun setSenderCleanupRule(conversationId: Long, rule: SenderCleanupRule) {
         scope.launch(Dispatchers.IO) { repo.setSenderCleanupRule(conversationId, rule) }
     }
 
@@ -955,13 +1013,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ── Tap to copy (#3) ──
-    val copyConfig get() = com.redpantyhose.messages_minus.data.CopySettings.state
+    val copyConfig get() = CopySettings.state
 
     fun loadCopySettings() {
         scope.launch(Dispatchers.IO) { repo.refreshCopySettings() }
     }
 
-    fun setOtpRuleEnabled(rule: com.redpantyhose.messages_minus.data.OtpRule, enabled: Boolean) {
+    fun setOtpRuleEnabled(rule: OtpRule, enabled: Boolean) {
         scope.launch(Dispatchers.IO) { repo.setOtpRuleEnabled(rule, enabled) }
     }
 
@@ -971,7 +1029,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun setCopyTypeEnabled(type: com.redpantyhose.messages_minus.data.CopyType, enabled: Boolean) {
+    fun setCopyTypeEnabled(type: CopyType, enabled: Boolean) {
         scope.launch(Dispatchers.IO) { repo.setCopyTypeEnabled(type, enabled) }
     }
 
@@ -993,7 +1051,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Whether this chat has overcome its category channel with one of its own. */
     fun conversationCustomChannel(conversationId: Long): Boolean =
-        com.redpantyhose.messages_minus.sms.NotificationHelper
+        NotificationHelper
             .conversationChannelExists(getApplication(), conversationId)
 
     /**
@@ -1003,7 +1061,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun setConversationCustomChannel(conversationId: Long, enabled: Boolean) {
         scope.launch(Dispatchers.IO) {
-            val helper = com.redpantyhose.messages_minus.sms.NotificationHelper
+            val helper = NotificationHelper
             if (!enabled) {
                 helper.deleteConversationChannels(getApplication(), conversationId)
                 return@launch
@@ -1019,7 +1077,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Opens Android's page for this chat's channel, creating it if needed. */
     fun openConversationChannelSettings(conversationId: Long) {
         scope.launch(Dispatchers.IO) {
-            val helper = com.redpantyhose.messages_minus.sms.NotificationHelper
+            val helper = NotificationHelper
             val target = repo.conversationChannelTargetBlocking(conversationId) ?: return@launch
             val id = helper.ensureConversationChannel(
                 getApplication(),
@@ -1130,10 +1188,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val ok = runCatching {
                 val subId = settings.simSubscriptionId
                 val id = repo.addScheduledMessage(address, body, timestamp, conversationId, subId)
-                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.schedule(getApplication(), id, timestamp)
-                com.redpantyhose.messages_minus.sms.ScheduledNotifications.post(
+                ScheduledMessageSender.schedule(getApplication(), id, timestamp)
+                ScheduledNotifications.post(
                     getApplication(),
-                    com.redpantyhose.messages_minus.data.ScheduledMessage(
+                    ScheduledMessage(
                         id = id,
                         address = address,
                         body = body,
@@ -1149,8 +1207,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun cancelScheduledMessage(id: Long) {
         scope.launch(Dispatchers.IO) {
-            com.redpantyhose.messages_minus.sms.ScheduledMessageSender.cancel(getApplication(), id)
-            com.redpantyhose.messages_minus.sms.ScheduledNotifications.cancel(getApplication(), id)
+            ScheduledMessageSender.cancel(getApplication(), id)
+            ScheduledNotifications.cancel(getApplication(), id)
             repo.deleteScheduledMessage(id)
         }
     }
@@ -1162,9 +1220,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val _ = runCatching {
                 val row = repo.scheduledMessageById(id) ?: error("no scheduled message $id")
                 repo.updateScheduledMessage(id, row.timestamp, body)
-                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.cancel(getApplication(), id)
-                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.schedule(getApplication(), id, row.timestamp)
-                com.redpantyhose.messages_minus.sms.ScheduledNotifications.post(
+                ScheduledMessageSender.cancel(getApplication(), id)
+                ScheduledMessageSender.schedule(getApplication(), id, row.timestamp)
+                ScheduledNotifications.post(
                     getApplication(), row.copy(body = body)
                 )
             }
@@ -1177,9 +1235,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val row = repo.scheduledMessageById(id) ?: error("no scheduled message $id")
                 repo.updateScheduledMessage(id, timestamp)
                 // the old alarm is keyed by id, so re-arming replaces it
-                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.cancel(getApplication(), id)
-                com.redpantyhose.messages_minus.sms.ScheduledMessageSender.schedule(getApplication(), id, timestamp)
-                com.redpantyhose.messages_minus.sms.ScheduledNotifications.post(
+                ScheduledMessageSender.cancel(getApplication(), id)
+                ScheduledMessageSender.schedule(getApplication(), id, timestamp)
+                ScheduledNotifications.post(
                     getApplication(), row.copy(timestamp = timestamp)
                 )
             }.isSuccess
@@ -1190,7 +1248,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun exportCrashReports(onReady: (Boolean) -> Unit) {
         scope.launch {
             val ok = withContext(Dispatchers.IO) {
-                com.redpantyhose.messages_minus.crash.CrashReporter.exportZipToDownloads(getApplication())
+                CrashReporter.exportZipToDownloads(getApplication())
             }
             onReady(ok)
         }
@@ -1199,9 +1257,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun copyCrashReports() {
         scope.launch {
             val text = withContext(Dispatchers.IO) {
-                com.redpantyhose.messages_minus.crash.CrashReporter.reportText(getApplication())
+                CrashReporter.reportText(getApplication())
             }
-            com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(
+            SensitiveClipboard.copySensitive(
                 getApplication<Application>(),
                 getApplication<Application>().getString(R.string.crash_report_clip_label),
                 text
@@ -1210,14 +1268,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun clearCrashReports() {
-        com.redpantyhose.messages_minus.crash.CrashReporter.clear(getApplication())
+        CrashReporter.clear(getApplication())
         pendingCrashReports.value = emptyList()
     }
 
     fun diagnosticsReport(onReady: (String) -> Unit) {
         scope.launch {
             val text = withContext(Dispatchers.IO) {
-                com.redpantyhose.messages_minus.diagnostics.DiagnosticsReport.collect(
+                DiagnosticsReport.collect(
                     getApplication(),
                     settings.simSubscriptionId,
                     settings,
@@ -1236,14 +1294,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * Both halves are read from their owners — the database and the provider —
      * never re-derived from what a bubble drew.
      */
-    private suspend fun mmsDiagnostics(): com.redpantyhose.messages_minus.diagnostics.MmsDetails {
+    private suspend fun mmsDiagnostics(): MmsDetails {
         val app = getApplication<Application>()
         val (rows, multi, max) = repo.mmsPartStats()
         val probe = runCatching {
-            com.redpantyhose.messages_minus.data.MmsProviderReader(app.contentResolver).newestMultiPart()
+            MmsProviderReader(app.contentResolver).newestMultiPart()
         }.getOrNull()
         val groups = repo.groupFacts()
-        return com.redpantyhose.messages_minus.diagnostics.MmsDetails(
+        return MmsDetails(
             rows = rows,
             multiPart = multi,
             maxParts = max,
@@ -1251,7 +1309,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             scanned = probe?.scanned ?: 20,
             parts = probe?.parts.orEmpty().map { "seq=${it.seq} ${it.mime}" },
             downloads = runCatching {
-                com.redpantyhose.messages_minus.sms.MmsDownloader.describePending(app)
+                MmsDownloader.describePending(app)
             }.getOrElse {
                 listOf("The pending downloads could not be read: ${it.message}")
             },
@@ -1368,21 +1426,21 @@ class MainActivity : FragmentActivity() {
         // The application parks a database written by a newer build (see
         // DatabaseCompatibility.setAside) and starts this one on a fresh file;
         // the notice about what happened is shown over the first screen.
-        val newerData = com.redpantyhose.messages_minus.data.DatabaseCompatibility.pendingNotice(this)
+        val newerData = DatabaseCompatibility.pendingNotice(this)
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
             val display = window.context.display
             val current = display.mode.let {
-                com.redpantyhose.messages_minus.diagnostics.DisplayModeInfo(
+                DisplayModeInfo(
                     it.modeId, it.physicalWidth, it.physicalHeight, it.refreshRate
                 )
             }
             val modes = display.supportedModes.map {
-                com.redpantyhose.messages_minus.diagnostics.DisplayModeInfo(
+                DisplayModeInfo(
                     it.modeId, it.physicalWidth, it.physicalHeight, it.refreshRate
                 )
             }
-            com.redpantyhose.messages_minus.diagnostics.DisplayModeSelector
+            DisplayModeSelector
                 .bestModeId(current, modes)
                 ?.let { window.attributes.preferredDisplayModeId = it }
         }
@@ -1406,10 +1464,10 @@ class MainActivity : FragmentActivity() {
             val vm: AppViewModel = viewModel()
             var newerDataNotice by remember { mutableStateOf(newerData) }
             newerDataNotice?.let { notice ->
-                com.redpantyhose.messages_minus.ui.NewerDataDialog(
+                NewerDataDialog(
                     notice = notice,
                     onDismiss = {
-                        com.redpantyhose.messages_minus.data.DatabaseCompatibility.clearNotice(this@MainActivity)
+                        DatabaseCompatibility.clearNotice(this@MainActivity)
                         newerDataNotice = null
                     }
                 )
@@ -1419,9 +1477,9 @@ class MainActivity : FragmentActivity() {
             // for a fingerprint again.
             var appUnlocked by remember {
                 mutableStateOf(
-                    com.redpantyhose.messages_minus.data.AppLockGate.allowsContent(
+                    AppLockGate.allowsContent(
                         appLockEnabled,
-                        com.redpantyhose.messages_minus.data.LockSession.isUnlocked()
+                        LockSession.isUnlocked()
                     )
                 )
             }
@@ -1437,9 +1495,9 @@ class MainActivity : FragmentActivity() {
             DisposableEffect(lockLifecycle) {
                 val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
                     if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME &&
-                        !com.redpantyhose.messages_minus.data.AppLockGate.allowsContent(
+                        !AppLockGate.allowsContent(
                             appLockEnabled,
-                            com.redpantyhose.messages_minus.data.LockSession.isUnlocked()
+                            LockSession.isUnlocked()
                         )
                     ) {
                         android.util.Log.d("LockSession", "regate=true")
@@ -1454,7 +1512,7 @@ class MainActivity : FragmentActivity() {
 
             if (appLockEnabled && !appUnlocked) {
                 LaunchedEffect(Unit) {
-                    if (com.redpantyhose.messages_minus.data.LockSession.isUnlocked()) {
+                    if (LockSession.isUnlocked()) {
                         android.util.Log.d("LockSession", "prompt=skipped")
                         appUnlocked = true
                         return@LaunchedEffect
@@ -1464,15 +1522,15 @@ class MainActivity : FragmentActivity() {
                     // toggle): a bare success callback can be flipped by
                     // UI-hooking, so the session is granted only after the
                     // returned cipher completes a real crypto operation.
-                    com.redpantyhose.messages_minus.ui.verifyForAppUnlock(this@MainActivity) { verdict ->
+                    verifyForAppUnlock(this@MainActivity) { verdict ->
                         when (verdict) {
-                            com.redpantyhose.messages_minus.ui.AppLockVerdict.Verified -> {
-                                com.redpantyhose.messages_minus.data.LockSession.grant()
+                            AppLockVerdict.Verified -> {
+                                LockSession.grant()
                                 android.util.Log.d("LockSession", "unlocked=true")
                                 appUnlocked = true
                             }
-                            com.redpantyhose.messages_minus.ui.AppLockVerdict.Rejected -> finish()
-                            com.redpantyhose.messages_minus.ui.AppLockVerdict.NoScreenLock -> {
+                            AppLockVerdict.Rejected -> finish()
+                            AppLockVerdict.NoScreenLock -> {
                                 // No credential to verify against (no fingerprint/PIN,
                                 // or no auth hardware): the lock could not actually
                                 // protect anything, so let this session through
@@ -1573,7 +1631,7 @@ class MainActivity : FragmentActivity() {
                     androidx.compose.runtime.mutableStateOf("list")
                 }
                 androidx.compose.runtime.LaunchedEffect(navRoute) {
-                    if (com.redpantyhose.messages_minus.ui.ScrollReset.shouldResetToTop(lastRoute, navRoute)) {
+                    if (ScrollReset.shouldResetToTop(lastRoute, navRoute)) {
                         settingsScroll.scrollTo(0)
                     }
                     lastRoute = navRoute
@@ -1618,8 +1676,8 @@ class MainActivity : FragmentActivity() {
                 if (showNotificationsOffDialog) {
                     androidx.compose.material3.AlertDialog(
                         onDismissRequest = { showNotificationsOffDialog = false },
-                        title = { com.redpantyhose.messages_minus.ui.DialogText(stringResource(R.string.notifications_off_title)) },
-                        text = { com.redpantyhose.messages_minus.ui.DialogText(stringResource(R.string.notifications_off_message)) },
+                        title = { DialogText(stringResource(R.string.notifications_off_title)) },
+                        text = { DialogText(stringResource(R.string.notifications_off_message)) },
                         confirmButton = {
                             androidx.compose.material3.TextButton(onClick = {
                                 showNotificationsOffDialog = false
@@ -1644,7 +1702,7 @@ class MainActivity : FragmentActivity() {
                             val title = stringResource(R.string.default_sms_title)
                             androidx.compose.material3.Text(
                                 title,
-                                style = com.redpantyhose.messages_minus.ui.directionalStyle(
+                                style = directionalStyle(
                                     androidx.compose.material3.LocalTextStyle.current, title
                                 )
                             )
@@ -1653,7 +1711,7 @@ class MainActivity : FragmentActivity() {
                             val message = stringResource(R.string.default_sms_message)
                             androidx.compose.material3.Text(
                                 message,
-                                style = com.redpantyhose.messages_minus.ui.directionalStyle(
+                                style = directionalStyle(
                                     androidx.compose.material3.LocalTextStyle.current, message
                                 )
                             )
@@ -1694,7 +1752,7 @@ class MainActivity : FragmentActivity() {
                 }
 
                 if (vm.pendingCrashReports.value.isNotEmpty()) {
-                    com.redpantyhose.messages_minus.crash.CrashReportDialog(
+                    CrashReportDialog(
                         reportCount = vm.pendingCrashReports.value.size,
                         onExportZip = {
                             vm.exportCrashReports { ok ->
@@ -1711,7 +1769,7 @@ class MainActivity : FragmentActivity() {
                 }
 
                 if (vm.showArchiveInboundChoice.value) {
-                    com.redpantyhose.messages_minus.ui.ArchiveInboundChoiceDialog(
+                    ArchiveInboundChoiceDialog(
                         onBringToInbox = { vm.saveArchiveInboundChoice(false) },
                         onKeepArchived = { vm.saveArchiveInboundChoice(true) }
                     )
@@ -1746,7 +1804,7 @@ class MainActivity : FragmentActivity() {
                         "notif-settings" to 2, "permissions" to 2, "setup" to 0, "auto-delete" to 3,
                         "transfer-log" to 3,
                         "add-people" to 3, "mms-check" to 3, "scheduled" to 2)
-                val reduceMotion = com.redpantyhose.messages_minus.ui.theme.LocalReduceMotion.current
+                val reduceMotion = LocalReduceMotion.current
 
                 // #478: a phone keeps the list behind and the route stack over
                 // it, the way it always has. At an expanded width the two become
@@ -1761,7 +1819,7 @@ class MainActivity : FragmentActivity() {
                     ConversationsScreen(
                         vm = vm,
                         onOpenConversation = { id, query ->
-                            com.redpantyhose.messages_minus.sms.NotificationHelper
+                            NotificationHelper
                                 .clearConversationNotification(this@MainActivity, id)
                             chatId = id
                             chatSearchQuery = handoffSearchQuery(query)
@@ -1795,7 +1853,7 @@ class MainActivity : FragmentActivity() {
                             val containerIn =
                                 targetState == "chat" || targetState == "details" ||
                                     (targetState == "list" && initialState == "chat")
-                            com.redpantyhose.messages_minus.ui.ContainerTransform.run {
+                            ContainerTransform.run {
                                 routeTransition(
                                     reduceMotion = reduceMotion,
                                     containerIn = containerIn,
@@ -1927,11 +1985,11 @@ class MainActivity : FragmentActivity() {
                                     "mms-check" -> MmsSupportScreen(
                                         onBack = { navRoute = "advanced" }
                                     )
-                                    "permissions" -> com.redpantyhose.messages_minus.ui.PermissionsSettingsScreen(
+                                    "permissions" -> PermissionsSettingsScreen(
                                         vm = vm,
                                         onBack = { navRoute = "settings" }
                                     )
-                                    "setup" -> com.redpantyhose.messages_minus.ui.PermissionSetupRoute(
+                                    "setup" -> PermissionSetupRoute(
                                         vm = vm,
                                         onDone = { navRoute = "list" }
                                     )
@@ -2042,22 +2100,22 @@ class MainActivity : FragmentActivity() {
                         else listProgress.animateTo(
                             targetValue = 1f,
                             animationSpec = tween(
-                                durationMillis = com.redpantyhose.messages_minus.ui.ContainerTransform.durationMs(false),
+                                durationMillis = ContainerTransform.durationMs(false),
                                 easing = Motion.emphasizedDecelerate(false)
                             )
                         )
                     }
                     val openedRow by vm.conversations.collectAsState(
-                        initial = emptyList<com.redpantyhose.messages_minus.data.Conversation>()
+                        initial = emptyList<Conversation>()
                     )
                     val openedFrom = remember(navRoute, openedRow) {
                         if (containerOpening) openedRow.indexOfFirst { it.id == chatId } else -1
                     }
                     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
                         androidx.compose.runtime.CompositionLocalProvider(
-                            com.redpantyhose.messages_minus.ui.LocalContainerProgress provides listProgress.value,
-                            com.redpantyhose.messages_minus.ui.LocalListRowSpread provides
-                                com.redpantyhose.messages_minus.ui.ListRowSpread(openedFrom, rowsReduceMotion)
+                            LocalContainerProgress provides listProgress.value,
+                            LocalListRowSpread provides
+                                ListRowSpread(openedFrom, rowsReduceMotion)
                         ) {
                             conversationList()
                         }
@@ -2076,7 +2134,7 @@ class MainActivity : FragmentActivity() {
         return q.takeUnless { it.isBlank() || AddressIdentity.isNumberQuery(it) }
     }
 
-    private fun smsRoleHeld(): Boolean = com.redpantyhose.messages_minus.sms.DefaultSmsCheck.isDefault(this)
+    private fun smsRoleHeld(): Boolean = DefaultSmsCheck.isDefault(this)
 
     /** Routes that cannot do their job without the address book. */
     private val CONTACTS_ROUTES = setOf("new", "details", "add-people")
@@ -2086,7 +2144,7 @@ class MainActivity : FragmentActivity() {
      *  them runtime, and never contacts — those wait for the first screen
      *  that actually needs them. */
     private fun requestMissingSmsPermissions() {
-        val needed = com.redpantyhose.messages_minus.data.LaunchPermissions.stillNeeded(
+        val needed = LaunchPermissions.stillNeeded(
             smsRoleHeld(), Build.VERSION.SDK_INT
         ) { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
         if (needed.isNotEmpty()) permissionLauncher.launch(needed.toTypedArray())
@@ -2094,7 +2152,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onResume() {
         super.onResume()
-        com.redpantyhose.messages_minus.sms.ForegroundTracker.setAppForeground(true)
+        ForegroundTracker.setAppForeground(true)
         val repo = (application as MessagesApplication).repository
         // import right away once SMS access appears (default-app role, dialog)
         if (checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED &&
@@ -2105,12 +2163,12 @@ class MainActivity : FragmentActivity() {
             // only exists from this point on — so the channels that already
             // exist for those chats have to be matched up after the import, not
             // at Application.onCreate where the database was still empty (#339).
-            com.redpantyhose.messages_minus.sms.NotificationHelper.reconcileAsync(this)
+            NotificationHelper.reconcileAsync(this)
         }
         val now = System.currentTimeMillis()
         // The first start walks through every permission once (#28); the
         // single asks below wait until that page is done.
-        val setupPending = com.redpantyhose.messages_minus.data.PermissionStatus
+        val setupPending = PermissionStatus
             .showSetup(repo.settings.permissionsSetupSeen)
         if (setupPending && navRoute == "list") navRoute = "setup"
         // Checked on every return to the app: once another app holds the SMS
@@ -2118,7 +2176,7 @@ class MainActivity : FragmentActivity() {
         if (setupPending) {
             showDefaultSmsDialog = false
             showNotificationsOffDialog = false
-        } else if (com.redpantyhose.messages_minus.sms.DefaultSmsCheck.shouldAsk(smsRoleHeld(), defaultSmsAskedAt, now)) {
+        } else if (DefaultSmsCheck.shouldAsk(smsRoleHeld(), defaultSmsAskedAt, now)) {
             defaultSmsAskedAt = now
             showDefaultSmsDialog = true
         } else if (smsRoleHeld()) {
@@ -2130,7 +2188,7 @@ class MainActivity : FragmentActivity() {
             // request that follows the role grant gets to run first.
             val afterRoleAsk = defaultSmsAskedAt != 0L && now - defaultSmsAskedAt < 60_000L
             if (!afterRoleAsk &&
-                com.redpantyhose.messages_minus.sms.DefaultSmsCheck.shouldAsk(notificationsOn, notificationsAskedAt, now)
+                DefaultSmsCheck.shouldAsk(notificationsOn, notificationsAskedAt, now)
             ) {
                 notificationsAskedAt = now
                 showNotificationsOffDialog = true
@@ -2153,19 +2211,19 @@ class MainActivity : FragmentActivity() {
         repo.observeContactChanges()
         // A SIM swap or carrier change alters the MMS size and image limits, so the
         // cached carrier config is dropped rather than pinned to the old SIM.
-        com.redpantyhose.messages_minus.sms.MmsFacade.profiles(this).invalidate()
+        MmsFacade.profiles(this).invalidate()
         // Catch MMS whose WAP push was missed (e.g. the app was not the default
         // handler at the time); they stay announced in the provider until fetched.
         // Off the main thread: it reads the provider and prunes staging files.
         val app = applicationContext
         lifecycleScope.launch(Dispatchers.IO) {
-            val _ = runCatching { com.redpantyhose.messages_minus.sms.MmsDownloader.requestPending(app) }
-            val _ = runCatching { com.redpantyhose.messages_minus.sms.DeferredMms.resendWaiting(app) }
+            val _ = runCatching { MmsDownloader.requestPending(app) }
+            val _ = runCatching { DeferredMms.resendWaiting(app) }
         }
     }
 
     override fun onPause() {
-        com.redpantyhose.messages_minus.sms.ForegroundTracker.setAppForeground(false)
+        ForegroundTracker.setAppForeground(false)
         super.onPause()
     }
 
@@ -2182,7 +2240,7 @@ class MainActivity : FragmentActivity() {
     /** Debug builds only: `--ez fake_dual_sim true` makes the app see two fake
      *  SIMs so the dual-SIM UI can be tested on the single-SIM emulator. */
     private fun applyFakeDualSim(intent: Intent) {
-        com.redpantyhose.messages_minus.data.SimCards.setDebugOverride(
+        SimCards.setDebugOverride(
             intent.getBooleanExtra("fake_dual_sim", false),
             isDebugBuild
         )
@@ -2229,7 +2287,7 @@ class MainActivity : FragmentActivity() {
         if (code == 0) return
         val row = intent.getIntExtra("mms_recheck_probe_row", 0).toLong()
             .takeIf { it > 0 } ?: MMS_RECHECK_PROBE_ROW
-        com.redpantyhose.messages_minus.sms.MmsDownloader.onComplete(
+        MmsDownloader.onComplete(
             this, "content://mms/$row", code, 0, -1
         )
     }
@@ -2261,7 +2319,7 @@ class MainActivity : FragmentActivity() {
         val retryMs = intent.getIntExtra("mms_download_retry_ms", -1).toLong()
         val noticeMs = intent.getIntExtra("mms_download_notice_ms", -1).toLong()
         if (rowId <= 0 || (failures <= 0 && retryMs < 0 && noticeMs < 0)) return
-        com.redpantyhose.messages_minus.sms.MmsDownloadProbe.arm(
+        MmsDownloadProbe.arm(
             failures = failures,
             rowId = rowId,
             resultCode = intent.getIntExtra("mms_download_result", 4),
@@ -2279,16 +2337,16 @@ class MainActivity : FragmentActivity() {
         val uri = intent.getStringExtra("backup_probe") ?: return
         val pin = intent.getStringExtra("backup_probe_pin")
         val mode = if (intent.getStringExtra("backup_probe_mode") == "merge") {
-            com.redpantyhose.messages_minus.data.ImportMode.MERGE
+            ImportMode.MERGE
         } else {
-            com.redpantyhose.messages_minus.data.ImportMode.REPLACE
+            ImportMode.REPLACE
         }
         val vm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class]
         vm.importDatabase(Uri.parse(uri), pin, mode) { result ->
             when (result) {
-                is com.redpantyhose.messages_minus.data.Repository.ImportResult.Success ->
+                is Repository.ImportResult.Success ->
                     android.util.Log.i("BackupProbe", "restore ok merged=${result.merged}")
-                is com.redpantyhose.messages_minus.data.Repository.ImportResult.Error ->
+                is Repository.ImportResult.Error ->
                     android.util.Log.e("BackupProbe", "restore failed: ${result.message}")
             }
         }
@@ -2301,13 +2359,13 @@ class MainActivity : FragmentActivity() {
         if (!isDebugBuild) return
         if (!intent.getBooleanExtra("backup_export_probe", false)) return
         val failFirst = intent.getIntExtra("backup_fail_first", 0)
-        if (failFirst > 0) com.redpantyhose.messages_minus.data.TransferRetry.injectFailures(failFirst)
+        if (failFirst > 0) TransferRetry.injectFailures(failFirst)
         val vm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class]
         vm.backupDatabase("135790") { result ->
-            val ok = result is com.redpantyhose.messages_minus.data.Repository.ExportResult.Success
+            val ok = result is Repository.ExportResult.Success
             val attempts = when (result) {
-                is com.redpantyhose.messages_minus.data.Repository.ExportResult.Success -> result.attempts
-                is com.redpantyhose.messages_minus.data.Repository.ExportResult.Error -> result.attempts
+                is Repository.ExportResult.Success -> result.attempts
+                is Repository.ExportResult.Error -> result.attempts
             }
             android.util.Log.i("BackupProbe", "export ok=$ok attempts=$attempts")
         }
@@ -2321,7 +2379,7 @@ class MainActivity : FragmentActivity() {
     private fun applyImeProbe(intent: Intent) {
         if (!isDebugBuild) return
         intent.getIntExtra("ime_probe_reported_bottom", 0).takeIf { it > 0 }?.let {
-            com.redpantyhose.messages_minus.ui.ImeGuard.debugReportedBottomPx = it
+            ImeGuard.debugReportedBottomPx = it
         }
     }
 
@@ -2343,11 +2401,11 @@ class MainActivity : FragmentActivity() {
         if (!isDebugBuild) return
         when (intent.getStringExtra("lock_session_probe")) {
             "unlock" -> {
-                com.redpantyhose.messages_minus.data.LockSession.grant()
+                LockSession.grant()
                 android.util.Log.d("LockSessionProbe", "unlocked=true")
             }
             "lock" -> {
-                com.redpantyhose.messages_minus.data.LockSession.clear()
+                LockSession.clear()
                 android.util.Log.d("LockSessionProbe", "unlocked=false")
             }
             "query" -> android.util.Log.d(
@@ -2382,7 +2440,7 @@ class MainActivity : FragmentActivity() {
             }
             android.util.Log.d(
                 "WidgetProbe",
-                com.redpantyhose.messages_minus.widget.WidgetProbe.line(
+                WidgetProbe.line(
                     conversations, appLock, privacy
                 )
             )
@@ -2429,9 +2487,9 @@ class MainActivity : FragmentActivity() {
     /** Goes to the screen, chat or share the intent asks for. */
     private fun applyRoute(intent: Intent) {
         if (intent.getBooleanExtra("open_settings", false)) navRoute = "settings"
-        com.redpantyhose.messages_minus.widget.WidgetRoute.forExtras(
-            intent.getBooleanExtra(com.redpantyhose.messages_minus.widget.WidgetIntents.EXTRA_OPEN_INBOX, false),
-            intent.getBooleanExtra(com.redpantyhose.messages_minus.widget.WidgetIntents.EXTRA_OPEN_NEW_MESSAGE, false)
+        WidgetRoute.forExtras(
+            intent.getBooleanExtra(WidgetIntents.EXTRA_OPEN_INBOX, false),
+            intent.getBooleanExtra(WidgetIntents.EXTRA_OPEN_NEW_MESSAGE, false)
         )?.let { navRoute = it }
         applyConversationRoute(intent)
         applyShareIntent(intent)
@@ -2444,7 +2502,7 @@ class MainActivity : FragmentActivity() {
      */
     private fun applyConversationRoute(intent: Intent) {
         val widgetId = intent.getLongExtra(
-            com.redpantyhose.messages_minus.widget.WidgetIntents.EXTRA_OPEN_CONVERSATION_ID,
+            WidgetIntents.EXTRA_OPEN_CONVERSATION_ID,
             0L
         )
         if (widgetId > 0L) {
@@ -2453,7 +2511,7 @@ class MainActivity : FragmentActivity() {
         }
         intent.getStringExtra("open_conversation_address")?.let {
             pendingOpenAddress = it
-            com.redpantyhose.messages_minus.sms.NotificationHelper.clearConversationNotification(
+            NotificationHelper.clearConversationNotification(
                 this@MainActivity, null, it
             )
         }

@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.diagnostics.DiagnosticsDialog
+import com.redpantyhose.messages_minus.data.SensitiveClipboard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,7 +112,7 @@ fun AdvancedSettingsScreen(
         DiagnosticsDialog(
             report = report,
             onCopy = {
-                com.redpantyhose.messages_minus.data.SensitiveClipboard.copySensitive(
+                SensitiveClipboard.copySensitive(
                     context, context.getString(R.string.diagnostics_clip_label), report
                 )
             },

@@ -137,6 +137,8 @@ import com.redpantyhose.messages_minus.data.ChatMute
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.ConversationList
 import com.redpantyhose.messages_minus.data.SwipeAction
+import com.redpantyhose.messages_minus.data.SenderCleanupPolicy
+import com.redpantyhose.messages_minus.data.SenderCleanupRule
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.cancelAndJoin
@@ -245,7 +247,7 @@ fun ConversationsScreen(
         (conversations.isNotEmpty() || !readSmsAllowed || (syncDone && syncProgress == null))
     var sheetConvoId by remember { mutableLongStateOf(-1L) }
     val sheetConvo = conversations.find { it.id == sheetConvoId }
-    var sheetCleanupRule by remember { mutableStateOf<com.redpantyhose.messages_minus.data.SenderCleanupRule?>(null) }
+    var sheetCleanupRule by remember { mutableStateOf<SenderCleanupRule?>(null) }
     LaunchedEffect(sheetConvoId) {
         sheetCleanupRule = if (sheetConvoId > 0) vm.senderCleanupRule(sheetConvoId) else null
     }
@@ -843,7 +845,7 @@ fun ConversationsScreen(
                         sheetConvoId = -1L; archiveWithUndo(sheetConvo)
                     }
                     val cleanupRule = sheetCleanupRule
-                    if (com.redpantyhose.messages_minus.data.SenderCleanupPolicy.offeredFor(sheetConvo.members) && cleanupRule != null) {
+                    if (SenderCleanupPolicy.offeredFor(sheetConvo.members) && cleanupRule != null) {
                         SheetActionRow(
                             Icons.Rounded.AutoDelete,
                             stringResource(R.string.cleanup_title),
@@ -880,7 +882,7 @@ fun ConversationsScreen(
     }
 
     cleanupDialogConvo?.let { convo ->
-        var initial by remember(convo.id) { mutableStateOf<com.redpantyhose.messages_minus.data.SenderCleanupRule?>(null) }
+        var initial by remember(convo.id) { mutableStateOf<SenderCleanupRule?>(null) }
         LaunchedEffect(convo.id) { initial = vm.senderCleanupRule(convo.id) }
         initial?.let { rule ->
             SenderCleanupDialog(

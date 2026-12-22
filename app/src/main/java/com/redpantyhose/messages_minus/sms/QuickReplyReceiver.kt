@@ -8,13 +8,15 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.RemoteInput
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.data.SimSelection
+import com.redpantyhose.messages_minus.data.AddressIdentity
+import com.redpantyhose.messages_minus.data.NotificationActionExtras
 
 class QuickReplyReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val address = intent.getStringExtra(EXTRA_ADDRESS) ?: return
         val from = intent.getStringExtra(EXTRA_FROM) ?: address
-        if (!com.redpantyhose.messages_minus.data.AddressIdentity.isReplyable(address)) return
+        if (!AddressIdentity.isReplyable(address)) return
         val replyText = extractReplyText(intent) ?: return
         // NotificationHelper passes the exact id it posted under; the hashCode
         // fallback covers stale intents from before the id scheme changed
@@ -27,7 +29,7 @@ class QuickReplyReceiver : BroadcastReceiver() {
             // The notification knows the exact conversation and line;
             // resolving by address alone filed group replies into the
             // sender's private chat on the currently-selected SIM.
-            val convoId = com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveConversationId(
+            val convoId = NotificationActionExtras.resolveConversationId(
                 intent.getLongExtra(EXTRA_CONVERSATION_ID, -1L),
                 repo.conversationIdForAddress(address)
             ) ?: repo.getOrCreateConversation(address)
@@ -35,7 +37,7 @@ class QuickReplyReceiver : BroadcastReceiver() {
             // stale id (SIM swapped out) must fall back to the system
             // default, not reach createForSubscriptionId.
             val subId = SimSelection.effectiveForContext(
-                com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveSubId(
+                NotificationActionExtras.resolveSubId(
                     intent.getIntExtra(EXTRA_SUBSCRIPTION_ID, -1),
                     repo.settings.simSubscriptionId
                 ), context
@@ -63,7 +65,7 @@ class QuickReplyReceiver : BroadcastReceiver() {
         const val EXTRA_ADDRESS = "address"
         const val EXTRA_FROM = "from"
         const val EXTRA_NOTIF_ID = "notif_id"
-        const val EXTRA_CONVERSATION_ID = com.redpantyhose.messages_minus.data.NotificationActionExtras.EXTRA_CONVERSATION_ID
-        const val EXTRA_SUBSCRIPTION_ID = com.redpantyhose.messages_minus.data.NotificationActionExtras.EXTRA_SUBSCRIPTION_ID
+        const val EXTRA_CONVERSATION_ID = NotificationActionExtras.EXTRA_CONVERSATION_ID
+        const val EXTRA_SUBSCRIPTION_ID = NotificationActionExtras.EXTRA_SUBSCRIPTION_ID
     }
 }

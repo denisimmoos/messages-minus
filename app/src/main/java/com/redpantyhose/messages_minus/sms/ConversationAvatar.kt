@@ -15,13 +15,14 @@ import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.BoundedCache
 import com.redpantyhose.messages_minus.ui.PhotoDecode
 import com.redpantyhose.messages_minus.ui.avatarColor
+import com.redpantyhose.messages_minus.ui.PersonAvatar
 
 /**
  * The picture a conversation shows outside the app — in its notification, in the
  * notification panel's avatar and in its bubble (#354 follow-up).
  *
  * Every conversation used to get the launcher icon, so all bubbles looked like
- * the app instead of the person. This mirrors what [com.redpantyhose.messages_minus.ui.PersonAvatar]
+ * the app instead of the person. This mirrors what [PersonAvatar]
  * draws in the list: the contact photo when there is one, else the same
  * silhouette on the same palette colour for that address.
  *

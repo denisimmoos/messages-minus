@@ -33,7 +33,7 @@ Shared logic lives in one helper (`SheetActionRow`, `SenderCleanupDialog`, `Mark
 
 ## Avoid new copies
 
-Before writing a second dialog, row or screen of the same kind, search for the first one and reuse it: `SettingsRow`, `SheetActionRow`, `FolderTabs`, `FolderThreadView`, `FolderChatList`, `EmptyFolder`, `RetentionControls`, `AutoDeleteDurationAction`.
+Before writing a second dialog, row or screen of the same kind, search for the first one and reuse it: `SettingsRow`, `SheetActionRow`, `FolderTabs`, `FolderThreadView`, `FolderChatList`, `EmptyFolder`, `DeleteChatsDialog`, `RetentionControls`, `AutoDeleteDurationAction`, `SettingsTopBar`, and everything in `ui/SharedControls.kt` (back button, search field, choice row, delete dialog). Receivers use `finishInBackground`, queries use `data/CursorReads.kt`. `SharedCodeTest` guards some of these.
 
 ## Remove a copy
 

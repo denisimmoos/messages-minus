@@ -14,6 +14,14 @@ import com.redpantyhose.messages_minus.data.PhoneNumberUtils
 import com.redpantyhose.messages_minus.data.PeriodicBackupScheduler
 import com.redpantyhose.messages_minus.data.Repository
 import com.redpantyhose.messages_minus.data.RetentionPolicy
+import com.redpantyhose.messages_minus.crash.CrashReporter
+import com.redpantyhose.messages_minus.data.DB_VERSION
+import com.redpantyhose.messages_minus.data.DatabaseCompatibility
+import com.redpantyhose.messages_minus.data.MessageImageFetcher
+import com.redpantyhose.messages_minus.sms.NotificationHelper
+import com.redpantyhose.messages_minus.sms.ScheduledMessageSender
+import com.redpantyhose.messages_minus.sms.ScheduledNotifications
+import com.redpantyhose.messages_minus.widget.WidgetRefresh
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -28,14 +36,14 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
 
     /**
      * One image loader for the whole app, with a disk cache and the
-     * provider-backed fetchers in [com.redpantyhose.messages_minus.data.MessageImageFetcher].
+     * provider-backed fetchers in [MessageImageFetcher].
      * Coil's default loader caches only network responses on disk, so contact
      * photos and `content://mms/part/<id>` were re-read from their providers on
      * every cold start and every memory-cache eviction.
      */
     override fun newImageLoader(context: android.content.Context): ImageLoader =
         ImageLoader.Builder(context)
-            .components { add(com.redpantyhose.messages_minus.data.MessageImageFetcher) }
+            .components { add(MessageImageFetcher) }
             .memoryCache {
                 MemoryCache.Builder().maxSizePercent(context, 0.25).build()
             }
@@ -48,39 +56,39 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
             .build()
 
     /** Whether this build can open the database on the phone. */
-    var database: com.redpantyhose.messages_minus.data.DatabaseCompatibility.State =
-        com.redpantyhose.messages_minus.data.DatabaseCompatibility.State(0, 0)
+    var database: DatabaseCompatibility.State =
+        DatabaseCompatibility.State(0, 0)
         private set
 
     override fun onCreate() {
         super.onCreate()
-        com.redpantyhose.messages_minus.crash.CrashReporter.install(this)
+        CrashReporter.install(this)
         PhoneNumberUtils.init(this)
         // Nothing may touch the database before this: a database written by a
         // newer build throws "Can't downgrade" from this very worker, which took
         // the whole process down before any screen could explain it. The
         // activity shows the explanation instead (IncompatibleDatabaseScreen).
-        database = com.redpantyhose.messages_minus.data.DatabaseCompatibility.check(this)
+        database = DatabaseCompatibility.check(this)
         if (database.tooNew) {
             // A database written by a newer build cannot be downgraded: opening
             // it throws and takes the process down before any screen exists.
             // Park it beside the live file and start this build on a fresh one,
             // so the app opens and can say what happened.
-            com.redpantyhose.messages_minus.data.DatabaseCompatibility.setAside(this, database)
-            database = com.redpantyhose.messages_minus.data.DatabaseCompatibility.State(
+            DatabaseCompatibility.setAside(this, database)
+            database = DatabaseCompatibility.State(
                 0,
-                com.redpantyhose.messages_minus.data.DB_VERSION
+                DB_VERSION
             )
         }
         repository = Repository(this)
         // Widgets render outside the app, so nothing there subscribes to the
         // repository's flows: a change has to be pushed at them.
-        repository.onChanged = { com.redpantyhose.messages_minus.widget.WidgetRefresh.request(this) }
+        repository.onChanged = { WidgetRefresh.request(this) }
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
             // drop(1): the current value is not a change. Collecting it woke the
             // widgets on every process start (each SMS, alarm or broadcast).
             repository.settings.revision.drop(1).collect {
-                com.redpantyhose.messages_minus.widget.WidgetRefresh.request(this@MessagesApplication)
+                WidgetRefresh.request(this@MessagesApplication)
             }
         }
         // An unlocked app-lock session ends with the screen (#354 follow-up):
@@ -141,7 +149,7 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
             // The three category channels exist from the first launch, so the
             // app's notification settings are never empty on a fresh install.
             // No per-chat channel is created here — those are opt-in.
-            com.redpantyhose.messages_minus.sms.NotificationHelper
+            NotificationHelper
                 .ensureChannels(this@MessagesApplication)
             // Chats no longer get a channel just for existing (#339 follow-up).
             // This only re-titles the ones that have one — after a restore or an
@@ -151,7 +159,7 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
             // deletes and recreates it, and the platform cancels every live
             // notification on a deleted channel, so a card posted first would
             // be wiped by its own channel's migration (#604).
-            com.redpantyhose.messages_minus.sms.NotificationHelper.syncNotificationChannels(this@MessagesApplication)
+            NotificationHelper.syncNotificationChannels(this@MessagesApplication)
             // The badge is the sum of the app's live notifications, so unread
             // threads with no card (a restore, or a shade the OS emptied) count
             // for nothing. Post the missing ones on every cold start — a card
@@ -161,7 +169,7 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
                 // its own finally, so wait for the threads it just found.
                 repository.initialSyncDone.first { it }
             }
-            com.redpantyhose.messages_minus.sms.NotificationHelper
+            NotificationHelper
                 .repostUnread(this@MessagesApplication, onlyMissing = true)
             // Reply nudges were removed. An install that had them keeps the
             // queued work, its card and its channel otherwise, and the worker
@@ -185,11 +193,11 @@ class MessagesApplication : Application(), SingletonImageLoader.Factory {
             // no alarm until the next reboot. Re-arming on every start is
             // idempotent (same PendingIntent per id replaces the old alarm),
             // and past-due rows dispatch now, as at boot.
-            com.redpantyhose.messages_minus.sms.ScheduledMessageSender.rescheduleAll(this@MessagesApplication)
+            ScheduledMessageSender.rescheduleAll(this@MessagesApplication)
             // A queued message's countdown card outlives neither a restart of
             // the app nor a killed shade entry, so the pending rows are
             // reconciled on every start (#475).
-            com.redpantyhose.messages_minus.sms.ScheduledNotifications.sync(this@MessagesApplication)
+            ScheduledNotifications.sync(this@MessagesApplication)
         }
     }
 }

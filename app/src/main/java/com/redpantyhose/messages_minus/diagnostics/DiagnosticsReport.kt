@@ -35,6 +35,13 @@ import com.redpantyhose.messages_minus.ui.theme.startChatContainer
 import com.redpantyhose.messages_minus.ui.theme.startChatContent
 import com.redpantyhose.messages_minus.ui.theme.startChatPage
 import com.redpantyhose.messages_minus.ui.theme.themeIsDark
+import com.redpantyhose.messages_minus.data.PermissionProbe
+import com.redpantyhose.messages_minus.data.PermissionStatus
+import com.redpantyhose.messages_minus.sms.ConversationShortcut
+import com.redpantyhose.messages_minus.sms.DefaultSmsCheck
+import com.redpantyhose.messages_minus.sms.MmsFacade
+import com.redpantyhose.messages_minus.sms.SimMmsProbe
+import com.redpantyhose.messages_minus.ui.avatarGlyphInk
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -608,10 +615,10 @@ object DiagnosticsReport {
                 timestamp = System.currentTimeMillis(),
                 mmsFacts = sims.associate { s ->
                     s.subscriptionId to
-                        com.redpantyhose.messages_minus.sms.SimMmsProbe.carrierFacts(context, s.subscriptionId)
+                        SimMmsProbe.carrierFacts(context, s.subscriptionId)
                 },
                 mms = mms,
-                mmsTrace = com.redpantyhose.messages_minus.sms.MmsFacade.trace().map { it.toString() },
+                mmsTrace = MmsFacade.trace().map { it.toString() },
                 transfers = TransferLogStore.read(context),
                 backupHealth = BackupHealthInfo(
                     enabled = settings.periodicBackupEnabled,
@@ -641,8 +648,8 @@ object DiagnosticsReport {
         }
 
     private fun fullScreenIntentGranted(context: Context): Boolean =
-        com.redpantyhose.messages_minus.data.PermissionProbe.allowed(
-            context, com.redpantyhose.messages_minus.data.PermissionStatus.Permission.FULL_SCREEN
+        PermissionProbe.allowed(
+            context, PermissionStatus.Permission.FULL_SCREEN
         )
 
     private fun appDetails(
@@ -650,7 +657,7 @@ object DiagnosticsReport {
         settings: SettingsStore
     ): AppDetails {
         val defaultSms = try {
-            com.redpantyhose.messages_minus.sms.DefaultSmsCheck.isDefault(context)
+            DefaultSmsCheck.isDefault(context)
         } catch (_: Exception) {
             false
         }
@@ -703,13 +710,13 @@ object DiagnosticsReport {
             drafts = true,
             systemReduceMotion = com.redpantyhose.messages_minus.ui.theme.systemReduceMotion(context),
             fullScreenIntentGranted = fullScreenIntentGranted(context),
-            exactAlarmsAllowed = com.redpantyhose.messages_minus.data.PermissionProbe.exactAlarmsAllowed(context),
+            exactAlarmsAllowed = PermissionProbe.exactAlarmsAllowed(context),
             channelImportance = NotificationHelper.channelImportance(context),
             channelImportanceLabel = importanceLabel(NotificationHelper.channelImportance(context)),
             channels = NotificationHelper.createdChannels(context)
                 .map { "${it.first}=${importanceLabel(it.second)}" },
-            conversationShortcuts = com.redpantyhose.messages_minus.sms.ConversationShortcut.publishedShortcutIds(context),
-            conversationShortcutIcons = com.redpantyhose.messages_minus.sms.ConversationShortcut.publishedShortcutIcons(context),
+            conversationShortcuts = ConversationShortcut.publishedShortcutIds(context),
+            conversationShortcutIcons = ConversationShortcut.publishedShortcutIcons(context),
             keyguardLocked = context.getSystemService(KeyguardManager::class.java)
                 ?.isKeyguardLocked == true,
             wakeEligible = NotificationHelper.shouldWake(
@@ -789,7 +796,7 @@ internal fun resolvedStartChatHex(
 
 /**
  * The silhouette ink an avatar paints with, resolved through the same
- * [com.redpantyhose.messages_minus.ui.avatarGlyphInk] the avatar itself uses — a second
+ * [avatarGlyphInk] the avatar itself uses — a second
  * copy of the night-mode branch here is how a report starts disagreeing with
  * what was drawn.
  */
@@ -798,7 +805,7 @@ internal fun resolvedAvatarInkHex(
     systemIsDark: Boolean
 ): String {
     val scheme = schemeFor(themeIsDark(mode, systemIsDark))
-    val ink = com.redpantyhose.messages_minus.ui.avatarGlyphInk(scheme)
+    val ink = avatarGlyphInk(scheme)
     fun channel(v: Float) = (v * 255f + 0.5f).toInt().coerceIn(0, 255)
     return "#%02X%02X%02X".format(channel(ink.red), channel(ink.green), channel(ink.blue))
 }

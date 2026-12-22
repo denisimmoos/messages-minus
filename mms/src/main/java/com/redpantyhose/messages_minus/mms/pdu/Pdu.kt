@@ -117,7 +117,7 @@ class PduBody {
  *
  * Deliberately one class for all types: the header block already identifies the
  * type, and a sealed hierarchy would mean the persister and both codecs branch on
- * it anyway. [isSendReq] and friends exist so call sites can be explicit about
+ * it anyway. [isNotificationInd] and friends exist so call sites can be explicit about
  * which type they require.
  */
 open class Pdu(
@@ -153,7 +153,6 @@ open class Pdu(
     val responseStatus: Int? get() = headers.octetOrNull(HeaderField.RESPONSE_STATUS)
     val status: Int? get() = headers.octetOrNull(HeaderField.STATUS)
 
-    val isSendReq: Boolean get() = messageType == MessageType.SEND_REQ
     val isNotificationInd: Boolean get() = messageType == MessageType.NOTIFICATION_IND
     val isRetrieveConf: Boolean get() = messageType == MessageType.RETRIEVE_CONF
 

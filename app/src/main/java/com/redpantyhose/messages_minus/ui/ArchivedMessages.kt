@@ -47,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.TrashedMessage
+import com.redpantyhose.messages_minus.data.HiddenMessageCounts
 
 /** The chips at the top of Trash and Archive: Chats and Messages, each with
  *  how many it holds. [chatCount] is null where the chats are counted elsewhere
@@ -395,7 +396,7 @@ internal fun RestoreBlockedDialog(
 /** The extra lines a delete-for-good dialog carries when a chat still has
  *  messages in Archive or Trash on their own: they go with it (#25). */
 @Composable
-internal fun cascadeDeleteText(counts: com.redpantyhose.messages_minus.data.HiddenMessageCounts?): String {
+internal fun cascadeDeleteText(counts: HiddenMessageCounts?): String {
     val res = LocalContext.current.resources
     if (counts == null) return ""
     return listOfNotNull(

@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.redpantyhose.messages_minus.MessagesApplication
+import com.redpantyhose.messages_minus.data.PermissionProbe
 
 /**
  * Wakes the app when the next "delete after a time" message comes due. One
@@ -43,7 +44,7 @@ class SenderCleanupAlarm : BroadcastReceiver() {
             // Without the exact-alarm grant the platform may hold the alarm for
             // a while in Doze; the message is then cleaned a little late, never
             // early, and never missed.
-            val canExact = com.redpantyhose.messages_minus.data.PermissionProbe.exactAlarmsAllowed(context)
+            val canExact = PermissionProbe.exactAlarmsAllowed(context)
             try {
                 if (canExact) {
                     alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)

@@ -82,6 +82,12 @@ import com.redpantyhose.messages_minus.data.SimSelection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.crash.CrashReporter
+import com.redpantyhose.messages_minus.data.BackupFormat
+import com.redpantyhose.messages_minus.data.BackupPinVault
+import com.redpantyhose.messages_minus.data.ImportMode
+import com.redpantyhose.messages_minus.data.PermissionStatus
+import com.redpantyhose.messages_minus.data.Repository
 
 private enum class PinDialogMode { SET, ENTER }
 
@@ -105,7 +111,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     // The version the About row shows comes from the same lookup the crash
     // report and Diagnostics print, so the three cannot disagree.
-    val appInfo = remember(context) { com.redpantyhose.messages_minus.crash.CrashReporter.appInfo(context) }
+    val appInfo = remember(context) { CrashReporter.appInfo(context) }
 
     val revision by vm.settings.revision.collectAsStateWithLifecycle()
     val scheduledAll by remember(vm) { vm.scheduledMessages() }.collectAsStateWithLifecycle(emptyList())
@@ -129,10 +135,10 @@ fun SettingsScreen(
     var pinMode by remember { mutableStateOf<PinDialogMode?>(null) }
     var pendingImportUri by remember { mutableStateOf<Uri?>(null) }
     var pendingImportMode by remember {
-        mutableStateOf(com.redpantyhose.messages_minus.data.ImportMode.MERGE)
+        mutableStateOf(ImportMode.MERGE)
     }
     var pendingImportFormat by remember {
-        mutableStateOf(com.redpantyhose.messages_minus.data.BackupFormat.UNKNOWN)
+        mutableStateOf(BackupFormat.UNKNOWN)
     }
     var importModeDialog by remember { mutableStateOf(false) }
     var replaceTotals by remember { mutableStateOf<Pair<Int, Int>?>(null) }
@@ -159,12 +165,12 @@ fun SettingsScreen(
         }
     }
 
-    val showImportResult: (com.redpantyhose.messages_minus.data.Repository.ImportResult) -> Unit = { result ->
+    val showImportResult: (Repository.ImportResult) -> Unit = { result ->
         val msg = when (result) {
-            is com.redpantyhose.messages_minus.data.Repository.ImportResult.Success ->
+            is Repository.ImportResult.Success ->
                 if (result.merged != null) context.resources.getQuantityString(R.plurals.settings_restored_msg, result.merged, result.merged)
                 else context.getString(R.string.settings_backup_restored)
-            is com.redpantyhose.messages_minus.data.Repository.ImportResult.Error ->
+            is Repository.ImportResult.Error ->
                 String.format(context.getString(R.string.settings_import_failed), result.message)
         }
         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
@@ -484,7 +490,7 @@ fun SettingsScreen(
     fun startImport(choice: ImportChoice) {
         val target = pendingImportUri ?: return
         pendingImportMode = choice.mode
-        if (pendingImportFormat == com.redpantyhose.messages_minus.data.BackupFormat.PIN) {
+        if (pendingImportFormat == BackupFormat.PIN) {
             pinInput = ""
             pinError = null
             pinMode = PinDialogMode.ENTER
@@ -569,16 +575,16 @@ fun SettingsScreen(
         )
     }
 
-    fun reportExport(result: com.redpantyhose.messages_minus.data.Repository.ExportResult) {
+    fun reportExport(result: Repository.ExportResult) {
         val location = if (BackupLocation.isCustom(backupFolder)) BackupLocation.label(backupFolder)
         else context.getString(R.string.settings_backup_location_default)
         val message = when (result) {
-            is com.redpantyhose.messages_minus.data.Repository.ExportResult.Success ->
+            is Repository.ExportResult.Success ->
                 String.format(
                     context.getString(R.string.settings_backup_saved_location),
                     location
                 )
-            is com.redpantyhose.messages_minus.data.Repository.ExportResult.Error ->
+            is Repository.ExportResult.Error ->
                 String.format(context.getString(R.string.settings_import_failed), result.message)
         }
         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
@@ -598,7 +604,7 @@ fun SettingsScreen(
     fun setAutomaticBackup(enabled: Boolean) {
         automaticBackup = enabled
         if (!enabled) {
-            com.redpantyhose.messages_minus.data.BackupPinVault.clear(context)
+            BackupPinVault.clear(context)
             applyAutomaticBackup(false)
         }
     }
@@ -747,8 +753,8 @@ fun SettingsScreen(
                                 pinMode = null
                                 // Automatic backups use the PIN entered here (#17).
                                 val stored = automaticBackup &&
-                                    com.redpantyhose.messages_minus.data.BackupPinVault.store(context, pin)
-                                if (!stored) com.redpantyhose.messages_minus.data.BackupPinVault.clear(context)
+                                    BackupPinVault.store(context, pin)
+                                if (!stored) BackupPinVault.clear(context)
                                 applyAutomaticBackup(stored)
                                 vm.backupDatabase(pin) { reportExport(it) }
                             } else {
@@ -871,8 +877,8 @@ fun GroupedRowList(
 }
 
 @Composable
-private fun permissionsSubtitle(rows: List<com.redpantyhose.messages_minus.data.PermissionStatus.Row>): String {
-    val missing = com.redpantyhose.messages_minus.data.PermissionStatus.missingNeeded(rows).size
+private fun permissionsSubtitle(rows: List<PermissionStatus.Row>): String {
+    val missing = PermissionStatus.missingNeeded(rows).size
     return if (missing == 0) stringResource(R.string.settings_permissions_all_ok)
     else pluralStringResource(R.plurals.settings_permissions_missing, missing, missing)
 }

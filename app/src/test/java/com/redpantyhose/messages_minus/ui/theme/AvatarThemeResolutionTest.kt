@@ -100,7 +100,8 @@ class AvatarThemeResolutionTest {
         )
         assertTrue(
             "the ink must be resolved through the same function the avatar uses",
-            diagnostics.contains("com.redpantyhose.messages_minus.ui.avatarGlyphInk(scheme)")
+            diagnostics.contains("import com.redpantyhose.messages_minus.ui.avatarGlyphInk") &&
+                diagnostics.contains("val ink = avatarGlyphInk(scheme)")
         )
     }
 

@@ -5,6 +5,7 @@ import android.telephony.SubscriptionManager
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.SimCard
 import com.redpantyhose.messages_minus.data.SimLabels
+import com.redpantyhose.messages_minus.data.SimSwitcher
 
 /** The name a SIM goes by: the user's own name, else the carrier, else null. */
 internal fun simName(card: SimCard?): String? = card?.let {
@@ -31,7 +32,7 @@ internal fun simSettingsLabel(context: Context, card: SimCard): String {
  * The suffix a message's meta line carries for the SIM that sent it. A
  * user-named SIM shows its name; otherwise the old " · SIM n" slot label is
  * kept, so a device whose SIMs were never renamed renders exactly as before.
- * [showIndicator] comes from [com.redpantyhose.messages_minus.data.SimSwitcher.showsSimLabel].
+ * [showIndicator] comes from [SimSwitcher.showsSimLabel].
  */
 internal fun simMessageSuffix(
     context: Context,

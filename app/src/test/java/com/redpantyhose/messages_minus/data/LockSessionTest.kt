@@ -38,7 +38,7 @@ class LockSessionTest {
         )
         assertTrue(
             "a successful prompt does not open the session",
-            activity.contains("com.redpantyhose.messages_minus.data.LockSession.grant()")
+            activity.contains("LockSession.grant()")
         )
     }
 

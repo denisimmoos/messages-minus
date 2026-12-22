@@ -49,6 +49,7 @@ import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.mms.spi.MmsReportText
 import com.redpantyhose.messages_minus.ui.theme.AppMarkLavender
 import com.redpantyhose.messages_minus.ui.theme.AppMarkViolet
+import com.redpantyhose.messages_minus.crash.CrashReporter
 
 /**
  * Every destination the About screen can reach, in one place.
@@ -228,7 +229,7 @@ internal fun AboutScreen(
 ) {
     val context = LocalContext.current
     val appInfo = remember(context) {
-        com.redpantyhose.messages_minus.crash.CrashReporter.appInfo(context)
+        CrashReporter.appInfo(context)
     }
     val versionName = appInfo.versionName
     val versionCode = appInfo.versionCode

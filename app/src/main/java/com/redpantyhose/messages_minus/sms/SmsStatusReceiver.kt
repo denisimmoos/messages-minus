@@ -9,6 +9,8 @@ import android.util.Log
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.data.Repository
 import com.redpantyhose.messages_minus.mms.transport.SystemMmsTransport
+import com.redpantyhose.messages_minus.data.MmsRetry
+import com.redpantyhose.messages_minus.data.ProviderSelfWrites
 import java.io.File
 
 /** Confirms SMS/MMS delivery results and updates the stored message row. */
@@ -70,12 +72,12 @@ class SmsStatusReceiver : BroadcastReceiver() {
         // app row stays "sending"), not failed permanently.
         val disposition = MmsSender.sendDisposition(resultCode, httpStatus)
         val deferForData = disposition ==
-            com.redpantyhose.messages_minus.data.MmsRetry.SendDisposition.RETRY_WAIT_FOR_DATA
-        val sent = disposition == com.redpantyhose.messages_minus.data.MmsRetry.SendDisposition.SENT
+            MmsRetry.SendDisposition.RETRY_WAIT_FOR_DATA
+        val sent = disposition == MmsRetry.SendDisposition.SENT
         if (!deferForData) {
             MmsPendingSends.rowOf(context, transactionId)?.let { row ->
                 runCatching {
-                    com.redpantyhose.messages_minus.data.ProviderSelfWrites.note(row)
+                    ProviderSelfWrites.note(row)
                     context.contentResolver.update(
                         row,
                         ContentValues().apply {
