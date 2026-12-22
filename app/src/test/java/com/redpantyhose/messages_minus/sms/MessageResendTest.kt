@@ -9,13 +9,13 @@ class MessageResendTest {
 
     @Test
     fun aGroupTextStaysOneGroupMessage() {
-        assertEquals(MessageResend.Shape.GROUP_TEXT, MessageResend.shapeOf(msg(transport = "mms"), recipients = 3))
-        assertEquals(MessageResend.Shape.SMS, MessageResend.shapeOf(msg(), recipients = 3))
+        assertEquals(MessageResend.Shape.GROUP_TEXT, MessageResend.shapeOf(msg(transport = "mms"), recipients = 3, groupMms = true))
+        assertEquals(MessageResend.Shape.SMS, MessageResend.shapeOf(msg(), recipients = 3, groupMms = true))
     }
 
     @Test
     fun aContactCardIsResentWithItsCard() {
-        assertEquals(MessageResend.Shape.MEDIA, MessageResend.shapeOf(msg("contact", "content://mms/part/1"), 1))
-        assertEquals(MessageResend.Shape.SMS, MessageResend.shapeOf(msg("image", ""), 1))
+        assertEquals(MessageResend.Shape.MEDIA, MessageResend.shapeOf(msg("contact", "content://mms/part/1"), 1, false))
+        assertEquals(MessageResend.Shape.SMS, MessageResend.shapeOf(msg("image", ""), 1, false))
     }
 }

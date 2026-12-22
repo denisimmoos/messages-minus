@@ -1301,6 +1301,14 @@ class Repository(private val context: Context) {
         notifyChanged()
     }
 
+    /** A group text that failed as MMS goes out as SMS, and is one from here on. */
+    fun markSentAsSms(messageId: Long) {
+        db.writableDatabase.execSQL(
+            "UPDATE messages SET transport=? WHERE id=?", arrayOf<Any?>(MmsSupport.TRANSPORT_SMS, messageId)
+        )
+        notifyChanged()
+    }
+
     private fun touchConversation(conversationId: Long, snippet: String, ts: Long, isMe: Boolean) {
         db.writableDatabase.execSQL(
             "UPDATE conversations SET snippet=?,timestamp=?,unread_count=0,last_is_me=?,deleted_at=0 WHERE id=?",

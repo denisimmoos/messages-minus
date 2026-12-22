@@ -36,8 +36,8 @@ internal object ConversationSender {
         // A group text is one message to the whole group. Sent per person, the
         // recipients never see a group and their replies come back private
         // (#448); this is the same rule AOSP, QKSMS and Fossify follow. Where the
-        // carrier forbids a group MMS, the per-person SMS below is the fallback.
-        val asGroupMms = recipients.size > 1 && SmsSender.groupMmsEnabled(context, subId)
+        // SIM can't send one, the per-person SMS below is the fallback.
+        val asGroupMms = SmsSender.sendsAsGroupMms(context, recipients.size, subId)
         val stored =
             if (asGroupMms) repo.sendTextAsMms(conversationId, body, subId)
             else repo.sendText(conversationId, body, subId)

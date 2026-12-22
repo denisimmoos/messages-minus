@@ -8,6 +8,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.telephony.SubscriptionManager
+import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -1363,17 +1365,24 @@ object SmsSender {
         return if (address.trimStart().startsWith("+")) "+$digits" else digits
     }
 
-    /**
-     * Whether the carrier profile allows one MMS addressed to several people.
-     *
-     * A group text has to leave as a single MMS or the recipients never see a
-     * group (#448). A profile that forbids it — or a platform that cannot say —
-     * means falling back to one SMS per person, which is what the app did for
-     * every group before this existed.
-     */
-    fun groupMmsEnabled(context: Context, subscriptionId: Int): Boolean = runCatching {
-        MmsFacade.profiles(context).of(normalizeSubscriptionId(subscriptionId)).groupMmsEnabled()
+    /** Whether a text to [recipients] people leaves as one group MMS ([GroupTextRoute]). */
+    fun sendsAsGroupMms(context: Context, recipients: Int, subscriptionId: Int): Boolean = runCatching {
+        if (recipients <= 1) return false
+        val subId = normalizeSubscriptionId(subscriptionId).takeIf { it > 0 }
+            ?: SubscriptionManager.getDefaultSmsSubscriptionId()
+        GroupTextRoute.asMms(
+            recipients,
+            MmsFacade.profiles(context).of(subId).groupMmsEnabled(),
+            SimMmsProbe.forSubscription(context, subId),
+            simOperator(context, subId)
+        )
     }.getOrDefault(false)
+
+    /** The SIM's network code. Unlike the SIM list it needs no permission. */
+    private fun simOperator(context: Context, subscriptionId: Int): String? {
+        val telephony = context.getSystemService(TelephonyManager::class.java) ?: return null
+        return (if (subscriptionId > 0) telephony.createForSubscriptionId(subscriptionId) else telephony).simOperator
+    }
 
     /**
      * Sends attachments as one MMS through the `:mms` stack (see [MmsSender]).

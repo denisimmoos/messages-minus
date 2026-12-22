@@ -34,7 +34,7 @@ class ConversationSenderTest {
     @Test
     fun aGroupIsReachedAsAWholeEvenWithoutGroupMms() {
         val sender = src("sms/ConversationSender.kt")
-        assertTrue(sender.contains("recipients.size > 1 && SmsSender.groupMmsEnabled(context, subId)"))
+        assertTrue(sender.contains("SmsSender.sendsAsGroupMms(context, recipients.size, subId)"))
         assertTrue(sender.contains("SmsSender.sendToEach("))
         assertFalse(
             "a forwarded picture must not go to the first member only",

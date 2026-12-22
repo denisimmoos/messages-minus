@@ -18,12 +18,12 @@ internal object MessageResend {
     enum class Shape { SMS, GROUP_TEXT, MEDIA }
 
     /**
-     * A group text stored as one group MMS must not go out again as one SMS per
-     * person: the others would no longer see a group (#448).
+     * A group text stored as one group MMS goes out as one again, or the others
+     * would no longer see a group (#448), unless the SIM can't send it.
      */
-    fun shapeOf(message: Message, recipients: Int): Shape = when {
+    fun shapeOf(message: Message, recipients: Int, groupMms: Boolean): Shape = when {
         ForwardPlan.carriesAttachment(message) -> Shape.MEDIA
-        message.transport == MmsSupport.TRANSPORT_MMS && recipients > 1 -> Shape.GROUP_TEXT
+        message.transport == MmsSupport.TRANSPORT_MMS && recipients > 1 && groupMms -> Shape.GROUP_TEXT
         else -> Shape.SMS
     }
 
@@ -33,8 +33,9 @@ internal object MessageResend {
         val conversation = repo.conversationByIdSuspend(message.conversationId) ?: return@withContext false
         if (!AddressIdentity.isReplyable(conversation.address)) return@withContext false
         val recipients = ConversationSender.recipients(context, conversation)
-        val shape = shapeOf(message, recipients.size)
+        val shape = shapeOf(message, recipients.size, SmsSender.sendsAsGroupMms(context, recipients.size, subId))
         if (shape == Shape.SMS) {
+            if (message.transport == MmsSupport.TRANSPORT_MMS) turnIntoSms(context, message)
             return@withContext SmsSender.sendToEach(
                 context, message.id, recipients, message.body, subId, repo.settings.deliveryReportsEnabled
             )
@@ -58,6 +59,19 @@ internal object MessageResend {
         repo.markMessageStatusSuspend(message.id, "failed")
         val conversation = repo.conversationByIdSuspend(message.conversationId) ?: return
         NotificationHelper.showSendFailed(context, conversation.address, conversation.id)
+    }
+
+    /** The failed MMS leaves Android's store, and its message waits for the SMS copies instead. */
+    private fun turnIntoSms(context: Context, message: Message) {
+        val repo = (context.applicationContext as MessagesApplication).repository
+        repo.unlinkMmsRow(message.id, message.sysId)
+        repo.markSentAsSms(message.id)
+        if (message.sysId <= 0) return
+        val row = Uri.withAppendedPath(Telephony.Mms.CONTENT_URI, message.sysId.toString())
+        runCatching {
+            ProviderSelfWrites.note(row)
+            context.contentResolver.delete(row, null, null)
+        }.onFailure { MmsTrace.w("MmsSend", "could not remove the failed outbox row", it) }
     }
 
     /** The new attempt has its own row in Android's store; the old one would be a second copy. */
