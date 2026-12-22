@@ -64,7 +64,8 @@ class SpamModeTest {
                 "notifications_enabled", "message_sounds_enabled", "blocking_enabled",
                 "send_sound_enabled", "receive_sound_enabled", "notif_action_reply", "notif_action_mark_read",
                 "highlight_links", "hide_links", "link_open_warning_enabled",
-                "pinned_enabled", "unread_at_top_enabled", "mms_enabled", "show_sim_indicator"),
+                "pinned_enabled", "unread_at_top_enabled", "mms_enabled", "show_sim_indicator",
+                "suggested_replies_enabled"),
             SettingsStore.RETIRED_KEYS
         )
     }

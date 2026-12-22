@@ -40,8 +40,6 @@
     <string name="settings_sim_label">شريحة %s</string>
     <string name="settings_notif_title">الإشعارات</string>
     <string name="settings_notif_subtitle">الصوت والتنبيهات</string>
-    <string name="settings_suggested_replies_title">الردود المقترحة</string>
-    <string name="settings_suggested_replies_subtitle">اقترح ردودًا بلمسة واحدة فوق مربع الرسالة وعلى الإشعار</string>
     <string name="settings_delivery_reports_title">تقارير التسليم</string>
     <string name="settings_delivery_reports_subtitle">معرفة متى يتم تسليم رسالة SMS</string>
     <string name="settings_theme_title">اختيار المظهر</string>
@@ -156,7 +154,7 @@
     <string name="settings_save">حفظ</string>
     <string name="settings_import">استيراد</string>
     <string name="settings_swipe_actions_change">تغيير</string>
-    <string name="settings_notif_footer">اختر الردود المقترحة هنا. تُضبط الأصوات، والمحادثات التي تُرسل إشعارات وطريقة ذلك، في إعدادات الإشعارات في Android.</string>
+    <string name="settings_notif_footer">تُضبط الأصوات، والمحادثات التي تُرسل إشعارات وطريقة ذلك، في إعدادات الإشعارات في Android.</string>
     <string name="settings_auto_delete_footer">تُمحى المحادثات والرسائل في المهملات والرسائل غير المرغوب فيها بعد الأيام التي تختارها. لا يُمحى شيء ما دام الحذف التلقائي متوقفًا.</string>
     <string name="settings_inbox_footer">اسحب محادثة في البريد الوارد إلى اليسار أو اليمين لتنفيذ الإجراء الذي تختاره هنا.</string>
     <string name="settings_periodic_backup_pin_note">تُشفَّر النسخ الاحتياطية التلقائية بهذا الرمز. احتفظ به جيدًا: بدونه لا يمكن استعادتها.</string>

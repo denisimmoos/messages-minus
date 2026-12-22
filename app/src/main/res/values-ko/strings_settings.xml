@@ -40,8 +40,6 @@
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">알림</string>
     <string name="settings_notif_subtitle">소리 및 알림</string>
-    <string name="settings_suggested_replies_title">추천 답장</string>
-    <string name="settings_suggested_replies_subtitle">메시지 입력창 위와 알림에 한 번의 탭으로 보낼 답장을 제안합니다</string>
     <string name="settings_delivery_reports_title">전달 보고서</string>
     <string name="settings_delivery_reports_subtitle">SMS 메시지가 전달된 시기를 확인하세요</string>
     <string name="settings_theme_title">테마 선택</string>
@@ -136,7 +134,7 @@
     <string name="settings_save">저장</string>
     <string name="settings_import">가져오기</string>
     <string name="settings_swipe_actions_change">변경</string>
-    <string name="settings_notif_footer">여기서 추천 답장을 선택하세요. 소리와 어떤 채팅이 어떻게 알릴지는 Android 알림 설정에서 정합니다.</string>
+    <string name="settings_notif_footer">소리와 어떤 채팅이 어떻게 알릴지는 Android 알림 설정에서 정합니다.</string>
     <string name="settings_auto_delete_footer">휴지통의 채팅과 메시지, 스팸은 선택한 일수가 지나면 지워집니다. 자동 삭제가 꺼져 있으면 아무것도 지워지지 않습니다.</string>
     <string name="settings_inbox_footer">받은편지함에서 채팅을 왼쪽이나 오른쪽으로 밀면 여기서 고른 동작을 실행합니다.</string>
     <string name="settings_periodic_backup_pin_note">자동 백업은 이 PIN으로 암호화됩니다. 잘 보관하세요. PIN 없이는 복원할 수 없습니다.</string>

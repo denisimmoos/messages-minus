@@ -24,7 +24,7 @@ class SettingsFooterStringsTest {
     private val footers = mapOf(
         "settings_notif_footer" to listOf(
             "settings_notif_title", "settings_notif_subtitle",
-            "settings_notif_manage_channels", "settings_suggested_replies_title",
+            "settings_notif_manage_channels",
         ),
         "settings_auto_delete_footer" to listOf(
             "settings_retention_title", "settings_retention_blocked",

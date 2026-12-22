@@ -26,8 +26,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -42,7 +40,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.combinedClickable
@@ -84,7 +81,6 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.rounded.Archive
-import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.Audiotrack
@@ -126,12 +122,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
@@ -144,7 +137,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -161,8 +153,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -192,20 +182,17 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.redpantyhose.messages_minus.AppViewModel
-import kotlin.math.abs
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.CalendarSystem
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.Message
 import com.redpantyhose.messages_minus.data.MessageGestureAction
 import com.redpantyhose.messages_minus.data.MessageGestures
 import com.redpantyhose.messages_minus.data.MessageSearch
-import com.redpantyhose.messages_minus.data.ReplySuggestion
 import com.redpantyhose.messages_minus.data.MmsSupport
-import com.redpantyhose.messages_minus.data.SettingsStore
 import com.redpantyhose.messages_minus.data.SimCard
 import com.redpantyhose.messages_minus.data.SimCards
 import com.redpantyhose.messages_minus.data.SimSwitcher
-import com.redpantyhose.messages_minus.data.SuggestedReplies
 import com.redpantyhose.messages_minus.sms.SmsSegments
 import com.redpantyhose.messages_minus.data.MessageLockCrypto
 import androidx.compose.ui.res.painterResource
@@ -228,15 +215,12 @@ import com.redpantyhose.messages_minus.ui.theme.onSelectedBubble
 import com.redpantyhose.messages_minus.ui.theme.outgoingBubble
 import com.redpantyhose.messages_minus.ui.theme.selectedBubble
 import java.io.File
-import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
@@ -952,10 +936,6 @@ fun ChatScreen(
 
     var showSchedulePicker by remember { mutableStateOf(false) }
     var showScheduleLate by remember { mutableStateOf(false) }
-    var scheduleStep by remember { mutableStateOf("date") }
-    var scheduledDateMillis by remember { mutableStateOf<Long?>(null) }
-    var scheduledHour by remember { mutableIntStateOf(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) }
-    var scheduledMinute by remember { mutableIntStateOf(Calendar.getInstance().get(Calendar.MINUTE)) }
 
     // sendAttempt (re)arms the countdown effect; Compose cancels the old one (#93)
     var sendAttempt by remember { mutableIntStateOf(0) }
@@ -1893,7 +1873,6 @@ fun ChatScreen(
                                     return@InputBar
                                 }
                                 if (addr.isBlank()) return@InputBar
-                                scheduleStep = "date"
                                 val exact = com.redpantyhose.messages_minus.data.PermissionProbe
                                     .exactAlarmsAllowed(context)
                                 if (com.redpantyhose.messages_minus.data.PermissionStatus.warnBeforeScheduling(exact)) {
@@ -1939,16 +1918,7 @@ fun ChatScreen(
                             SmsSegments.countEnabledFor(
                                 selectedSim?.mccMnc,
                                 selectedSim?.countryIso
-                            ),
-                        // Chips only while the field is empty and the thread is
-                        // waiting on us: a suggestion must never replace a
-                        // draft that is already being typed.
-                        suggestions = if (draft.isBlank()) {
-                            SuggestedReplies.forThread(messages, vm.settings.suggestedRepliesEnabled)
-                        } else {
-                            emptyList()
-                        },
-                        onSuggestion = { draft = context.getString(it.label) }
+                            )
                     )
                 } else {
                     AlphanumericNotice(address = chatAddress)
@@ -2112,7 +2082,7 @@ fun ChatScreen(
                                         msg.timestamp,
                                         is24HourFormat(context),
                                         stringResource(R.string.time_yesterday),
-                                        SettingsStore.calendarSystemOf(context)
+                                        CalendarSystem.forLanguage()
                                     ),
                                     style = MaterialTheme.typography.labelMedium.copy(
                                         fontWeight = ChatMetaWeight
@@ -2438,26 +2408,11 @@ fun ChatScreen(
         )
     }
     if (showSchedulePicker) {
-        ChatSchedulePicker(
-            visible = showSchedulePicker,
-            step = scheduleStep,
-            conversationId = conversationId,
-            address = convo?.address ?: "",
-            draft = draft,
-            scheduledDateMillis = scheduledDateMillis,
-            scheduledHour = scheduledHour,
-            scheduledMinute = scheduledMinute,
-            onDateSelected = { millis ->
-                scheduledDateMillis = millis
-                scheduleStep = "time"
-            },
-            onTimeSelected = { hour, minute ->
-                scheduledHour = hour
-                scheduledMinute = minute
-            },
+        SchedulePicker(
+            initial = remember { System.currentTimeMillis() },
             onSchedule = { ts ->
                 val text = draft.trim()
-                val addr = convo?.address ?: return@ChatSchedulePicker
+                val addr = convo?.address ?: return@SchedulePicker
                 vm.scheduleMessage(addr, text, ts, conversationId) { ok ->
                     if (!ok) {
                         Toast.makeText(
@@ -2469,7 +2424,7 @@ fun ChatScreen(
                         ts,
                         DateStyle.Day,
                         is24HourFormat(context),
-                        SettingsStore.calendarSystemOf(context)
+                        CalendarSystem.forLanguage()
                     )
                     Toast.makeText(context, context.getString(R.string.chat_scheduled_for, timeText), Toast.LENGTH_SHORT).show()
                     vm.saveDraft(conversationId, "")
@@ -2836,152 +2791,6 @@ internal fun ChatTopBar(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun ChatSchedulePicker(
-    visible: Boolean,
-    step: String,
-    conversationId: Long,
-    address: String,
-    draft: String,
-    scheduledDateMillis: Long?,
-    scheduledHour: Int,
-    scheduledMinute: Int,
-    onDateSelected: (millis: Long) -> Unit,
-    onTimeSelected: (hour: Int, minute: Int) -> Unit,
-    onSchedule: (millis: Long) -> Unit,
-    onDismiss: () -> Unit
-) {
-    if (!visible) return
-    val context = LocalContext.current
-    if (step == "date") {
-        val calendar = SettingsStore.calendarSystemOf(context)
-        var picked by remember(scheduledDateMillis) {
-            mutableStateOf(scheduledDateMillis ?: utcMidnightOfToday())
-        }
-        // 360dp is Material's date picker width: seven 48dp cells plus the
-        // picker's own 12dp side padding, exactly.
-        ScheduleDialog(onDismiss = onDismiss, maxWidth = 360.dp) {
-            Column {
-                CalendarDatePicker(
-                    utcMillis = picked,
-                    calendar = calendar,
-                    onPick = { picked = it }
-                )
-                // The grid speaks the reader's calendar; this says what the same
-                // day is called in Gregorian, for anyone reading both.
-                pickedDateInGregorian(picked, calendar)?.let { converted ->
-                    Text(
-                        stringResource(R.string.chat_schedule_gregorian_hint, converted),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
-                    )
-                }
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_cancel)) }
-                    TextButton(onClick = { onDateSelected(picked) }) {
-                        Text(stringResource(R.string.chat_next))
-                    }
-                }
-            }
-        }
-    } else if (step == "time") {
-        val timePickerState = rememberTimePickerState(
-            initialHour = scheduledHour,
-            initialMinute = scheduledMinute,
-            is24Hour = is24HourFormat(context)
-        )
-        ScheduleDialog(onDismiss = onDismiss, maxWidth = 400.dp) {
-            Column(
-                // The clock face is left-aligned inside its own 328dp box; without
-                // this the whole picker sat against the dialog's left edge and the
-                // AM/PM column was clipped on the right.
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    stringResource(R.string.chat_select_time),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 24.dp, top = 20.dp, bottom = 8.dp)
-                )
-                TimePicker(state = timePickerState)
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_cancel)) }
-                    TextButton(onClick = {
-                        onTimeSelected(timePickerState.hour, timePickerState.minute)
-                        onSchedule(
-                            com.redpantyhose.messages_minus.data.ScheduledTime.resolve(
-                                scheduledDateMillis ?: System.currentTimeMillis(),
-                                timePickerState.hour,
-                                timePickerState.minute
-                            )
-                        )
-                    }) { Text(stringResource(R.string.chat_schedule)) }
-                }
-            }
-        }
-    }
-}
-
-/**
- * The schedule picker's window, growing out of the bottom-right corner — the
- * corner the send button sits in — instead of fading in centred. A Material
- * `DatePickerDialog` cannot do that: its window is centred and does not expose a
- * transform origin, so the picker is drawn here and animated itself.
- */
-@Composable
-internal fun ScheduleDialog(
-    onDismiss: () -> Unit,
-    maxWidth: Dp = 420.dp,
-    content: @Composable () -> Unit
-) {
-    val reduceMotion = LocalReduceMotion.current
-    var shown by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { shown = true }
-    val scale by animateFloatAsState(
-        targetValue = if (shown) 1f else 0.35f,
-        animationSpec = motionTween(reduceMotion, Motion.DURATION_MEDIUM2),
-        label = "scheduleScale"
-    )
-    val fade by animateFloatAsState(
-        targetValue = if (shown) 1f else 0f,
-        animationSpec = motionTween(reduceMotion, Motion.DURATION_SHORT4),
-        label = "scheduleFade"
-    )
-    // usePlatformDefaultWidth = false: the platform caps dialog width below the
-    // seven columns the month grid needs, which clipped the last weekday. The
-    // Surface sets its own width instead.
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
-    ) {
-        Surface(
-            shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            modifier = Modifier
-                .fillMaxWidth(0.96f)
-                .widthIn(max = maxWidth)
-                .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-                alpha = fade
-                transformOrigin = TransformOrigin(1f, 1f)
-            }
-        ) {
-            content()
-        }
-    }
-}
-
 /** Locale-formatted number, LTR-isolated so RTL layouts don't reorder its groups. */
 fun formatPhoneNumber(
     raw: String,
@@ -3238,7 +3047,7 @@ internal fun MessageDetailsDialog(
     val toSelf = MessageDetails.direction(message.isMe) == MessageDetails.Direction.TO
     val context = LocalContext.current
     val is24Hour = is24HourFormat(context)
-    val calendar = SettingsStore.calendarSystemOf(context)
+    val calendar = CalendarSystem.forLanguage()
     val statusLabel = when (MessageDetails.status(message.status)) {
         MessageDetails.Status.SENDING -> stringResource(R.string.message_status_sending)
         MessageDetails.Status.DELIVERED -> stringResource(R.string.message_status_delivered)
@@ -3620,10 +3429,7 @@ internal fun InputBar(
     hasAttachments: Boolean = false,
     sims: List<SimCard> = emptyList(),
     currentSimId: Int = -1,
-    onCycleSim: () -> Unit = {},
-    /** One-tap replies shown above the field; empty hides the row (#483). */
-    suggestions: List<ReplySuggestion> = emptyList(),
-    onSuggestion: (ReplySuggestion) -> Unit = {}
+    onCycleSim: () -> Unit = {}
 ) {
     val draft by draftState
     val context = LocalContext.current
@@ -3648,13 +3454,6 @@ internal fun InputBar(
                 else Modifier.imeGuardedPadding()
             )
     ) {
-        if (suggestions.isNotEmpty()) {
-            SuggestionChips(
-                suggestions = suggestions,
-                onPick = onSuggestion,
-                modifier = Modifier.padding(horizontal = 12.dp)
-            )
-        }
         if (visibleSegmentCount != null) {
             val segmentCountDescription = stringResource(
                 R.string.chat_segment_count_desc,
@@ -3875,43 +3674,6 @@ internal fun InputBar(
                 modifier = Modifier.size(24.dp)
             )
         }
-        }
-    }
-}
-
-/**
- * The one-tap replies above the composer (#483). Tapping one puts its text in
- * the message box rather than sending it, so the user still sees what leaves
- * their phone.
- */
-@Composable
-internal fun SuggestionChips(
-    suggestions: List<ReplySuggestion>,
-    onPick: (ReplySuggestion) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        suggestions.forEach { suggestion ->
-            val label = stringResource(suggestion.label)
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(18.dp))
-                    .clickable { onPick(suggestion) }
-            ) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
-                )
-            }
         }
     }
 }

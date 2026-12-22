@@ -40,8 +40,6 @@
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">通知</string>
     <string name="settings_notif_subtitle">音效和提醒</string>
-    <string name="settings_suggested_replies_title">建議回覆</string>
-    <string name="settings_suggested_replies_subtitle">在訊息框上方和通知中提供一鍵回覆</string>
     <string name="settings_delivery_reports_title">送達報告</string>
     <string name="settings_delivery_reports_subtitle">追蹤 SMS 訊息是否已成功送達</string>
     <string name="settings_theme_title">選擇主題</string>
@@ -136,7 +134,7 @@
     <string name="settings_save">儲存</string>
     <string name="settings_import">匯入</string>
     <string name="settings_swipe_actions_change">更改</string>
-    <string name="settings_notif_footer">在這裡選擇建議回覆。提示音，以及哪些對話通知你、如何通知，在 Android 的通知設定中設定。</string>
+    <string name="settings_notif_footer">提示音，以及哪些對話通知你、如何通知，在 Android 的通知設定中設定。</string>
     <string name="settings_auto_delete_footer">垃圾桶中的對話和訊息以及垃圾訊息，會在你選擇的天數後清除。自動刪除關閉時不會清除任何內容。</string>
     <string name="settings_inbox_footer">在收件匣中向左或向右滑動對話，即可執行此處選擇的動作。</string>
     <string name="settings_periodic_backup_pin_note">自動備份使用此 PIN 加密。請妥善保管：沒有它將無法還原備份。</string>

@@ -57,20 +57,6 @@
     <string name="notif_send_fail">Échec de l\'envoi du message à %s. Appuyez pour réessayer.</string>
     <string name="notif_not_delivered">Message non remis</string>
     <string name="two_pane_empty">Choisissez une conversation pour l\'ouvrir ici</string>
-    <string name="suggestion_yes">Oui</string>
-    <string name="suggestion_no">Non</string>
-    <string name="suggestion_sure">Bien sûr.</string>
-    <string name="suggestion_let_me_check">Je vais vérifier.</string>
-    <string name="suggestion_youre_welcome">Je t\'en prie.</string>
-    <string name="suggestion_no_problem">Pas de problème.</string>
-    <string name="suggestion_on_my_way">Je suis sur le chemin.</string>
-    <string name="suggestion_almost_there">J\'y suis presque</string>
-    <string name="suggestion_calling_now">Je t\'appelle tout de suite</string>
-    <string name="suggestion_cant_talk">Je ne peux pas parler pour l\'instant</string>
-    <string name="suggestion_sounds_good">Ça me va</string>
-    <string name="suggestion_cant_make_it">Je ne pourrai pas venir</string>
-    <string name="suggestion_hello">Salut</string>
-    <string name="suggestion_got_it">Compris</string>
     <!-- Scheduled messages (#475) -->
     <string name="notif_scheduled_title">Messages planifiés</string>
     <string name="notif_scheduled_to">À %1$s</string>

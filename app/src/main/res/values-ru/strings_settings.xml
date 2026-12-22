@@ -40,8 +40,6 @@
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Уведомления</string>
     <string name="settings_notif_subtitle">Звук и оповещения</string>
-    <string name="settings_suggested_replies_title">Предлагаемые ответы</string>
-    <string name="settings_suggested_replies_subtitle">Предлагать ответы в одно касание над полем сообщения и в уведомлении</string>
     <string name="settings_delivery_reports_title">Отчёты о доставке</string>
     <string name="settings_delivery_reports_subtitle">Узнавать, когда SMS-сообщение доставлено</string>
     <string name="settings_theme_title">Выбрать тему</string>
@@ -146,7 +144,7 @@
     <string name="settings_save">Сохранить</string>
     <string name="settings_import">Импорт</string>
     <string name="settings_swipe_actions_change">ИЗМЕНИТЬ</string>
-    <string name="settings_notif_footer">Здесь выбираются варианты ответа. Звуки, а также какие чаты присылают уведомления и как, задаются в настройках уведомлений Android.</string>
+    <string name="settings_notif_footer">Звуки, а также какие чаты присылают уведомления и как, задаются в настройках уведомлений Android.</string>
     <string name="settings_auto_delete_footer">Чаты и сообщения в корзине, а также спам стираются через выбранное число дней. Пока автоудаление выключено, ничего не стирается.</string>
     <string name="settings_inbox_footer">Проведите по чату во входящих влево или вправо, чтобы выполнить выбранное здесь действие.</string>
     <string name="settings_periodic_backup_pin_note">Автоматические копии шифруются этим PIN-кодом. Сохраните его: без него их нельзя восстановить.</string>

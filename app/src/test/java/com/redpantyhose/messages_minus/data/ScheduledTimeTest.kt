@@ -27,6 +27,28 @@ class ScheduledTimeTest {
         )
     }
 
+    // --- what the pickers open on -----------------------------------------
+
+    @Test
+    fun thePickerOpensOnTheLocalDayInEveryZone() {
+        // 2026-09-29T02:00Z is still the 28th in Chicago and already the 29th in Kolkata.
+        val instant = LocalDate.of(2026, 9, 29).atTime(2, 0).toInstant(utc).toEpochMilli()
+        assertEquals(pickerValue(LocalDate.of(2026, 9, 28)), ScheduledTime.pickerDay(instant, chicago))
+        assertEquals(pickerValue(LocalDate.of(2026, 9, 29)), ScheduledTime.pickerDay(instant, kolkata))
+    }
+
+    @Test
+    fun openingAndConfirmingUnchangedKeepsAFutureSchedule() {
+        val scheduled = ScheduledTime.atTime(pickerValue(LocalDate.of(2026, 9, 28)), 16, 36, chicago)
+        val start = ScheduledTime.timeOfDay(scheduled, chicago)
+        assertEquals(
+            scheduled,
+            ScheduledTime.resolve(
+                ScheduledTime.pickerDay(scheduled, chicago), start.hour, start.minute, chicago, scheduled - 1
+            )
+        )
+    }
+
     // --- time-of-day -----------------------------------------------------
 
     @Test

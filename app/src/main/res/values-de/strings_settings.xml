@@ -42,8 +42,6 @@ Download: %1$s</string>
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Benachrichtigungen</string>
     <string name="settings_notif_subtitle">Ton und Benachrichtigungen</string>
-    <string name="settings_suggested_replies_title">Vorgeschlagene Antworten</string>
-    <string name="settings_suggested_replies_subtitle">Zeige Antworten mit einem Tippen oberhalb des Nachrichtenfensters und der Benachrichtigung</string>
     <string name="settings_delivery_reports_title">Zustellungsberichte</string>
     <string name="settings_delivery_reports_subtitle">Erfahren, wann eine SMS-Nachricht zugestellt wurde</string>
     <string name="settings_theme_title">Design wählen</string>
@@ -138,7 +136,7 @@ Download: %1$s</string>
     <string name="settings_save">Speichern</string>
     <string name="settings_import">Importieren</string>
     <string name="settings_swipe_actions_change">ÄNDERN</string>
-    <string name="settings_notif_footer">Hier wählen Sie die Antwortvorschläge. Töne sowie welche Chats benachrichtigen und wie, legen Sie in den Benachrichtigungseinstellungen von Android fest.</string>
+    <string name="settings_notif_footer">Töne sowie welche Chats benachrichtigen und wie, legen Sie in den Benachrichtigungseinstellungen von Android fest.</string>
     <string name="settings_auto_delete_footer">Chats und Nachrichten im Papierkorb sowie Spam werden nach den gewählten Tagen gelöscht. Solange das automatische Löschen aus ist, wird nichts gelöscht.</string>
     <string name="settings_inbox_footer">Wischen Sie einen Chat im Posteingang nach links oder rechts, um die hier gewählte Aktion auszuführen.</string>
     <string name="settings_periodic_backup_pin_note">Automatische Backups werden mit dieser PIN verschlüsselt. Bewahre sie gut auf: ohne sie lassen sie sich nicht wiederherstellen.</string>

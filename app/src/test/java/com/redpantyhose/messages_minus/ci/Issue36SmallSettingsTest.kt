@@ -43,7 +43,7 @@ class Issue36SmallSettingsTest {
     fun retiredKeysAreDroppedOnUpgradeAndTheRestIsKept() {
         // Restoring an old backup or upgrading an install that stored any of
         // these switches drops them; nothing else is touched.
-        val stored = retired.toSet() + setOf("theme_mode", "suggested_replies_enabled", "delivery_reports_enabled")
+        val stored = retired.toSet() + setOf("theme_mode", "delivery_reports_enabled")
         assertEquals(retired.sorted(), SettingsStore.staleKeys(stored).sorted())
     }
 

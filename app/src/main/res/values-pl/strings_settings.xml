@@ -40,8 +40,6 @@
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Powiadomienia</string>
     <string name="settings_notif_subtitle">Dźwięk i alerty</string>
-    <string name="settings_suggested_replies_title">Sugerowane odpowiedzi</string>
-    <string name="settings_suggested_replies_subtitle">Proponuj odpowiedzi jednym dotknięciem nad polem wiadomości i w powiadomieniu</string>
     <string name="settings_delivery_reports_title">Raporty dostarczenia</string>
     <string name="settings_delivery_reports_subtitle">Dowiedz się, kiedy wiadomość SMS została dostarczona</string>
     <string name="settings_theme_title">Wybierz motyw</string>
@@ -146,7 +144,7 @@
     <string name="settings_save">Zapisz</string>
     <string name="settings_import">Importuj</string>
     <string name="settings_swipe_actions_change">ZMIEŃ</string>
-    <string name="settings_notif_footer">Tutaj wybierzesz sugerowane odpowiedzi. Dźwięki oraz to, które czaty powiadamiają i jak, ustawisz w ustawieniach powiadomień Androida.</string>
+    <string name="settings_notif_footer">Dźwięki oraz to, które czaty powiadamiają i jak, ustawisz w ustawieniach powiadomień Androida.</string>
     <string name="settings_auto_delete_footer">Czaty i wiadomości w koszu oraz spam są usuwane po wybranej liczbie dni. Gdy automatyczne usuwanie jest wyłączone, nic nie jest usuwane.</string>
     <string name="settings_inbox_footer">Przesuń czat w skrzynce odbiorczej w lewo lub w prawo, aby wykonać wybraną tu czynność.</string>
     <string name="settings_periodic_backup_pin_note">Automatyczne kopie są szyfrowane tym kodem PIN. Zachowaj go: bez niego nie da się ich przywrócić.</string>

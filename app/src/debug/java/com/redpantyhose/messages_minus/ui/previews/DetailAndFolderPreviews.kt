@@ -33,7 +33,7 @@ import com.redpantyhose.messages_minus.ui.EmptyFolder
 import com.redpantyhose.messages_minus.ui.GroupedRowCard
 import com.redpantyhose.messages_minus.ui.ImportChoiceCard
 import com.redpantyhose.messages_minus.ui.PermanentDeleteConfirmDialog
-import com.redpantyhose.messages_minus.ui.ReschedulePicker
+import com.redpantyhose.messages_minus.ui.SchedulePicker
 import com.redpantyhose.messages_minus.ui.RowPosition
 import com.redpantyhose.messages_minus.ui.SettingsFooter
 import com.redpantyhose.messages_minus.ui.SettingsScaffold
@@ -384,8 +384,8 @@ private fun EmptyStatesPreview() {
 }
 
 @PreviewLightDark
-@Preview(name = "Reschedule picker", showBackground = true, widthDp = 380)
+@Preview(name = "Schedule picker", showBackground = true, widthDp = 380)
 @Composable
-private fun ReschedulePickerPreview() {
-    Stage { ReschedulePicker(timestamp = SAMPLE_TS, onDone = {}, onDismiss = {}) }
+private fun SchedulePickerPreview() {
+    Stage { SchedulePicker(initial = SAMPLE_TS, onSchedule = {}, onDismiss = {}) }
 }

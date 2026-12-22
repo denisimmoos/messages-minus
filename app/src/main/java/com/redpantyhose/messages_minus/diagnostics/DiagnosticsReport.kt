@@ -677,11 +677,11 @@ object DiagnosticsReport {
             locale = Locale.getDefault().toString(),
             timeZone = TimeZone.getDefault().id,
             themeMode = settings.themeMode,
-            calendar = "${settings.calendarSystem.storageValue} (from the phone's language)",
+            calendar = "${CalendarSystem.forLanguage().name.lowercase()} (from the phone's language)",
             calendarSample = formatDate(
                 CALENDAR_SAMPLE_MILLIS,
                 DateStyle.DayWithYear,
-                settings.calendarSystem,
+                CalendarSystem.forLanguage(),
                 Locale.getDefault(),
                 java.time.ZoneOffset.UTC
             ),

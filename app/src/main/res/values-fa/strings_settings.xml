@@ -40,8 +40,6 @@
     <string name="settings_sim_label">سیم‌کارت %s</string>
     <string name="settings_notif_title">اعلان‌ها</string>
     <string name="settings_notif_subtitle">صدا و هشدارها</string>
-    <string name="settings_suggested_replies_title">پاسخ‌های پیشنهادی</string>
-    <string name="settings_suggested_replies_subtitle">پاسخ‌های یک‌لمسی بالای کادر پیام و روی اعلان پیشنهاد شود</string>
     <string name="settings_delivery_reports_title">گزارش‌های تحویل</string>
     <string name="settings_delivery_reports_subtitle">بفهمید پیامک چه زمانی تحویل داده می‌شود</string>
     <string name="settings_theme_title">انتخاب پوسته</string>
@@ -136,7 +134,7 @@
     <string name="settings_save">ذخیره</string>
     <string name="settings_import">وارد کردن</string>
     <string name="settings_swipe_actions_change">تغییر</string>
-    <string name="settings_notif_footer">پاسخ‌های پیشنهادی را اینجا انتخاب کنید. صداها، و اینکه کدام گفتگوها و چگونه اعلان بدهند، در تنظیمات اعلان Android تعیین می‌شود.</string>
+    <string name="settings_notif_footer">صداها، و اینکه کدام گفتگوها و چگونه اعلان بدهند، در تنظیمات اعلان Android تعیین می‌شود.</string>
     <string name="settings_auto_delete_footer">گفتگوها و پیام‌های سطل زباله و هرزنامه‌ها پس از روزهایی که انتخاب می‌کنید پاک می‌شوند. تا وقتی حذف خودکار خاموش است، چیزی پاک نمی‌شود.</string>
     <string name="settings_inbox_footer">یک گفتگو را در صندوق ورودی به چپ یا راست بکشید تا کاری که اینجا انتخاب می‌کنید انجام شود.</string>
     <string name="settings_periodic_backup_pin_note">پشتیبان‌های خودکار با این پین رمزگذاری می‌شوند. آن را نگه دارید: بدون آن قابل بازیابی نیستند.</string>

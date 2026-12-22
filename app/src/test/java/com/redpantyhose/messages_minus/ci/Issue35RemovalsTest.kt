@@ -97,7 +97,7 @@ class Issue35RemovalsTest {
 
     @Test
     fun deadFlagKeysAreDroppedOnUpgrade() {
-        val stored = deadFlagKeys.toSet() + setOf("suggested_replies_enabled", "theme_mode")
+        val stored = deadFlagKeys.toSet() + setOf("delivery_reports_enabled", "theme_mode")
         assertEquals(deadFlagKeys.sorted(), SettingsStore.staleKeys(stored).sorted())
     }
 

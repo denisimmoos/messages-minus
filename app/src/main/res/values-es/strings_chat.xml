@@ -11,8 +11,6 @@
     <string name="chat_details">Detalles</string>
     <string name="chat_view_details">Ver detalles</string>
     <string name="chat_schedule">Programar</string>
-    <string name="chat_select_date">Seleccionar fecha</string>
-    <string name="chat_select_time">Seleccionar hora</string>
     <string name="chat_media_location">Ubicación</string>
     <string name="location_precision_warning">Cualquier destinatario puede ver esta ubicación con la precisión mostrada.</string>
     <string name="location_reload">Obtener una ubicación nueva</string>
@@ -77,10 +75,6 @@
     <string name="chat_sending_via">Enviando a través de %s</string>
     <string name="chat_switch_sim">Cambiar SIM</string>
     <string name="chat_scheduled_for">Programado para %s</string>
-    <string name="chat_schedule_gregorian_hint">Gregoriano: %1$s</string>
-    <string name="chat_schedule_previous_month">Mes anterior</string>
-    <string name="chat_schedule_next_month">Mes siguiente</string>
-    <string name="chat_schedule_choose_year">Elegir año</string>
     <string name="chat_schedule_failed">No se pudo programar el mensaje</string>
     <string name="chat_search_contacts">Buscar contactos</string>
     <string name="chat_add_people">Agregar personas</string>

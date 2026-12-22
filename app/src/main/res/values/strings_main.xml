@@ -61,20 +61,6 @@
     <string name="notif_send_fail">Couldn\'t send message to %s. Tap to retry.</string>
     <string name="notif_not_delivered">Message not delivered</string>
     <string name="two_pane_empty">Choose a conversation to open it here</string>
-    <string name="suggestion_yes">Yes</string>
-    <string name="suggestion_no">No</string>
-    <string name="suggestion_sure">Sure</string>
-    <string name="suggestion_let_me_check">Let me check</string>
-    <string name="suggestion_youre_welcome">You\'re welcome</string>
-    <string name="suggestion_no_problem">No problem</string>
-    <string name="suggestion_on_my_way">On my way</string>
-    <string name="suggestion_almost_there">Almost there</string>
-    <string name="suggestion_calling_now">Calling now</string>
-    <string name="suggestion_cant_talk">Can\'t talk now</string>
-    <string name="suggestion_sounds_good">Sounds good</string>
-    <string name="suggestion_cant_make_it">Can\'t make it</string>
-    <string name="suggestion_hello">Hey</string>
-    <string name="suggestion_got_it">Got it</string>
 
     <!-- Scheduled messages (#475) -->
     <string name="notif_scheduled_title">Scheduled message</string>

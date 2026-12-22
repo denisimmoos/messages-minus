@@ -11,8 +11,6 @@
     <string name="chat_details">جزئیات</string>
     <string name="chat_view_details">نمایش جزئیات</string>
     <string name="chat_schedule">زمان‌بندی</string>
-    <string name="chat_select_date">انتخاب تاریخ</string>
-    <string name="chat_select_time">انتخاب زمان</string>
     <string name="chat_media_location">موقعیت</string>
     <string name="location_precision_warning">هر کسی که این را برایش بفرستید می‌تواند این مکان را با دقت نمایش‌داده‌شده ببیند.</string>
     <string name="location_reload">دریافت موقعیت تازه</string>
@@ -78,10 +76,6 @@
     <string name="chat_sending_via">ارسال از طریق %s</string>
     <string name="chat_switch_sim">تغییر سیم‌کارت</string>
     <string name="chat_scheduled_for">زمان‌بندی‌شده برای %s</string>
-    <string name="chat_schedule_gregorian_hint">میلادی: %1$s</string>
-    <string name="chat_schedule_previous_month">ماه گذشته</string>
-    <string name="chat_schedule_next_month">ماه آینده</string>
-    <string name="chat_schedule_choose_year">انتخاب سال</string>
     <string name="chat_schedule_failed">پیام زمان‌بندی نشد</string>
     <string name="chat_search_contacts">جستجوی مخاطبان</string>
     <string name="chat_add_people">افزودن افراد</string>

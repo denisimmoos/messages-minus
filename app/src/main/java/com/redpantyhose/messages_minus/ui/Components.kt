@@ -30,7 +30,6 @@ import com.redpantyhose.messages_minus.ui.theme.Motion
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.CalendarSystem
-import com.redpantyhose.messages_minus.data.SettingsStore
 import com.redpantyhose.messages_minus.ui.theme.LocalReduceMotion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -420,7 +419,7 @@ fun formatListTime(
     ts: Long,
     now: Long = System.currentTimeMillis(),
     ctx: android.content.Context,
-    calendar: CalendarSystem = SettingsStore.calendarSystemOf(ctx)
+    calendar: CalendarSystem = CalendarSystem.forLanguage()
 ): String {
     if (ts <= 0) return ""
     return when {

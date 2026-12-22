@@ -40,8 +40,8 @@ class TextFieldStatesTest {
 
     @Test
     fun writingPutsTheCaretAtTheEnd() {
-        // Every write is a whole replacement (a restored draft, a suggested
-        // reply, a shared text): typing must go on after it, not before it.
+        // Every write is a whole replacement (a restored draft, a
+        // shared text): typing must go on after it, not before it.
         val state = TextFieldState()
         var text by state
         text = "On my way"

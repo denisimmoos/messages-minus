@@ -5,7 +5,6 @@ import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.util.Locale
 
 /** Google-Messages-like customization store. */
 class SettingsStore(context: Context) {
@@ -79,7 +78,6 @@ class SettingsStore(context: Context) {
         const val KEY_CJK_REPAIR_DONE = "cjk_repair_done"
         const val KEY_CP1252_REPAIR_DONE = "cp1252_repair_done"
         const val KEY_PHONE_REGION = "phone_region"
-        const val KEY_SUGGESTED_REPLIES = "suggested_replies_enabled"
         const val KEY_PERMANENT_DELETE = "permanent_delete_enabled"
         const val KEY_PERMANENT_DELETE_WARN = "permanent_delete_warn"
         const val KEY_REVERSE_SWIPE = "reverse_swipe_enabled"
@@ -110,7 +108,9 @@ class SettingsStore(context: Context) {
             "send_sound_enabled", "receive_sound_enabled",
             "notif_action_reply", "notif_action_mark_read",
             "highlight_links", "hide_links", "link_open_warning_enabled",
-            "pinned_enabled", "unread_at_top_enabled", "mms_enabled", "show_sim_indicator"
+            "pinned_enabled", "unread_at_top_enabled", "mms_enabled", "show_sim_indicator",
+            // Suggested replies removed after 1.3.0-beta.
+            "suggested_replies_enabled"
         )
 
         /** Per-conversation preferences of removed features: one key per chat. */
@@ -129,24 +129,11 @@ class SettingsStore(context: Context) {
         const val KEY_LAST_BACKUP_DETAIL = "last_backup_detail"
         const val DEFAULTS_DELIVERY = false
         const val DEFAULTS_SIM_SUBSCRIPTION_ID = -1
-
-        /**
-         * The calendar dates render in. There is no setting: it follows the
-         * phone's language, so Persian reads Jalali dates, Arabic Umm al-Qura
-         * and everyone else Gregorian.
-         */
-        @Suppress("UNUSED_PARAMETER")
-        fun calendarSystemOf(context: Context, locale: Locale = Locale.getDefault()): CalendarSystem =
-            CalendarSystem.forLanguage(locale)
     }
 
     var themeMode: String
         get() = themeFromStorage(prefs.getString(KEY_THEME, THEME_SYSTEM))
         set(v) { prefs.edit().putString(KEY_THEME, themeFromStorage(v)).apply(); _revision.value++ }
-
-    /** The calendar dates render in, from the phone's language; never [CalendarSystem.AUTO]. */
-    val calendarSystem: CalendarSystem
-        get() = CalendarSystem.forLanguage(Locale.getDefault())
 
     var deliveryReportsEnabled: Boolean
         get() = prefs.getBoolean(KEY_DELIVERY_REPORTS, DEFAULTS_DELIVERY)
@@ -353,10 +340,6 @@ class SettingsStore(context: Context) {
      * default: a wrong suggestion is worse than none, so the chips are opt-in
      * from Notifications settings, and off removes both places at once.
      */
-    var suggestedRepliesEnabled: Boolean
-        get() = prefs.getBoolean(KEY_SUGGESTED_REPLIES, false)
-        set(v) { prefs.edit().putBoolean(KEY_SUGGESTED_REPLIES, v).apply(); _revision.value++ }
-
     var permanentDeleteEnabled: Boolean
         get() = prefs.getBoolean(KEY_PERMANENT_DELETE, false)
         set(v) { prefs.edit().putBoolean(KEY_PERMANENT_DELETE, v).apply(); _revision.value++ }

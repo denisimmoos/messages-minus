@@ -26,7 +26,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.data.Message
-import com.redpantyhose.messages_minus.data.ReplySuggestion
 import com.redpantyhose.messages_minus.ui.LocationDialog
 import com.redpantyhose.messages_minus.data.SimCard
 import com.redpantyhose.messages_minus.data.SwipeAction
@@ -38,13 +37,11 @@ import com.redpantyhose.messages_minus.ui.BubblePosition
 import com.redpantyhose.messages_minus.ui.ChatBubble
 import com.redpantyhose.messages_minus.ui.DialogText
 import com.redpantyhose.messages_minus.ui.ReactionBar
-import com.redpantyhose.messages_minus.ui.SuggestionChips
 import com.redpantyhose.messages_minus.ui.ReactionChips
 import com.redpantyhose.messages_minus.ui.NewerDataDialog
 import com.redpantyhose.messages_minus.ui.InputBar
 import com.redpantyhose.messages_minus.ui.LocationDialog
 import com.redpantyhose.messages_minus.ui.MessageDetailsDialog
-import com.redpantyhose.messages_minus.ui.ScheduleDialog
 import com.redpantyhose.messages_minus.ui.ConversationAvatar
 import com.redpantyhose.messages_minus.ui.PersonAvatar
 import com.redpantyhose.messages_minus.ui.ProvideShimmer
@@ -536,48 +533,6 @@ private fun NewerDataPreview() {
 
 
 @PreviewLightDark
-@Preview(name = "Compose input bar, suggested replies", showBackground = true, widthDp = 380)
-@Composable
-private fun InputBarSuggestionsPreview() {
-    MessagesTheme(mode = "system") {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background)
-        ) {
-            InputBar(
-                draftState = TextFieldState(""),
-                placeholder = "Text message",
-                onSend = {},
-                onAttach = {},
-                suggestions = listOf(ReplySuggestion.YES, ReplySuggestion.NO)
-            )
-        }
-    }
-}
-
-@PreviewLightDark
-@Preview(name = "Reply suggestion chips", showBackground = true, widthDp = 380)
-@Composable
-private fun SuggestionChipsPreview() {
-    MessagesTheme(mode = "system") {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background)
-                .padding(12.dp)
-        ) {
-            SuggestionChips(
-                suggestions = listOf(
-                    ReplySuggestion.YES, ReplySuggestion.NO, ReplySuggestion.LET_ME_CHECK
-                ),
-                onPick = {}
-            )
-        }
-    }
-}
-
-@PreviewLightDark
 @Preview(name = "Skeleton rows", showBackground = true, widthDp = 380)
 @Composable
 private fun SkeletonRowsPreview() {
@@ -601,20 +556,6 @@ private fun DialogTextPreview() {
             Spacer(Modifier.height(12.dp))
             DialogText("This backup will not be encrypted.")
         }
-    }
-}
-
-
-/** The schedule picker's window: it grows out of the send button's corner. */
-@PreviewLightDark
-@Preview(name = "Schedule dialog", showBackground = true, widthDp = 360)
-@Composable
-private fun ScheduleDialogPreview() {
-    ScheduleDialog(onDismiss = {}) {
-        androidx.compose.material3.Text(
-            "Select date",
-            modifier = androidx.compose.ui.Modifier.padding(24.dp)
-        )
     }
 }
 
@@ -677,24 +618,3 @@ private fun ScheduledRowPreview() {
     }
 }
 
-@PreviewLightDark
-@Preview(name = "Schedule picker (date step)", showBackground = true, widthDp = 380, heightDp = 640)
-@Composable
-private fun ChatSchedulePickerPreview() {
-    Stage() {
-        com.redpantyhose.messages_minus.ui.ChatSchedulePicker(
-            visible = true,
-            step = "date",
-            conversationId = 1L,
-            address = "+15551230001",
-            draft = "See you tomorrow",
-            scheduledDateMillis = null,
-            scheduledHour = 9,
-            scheduledMinute = 0,
-            onDateSelected = {},
-            onTimeSelected = { _, _ -> },
-            onSchedule = {},
-            onDismiss = {}
-        )
-    }
-}

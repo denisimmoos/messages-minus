@@ -40,8 +40,6 @@
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Notifications</string>
     <string name="settings_notif_subtitle">Afficher les notifications de messages</string>
-    <string name="settings_suggested_replies_title">Réponses suggérées</string>
-    <string name="settings_suggested_replies_subtitle">Proposer des réponses en un clic au-dessus de la boîte de message et sur la notification</string>
     <string name="settings_delivery_reports_title">Rapports de livraison</string>
     <string name="settings_delivery_reports_subtitle">Savoir quand un message SMS est livré</string>
     <string name="settings_theme_title">Thème</string>
@@ -136,7 +134,7 @@
     <string name="settings_save">Enregistrer</string>
     <string name="settings_import">Importer</string>
     <string name="settings_swipe_actions_change">Changer</string>
-    <string name="settings_notif_footer">Choisissez ici les réponses suggérées. Les sons, et les conversations qui vous notifient et comment, se règlent dans les paramètres de notification d\'Android.</string>
+    <string name="settings_notif_footer">Les sons, et les conversations qui vous notifient et comment, se règlent dans les paramètres de notification d\'Android.</string>
     <string name="settings_auto_delete_footer">Les conversations et messages de la corbeille, et le spam, sont effacés après le nombre de jours choisi. Rien n\'est effacé tant que la suppression automatique est désactivée.</string>
     <string name="settings_inbox_footer">Balayez une conversation de la boîte de réception vers la gauche ou la droite pour lancer l\'action choisie ici.</string>
     <string name="settings_periodic_backup_pin_note">Les sauvegardes automatiques sont chiffrées avec ce code PIN. Conservez-le : sans lui, elles ne peuvent pas être restaurées.</string>

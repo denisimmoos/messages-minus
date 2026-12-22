@@ -40,8 +40,6 @@
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Notificações</string>
     <string name="settings_notif_subtitle">Som e alertas</string>
-    <string name="settings_suggested_replies_title">Respostas sugeridas</string>
-    <string name="settings_suggested_replies_subtitle">Oferecer respostas com um toque acima da caixa de mensagem e na notificação</string>
     <string name="settings_delivery_reports_title">Relatórios de entrega</string>
     <string name="settings_delivery_reports_subtitle">Saiba quando uma mensagem SMS é entregue</string>
     <string name="settings_theme_title">Escolher tema</string>
@@ -136,7 +134,7 @@
     <string name="settings_save">Salvar</string>
     <string name="settings_import">Importar</string>
     <string name="settings_swipe_actions_change">ALTERAR</string>
-    <string name="settings_notif_footer">Escolha aqui as respostas sugeridas. Os sons, e quais conversas notificam e como, são definidos nas configurações de notificação do Android.</string>
+    <string name="settings_notif_footer">Os sons, e quais conversas notificam e como, são definidos nas configurações de notificação do Android.</string>
     <string name="settings_auto_delete_footer">Conversas e mensagens na lixeira, e spam, são apagadas após os dias escolhidos. Nada é apagado enquanto a exclusão automática estiver desativada.</string>
     <string name="settings_inbox_footer">Deslize uma conversa da caixa de entrada para a esquerda ou a direita para fazer a ação escolhida aqui.</string>
     <string name="settings_periodic_backup_pin_note">Os backups automáticos são criptografados com este PIN. Guarde-o bem: sem ele não é possível restaurá-los.</string>

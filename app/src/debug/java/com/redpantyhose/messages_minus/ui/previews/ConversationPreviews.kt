@@ -3,10 +3,8 @@ package com.redpantyhose.messages_minus.ui.previews
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.rounded.Archive
 import androidx.compose.material.icons.rounded.Block
-import androidx.compose.material.icons.rounded.ChatBubble
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Drafts
 import androidx.compose.material.icons.rounded.MarkChatRead
@@ -27,7 +25,6 @@ import com.redpantyhose.messages_minus.ui.StartChatFab
 import com.redpantyhose.messages_minus.ui.SwipeActionDialog
 import com.redpantyhose.messages_minus.ui.MapProviderDialog
 import com.redpantyhose.messages_minus.data.MapProvider
-import com.redpantyhose.messages_minus.R
 
 /** The long-press action sheet, in both the destructive and the neutral tone. */
 @PreviewLightDark

@@ -25,10 +25,7 @@ enum class DateStyle(val skeleton: String) {
     DayWithFullWeekdayAndYear("yMMMMEEEEd"),
 
     /** Day, month and year: "Aug 2, 2024" / "2 août 2024". */
-    DayWithYear("yMMMd"),
-
-    /** Month and year alone, the schedule grid's header: "August 2024". */
-    MonthAndYear("yMMMM"),
+    DayWithYear("yMMMd")
 }
 
 /** Resolves a skeleton to a locale-specific pattern. Overridable so the caching

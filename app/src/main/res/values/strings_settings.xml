@@ -40,8 +40,6 @@
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Notifications</string>
     <string name="settings_notif_subtitle">Sound and alerts</string>
-    <string name="settings_suggested_replies_title">Suggested replies</string>
-    <string name="settings_suggested_replies_subtitle">Offer one-tap replies above the message box and on the notification</string>
     <string name="settings_delivery_reports_title">Delivery reports</string>
     <string name="settings_delivery_reports_subtitle">Find out when an SMS message is delivered</string>
     <string name="settings_theme_title">Choose theme</string>
@@ -137,7 +135,7 @@
     <string name="settings_save">Save</string>
     <string name="settings_import">Import</string>
     <string name="settings_swipe_actions_change">CHANGE</string>
-    <string name="settings_notif_footer">Choose suggested replies here. Sounds, and which chats notify you and how, are set in Android\'s notification settings.</string>
+    <string name="settings_notif_footer">Sounds, and which chats notify you and how, are set in Android\'s notification settings.</string>
     <string name="settings_auto_delete_footer">Chats and messages in Trash, and spam, are erased after the days you choose. Nothing is erased while Auto-delete is off.</string>
     <string name="settings_inbox_footer">Swipe a chat in the inbox to the left or right to run the action you pick here.</string>
     <string name="settings_periodic_backup_pin_note">Automatic backups are encrypted with this PIN. Keep it safe: without it they cannot be restored.</string>

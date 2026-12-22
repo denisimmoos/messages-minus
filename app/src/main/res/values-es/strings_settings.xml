@@ -40,8 +40,6 @@
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">Notificaciones</string>
     <string name="settings_notif_subtitle">Sonido y alertas</string>
-    <string name="settings_suggested_replies_title">Respuestas sugeridas</string>
-    <string name="settings_suggested_replies_subtitle">Ofrecer respuestas de un toque sobre el cuadro de mensaje y en la notificación</string>
     <string name="settings_delivery_reports_title">Informes de entrega</string>
     <string name="settings_delivery_reports_subtitle">Conoce cuándo se entrega un mensaje SMS</string>
     <string name="settings_theme_title">Elegir tema</string>
@@ -136,7 +134,7 @@
     <string name="settings_save">Guardar</string>
     <string name="settings_import">Importar</string>
     <string name="settings_swipe_actions_change">CAMBIAR</string>
-    <string name="settings_notif_footer">Aquí eliges las respuestas sugeridas. Los sonidos, y qué chats te avisan y cómo, se ajustan en la configuración de notificaciones de Android.</string>
+    <string name="settings_notif_footer">Los sonidos, y qué chats te avisan y cómo, se ajustan en la configuración de notificaciones de Android.</string>
     <string name="settings_auto_delete_footer">Los chats y mensajes de la papelera, y el spam, se borran tras los días que elijas. Mientras el borrado automático esté desactivado, no se borra nada.</string>
     <string name="settings_inbox_footer">Desliza un chat de la bandeja de entrada a la izquierda o a la derecha para hacer la acción que elijas aquí.</string>
     <string name="settings_periodic_backup_pin_note">Las copias automáticas se cifran con este PIN. Guárdalo bien: sin él no se pueden restaurar.</string>

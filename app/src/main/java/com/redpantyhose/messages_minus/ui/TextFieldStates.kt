@@ -13,8 +13,8 @@ internal operator fun TextFieldState.getValue(thisRef: Any?, property: KProperty
 /** Replaces the whole text and puts the caret at the end. */
 internal operator fun TextFieldState.setValue(thisRef: Any?, property: KProperty<*>, value: String) {
     if (value.contentEquals(text)) return
-    // A write replaces the whole text (a restored draft, a suggested reply, a
-    // cleared field), so the caret goes to the end and typing carries on there.
+    // A write replaces the whole text (a restored draft, a cleared
+    // field), so the caret goes to the end and typing carries on there.
     edit {
         replace(0, length, value)
         selection = TextRange(length)

@@ -26,8 +26,6 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TimePicker
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,12 +52,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.CalendarSystem
 import com.redpantyhose.messages_minus.data.ScheduledMessage
-import com.redpantyhose.messages_minus.data.ScheduledTime
-import com.redpantyhose.messages_minus.data.SettingsStore
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
 
 /**
  * Every scheduled message across all conversations, searchable by contact.
@@ -195,9 +189,9 @@ fun ScheduledMessagesScreen(
     }
 
     editing?.let { sm ->
-        ReschedulePicker(
-            timestamp = sm.timestamp,
-            onDone = { millis ->
+        SchedulePicker(
+            initial = sm.timestamp,
+            onSchedule = { millis ->
                 vm.rescheduleMessage(sm.id, millis)
                 editing = null
             },
@@ -293,7 +287,7 @@ internal fun ScheduledRow(
                             timestamp,
                             DateStyle.Day,
                             is24Hour,
-                            SettingsStore.calendarSystemOf(context)
+                            CalendarSystem.forLanguage()
                         ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -337,68 +331,5 @@ internal fun ScheduledRow(
                 )
             }
         }
-    }
-}
-
-/** Date + time sheets that re-arm an existing schedule. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun ReschedulePicker(timestamp: Long, onDone: (Long) -> Unit, onDismiss: () -> Unit) {
-    val context = LocalContext.current
-    val zone = ZoneId.systemDefault()
-    val current = Instant.ofEpochMilli(timestamp).atZone(zone)
-    var step by remember { mutableStateOf("date") }
-    var pickedDate by remember { mutableStateOf<java.time.LocalDate?>(null) }
-    var pickedMillis by remember {
-        mutableStateOf(
-            current.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
-        )
-    }
-
-    if (step == "date") {
-        // 360dp is Material's date picker width: seven 48dp cells plus the
-        // picker's own 12dp side padding, exactly.
-        ScheduleDialog(onDismiss = onDismiss, maxWidth = 360.dp) {
-            Column {
-                CalendarDatePicker(
-                    utcMillis = pickedMillis,
-                    calendar = SettingsStore.calendarSystemOf(context),
-                    onPick = { pickedMillis = it }
-                )
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_cancel)) }
-                    TextButton(onClick = {
-                        pickedDate = ScheduledTime.selectedDate(pickedMillis)
-                        step = "time"
-                    }) { Text(stringResource(R.string.chat_next)) }
-                }
-            }
-        }
-    } else {
-        val timePickerState = rememberTimePickerState(
-            initialHour = current.hour,
-            initialMinute = current.minute,
-            is24Hour = is24HourFormat(context)
-        )
-        AlertDialog(
-            onDismissRequest = onDismiss,
-            title = { Text(stringResource(R.string.chat_select_time)) },
-            text = { TimePicker(state = timePickerState) },
-            confirmButton = {
-                TextButton(onClick = {
-                    val day = pickedDate ?: current.toLocalDate()
-                    onDone(
-                        day.atTime(timePickerState.hour, timePickerState.minute)
-                            .atZone(zone).toInstant().toEpochMilli()
-                    )
-                }) { Text(stringResource(R.string.chat_schedule)) }
-            },
-            dismissButton = {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.chat_cancel)) }
-            }
-        )
     }
 }

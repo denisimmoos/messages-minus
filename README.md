@@ -177,9 +177,6 @@ Buttons on the notification, at most three, in that order. **OTP** copies the co
 
 **Sounds**\
 A sent message plays a short sound. The sound of a new message, or none, is set in Android: **Settings > Notifications > Manage in system settings**.
-
-**Suggested replies**\
-One-tap answers above the message box and on the notification.
 </details>
 
 ### Privacy

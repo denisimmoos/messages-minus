@@ -57,9 +57,6 @@ private const val DAYS_SPAM = "spam"
 fun NotificationSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
-    val revision by vm.settings.revision.collectAsStateWithLifecycle()
-
-    var suggestedReplies by remember(revision) { mutableStateOf(vm.settings.suggestedRepliesEnabled) }
 
     SettingsScaffold(
         title = stringResource(R.string.settings_notif_title),
@@ -67,17 +64,10 @@ fun NotificationSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     ) {
         SettingsGroup {
             SettingsRow(
-                position = RowPosition.FIRST,
+                position = RowPosition.SINGLE,
                 title = stringResource(R.string.settings_notif_manage_channels),
                 subtitle = stringResource(R.string.settings_notif_manage_channels_subtitle),
                 onClick = { openSystemChannelSettings(context) }
-            )
-            SettingsRow(
-                position = RowPosition.LAST,
-                title = stringResource(R.string.settings_suggested_replies_title),
-                subtitle = stringResource(R.string.settings_suggested_replies_subtitle),
-                checked = suggestedReplies,
-                onChecked = { suggestedReplies = it; vm.settings.suggestedRepliesEnabled = it }
             )
         }
 

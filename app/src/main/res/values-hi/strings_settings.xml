@@ -40,8 +40,6 @@
     <string name="settings_sim_label">SIM %s</string>
     <string name="settings_notif_title">सूचनाएँ</string>
     <string name="settings_notif_subtitle">ध्वनि और अलर्ट</string>
-    <string name="settings_suggested_replies_title">सुझाए गए जवाब</string>
-    <string name="settings_suggested_replies_subtitle">संदेश बॉक्स के ऊपर और सूचना पर एक टैप वाले जवाब सुझाएँ</string>
     <string name="settings_delivery_reports_title">डिलीवरी रिपोर्ट</string>
     <string name="settings_delivery_reports_subtitle">जानें कि SMS संदेश कब वितरित हुआ</string>
     <string name="settings_theme_title">थीम चुनें</string>
@@ -136,7 +134,7 @@
     <string name="settings_save">सहेजें</string>
     <string name="settings_import">आयात करें</string>
     <string name="settings_swipe_actions_change">बदलें</string>
-    <string name="settings_notif_footer">यहाँ सुझाए गए जवाब चुनें। ध्वनियाँ, और कौन-सी चैट सूचना दे और कैसे, यह Android की सूचना सेटिंग में तय होता है।</string>
+    <string name="settings_notif_footer">ध्वनियाँ, और कौन-सी चैट सूचना दे और कैसे, यह Android की सूचना सेटिंग में तय होता है।</string>
     <string name="settings_auto_delete_footer">ट्रैश में चैट और संदेश, और स्पैम, आपके चुने गए दिनों के बाद मिटा दिए जाते हैं। स्वतः हटाना बंद रहने पर कुछ नहीं मिटता।</string>
     <string name="settings_inbox_footer">इनबॉक्स में किसी चैट को बाएँ या दाएँ स्वाइप करें, ताकि यहाँ चुनी गई कार्रवाई हो।</string>
     <string name="settings_periodic_backup_pin_note">अपने-आप बनने वाले बैकअप इस पिन से एन्क्रिप्ट होते हैं। इसे संभालकर रखें: इसके बिना उन्हें वापस नहीं लाया जा सकता।</string>

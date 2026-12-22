@@ -102,13 +102,6 @@ class DatePatternsTest {
      * from Locale.getDefault() during class initialisation, so a per-app
      * language change left the process formatting in the old language forever.
      */
-    /** The schedule grid's header: the month alone, its year after it in English. */
-    @Test
-    fun theMonthLabelLeadsWithTheMonth() {
-        assertEquals("August 2024", dateFormatter(DateStyle.MonthAndYear, Locale.ENGLISH, resolver).format(sample))
-        assertEquals("2024年8月", dateFormatter(DateStyle.MonthAndYear, Locale.JAPANESE, resolver).format(sample))
-    }
-
     @Test
     fun switchingLocaleDoesNotReturnTheStaleFormatter() {
         val asFrench = dateFormatter(DateStyle.Day, Locale.FRENCH, resolver)

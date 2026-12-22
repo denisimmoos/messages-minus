@@ -2,6 +2,7 @@ package com.redpantyhose.messages_minus.data
 
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 
@@ -18,6 +19,15 @@ object ScheduledTime {
     /** The calendar day the user tapped, read out of the picker's UTC stamp. */
     fun selectedDate(selectedDateMillis: Long): LocalDate =
         Instant.ofEpochMilli(selectedDateMillis).atZone(ZoneOffset.UTC).toLocalDate()
+
+    /** The picker's stamp for the local day [timestamp] falls on. */
+    fun pickerDay(timestamp: Long, zone: ZoneId = ZoneId.systemDefault()): Long =
+        Instant.ofEpochMilli(timestamp).atZone(zone).toLocalDate()
+            .atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+
+    /** The local clock time the time picker opens on. */
+    fun timeOfDay(timestamp: Long, zone: ZoneId = ZoneId.systemDefault()): LocalTime =
+        Instant.ofEpochMilli(timestamp).atZone(zone).toLocalTime()
 
     /** The instant at [hour]:[minute] on the day [selectedDateMillis] represents. */
     fun atTime(

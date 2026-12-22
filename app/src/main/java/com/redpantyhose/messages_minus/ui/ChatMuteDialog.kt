@@ -25,8 +25,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
+import com.redpantyhose.messages_minus.data.CalendarSystem
 import com.redpantyhose.messages_minus.data.ChatMute
-import com.redpantyhose.messages_minus.data.SettingsStore
 
 /** "Off", "Until 15:42", "Until Mon, Dec 28, 14:42" or "Always". */
 fun chatMuteLabel(context: Context, mutedUntil: Long, now: Long): String =
@@ -43,7 +43,7 @@ fun chatMuteLabel(context: Context, mutedUntil: Long, now: Long): String =
                 label.at,
                 DateStyle.DayWithAbbrevWeekday,
                 android.text.format.DateFormat.is24HourFormat(context),
-                SettingsStore.calendarSystemOf(context)
+                CalendarSystem.forLanguage()
             )
         )
     }

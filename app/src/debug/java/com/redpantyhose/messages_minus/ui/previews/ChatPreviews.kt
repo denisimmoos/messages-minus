@@ -34,7 +34,6 @@ import com.redpantyhose.messages_minus.ui.SimPickerDialog
 import com.redpantyhose.messages_minus.ui.TextCopyDialog
 import com.redpantyhose.messages_minus.ui.ForwardPicker
 import com.redpantyhose.messages_minus.ui.ImagePreview
-import com.redpantyhose.messages_minus.ui.ProvideShimmer
 
 @PreviewLightDark
 @Preview(name = "Chat top bar", showBackground = true, widthDp = 380)
