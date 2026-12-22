@@ -9,10 +9,6 @@ import android.util.Log
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.data.Repository
 import com.redpantyhose.messages_minus.mms.transport.SystemMmsTransport
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 import java.io.File
 
 /** Confirms SMS/MMS delivery results and updates the stored message row. */
@@ -31,24 +27,18 @@ class SmsStatusReceiver : BroadcastReceiver() {
 
         val app = context.applicationContext as MessagesApplication
         val repo = app.repository
-        val pending = goAsync()
-        val wakeLock = ReceiverWakeLock.acquire(context, "sms-status")
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                when {
-                    action == SystemMmsTransport.ACTION_SEND_SENT -> mms(
-                        repo, context, intent, resultCodeSnapshot
-                    )
-                    action == ACTION_SMS_DELIVERED -> deliveredEvent(
-                        repo, context, intent, resultCodeSnapshot
-                    )
-                    else -> sentEvent(repo, context, intent, resultCodeSnapshot)
-                }
-            } catch (t: Throwable) {
-                Log.w(TAG, "status handling failed action=$action", t)
-            } finally {
-                wakeLock.safeRelease()
-                pending.finish()
+        finishInBackground(
+            context, "sms-status",
+            onError = { Log.w(TAG, "status handling failed action=$action", it) }
+        ) {
+            when {
+                action == SystemMmsTransport.ACTION_SEND_SENT -> mms(
+                    repo, context, intent, resultCodeSnapshot
+                )
+                action == ACTION_SMS_DELIVERED -> deliveredEvent(
+                    repo, context, intent, resultCodeSnapshot
+                )
+                else -> sentEvent(repo, context, intent, resultCodeSnapshot)
             }
         }
     }

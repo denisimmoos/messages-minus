@@ -2,7 +2,6 @@ package com.redpantyhose.messages_minus.diagnostics
 
 import android.Manifest
 import android.app.ActivityManager
-import android.app.role.RoleManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -13,7 +12,6 @@ import android.hardware.display.DisplayManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.StatFs
-import android.provider.Telephony
 import android.telephony.TelephonyManager
 import android.view.Display
 import com.redpantyhose.messages_minus.crash.CrashAppInfo
@@ -652,9 +650,7 @@ object DiagnosticsReport {
         settings: SettingsStore
     ): AppDetails {
         val defaultSms = try {
-            val rm = context.getSystemService(RoleManager::class.java)
-            (rm?.isRoleHeld(RoleManager.ROLE_SMS) ?: false) ||
-                Telephony.Sms.getDefaultSmsPackage(context) == context.packageName
+            com.redpantyhose.messages_minus.sms.DefaultSmsCheck.isDefault(context)
         } catch (_: Exception) {
             false
         }

@@ -8,10 +8,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.RemoteInput
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.data.SimSelection
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 class QuickReplyReceiver : BroadcastReceiver() {
 
@@ -24,42 +20,35 @@ class QuickReplyReceiver : BroadcastReceiver() {
         // fallback covers stale intents from before the id scheme changed
         val notificationId = intent.getIntExtra(EXTRA_NOTIF_ID, from.hashCode())
 
-        val pendingResult = goAsync()
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                val app = context.applicationContext as MessagesApplication
-                val repo = app.repository
+        finishInBackground(context, onError = { Log.w("QuickReply", "quick reply failed", it) }) {
+            val app = context.applicationContext as MessagesApplication
+            val repo = app.repository
 
-                // The notification knows the exact conversation and line;
-                // resolving by address alone filed group replies into the
-                // sender's private chat on the currently-selected SIM.
-                val convoId = com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveConversationId(
-                    intent.getLongExtra(EXTRA_CONVERSATION_ID, -1L),
-                    repo.conversationIdForAddress(address)
-                ) ?: repo.getOrCreateConversation(address)
-                // Validate whichever SIM wins against the ones present: a
-                // stale id (SIM swapped out) must fall back to the system
-                // default, not reach createForSubscriptionId.
-                val subId = SimSelection.effectiveForContext(
-                    com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveSubId(
-                        intent.getIntExtra(EXTRA_SUBSCRIPTION_ID, -1),
-                        repo.settings.simSubscriptionId
-                    ), context
-                )
-                if (ConversationSender.sendText(context, convoId, replyText, subId)) {
-                    try {
-                        NotificationManagerCompat.from(context).cancel(notificationId)
-                    } catch (_: SecurityException) {
-                    }
-                    // No writeSentToSystem here: the system Sent box write
-                    // belongs to SmsStatusReceiver.sent(), after the radio
-                    // confirms. Writing it at hand-off claimed a send the
-                    // network could still refuse.
+            // The notification knows the exact conversation and line;
+            // resolving by address alone filed group replies into the
+            // sender's private chat on the currently-selected SIM.
+            val convoId = com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveConversationId(
+                intent.getLongExtra(EXTRA_CONVERSATION_ID, -1L),
+                repo.conversationIdForAddress(address)
+            ) ?: repo.getOrCreateConversation(address)
+            // Validate whichever SIM wins against the ones present: a
+            // stale id (SIM swapped out) must fall back to the system
+            // default, not reach createForSubscriptionId.
+            val subId = SimSelection.effectiveForContext(
+                com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveSubId(
+                    intent.getIntExtra(EXTRA_SUBSCRIPTION_ID, -1),
+                    repo.settings.simSubscriptionId
+                ), context
+            )
+            if (ConversationSender.sendText(context, convoId, replyText, subId)) {
+                try {
+                    NotificationManagerCompat.from(context).cancel(notificationId)
+                } catch (_: SecurityException) {
                 }
-            } catch (t: Throwable) {
-                Log.w("QuickReply", "quick reply failed", t)
-            } finally {
-                pendingResult.finish()
+                // No writeSentToSystem here: the system Sent box write
+                // belongs to SmsStatusReceiver.sent(), after the radio
+                // confirms. Writing it at hand-off claimed a send the
+                // network could still refuse.
             }
         }
     }

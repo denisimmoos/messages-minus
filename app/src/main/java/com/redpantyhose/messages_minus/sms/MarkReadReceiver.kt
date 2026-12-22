@@ -6,10 +6,6 @@ import android.content.Intent
 import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import com.redpantyhose.messages_minus.MessagesApplication
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 class MarkReadReceiver : BroadcastReceiver() {
 
@@ -17,24 +13,15 @@ class MarkReadReceiver : BroadcastReceiver() {
         val address = intent.getStringExtra(EXTRA_ADDRESS) ?: return
         val notifId = intent.getIntExtra(EXTRA_NOTIF_ID, address.hashCode())
 
-        // goAsync: without it the process can be reaped the moment onReceive
-        // returns, before the mark-read below lands.
-        val pendingResult = goAsync()
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                val app = context.applicationContext as MessagesApplication
-                val repo = app.repository
-                val convoId = com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveConversationId(
-                    intent.getLongExtra(EXTRA_CONVERSATION_ID, -1L),
-                    repo.conversationIdForAddress(address)
-                )
-                convoId?.let { repo.markReadSuspend(it) }
-                NotificationManagerCompat.from(context).cancel(notifId)
-            } catch (t: Throwable) {
-                Log.w("MarkRead", "mark-read failed", t)
-            } finally {
-                pendingResult.finish()
-            }
+        finishInBackground(context, onError = { Log.w("MarkRead", "mark-read failed", it) }) {
+            val app = context.applicationContext as MessagesApplication
+            val repo = app.repository
+            val convoId = com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveConversationId(
+                intent.getLongExtra(EXTRA_CONVERSATION_ID, -1L),
+                repo.conversationIdForAddress(address)
+            )
+            convoId?.let { repo.markReadSuspend(it) }
+            NotificationManagerCompat.from(context).cancel(notifId)
         }
     }
 

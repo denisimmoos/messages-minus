@@ -275,7 +275,8 @@ class Lane6SecurityAuditTest {
         val probeBody = activity.substring(probeStart, probeStart + 600)
         assertTrue(
             "applyPrivacyModeProbe must refuse non-debuggable builds",
-            probeBody.contains("FLAG_DEBUGGABLE")
+            probeBody.contains("if (!isDebugBuild) return") &&
+                activity.contains("val isDebugBuild: Boolean get() = DevTools.shown(this)")
         )
         // L6-02: the app-unlock prompt must go through the CryptoObject proof.
         assertTrue(

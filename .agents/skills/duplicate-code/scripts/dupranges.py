@@ -1,10 +1,10 @@
 # Shows every copied block between two files, with the line range in each, using the same
-# filter as dups.py. Paths are relative to app/src/main/java/com/anindra/messages/.
+# filter as dups.py. Paths are relative to app/src/main/java/com/redpantyhose/messages_minus/.
 # Run from the repo root: python3 <this file> ui/SettingsScreen.kt ui/InboxSettingsScreen.kt
 import re
 import sys
 
-ROOT = 'app/src/main/java/com/anindra/messages/'
+ROOT = 'app/src/main/java/com/redpantyhose/messages_minus/'
 WINDOW = 10
 SKIP_PREFIXES = ('//', '*', '/*', 'import ', 'package ', '@')
 SKIP_LINES = ('}', '{', '})', ')', '},')

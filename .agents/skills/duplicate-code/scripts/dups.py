@@ -6,7 +6,7 @@ import collections
 import os
 import re
 
-ROOT = 'app/src/main/java/com/anindra/messages'
+ROOT = 'app/src/main/java/com/redpantyhose/messages_minus'
 WINDOW = 10
 SKIP_PREFIXES = ('//', '*', '/*', 'import ', 'package ', '@')
 SKIP_LINES = ('}', '{', '})', ')', '},')

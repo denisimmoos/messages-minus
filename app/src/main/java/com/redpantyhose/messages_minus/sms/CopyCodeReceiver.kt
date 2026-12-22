@@ -9,10 +9,6 @@ import androidx.core.app.NotificationManagerCompat
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.SensitiveClipboard
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 /**
  * The OTP and Copy buttons on a message notification: put the code, or the
@@ -36,20 +32,13 @@ class CopyCodeReceiver : BroadcastReceiver() {
         ).show()
         NotificationManagerCompat.from(context).cancel(notifId)
 
-        val pendingResult = goAsync()
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                val repo = (context.applicationContext as MessagesApplication).repository
-                val convoId = com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveConversationId(
-                    intent.getLongExtra(EXTRA_CONVERSATION_ID, -1L),
-                    address?.let { repo.conversationIdForAddress(it) }
-                )
-                convoId?.let { repo.markReadSuspend(it) }
-            } catch (t: Throwable) {
-                Log.w("CopyCode", "mark-read after copy failed", t)
-            } finally {
-                pendingResult.finish()
-            }
+        finishInBackground(context, onError = { Log.w("CopyCode", "mark-read after copy failed", it) }) {
+            val repo = (context.applicationContext as MessagesApplication).repository
+            val convoId = com.redpantyhose.messages_minus.data.NotificationActionExtras.resolveConversationId(
+                intent.getLongExtra(EXTRA_CONVERSATION_ID, -1L),
+                address?.let { repo.conversationIdForAddress(it) }
+            )
+            convoId?.let { repo.markReadSuspend(it) }
         }
     }
 

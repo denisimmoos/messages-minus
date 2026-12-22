@@ -65,22 +65,24 @@ internal object MessageImageFetcher : Fetcher.Factory<CoilUri> {
         override suspend fun fetch(): FetchResult? = null
     }
 
+    /** The authority and path segments of a `content://` uri; null for any other. */
+    private fun contentPath(uri: String): Pair<String?, List<String>>? {
+        val parsed = runCatching { java.net.URI(uri) }.getOrNull()?.takeIf { it.scheme == "content" } ?: return null
+        return parsed.authority to (parsed.path ?: return null).trim('/').split('/')
+    }
+
     /** `content://mms/part/<id>` — immutable once the part exists. */
     internal fun isMmsPart(uri: String): Boolean {
-        val parsed = runCatching { java.net.URI(uri) }.getOrNull() ?: return false
-        val segments = parsed.path?.trim('/')?.split('/') ?: return false
-        return parsed.scheme == "content" &&
-            parsed.authority == "mms" &&
+        val (authority, segments) = contentPath(uri) ?: return false
+        return authority == "mms" &&
             segments.firstOrNull() == "part" &&
             segments.size >= 2
     }
 
     /** `content://<contacts authority>/contacts/<id>/photo`. */
     internal fun isContactPhoto(uri: String): Boolean {
-        val parsed = runCatching { java.net.URI(uri) }.getOrNull() ?: return false
-        val segments = parsed.path?.trim('/')?.split('/') ?: return false
-        return parsed.scheme == "content" &&
-            segments.size == 3 &&
+        val (_, segments) = contentPath(uri) ?: return false
+        return segments.size == 3 &&
             segments[0] == "contacts" &&
             segments[1].toLongOrNull() != null &&
             segments[2] == "photo"
@@ -107,6 +109,29 @@ internal object MessageImageFetcher : Fetcher.Factory<CoilUri> {
 
     private const val MAX_CACHE_BYTES = 64L * 1024 * 1024
 
+    internal fun isCached(file: File): Boolean = file.isFile && file.length() > 0
+
+    /** Copies [stream] into [file] through a temporary file, so a reader never
+     *  sees half a picture, then keeps the folder bounded. */
+    internal fun writeCache(file: File, stream: java.io.InputStream) {
+        val folder = file.absoluteFile.parentFile ?: return stream.close()
+        folder.mkdirs()
+        val temp = File.createTempFile("source_", ".tmp", folder)
+        try {
+            stream.use { input -> temp.outputStream().use { out -> input.copyTo(out) } }
+            temp.renameTo(file)
+        } finally {
+            temp.delete()
+        }
+        pruneCache(folder)
+    }
+
+    private fun diskResult(file: File, mimeType: String?): FetchResult = SourceFetchResult(
+        source = ImageSource(file.toOkioPath(), FileSystem.SYSTEM),
+        mimeType = mimeType,
+        dataSource = DataSource.DISK
+    )
+
     private class MmsPartFetcher(
         private val uri: Uri,
         private val options: Options
@@ -117,31 +142,18 @@ internal object MessageImageFetcher : Fetcher.Factory<CoilUri> {
             val partId = uri.pathSegments.getOrNull(1) ?: return@withContext null
             val file = mmsCacheFile(context.cacheDir, partId)
             val started = System.currentTimeMillis()
-            val cached = file.isFile && file.length() > 0
+            val cached = isCached(file)
             if (!cached) {
-                file.parentFile?.mkdirs()
-                val temp = File.createTempFile("mms_part_$partId", ".tmp", file.parentFile)
-                try {
-                    val stream = context.contentResolver.openInputStream(uri)
-                        ?: return@withContext null
-                    stream.use { input -> temp.outputStream().use { out -> input.copyTo(out) } }
-                    temp.renameTo(file)
-                } finally {
-                    temp.delete()
-                }
-                pruneCache(file.parentFile ?: return@withContext null)
+                val stream = context.contentResolver.openInputStream(uri) ?: return@withContext null
+                writeCache(file, stream)
             }
-            if (!file.isFile || file.length() == 0L) return@withContext null
+            if (!isCached(file)) return@withContext null
             android.util.Log.d(
                 TAG,
                 "kind=mms part=$partId cached=$cached bytes=${file.length()} " +
                     "ms=${System.currentTimeMillis() - started}"
             )
-            SourceFetchResult(
-                source = ImageSource(file.toOkioPath(), FileSystem.SYSTEM),
-                mimeType = context.contentResolver.getType(uri),
-                dataSource = DataSource.DISK
-            )
+            diskResult(file, context.contentResolver.getType(uri))
         }
     }
 
@@ -161,7 +173,7 @@ internal object MessageImageFetcher : Fetcher.Factory<CoilUri> {
                 // by the provider's photo id alone, so a resume reuses it.
                 uri.fragment?.removePrefix("v=")?.substringBefore("-r")
             )
-            val cached = file.isFile && file.length() > 0
+            val cached = isCached(file)
             if (!cached) {
                 val thumbnail = runCatching {
                     ContactsContract.Contacts.openContactPhotoInputStream(
@@ -174,27 +186,15 @@ internal object MessageImageFetcher : Fetcher.Factory<CoilUri> {
                     context.contentResolver.openInputStream(uri)
                 }.getOrNull()
                     ?: return@withContext null
-                file.parentFile?.mkdirs()
-                val temp = File.createTempFile("contact_", ".tmp", file.parentFile)
-                try {
-                    stream.use { input -> temp.outputStream().use { out -> input.copyTo(out) } }
-                    temp.renameTo(file)
-                } finally {
-                    temp.delete()
-                }
-                pruneCache(file.parentFile ?: return@withContext null)
+                writeCache(file, stream)
             }
-            if (!file.isFile || file.length() == 0L) return@withContext null
+            if (!isCached(file)) return@withContext null
             android.util.Log.d(
                 TAG,
                 "kind=contact cached=$cached bytes=${file.length()} " +
                     "ms=${System.currentTimeMillis() - started}"
             )
-            SourceFetchResult(
-                source = ImageSource(file.toOkioPath(), FileSystem.SYSTEM),
-                mimeType = "image/*",
-                dataSource = DataSource.DISK
-            )
+            diskResult(file, "image/*")
         }
 
         /** `contacts/<id>/photo` -> `contacts/<id>`, keeping the URI's authority. */

@@ -317,7 +317,8 @@ class Lane8TelephonyTest {
     @Test
     fun statusHandlingCatchesThrowableClassifiesAndArmsTheBoundedRecheck() {
         val status = src("sms/SmsStatusReceiver.kt")
-        assertTrue(status.contains("catch (t: Throwable)"))
+        assertTrue(status.contains("finishInBackground("))
+        assertTrue(src("sms/ReceiverWork.kt").contains("catch (t: Throwable)"))
         assertTrue(status.contains("SendRetryPolicy.classify(resultCode)"))
         assertTrue(status.contains("SendSettlement.sent(recorded.all)"))
         assertTrue(status.contains("SendRecheckScheduler.start(context, messageId)"))
@@ -329,9 +330,12 @@ class Lane8TelephonyTest {
 
     @Test
     fun markReadAndWakeLockSurviveTheReceiverWindow() {
-        val markRead = src("sms/MarkReadReceiver.kt")
-        assertTrue(markRead.contains("goAsync()"))
-        assertTrue(markRead.contains("pendingResult.finish()"))
+        assertTrue(src("sms/MarkReadReceiver.kt").contains("finishInBackground("))
+        val work = src("sms/ReceiverWork.kt")
+        assertTrue(work.contains("goAsync()"))
+        val cleanup = work.substringAfter("} finally {")
+        assertTrue(cleanup.contains("wakeLock.safeRelease()"))
+        assertTrue(cleanup.contains("pendingResult.finish()"))
         assertTrue(src("sms/ReceiverWakeLock.kt").contains("Chunk note"))
     }
 

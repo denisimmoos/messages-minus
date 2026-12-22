@@ -7,10 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.redpantyhose.messages_minus.MessagesApplication
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 /**
  * Wakes the app when the next "delete after a time" message comes due. One
@@ -20,15 +16,8 @@ class SenderCleanupAlarm : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ACTION_CLEANUP) return
-        val pendingResult = goAsync()
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                (context.applicationContext as MessagesApplication).repository.applySenderCleanup()
-            } catch (t: Throwable) {
-                Log.w(TAG, "cleanup pass failed", t)
-            } finally {
-                pendingResult.finish()
-            }
+        finishInBackground(context, onError = { Log.w(TAG, "cleanup pass failed", it) }) {
+            (context.applicationContext as MessagesApplication).repository.applySenderCleanup()
         }
     }
 

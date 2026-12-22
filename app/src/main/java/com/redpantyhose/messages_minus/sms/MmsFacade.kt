@@ -1,7 +1,6 @@
 package com.redpantyhose.messages_minus.sms
 
 import android.content.Context
-import android.telephony.TelephonyManager
 import com.redpantyhose.messages_minus.data.SimCards
 import com.redpantyhose.messages_minus.mms.Mms
 import com.redpantyhose.messages_minus.mms.RoamingAwareAutoDownload
@@ -102,7 +101,7 @@ internal object MmsFacade {
             carrierProfiles = profiles,
             autoDownload = RoamingAwareAutoDownload(
                 enabled = { true },
-                roaming = { subscriptionId -> isRoaming(app, subscriptionId) },
+                roaming = { subscriptionId -> MmsDownloader.isRoaming(app, subscriptionId) },
             ),
             carrierConfig = CarrierProfileStore.platformSource(app),
             diagnostics = diagnostics,
@@ -118,16 +117,6 @@ internal object MmsFacade {
         }
         (card ?: cards.firstOrNull())?.number?.takeIf { it.isNotBlank() }
     }.getOrNull()
-
-
-    @Suppress("DEPRECATION")
-    private fun isRoaming(context: Context, subscriptionId: Int): Boolean = runCatching {
-        val manager = context.getSystemService(TelephonyManager::class.java)
-            ?: return@runCatching false
-        val forSubscription =
-            if (subscriptionId > 0) manager.createForSubscriptionId(subscriptionId) else manager
-        forSubscription.isNetworkRoaming
-    }.getOrDefault(false)
 
     /**
      * The destination an announced message is fetched into.

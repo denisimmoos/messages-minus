@@ -13,7 +13,6 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.provider.Telephony
 import android.app.role.RoleManager
 import kotlinx.coroutines.withContext
 import androidx.activity.compose.setContent
@@ -59,6 +58,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.redpantyhose.messages_minus.data.AddressIdentity
 import com.redpantyhose.messages_minus.data.Conversation
+import com.redpantyhose.messages_minus.ui.DevTools
 import com.redpantyhose.messages_minus.ui.theme.Motion
 import com.redpantyhose.messages_minus.R
 import androidx.compose.ui.res.stringResource
@@ -710,12 +710,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /**
-     * Adds [addresses] to a conversation from the Add-people picker. People
-     * added to a group join that group; people added to a 1:1 start a new group
-     * thread, so the private history between the two stays put. [onReady]
-     * receives the group's conversation id.
-     */
     /** New group: create the thread from the picked people and open it. */
     fun createGroup(addresses: List<String>, onReady: (Long) -> Unit) {
         scope.launch(Dispatchers.IO) {
@@ -724,6 +718,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /**
+     * Adds [addresses] to a conversation from the Add-people picker. People
+     * added to a group join that group; people added to a 1:1 start a new group
+     * thread, so the private history between the two stays put. [onReady]
+     * receives the group's conversation id.
+     */
     fun finishAddPeople(conversationId: Long, addresses: List<String>, onReady: (Long) -> Unit) {
         scope.launch(Dispatchers.IO) {
             val id = if (repo.isGroup(conversationId)) {
@@ -1396,24 +1396,11 @@ class MainActivity : FragmentActivity() {
         appLockEnabled = bootVm.settings.appLockEnabled
 
         // Script hooks: --es set_theme dark|light|system, --ez open_settings true, --ez privacy_mode true|false
-        // Debug builds only, like every other probe: these extras persistently
-        // write settings, and both activities are exported, so without the
-        // gate any installed app could flip the user's theme/privacy mode.
-        if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
-            when (intent.getStringExtra("set_theme")) {
-                "dark", "light", "system" -> bootVm.themeMode = intent.getStringExtra("set_theme")!!
-            }
-        }
+        applyThemeProbe(intent, bootVm)
         applyPrivacyModeProbe(intent, bootVm)
         applyLockSessionProbe(intent)
         applyWidgetProbe(intent, bootVm)
-        if (intent.getBooleanExtra("open_settings", false)) navRoute = "settings"
-        com.redpantyhose.messages_minus.widget.WidgetRoute.forExtras(
-            intent.getBooleanExtra(com.redpantyhose.messages_minus.widget.WidgetIntents.EXTRA_OPEN_INBOX, false),
-            intent.getBooleanExtra(com.redpantyhose.messages_minus.widget.WidgetIntents.EXTRA_OPEN_NEW_MESSAGE, false)
-        )?.let { navRoute = it }
-        applyConversationRoute(intent)
-        applyShareIntent(intent)
+        applyRoute(intent)
 
         setContent {
             val vm: AppViewModel = viewModel()
@@ -2089,11 +2076,7 @@ class MainActivity : FragmentActivity() {
         return q.takeUnless { it.isBlank() || AddressIdentity.isNumberQuery(it) }
     }
 
-    /** True when this app is the default SMS handler: the role itself, or the
-     *  legacy setting on builds whose role manager is unavailable. */
-    private fun smsRoleHeld(): Boolean =
-        getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_SMS) == true ||
-            Telephony.Sms.getDefaultSmsPackage(this) == packageName
+    private fun smsRoleHeld(): Boolean = com.redpantyhose.messages_minus.sms.DefaultSmsCheck.isDefault(this)
 
     /** Routes that cannot do their job without the address book. */
     private val CONTACTS_ROUTES = setOf("new", "details", "add-people")
@@ -2186,14 +2169,22 @@ class MainActivity : FragmentActivity() {
         super.onPause()
     }
 
+    /** The probes below are for debug builds only: this activity is exported, so
+     *  without the gate any installed app could drive them. */
+    private val isDebugBuild: Boolean get() = DevTools.shown(this)
+
+    private fun applyThemeProbe(intent: Intent, vm: AppViewModel) {
+        if (!isDebugBuild) return
+        val theme = intent.getStringExtra("set_theme") ?: return
+        if (theme in setOf("dark", "light", "system")) vm.themeMode = theme
+    }
+
     /** Debug builds only: `--ez fake_dual_sim true` makes the app see two fake
      *  SIMs so the dual-SIM UI can be tested on the single-SIM emulator. */
     private fun applyFakeDualSim(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
         com.redpantyhose.messages_minus.data.SimCards.setDebugOverride(
             intent.getBooleanExtra("fake_dual_sim", false),
-            debuggable
+            isDebugBuild
         )
     }
 
@@ -2203,9 +2194,7 @@ class MainActivity : FragmentActivity() {
      *  photo picker (the comparison AVDs have none). `--esa` is the spelling
      *  that carries several URIs; a single `--es` is accepted as well. */
     private fun applyMmsStageProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         val media: List<String> = intent.getStringArrayExtra("mms_stage")?.toList()
             ?: intent.getStringExtra("mms_stage")?.split(',')
             ?: return
@@ -2222,9 +2211,7 @@ class MainActivity : FragmentActivity() {
      *  sends a single MMS so the PDU/outbox hand-off can be asserted on an
      *  emulator, which has no MMSC to actually deliver to. */
     private fun applyMmsProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         val media = intent.getStringExtra("mms_probe") ?: return
         val to = intent.getStringExtra("mms_probe_to") ?: return
         val vm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class.java]
@@ -2237,9 +2224,7 @@ class MainActivity : FragmentActivity() {
      *  MMSC to produce a real one. `[--ei mms_recheck_probe_row <pdu id>]` aims it
      *  at a real row, for a late completion after the row was given up on (#613). */
     private fun applyMmsRecheckProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         val code = intent.getIntExtra("mms_recheck_probe", 0)
         if (code == 0) return
         val row = intent.getIntExtra("mms_recheck_probe_row", 0).toLong()
@@ -2269,9 +2254,7 @@ class MainActivity : FragmentActivity() {
      *  download notice early so #641's unanswered transfer can be observed. An
      *  emulator has no MMSC and no line, so nothing else can produce a 504. */
     private fun applyMmsDownloadProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         if (!intent.getBooleanExtra("mms_download_probe", false)) return
         val rowId = intent.getIntExtra("mms_download_probe_row", 0).toLong()
         val failures = intent.getIntExtra("mms_download_fail_next", 0)
@@ -2292,9 +2275,7 @@ class MainActivity : FragmentActivity() {
      *  runs the backup restore so the end-to-end path can be asserted on an
      *  emulator, where the SAF picker is not scriptable. */
     private fun applyBackupProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         val uri = intent.getStringExtra("backup_probe") ?: return
         val pin = intent.getStringExtra("backup_probe_pin")
         val mode = if (intent.getStringExtra("backup_probe_mode") == "merge") {
@@ -2317,9 +2298,7 @@ class MainActivity : FragmentActivity() {
      *  runs a PIN backup (PIN 135790) so a regression script can observe the retry and
      *  backoff path; N forces the first N destination writes to fail. */
     private fun applyBackupExportProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         if (!intent.getBooleanExtra("backup_export_probe", false)) return
         val failFirst = intent.getIntExtra("backup_fail_first", 0)
         if (failFirst > 0) com.redpantyhose.messages_minus.data.TransferRetry.injectFailures(failFirst)
@@ -2340,9 +2319,7 @@ class MainActivity : FragmentActivity() {
      *  keyboard — the standing way to reproduce that on an emulator whose own
      *  report is honest. */
     private fun applyImeProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         intent.getIntExtra("ime_probe_reported_bottom", 0).takeIf { it > 0 }?.let {
             com.redpantyhose.messages_minus.ui.ImeGuard.debugReportedBottomPx = it
         }
@@ -2351,9 +2328,7 @@ class MainActivity : FragmentActivity() {
     /** Debug builds only: `--es transfer_log_probe` logs the stored runs, so a
      *  regression script can assert on a transfer that the UI drove itself. */
     private fun applyTransferLogProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         if (!intent.getBooleanExtra("transfer_log_probe", false)) return
         val vm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class]
         vm.dumpTransferLog { entries -> vm.logTransferEntries(entries) }
@@ -2365,9 +2340,7 @@ class MainActivity : FragmentActivity() {
      * biometric prompt (an emulator has no enrolled fingerprint).
      */
     private fun applyLockSessionProbe(intent: Intent) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         when (intent.getStringExtra("lock_session_probe")) {
             "unlock" -> {
                 com.redpantyhose.messages_minus.data.LockSession.grant()
@@ -2388,26 +2361,16 @@ class MainActivity : FragmentActivity() {
         // Debug builds only: this probe persistently writes a privacy setting
         // from an exported activity, so any installed app could otherwise
         // switch Privacy mode off without the user opening Settings.
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         if (intent.hasExtra("privacy_mode")) {
             (application as com.redpantyhose.messages_minus.MessagesApplication).repository.settings.privacyModeEnabled =
                 intent.getBooleanExtra("privacy_mode", false)
         }
     }
 
-    /**
-     * Debug builds only: `--es app_lock_probe enable|disable` sets App lock
-     * without the credential check the settings toggle goes through, so a script
-     * can drive the gate on an emulator that has no fingerprint or PIN enrolled.
-     * It writes the real setting, exactly as the toggle does — nothing here
-     * pretends an authentication happened.
-     */
+    /** Debug builds only: `--ez widget_probe true` logs what the widgets would show. */
     private fun applyWidgetProbe(intent: Intent, vm: AppViewModel) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         if (!intent.getBooleanExtra("widget_probe", false)) return
         val repository = (application as MessagesApplication).repository
         val appLock = vm.settings.appLockEnabled
@@ -2426,10 +2389,15 @@ class MainActivity : FragmentActivity() {
         }.start()
     }
 
+    /**
+     * Debug builds only: `--es app_lock_probe enable|disable` sets App lock
+     * without the credential check the settings toggle goes through, so a script
+     * can drive the gate on an emulator that has no fingerprint or PIN enrolled.
+     * It writes the real setting, exactly as the toggle does — nothing here
+     * pretends an authentication happened.
+     */
     private fun applyAppLockProbe(intent: Intent, vm: AppViewModel) {
-        val debuggable =
-            (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
-        if (!debuggable) return
+        if (!isDebugBuild) return
         val probe = intent.getStringExtra("app_lock_probe") ?: return
         if (probe != "enable" && probe != "disable") return
         val enabled = probe == "enable"
@@ -2450,15 +2418,16 @@ class MainActivity : FragmentActivity() {
         applyMmsDownloadProbe(intent)
         applyTransferLogProbe(intent)
         val vm = androidx.lifecycle.ViewModelProvider(this)[AppViewModel::class.java]
-        if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
-            when (intent.getStringExtra("set_theme")) {
-                "dark", "light", "system" -> vm.themeMode = intent.getStringExtra("set_theme")!!
-            }
-        }
+        applyThemeProbe(intent, vm)
         applyPrivacyModeProbe(intent, vm)
         applyAppLockProbe(intent, vm)
         applyLockSessionProbe(intent)
         applyWidgetProbe(intent, vm)
+        applyRoute(intent)
+    }
+
+    /** Goes to the screen, chat or share the intent asks for. */
+    private fun applyRoute(intent: Intent) {
         if (intent.getBooleanExtra("open_settings", false)) navRoute = "settings"
         com.redpantyhose.messages_minus.widget.WidgetRoute.forExtras(
             intent.getBooleanExtra(com.redpantyhose.messages_minus.widget.WidgetIntents.EXTRA_OPEN_INBOX, false),

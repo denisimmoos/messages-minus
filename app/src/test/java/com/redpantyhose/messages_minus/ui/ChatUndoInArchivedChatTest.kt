@@ -30,7 +30,7 @@ class ChatUndoInArchivedChatTest {
     fun theUndoSkipsTheRestoreGuardAndNotifiesOnce() {
         val repo = File(main, "data/Repository.kt").readText()
         val undo = repo.substringAfter("fun undoHideMessagesSuspend(").substringBefore("\n    }\n")
-        assertTrue(undo.contains("UPDATE messages SET deleted_at=0,cleanup_archived=0 WHERE id IN (\$ph)"))
+        assertTrue(undo.contains("UPDATE messages SET deleted_at=0,cleanup_archived=0 WHERE id IN (\${placeholders(chunk.size)})"))
         assertFalse(undo.contains("CHAT_ACTIVE_SQL"))
         assertTrue(undo.contains("beginTransaction()"))
         assertEquals(1, Regex("notifyChanged\\(\\)").findAll(undo).count())

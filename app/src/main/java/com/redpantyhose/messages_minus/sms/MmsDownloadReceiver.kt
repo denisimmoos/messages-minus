@@ -5,10 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.telephony.SmsManager
 import android.util.Log
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 /** Runs when a requested MMS transfer finishes: import it, then notify. */
 class MmsDownloadReceiver : BroadcastReceiver() {
@@ -21,17 +17,11 @@ class MmsDownloadReceiver : BroadcastReceiver() {
         if (intent.action == ACTION_RETRY) {
             val rowId = intent.getLongExtra(EXTRA_MMS_ROW, -1L)
             MmsDownloadNotice.finish(context, rowId)
-            val pendingResult = goAsync()
-            val wakeLock = ReceiverWakeLock.acquire(context, "mms-download-retry")
-            CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-                try {
-                    MmsDownloader.retryFailed(context.applicationContext, rowId)
-                } catch (t: Throwable) {
-                    Log.w("MmsDownload", "retry after failure failed: ${t.message}")
-                } finally {
-                    wakeLock.safeRelease()
-                    pendingResult.finish()
-                }
+            finishInBackground(
+                context, "mms-download-retry",
+                onError = { Log.w("MmsDownload", "retry after failure failed: ${it.message}") }
+            ) {
+                MmsDownloader.retryFailed(context.applicationContext, rowId)
             }
             return
         }
@@ -45,28 +35,22 @@ class MmsDownloadReceiver : BroadcastReceiver() {
         // has to keep it.
         val subscriptionId = intent.getIntExtra(EXTRA_MMS_SUBSCRIPTION, -1)
         MmsDownloadNotice.rowIdFrom(uri).takeIf { it > 0 }?.let { MmsDownloadNotice.finish(context, it) }
-        val pendingResult = goAsync()
-        val wakeLock = ReceiverWakeLock.acquire(context, "mms-download")
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                MmsDownloader.onComplete(
-                    context.applicationContext, uri, resultCode, httpStatus, subscriptionId,
+        finishInBackground(
+            context, "mms-download",
+            onError = { Log.w("MmsDownload", "import after download failed: ${it.message}") }
+        ) {
+            MmsDownloader.onComplete(
+                context.applicationContext, uri, resultCode, httpStatus, subscriptionId,
+            )
+            if (resultCode != android.app.Activity.RESULT_OK) return@finishInBackground
+            val repo = (context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication).repository
+            for (mms in repo.importDownloadedMms()) {
+                NotificationHelper.show(
+                    context, mms.address, mms.body, mms.imageUri, audio = mms.isAudio,
+                    contact = mms.isContact,
+                    conversationId = mms.conversationId,
+                    subId = mms.subId
                 )
-                if (resultCode != android.app.Activity.RESULT_OK) return@launch
-                val repo = (context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication).repository
-                for (mms in repo.importDownloadedMms()) {
-                    NotificationHelper.show(
-                        context, mms.address, mms.body, mms.imageUri, audio = mms.isAudio,
-                        contact = mms.isContact,
-                        conversationId = mms.conversationId,
-                        subId = mms.subId
-                    )
-                }
-            } catch (t: Throwable) {
-                Log.w("MmsDownload", "import after download failed: ${t.message}")
-            } finally {
-                wakeLock.safeRelease()
-                pendingResult.finish()
             }
         }
     }

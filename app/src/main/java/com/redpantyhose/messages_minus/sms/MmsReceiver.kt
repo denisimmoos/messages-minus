@@ -4,10 +4,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.redpantyhose.messages_minus.data.MmsSupport
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 /**
  * Receives the MMS notification-indication WAP push.
@@ -33,18 +29,12 @@ class MmsReceiver : BroadcastReceiver() {
         // checked "subscription" filed dual-SIM MMS against the default SIM.
         val subscriptionId = SubscriptionIdExtractor.fromIntent(intent)
         val app = context.applicationContext
-        val pendingResult = goAsync()
-        val wakeLock = ReceiverWakeLock.acquire(context, "mms-notification")
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                MmsDownloader.onWapPush(app, data, subscriptionId)
-            } catch (t: Throwable) {
-                // The default SMS app has to survive every incoming broadcast.
-                MmsTrace.w("MmsDownload", "incoming MMS notification failed", t)
-            } finally {
-                wakeLock.safeRelease()
-                pendingResult.finish()
-            }
+        // The default SMS app has to survive every incoming broadcast.
+        finishInBackground(
+            context, "mms-notification",
+            onError = { MmsTrace.w("MmsDownload", "incoming MMS notification failed", it) }
+        ) {
+            MmsDownloader.onWapPush(app, data, subscriptionId)
         }
     }
 }

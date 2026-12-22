@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.data
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -22,11 +23,14 @@ class ChatMuteReadWriteTest {
 
     @Test
     fun theSingleChatAndTrashQueriesReadTheMute() {
-        for (signature in listOf("suspend fun conversationByIdSuspend(", "fun trashedConversations()")) {
-            val q = body(signature)
-            assertTrue(signature, q.contains("c.muted_until"))
-            assertTrue(signature, q.contains("mutedUntil = c.getLong("))
+        assertTrue(repo.contains("fun conversationByIdSuspend(id: Long): Conversation? = runOnIoAsync { liveConversation(id) }"))
+        for (signature in listOf("private fun liveConversation(", "fun trashedConversations()")) {
+            assertTrue(signature, body(signature).contains("readConversations("))
         }
+        val query = body("private fun readConversations(")
+        assertTrue(query.contains("c.muted_until"))
+        assertTrue(query.contains("mutedUntil = c.getLong("))
+        assertEquals("one place builds a Conversation", 1, Regex("""[^\w]Conversation\(\n""").findAll(repo).count())
     }
 
     @Test

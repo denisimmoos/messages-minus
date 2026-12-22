@@ -8,10 +8,6 @@ import android.content.Intent
 import android.util.Log
 import com.redpantyhose.messages_minus.MessagesApplication
 import com.redpantyhose.messages_minus.data.ScheduledMessage
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 /**
  * Sends a queued message when its alarm fires, and answers the two actions the
@@ -21,33 +17,24 @@ class ScheduledMessageSender : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val id = intent.getLongExtra(EXTRA_ID, -1)
-        val pendingResult = goAsync()
-        val wakeLock = ReceiverWakeLock.acquire(context, "scheduled-send")
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                val app = context.applicationContext as MessagesApplication
-                val repo = app.repository
-                when (intent.action) {
-                    ACTION_CANCEL -> {
-                        cancel(context, id)
-                        repo.deleteScheduledMessage(id)
-                        ScheduledNotifications.cancel(context, id)
-                    }
-                    // The alarm, or Send now on the card. The row is read back
-                    // because its text or time may have been edited since. A row
-                    // already taken (sent at boot, sent from its card,
-                    // cancelled) is not sent again.
-                    ACTION_SEND, ACTION_SEND_NOW -> {
-                        val row = repo.scheduledMessageById(id)
-                        if (row != null && repo.claimScheduledMessage(id)) send(context, row)
-                        else ScheduledNotifications.cancel(context, id)
-                    }
+        finishInBackground(context, "scheduled-send", onError = { Log.w(TAG, "scheduled send failed", it) }) {
+            val app = context.applicationContext as MessagesApplication
+            val repo = app.repository
+            when (intent.action) {
+                ACTION_CANCEL -> {
+                    cancel(context, id)
+                    repo.deleteScheduledMessage(id)
+                    ScheduledNotifications.cancel(context, id)
                 }
-            } catch (e: Throwable) {
-                Log.w(TAG, "scheduled send failed", e)
-            } finally {
-                wakeLock.safeRelease()
-                pendingResult.finish()
+                // The alarm, or Send now on the card. The row is read back
+                // because its text or time may have been edited since. A row
+                // already taken (sent at boot, sent from its card,
+                // cancelled) is not sent again.
+                ACTION_SEND, ACTION_SEND_NOW -> {
+                    val row = repo.scheduledMessageById(id)
+                    if (row != null && repo.claimScheduledMessage(id)) send(context, row)
+                    else ScheduledNotifications.cancel(context, id)
+                }
             }
         }
     }

@@ -8,10 +8,6 @@ import android.util.Log
 import com.redpantyhose.messages_minus.data.SpamArrival
 import com.redpantyhose.messages_minus.data.MessageBody
 import com.redpantyhose.messages_minus.data.ReactionFallback
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 /**
  * The subscription an incoming broadcast arrived on, read from the four
@@ -54,17 +50,8 @@ class SmsReceiver : BroadcastReceiver() {
         if (intent.action != Telephony.Sms.Intents.SMS_DELIVER_ACTION &&
             intent.action != Telephony.Sms.Intents.SMS_RECEIVED_ACTION) return
 
-        val pendingResult = goAsync()
-        val wakeLock = ReceiverWakeLock.acquire(context, "sms-incoming")
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                processIncoming(context, intent)
-            } catch (t: Throwable) {
-                Log.w("SmsReceiver", "incoming SMS failed", t)
-            } finally {
-                wakeLock.safeRelease()
-                pendingResult.finish()
-            }
+        finishInBackground(context, "sms-incoming", onError = { Log.w("SmsReceiver", "incoming SMS failed", it) }) {
+            processIncoming(context, intent)
         }
     }
 
@@ -72,11 +59,8 @@ class SmsReceiver : BroadcastReceiver() {
         val repo = (context.applicationContext as com.redpantyhose.messages_minus.MessagesApplication).repository
 
         // As default handler the framework expects US to persist the SMS into the
-        // system provider; check both sources of truth since getDefaultSmsPackage
-        // can lag behind an updated role.
-        val roleManager = context.getSystemService(android.app.role.RoleManager::class.java)
-        val isDefaultHandler = Telephony.Sms.getDefaultSmsPackage(context) == context.packageName ||
-            roleManager?.isRoleHeld(android.app.role.RoleManager.ROLE_SMS) == true
+        // system provider.
+        val isDefaultHandler = DefaultSmsCheck.isDefault(context)
 
         // A long SMS arrives as one broadcast holding every multipart PDU;
         // segments of the same sender must be joined or each shows up as its

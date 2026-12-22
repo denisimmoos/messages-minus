@@ -69,7 +69,7 @@ class AlbumRetryForwardTest {
         val album = section(repo, "fun messagesOfSameMms(")
         assertTrue(
             "the album rows must be returned oldest first",
-            section(repo, "private fun readMessages(").contains("ORDER BY id ASC"),
+            album.contains("ORDER BY id ASC"),
         )
         assertTrue(
             "an SMS can carry the same number, so the transport decides too",

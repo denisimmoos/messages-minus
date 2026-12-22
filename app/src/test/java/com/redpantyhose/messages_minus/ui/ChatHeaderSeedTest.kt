@@ -41,6 +41,11 @@ class ChatHeaderSeedTest {
         )
     }
 
+    private fun body(signature: String): String {
+        assertTrue("$signature not found", repository.contains(signature))
+        return repository.substringAfter(signature).substringBefore("\n\n")
+    }
+
     @Test
     fun theListRemembersWhatItRead() {
         assertTrue(
@@ -49,12 +54,12 @@ class ChatHeaderSeedTest {
         )
         assertTrue(
             "the list query must fill that cache",
-            Regex("""rememberConversations\(out\)""").containsMatchIn(repository)
+            body("fun conversations(): Flow").contains(".also(::rememberConversations)")
         )
         assertTrue(
             "the by-id flow must keep the cached copy current",
-            Regex("""out\?\.let \{ rememberConversations\(listOf\(it\)\) \}""")
-                .containsMatchIn(repository)
+            repository.contains("fun conversationByIdFlow(id: Long): Flow<Conversation?> = observe { liveConversation(id) }") &&
+                body("private fun liveConversation(").contains(".also(::rememberConversations)")
         )
     }
 

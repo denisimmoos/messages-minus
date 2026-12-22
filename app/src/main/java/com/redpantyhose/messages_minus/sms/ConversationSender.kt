@@ -38,10 +38,9 @@ internal object ConversationSender {
         // (#448); this is the same rule AOSP, QKSMS and Fossify follow. Where the
         // carrier forbids a group MMS, the per-person SMS below is the fallback.
         val asGroupMms = recipients.size > 1 && SmsSender.groupMmsEnabled(context, subId)
-        val stored = (
+        val stored =
             if (asGroupMms) repo.sendTextAsMms(conversationId, body, subId)
             else repo.sendText(conversationId, body, subId)
-            ) ?: return false
         onStored()
         val handedOff = try {
             // Reading and packing the message takes a moment; the composer calls from the main thread.
