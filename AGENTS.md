@@ -70,6 +70,7 @@ Read the skill before doing the work it covers. They live in `.agents/skills/<na
 | `test-plans` | Handing a build to Denis for a phone test. |
 | `emulator-testing` | Verifying a change beyond JUnit. |
 | `release` | Building a debug app for the phone, or a release. |
+| `main-release-review` | Before every release on `main`: the thorough review it requires. |
 | `database` | Changing a table, column, migration or the backup. |
 | `translations` | Adding, renaming or removing a string. |
 | `compose-previews` | Adding or renaming a visual composable. |

@@ -44,6 +44,24 @@ class EmulatorSkipTest {
     }
 
     @Test
+    fun `skills, top level texts and unit tests are not part of the app`() {
+        write(".agents/skills/release/SKILL.md", "Changed\n")
+        write("AGENTS.md", "Changed\n")
+        write("app/src/test/java/SomeTest.kt", "class SomeTest\n")
+        write("mms/src/test/java/OtherTest.kt", "class OtherTest\n")
+        write(".github/emulator/same-code.sh", "exit 1\n")
+        commit()
+        assertSame(true)
+    }
+
+    @Test
+    fun `a text file inside the app is other code`() {
+        write("app/src/main/assets/license.md", "Changed\n")
+        commit()
+        assertSame(false)
+    }
+
+    @Test
     fun `a changed source file is other code`() {
         write("app/src/Main.kt", "fun main() = println()\n")
         commit()

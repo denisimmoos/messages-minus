@@ -3,9 +3,10 @@
 #
 # Succeeds only when <commit> (HEAD by default) builds the same app as the
 # pre-release <beta commit>: nothing may differ but the versionName and
-# versionCode values, docs/ and .github/ISSUE_TEMPLATE/. tests.yml then lets
-# main skip an emulator check that the beta already passed. Any doubt (a
-# commit that isn't here, a git error) counts as different.
+# versionCode values and files that are not part of the app (docs, skills,
+# issue templates, unit tests, this script). tests.yml then lets main skip an
+# emulator check that the beta already passed. Any doubt (a commit that isn't
+# here, a git error) counts as different.
 set -uo pipefail
 
 different() {
@@ -28,7 +29,9 @@ grep -qE '^[[:space:]]*versionName = "[0-9.]+-[0-9A-Za-z.]+"' <<< "$BETA_GRADLE"
 
 # --no-renames: a file moved into docs/ also counts as deleted where it was.
 CHANGED=$(git diff --no-renames --name-only "$BETA" "$COMMIT" -- \
-  ':(top)' ':(top,exclude)docs/' ':(top,exclude).github/ISSUE_TEMPLATE/') ||
+  ':(top)' ':(top,exclude)docs/' ':(top,exclude).agents/' ':(top,exclude,glob)*.md' \
+  ':(top,exclude).github/ISSUE_TEMPLATE/' ':(top,exclude).github/emulator/same-code.sh' \
+  ':(top,exclude)app/src/test/' ':(top,exclude)mms/src/test/') ||
   different "git diff failed"
 [ -z "$CHANGED" ] || [ "$CHANGED" = "$GRADLE" ] || different "changed files:"$'\n'"$CHANGED"
 
