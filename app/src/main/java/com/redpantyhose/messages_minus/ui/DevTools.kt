@@ -14,7 +14,7 @@ object DevTools {
     val ROWS = setOf(R.string.transfer_log_title, R.string.diagnostics_title)
 
     fun shown(applicationFlags: Int): Boolean =
-        applicationFlags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+        (applicationFlags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
 
     fun shown(context: Context): Boolean = shown(context.applicationInfo.flags)
 }
