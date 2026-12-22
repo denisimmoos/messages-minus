@@ -18,7 +18,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 
 - The SDK path goes in `local.properties` (`sdk.dir=`). Cloud containers have no KVM, so there is no emulator there: JUnit plus Denis's phone test.
 - **After every change, ask Denis whether he wants a debug app** before building one. The debug app has its own app id and the committed `app/debug.keystore`; the real app comes only from releases, signed with the release key from the secrets. Never commit the release key. See `.agents/skills/release`.
-- CI: `.github/workflows/tests.yml` runs JUnit and the NewApi lint on every push that touches the app. Its `emulator` job starts the debug app on Android 10, 12, 14 and 17 (`.github/emulator/smoke.sh`), only for a push that will be released or when started by hand. `release.yml` releases when the version is raised (even minor on `main`, odd minor with a dash on `development`; see `.agents/skills/release`).
+- CI: `.github/workflows/tests.yml` runs JUnit and the NewApi lint on every push that touches the app. Its `emulator` job starts the debug app on Android 10, 12, 14 and 17 (`.github/emulator/smoke.sh`), only for a push that will be released or when started by hand; `main` skips it when a beta with the same code passed (`.github/emulator/same-code.sh`). `release.yml` releases when the version is raised (even minor on `main`, odd minor with a dash on `development`; see `.agents/skills/release`).
 - Upstream's `scripts/` submodule (emulator regression scripts) was removed: this fork couldn't fetch it. Comments that name `scripts/test-*.sh` refer to upstream's copies.
 
 ## Project layout
@@ -29,7 +29,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
   - `sms/`: sending, receiving and MMS. `widget/`: the Glance home screen widgets. `diagnostics/`, `crash/`, `share/`.
 - `app/src/debug/.../ui/previews/`: all Compose previews.
 - `app/src/main/res/values*/strings_*.xml`: strings in 14 locales.
-- `docs/`: developer docs. `PRIVACY.md`: the privacy policy.
+- `docs/`: developer docs. `docs/reviews/`: what each code review found and what became of it. `PRIVACY.md`: the privacy policy.
 
 ## Rules
 
@@ -74,7 +74,7 @@ Read the skill before doing the work it covers. They live in `.agents/skills/<na
 | `translations` | Adding, renaming or removing a string. |
 | `compose-previews` | Adding or renaming a visual composable. |
 | `duplicate-code` | A cleanup, or code that looks like code elsewhere. |
-| `android-review` | Reviewing a change for Android pitfalls (lifecycle, permissions, threads). |
+| `android-review` | Reviewing a change for Android pitfalls (lifecycle, permissions, threads). A review of the whole code is saved in `docs/reviews/`. |
 | `battery` | Touching sync, observers, workers or notifications. |
 | `widgets` | Changing the home screen widgets. |
 | `privacy` | Anything that logs, shares or exports message data, and demo data. |

@@ -109,7 +109,8 @@ jobs:
   # 14 (full-screen pop-ups) and 17 (the target). .github/emulator/smoke.sh
   # says what is checked. Only for a push that releases (development or
   # main with a version that has no tag yet) and when started by hand, so
-  # ordinary pushes stay fast; release.yml waits for it.
+  # ordinary pushes stay fast; release.yml waits for it. main also skips a
+  # version of Android that a beta with the same code already passed on.
   emulator:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
@@ -128,9 +129,11 @@ jobs:
             image: "system-images;android-37.0;google_apis;x86_64"
     name: emulator (Android ${{ matrix.android }})
     steps:
+      # main needs the history to compare its code with development's betas.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
 
       - name: Run only for a release
         id: tested
@@ -156,16 +159,33 @@ jobs:
             echo "::notice::$TAG is not released from $BRANCH: emulator check skipped."
             echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          # Whether the smoke test itself ran and passed in run $1. A run that
+          # skipped it, or an API error, does not count.
+          passed_in() {
+            local DONE
+            DONE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/jobs?per_page=100" -q '[.jobs[] | select(.name == "emulator (Android ${{ matrix.android }})") | .steps[] | select(.name == "Smoke test on Android ${{ matrix.android }}" and .conclusion == "success")] | length' 2>/dev/null) || return 1
+            [[ "$DONE" =~ ^[1-9][0-9]*$ ]]
+          }
           # A commit whose smoke test already passed on this Android version
           # (say on development, now moved on to main) is not tested again.
           RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$GITHUB_SHA&status=success&per_page=20" -q '.workflow_runs[].id' || true)
           for RUN in $RUNS; do
-            DONE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" -q '[.jobs[] | select(.name == "emulator (Android ${{ matrix.android }})") | .steps[] | select(.name == "Smoke test on Android ${{ matrix.android }}" and .conclusion == "success")] | length' || echo 0)
-            if [ "${DONE:-0}" -gt 0 ]; then
+            if passed_in "$RUN"; then
               echo "::notice::Commit $GITHUB_SHA already passed on Android ${{ matrix.android }}: not tested again."
               echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
             fi
           done
+          # A stable release is a beta with another version and its notes:
+          # with no other difference, the beta's result counts for it too.
+          if [ "$BRANCH" = main ]; then
+            BETAS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?branch=development&status=success&per_page=30" -q '.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch") | "\(.id) \(.head_sha)"' || true)
+            while read -r RUN BETA; do
+              if .github/emulator/same-code.sh "$BETA" "$GITHUB_SHA" && passed_in "$RUN"; then
+                echo "::notice::Same code as beta commit $BETA, which passed on Android ${{ matrix.android }}: not tested again."
+                echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+            done <<< "$BETAS"
+          fi
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         if: steps.tested.outputs.skip != 'true'

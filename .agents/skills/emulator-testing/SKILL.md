@@ -19,7 +19,7 @@ See `.agents/skills/test-coverage`.
 
 Cloud containers have no KVM: run it there through CI, not locally.
 
-- **CI**: the `emulator` job in `.github/workflows/tests.yml` runs `.github/emulator/smoke.sh` on Android 10, 12, 14 and 17 (API 29, 31, 34, 37; google_apis x86_64): install, take the SMS role, open, receive an SMS into the app's database, no crash. It runs only for a push that will be released, or by hand (**Actions > Tests > Run workflow** on a branch). Start it by hand for version-dependent changes.
+- **CI**: the `emulator` job in `.github/workflows/tests.yml` runs `.github/emulator/smoke.sh` on Android 10, 12, 14 and 17 (API 29, 31, 34, 37; google_apis x86_64): install, take the SMS role, open, receive an SMS into the app's database, no crash. It runs only for a push that will be released, or by hand (**Actions > Tests > Run workflow** on a branch). `main` skips an Android version that a beta with the same code already passed (`.github/emulator/same-code.sh`). Start it by hand for version-dependent changes.
 - On a desktop with a hypervisor, use the same four images.
 - Start headless: `emulator -avd <avd> -port <even port> -no-boot-anim -no-snapshot &`, then wait for `adb -s emulator-<port> shell getprop sys.boot_completed` = 1. The serial follows the even console port; the adb endpoint is console+1.
 - Make the app the default SMS app: `adb shell cmd role add-role-holder android.app.role.SMS com.redpantyhose.messages_minus`.

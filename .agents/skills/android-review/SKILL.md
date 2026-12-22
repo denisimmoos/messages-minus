@@ -26,6 +26,10 @@ For each point: does the change touch it, and is it handled from minSdk 29 (Andr
 - **RTL and other scripts**: numbers in RTL lines are isolated (`BidiText`); test with Arabic and Persian.
 - **Large screens**: the list and the chat sit side by side at expanded width; routes must work in both layouts.
 
+## Saving a review
+
+A review of the whole code is saved as `docs/reviews/<date>-<topic>.md` and listed in `docs/reviews/README.md`: what was found, how it was checked, and what became of each finding (issue and release). The repo is public: plain words, no names, no links to private pages.
+
 ## Code structure
 
 - A bug fix comes with a test of the path it broke.

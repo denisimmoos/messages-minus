@@ -48,6 +48,7 @@ Even minor = stable on `main` (1.2.0, 1.2.1), no dash. Odd minor = pre-release o
 - A test that passes alone can fail in the full run: source-parsing tests read `src/main` as text and break on renames (see `AGENTS.md`).
 - Lint checks only `NewApi` and fails the build (`.agents/skills/test-coverage`); CI runs it with the tests. Other lint checks have many old upstream findings and are off.
 - A release push also runs the emulator job on Android 10, 12, 14 and 17 (`.agents/skills/emulator-testing`). If it fails or is cancelled, Tests is not green and nothing is released.
+- **`main` always follows a tested beta.** A push to `main` skips the emulator check on an Android version when a beta on `development` passed it with the same code. Only the version name and code, `docs/` and `.github/ISSUE_TEMPLATE/` may differ (`.github/emulator/same-code.sh`). So the release commit on `main` changes nothing else; any other change, or an API error, runs the emulators.
 - Never reuse or move a tag. A failed release gets a new version.
 - Play Protect blocks a downloaded SMS app on install ("harmful app blocked"). That is not a signing problem: **More details > Install anyway**. Say so in the test plan.
 - From a Claude cloud session the GitHub proxy can push and read Actions runs, but can't change repository settings (default branch, rename) or read or set secrets. Ask the user to do those, with the exact name (`SIDELOAD_KEYSTORE_BASE64`) and the file to paste (`messages-signing/` in the shared files).
