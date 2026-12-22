@@ -17,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.style.TextOverflow
 import com.redpantyhose.messages_minus.data.CleanedThreads
-import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.MessageRestoreGuard
 import com.redpantyhose.messages_minus.ui.theme.incomingBubble
 import com.redpantyhose.messages_minus.ui.theme.outgoingBubble
@@ -161,12 +160,12 @@ internal fun CleanedSenderRow(thread: CleanedThreads.Thread, onClick: () -> Unit
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        PersonAvatar(thread.address)
+        FolderAvatar(thread.latest)
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    senderLabel(thread.name, thread.address),
+                    chatLabel(thread.latest.groupTitle, thread.name, thread.address),
                     style = MaterialTheme.typography.bodyLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -207,8 +206,7 @@ internal fun CleanedSenderRow(thread: CleanedThreads.Thread, onClick: () -> Unit
 /**
  * One sender's messages as a chat, oldest first, with two buttons at the
  * bottom. Shared by every folder: a sender's single messages, a chat in Trash
- * and a chat in Spam. A group in [chat] gives the header its own name and
- * picture; otherwise that is the sender's.
+ * and a chat in Spam.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -220,34 +218,21 @@ internal fun FolderThreadView(
     primaryLabel: String,
     onPrimary: () -> Unit,
     modifier: Modifier = Modifier,
-    chat: Conversation? = null,
     onMessageClick: ((TrashedMessage) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val first = messages.firstOrNull()
-    val group = chat?.takeIf { it.groupTitle.isNotBlank() }
     Column(modifier.fillMaxSize()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
         ) {
             BackButton(onBack)
-            if (group != null || first != null) {
-                if (group != null) {
-                    ConversationAvatar(
-                        name = group.name,
-                        address = group.address,
-                        groupTitle = group.groupTitle,
-                        size = 36.dp,
-                        photoModel = group.groupAvatar.takeIf { it.isNotBlank() },
-                        memberAddresses = group.members
-                    )
-                } else if (first != null) {
-                    PersonAvatar(first.address, size = 36.dp)
-                }
+            if (first != null) {
+                FolderAvatar(first, size = 36.dp)
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    group?.let(::chatLabel) ?: first?.let { senderLabel(it.name, it.address) }.orEmpty(),
+                    chatLabel(first.groupTitle, first.name, first.address),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -373,7 +358,7 @@ internal fun CleanedThreadView(
             title = stringResource(R.string.archive_delete_all),
             text = String.format(
                 context.getString(R.string.folder_delete_all_confirm),
-                senderLabel(first.name, first.address)
+                chatLabel(first.groupTitle, first.name, first.address)
             ),
             onConfirm = { messages.forEach { onDeleteForever(it.id) }; deleteAll = false },
             onDismiss = { deleteAll = false }

@@ -4,14 +4,10 @@ import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -19,9 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
@@ -86,21 +80,7 @@ fun ChatMuteDialog(
                 Spacer(Modifier.height(8.dp))
                 Column(Modifier.selectableGroup()) {
                     ChatMute.Duration.entries.forEach { duration ->
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .selectable(
-                                    selected = choice == duration,
-                                    onClick = { choice = duration },
-                                    role = Role.RadioButton
-                                )
-                                .padding(vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(selected = choice == duration, onClick = null)
-                            Spacer(Modifier.padding(start = 12.dp))
-                            Text(durationLabel(duration), style = MaterialTheme.typography.bodyLarge)
-                        }
+                        ChoiceRow(durationLabel(duration), selected = choice == duration, onSelect = { choice = duration })
                     }
                 }
             }

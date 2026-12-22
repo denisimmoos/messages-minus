@@ -32,6 +32,15 @@ class SharedCodeTest {
     }
 
     @Test
+    fun everyDialogChoiceIsTheSharedRow() {
+        // The chat menu's SIM entries are menu items, not dialog choices.
+        assertEquals(setOf("SharedControls.kt", "ChatScreen.kt"), filesWith(" RadioButton("))
+        val dialogs = filesWith(" ChoiceRow(") - "SharedControls.kt"
+        assertEquals(dialogs, dialogs.intersect(filesWith("Modifier.selectableGroup()")))
+        assertTrue(sources.getValue("SharedControls.kt").contains("role = Role.RadioButton"))
+    }
+
+    @Test
     fun theDuplicateScriptsLookAtTheRealSources() {
         val scripts = File(root, ".agents/skills/duplicate-code/scripts").listFiles { f: File -> f.extension == "py" }!!
         assertEquals(2, scripts.size)

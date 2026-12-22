@@ -2,6 +2,7 @@ package com.redpantyhose.messages_minus.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,11 +13,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Archive
@@ -29,7 +28,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
@@ -138,29 +136,14 @@ internal fun MessageGestureDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            Column {
+            Column(Modifier.selectableGroup()) {
                 MessageGestureAction.entries.forEach { option ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .selectable(selected = current == option, onClick = { onPick(option) })
-                            .heightIn(min = A11y.MIN_TOUCH_DP.dp)
-                    ) {
-                        RadioButton(selected = current == option, onClick = null)
-                        if (option != MessageGestureAction.OFF) {
-                            Icon(
-                                painter = option.painter(),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(start = 12.dp).size(20.dp)
-                            )
-                        }
-                        Text(
-                            text = stringResource(option.labelRes()),
-                            modifier = Modifier.padding(start = 12.dp)
-                        )
-                    }
+                    ChoiceRow(
+                        label = stringResource(option.labelRes()),
+                        selected = current == option,
+                        onSelect = { onPick(option) },
+                        icon = if (option == MessageGestureAction.OFF) null else option.painter()
+                    )
                 }
             }
         },

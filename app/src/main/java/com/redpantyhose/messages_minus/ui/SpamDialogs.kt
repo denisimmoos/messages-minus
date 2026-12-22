@@ -2,6 +2,7 @@ package com.redpantyhose.messages_minus.ui
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,13 +11,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -53,19 +52,19 @@ internal fun MarkAsSpamDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.spam_mark_title, senderName)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
+            Column(Modifier.selectableGroup().verticalScroll(rememberScrollState())) {
                 Text(
                     stringResource(R.string.spam_mark_intro),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                SpamModeRow(
+                ChoiceRow(
                     label = stringResource(R.string.spam_mode_delete),
                     hint = stringResource(R.string.spam_mode_delete_hint),
                     selected = mode == SpamMode.DELETE,
                     onSelect = { mode = SpamMode.DELETE }
                 )
-                SpamModeRow(
+                ChoiceRow(
                     label = stringResource(R.string.spam_mode_keep),
                     hint = stringResource(R.string.spam_mode_keep_hint),
                     selected = mode == SpamMode.KEEP,
@@ -78,8 +77,8 @@ internal fun MarkAsSpamDialog(
                         .padding(top = 8.dp)
                         .toggleable(value = trashChat, role = Role.Checkbox, onValueChange = { trashChat = it })
                 ) {
-                    Checkbox(checked = trashChat, onCheckedChange = null, modifier = Modifier.padding(horizontal = 8.dp))
-                    Spacer(Modifier.width(8.dp))
+                    Checkbox(checked = trashChat, onCheckedChange = null)
+                    Spacer(Modifier.width(12.dp))
                     Text(stringResource(R.string.spam_trash_chat), style = MaterialTheme.typography.bodyLarge)
                 }
             }
@@ -93,28 +92,6 @@ internal fun MarkAsSpamDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         }
     )
-}
-
-@Composable
-internal fun SpamModeRow(label: String, hint: String, selected: Boolean, onSelect: () -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
-    ) {
-        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 8.dp))
-        Spacer(Modifier.width(8.dp))
-        Column {
-            Text(label, style = MaterialTheme.typography.bodyLarge)
-            Text(
-                hint,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
 }
 
 /** The meta line under a spammer: when it was marked, what happens to its

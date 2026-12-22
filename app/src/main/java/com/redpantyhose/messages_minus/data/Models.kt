@@ -85,7 +85,11 @@ data class TrashedMessage(
     val isMe: Boolean = false,
     /** The message's chat is archived or in Trash itself: it can't be restored alone (#25). */
     val chatArchived: Boolean = false,
-    val chatTrashed: Boolean = false
+    val chatTrashed: Boolean = false,
+    /** Name, picture and people of the message's chat when it is a group, as in [Conversation]. */
+    val groupTitle: String = "",
+    val groupAvatar: String = "",
+    val members: List<String> = emptyList()
 )
 
 data class ScheduledMessage(

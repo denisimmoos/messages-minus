@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.ui
 
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.collectAsState
@@ -3681,19 +3682,14 @@ internal fun SimPickerDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.chat_retry_sim)) },
         text = {
-            Column {
+            Column(Modifier.selectableGroup()) {
                 sims.forEach { sub ->
                     val label = simOptionLabel(context, sub)
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth().clickable { selected = sub.subscriptionId }
-                    ) {
-                        RadioButton(
-                            selected = selected == sub.subscriptionId,
-                            onClick = { selected = sub.subscriptionId }
-                        )
-                        Text(label)
-                    }
+                    ChoiceRow(
+                        label = label,
+                        selected = selected == sub.subscriptionId,
+                        onSelect = { selected = sub.subscriptionId }
+                    )
                 }
             }
         },

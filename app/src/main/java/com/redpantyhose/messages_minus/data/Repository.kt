@@ -277,20 +277,6 @@ class Repository(private val context: Context) {
     }.flowOn(Dispatchers.IO).distinctUntilChanged()
 
     /**
-     * A group's recipients in insertion order — the order `ensureGroupTitle`
-     * joined them into the generated name — so the composite avatar pairs each
-     * picture with the right initial. The unit separator cannot occur in an
-     * address.
-     */
-    private val MEMBERS_SQL =
-        "COALESCE((SELECT group_concat(address, char(31)) FROM " +
-            "(SELECT address FROM conversation_recipients r WHERE r.conversation_id=c.id " +
-            "ORDER BY rowid)), '')"
-
-    private fun memberList(value: String?): List<String> =
-        value.orEmpty().split('\u001F').filter { it.isNotBlank() }
-
-    /**
      * The conversations the list has already read. A screen opened from it can
      * then paint its header on the first frame: the by-id flow answers on the
      * IO dispatcher, and until it did, the chat bar showed a placeholder
@@ -1383,7 +1369,10 @@ class Repository(private val context: Context) {
                         deletedAt = c.getLong(FolderRows.COL_DELETED_AT),
                         isMe = c.getInt(FolderRows.COL_IS_ME) == 1,
                         chatArchived = c.getInt(FolderRows.COL_CHAT_ARCHIVED) == 1,
-                        chatDeletedAt = c.getLong(FolderRows.COL_CHAT_DELETED_AT)
+                        chatDeletedAt = c.getLong(FolderRows.COL_CHAT_DELETED_AT),
+                        groupTitle = c.getString(FolderRows.COL_GROUP_TITLE).orEmpty(),
+                        groupAvatar = c.getString(FolderRows.COL_GROUP_AVATAR).orEmpty(),
+                        members = memberList(c.getString(FolderRows.COL_MEMBERS))
                     )
                 )
             }

@@ -251,7 +251,7 @@ private fun SenderCleanupPartsPreview() {
             onClick = {},
             subtitle = com.redpantyhose.messages_minus.ui.senderCleanupSummary(rule)
         )
-        com.redpantyhose.messages_minus.ui.CleanupModeRow("Keep only the last messages", selected = true) {}
+        com.redpantyhose.messages_minus.ui.ChoiceRow("Keep only the last messages", selected = true, onSelect = {})
         com.redpantyhose.messages_minus.ui.CleanupNumberField("Messages", "15", enabled = true) {}
         com.redpantyhose.messages_minus.ui.CleanupNumberField("Days", "0", enabled = false) {}
     }

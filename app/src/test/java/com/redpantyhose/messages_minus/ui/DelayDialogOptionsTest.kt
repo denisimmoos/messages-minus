@@ -81,7 +81,7 @@ class DelayDialogOptionsTest {
     fun theWholeRowSelectsTheOption() {
         assertTrue(
             "tapping the row, not only the radio, must pick the delay",
-            choiceRow.contains(".clickable(onClick = onSelect)")
+            choiceRow.contains(".selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)")
         )
     }
 }

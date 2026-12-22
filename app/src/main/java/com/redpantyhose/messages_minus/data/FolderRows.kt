@@ -21,12 +21,16 @@ internal object FolderRows {
     const val COL_CHAT_DELETED_AT = 9
     const val COL_MEDIA_TYPE = 10
     const val COL_LOCKED = 11
+    const val COL_GROUP_TITLE = 12
+    const val COL_GROUP_AVATAR = 13
+    const val COL_MEMBERS = 14
 
     /** Single messages in Trash: not blocked, not archived by Auto-cleanup. */
     const val TRASHED_WHERE = "deleted_at>0 AND blocked_reason='' AND cleanup_archived=0"
 
     private const val FOLDER_SELECT =
-        "SELECT m.id,m.conversation_id,c.address,c.name,m.body,m.timestamp,m.deleted_at,m.is_me,c.archived,c.deleted_at,m.media_type,m.locked " +
+        "SELECT m.id,m.conversation_id,c.address,c.name,m.body,m.timestamp,m.deleted_at,m.is_me,c.archived,c.deleted_at,m.media_type,m.locked," +
+            "c.group_title,c.group_avatar,$MEMBERS_SQL " +
             "FROM messages m JOIN conversations c ON c.id=m.conversation_id "
 
     const val TRASHED_SELECT = FOLDER_SELECT +
@@ -47,10 +51,16 @@ internal object FolderRows {
         deletedAt: Long,
         isMe: Boolean = false,
         chatArchived: Boolean = false,
-        chatDeletedAt: Long = 0L
+        chatDeletedAt: Long = 0L,
+        groupTitle: String = "",
+        groupAvatar: String = "",
+        members: List<String> = emptyList()
     ): TrashedMessage = TrashedMessage(
         id, conversationId, address, name, body, timestamp, deletedAt, isMe,
         chatArchived = chatArchived,
-        chatTrashed = chatDeletedAt > 0
+        chatTrashed = chatDeletedAt > 0,
+        groupTitle = groupTitle,
+        groupAvatar = groupAvatar,
+        members = members
     )
 }

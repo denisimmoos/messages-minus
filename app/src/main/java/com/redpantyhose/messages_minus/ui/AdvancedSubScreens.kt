@@ -6,19 +6,17 @@ import android.content.Intent
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -28,11 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.MmsVerdict
@@ -164,26 +160,20 @@ fun AutoDeleteSettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 )
             },
             text = {
-                Column {
+                Column(Modifier.selectableGroup()) {
                     RetentionPolicy.DAY_OPTIONS.forEach { days ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
-                        ) {
-                            RadioButton(
-                                selected = current == days,
-                                onClick = {
-                                    if (editingTrash) {
-                                        trashDays = days; vm.settings.retentionTrashDays = days
-                                    } else {
-                                        spamDays = days; vm.settings.retentionSpamDays = days
-                                    }
-                                    daysDialog = false
+                        ChoiceRow(
+                            label = context.resources.getQuantityString(R.plurals.settings_retention_days, days, days),
+                            selected = current == days,
+                            onSelect = {
+                                if (editingTrash) {
+                                    trashDays = days; vm.settings.retentionTrashDays = days
+                                } else {
+                                    spamDays = days; vm.settings.retentionSpamDays = days
                                 }
-                            )
-                            Spacer(Modifier.padding(start = 8.dp))
-                            Text(context.resources.getQuantityString(R.plurals.settings_retention_days, days, days))
-                        }
+                                daysDialog = false
+                            }
+                        )
                     }
                 }
             },

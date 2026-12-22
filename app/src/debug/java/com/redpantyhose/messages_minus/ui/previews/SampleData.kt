@@ -98,7 +98,8 @@ internal fun sampleTrashedMessage(
     body: String,
     conversationId: Long = id,
     isMe: Boolean = false,
-    timestamp: Long = SAMPLE_TS - id * 60_000L
+    timestamp: Long = SAMPLE_TS - id * 60_000L,
+    groupTitle: String = ""
 ) = TrashedMessage(
     id = id,
     conversationId = conversationId,
@@ -107,7 +108,8 @@ internal fun sampleTrashedMessage(
     body = body,
     timestamp = timestamp,
     deletedAt = SAMPLE_TS,
-    isMe = isMe
+    isMe = isMe,
+    groupTitle = groupTitle
 )
 
 internal fun sampleSim(

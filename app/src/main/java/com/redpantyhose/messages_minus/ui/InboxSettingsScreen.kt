@@ -5,24 +5,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.material3.OutlinedTextField
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.ui.text.font.FontWeight
@@ -32,7 +29,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -257,7 +253,7 @@ fun InboxSettingsScreen(
             onDismissRequest = { delayDialog = false },
             title = { Text(stringResource(R.string.settings_delayed_title)) },
             text = {
-                Column {
+                Column(Modifier.selectableGroup()) {
                     DialogText(
                         stringResource(R.string.settings_choose_delay),
                         style = MaterialTheme.typography.bodyMedium,
@@ -271,8 +267,7 @@ fun InboxSettingsScreen(
                                 context.getString(R.string.settings_countdown_placeholder, secs)
                             },
                             selected = delayChoice == secs,
-                            onSelect = { pick(secs) },
-                            modifier = Modifier.heightIn(min = A11y.MIN_TOUCH_DP.dp)
+                            onSelect = { pick(secs) }
                         )
                     }
                 }
@@ -297,32 +292,11 @@ internal fun SwipeActionDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         text = {
-            Column {
+            Column(Modifier.selectableGroup()) {
                 // OFF is always offered: it is how a direction gets disabled now
                 // that there is no separate master switch.
                 options.forEach { option ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            // The whole row is the choice, not just the radio, so
-                            // tapping the label works.
-                            .selectable(
-                                selected = current == option,
-                                onClick = { onPick(option) }
-                            )
-                            // 2.dp left the six options ~25dp apart, so each
-                            // row's touch target overlapped its neighbours and
-                            // the list read as crowded. A choice row wants the
-                            // standard minimum.
-                            .heightIn(min = A11y.MIN_TOUCH_DP.dp)
-                    ) {
-                        RadioButton(selected = current == option, onClick = null)
-                        Text(
-                            text = stringResource(option.labelRes()),
-                            modifier = Modifier.padding(start = 8.dp)
-                        )
-                    }
+                    ChoiceRow(stringResource(option.labelRes()), selected = current == option, onSelect = { onPick(option) })
                 }
             }
         },
@@ -356,14 +330,14 @@ internal fun MapProviderDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_map_links_title)) },
         text = {
-            Column {
+            Column(Modifier.selectableGroup()) {
                 DialogText(
                     stringResource(R.string.settings_map_links_choose),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
                 MapProvider.entries.forEach { provider ->
-                    ChoiceRow(provider.brand ?: stringResource(R.string.settings_map_custom), selected = choice == provider, onSelect = { pick(provider) }, Modifier.heightIn(min = A11y.MIN_TOUCH_DP.dp))
+                    ChoiceRow(provider.brand ?: stringResource(R.string.settings_map_custom), selected = choice == provider, onSelect = { pick(provider) })
                 }
                 if (choice == custom) {
                     androidx.compose.material3.OutlinedTextField(

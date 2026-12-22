@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.Conversation
@@ -68,8 +69,25 @@ internal fun FolderChatList(
 }
 
 /** What a folder calls a chat: the group's name, or like [senderLabel]. */
-internal fun chatLabel(chat: Conversation): String =
-    if (chat.groupTitle.isNotBlank()) BidiText.groupTitle(chat.groupTitle) else senderLabel(chat.name, chat.address)
+internal fun chatLabel(groupTitle: String, name: String, address: String): String =
+    if (groupTitle.isNotBlank()) BidiText.groupTitle(groupTitle) else senderLabel(name, address)
+
+/** The picture of the chat [message] is from: the group's, or the sender's. */
+@Composable
+internal fun FolderAvatar(message: TrashedMessage, size: Dp = 48.dp) {
+    if (message.groupTitle.isBlank()) {
+        PersonAvatar(message.address, size = size)
+        return
+    }
+    ConversationAvatar(
+        name = message.name,
+        address = message.address,
+        groupTitle = message.groupTitle,
+        size = size,
+        photoModel = message.groupAvatar.takeIf { it.isNotBlank() },
+        memberAddresses = message.members
+    )
+}
 
 /** Asks before [chats] go for good; [cascade] says which hidden messages go with them. */
 @Composable
@@ -79,7 +97,7 @@ internal fun DeleteChatsDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val names = chats.joinToString(", ") { chatLabel(it) }
+    val names = chats.joinToString(", ") { chatLabel(it.groupTitle, it.name, it.address) }
     val question = String.format(LocalContext.current.getString(R.string.trash_delete_forever_confirm), names)
     ConfirmDeleteDialog(
         title = stringResource(R.string.trash_delete_conversation),
@@ -140,6 +158,9 @@ internal fun folderMessages(convo: Conversation, messages: List<Message>): List<
             body = MessagePreview.of(it.body, it.mediaType, it.locked),
             timestamp = it.timestamp,
             deletedAt = convo.deletedAt,
-            isMe = it.isMe
+            isMe = it.isMe,
+            groupTitle = convo.groupTitle,
+            groupAvatar = convo.groupAvatar,
+            members = convo.members
         )
     }

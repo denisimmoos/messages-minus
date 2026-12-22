@@ -22,7 +22,7 @@ import com.redpantyhose.messages_minus.ui.AutoDeleteDurationAction
 import com.redpantyhose.messages_minus.data.BlockedNumber
 import com.redpantyhose.messages_minus.ui.SpammersDialog
 import com.redpantyhose.messages_minus.ui.MarkAsSpamDialog
-import com.redpantyhose.messages_minus.ui.SpamModeRow
+import com.redpantyhose.messages_minus.ui.ChoiceRow
 import com.redpantyhose.messages_minus.ui.SpammerRow
 import com.redpantyhose.messages_minus.data.SpamMode
 import com.redpantyhose.messages_minus.ui.DetailActionButton
@@ -183,7 +183,7 @@ private fun MarkAsSpamDialogPreview() {
 @Composable
 private fun SpamRowsPreview() {
     Stage {
-        SpamModeRow("Delete as they arrive", "Never stored, no notification", selected = true, onSelect = {})
+        ChoiceRow("Delete as they arrive", selected = true, onSelect = {}, hint = "Never stored, no notification")
         SpammerRow("Promo Deals", "Marked 20 Dec 2026 · deleted on arrival · 3 since", "Unblock", onAction = {})
     }
 }
@@ -317,18 +317,27 @@ private fun FolderThreadViewPreview() {
 }
 
 @PreviewLightDark
+@Preview(name = "Folder: a group's and a sender's picture", showBackground = true, widthDp = 380)
+@Composable
+private fun FolderAvatarPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.FolderAvatar(sampleTrashedMessage(5, "Priya Raman", "", groupTitle = "Priya, Marco"))
+        com.redpantyhose.messages_minus.ui.FolderAvatar(sampleTrashedMessage(6, "Marco", ""))
+    }
+}
+
+@PreviewLightDark
 @Preview(name = "Folder: a group in Trash", showBackground = true, widthDp = 380, heightDp = 520)
 @Composable
 private fun FolderGroupThreadPreview() {
     Stage {
         com.redpantyhose.messages_minus.ui.FolderThreadView(
-            messages = com.redpantyhose.messages_minus.data.CleanedThreads.messagesOf(sampleCleanedMessages, 20),
+            messages = listOf(sampleTrashedMessage(5, "Priya Raman", "See you there", groupTitle = "Hiking club")),
             onBack = {},
             deleteLabel = "Delete forever",
             onDelete = {},
             primaryLabel = "Restore",
-            onPrimary = {},
-            chat = sampleConversation(20, "Priya Raman", "See you there", groupTitle = "Hiking club")
+            onPrimary = {}
         )
     }
 }

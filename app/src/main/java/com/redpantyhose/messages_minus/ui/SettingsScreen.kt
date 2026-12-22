@@ -1,5 +1,6 @@
 package com.redpantyhose.messages_minus.ui
 
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material3.OutlinedSecureTextField
@@ -434,7 +435,7 @@ fun SettingsScreen(
             onDismissRequest = { themeDialog = false },
             title = { Text(stringResource(R.string.settings_choose_theme)) },
             text = {
-                Column {
+                Column(Modifier.selectableGroup()) {
                     // #36: only System, Light and Dark.
                     val options = listOf(
                         SettingsStore.THEME_SYSTEM to stringResource(R.string.settings_theme_system),
@@ -442,7 +443,7 @@ fun SettingsScreen(
                         SettingsStore.THEME_DARK to stringResource(R.string.settings_theme_dark)
                     )
                     options.forEach { (value, label) ->
-                        ChoiceRow(label, selected = themeMode == value, onSelect = { vm.setTheme(value) }, Modifier.padding(vertical = 4.dp))
+                        ChoiceRow(label, selected = themeMode == value, onSelect = { vm.setTheme(value) })
                     }
                 }
             },
@@ -469,9 +470,9 @@ fun SettingsScreen(
             onDismissRequest = { simDialog = false },
             title = { Text(stringResource(R.string.settings_pin_sim_card)) },
             text = {
-                Column {
+                Column(Modifier.selectableGroup()) {
                     options.forEach { (id, label) ->
-                        ChoiceRow(label, selected = selected == id, onSelect = { selected = id }, Modifier.padding(vertical = 4.dp))
+                        ChoiceRow(label, selected = selected == id, onSelect = { selected = id })
                     }
                 }
             },
@@ -728,11 +729,13 @@ fun SettingsScreen(
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            listOf(
-                                PeriodicBackupScheduler.INTERVAL_DAILY to stringResource(R.string.settings_periodic_backup_daily),
-                                PeriodicBackupScheduler.INTERVAL_WEEKLY to stringResource(R.string.settings_periodic_backup_weekly)
-                            ).forEach { (value, label) ->
-                                ChoiceRow(label, selected = backupInterval == value, onSelect = { setBackupInterval(value) }, Modifier.padding(vertical = 4.dp))
+                            Column(Modifier.selectableGroup()) {
+                                listOf(
+                                    PeriodicBackupScheduler.INTERVAL_DAILY to stringResource(R.string.settings_periodic_backup_daily),
+                                    PeriodicBackupScheduler.INTERVAL_WEEKLY to stringResource(R.string.settings_periodic_backup_weekly)
+                                ).forEach { (value, label) ->
+                                    ChoiceRow(label, selected = backupInterval == value, onSelect = { setBackupInterval(value) })
+                                }
                             }
                         }
                     }
