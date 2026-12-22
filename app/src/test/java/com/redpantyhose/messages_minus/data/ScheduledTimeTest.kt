@@ -98,6 +98,17 @@ class ScheduledTimeTest {
     }
 
     @Test
+    fun aNewScheduleOpensFiveMinutesFromNowEvenPastMidnight() {
+        val today = pickerValue(LocalDate.of(2026, 9, 28))
+        fun opensOn(hour: Int, minute: Int): Pair<Long, String> {
+            val start = ScheduledTime.suggested(ScheduledTime.atTime(today, hour, minute, chicago))
+            return ScheduledTime.pickerDay(start, chicago) to ScheduledTime.timeOfDay(start, chicago).toString()
+        }
+        assertEquals(today to "15:41", opensOn(15, 36))
+        assertEquals(pickerValue(LocalDate.of(2026, 9, 29)) to "00:03", opensOn(23, 58))
+    }
+
+    @Test
     fun todayIsNoLongerOfferedInItsLastMinute() {
         val today = pickerValue(LocalDate.of(2026, 9, 28))
         val lastMinute = ScheduledTime.atTime(today, 23, 59, chicago) + 5_000L

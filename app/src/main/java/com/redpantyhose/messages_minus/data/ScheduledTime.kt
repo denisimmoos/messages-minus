@@ -41,6 +41,9 @@ object ScheduledTime {
         .toInstant()
         .toEpochMilli()
 
+    /** What a new schedule opens on: five minutes from now, on the next day when that is past midnight. */
+    fun suggested(now: Long): Long = now + 5 * MINUTE
+
     /** The first time the clock can still name in the future: the next full minute. */
     fun earliest(now: Long): Long = (now / MINUTE + 1) * MINUTE
 

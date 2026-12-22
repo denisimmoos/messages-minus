@@ -184,6 +184,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.redpantyhose.messages_minus.AppViewModel
 import com.redpantyhose.messages_minus.R
 import com.redpantyhose.messages_minus.data.CalendarSystem
+import com.redpantyhose.messages_minus.data.ScheduledTime
 import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.Message
 import com.redpantyhose.messages_minus.data.MessageGestureAction
@@ -2412,7 +2413,7 @@ fun ChatScreen(
     }
     if (showSchedulePicker) {
         SchedulePicker(
-            initial = remember { System.currentTimeMillis() + 60 * 60_000L },
+            initial = remember { ScheduledTime.suggested(System.currentTimeMillis()) },
             onSchedule = { ts ->
                 val text = draft.trim()
                 val addr = convo?.address ?: return@SchedulePicker
