@@ -2,6 +2,7 @@ package com.redpantyhose.messages_minus.ci
 
 import com.redpantyhose.messages_minus.i18n.LocaleCatalog
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -37,5 +38,16 @@ class ReadmeFeaturesTest {
     fun ownPatternsOpenAsLinkIsDocumented() {
         assertTrue(readme.contains("**Open as link**"))
         assertTrue(readme.contains("{match}") && readme.contains("{1}"))
+    }
+
+    @Test
+    fun securityBadgesNameOnlyChecksThatRun() {
+        val badges = readme.trimEnd().lines().last()
+        val scan = File(root, ".github/workflows/security.yml").readText()
+        assertTrue(badges.contains("security.yml?branch=development"))
+        listOf("Semgrep", "Trivy", "CodeQL", "MobSF").forEach {
+            assertEquals(it, scan.contains("name: $it\n"), badges.contains("/badge/$it-"))
+        }
+        assertEquals(File(root, ".github/dependabot.yml").exists(), badges.contains("/badge/Dependabot-"))
     }
 }
