@@ -317,6 +317,23 @@ private fun FolderThreadViewPreview() {
 }
 
 @PreviewLightDark
+@Preview(name = "Folder: a group in Trash", showBackground = true, widthDp = 380, heightDp = 520)
+@Composable
+private fun FolderGroupThreadPreview() {
+    Stage {
+        com.redpantyhose.messages_minus.ui.FolderThreadView(
+            messages = com.redpantyhose.messages_minus.data.CleanedThreads.messagesOf(sampleCleanedMessages, 20),
+            onBack = {},
+            deleteLabel = "Delete forever",
+            onDelete = {},
+            primaryLabel = "Restore",
+            onPrimary = {},
+            chat = sampleConversation(20, "Priya Raman", "See you there", groupTitle = "Hiking club")
+        )
+    }
+}
+
+@PreviewLightDark
 @Preview(name = "Folder: chats with one selected", showBackground = true, widthDp = 380, heightDp = 360)
 @Composable
 private fun FolderChatListPreview() {

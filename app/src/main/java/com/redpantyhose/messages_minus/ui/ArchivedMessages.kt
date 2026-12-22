@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.style.TextOverflow
 import com.redpantyhose.messages_minus.data.CleanedThreads
+import com.redpantyhose.messages_minus.data.Conversation
 import com.redpantyhose.messages_minus.data.MessageRestoreGuard
 import com.redpantyhose.messages_minus.ui.theme.incomingBubble
 import com.redpantyhose.messages_minus.ui.theme.outgoingBubble
@@ -206,7 +207,8 @@ internal fun CleanedSenderRow(thread: CleanedThreads.Thread, onClick: () -> Unit
 /**
  * One sender's messages as a chat, oldest first, with two buttons at the
  * bottom. Shared by every folder: a sender's single messages, a chat in Trash
- * and a chat in Spam.
+ * and a chat in Spam. A group in [chat] gives the header its own name and
+ * picture; otherwise that is the sender's.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -218,21 +220,34 @@ internal fun FolderThreadView(
     primaryLabel: String,
     onPrimary: () -> Unit,
     modifier: Modifier = Modifier,
+    chat: Conversation? = null,
     onMessageClick: ((TrashedMessage) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val first = messages.firstOrNull()
+    val group = chat?.takeIf { it.groupTitle.isNotBlank() }
     Column(modifier.fillMaxSize()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
         ) {
             BackButton(onBack)
-            if (first != null) {
-                PersonAvatar(first.address, size = 36.dp)
+            if (group != null || first != null) {
+                if (group != null) {
+                    ConversationAvatar(
+                        name = group.name,
+                        address = group.address,
+                        groupTitle = group.groupTitle,
+                        size = 36.dp,
+                        photoModel = group.groupAvatar.takeIf { it.isNotBlank() },
+                        memberAddresses = group.members
+                    )
+                } else if (first != null) {
+                    PersonAvatar(first.address, size = 36.dp)
+                }
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    senderLabel(first.name, first.address),
+                    group?.let(::chatLabel) ?: first?.let { senderLabel(it.name, it.address) }.orEmpty(),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

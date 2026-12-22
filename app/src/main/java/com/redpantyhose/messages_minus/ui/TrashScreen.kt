@@ -179,7 +179,8 @@ fun TrashScreen(
                     onDelete = { deleteTargets = listOf(openChat.id) },
                     primaryLabel = stringResource(R.string.access_restore),
                     onPrimary = { vm.restoreFromTrash(openChat.id) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    chat = openChat
                 )
             } else if (conversations.isEmpty()) {
                 EmptyFolder(

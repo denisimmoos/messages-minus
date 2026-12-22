@@ -67,6 +67,10 @@ internal fun FolderChatList(
     }
 }
 
+/** What a folder calls a chat: the group's name, or like [senderLabel]. */
+internal fun chatLabel(chat: Conversation): String =
+    if (chat.groupTitle.isNotBlank()) BidiText.groupTitle(chat.groupTitle) else senderLabel(chat.name, chat.address)
+
 /** Asks before [chats] go for good; [cascade] says which hidden messages go with them. */
 @Composable
 internal fun DeleteChatsDialog(
@@ -75,7 +79,7 @@ internal fun DeleteChatsDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val names = chats.joinToString(", ") { senderLabel(it.name, it.address) }
+    val names = chats.joinToString(", ") { chatLabel(it) }
     val question = String.format(LocalContext.current.getString(R.string.trash_delete_forever_confirm), names)
     ConfirmDeleteDialog(
         title = stringResource(R.string.trash_delete_conversation),

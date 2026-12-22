@@ -317,7 +317,6 @@ class Repository(private val context: Context) {
      *  title, picture or members. */
     fun trashedConversations(): Flow<List<Conversation>> = observe {
         readConversations("WHERE c.deleted_at>0 ORDER BY c.deleted_at DESC")
-            .map { it.copy(groupTitle = "", groupAvatar = "", members = emptyList()) }
     }
 
     private fun liveConversation(id: Long): Conversation? =
