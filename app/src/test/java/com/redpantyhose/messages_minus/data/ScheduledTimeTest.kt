@@ -1,6 +1,7 @@
 package com.redpantyhose.messages_minus.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -43,8 +44,8 @@ class ScheduledTimeTest {
         val start = ScheduledTime.timeOfDay(scheduled, chicago)
         assertEquals(
             scheduled,
-            ScheduledTime.resolve(
-                ScheduledTime.pickerDay(scheduled, chicago), start.hour, start.minute, chicago, scheduled - 1
+            ScheduledTime.future(
+                ScheduledTime.pickerDay(scheduled, chicago), start.hour, start.minute, scheduled - 1, chicago
             )
         )
     }
@@ -75,59 +76,36 @@ class ScheduledTimeTest {
         assertEquals(59, local.minute)
     }
 
-    // --- resolve: never hand the repository a past timestamp -------------
+    // --- only the future can be scheduled --------------------------------
 
     @Test
-    fun resolveKeepsAFutureTimeOnTheChosenDay() {
-        val now = ScheduledTime.atTime(pickerValue(LocalDate.of(2026, 9, 28)), 9, 0, chicago)
-        val picked = pickerValue(LocalDate.of(2026, 9, 28))
-        val ts = ScheduledTime.resolve(picked, 16, 36, chicago, now)
-        assertEquals(ts, ScheduledTime.atTime(picked, 16, 36, chicago))
-    }
-
-    @Test
-    fun resolveRollsAPastTimeForwardToTomorrowSoItStaysInTheFuture() {
-        // The reported crash: "today" plus a time that had already gone by.
-        val now = ScheduledTime.atTime(pickerValue(LocalDate.of(2026, 9, 28)), 15, 36, chicago)
-        val picked = pickerValue(LocalDate.of(2026, 9, 28))
-        val ts = ScheduledTime.resolve(picked, 9, 0, chicago, now)
-        assertTrue("must be in the future, was $ts vs $now", ts > now)
-        val local = java.time.Instant.ofEpochMilli(ts).atZone(chicago)
-        assertEquals(LocalDate.of(2026, 9, 29), local.toLocalDate())
-        assertEquals(9, local.hour)
-    }
-
-    @Test
-    fun resolveKeepsTheTimeOfDayEvenWhenItRollsToTomorrow() {
-        val now = ScheduledTime.atTime(pickerValue(LocalDate.of(2026, 9, 28)), 15, 36, chicago)
-        val ts = ScheduledTime.resolve(pickerValue(LocalDate.of(2026, 9, 28)), 9, 5, chicago, now)
-        val local = java.time.Instant.ofEpochMilli(ts).atZone(chicago)
-        assertEquals(9, local.hour)
-        assertEquals(5, local.minute)
-    }
-
-    @Test
-    fun resolveIsAlwaysStrictlyInTheFuture() {
-        val picked = pickerValue(LocalDate.of(2026, 9, 28))
-        val now = ScheduledTime.atTime(picked, 15, 36, chicago)
-        for (hour in 0..23) {
-            for (minute in 0..59) {
-                val ts = ScheduledTime.resolve(picked, hour, minute, chicago, now)
-                assertTrue(
-                    "hour=$hour minute=$minute produced $ts (now=$now)",
-                    ts > now
-                )
+    fun everyMinuteOfTodayIsTakenOnlyWhileItIsAhead() {
+        val today = pickerValue(LocalDate.of(2026, 9, 28))
+        for (zone in listOf(chicago, kolkata)) {
+            val now = ScheduledTime.atTime(today, 15, 36, zone)
+            for (hour in 0..23) for (minute in 0..59) {
+                val ahead = hour * 60 + minute > 15 * 60 + 36
+                val expected = if (ahead) ScheduledTime.atTime(today, hour, minute, zone) else null
+                assertEquals("$hour:$minute", expected, ScheduledTime.future(today, hour, minute, now, zone))
             }
         }
     }
 
     @Test
-    fun resolveDoesNotRollBackwardsOnAZoneEastOfUtc() {
-        val now = ScheduledTime.atTime(pickerValue(LocalDate.of(2026, 9, 28)), 15, 36, kolkata)
-        val picked = pickerValue(LocalDate.of(2026, 9, 28))
-        val ts = ScheduledTime.resolve(picked, 18, 0, kolkata, now)
-        val local = java.time.Instant.ofEpochMilli(ts).atZone(kolkata)
-        assertEquals(LocalDate.of(2026, 9, 28), local.toLocalDate())
-        assertEquals(18, local.hour)
+    fun anyTimeOnALaterDayIsTaken() {
+        val now = ScheduledTime.atTime(pickerValue(LocalDate.of(2026, 9, 28)), 23, 59, chicago)
+        assertNotNull(ScheduledTime.future(pickerValue(LocalDate.of(2026, 9, 29)), 0, 0, now, chicago))
+    }
+
+    @Test
+    fun todayIsNoLongerOfferedInItsLastMinute() {
+        val today = pickerValue(LocalDate.of(2026, 9, 28))
+        val lastMinute = ScheduledTime.atTime(today, 23, 59, chicago) + 5_000L
+        val before = lastMinute - 60_000L
+        assertEquals(today, ScheduledTime.pickerDay(ScheduledTime.earliest(before), chicago))
+        assertEquals(
+            pickerValue(LocalDate.of(2026, 9, 29)),
+            ScheduledTime.pickerDay(ScheduledTime.earliest(lastMinute), chicago)
+        )
     }
 }

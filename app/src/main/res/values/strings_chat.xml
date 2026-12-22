@@ -76,6 +76,7 @@
     <string name="chat_switch_sim">Switch SIM</string>
     <string name="chat_scheduled_for">Scheduled for %s</string>
     <string name="chat_schedule_failed">Could not schedule the message</string>
+    <string name="chat_schedule_past">Choose a time in the future</string>
     <string name="chat_search_contacts">Search contacts</string>
     <string name="chat_add_people">Add people</string>
     <string name="chat_reaction_fallback_failed">Couldn\'t send the reaction to the other person</string>

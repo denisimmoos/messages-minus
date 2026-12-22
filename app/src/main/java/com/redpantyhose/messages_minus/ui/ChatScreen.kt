@@ -2409,7 +2409,7 @@ fun ChatScreen(
     }
     if (showSchedulePicker) {
         SchedulePicker(
-            initial = remember { System.currentTimeMillis() },
+            initial = remember { System.currentTimeMillis() + 60 * 60_000L },
             onSchedule = { ts ->
                 val text = draft.trim()
                 val addr = convo?.address ?: return@SchedulePicker

@@ -74,6 +74,7 @@
     <string name="chat_switch_sim">切換 SIM 卡</string>
     <string name="chat_scheduled_for">已排定於 %s 傳送</string>
     <string name="chat_schedule_failed">無法排定此訊息</string>
+    <string name="chat_schedule_past">請選擇未來的時間</string>
     <string name="chat_search_contacts">搜尋通訊錄</string>
     <string name="chat_add_people">加入人員</string>
     <string name="chat_reaction_fallback_failed">無法將回應傳送給對方</string>

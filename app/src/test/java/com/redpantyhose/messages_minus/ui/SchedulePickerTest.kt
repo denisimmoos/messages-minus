@@ -34,13 +34,14 @@ class SchedulePickerTest {
         val picker = ui("SchedulePicker.kt")
         assertTrue(picker.contains("DatePickerDialog("))
         assertTrue(picker.contains("TimePickerDialog("))
-        assertTrue(picker.contains("isSelectableDate(utcTimeMillis: Long) = utcTimeMillis >= today"))
+        assertTrue(picker.contains("isSelectableDate(utcTimeMillis: Long) = utcTimeMillis >= firstDay"))
     }
 
-    /** Moving a message to an earlier time today used to do nothing at all. */
     @Test
-    fun aPassedTimeIsResolvedForMovedSchedulesToo() {
-        assertTrue(ui("SchedulePicker.kt").contains("onSchedule(ScheduledTime.resolve("))
+    fun aPassedTimeCannotBeConfirmed() {
+        val picker = ui("SchedulePicker.kt")
+        assertTrue(picker.contains("onClick = { chosen?.let(onSchedule) }, enabled = chosen != null"))
+        assertTrue(picker.contains("R.string.chat_schedule_past"))
     }
 
     @Test

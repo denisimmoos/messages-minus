@@ -91,7 +91,7 @@ class TranslationParityTest {
         val mustBeLocalized = setOf(
             "access_open_conversation", "access_clear_selection",
             "diagnostics_clip_label", "settings_sim_unknown", "chat_moved_to_spam",
-            "chat_select_all", "chat_trash", "message_details_title", "message_status_failed",
+            "chat_select_all", "chat_schedule_past", "chat_trash", "message_details_title", "message_status_failed",
             "chat_alphanumeric_notice", "notif_you", "crash_report_title", "crash_report_message", "crash_report_clip_label",
             "settings_blocked_numbers_title",
             "settings_retention_title", "settings_retention_action_active", "settings_retention_keep_spam",

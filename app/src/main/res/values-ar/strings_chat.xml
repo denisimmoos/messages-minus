@@ -76,6 +76,7 @@
     <string name="chat_switch_sim">تبديل شريحة SIM</string>
     <string name="chat_scheduled_for">مجدولة في %s</string>
     <string name="chat_schedule_failed">تعذّر جدولة الرسالة</string>
+    <string name="chat_schedule_past">اختر وقتًا في المستقبل</string>
     <string name="chat_search_contacts">البحث في جهات الاتصال</string>
     <string name="chat_add_people">إضافة أشخاص</string>
     <string name="chat_reaction_fallback_failed">تعذّر إرسال التفاعل إلى الشخص الآخر</string>

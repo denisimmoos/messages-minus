@@ -41,26 +41,17 @@ object ScheduledTime {
         .toInstant()
         .toEpochMilli()
 
-    /**
-     * A send time the scheduler will accept. Picking a time that has already
-     * passed today is clamped forward, because the repository rejects a
-     * non-future timestamp outright.
-     */
-    fun resolve(
+    /** The first time the clock can still name in the future: the next full minute. */
+    fun earliest(now: Long): Long = (now / MINUTE + 1) * MINUTE
+
+    /** The chosen time, or null once it has passed: only the future can be scheduled. */
+    fun future(
         selectedDateMillis: Long,
         hour: Int,
         minute: Int,
-        zone: ZoneId = ZoneId.systemDefault(),
-        now: Long = System.currentTimeMillis()
-    ): Long {
-        val chosen = atTime(selectedDateMillis, hour, minute, zone)
-        if (chosen > now) return chosen
-        val tomorrow = selectedDate(selectedDateMillis)
-            .plusDays(1)
-            .atTime(hour.coerceIn(0, 23), minute.coerceIn(0, 59))
-            .atZone(zone)
-            .toInstant()
-            .toEpochMilli()
-        return maxOf(tomorrow, now + 1_000L)
-    }
+        now: Long,
+        zone: ZoneId = ZoneId.systemDefault()
+    ): Long? = atTime(selectedDateMillis, hour, minute, zone).takeIf { it > now }
+
+    private const val MINUTE = 60_000L
 }

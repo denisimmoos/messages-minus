@@ -74,6 +74,7 @@
     <string name="chat_switch_sim">SIM wechseln</string>
     <string name="chat_scheduled_for">Geplant für %s</string>
     <string name="chat_schedule_failed">Nachricht konnte nicht geplant werden</string>
+    <string name="chat_schedule_past">Wählen Sie eine Zeit in der Zukunft</string>
     <string name="chat_search_contacts">Kontakte durchsuchen</string>
     <string name="chat_add_people">Personen hinzufügen</string>
     <string name="chat_reaction_fallback_failed">Die Reaktion konnte nicht an die andere Person gesendet werden</string>
