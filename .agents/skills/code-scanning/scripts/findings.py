@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prints the CodeQL findings that are not in accepted.tsv.
+"""Prints the findings of a scan that are not in accepted.tsv.
 
     findings.py <results.sarif> [--write <file>]
 
@@ -20,6 +20,8 @@ def accepted_entries():
 
 
 def place(result):
+    if not result.get("locations"):
+        return "(no file)", 1
     location = result["locations"][0]["physicalLocation"]
     return location["artifactLocation"]["uri"], location.get("region", {}).get("startLine", 1)
 
@@ -45,7 +47,8 @@ def main():
             open_findings.append(f"{path}:{line}: {result['ruleId']}: {text.splitlines()[0]}")
         run["results"] = kept
 
-    for entry in unused:
+    codeql = any(run["tool"]["driver"]["name"] == "CodeQL" for run in sarif["runs"])
+    for entry in unused if codeql else []:
         print(f"No longer found, remove it from accepted.tsv: {entry[0]} {entry[1]}")
     print("\n".join(sorted(open_findings)))
     print(f"{len(open_findings)} findings to fix")

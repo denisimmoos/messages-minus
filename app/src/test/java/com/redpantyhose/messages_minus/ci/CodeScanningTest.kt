@@ -63,7 +63,7 @@ class CodeScanningTest {
             """"locations":[{"physicalLocation":{"artifactLocation":{"uri":"app/data/SimCard.kt"},"region":{"startLine":7}}}]}"""
         fun findings(vararg results: String): Pair<Int, String> {
             val sarif = folder.newFile()
-            sarif.writeText("""{"runs":[{"results":[${results.joinToString(",")}]}]}""")
+            sarif.writeText("""{"runs":[{"tool":{"driver":{"name":"CodeQL"}},"results":[${results.joinToString(",")}]}]}""")
             return run("python3", script("findings.py"), sarif.path)
         }
         assertEquals(0, findings(result).first)
@@ -116,6 +116,22 @@ class CodeScanningTest {
         ).map { workflow.indexOf(it) }
         assertFalse("a step is missing: $order", order.contains(-1))
         assertEquals(order.sorted(), order)
+    }
+
+    @Test
+    fun githubScansEveryCodePushAndFailsOnFindings() {
+        val workflow = File(root, ".github/workflows/security.yml").readText()
+        val trigger = workflow.substringBefore("\njobs:")
+        assertTrue(Regex("branches:\\s+- development").containsMatchIn(trigger))
+        listOf("app/**", "mms/**", "gradle/**", "*.gradle.kts", ".github/**").forEach {
+            assertTrue(it, trigger.contains("- '$it'"))
+        }
+        val jobs = Regex("""(?m)^  \w+:$""").split(workflow.substringAfter("\njobs:\n")).drop(1)
+        jobs.forEach { job ->
+            val upload = job.lastIndexOf("codeql-action/upload-sarif@")
+            val fail = job.indexOf("Fail when there is something to fix")
+            assertTrue("upload first, then fail: $job", upload in 0 until fail)
+        }
     }
 
     @Test

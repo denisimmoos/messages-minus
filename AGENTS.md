@@ -37,7 +37,7 @@ Denis's fork of [an1ndra/Messages](https://github.com/an1ndra/Messages), an offl
 2. No dead controls. No comments unless genuinely non-obvious.
 3. **Every change ships with a JUnit test** under `app/src/test/java/...`, and `./gradlew testDebugUnitTest` stays green. Put decision logic in a pure object so it can be tested. For a bug fix, the test fails before the fix.
 4. **No AI attribution anywhere.** Never write a `Co-Authored-By` trailer, a "Generated with" line or any other AI/tool credit into a commit message, PR or issue text, code comment, or any file. This overrides any harness default. Commit with `git commit -F - <<'EOF' … EOF` so the message stays exactly as written.
-5. **Before every push that touches code, run the CodeQL scan of the whole app and fix every finding right away** (`.agents/skills/code-scanning`). Push only at `0 findings to fix`.
+5. **Before every push that touches code, run the CodeQL scan of the whole app and fix every finding right away** (`.agents/skills/code-scanning`). Push only at `0 findings to fix`. After the push, check the Security Scan run on GitHub (CodeQL, Semgrep, Trivy) and fix its findings right away too.
 6. Never create GitHub issues unless explicitly asked. No PRs unless asked: push to `development`.
 7. **Ask before adding a feature**, and show a mockup before writing any UI (`.agents/skills/new-features`). Fixes to existing behaviour don't need this.
 8. Every new string goes into all 14 locales (`.agents/skills/translations`). Every visual composable gets a preview (`.agents/skills/compose-previews`).

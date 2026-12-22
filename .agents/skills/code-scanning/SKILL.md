@@ -2,8 +2,8 @@
 name: code-scanning
 description: >
   Run GitHub's CodeQL scan on the whole M⁻ app before every push that touches
-  code, and fix what it finds right away: the command, how to fix each kind of
-  finding, and the few that are accepted. Also read it when GitHub shows code
+  code, check all scans on GitHub after it, and fix what they find right away:
+  the command, how to fix each kind of finding, and the few that are accepted. Also read it when GitHub shows code
   scanning alerts or when Kotlin or CodeQL is updated.
 ---
 
@@ -49,6 +49,14 @@ CodeQL can't read a Kotlin version that is newer than it knows. It then finds no
 - `check-extraction.sh` fails the scan when a Kotlin file could not be read. Never remove it.
 - When the scan stops building because the code needs the newer Kotlin, wait for CodeQL to support it or write that line in the older way.
 
-## On GitHub
+## After the push
 
-`.github/workflows/security.yml` scans every Monday, for every release tag, and when started by hand. Alerts close only after such a scan of `development`. A cloud session can't read or dismiss the alerts: ask Denis for the list, or run the scan here.
+GitHub runs CodeQL, Semgrep and Trivy (`.github/workflows/security.yml`) on every push to `development` that touches code, every Monday, for every release tag, and when started by hand. It takes about 5 minutes.
+
+1. Check the Security Scan run of the pushed commit. A job is red when there is something to fix, and its last step lists the findings.
+2. Fix them right away, like the ones found before the push, and push the fix after Denis's ok.
+3. A job that failed in another step (a download, a service) is no finding: run it again.
+
+- Semgrep finds risky code patterns and passwords in the code. Trivy finds libraries with known security holes: update the library.
+- `accepted.tsv` works for all three.
+- A cloud session can't read or dismiss the alerts on GitHub. The logs of the run have the same findings.

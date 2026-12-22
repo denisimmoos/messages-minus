@@ -3,9 +3,21 @@ name: Security Scan
 on:
   workflow_dispatch:
   push:
+    branches:
+      - development
     tags:
       - "v*"
       - "!v*-rc*"
+    # Only for branches: GitHub ignores this list for tags.
+    paths:
+      - 'app/**'
+      - 'mms/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - '.github/**'
+      - '.agents/skills/code-scanning/**'
   schedule:
     - cron: "0 4 * * 1"
 
@@ -93,6 +105,9 @@ jobs:
           sarif_file: codeql.sarif
           category: "/language:java-kotlin"
 
+      - name: Fail when there is something to fix
+        run: python3 .agents/skills/code-scanning/scripts/findings.py codeql-results/java.sarif
+
   semgrep:
     name: Semgrep
     runs-on: ubuntu-24.04
@@ -116,6 +131,9 @@ jobs:
           sarif_file: semgrep.sarif
           category: semgrep
 
+      - name: Fail when there is something to fix
+        run: python3 .agents/skills/code-scanning/scripts/findings.py semgrep.sarif
+
   trivy:
     name: Trivy
     runs-on: ubuntu-24.04
@@ -137,3 +155,6 @@ jobs:
         with:
           sarif_file: trivy-results.sarif
           category: trivy
+
+      - name: Fail when there is something to fix
+        run: python3 .agents/skills/code-scanning/scripts/findings.py trivy-results.sarif
